@@ -746,6 +746,33 @@ describe('editor: written lines (worksheet keys)', () => {
     const formula = run(['choose', 'n', 'up', 'k']);
     expect(serialize(formula.root)).toBe('C((n),(k))');
   });
+  it('A(n, r): A(10,3) = 10×9×8 = 720, written, read back and evaluated', () => {
+    const s = run([
+      'arrange',
+      '1',
+      '0',
+      'right',
+      '3',
+      'right',
+      '=',
+      ...(['1', '0', '*', '9', '*', '8', '=', '7', '2', '0'] as Key[]),
+    ]);
+    expect(s.root[0]).toMatchObject({ k: 'choose', f: 'A' });
+    expect(serialize(s.root)).toBe('A((10),(3))=10*9*8=720');
+    expect(toLine(s.root)).toBe('A(10,3)=10*9*8=720');
+    expect(sides(toLine(s.root))).toEqual([
+      [720, 1],
+      [720, 1],
+      [720, 1],
+    ]);
+    // Round trip and the line read back into nodes keep the A.
+    expect(deserialize(serialize(s.root))).toEqual(s.root);
+    const back = fromExpression('A(6,3)=6*5*4', [], { line: true });
+    expect(back?.[0]).toMatchObject({ k: 'choose', f: 'A' });
+    expect(toLine(back!)).toBe('A(6,3)=6*5*4');
+    // C keeps no letter field: the existing lines are unchanged.
+    expect(run(['choose', '5', 'right', '2']).root[0]).not.toHaveProperty('f');
+  });
   it('↑ ↓ in C(n, r): r is drawn above, n below', () => {
     let s = run(['choose', '5']);
     expect(s.cursor.path).toEqual([{ i: 0, slot: 'n' }]);
@@ -856,7 +883,9 @@ describe('editor: written lines read back (fromExpression, line mode)', () => {
   it('what cannot be written gives null', () => {
     expect(read('C(10)')).toBeNull();
     expect(read('!5')).toBeNull();
-    expect(read('A(10,3)')).toBeNull();
+    // A(n, r) has its own key since the dénombrement exercise (it reads back as an A node).
+    expect(read('A(10,3)')?.[0]).toMatchObject({ k: 'choose', f: 'A' });
+    expect(read('A(10)')).toBeNull();
     expect(read('10*')).toBeNull();
   });
 });

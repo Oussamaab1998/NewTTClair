@@ -74,6 +74,15 @@ function slipText(
     : lib?.feedback;
 }
 
+/** What a credited node counts, for its note: the exercise's words, else a counting question's key. */
+const nameOf = (n: {
+  name?: Rich;
+  nameKey?: string;
+}): { name?: Rich; nameKey?: string } => ({
+  ...(n.name !== undefined && { name: n.name }),
+  ...(n.nameKey !== undefined && { nameKey: n.nameKey }),
+});
+
 // ---------------------------------------------------------------------------
 // A line of a lines frame.
 
@@ -155,6 +164,7 @@ export function replyForLine(
         derivation: o.derivation,
         unsimplified: false,
         ...(o.node.label !== undefined && { label: o.node.label }),
+        ...nameOf(o.node),
       }),
     );
     return {
@@ -193,6 +203,7 @@ export function replyForLine(
         derivation: o.derivation,
         unsimplified: o.unsimplified,
         ...(o.node.label !== undefined && { label: o.node.label }),
+        ...nameOf(o.node),
       }),
     );
     const completes = !o.unsimplified && o.completes;
@@ -556,8 +567,9 @@ export function reviewSimilar(
     nodeId?: string;
   }[] = [];
   const parts: ReplyPart[] = [];
+  const nodeOf = (id: string | undefined) => graph.nodes.find(n => n.id === id);
   const labelOf = (id: string | undefined): string | undefined =>
-    graph.nodes.find(n => n.id === id)?.label;
+    nodeOf(id)?.label;
   for (const raw of lines) {
     const r = reviewLine(graph, table, raw, credited);
     if (r.nodeId && r.outcome === 'credit') {
@@ -571,6 +583,7 @@ export function reviewSimilar(
         ...r,
         ...(r.outcome === 'credit' &&
           labelOf(r.nodeId) !== undefined && { label: labelOf(r.nodeId)! }),
+        ...(r.outcome === 'credit' && nodeOf(r.nodeId) && nameOf(nodeOf(r.nodeId)!)),
       }),
     );
   }

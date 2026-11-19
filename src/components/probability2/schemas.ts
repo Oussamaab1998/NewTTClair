@@ -12,6 +12,7 @@ import { MAX_ENUMERATION, choose } from '../../engine/combinatorics';
 import {
   assertNoCoincidence,
   distinctAtGrid,
+  type PoolSpec,
   type StageSpec,
 } from '../../engine/coincidence';
 import { spreadFrame } from '../../engine/distribution';
@@ -30,6 +31,7 @@ import {
   sumRat,
 } from '../../engine/rationalFormat';
 import { repeatedRuns, tally } from '../../engine/runs';
+import { MAX_STAGES, stagedFactors } from '../../engine/stagedCount';
 import { checkTree, type TreeBranch } from '../../engine/tree';
 import { URN_TEMPLATES, generateUrnVariant } from '../../engine/urnVariants';
 import {
@@ -133,18 +135,51 @@ export function resolvedBoxMode(p: GroupBoxesProps): 'show_all' | 'one_box_expan
 
 const Label = z.string().regex(/^[A-Za-z0-9]{1,10}$/);
 
+/** Items of a ChoiceProduct pool (each one a chip when its stage is open). */
+export const MAX_POOL = 10;
+
+/**
+ * One stage of a ChoiceProduct, of one of three kinds:
+ * - a list: `balls` or `labels`, and `size` (pick 1 item, or a pair...), as
+ *   in the two-stage picture;
+ * - a stage of the pool: `from`, a group's label or `all` (one item of what
+ *   is left; with `pool.repeat` the whole group again);
+ * - a block: `block`, the group glued side by side over the places of the
+ *   pool (one place per item); the only stage of its picture.
+ */
 const StageSchema = z
   .strictObject({
-    /** Arabic name of the stage ("a red ball"): content text, checked as any Rich. */
+    /** Arabic name of the stage ("a red ball", «président»): content text, checked as any Rich. */
     title: RichSchema.optional(),
+    /** Its short LTR name in the strip of more than 4 stages (m1, L2). Default: its number. */
+    tag: Label.optional(),
     balls: z.array(BallSchema).min(1).max(8).optional(),
     labels: z.array(Label).min(1).max(8).optional(),
-    /** How many of the items the student picks (1: one item; 2: a pair). */
-    size: z.number().int().min(1).max(3),
+    /** A list stage: how many of the items the student picks (1: one item; 2: a pair). */
+    size: z.number().int().min(1).max(3).optional(),
+    /** A pool stage: one item of the group with this label, or `all` (any item left). */
+    from: Label.optional(),
+    /** A block stage: the label of the group glued in the block. */
+    block: Label.optional(),
   })
   .superRefine((s, ctx) => {
+    const list = s.balls !== undefined || s.labels !== undefined || s.size !== undefined;
+    if ([list, s.from !== undefined, s.block !== undefined].filter(Boolean).length !== 1) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a stage lists its items (balls or labels, and size), takes from the pool (from) or is a block (block)',
+      });
+      return;
+    }
+    if (!list) {
+      return;
+    }
     if ((s.balls === undefined) === (s.labels === undefined)) {
       ctx.addIssue({ code: 'custom', message: 'a stage has balls or labels, not both and not neither' });
+      return;
+    }
+    if (s.size === undefined) {
+      ctx.addIssue({ code: 'custom', path: ['size'], message: 'a list stage says how many items are picked' });
       return;
     }
     const n = (s.balls ?? s.labels)!.length;
@@ -170,29 +205,101 @@ const StageSchema = z
   });
 export type StageProps = z.output<typeof StageSchema>;
 
+/**
+ * The items the pool and block stages share, in groups: 6 girls F1..F6 and
+ * 4 boys G1..G4 (each item is labelled by its group and its number).
+ */
+const PoolSchema = z.strictObject({
+  groups: z
+    .array(z.strictObject({ label: Label, count: z.number().int().min(1).max(MAX_POOL) }))
+    .min(1)
+    .max(3),
+  /** true: every stage chooses in its whole group again (a vote: 3, 3, ..., 3). false: what a stage takes is gone (10, 9, 8). */
+  repeat: z.boolean().default(false),
+});
+export type PoolProps = z.output<typeof PoolSchema>;
+
+/** The engine's view of a stage. */
+export function stageSpecOf(s: StageProps): StageSpec {
+  if (s.from !== undefined) {
+    return { from: s.from };
+  }
+  if (s.block !== undefined) {
+    return { block: s.block };
+  }
+  const n = (s.balls ?? s.labels ?? []).length;
+  return s.size === 1 ? { options: n } : { n, k: s.size ?? 1 };
+}
+
+/** The engine's view of the pool. */
+export const poolSpecOf = (pool: PoolProps): PoolSpec => ({
+  groups: pool.groups.map(g => ({ name: g.label, count: g.count })),
+  repeat: pool.repeat,
+});
+
 export const ChoiceProductPropsSchema = z
   .strictObject({
-    stages: z.array(StageSchema).length(2),
-    /** and: rows x columns. or: the two lists end to end. */
+    /** 2 to 10 stages (a block stage stands alone). */
+    stages: z.array(StageSchema).min(1).max(MAX_STAGES),
+    /** The items the pool and block stages take from; absent for list stages. */
+    pool: PoolSchema.optional(),
+    /** and: the stages multiply (rows x columns for two lists). or: they add (end to end). */
     mode: z.enum(['and', 'or']).default('and'),
-    /** The student can switch between the two pictures (they are two different counts). */
+    /** The student can switch between the two pictures (they are two different counts). A block has no switch. */
     allowSwitch: z.boolean().default(true),
-    /** The counts must tell a + b from a x b, and a choice of k from its balls. */
+    /** The counts must tell a + b from a x b, a choice of k from its balls, a shrinking stage from a repeated one... */
     meantToDistinguish: z.boolean().default(true),
     insight: RichSchema.optional(),
   })
   .superRefine((p, ctx) => {
+    if (p.pool) {
+      const total = p.pool.groups.reduce((sum, g) => sum + g.count, 0);
+      if (total > MAX_POOL) {
+        ctx.addIssue({ code: 'custom', path: ['pool'], message: `${total} items: a pool holds at most ${MAX_POOL}` });
+        return;
+      }
+    }
+    const stages = p.stages.map(stageSpecOf);
+    const pool = p.pool && poolSpecOf(p.pool);
+    const st = engineIssue(ctx, ['stages'], () => stagedFactors(stages, pool));
+    if (!st) {
+      return;
+    }
+    if (st.shape === 'block' && p.mode === 'or') {
+      ctx.addIssue({ code: 'custom', path: ['mode'], message: 'a block multiplies its factors: no OR' });
+      return;
+    }
     if (p.meantToDistinguish) {
-      const stages: StageSpec[] = p.stages.map(s => {
-        const n = (s.balls ?? s.labels ?? []).length;
-        return s.size === 1 ? { options: n } : { n, k: s.size };
-      });
       engineIssue(ctx, ['stages'], () =>
-        assertNoCoincidence({ kind: 'staged', mode: p.mode, stages }),
+        assertNoCoincidence({ kind: 'staged', mode: p.mode, stages, ...(pool && { pool }) }),
       );
     }
   });
 export type ChoiceProductProps = z.output<typeof ChoiceProductPropsSchema>;
+
+/**
+ * ChoiceProduct as the AI reads it: the two-list form only (the shape it had
+ * before the stages of a pool and the block). Every spec of this form is
+ * checked by ChoiceProductPropsSchema like any other; the AI is told about
+ * the pool and the block at the AI-selector round, not before, so the cached
+ * prompts of the urn lesson stay byte-identical (src/ai/move/golden.scEx2.test.ts).
+ */
+export const ChoiceProductAiPropsSchema = z.strictObject({
+  stages: z
+    .array(
+      z.strictObject({
+        title: RichSchema.optional(),
+        balls: z.array(BallSchema).min(1).max(8).optional(),
+        labels: z.array(Label).min(1).max(8).optional(),
+        size: z.number().int().min(1).max(3),
+      }),
+    )
+    .length(2),
+  mode: z.enum(['and', 'or']).default('and'),
+  allowSwitch: z.boolean().default(true),
+  meantToDistinguish: z.boolean().default(true),
+  insight: RichSchema.optional(),
+});
 
 // ---------------------------------------------------------------------------
 // SlotsPattern

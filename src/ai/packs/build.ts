@@ -200,8 +200,36 @@ export const NUM_NODE_MEANING: Readonly<Record<string, string>> = {
   var: 'V(X) = E(X²) − E(X)²',
 };
 
-/** A node's meaning for the model: numbered balls have their own table. */
+/**
+ * A counting question's nodes (« combien de bureaux », graph.countingKeys):
+ * numbers of ways, never a probability or draws of balls.
+ */
+export const COUNT_NODE_MEANING: Readonly<Record<string, string>> = {
+  result: 'the number the question asks',
+  fav: 'the number the question asks',
+  total: 'all the possible choices, with no condition',
+  none: 'the choices of the opposite case (not even one of the kind asked)',
+  fav_red: 'the ways to choose the members of the first kind (value 1)',
+  fav_black: 'the ways to choose the members of the second kind (value 0)',
+  first: 'the choices of the places that have a condition, multiplied',
+  rest: 'the choices of the places that are left',
+  both: 'the choices that hold all the named members together',
+  choose: 'the ways to choose who takes the first option',
+  fill: 'the ways for the others to fill their places',
+  positions: 'where the block can start',
+  block_orders: 'the orders inside the block',
+  others: 'the orders of the others',
+  inside: 'the orders inside the block and of the others, multiplied',
+};
+
+/** A node's meaning for the model: numbered balls and counting questions have their own table. */
 export function nodeMeaning(g: Graph, n: GraphNode): string {
+  if (g.countingKeys) {
+    const m = COUNT_NODE_MEANING[n.id];
+    if (m) {
+      return m;
+    }
+  }
   if (g.template?.startsWith('num_')) {
     const m = NUM_NODE_MEANING[n.id];
     if (m) {

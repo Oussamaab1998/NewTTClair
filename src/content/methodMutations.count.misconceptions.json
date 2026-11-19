@@ -1,0 +1,563 @@
+[
+  {
+    "id": "mut.repeats_allowed",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "Each stage keeps all the members: one member could take two roles (10^3 bureaux instead of 10 × 9 × 8).",
+    "signature": "10^3 for A(10,3)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يخلّي نفس العضو ياخذ زوز بلايص؟ شوف النص: اللي خذا بلاصة يرجع ولا لا؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعطي لكل بلاصة الأعضاء الكل، كأنّو نفس العضو ينجّم ياخذ زوز بلايص. اللي خذا بلاصة ما يرجعش: البلاصة اللي بعدها عندها خيار أقل."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.order_ignored",
+    "skillId": "ordering-vs-choosing",
+    "category": "math",
+    "description": "The roles are ignored: the bureaux are counted as groups, C(10,3) instead of A(10,3).",
+    "signature": "C(10,3) for A(10,3)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ مجموعات بلا ترتيب؟ شوف النص: فما أدوار ولا بلايص عليها أرقام؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ الأعضاء كمجموعة بلا ترتيب. هنا كل بلاصة عندها صاحبها: كي نبدّلو زوز أعضاء يتبدّل الاختيار، فما نقسموش."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rest_forgotten",
+    "skillId": "multiplication-principle",
+    "category": "math",
+    "description": "Only the constrained places are counted: the free places (the treasurer, the other chairs) are forgotten.",
+    "signature": "6*4 for 6*4*8",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ البلايص اللي عليها شرط برك؟ والبلايص الأخرين شكون ياخذهم؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ البلايص اللي عليها شرط برك. البلايص اللي بقاو زادة يتعبّاو: نعدّو الخيارات متاعهم ونضربو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rest_among_all",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "The free places are filled among all the members, the ones already placed included.",
+    "signature": "6*4*10 for 6*4*8",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعبّي البلايص اللي بقاو من الأعضاء الكل؟ شكون خذا بلاصة قبل؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعبّي البلايص اللي بقاو من الأعضاء الكل، حتى اللي خذاو بلاصة قبل. نعبّيوهم من الأعضاء اللي بقاو برك."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rest_one_short",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "The free places are counted with one member and one place too few.",
+    "signature": "4*3*7! for 4*3*8!",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب البقية بعضو أقل؟ عاود عدّ اللي بقاو."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب البقية بعضو أقل وبلاصة أقل. عدّ مليح قدّاش من عضو بقى وقدّاش من بلاصة بقات."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.places_counted_again",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "After the constrained places, every place is counted again among all the members.",
+    "signature": "4*3*10! for 4*3*8!",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعاود يعدّ البلايص الكل بعد البلايص اللي عليها شرط؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ البلايص اللي عليها شرط، ومن بعد يعاود يعدّ البلايص الكل من الأعضاء الكل. البلايص اللي بقاو برك ياخذو الأعضاء اللي بقاو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.base_exponent_swapped",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "The options and the stages are exchanged: stages^options instead of options^stages (10^3 for 3^10).",
+    "signature": "10^3 for 3^10",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يبدّل بين عدد الخيارات وعدد اللي يختارو؟ شكون يختار، وقدّاش من خيار عندو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يبدّل بين العدد والأس. العدد هو الخيارات متاع كل واحد، والأس هو عدد اللي يختارو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.adds_stages",
+    "skillId": "multiplication-principle",
+    "category": "math",
+    "description": "The choices of the stages are added (or multiplied by the number of stages) instead of multiplied together.",
+    "signature": "3*10 for 3^10",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد الخيارات متاع المراحل؟ كل خيار يمشي مع كل خيار."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ما يضربش الخيارات متاع المراحل في بعضها. كل خيار لمرحلة يمشي مع كل خيار للمرحلة اللي بعدها: نضربو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.exclusion_ignored",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "The excluded option is still counted at each stage (3^10 when L3 gets no vote).",
+    "signature": "3^10 for 2^10",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يخلّي الخيار اللي النص منعو؟ شوف الشرط."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ الخيار اللي النص منعو. نحيّوه من الخيارات متاع كل واحد."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.fill_forgotten",
+    "skillId": "multiplication-principle",
+    "category": "math",
+    "description": "Only the members who take the first option are chosen: the choices of the others are forgotten.",
+    "signature": "C(10,4) for C(10,4)*2^6",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ شكون ياخذ الخيار الأوّل برك؟ والأخرين شنوّة يختارو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ الاختيار متاع الخيار الأوّل برك. الأخرين زادة عندهم خياراتهم: نضربو فيهم."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.fill_once",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "The others' choice is counted once for all of them together, not once for each.",
+    "signature": "C(10,4)*2 for C(10,4)*2^6",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب الخيارات متاع الأخرين مرّة وحدة للكل؟ كل واحد منهم يختار وحدو."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب الأخرين كأنّهم يختارو مع بعض مرّة وحدة. كل واحد منهم يختار وحدو: نضربو الخيارات متاع كل واحد."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.block_positions_forgotten",
+    "skillId": "multiplication-principle",
+    "category": "math",
+    "description": "The block's places are forgotten: only the order inside the block and the others are counted.",
+    "signature": "6!*4! for 5*6!*4!",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يخلّي الـ"
+        },
+        {
+          "fr": "bloc"
+        },
+        {
+          "ar": " في بلاصة وحدة؟ وين ينجّم يبدا؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ الترتيب داخل الـ"
+        },
+        {
+          "fr": "bloc"
+        },
+        {
+          "ar": " وبرّاه، أمّا ينسى البلايص اللي يبدا منها الـ"
+        },
+        {
+          "fr": "bloc"
+        },
+        {
+          "ar": ". نضربو زادة في عدد البلايص."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.others_forgotten",
+    "skillId": "multiplication-principle",
+    "category": "math",
+    "description": "The members outside the block are not placed.",
+    "signature": "5*6! for 5*6!*4!",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحطّ الـ"
+        },
+        {
+          "fr": "bloc"
+        },
+        {
+          "ar": "، والأعضاء الأخرين وين؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ما يحطّش الأعضاء اللي برّا الـ"
+        },
+        {
+          "fr": "bloc"
+        },
+        {
+          "ar": ". هوما زادة يتبدّلو على البلايص اللي بقاو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.positions_off_by_one",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "The places where the block can start are counted one too few (10 − 6 instead of 10 − 6 + 1).",
+    "signature": "4*6!*4! for 5*6!*4!",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ بلاصة أقل للـ"
+        },
+        {
+          "fr": "bloc"
+        },
+        {
+          "ar": "؟ جرّب البلاصة الأولى والبلاصة الأخرانية."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ البلايص متاع الـ"
+        },
+        {
+          "fr": "bloc"
+        },
+        {
+          "ar": " بواحد أقل. عدّ من البلاصة الأولى للبلاصة الأخرانية، الزوز داخلين."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.neither_for_both",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "The groups holding at least one of the named members are taken out, instead of those holding both.",
+    "signature": "C(10,4)-C(8,4) for C(10,4)-C(8,2)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينحّي المجموعات اللي ما فيهاش حتى واحد منهم؟ شنوّة اللي الشرط يمنعو بالضبط؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينحّي مجموعات موش هي اللي الشرط يمنعها. الشرط يمنع الزوز مع بعض برك: نطرحو المجموعات اللي فيها الزوز."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.missing_case",
+    "skillId": "listing-systematically",
+    "category": "math",
+    "description": "Counted by cases, one case is left out (the two « one of them » cases counted once).",
+    "signature": "70+56 for 70+56+56",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا نسى حالة؟ عدّ الحالات الكل وحدة بوحدة."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ناقص حالة. كي نعدّو بالحالات، كل حالة تتحسب: حتى واحد منهم، الأوّل برك، والثاني برك."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.named_not_removed",
+    "skillId": "combinations-count",
+    "category": "math",
+    "description": "The places left beside the named members are chosen among all the members, the named ones included.",
+    "signature": "C(10,2) for C(8,2)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يكمّل المجموعة من الأعضاء الكل، حتى اللي دخلو قبل؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يكمّل البلايص من الأعضاء الكل، حتى اللي دخلو قبل. نكمّلو من الأعضاء الأخرين برك."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.colour_split_ignored",
+    "skillId": "choices-and-product",
+    "category": "math",
+    "description": "The members are chosen without splitting them by group: C(10,2) for « 2 filles » instead of C(6,2) × C(4,2).",
+    "signature": "C(10,2) for C(6,2)*C(4,2)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يختار الأعضاء من غير ما يفرّق بين المجموعات؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يختار الأعضاء من غير ما يفرّق بين المجموعات. نختارو كل مجموعة من الأعضاء متاعها، ومن بعد نضربو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.all_instead_of_at_least",
+    "skillId": "au-moins-un",
+    "category": "math",
+    "description": "The draws made only of that group are counted for « au moins un ».",
+    "signature": "A(4,3) for 720-120",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ الحالات اللي الكل فيها من نفس النوع برك؟ السؤال أوسع."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ الحالة اللي الكل فيها من نفس النوع. "
+        },
+        {
+          "fr": "au moins un"
+        },
+        {
+          "ar": " تضمّ زادة الحالات اللي فيها واحد ولا أكثر."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

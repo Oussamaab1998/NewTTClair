@@ -34,6 +34,8 @@ const LETTER = /^[a-z]$/;
 const OPERATOR = /^[-+*=]$/;
 /** C(n, r) is drawn as the letter C with r above and n below (C_n^r). */
 const CHOOSE = 'C';
+/** The arrangements A(n, r), drawn like C(n, r) (A_n^r in the CNP books). */
+const ARRANGE = 'A';
 
 /** A spot to mark: a whole slot, or one node of it. */
 export type Mark = Pick<LineIssue, 'path' | 'index'>;
@@ -237,7 +239,7 @@ function NodeView({
           <Text
             style={[styles.sym, node.lock && styles.locked, { fontSize: size }]}
           >
-            {CHOOSE}
+            {node.f === 'A' ? ARRANGE : CHOOSE}
           </Text>
           <View style={styles.chooseArgs}>
             <Slot nodes={node.r} path={at('r')} depth={depth + 1} ctx={ctx} />
@@ -395,9 +397,18 @@ const LABEL: Record<string, string> = {
   '-': '−',
   div: '÷',
   choose: CHOOSE,
+  arrange: ARRANGE,
 };
 
-export type KeyId = Sym | 'frac' | 'div' | 'pow' | 'group' | 'choose' | 'close';
+export type KeyId =
+  | Sym
+  | 'frac'
+  | 'div'
+  | 'pow'
+  | 'group'
+  | 'choose'
+  | 'arrange'
+  | 'close';
 
 /** Default keys for A1-A3 lines; content can narrow them (contextual keys). */
 export const DEFAULT_KEYS: readonly KeyId[] = [

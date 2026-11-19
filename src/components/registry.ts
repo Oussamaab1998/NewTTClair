@@ -26,6 +26,7 @@ import { PART_WHOLE_REVEALS } from './probability2/partWhole';
 import { REPEATED_RUNS_REVEALS } from './probability2/runsModel';
 import {
   BinomialExplorerPropsSchema,
+  ChoiceProductAiPropsSchema,
   ChoiceProductPropsSchema,
   EventAreaModelPropsSchema,
   GroupBoxesPropsSchema,
@@ -84,6 +85,11 @@ interface Entry extends RegistryEntry<unknown> {
    * the hand-written rules there.
    */
   reveals?: readonly RevealRule[];
+  /**
+   * The props the AI is told about when they are narrower than `schema` (a
+   * spec of this form is still checked by `schema`). Missing: `schema`.
+   */
+  aiSchema?: z.ZodType;
   /**
    * false keeps the component out of the AI planner's menu and prompt
    * (docs/COMPONENTS_PROBABILITY_V2_DECISIONS.md, Q3). Missing means offered, so
@@ -160,6 +166,8 @@ export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
   }),
   ChoiceProduct: entry({
     schema: ChoiceProductPropsSchema,
+    // The AI reads the two-list form until the AI-selector round.
+    aiSchema: ChoiceProductAiPropsSchema,
     kind: 'visual',
     weight: 'light',
     teaches: ['choices-and-product', 'multiplication-principle'],

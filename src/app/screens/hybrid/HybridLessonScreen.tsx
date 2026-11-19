@@ -38,7 +38,7 @@ import {
   type ScrollViewInstance,
 } from 'react-native';
 
-import type { LoadedExercise } from '../../../content/loader';
+import { partContext, type LoadedExercise } from '../../../content/loader';
 import { appPaperQuestions } from '../../../content/paper';
 import type { Rich } from '../../../content/schema';
 import type { Mover, Templates } from '../../../hybrid/mover';
@@ -313,7 +313,8 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
       ? { id: nextQ.id, label: nextQ.label }
       : null;
   const step = s.frame ? s.ctx.frames.get(s.frame.frameId) : undefined;
-  const experiment = p.loaded.exercise.experiment;
+  // The question's own experiment (a bureau, a comité), else the exercise's.
+  const experiment = partContext(p.loaded.exercise, p.questionId).experiment;
   const labelOf = (id: string) => questionLabels[id] ?? id;
   // The line step the solo sheet writes for (its keys: C(n,k), x...).
   const soloKey = useMemo(() => {
@@ -404,6 +405,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
             givens={s.givens}
             levelOf={s.levelOf}
             lettersOf={s.lettersOf}
+            countingKeys={s.countingKeys}
             sheet={s.sheet}
             readback={s.readback}
             waiting={s.waiting}
@@ -486,6 +488,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                   figure={s.figure}
                   givens={s.givens}
                   lettersOf={s.lettersOf}
+                  countingKeys={s.countingKeys}
                   onReveal={reveal}
                   onLayout={onCardLayout}
                 />

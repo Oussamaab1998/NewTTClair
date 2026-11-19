@@ -77,9 +77,10 @@ export interface WorksheetProps {
   /**
    * Counting keys: `true` for formulas (n, k, ! and C(n, k)); `'numbers'` for
    * a count written with numbers only (! and C(n, k): a line with letters
-   * cannot be read there).
+   * cannot be read there); `'full'` for a dénombrement count with numbers
+   * only (!, C(n, k), A(n, k) and powers: `A(10,3)`, `3^10`, `5 × 6! × 4!`).
    */
-  counting?: boolean | 'numbers';
+  counting?: boolean | 'numbers' | 'full';
   /**
    * A step written with a letter: x (with e and powers: f(−x), a
    * derivative) or n (with powers and C(n, k): a formula in n).
@@ -108,6 +109,8 @@ const ROWS: readonly (readonly PadKey[])[] = [
 ];
 const COUNTING_ROW: readonly PadKey[] = ['n', 'k', '!', 'choose'];
 const NUMBER_COUNTING_ROW: readonly PadKey[] = ['!', 'choose'];
+/** A dénombrement count: factorials, C(n, k), A(n, k) and powers, numbers only. */
+const FULL_COUNTING_ROW: readonly PadKey[] = ['!', 'choose', 'arrange', 'pow'];
 const X_ROW: readonly PadKey[] = ['x', 'e', 'pow'];
 const N_ROW: readonly PadKey[] = ['n', 'pow', 'choose'];
 const TOOLS: readonly PadKey[] = ['back', 'left', 'right'];
@@ -129,6 +132,7 @@ const A11Y = {
   k: 'k',
   '!': 'factorial',
   choose: 'choose',
+  arrange: 'arrange',
   x: 'x',
   e: 'e',
   pow: 'power',
@@ -500,7 +504,7 @@ const Pad = memo(function PadImpl({
   disabled,
   testID,
 }: {
-  counting: boolean | 'numbers';
+  counting: boolean | 'numbers' | 'full';
   letters?: 'x' | 'n';
   onKey: (k: Key) => void;
   disabled: boolean;
@@ -512,6 +516,8 @@ const Pad = memo(function PadImpl({
       ? [...ROWS, X_ROW]
       : letters === 'n'
       ? [...ROWS, N_ROW]
+      : counting === 'full'
+      ? [...ROWS, FULL_COUNTING_ROW]
       : counting === 'numbers'
       ? [...ROWS, NUMBER_COUNTING_ROW]
       : counting
@@ -531,7 +537,7 @@ const Pad = memo(function PadImpl({
                 label={KEY_LABEL[k] ?? k}
                 a11y={name ? t(`worksheet.key.${name}`) : k}
                 tool={TOOLS.includes(k)}
-                emphasis={k === 'div' || k === 'choose'}
+                emphasis={k === 'div' || k === 'choose' || k === 'arrange'}
                 disabled={disabled}
                 testID={`${testID}-key-${k}`}
               />

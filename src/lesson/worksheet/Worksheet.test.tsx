@@ -227,6 +227,29 @@ describe('Worksheet', () => {
     expect(screen.queryByTestId('worksheet-key-k')).toBeNull();
   });
 
+  it("counting 'full': !, C(n, k), A(n, k) and powers, no letters; A writes A(10,3)", async () => {
+    const onSubmit = jest.fn();
+    await render(
+      <Worksheet
+        step={TOTAL}
+        prompt={null}
+        lines={[]}
+        tiles={[]}
+        scaffold={null}
+        onSubmit={onSubmit}
+        counting="full"
+      />,
+    );
+    for (const k of ['!', 'choose', 'arrange', 'pow']) {
+      expect(screen.getByTestId(`worksheet-key-${k}`)).toBeOnTheScreen();
+    }
+    expect(screen.queryByTestId('worksheet-key-n')).toBeNull();
+    expect(screen.queryByTestId('worksheet-key-k')).toBeNull();
+    await keys('arrange', '1', '0', 'right', '3', 'right', '=', '7', '2', '0');
+    await submit();
+    expect(onSubmit).toHaveBeenCalledWith('A(10,3)=720', expect.anything());
+  });
+
   it('readonly: the page only, no keys', async () => {
     const page = writeLine(emptyPage(), TOTAL, [{ k: 'sym', v: '7' }]).page;
     await render(

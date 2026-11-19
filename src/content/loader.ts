@@ -31,7 +31,7 @@ import { parseLatexSubset } from '../lesson/math/latexSubset';
 import { HIS_BLANK } from '../method/findings';
 import { warmupIssues } from '../warmup/warmup';
 import { expandMethodSteps } from '../method/expand';
-import { buildGraphFor, templateOf } from '../method/templates';
+import { buildGraphFor, templateOf, type GraphCtx } from '../method/templates';
 import { mutationLibrary } from '../method/library';
 import { validateCards } from '../method/cards';
 import { ballsOf } from '../method/repair';
@@ -108,7 +108,7 @@ export type TaskStep = Extract<Step, { kind: 'component' }>;
 export const isTaskStep = (s: Step): boolean =>
   s.kind === 'component' && componentKind(s.component) === 'task';
 
-const INTEGER_CALLS = new Set(['outcomeCount', 'count', 'choose']);
+const INTEGER_CALLS = new Set(['outcomeCount', 'count', 'choose', 'countExpr']);
 const SIGNED_CALLS = new Set(['product']);
 
 /** Keys of a typed step: explicit, else from the answer's engine call (never from the value). */
@@ -219,13 +219,44 @@ export const DEEP_DIVE_TEXT_BLOCKS_MAX = 2;
 /** ... with at most this many characters of text in total (untuned guess). */
 export const DEEP_DIVE_TEXT_CHARS_MAX = 240;
 
-/** The engine context of a variant: its own experiment, else the exercise's. */
+/** The exercise's experiment named `name` (absent name: the exercise's own `experiment`). */
+export function namedContext(
+  ex: Pick<Exercise, 'experiment' | 'experiments'>,
+  name: string | undefined,
+): CallContext {
+  const experiment =
+    (name !== undefined ? ex.experiments?.[name] : undefined) ?? ex.experiment;
+  return experiment ? { experiment } : {};
+}
+
+/**
+ * The engine context of a question (a part): the experiment it names, else
+ * the exercise's. Its values, typed answers, procedure rows, method graphs
+ * and components are all computed on it.
+ */
+export function partContext(
+  ex: Pick<Exercise, 'experiment' | 'experiments' | 'parts'>,
+  part: string | { experiment?: string | undefined },
+): CallContext {
+  const q = typeof part === 'string' ? ex.parts.find(p => p.id === part) : part;
+  return namedContext(ex, q?.experiment);
+}
+
+/**
+ * The engine context of a variant: its own experiment, else the one of the
+ * question it is for (its first step), else the exercise's.
+ */
 export function variantContext(
   ex: Exercise,
   variant: Exercise['variants'][number],
 ): CallContext {
-  const experiment = variant.experiment ?? ex.experiment;
-  return experiment ? { experiment } : {};
+  if (variant.experiment) {
+    return { experiment: variant.experiment };
+  }
+  const partId = variant.forSteps[0]?.split('/')[0];
+  return partId !== undefined
+    ? partContext(ex, partId)
+    : namedContext(ex, undefined);
 }
 
 function askedSteps(
@@ -233,10 +264,11 @@ function askedSteps(
 ): { key: string; step: AskedStep; ctx?: CallContext }[] {
   const out: { key: string; step: AskedStep; ctx?: CallContext }[] = [];
   for (const q of ex.parts) {
+    const ctx = partContext(ex, q);
     for (const g of q.groups) {
       for (const s of g.steps) {
         if (isAsked(s)) {
-          out.push({ key: stepKey.main(q.id, s.id), step: s });
+          out.push({ key: stepKey.main(q.id, s.id), step: s, ctx });
         }
       }
     }
@@ -332,28 +364,37 @@ export function linesSpecOf(step: LinesStep): LinesSpec {
   };
 }
 
+/** What a template builds on: the question's urn counts and its experiment. */
+export function graphBase(ctx: CallContext): Omit<GraphCtx, 'inputs'> {
+  const urn = urnOf(ctx);
+  return {
+    ...(urn && { urn }),
+    ...(ctx.experiment && { experiment: ctx.experiment }),
+  };
+}
+
 /** Cross-question inputs: the value of a node of an earlier method block (the student's sheet). */
 function resolveInputs(
   ex: Exercise,
   inputs: Record<string, { from: string; node: string }> | undefined,
-  ctx: CallContext,
   errors: string[],
   where: string,
 ): Record<string, Fraction> {
   const out: Record<string, Fraction> = {};
   for (const [name, spec] of Object.entries(inputs ?? {})) {
     const [partId, methodId] = spec.from.split('/');
-    const frame = ex.parts
-      .find(p => p.id === partId)
-      ?.groups.flatMap(g => g.steps)
+    const part = ex.parts.find(p => p.id === partId);
+    const frame = part?.groups
+      .flatMap(g => g.steps)
       .find(st => st.kind === 'mframe' && st.methodId === methodId && st.graph);
-    if (!frame || frame.kind !== 'mframe' || !frame.graph) {
+    if (!part || !frame || frame.kind !== 'mframe' || !frame.graph) {
       errors.push(`${where}: input ${name}: no method block ${spec.from}`);
       continue;
     }
     try {
+      // Built on ITS question's experiment (a comité's total for a comité question).
       const g = buildGraphFor(frame.graph, {
-        ...(urnOf(ctx) && { urn: urnOf(ctx)! }),
+        ...graphBase(partContext(ex, part)),
         inputs: {},
       });
       const node = g.nodes.find(n => n.id === spec.node);
@@ -395,19 +436,17 @@ function resolveMethodFrame(
   }
 
   const graphCtx = (
-    graph: { template: string },
     inputs?: Record<string, { from: string; node: string }>,
-  ) => ({
-    ...(urnOf(ctx) && { urn: urnOf(ctx)! }),
-    inputs: resolveInputs(ex, inputs, ctx, errors, where),
-    ...(graph ? {} : {}),
+  ): GraphCtx => ({
+    ...graphBase(ctx),
+    inputs: resolveInputs(ex, inputs, errors, where),
   });
   if (f.type === 'repair') {
     const stages: ResolvedStage[] = [];
     for (const st of f.stages) {
       if (st.type === 'line') {
         try {
-          const graph = buildGraphFor(st.graph, graphCtx(st.graph));
+          const graph = buildGraphFor(st.graph, graphCtx());
           stages.push({ graph, table: mutationsFor(graph) });
         } catch (e) {
           errors.push(`${where}: repair line: ${(e as Error).message}`);
@@ -428,7 +467,7 @@ function resolveMethodFrame(
           let graph: Graph | undefined;
           if (st.graph) {
             try {
-              graph = buildGraphFor(st.graph, graphCtx(st.graph));
+              graph = buildGraphFor(st.graph, graphCtx());
             } catch (e) {
               errors.push(
                 `${where}: repair cards graph: ${(e as Error).message}`,
@@ -458,17 +497,22 @@ function resolveMethodFrame(
   }
   let graph: Graph;
   try {
-    graph = buildGraphFor(own, graphCtx(own, step.inputs));
+    graph = buildGraphFor(own, graphCtx(step.inputs));
   } catch (e) {
     errors.push(`${where}: graph: ${(e as Error).message}`);
     return null;
+  }
+  for (const id of Object.keys(own.names ?? {})) {
+    if (!graph.nodes.some(n => n.id === id)) {
+      errors.push(`${where}: graph names: ${own.template} has no node ${id}`);
+    }
   }
   const extra: ExtraCandidate[] = [];
   if (f.type === 'lines') {
     const call = templateOf(own.template)?.call?.(
       f.key,
       own.args,
-      graphCtx(own, step.inputs),
+      graphCtx(step.inputs),
     );
     for (const row of f.procedures ?? []) {
       if (!call) {
@@ -894,19 +938,23 @@ function checkComponents(
   misconceptionIds: ReadonlySet<string>,
   errors: string[],
 ) {
-  const check = (spec: ComponentSpec, where: string) => {
-    checkLawCharts(spec, where, errors);
-    const r = resolveSpec(spec, ctx.experiment);
-    if (!r.ok) {
-      errors.push(`${where}: ${spec.component} ${r.reason} (${r.detail})`);
-    }
-    return r.ok ? componentKind(spec) : undefined;
-  };
+  const checkOn =
+    (experiment: CallContext['experiment']) =>
+    (spec: ComponentSpec, where: string) => {
+      checkLawCharts(spec, where, errors);
+      const r = resolveSpec(spec, experiment);
+      if (!r.ok) {
+        errors.push(`${where}: ${spec.component} ${r.reason} (${r.detail})`);
+      }
+      return r.ok ? componentKind(spec) : undefined;
+    };
   // The figure printed beside the statement, and a similar question's own.
   if (ex.figure) {
-    check(ex.figure.spec, 'figure');
+    checkOn(ctx.experiment)(ex.figure.spec, 'figure');
   }
   for (const q of ex.parts) {
+    // A question's components are drawn on its own experiment.
+    const check = checkOn(partContext(ex, q).experiment);
     const steps = q.groups.flatMap(g => g.steps);
     for (const s of steps) {
       if (s.kind === 'mframe' && s.frame.type === 'similar') {
@@ -1176,7 +1224,11 @@ export function loadExercise(
   // 1. Named values.
   const values = new Map<string, Fraction>();
   for (const [id, call] of Object.entries(first.data.values ?? {})) {
-    const r = runEngineCall(call, ctx);
+    // A value names the experiment it is about (a bureau, a comité), else the exercise's.
+    const r = runEngineCall(
+      { fn: call.fn, args: call.args },
+      namedContext(first.data, call.experiment),
+    );
     if (r.ok) {
       values.set(id, r.value);
     } else {

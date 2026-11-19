@@ -10,6 +10,8 @@ import ex4 from '../content/exercises/bac2022c-ex4.json';
 import ex4Misconceptions from '../content/exercises/bac2022c-ex4.misconceptions.json';
 import exTree from '../content/exercises/bac2022p-sc-ex2.json';
 import exTreeMisconceptions from '../content/exercises/bac2022p-sc-ex2.misconceptions.json';
+import ex3sSeDenombrementEx2 from '../content/exercises/3s-se-denombrement-ex2.json';
+import ex3sSeDenombrementEx2Misconceptions from '../content/exercises/3s-se-denombrement-ex2.misconceptions.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import { loadExercise, type LoadResult } from '../content/loader';
 import { checkWalkthroughs } from '../lesson/walkthroughCheck';
@@ -52,6 +54,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   entry(ex4, ex4Misconceptions),
   // Session principale, Sciences expérimentales: the probability tree.
   entry(exTree, exTreeMisconceptions),
+  entry(ex3sSeDenombrementEx2, ex3sSeDenombrementEx2Misconceptions),
   // new-exercise: entries
 ];
 

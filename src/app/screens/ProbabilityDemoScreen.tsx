@@ -17,6 +17,7 @@ import type { Experiment } from '../../engine/calls';
 import { probe } from '../../perf/probe';
 import { theme } from '../../theme';
 import type * as DevOnly from '../dev';
+import { CHOICE_STAGES_CASES } from './choiceProductDemo';
 
 // Demo-only sample data (Exercise 2 urn); specs list only the props they change.
 const EXPERIMENT: Experiment = {
@@ -918,6 +919,9 @@ const CASES: DemoCase[] = [
     },
     replay: { snapshot: { selected: 'a.f', tapped: ['a.f'], explored: null } },
   },
+  // ChoiceProduct with more stages (docs/exercises/3S-SE-DENOMBREMENT-EX2.md),
+  // appended so every case above keeps its index.
+  ...CHOICE_STAGES_CASES,
 ];
 
 /**

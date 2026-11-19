@@ -196,6 +196,44 @@ export function rawFor(g: Graph, node: GraphNode): Raw[] {
   return out;
 }
 
+/**
+ * The coincidence guard of a template's slips (the counting templates and
+ * the count questions of the urn templates): a slip whose value is a RIGHT
+ * value of its own card can never be told apart from it (the board credits
+ * the right node first), so it is not kept; neither is a second slip id
+ * with the value of an earlier one at the same node (it would only make the
+ * line ambiguous). A slip whose value is right on ANOTHER card of the
+ * question is kept: on its own card it is the slip, on that other card the
+ * right value wins (`matchLine`, step (a)).
+ */
+export function distinctSlips(
+  nodes: readonly GraphNode[],
+  mutate: (node: GraphNode) => RawMutation[],
+): (node: GraphNode) => RawMutation[] {
+  return node => {
+    const rights = nodes
+      .filter(x => x.planCard === node.planCard && !x.expr)
+      .map(x => x.value);
+    const kept: { id: string; value: Fraction }[] = [];
+    return mutate(node).filter(r => {
+      const ast = parseAst(r.expr);
+      const value = ast ? evaluateExact(ast) : null;
+      if (value === null) {
+        // mutationsFor reports it (not a number).
+        return true;
+      }
+      if (rights.some(x => sameRat(x, value))) {
+        return false;
+      }
+      if (kept.some(k => k.id !== r.id && sameRat(k.value, value))) {
+        return false;
+      }
+      kept.push({ id: r.id, value });
+      return true;
+    });
+  };
+}
+
 export function mutationsFor(g: Graph): MutationTable {
   const kept: Candidate[] = [];
   const dropped: Dropped[] = [];

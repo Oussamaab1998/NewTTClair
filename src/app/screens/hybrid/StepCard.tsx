@@ -342,6 +342,8 @@ export interface StepCardProps {
   givens?: readonly string[];
   /** The letter a plan card's lines are written with (x, n), or null. */
   lettersOf?: (cardKey: string | null) => 'x' | 'n' | null;
+  /** The question asks a count: every line step gets the dénombrement keys (!, C, A, powers). */
+  countingKeys?: boolean;
   /**
    * Bring something that just appeared into view: `at` gives its top,
    * relative to the card, once it is laid out (undefined: not measured).
@@ -668,9 +670,7 @@ export function StepCard(p: StepCardProps) {
               />
             )}
             <Text
-              style={
-                ladder && level >= 3 ? styles.linkText : styles.chipText
-              }
+              style={ladder && level >= 3 ? styles.linkText : styles.chipText}
             >
               {dontKnowLabel}
             </Text>
@@ -724,6 +724,7 @@ function FrameInput(p: InputProps) {
     busy: p.lineBusy,
     ...(p.givens && { givens: p.givens }),
     letters: p.lettersOf?.(key) ?? null,
+    ...(p.countingKeys && { countingKeys: true }),
   });
   // The inputs that are not the worksheet are dimmed as one (the worksheet dims its own controls).
   const dim = p.waiting && styles.off;

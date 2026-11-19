@@ -93,6 +93,15 @@ export const EngineCallSchema = z.strictObject({
   args: z.record(z.string(), z.json()),
 });
 
+/**
+ * A named value (`values`): an engine call, computed with the exercise's
+ * `experiment`, or with the named one of `experiments` (a question that has
+ * its own random experiment: a bureau, a comité).
+ */
+export const ValueCallSchema = EngineCallSchema.extend({
+  experiment: Id.optional(),
+});
+
 export const AnswerSpecSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('fraction'), compute: EngineCallSchema }),
   z.strictObject({
@@ -428,6 +437,12 @@ export const ReadTargetSchema = z.strictObject({
 export const MethodGraphSchema = z.strictObject({
   template: Id,
   args: JsonRecord.default({}),
+  /**
+   * What a node counts, in the exercise's words, by node id (« الـbureaux
+   * اللي ما فيهمش حتى ولد »): the « سطر مليح » note names his line with it.
+   * The loader checks every id is a node of the graph.
+   */
+  names: z.record(Id, RichSchema).optional(),
 });
 export type MethodGraph = z.infer<typeof MethodGraphSchema>;
 
@@ -842,6 +857,12 @@ export const QuestionSchema = z.strictObject({
   expected: Id,
   uses: z.array(Id),
   methodId: Id.optional(),
+  /**
+   * The name of one of the exercise's `experiments`: everything this
+   * question computes (typed answers, procedure rows, method graphs, its
+   * components) uses it instead of the exercise's `experiment`.
+   */
+  experiment: Id.optional(),
   groups: z.array(StepGroupSchema).min(1),
   probe: z
     .strictObject({ prompt: RichSchema, answer: AnswerSpecSchema })
@@ -1194,13 +1215,38 @@ export const ExerciseSchema = z
     deepDives: z.array(DeepDiveSchema),
     /** Alternatives, transfer variants, simpler twins, prerequisites (rules planner menu). */
     variants: z.array(VariantSchema).default([]),
-    /** The random experiment shared by the exercise's engine calls. */
+    /** The random experiment shared by the exercise's engine calls (the default of every question). */
     experiment: ExperimentSchema.optional(),
+    /**
+     * Named experiments of questions that have their own (a bureau drawn in
+     * order, a comité drawn at once): a question names one in `experiment`,
+     * a value in its own `experiment`. Variants and deep dives keep theirs.
+     */
+    experiments: z.record(Id, ExperimentSchema).optional(),
     /** Named engine computations; math and writeup strings cite them as `\val{id}`. */
-    values: z.record(Id, EngineCallSchema).optional(),
+    values: z.record(Id, ValueCallSchema).optional(),
     reviewed: z.boolean(),
   })
   .superRefine((ex, ctx) => {
+    const named = new Set(Object.keys(ex.experiments ?? {}));
+    ex.parts.forEach((q, qi) => {
+      if (q.experiment !== undefined && !named.has(q.experiment)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['parts', qi, 'experiment'],
+          message: `unknown experiment ${q.experiment}`,
+        });
+      }
+    });
+    for (const [id, v] of Object.entries(ex.values ?? {})) {
+      if (v.experiment !== undefined && !named.has(v.experiment)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['values', id, 'experiment'],
+          message: `unknown experiment ${v.experiment}`,
+        });
+      }
+    }
     const resultIds = new Set(ex.results.map(r => r.id));
     const deepDiveIds = new Set(ex.deepDives.map(d => d.id));
     const blockIds: string[] = [];

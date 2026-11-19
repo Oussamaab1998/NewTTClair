@@ -6,6 +6,8 @@
 import { z } from 'zod';
 
 import { FN_IDS, evalFn, limitProbe, toRational } from './analysis';
+import { MAX_ENUMERATION, outcomeCountOf } from './combinatorics';
+import { parseCountingAnswer } from './expression/counting';
 import {
   BallSchema,
   DrawSchema,
@@ -56,8 +58,18 @@ function outcomes(ctx: CallContext): Outcome[] {
     throw new EngineError('this call needs an exercise experiment');
   }
   const { urn, draw, k } = ctx.experiment;
+  // 3^10 votes or 10! seatings are counted by formula (countExpr), never listed.
+  const size = outcomeCountOf(draw, urn.length, k);
+  if (size > MAX_ENUMERATION) {
+    throw new EngineError(
+      `${size} outcomes: too many to list (cap ${MAX_ENUMERATION}); use countExpr`,
+    );
+  }
   return enumerateOutcomes(urn, draw, k);
 }
+
+/** A counting expression is at most this long (the lines editor's limit). */
+const COUNT_EXPR_MAX = 200;
 
 const EventArgs = z.strictObject({
   event: EventSpecSchema,
@@ -175,6 +187,29 @@ export const ENGINE_CALLS = {
           ...(a.nMin !== undefined && { nMin: a.nMin }),
         }),
       ),
+  }),
+  /**
+   * The exact value of a counting expression: C(a,b), A(a,b), n!, ^, + − ×
+   * and brackets ("C(10,4) - C(8,2)", "5*6!*4!", "3^10"), read by the
+   * Worksheet's own parser (`parseCountingAnswer`), so a formula value needs
+   * no factor typed by hand. A count is a whole number ≥ 0: anything else,
+   * an unreadable expression or an argument past the exact limits is refused.
+   */
+  countExpr: def({
+    args: z.strictObject({ expr: z.string().min(1).max(COUNT_EXPR_MAX) }),
+    run: a => {
+      const r = parseCountingAnswer(a.expr);
+      if (!r.ok) {
+        throw new EngineError(`cannot count "${a.expr}" (${r.reason})`);
+      }
+      const [num, den] = r.value;
+      if (den !== 1 || num < 0) {
+        throw new EngineError(
+          `"${a.expr}" is ${num}/${den}, not a whole count`,
+        );
+      }
+      return r.value;
+    },
   }),
   /** Product of integers (numeric twins: 0 × 2). */
   product: def({

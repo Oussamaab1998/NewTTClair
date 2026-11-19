@@ -10,6 +10,7 @@ import type {
   ComponentEvent,
   ComponentHandle,
   ComponentSpec,
+  JsonObject,
 } from '../contract';
 import { isGate, opensGate } from '../registry';
 import { countInteractive, MAX_INTERACTIVE } from './countInteractive';
@@ -341,5 +342,277 @@ describe('ChoiceProduct', () => {
   it('spoken labels for the chips name their items', async () => {
     await host(choiceSpec());
     expect(screen.getByTestId('choice-option-1-0').props.accessibilityLabel).toMatch(/^الخيار:/);
+  });
+});
+
+describe('ChoiceProduct with more stages (3S-SE-DENOMBREMENT-EX2)', () => {
+  const CLUB = { groups: [{ label: 'F', count: 6 }, { label: 'G', count: 4 }] };
+  const all = { from: 'all' };
+  const spec = (props: JsonObject): ComponentSpec => ({ component: 'ChoiceProduct', props });
+  const twin = spec({ pool: { groups: [{ label: 'M', count: 4 }] }, stages: [all, all] });
+  const bureau = spec({ pool: CLUB, stages: [{ from: 'F' }, { from: 'G' }, all] });
+  const vote = spec({
+    pool: { groups: [{ label: 'L', count: 3 }], repeat: true },
+    stages: Array.from({ length: 10 }, (_, i) => ({ tag: `m${i + 1}`, from: 'all' })),
+  });
+  const seating = spec({ pool: CLUB, stages: Array.from({ length: 10 }, () => all) });
+  const photo = spec({ pool: CLUB, stages: [{ block: 'F' }] });
+  const counts = () => screen.getAllByTestId(/^choice-count-\d+$/).map(n => Number(n.props.children));
+
+  it('dn2q1a twin: one header per stage with its count (4, 3); the stage opens on a tap and logs stage_opened', async () => {
+    const { events, errors } = await host(twin);
+    expect(errors).toEqual([]);
+    expect(counts()).toEqual([4, 3]);
+    expect(screen.queryByTestId(/^choice-option-/)).toBeNull(); // no chip before a tap
+    expect(screen.getByText('اضغط على مرحلة باش تشوف الخيارات متاعها.')).toBeOnTheScreen();
+    expect(screen.queryByTestId('choice-matrix')).toBeNull(); // no grid past two lists
+    // without repetition the second stage waits for the first
+    expect(screen.getByTestId('choice-stage-1').props.accessibilityState).toMatchObject({ disabled: true });
+    await fireEvent.press(screen.getByTestId('choice-stage-1'));
+    expect(events).toEqual([]);
+    await fireEvent.press(screen.getByTestId('choice-stage-0'));
+    expect(names(events)).toEqual(['stage_opened']);
+    expect(events[0]!.payload).toEqual({ stage: 0, count: 4 });
+    expect(screen.getAllByTestId(/^choice-option-0-\d+$/)).toHaveLength(4);
+  });
+
+  it('picking the president takes him out of the secretary stage: 3 chips and one hollow, then the gate and the total', async () => {
+    const { events } = await host(twin);
+    await fireEvent.press(screen.getByTestId('choice-stage-0'));
+    await fireEvent.press(screen.getByTestId('choice-option-0-2'));
+    expect(byName(events, 'option_picked')[0]!.payload).toEqual({ stage: 0, option: 2, items: ['M3'] });
+    // the next stage opened by itself, M3 hollow
+    expect(screen.getAllByTestId(/^choice-option-1-\d+$/)).toHaveLength(3);
+    expect(screen.getByTestId('choice-taken-1-2')).toHaveTextContent('○ M3');
+    expect(screen.queryByTestId('choice-calc')).toBeNull();
+    await fireEvent.press(screen.getByTestId('choice-option-1-0'));
+    expect(names(events)).toEqual(['stage_opened', 'option_picked', 'option_picked', 'explored', 'finding']);
+    expect(ExploredPayloadSchema.parse(byName(events, 'explored')[0]!.payload)).toEqual({ why: 'all_stages', how: 'done' });
+    expect(FindingPayloadSchema.parse(byName(events, 'finding')[0]!.payload)).toMatchObject({
+      findingId: 'choiceproduct.and',
+      numbers: { stage1: '4', stage2: '3', total: '12' },
+      route: ['open:1', 'pick:1:2', 'pick:2:0'],
+      how: 'found',
+      calc: ['4 \\times 3 = 12'],
+    });
+    expect(screen.getByTestId('choice-calc')).toBeOnTheScreen();
+    expect(screen.getByTestId('choice-factors')).toHaveTextContent('4 × 3');
+  });
+
+  it('dn2q1b: a girl (6), a boy (4), then the 8 left; the glance marks the other group and what was taken', async () => {
+    await host(bureau);
+    expect(counts()).toEqual([6, 4, 8]);
+    expect(screen.getByTestId('choice-stage-0')).toHaveTextContent(/F ●{6} +G ·{4}/);
+    await fireEvent.press(screen.getByTestId('choice-stage-0'));
+    expect(screen.getAllByTestId(/^choice-option-0-\d+$/).map(n => n.props.testID)).toEqual(
+      ['0', '1', '2', '3', '4', '5'].map(i => `choice-option-0-${i}`),
+    );
+    await fireEvent.press(screen.getByTestId('choice-option-0-1')); // F2
+    await fireEvent.press(screen.getByTestId('choice-option-1-7')); // G2
+    // the treasurer: 8 chips, F2 and G2 hollow
+    expect(screen.getAllByTestId(/^choice-option-2-\d+$/)).toHaveLength(8);
+    expect(screen.getAllByTestId(/^choice-taken-2-\d+$/).map(n => n.props.testID)).toEqual(['choice-taken-2-1', 'choice-taken-2-7']);
+    expect(screen.getByTestId('choice-stage-2')).toHaveTextContent(/F ●○●{4} +G ●○●●/);
+  });
+
+  it('picking an earlier stage again clears the later ones (they may have taken that item)', async () => {
+    const { events } = await host(bureau);
+    await fireEvent.press(screen.getByTestId('choice-stage-0'));
+    await fireEvent.press(screen.getByTestId('choice-option-0-0'));
+    await fireEvent.press(screen.getByTestId('choice-option-1-6'));
+    await fireEvent.press(screen.getByTestId('choice-stage-0'));
+    await fireEvent.press(screen.getByTestId('choice-option-0-3'));
+    expect(screen.getByTestId('choice-stage-2').props.accessibilityState).toMatchObject({ disabled: true });
+    expect(byName(events, 'explored')).toHaveLength(0);
+  });
+
+  it('dn2q3a: a strip of 10 cells (m1 ... m10, 3 each); three picks open the gate and write 3^10 = 59049', async () => {
+    const { events } = await host(vote);
+    expect(screen.getByTestId('choice-strip')).toBeOnTheScreen();
+    expect(counts()).toEqual(Array(10).fill(3));
+    expect(screen.getByTestId('choice-stage-9')).toHaveTextContent(/m10/);
+    // with repetition any stage opens first
+    await fireEvent.press(screen.getByTestId('choice-stage-4'));
+    expect(screen.getAllByTestId(/^choice-option-4-\d+$/)).toHaveLength(3);
+    await fireEvent.press(screen.getByTestId('choice-option-4-1'));
+    expect(screen.getByTestId('choice-open-5')).toBeOnTheScreen(); // the next stage opened by itself
+    await fireEvent.press(screen.getByTestId('choice-option-5-1')); // the same book again
+    expect(screen.queryByTestId(/^choice-taken-/)).toBeNull();
+    await fireEvent.press(screen.getByTestId('choice-option-6-2'));
+    expect(ExploredPayloadSchema.parse(byName(events, 'explored')[0]!.payload)).toEqual({ why: 'three_stages', how: 'done' });
+    const f = FindingPayloadSchema.parse(byName(events, 'finding')[0]!.payload);
+    expect(f.numbers).toEqual({ ...Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`stage${i + 1}`, '3'])), total: '59049' });
+    expect(f.calc).toEqual(['3 \\times 3 \\times \\ldots \\times 3 = 3^{10} = 59049']);
+    expect(screen.getByTestId('choice-factors')).toHaveTextContent('3 × 3 × … × 3');
+  });
+
+  it('the strip in OR: the sum written short, 3 + 3 + ... + 3, never a 10-slice bar', async () => {
+    const { events } = await host(vote);
+    await fireEvent.press(screen.getByTestId('choice-mode-or'));
+    expect(byName(events, 'mode_switched')[0]!.payload).toEqual({ mode: 'or' });
+    expect(screen.queryAllByTestId(/^slice-/)).toHaveLength(0);
+    expect(screen.getByTestId('choice-factors')).toHaveTextContent('3 + 3 + … + 3');
+  });
+
+  it('dn2q4a: 10 chairs, 10 9 ... 1, picked in order; the escape fills every chair and writes 10!', async () => {
+    const { events } = await host(seating);
+    expect(counts()).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    expect(screen.getByTestId('choice-stage-3').props.accessibilityState).toMatchObject({ disabled: true });
+    await fireEvent.press(screen.getByTestId('choice-reveal'));
+    expect(names(events)).toEqual(['explored', 'finding']);
+    expect(events[1]!.payload).toMatchObject({
+      findingId: 'choiceproduct.and',
+      how: 'skipped',
+      correct: null,
+      calc: ['10 \\times 9 \\times \\ldots \\times 1 = 10! = 3628800'],
+    });
+    // every chair holds a different member
+    const picked = screen.getAllByTestId(/^choice-stage-\d+$/).map(n => within(n).getByText(/^[FG]\d+$/).props.children);
+    expect(new Set(picked).size).toBe(10);
+  });
+
+  it('dn2q4b: the block of 6 girls slides over 10 chairs; at its 5th place the gate opens with 5 x 6! x 4!', async () => {
+    const { events, errors } = await host(photo);
+    expect(errors).toEqual([]);
+    expect(screen.getByTestId('choice-block-at-0')).toBeOnTheScreen();
+    expect(screen.getByText('زلّق البلوك حتى للآخر باش تعدّ البلايص متاعو.')).toBeOnTheScreen();
+    expect(screen.queryByTestId('choice-mode-or')).toBeNull(); // a block has no OR
+    expect(screen.queryByTestId('choice-block-factors')).toBeNull();
+    expect(screen.getByTestId('choice-block-prev').props.accessibilityState).toMatchObject({ disabled: true });
+    for (let i = 0; i < 4; i++) {
+      await fireEvent.press(screen.getByTestId('choice-block-next'));
+    }
+    expect(screen.getByTestId('choice-block-at-4')).toBeOnTheScreen();
+    expect(screen.getByTestId('choice-block-next').props.accessibilityState).toMatchObject({ disabled: true });
+    expect(byName(events, 'block_moved').map(e => e.payload)).toEqual([
+      { start: 1, visited: 2 },
+      { start: 2, visited: 3 },
+      { start: 3, visited: 4 },
+      { start: 4, visited: 5 },
+    ]);
+    expect(ExploredPayloadSchema.parse(byName(events, 'explored')[0]!.payload)).toEqual({ why: 'all_places', how: 'done' });
+    expect(FindingPayloadSchema.parse(byName(events, 'finding')[0]!.payload)).toMatchObject({
+      findingId: 'choiceproduct.block',
+      numbers: { places: '5', inside: '720', others: '24', total: '86400' },
+      route: ['block:1', 'block:2', 'block:3', 'block:4'],
+      calc: ['6! = 720', '4! = 24', '5 \\times 720 \\times 24 = 86400'],
+    });
+    expect(screen.getByTestId('choice-block-factors')).toHaveTextContent(/5.*6!.*4!/);
+    expect(screen.getAllByTestId(/^choice-visited-\d$/, { includeHiddenElements: true })).toHaveLength(5);
+    // the seats: the 4 boys' letters fill the places left of and after the block
+    expect(screen.getByTestId('choice-seats').props.accessibilityLabel).toBe('البلوك من البلاصة 5 للبلاصة 10');
+  });
+
+  it('readonly and replay draw a recorded state and emit nothing', async () => {
+    const recorded: [ComponentSpec, JsonObject][] = [
+      [bureau, { picks: [0, 6, 1], mode: 'and', explored: 'done', open: null }],
+      [vote, { picks: [0, 2, 1, null, null, null, null, null, null, null], mode: 'and', explored: 'done', open: 3 }],
+      [photo, { picks: [null], mode: 'and', explored: 'done', start: 4, visited: [0, 1, 2, 3, 4] }],
+    ];
+    for (const [s, snapshot] of recorded) {
+      const events: ComponentEvent[] = [];
+      const errors: unknown[] = [];
+      const view = await render(
+        <ComponentHost
+          spec={s}
+          defaultInstanceId="c1"
+          mode="replay"
+          onEvent={e => events.push(e)}
+          onError={(...a) => errors.push(a)}
+          snapshot={snapshot}
+        />,
+      );
+      expect(errors).toEqual([]);
+      expect(screen.getByTestId('choice-calc')).toBeOnTheScreen();
+      expect(screen.queryByTestId('choice-reveal')).toBeNull();
+      for (const b of screen.queryAllByTestId(/^choice-(stage|option|block-next|block-prev)/)) {
+        await fireEvent.press(b);
+      }
+      expect(events).toEqual([]);
+      await view.unmount();
+    }
+  });
+
+  it('a snapshot recorded for other props is ignored, not drawn wrong', async () => {
+    await render(
+      <ComponentHost
+        spec={bureau}
+        defaultInstanceId="c1"
+        mode="replay"
+        onEvent={() => undefined}
+        onError={() => undefined}
+        snapshot={{ picks: [7, 6, 1], mode: 'and', explored: 'done', open: null }}
+      />,
+    );
+    expect(screen.queryByTestId('choice-calc')).toBeNull();
+  });
+
+  it('snapshot round trip: strip and block', async () => {
+    const strip = await host(vote);
+    await fireEvent.press(screen.getByTestId('choice-stage-0'));
+    await fireEvent.press(screen.getByTestId('choice-option-0-2'));
+    expect(strip.ref.current?.getStateSnapshot()).toEqual({
+      picks: [2, null, null, null, null, null, null, null, null, null],
+      mode: 'and',
+      explored: null,
+      open: 1,
+    });
+    await screen.unmount();
+    const block = await host(photo);
+    await fireEvent.press(screen.getByTestId('choice-block-next'));
+    expect(block.ref.current?.getStateSnapshot()).toEqual({
+      picks: [null],
+      mode: 'and',
+      explored: null,
+      start: 1,
+      visited: [0, 1],
+    });
+  });
+
+  it('worst cases stay under 60 interactive elements: 10 stages with 10 chips open; 4 list stages of 15 options', async () => {
+    await host(seating);
+    await fireEvent.press(screen.getByTestId('choice-stage-0'));
+    expect(countInteractive(screen.toJSON())).toBeLessThanOrEqual(MAX_INTERACTIVE);
+    await screen.unmount();
+    const pairs = (p: string) => ({ labels: [1, 2, 3, 4, 5, 6].map(i => `${p}${i}`), size: 2 });
+    await host(spec({ stages: [pairs('a'), pairs('b'), pairs('c'), pairs('d')] }));
+    await fireEvent.press(screen.getByTestId('choice-stage-3'));
+    expect(screen.getAllByTestId(/^choice-option-3-\d+$/)).toHaveLength(15);
+    expect(countInteractive(screen.toJSON())).toBeLessThanOrEqual(MAX_INTERACTIVE);
+  });
+
+  it('three list stages: headers, any order, the product of the three (no grid)', async () => {
+    const { events } = await host(
+      spec({
+        stages: [
+          { labels: ['soup', 'salad', 'egg'], size: 1 },
+          { labels: ['fish', 'beef', 'rice', 'pie'], size: 1 },
+          { labels: ['tea', 'cake'], size: 1 },
+        ],
+      }),
+    );
+    expect(counts()).toEqual([3, 4, 2]);
+    expect(screen.getByText('المرحلة الثالثة')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('choice-stage-2'));
+    await fireEvent.press(screen.getByTestId('choice-option-2-1'));
+    await fireEvent.press(screen.getByTestId('choice-stage-0'));
+    await fireEvent.press(screen.getByTestId('choice-option-0-0'));
+    await fireEvent.press(screen.getByTestId('choice-option-1-3'));
+    expect(byName(events, 'finding')[0]!.payload).toMatchObject({
+      numbers: { stage1: '3', stage2: '4', stage3: '2', total: '24' },
+      calc: ['3 \\times 4 \\times 2 = 24'],
+    });
+  });
+
+  it.each([
+    ['a block in OR', { pool: CLUB, stages: [{ block: 'F' }], mode: 'or' }],
+    ['a girl after an "any" stage', { pool: CLUB, stages: [all, { from: 'F' }] }],
+    ['3 voters of 3 books (members and books cannot be told apart)', {
+      pool: { groups: [{ label: 'L', count: 3 }], repeat: true },
+      stages: [all, all, all],
+    }],
+  ])('invalid props (%s) give the fallback', async (_label, props) => {
+    const { errors } = await host(spec(props));
+    expect(errors).toHaveLength(1);
   });
 });

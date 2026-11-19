@@ -415,4 +415,243 @@ export const TUTOR_NOTES: Readonly<
       components: [],
     },
   },
+  /**
+   * The reading club (3ème Sc. exp., dénombrement; docs/exercises/3S-SE-DENOMBREMENT-EX2.md):
+   * 10 members, 6 girls (Rim one of them), 4 boys (Omar one of them). Four
+   * situations, each its own experiment: a bureau (3 roles, in order), a
+   * comité (4 members, no roles), a vote (each of the 10 members picks one of
+   * 3 books, repetition allowed), a photo (10 numbered chairs). Counting only:
+   * no probability is asked. Hybrid lesson only; no result is written here,
+   * the engine computes every value. The keypad does not give A(n,k), C, !
+   * and ^ on these cards yet: accept the line however he types it.
+   */
+  '3s-se-denombrement-ex2': {
+    dn2q1a: {
+      hybridOnly: true,
+      route: [
+        'A bureau is an ORDERED choice: three different roles, one member each. The read word is « différents » (a member holds one role only).',
+        'Kind (card kind, a pick): order matters, a member cannot hold two roles. Stages (card stages, a pick, then a small twin picture: 4 members, 2 roles): 10 choices, then one fewer, then one fewer.',
+        'Product (card product): A(10,3) = 10 × 9 × 8. Confusions: 10^3 (a member in two roles), C(10,3) (the roles ignored), adding the stages.',
+        'Never first: that the choices shrink by one, or the product.',
+      ],
+      notationAfter: null,
+      skills: [
+        'ordering-vs-choosing',
+        'counting-principle',
+        'multiplication-principle',
+      ],
+      prerequisites: ['listing-systematically'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'the twin after the stages pick: 4 members, président then secrétaire, he picks one per stage and sees the shrinking stage.',
+        },
+      ],
+    },
+    dn2q1b: {
+      hybridOnly: true,
+      route: [
+        'Constrained roles first (card kind, a pick): the président is a girl, the secrétaire a boy; the trésorier is free.',
+        'First (card first): girls × boys for the two constrained roles. Rest (card rest): the trésorier among the members left, 10 − 2 (a bare count is accepted here).',
+        'Product (card product): first × rest. Confusions: the trésorier among all 10 (× 10), the trésorier forgotten (only the two constrained roles), the stages added.',
+        'Never first: which roles come first, or the number left for the trésorier.',
+      ],
+      notationAfter: null,
+      skills: ['counting-principle', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'after his product line: three stages (a girl, a boy, one of the rest) to see his count as a picture.',
+        },
+      ],
+    },
+    dn2q1c: {
+      hybridOnly: true,
+      route: [
+        '« Au moins un garçon »: the direct count has many cases; the contrary is « aucun garçon », a bureau of three girls (card kind, a pick). This is the idea of the question: never say it first.',
+        'None (card none): the girls-only bureaux, in order: A(6,3). Trap: C(10,3) lands on the same number by chance; written that way it is the slip « order ignored », not his result.',
+        'Fav (card fav): all the bureaux (question 1a) minus the girls-only ones. Confusions: the girls-only count not subtracted, « exactly one boy », « only boys » (A(4,3)).',
+      ],
+      notationAfter: null,
+      skills: ['au-moins-un', 'complement-event', 'counting-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [],
+    },
+    dn2q2a: {
+      hybridOnly: true,
+      route: [
+        'A comité has no roles (« sans fonctions »): order does not matter (card kind, a pick).',
+        'Stages (card stages, a pick, then CompareTwo on 4 members: 2-role bureaux against 2-member comités): counted with roles, each comité appears once per ordering of its 4 members.',
+        'Product (card product): C(10,4), or 10 × 9 × 8 × 7 divided by 4 × 3 × 2 × 1. Confusions: A(10,4) (roles where there are none), divided by 4 instead of 4!, n × k.',
+        'Never first: the division by the orderings.',
+      ],
+      notationAfter: null,
+      skills: ['ordering-vs-choosing', 'combinations-count'],
+      prerequisites: ['counting-principle', 'brackets-division'],
+      components: [
+        {
+          name: 'CompareTwo',
+          when: 'after the stages pick: a ChoiceProduct twin (2 roles among 4) beside GroupBoxes (pairs among 4), 12 against 6.',
+        },
+      ],
+    },
+    dn2q2b: {
+      hybridOnly: true,
+      route: [
+        'Exactly 2 girls in a comité of 4: 2 girls AND 2 boys. Each kind is chosen among its own members.',
+        'Reds (card reds): C(6,2). Blacks (card blacks): C(4,2). Fav (card fav): their product.',
+        'Confusions: the two counts added, C(10,2) (members chosen without the girls/boys split), one part only, an ordered count for a group.',
+        'Never first: that the two choices multiply.',
+      ],
+      notationAfter: null,
+      skills: [
+        'choices-and-product',
+        'combinations-count',
+        'multiplication-principle',
+      ],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'GroupBoxes',
+          when: 'after his product line: the 210 comités split by their number of girls, one box at a time.',
+        },
+      ],
+    },
+    dn2q2c: {
+      hybridOnly: true,
+      route: [
+        '« Au moins un garçon » in a comité: the contrary is « aucun garçon », four girls (card kind, a pick).',
+        'None (card none): C(6,4). Fav (card fav): all the comités (question 2a) minus it.',
+        'Confusions: « exactly one boy » (C(4,1) × C(6,3)), the girls-only count not subtracted, an ordered count for the girls.',
+      ],
+      notationAfter: null,
+      skills: ['au-moins-un', 'complement-event', 'combinations-count'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [],
+    },
+    dn2q2d: {
+      hybridOnly: true,
+      route: [
+        'Rim and Omar refuse to be together: the condition breaks only when BOTH are in the comité (card kind, a pick). Not « at least one of them », not « neither ».',
+        'Both (card both): Rim and Omar in, 2 places left among the 8 others: C(8,2). Confusion: the 2 places chosen among all 10.',
+        'Subtract (card subtract): all the comités minus those with both. The check by cases (neither, Rim only, Omar only) is accepted too. Confusions: the « both » count not subtracted, the comités with neither subtracted, a case left out.',
+      ],
+      notationAfter: null,
+      skills: ['complement-event', 'combinations-count'],
+      prerequisites: ['event-as-set'],
+      components: [],
+    },
+    dn2q3a: {
+      hybridOnly: true,
+      route: [
+        "A result of the vote is an ordered LIST of 10 votes (« dans l'ordre des membres »), books can repeat (card kind, a pick).",
+        'Stages (card stages, a pick, then a twin picture: 2 members, 3 books): every member has the same 3 choices.',
+        'Product (card product): 3^10. Confusions: 10^3 (books and members swapped), 3 × 10 or 3 + 3 + … (choices added), shrinking choices.',
+        'Never first: who is the base and who is the exponent.',
+      ],
+      notationAfter: null,
+      skills: [
+        'counting-principle',
+        'multiplication-principle',
+        'powers-rules',
+      ],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'the twin after the stages pick (2 members × 3 books), then the 10-member strip after his line.',
+        },
+      ],
+    },
+    dn2q3b: {
+      hybridOnly: true,
+      route: [
+        'L3 gets no vote: no member may pick it, 2 books are left for each (card kind, then card stages, two picks).',
+        'Product (card product): 2^10. Confusions: 10^2 (swapped), 3^10 (the exclusion ignored), 2 × 10.',
+      ],
+      notationAfter: null,
+      skills: ['event-as-set', 'counting-principle', 'powers-rules'],
+      prerequisites: ['multiplication-principle'],
+      components: [],
+    },
+    dn2q3c: {
+      hybridOnly: true,
+      route: [
+        'A small picture first (SlotsPattern, 6 members, 2 marked): a result is fixed by WHO votes L1.',
+        'Choose (card choose): the 4 members voting L1, together: C(10,4). Fill (card fill): the 6 others vote L2, one way (1). Product (card product): C(10,4) × 1.',
+        'Confusions: A(10,4) (the order of the 4 counted). Here « forgot the others » is the right value (× 1): never call it a slip.',
+      ],
+      notationAfter: null,
+      skills: ['combinations-count', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'SlotsPattern',
+          when: 'before the first line: 6 slots, he marks the 2 members who vote L1.',
+        },
+      ],
+    },
+    dn2q3d: {
+      hybridOnly: true,
+      route: [
+        'L1 exactly 4: choose the 4 (card choose, the same count as in 3c, reused when he has it), then each of the 6 others votes L2 or L3 (card fill): 2^6.',
+        'Product (card product): C(10,4) × 2^6. Confusions: C(10,4) alone (the others forgotten), C(10,4) × 2 (one choice for all six together), 6^2 for 2^6, A(10,4).',
+      ],
+      notationAfter: null,
+      skills: [
+        'combinations-count',
+        'multiplication-principle',
+        'powers-rules',
+      ],
+      prerequisites: ['counting-principle'],
+      components: [],
+    },
+    dn2q4a: {
+      hybridOnly: true,
+      route: [
+        'A disposition: the 10 members on 10 numbered chairs, each on one chair (card kind, a pick).',
+        'Stages (card stages, a pick): 10 choices for chair 1, then one fewer, down to 1. Product (card product): 10!.',
+        'Confusions: 10^10 (a member on two chairs), the choices added.',
+      ],
+      notationAfter: null,
+      skills: ['counting-principle', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'after his line: the 10 shrinking stages as a strip.',
+        },
+      ],
+    },
+    dn2q4b: {
+      hybridOnly: true,
+      route: [
+        'The 6 girls side by side form one block that slides over the chairs; inside it the girls change places (card kind, a pick).',
+        'Positions (card positions): the block starts at chair 1 … 5: 10 − 6 + 1. Inside (card inside): 6! for the girls in the block × 4! for the boys on the other chairs. Product (card product): positions × inside (5! × 6! is another right road).',
+        'Confusions: the positions forgotten (6! × 4!), the boys forgotten (5 × 6!), one position too few (10 − 6).',
+      ],
+      notationAfter: null,
+      skills: ['counting-principle', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'after his product line: the block stage, he slides it to every position.',
+        },
+      ],
+    },
+    dn2q4c: {
+      hybridOnly: true,
+      route: [
+        'Constrained chairs first (card first): chair 1 one of the 4 boys, chair 10 one of the 3 other boys, so 4 × 3.',
+        'Rest (card rest): the 8 other members on the 8 other chairs: 8!. Product (card product): first × rest.',
+        'Confusions: one chair too few (7!), every chair counted again (× 10!), the rest forgotten, the rest among all 10.',
+      ],
+      notationAfter: null,
+      skills: ['counting-principle', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [],
+    },
+  },
 };

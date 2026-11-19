@@ -65,6 +65,8 @@ export interface LineEntryProps {
   givens?: readonly string[];
   /** A step written with a letter: the keys of x (e, powers) or of n (powers, C). */
   letters?: 'x' | 'n' | null;
+  /** The question asks a count: the dénombrement keys (!, C, A, powers) on every line step. */
+  countingKeys?: boolean;
   testID?: string;
 }
 
@@ -131,7 +133,7 @@ export function LineEntry(p: LineEntryProps) {
       lines={marked.lines}
       tiles={tiles}
       scaffold={scaffold}
-      counting={countingFor(p.step.key)}
+      counting={p.countingKeys ? 'full' : countingFor(p.step.key)}
       {...(p.letters && { letters: p.letters })}
       readonly={!p.active}
       disabled={p.disabled ?? false}
