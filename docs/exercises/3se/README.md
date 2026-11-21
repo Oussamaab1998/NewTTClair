@@ -40,3 +40,22 @@
 | 8 | [Dénombrement](T2_CH08_DENOMBREMENT.md) | Cardinal, arrangements, combinaisons, binôme | Un club : bureau, comité, vote, photo |
 | 9 | [Statistiques](T2_CH09_STATISTIQUES.md) | Notes d'un devoir : position, dispersion | Sport et endurance : séries à deux caractères |
 | 10 | [Probabilités](T2_CH10_PROBABILITES.md) | Loi de probabilité, réunion, intersection, contraire | Une urne, trois façons de tirer |
+
+## Playable in the app: the order (2026-11-21)
+
+One exercise at a time, each through `docs/NEW_EXERCISE.md` (stage 0 plan and the owner's yes, then stages 1 to 5, then a commit). The order follows what each exercise needs (`../COMPONENTS_NEEDED.md`, `../component_maps/map_3se.md`): the ready ones first, while the engine for the others is built.
+
+| Wave | Exercises | What must exist first |
+|---|---|---|
+| 0 | Dénombrement Ex2 (the club) | done, `bea957b` (branch `denombrement-ex2`) |
+| 1 | Dénombrement Ex1 (sets, n!, Pascal, binôme) | the merged base (keypad D97 + Ex2); `intSetCount`; eight line templates; `n` with `!`, `x` with powers |
+| 2 | Probabilités Ex2 (one urn, three draws) | ProbabilityTree and Urn props (small) |
+| 2 | Probabilités Ex1 (a law, union, contrary) | TwoWayTable (new, small) |
+| 3 | Statistiques Ex1 and Ex2 | `statistics.ts`; StatsDistribution (TwoWayTable and ScatterPlot as its modes) |
+| 4 | Analyse: Continuité, Nombre dérivé, Fonction dérivée, Limites, Généralités, Étude de fonctions, Fonctions trigonométriques (14) | functions defined by the exercise (safe parser); lim, ∞, intervals and relation lines (D97 next notation); FunctionPlot, IntervalBuilder, SignTableBuilder, HorizontalLineSweep, PiecewiseJoin, LimitExplorer |
+| 5 | Suites réelles, Limites de suites (4) | `sequences.ts`; SequenceExplorer (cobweb and induction as modes) |
+| 6 | Trigonométrie, Angles orientés, Produit scalaire dans le plan (6) | `geometry2d.ts`; GeometryCanvas, TrigCircle, LocusTracer |
+| 7 | Nombres complexes (2) | `complex.ts`; ComplexPlane |
+| 8 | Vecteurs de l'espace, Produit scalaire dans l'espace, Droites et plans (6) | `space.ts`; SolidViewer, DeterminantExpander |
+
+The rules every exercise keeps (learned on Ex2): every graph node named in the exercise's words (`graph.names`); keys for every line it asks; values from the engine only; the play test plays every question to the end with no AI; the simulator pass with the AI off on the simulator's UDID (`$0.0000`).

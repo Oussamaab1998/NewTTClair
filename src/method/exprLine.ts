@@ -36,8 +36,14 @@ export interface ExprSpec {
   variable: 'x' | 'n';
   /** What the step asks, written in the variable (f(−x), f′(x), P(Y = 1)): his first line equals it. */
   ref: string;
-  /** Written forms that finish the step ('n': any right formula does). */
+  /** Written forms that finish the step ('n': any right formula does, see `finalWithout`). */
   goals: readonly string[];
+  /**
+   * 'n' only: a right side finishes the step only when none of these is in
+   * it (« simplifier (n + 2)!/n! »: `['!', '/']`, so the question written
+   * back is a step, not the end). Absent: any right formula finishes.
+   */
+  finalWithout?: readonly string[];
   /** Names that stand for the goal at the end of a chain (`f(x)`). */
   goalNames?: readonly string[];
   /** Known wrong lines, by the slip they are (`mut.<id>` in the library). */
@@ -112,18 +118,34 @@ function valueAtN(text: string, n: number): Fraction | null {
   return p.ok ? evaluateExact(p.ast) : null;
 }
 
+/** C(…), A(…) or a "!": the counting keys' notation. */
+const COUNTING = /[CA]\s*\(|!/;
+
 function readSide(text: string, spec: ExprSpec): Side | null {
   if (text === '') {
     return null;
   }
   if (spec.variable === 'x') {
-    const p = parseExpression(text, { variables: ['x'] });
+    // C(4,1)x^3 × 2 (a binomial expansion written with the C key): the
+    // notation becomes its whole number first; such a side read nothing before.
+    let plain = text;
+    if (COUNTING.test(text)) {
+      const c = normalizeCounting(text);
+      if (!c.ok) {
+        return null;
+      }
+      plain = c.text;
+    }
+    const p = parseExpression(plain, { variables: ['x'] });
     return p.ok ? { text, ast: p.ast } : null;
   }
   // Only the letter n (and C / A starting counting notation).
   for (const m of text.matchAll(/[A-Za-z]+/g)) {
     const after = text.slice(m.index + m[0].length).trimStart();
-    if (m[0] !== 'n' && !((m[0] === 'C' || m[0] === 'A') && after.startsWith('('))) {
+    if (
+      m[0] !== 'n' &&
+      !((m[0] === 'C' || m[0] === 'A') && after.startsWith('('))
+    ) {
       return null;
     }
   }
@@ -175,7 +197,7 @@ const isName = (text: string, spec: ExprSpec): boolean =>
 
 function isGoalForm(side: Side, spec: ExprSpec): boolean {
   if (spec.variable === 'n') {
-    return true;
+    return !(spec.finalWithout ?? []).some(t => side.text.includes(t));
   }
   return spec.goals.some(g => {
     const p = parseExpression(g, { variables: ['x'] });

@@ -17,6 +17,7 @@ import './templatesTree';
 import './templatesLaw';
 import './templatesFunction';
 import './templatesCount';
+import './templatesCountFormulas';
 
 export const MUTATION_LIBRARIES: readonly unknown[][] = [
   baseLibrary,

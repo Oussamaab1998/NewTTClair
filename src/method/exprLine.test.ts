@@ -6,7 +6,12 @@
  */
 import { evaluateLine } from './frame';
 import type { Graph, GraphNode } from './graph';
-import { exprSides, judgeExprLine, splitLabels, type ExprSpec } from './exprLine';
+import {
+  exprSides,
+  judgeExprLine,
+  splitLabels,
+  type ExprSpec,
+} from './exprLine';
 import { lineLatex } from './lineChain';
 
 const A1: ExprSpec = {
@@ -73,9 +78,10 @@ describe('a line with x: each side equal to the one before, the goal form finish
   });
 
   it('two sides of his own line that differ: the first "=" that does not hold', () => {
-    expect(
-      judgeExprLine(A1, [], 'e^(-x)/(1+e^(-2x))=e^x/(2+e^(2x))'),
-    ).toEqual({ kind: 'mismatch', at: 0 });
+    expect(judgeExprLine(A1, [], 'e^(-x)/(1+e^(-2x))=e^x/(2+e^(2x))')).toEqual({
+      kind: 'mismatch',
+      at: 0,
+    });
   });
 
   it('the derivative: the quotient rule, then the given form', () => {
@@ -116,6 +122,47 @@ describe('a formula in n: compared exactly at n = 2 to 12', () => {
       slip: 'forgets_count',
     });
     expect(judgeExprLine(Q3, [], 'k*7/10')).toEqual({ kind: 'unreadable' });
+  });
+
+  it('« simplifier »: with finalWithout, a right side that still holds « ! » or « / » is a step, not the end', () => {
+    const SIMPLIFY: ExprSpec = {
+      variable: 'n',
+      ref: '(n+2)!/n!',
+      goals: [],
+      finalWithout: ['!', '/'],
+      knownWrong: [],
+    };
+    expect(judgeExprLine(SIMPLIFY, [], '(n+2)!/n!')).toMatchObject({
+      kind: 'accepted',
+      final: false,
+    });
+    expect(
+      judgeExprLine(SIMPLIFY, [], '(n+2)!/n! = (n+2)(n+1)n!/n! = (n+1)(n+2)'),
+    ).toMatchObject({ kind: 'accepted', final: true });
+    // Without finalWithout (Q3), the question written back still finishes, as before.
+    expect(judgeExprLine(Q3, [], 'n*7/10*(3/10)^(n-1)')).toMatchObject({
+      kind: 'accepted',
+      final: true,
+    });
+  });
+});
+
+describe('a line with x written with the counting keys', () => {
+  const EXPAND: ExprSpec = {
+    variable: 'x',
+    ref: '(x+2)^2',
+    goals: ['x^2+4x+4'],
+    knownWrong: [],
+  };
+
+  it('C(2,1)x × 2 is read as 2x × 2 (the notation was unreadable before)', () => {
+    expect(
+      judgeExprLine(EXPAND, [], '(x+2)^2 = C(2,2)x^2 + C(2,1)x×2 + C(2,0)×2^2'),
+    ).toMatchObject({ kind: 'accepted', final: false });
+    expect(judgeExprLine(EXPAND, [], 'C(2,1)x + 4')).toMatchObject({
+      kind: 'wrong',
+    });
+    expect(judgeExprLine(EXPAND, [], 'C(2,')).toEqual({ kind: 'unreadable' });
   });
 });
 

@@ -559,5 +559,710 @@
       "source": "authored",
       "status": "ok"
     }
+  },
+  {
+    "id": "mut.lcm_as_product",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "« Multiple of 4 and of 6 » read as « multiple of 4 × 6 = 24 »: the multiples of the lcm (12) are wanted.",
+    "signature": "60/24 for card(M4 ∩ M6)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا ياخذ مضاعفات الضرب متاع العددين؟ شوف كان فما عدد أصغر يتقسم على الزوز."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ مضاعفات الضرب متاع العددين. العدد اللي يتقسم على الزوز هو مضاعف لأصغر مضاعف مشترك، وهو ساعات أصغر من الضرب: لوّج عليه وعدّ مضاعفاتو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.intersection_not_removed",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "card(A ∪ B) taken as card(A) + card(B): the elements of A ∩ B are counted twice.",
+    "signature": "15 + 10 for card(M4 ∪ M6)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد المجموعتين برك؟ العناصر اللي في الزوز، قدّاش من مرّة تحسبو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب المشتركين مرّتين: مرّة مع المجموعة الأولى ومرّة مع الثانية. ننقصوهم مرّة وحدة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.common_removed_twice",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "« Neither A nor B » taken as card(E) − card(A) − card(B): the elements of A ∩ B are removed twice.",
+    "signature": "60 − 15 − 10 for neither",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينقص كل مجموعة وحدها من الكل؟ المشتركين، قدّاش من مرّة نقصتهم؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينقص المشتركين مرّتين. ننقصو الـ"
+        },
+        {
+          "fr": "réunion"
+        },
+        {
+          "ar": " مرّة وحدة: الزوز مجموعات ناقص المشتركين."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.factorial_as_sum",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "n! read as 1 + 2 + … + n instead of the product 1 × 2 × … × n.",
+    "signature": "1 + 2 + … + 6 for 6!",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد الأعداد؟ الرمز "
+        },
+        {
+          "fr": "!"
+        },
+        {
+          "ar": " معناه زيد ولا ضرب؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد الأعداد. الـ"
+        },
+        {
+          "fr": "factorielle"
+        },
+        {
+          "ar": " ضرب: نضربو العدد في الأعداد اللي تحتو حتّى لواحد."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.extra_factor",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "A(n, p) written with one factor too many: p + 1 factors instead of p.",
+    "signature": "7 × 6 × 5 × 4 for A(7,3)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قدّاش من عدد ضربت؟ وقدّاش من بلاصة عندنا؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا فيه عدد زايد: نضربو بعدد البلايص برك، عدد واحد لكل بلاصة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.factorial_quotient_as_difference",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "(n + 2)!/n! taken as (n + 2 − n)! = 2!: factorials do not subtract.",
+    "signature": "2 for (n+2)!/n!",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينقص التحت من الفوق قبل الـ"
+        },
+        {
+          "fr": "factorielle"
+        },
+        {
+          "ar": "؟ جرّب بعدد صغير."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "factorielle"
+        },
+        {
+          "ar": " ما تتنقصش هكّا. نكتبو الفوق كضرب فيه التحت، وبعد نبسّطو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.factorial_cancelled",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "The « ! » cancelled in a quotient of factorials: (n + 2)!/n! read as (n + 2)/n.",
+    "signature": "(n+2)/n for (n+2)!/n!",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا نحّى الرمز "
+        },
+        {
+          "fr": "!"
+        },
+        {
+          "ar": " من الفوق والتحت؟ جرّب بعدد صغير: يعطي نفس العدد؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الرمز "
+        },
+        {
+          "fr": "!"
+        },
+        {
+          "ar": " ما يتنحّاش وحدو. نكتبو الفوق كضرب فيه التحت، وننحّيو التحت الكل."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.factorial_one_factor",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "(n + 2)!/n! simplified to its top factor only: (n + 2)! = (n + 2)(n + 1) n!, two factors are left.",
+    "signature": "n + 2 for (n+2)!/n!",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بين التحت والفوق، قدّاش من عدد زايد؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا خلّى عدد واحد برك من الأعداد الزايدين. الأعداد الزايدين الكل يبقاو مضروبين."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.table_neighbour",
+    "skillId": "combinations-count",
+    "category": "math",
+    "description": "The neighbour of the right n in the table of C(n, k) checked: C(9, 2) = 36 for C(n, 2) = 45.",
+    "signature": "C(9,2) for C(n,2) = 45",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد هذا يعطي القيمة اللي في النص؟ احسب وشوف."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العدد هذا جار العدد الصحيح في الجدول: قيمتو موش هي اللي في النص. شوف الجدول من جديد."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pascal_wrong_p",
+    "skillId": "combinations-count",
+    "category": "math",
+    "description": "Pascal's rule with the wrong p: C(n − 1, p) + C(n − 1, p + 1) instead of C(n − 1, p − 1) + C(n − 1, p).",
+    "signature": "C(9,4) + C(9,5) for C(10,4)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في الـ"
+        },
+        {
+          "fr": "formule de Pascal"
+        },
+        {
+          "ar": "، شنوّة العددين اللي تزيدهم؟ قارنهم بالقاعدة."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ياخذ العددين الغالطين من السطر اللي قبل. القاعدة تاخذ اللي بنفس الـ"
+        },
+        {
+          "fr": "p"
+        },
+        {
+          "ar": " واللي بـ"
+        },
+        {
+          "fr": "p"
+        },
+        {
+          "ar": " ناقص واحد."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pascal_not_used",
+    "skillId": "combinations-count",
+    "category": "math",
+    "description": "C(n, p) computed directly where the question asks for Pascal's rule (a right value by another road).",
+    "signature": "C(10,4) directly for C(10,4) by Pascal",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "النتيجة صحيحة، أمّا النص يطلب بأنا قاعدة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "حسبت العدد مباشرة. النص يطلب الـ"
+        },
+        {
+          "fr": "formule de Pascal"
+        },
+        {
+          "ar": ": اكتب العدد بالزوز أعداد اللي حسبتهم قبل."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.binomial_powers_forgotten",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Binomial expansion with the powers of b left out of the middle terms: (x + 2)^4 = x^4 + 4x^3 + 6x^2 + 4x + 16.",
+    "signature": "x^4 + 4x^3 + 6x^2 + 4x + 16 for (x+2)^4",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في كل حدّ، الحدّ الثاني مرفوع لقوّة؟ شوف الحدود اللي في الوسط."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا نسى قوى الحدّ الثاني في الحدود اللي في الوسط. كل حدّ فيه المعامل، قوّة الأوّل، وقوّة الثاني."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.binomial_coefficients_forgotten",
+    "skillId": "combinations-count",
+    "category": "math",
+    "description": "Binomial expansion without the coefficients C(n, k): (x + 2)^4 = x^4 + 2x^3 + 4x^2 + 8x + 16.",
+    "signature": "x^4 + 2x^3 + 4x^2 + 8x + 16 for (x+2)^4",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وين المعاملات متاع الـ"
+        },
+        {
+          "fr": "triangle de Pascal"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ما فيهش المعاملات. كل حدّ يتضرب في المعامل متاعو من الـ"
+        },
+        {
+          "fr": "triangle de Pascal"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.power_of_sum_as_sum",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "(a + b)^n taken as a^n + b^n: (x + 2)^4 = x^4 + 16.",
+    "signature": "x^4 + 16 for (x+2)^4",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "القوّة متاع مجموع هي مجموع القوى؟ جرّب بعدد صغير."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا رفع كل حدّ وحدو للقوّة. القوّة متاع مجموع فيها حدود في الوسط زادة: نفتحو بالـ"
+        },
+        {
+          "fr": "formule du binôme"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sign_forgotten",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "The sign of a negative b raised to an odd power forgotten: (−1)^3 = −1 read as 1.",
+    "signature": "160 for −160",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحدّ الثاني سالب: وين مشات الإشارة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا نسى الإشارة. قوّة فردية متاع عدد سالب تعطي عدد سالب."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.inner_coefficient_forgotten",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "The term (2x)^k read as x^k: the coefficient 2^k of x left out.",
+    "signature": "C(6,3) for the coefficient of x^3 in (2x − 1)^6",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحدّ الأوّل فيه عدد مع الـ"
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": ": وين مشى؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا نسى العدد اللي مع الـ"
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": ". العدد هذا يترفع للقوّة مع الـ"
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " ويدخل في المعامل."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.inner_power_forgotten",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "(2x)^k read as 2x^k: the coefficient 2 not raised to the power k.",
+    "signature": "C(6,3) × 2 for C(6,3) × 2^3",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد اللي مع الـ"
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " رفعتو للقوّة زادة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ضرب في العدد مرّة برك. العدد اللي مع الـ"
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يترفع لنفس القوّة متاع الـ"
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b_taken_as_one",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Σ b^k C(n, k) taken as (1 + 1)^n: b replaced by 1 in the binomial formula.",
+    "signature": "2^5 for (1 + 2)^5",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحدّ الثاني في القاعدة واحد؟ شوف القوى اللي مع المعاملات."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا خذا الحدّ الثاني واحد. القوى اللي مع المعاملات هي قوى الحدّ الثاني: هو العدد اللي يترفع."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.terms_not_computed",
+    "skillId": "combinations-count",
+    "category": "math",
+    "description": "« Check by computing each term » answered with the power again (3^5) instead of the terms (a right value by another road).",
+    "signature": "3^5 on the term-by-term check",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "النتيجة صحيحة، أمّا النص يطلب نحسبو حدّ بحدّ؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عاودت القوّة. النص يطلب نتأكدو بالحساب: احسب كل حدّ وحدو، وبعد زيدهم."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.empty_part_forgotten",
+    "skillId": "combinations-count",
+    "category": "math",
+    "description": "The empty part (C(n, 0) = 1) forgotten among the parts with fewer elements.",
+    "signature": "2^6 − 6 for 2^6 − 1 − 6",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "ensemble vide"
+        },
+        {
+          "ar": " حسبتو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا نسى الـ"
+        },
+        {
+          "fr": "ensemble vide"
+        },
+        {
+          "ar": ": المجموعة اللي ما فيها حتى عنصر هي زادة "
+        },
+        {
+          "fr": "sous-ensemble"
+        },
+        {
+          "ar": "، ونعدّوها."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.removed_wrong_parts",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "« At least 2 elements » computed by removing the parts with exactly 2 elements instead of those with fewer than 2.",
+    "signature": "2^6 − C(6,2) for 2^6 − 1 − 6",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العكس متاع على الأقل، شنوّة هو؟ اللي نقصتهم هوما العكس؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا نقص الحالة متاع بالضبط. العكس متاع على الأقل هو الحالات اللي فيها أقل: هوما اللي ننقصوهم من الكل."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-count-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
   }
 ]

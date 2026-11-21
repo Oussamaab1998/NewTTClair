@@ -912,6 +912,17 @@ function onLine(
     // The recorder reads numbers only: the board's verdict is the line's.
     recorded.line.graph = 'main';
     recorded.line.match = exprMatch(ev.outcome, exprMain.id);
+  } else if (
+    ev.outcome.kind === 'mutation' &&
+    (recorded.line.match?.verdict === 'credit' ||
+      recorded.line.match?.verdict === 'support')
+  ) {
+    // A trap (the right value by a road the question forbids: C(10,4)
+    // computed on the Pascal card) is a slip on the board; the recorder,
+    // which matches values only, would keep it as a credit for the AI
+    // digest and «Mes erreurs». The board's slip is the line's verdict.
+    recorded.line.graph = 'main';
+    recorded.line.match = exprMatch(ev.outcome, ev.outcome.nodeId);
   }
   const replied = replyForLine(ev.outcome, {
     raw,

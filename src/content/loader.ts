@@ -108,8 +108,15 @@ export type TaskStep = Extract<Step, { kind: 'component' }>;
 export const isTaskStep = (s: Step): boolean =>
   s.kind === 'component' && componentKind(s.component) === 'task';
 
-const INTEGER_CALLS = new Set(['outcomeCount', 'count', 'choose', 'countExpr']);
-const SIGNED_CALLS = new Set(['product']);
+const INTEGER_CALLS = new Set([
+  'outcomeCount',
+  'count',
+  'choose',
+  'countExpr',
+  'intSetCount',
+  'chooseSolve',
+]);
+const SIGNED_CALLS = new Set(['product', 'binomialCoef']);
 
 /** Keys of a typed step: explicit, else from the answer's engine call (never from the value). */
 export function keypadFor(step: Extract<Step, { kind: 'typed' }>): KeypadKind {

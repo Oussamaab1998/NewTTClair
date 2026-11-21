@@ -220,6 +220,34 @@ export const COUNT_NODE_MEANING: Readonly<Record<string, string>> = {
   block_orders: 'the orders inside the block',
   others: 'the orders of the others',
   inside: 'the orders inside the block and of the others, multiplied',
+  mult_a: 'the numbers of E that are multiples of the first number',
+  mult_b: 'the numbers of E that are multiples of the second number',
+  mult_both:
+    'the numbers of E that are multiples of both (multiples of their lcm)',
+  union:
+    'the numbers of E that are multiples of one or the other (inclusion-exclusion)',
+  neither:
+    'the numbers of E that are multiples of neither (card E minus the union)',
+  factorial: 'n!, the product of the whole numbers from 1 to n',
+  arrangement: 'A(n, p), the ordered choices of p among n',
+  combination: 'C(n, p), the groups of p among n (no order)',
+  check: 'a check: the same number computed another way',
+  simplify: 'the factorial quotient simplified, written in n',
+  formula: 'the formula of C(n, k) written in n',
+  left: "the first term of Pascal's rule, C(n-1, p-1)",
+  right: "the second term of Pascal's rule, C(n-1, p)",
+  pascal: "C(n, p) by Pascal's rule, the sum of the two terms",
+  symmetric: 'C(n, p) read as C(n, n-p): choosing p is leaving n-p',
+  expand: 'the power expanded with the binomial formula, written in x',
+  coef: 'one coefficient of the binomial expansion, C(n, k) a^k b^(n-k), with its sign',
+  power: 'the sum by the binomial formula, (1 + b)^n',
+  term: 'one term b^k C(n, k) of the sum',
+  terms: 'the sum computed term by term',
+  parts: 'all the parts of the set, 2^n',
+  exactly: 'the parts with exactly the asked number of elements, C(n, k)',
+  fewer: 'the parts with fewer elements than asked (the empty part included)',
+  at_least:
+    'the parts with at least the asked number of elements (all minus the fewer)',
 };
 
 /** A node's meaning for the model: numbered balls and counting questions have their own table. */
@@ -264,8 +292,14 @@ export function urnLine(e: Experiment, style: 'exercise' | 'question'): string {
 /** A step written with a letter, for the model: where his lines start and end. */
 export function exprNodeLine(n: GraphNode): string {
   const e = n.expr!;
-  return `- ${n.id}: lines in ${e.variable}, from ${e.ref} (the question's quantity) to ${
-    e.goals.length > 0 ? e.goals.join(' or ') : 'any equal formula'
+  return `- ${n.id}: lines in ${e.variable}, from ${
+    e.ref
+  } (the question's quantity) to ${
+    e.goals.length > 0
+      ? e.goals.join(' or ')
+      : e.finalWithout && e.finalWithout.length > 0
+      ? `an equal formula with no ${e.finalWithout.join(' ')}`
+      : 'any equal formula'
   }. Plan card: ${n.planCard}. Each line must equal the one before it.`;
 }
 

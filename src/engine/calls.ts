@@ -6,8 +6,13 @@
 import { z } from 'zod';
 
 import { FN_IDS, evalFn, limitProbe, toRational } from './analysis';
-import { MAX_ENUMERATION, outcomeCountOf } from './combinatorics';
+import {
+  chooseInverse,
+  MAX_ENUMERATION,
+  outcomeCountOf,
+} from './combinatorics';
 import { parseCountingAnswer } from './expression/counting';
+import { intSetCount, IntSetSpecSchema, MAX_INT_SET_N } from './intSets';
 import {
   BallSchema,
   DrawSchema,
@@ -29,6 +34,7 @@ import {
   EngineError,
   frac,
   mul,
+  pow,
   sub,
   type Fraction,
 } from './rational';
@@ -113,6 +119,14 @@ export const ENGINE_CALLS = {
       k: z.number().int().min(0),
     }),
     run: a => frac(choose(a.n, a.k)),
+  }),
+  /** The whole n with C(n, k) = value (« C(n, 2) = 45 »: 10); none: refused. */
+  chooseSolve: def({
+    args: z.strictObject({
+      k: z.number().int().min(1).max(10),
+      value: z.number().int().min(1),
+    }),
+    run: a => frac(chooseInverse(a.k, a.value)),
   }),
   /** 1 − p, for complement exercises that are not about the urn. */
   oneMinus: def({
@@ -209,6 +223,41 @@ export const ENGINE_CALLS = {
         );
       }
       return r.value;
+    },
+  }),
+  /**
+   * The cardinal of a set of whole numbers of E = {1, …, n} built from
+   * « multiple of d », and / or / not (src/engine/intSets.ts): card(M₄) is
+   * `{ n: 60, set: { id: 'multiple_of', args: { d: 4 } } }`. Counted by
+   * listing E, never by a formula. Needs no experiment.
+   */
+  intSetCount: def({
+    args: z.strictObject({
+      n: z.number().int().min(1).max(MAX_INT_SET_N),
+      set: IntSetSpecSchema,
+    }),
+    run: a => frac(intSetCount(a.n, a.set)),
+  }),
+  /**
+   * The coefficient of x^k in the expansion of (a·x + b)^n: C(n, k) a^k
+   * b^(n−k), exact and signed (the coefficient of x³ in (2x − 1)⁶ is
+   * −160). Past the safe integers it is refused, never rounded.
+   */
+  binomialCoef: def({
+    args: z.strictObject({
+      n: z.number().int().min(0).max(60),
+      a: z.number().int(),
+      b: z.number().int(),
+      k: z.number().int().min(0),
+    }),
+    run: a => {
+      if (a.k > a.n) {
+        throw new EngineError(`no x^${a.k} in a power ${a.n}`);
+      }
+      return mul(
+        mul(frac(choose(a.n, a.k)), pow(frac(a.a), a.k)),
+        pow(frac(a.b), a.n - a.k),
+      );
     },
   }),
   /** Product of integers (numeric twins: 0 × 2). */

@@ -64,15 +64,15 @@ import {
 } from './templates';
 
 const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
-const unique = (xs: readonly string[]): string[] => [...new Set(xs)];
+export const unique = (xs: readonly string[]): string[] => [...new Set(xs)];
 
 /** n (n−1) … (n−m+1) as he writes it ("10*9*8"); "1" for m = 0. */
-const down = (n: number, m: number): string =>
+export const down = (n: number, m: number): string =>
   m === 0 ? '1' : Array.from({ length: m }, (_, i) => String(n - i)).join('*');
 /** n! written out ("4*3*2*1"); "1" for 0! and 1!. */
-const factForm = (n: number): string => (n <= 1 ? '1' : down(n, n));
+export const factForm = (n: number): string => (n <= 1 ? '1' : down(n, n));
 /** b^e as he writes it, and the product when it is short. */
-const powForms = (b: number, e: number): string[] =>
+export const powForms = (b: number, e: number): string[] =>
   unique([
     `${b}^${e}`,
     ...(e >= 1 && e <= 12
@@ -80,12 +80,13 @@ const powForms = (b: number, e: number): string[] =>
       : []),
   ]);
 /** b^e, exact (past the safe integers it throws, never rounds). */
-const powOf = (b: number, e: number): number => pow(frac(b), e)[0];
+export const powOf = (b: number, e: number): number => pow(frac(b), e)[0];
 /** A form used as a factor: a sum or a difference keeps its brackets. */
 const factor = (f: string): string => (/[+-]/.test(f) ? `(${f})` : f);
-const product = (...parts: string[]): string => parts.map(factor).join('*');
+export const product = (...parts: string[]): string =>
+  parts.map(factor).join('*');
 
-function optInt(args: Args, key: string, min = 0): number | undefined {
+export function optInt(args: Args, key: string, min = 0): number | undefined {
   const v = args[key];
   if (v === undefined) {
     return undefined;
@@ -98,7 +99,7 @@ function optInt(args: Args, key: string, min = 0): number | undefined {
   return v;
 }
 
-function needInt(
+export function needInt(
   args: Args,
   key: string,
   fallback: number | undefined,
@@ -139,7 +140,11 @@ function groupSize(args: Args, ctx: GraphCtx, value: number): number {
 }
 
 /** The value read again from its notation by the Worksheet's parser (`countExpr`): two roads, one number. */
-function checkNotation(value: number, notation: string, what: string): void {
+export function checkNotation(
+  value: number,
+  notation: string,
+  what: string,
+): void {
   const r = parseCountingAnswer(notation);
   if (!r.ok || !sameRat(r.value, frac(value))) {
     throw new EngineError(
@@ -190,7 +195,7 @@ function listed(
     : null;
 }
 
-const node = (
+export const node = (
   n: Partial<GraphNode> &
     Pick<GraphNode, 'id' | 'planCard' | 'value' | 'forms'>,
 ): GraphNode => ({
@@ -203,14 +208,14 @@ const node = (
   ...n,
 });
 
-const support = (n: GraphNode): GraphNode => ({
+export const support = (n: GraphNode): GraphNode => ({
   ...n,
   role: 'support',
   main: false,
 });
 
 /** The graph of a count question: no urn spec, lines may hold powers. */
-function countGraph(
+export function countGraph(
   template: string,
   order: Order,
   nodes: GraphNode[],
