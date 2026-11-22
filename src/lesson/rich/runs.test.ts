@@ -61,7 +61,7 @@ describe('toSegments', () => {
   it('keeps adjacent French runs as separate isolates', () => {
     const segments = toSegments([{ fr: 'au' }, { fr: 'moins un' }], 'unicode');
     expect(segments[0]?.text).toBe(
-      `${BIDI.RLM}${BIDI.LRI}${BIDI.LRM}au${BIDI.LRM}${BIDI.PDI}${BIDI.LRI}${BIDI.LRM}moins un${BIDI.LRM}${BIDI.PDI}`,
+      `${BIDI.RLM}${BIDI.LRI}${BIDI.LRM}au${BIDI.LRM}${BIDI.PDI}${BIDI.LRI}${BIDI.LRM}moins\u00A0un${BIDI.LRM}${BIDI.PDI}`,
     );
   });
 });
@@ -69,6 +69,19 @@ describe('toSegments', () => {
 describe('toPlainText', () => {
   it('joins runs without control characters', () => {
     expect(toPlainText(sentence)).toBe('باش نلقاو الـdomaine متاع الدالة.');
+  });
+});
+
+describe('short French terms', () => {
+  it('keep their words on one line; a French sentence still wraps', () => {
+    const [, term] = toSegments(
+      [{ ar: 'نحسبو ' }, { fr: 'la fonction' }],
+      'nested',
+    );
+    expect(term?.text).toBe('la\u00A0fonction');
+    const long = 'Soit f la fonction définie sur R par f(x)';
+    const [, frSentence] = toSegments([{ ar: 'خوذ ' }, { fr: long }], 'nested');
+    expect(frSentence?.text).toBe(long);
   });
 });
 
@@ -96,6 +109,27 @@ describe('findRunIssues', () => {
     expect(findRunIssues([{ fr: `${BIDI.LRI}domaine${BIDI.PDI}` }])).toEqual([
       { index: 0, problem: 'bidi_control_in_text' },
     ]);
+  });
+
+  it('flags two French runs with only a space between (they swap on screen)', () => {
+    expect(
+      findRunIssues([
+        { ar: 'نورّيو إنّ ' },
+        { fr: 'la fonction' },
+        { ar: ' ' },
+        { fr: 'paire' },
+      ]),
+    ).toEqual([{ index: 3, problem: 'fr_runs_apart' }]);
+    expect(findRunIssues([{ fr: 'la fonction' }, { fr: 'paire' }])).toEqual([
+      { index: 1, problem: 'fr_runs_apart' },
+    ]);
+    expect(
+      findRunIssues([
+        { fr: 'la fonction' },
+        { ar: ' متاعنا ' },
+        { fr: 'paire' },
+      ]),
+    ).toEqual([]);
   });
 });
 
@@ -279,7 +313,11 @@ describe('isolateLlmRuns (AI text: Latin, digits and short formulas get their ow
   });
 
   it('Arabic-only runs and French runs are kept as they are', () => {
-    const runs: ArRuns = [{ ar: 'شوف ' }, { fr: 'au moins un' }, { ar: ' هنا.' }];
+    const runs: ArRuns = [
+      { ar: 'شوف ' },
+      { fr: 'au moins un' },
+      { ar: ' هنا.' },
+    ];
     expect(isolateLlmRuns(runs)).toEqual(runs);
   });
 

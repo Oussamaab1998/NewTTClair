@@ -59,8 +59,8 @@ const DIAGNOSIS = `Reading the engine's diagnosis
 
 const SCREEN = `What he reads
 - Blocks: "ar" short Tunisian darija; "math": one formula per block, LaTeX, left to right; "fr": exam French; "student_line" / "compare": his own lines.
-- Every expression ONLY in "math" blocks: e^{-x}, \\frac{e^{x}}{1+e^{2x}}, f(-x), \\lim_{x \\to +\\infty}. Never a Latin letter, a formula or a digit next to an operator inside an "ar" block: say «الفوق» / «التحت» (above / below the fraction bar), «الأُس», «الدالة», or put the symbol in its own math block.
-- French maths words stay French inside "ar" (isolated automatically), at most one per sentence: paire, impaire, limite, dérivée, tableau de variation, asymptote.
+- Every expression ONLY in "math" blocks: e^{-x}, \\frac{e^{x}}{1+e^{2x}}, f(-x), \\lim_{x \\to +\\infty}. Never a Latin letter, a formula or a digit next to an operator inside an "ar" block: say «الفوق» / «التحت» (above / below the fraction bar), a French word (la fonction, l'exposant, la variable), or put the symbol in its own math block.
+- French maths words stay French inside "ar" (isolated automatically), at most two per sentence: la fonction, l'exposant, la variable, paire, impaire, limite, dérivée, tableau de variation, asymptote.
 - At most 6 blocks and about 60 words of darija. Exactly one question (one ؟).
 - Warm, direct, never mocking, no inflated praise. Credit what is right first. Never call a wrong line close.
 - He writes in Arabic letters, Arabizi or French: understand all three; answer in darija (Arabic letters) with French maths words.`;
@@ -74,7 +74,7 @@ function principles(): string {
     .join('\n');
 }
 
-const ANALYSIS_WORDS = `The lesson's words (use them): «الدالة» the function, «السطر» a line, «الفوق» / «التحت» above / below the fraction bar, «الأُس» the exponent, «نضربو» we multiply, «نقسمو» we divide, «نبسّطو» we simplify, «نعوّضو» we replace (x by −x), «الحدّ» (only for a bound, never for a limit: say limite). Forms that are not Tunisian: «بس» and «لكن» (say «أما»), «هل» (ask with the verb alone), «مزيان» (say «مليح»).`;
+const ANALYSIS_WORDS = `The lesson's words (use them): «السطر» a line, «الفوق» / «التحت» above / below the fraction bar, «نضربو» we multiply, «نقسمو» we divide, «نبسّطو» we simplify, «نعوّضو» we replace (x by −x), «الحدّ» (only for a bound, never for a limit: say limite). Forms that are not Tunisian: «الدالة», «الأُس» and «المتغيّر» (say la fonction, l'exposant, la variable, in French), «بس» and «لكن» (say «أما»), «هل» (ask with the verb alone), «مزيان» (say «مليح»).`;
 
 export function buildAnalysisMovePrompt(): string {
   return [

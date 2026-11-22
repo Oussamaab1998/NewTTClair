@@ -55,6 +55,16 @@ export function usesNestedRuns(strategy: IsolationStrategy): boolean {
   return strategy === 'nested' || strategy === 'both';
 }
 
+/**
+ * A short French term («la fonction», «tableau de variation») keeps its words
+ * on one line: a line break inside it would leave «la» at the end of one line
+ * and «fonction» on the next. Longer French (a sentence) wraps as usual.
+ */
+export const KEEP_TOGETHER_MAX = 24;
+const NBSP = '\u00A0';
+const keepTogether = (fr: string): string =>
+  fr.length <= KEEP_TOGETHER_MAX ? fr.replace(/ /g, NBSP) : fr;
+
 /** Turns runs into renderable segments for a given strategy. */
 export function toSegments(
   runs: ArRuns,
@@ -80,9 +90,10 @@ export function toSegments(
     if ('ar' in run) {
       push(run.ar, false);
     } else {
+      const fr = keepTogether(run.fr);
       const text = unicode
-        ? `${BIDI.LRI}${BIDI.LRM}${run.fr}${BIDI.LRM}${BIDI.PDI}`
-        : run.fr;
+        ? `${BIDI.LRI}${BIDI.LRM}${fr}${BIDI.LRM}${BIDI.PDI}`
+        : fr;
       if (nested) {
         segments.push({ text, ltr: true });
       } else {
@@ -104,7 +115,10 @@ export interface RunIssue {
     | 'latin_in_ar_run'
     | 'digit_in_ar_run'
     | 'math_symbol_in_ar_run'
-    | 'bidi_control_in_text';
+    | 'bidi_control_in_text'
+    /** Two French runs with only a space between: in a right-to-left line
+     * they swap («paire la fonction»); one run keeps them in order. */
+    | 'fr_runs_apart';
 }
 
 const LATIN = /[A-Za-z]/;
@@ -152,6 +166,19 @@ export function findRunIssues(runs: ArRuns): RunIssue[] {
       if (MATH_SYMBOL.test(run.ar)) {
         issues.push({ index, problem: 'math_symbol_in_ar_run' });
       }
+    }
+    const prev = runs[index - 1];
+    const before = runs[index - 2];
+    if (
+      'fr' in run &&
+      ((prev !== undefined && 'fr' in prev) ||
+        (prev !== undefined &&
+          'ar' in prev &&
+          prev.ar.trim() === '' &&
+          before !== undefined &&
+          'fr' in before))
+    ) {
+      issues.push({ index, problem: 'fr_runs_apart' });
     }
   });
   return issues;
