@@ -20,6 +20,10 @@ export {
   devScrollEndAtLaunch,
   devWidthAtLaunch,
   devResetAtLaunch,
+  devErrorsAtLaunch,
+  devAccountAtLaunch,
+  devAccountScreenAtLaunch,
+  applyDevAccountAtLaunch,
   devMarkDoneAtLaunch,
   devPartAtLaunch,
   devScrollAtLaunch,
@@ -42,4 +46,7 @@ export {
   slowMover,
   runDevBench,
 } from './launch';
+// The fake account server (its codes in clear): debug builds only, until
+// the real server exists (docs/ACCOUNTS_PLAN.md section 9).
+export { fakeAccountService } from '../../account/fakeService';
 export { realSessionPlayer } from '../../lesson/session/fixtures/realSession1b';

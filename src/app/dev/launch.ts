@@ -58,9 +58,31 @@
  *                      `choice:<optionId>`, `back` («نرجعو للسؤال» on a small
  *                      example), and `sheet:exercise|road|found` to open that
  *                      sheet (screenshots without tap automation)
+ *   -devErrors seed|open  «Mes erreurs» holds 11 errors on the 4 exercises
+ *                      (the log is replaced); `open` also opens it at launch
+ *                      (src/mistakes/seed.ts)
+ *   -devAccount guest|full|reset  the account on this phone at launch (the
+ *                      lock is on in debug builds, on the fake server):
+ *                      `guest` signs out here (3 open exercises); `full`
+ *                      writes a full access until 31 July 2027 with a fake
+ *                      session (everything open: screenshot passes of
+ *                      locked exercises); `reset` clears the kept account
+ *                      and the fake server (its codes are good again)
+ *   -devAccountScreen code|create|signin|forgot|profile  this account
+ *                      screen opens at launch (screenshots)
  */
 import { Settings } from 'react-native';
 
+import { FAKE_SERVER_KEY } from '../../account/fakeService';
+import { maskIdentifier } from '../../account/identifier';
+import {
+  ACCOUNT_KEY,
+  loadAccount,
+  saveAccount,
+  signedIn,
+  signedOut,
+} from '../../account/state';
+import type { KeyValueStore } from '../../storage/kv';
 import { isTutorMode, type TutorMode } from '../../config/tutorMode';
 import type { Mover } from '../../hybrid/mover';
 import { appStore } from '../../storage/appStore';
@@ -91,6 +113,15 @@ const stringArg = (name: string): string | null => {
   return typeof v === 'string' && v.length > 0 ? v : null;
 };
 export const devTabAtLaunch = () => stringArg('devTab');
+/**
+ * `-devVoiceFile /path/line.aiff`: «Dis ta ligne» reads this audio file
+ * instead of the microphone (simulator checks: `say -v Thomas -o …`).
+ */
+export const devVoiceFileAtLaunch = () => stringArg('devVoiceFile');
+/** `-devVoice server`: allow the recognizer's server (a simulator without on-device French). */
+export const devVoiceServerAtLaunch = () => stringArg('devVoice') === 'server';
+/** `-devVoiceHints off`: no exercise hints for the recognizer (measurements). */
+export const devVoiceNoHintsAtLaunch = () => stringArg('devVoiceHints') === 'off';
 /**
  * `-devOnboarding on|off`: the onboarding even when it was done (on), or never
  * (off: screenshot passes of the other screens on a fresh install).
@@ -169,6 +200,58 @@ export const devWidthAtLaunch = (): number | null => {
   return Number.isFinite(v) && v >= 280 && v <= 600 ? v : null;
 };
 export const devResetAtLaunch = () => stringArg('devReset');
+/** `-devErrors seed|open`: «Mes erreurs» seeded (and opened at launch). */
+export const devErrorsAtLaunch = (): 'seed' | 'open' | null => {
+  const v = stringArg('devErrors');
+  return v === 'seed' || v === 'open' ? v : null;
+};
+/** `-devAccount guest|full|reset`: known names only; anything else is ignored. */
+export const devAccountAtLaunch = (): 'guest' | 'full' | 'reset' | null => {
+  const v = stringArg('devAccount');
+  return v === 'guest' || v === 'full' || v === 'reset' ? v : null;
+};
+const ACCOUNT_SCREENS = [
+  'code',
+  'create',
+  'signin',
+  'forgot',
+  'profile',
+] as const;
+/** `-devAccountScreen code|create|signin|forgot|profile`: known names only. */
+export const devAccountScreenAtLaunch = ():
+  | (typeof ACCOUNT_SCREENS)[number]
+  | null => {
+  const v = stringArg('devAccountScreen');
+  return ACCOUNT_SCREENS.find(s => s === v) ?? null;
+};
+/** End of the dev full access: 31 July 2027, as the fake server's codes. */
+const DEV_FULL_UNTIL = new Date(2027, 6, 31, 23, 59, 59).getTime();
+/**
+ * `-devAccount` applied to the store, before the account provider reads it
+ * (App, debug builds only).
+ */
+export function applyDevAccountAtLaunch(store: KeyValueStore): void {
+  const what = devAccountAtLaunch();
+  if (what === 'reset') {
+    store.remove(ACCOUNT_KEY);
+    store.remove(FAKE_SERVER_KEY);
+  } else if (what === 'guest') {
+    saveAccount(store, signedOut(loadAccount(store)));
+  } else if (what === 'full') {
+    saveAccount(
+      store,
+      signedIn(
+        loadAccount(store),
+        {
+          uid: 'dev-full',
+          kind: 'email',
+          display: maskIdentifier({ kind: 'email', email: 'dev@example.com' }),
+        },
+        { plan: 'full', validUntil: DEV_FULL_UNTIL },
+      ),
+    );
+  }
+}
 /** `-devWarmup off`: the exercise opens without its warm-up (screenshots of the board). */
 export const devWarmupAtLaunch = (): 'off' | null =>
   stringArg('devWarmup') === 'off' ? 'off' : null;
@@ -200,8 +283,10 @@ export const devWarmupActsAtLaunch = (): WarmupAct[] | null => {
   for (const part of parts.map(x => x.trim()).filter(Boolean)) {
     if (part === 'dontKnow') acts.push({ kind: 'dont_know' });
     else if (part === 'skip') acts.push({ kind: 'skip' });
-    else if (part.startsWith('line:')) acts.push({ kind: 'line', raw: part.slice(5) });
-    else if (part.startsWith('pick:')) acts.push({ kind: 'pick', cardId: part.slice(5) });
+    else if (part.startsWith('line:'))
+      acts.push({ kind: 'line', raw: part.slice(5) });
+    else if (part.startsWith('pick:'))
+      acts.push({ kind: 'pick', cardId: part.slice(5) });
   }
   return acts.length > 0 ? acts : null;
 };
