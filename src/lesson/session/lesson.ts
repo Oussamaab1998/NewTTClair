@@ -1624,8 +1624,14 @@ function onMethodLine(
     card: f.key,
     credited: new Set(method.credited),
     extra: answer.extra,
+    accepted: frame.exprLines ?? [],
   });
   const o = ev.outcome;
+  // A right line on the way of a step written with a letter: the next line
+  // starts from it (and a goal he knew is no copy after it).
+  if (o.kind === 'support' && o.node.expr) {
+    frame.exprLines = [...(frame.exprLines ?? []), raw];
+  }
   if (readbackChoice) {
     d.events.push({
       ...base,

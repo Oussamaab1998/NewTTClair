@@ -8,6 +8,7 @@ import { evaluateLine } from './frame';
 import type { Graph, GraphNode } from './graph';
 import { exprSides, judgeExprLine, splitLabels, type ExprSpec } from './exprLine';
 import { lineLatex } from './lineChain';
+import { replyForLine } from './replies';
 
 const A1: ExprSpec = {
   variable: 'x',
@@ -96,6 +97,68 @@ describe('a line with x: each side equal to the one before, the goal form finish
   });
 });
 
+describe('a goal he knows before writing (parity, « Montrer que »): the calculation comes first', () => {
+  const P: ExprSpec = { ...A1, given: true };
+  const D: ExprSpec = { ...A3, goalNames: ["f'(x)"], given: true };
+  const start = 'e^(-x)/(1+e^(-2x))';
+
+  it('the goal alone is a copy of the question, with or without its label or name', () => {
+    for (const raw of [
+      'f(-x)=e^x/(1+e^(2x))',
+      'e^x/(1+e^(2x))',
+      'f(-x)=e^x/(e^(2x)+1)=f(x)',
+    ]) {
+      expect(judgeExprLine(P, [], raw)).toEqual({
+        kind: 'skipped',
+        what: 'start',
+      });
+    }
+    expect(
+      judgeExprLine(D, [], "f'(x)=(1-e^(2x))e^x/(1+e^(2x))^2"),
+    ).toEqual({ kind: 'skipped', what: 'start' });
+  });
+
+  it('the start, then the name of the goal: the simplified form is missing', () => {
+    expect(judgeExprLine(P, [], `f(-x)=${start}=f(x)`)).toEqual({
+      kind: 'skipped',
+      what: 'simplify',
+    });
+  });
+
+  it('the calculation then the goal finishes, on one chain or over several lines', () => {
+    expect(
+      judgeExprLine(P, [], `f(-x)=${start}=e^x/(e^(2x)+1)=f(x)`),
+    ).toMatchObject({ kind: 'accepted', final: true });
+    expect(judgeExprLine(P, [`f(-x)=${start}`], 'e^x/(e^(2x)+1)')).toMatchObject(
+      { kind: 'accepted', final: true },
+    );
+    expect(
+      judgeExprLine(D, [], "f'(x)=(e^x(1+e^(2x))-e^x*2e^(2x))/(1+e^(2x))^2"),
+    ).toMatchObject({ kind: 'accepted', final: false });
+    expect(
+      judgeExprLine(
+        D,
+        ["f'(x)=(e^x(1+e^(2x))-e^x*2e^(2x))/(1+e^(2x))^2"],
+        '(1-e^(2x))e^x/(1+e^(2x))^2',
+      ),
+    ).toMatchObject({ kind: 'accepted', final: true });
+  });
+
+  it('a step whose goal he finds himself (a limit form) still finishes in one line', () => {
+    expect(judgeExprLine(A1, [], 'e^x/(1+e^(2x))')).toMatchObject({
+      kind: 'accepted',
+      final: true,
+    });
+  });
+
+  it('a wrong line stays wrong: the copy rule never hides a slip', () => {
+    expect(judgeExprLine(P, [], 'e^(-x)/(1-e^(2x))')).toMatchObject({
+      kind: 'wrong',
+      slip: 'exp_neg_sign',
+    });
+  });
+});
+
 describe('a formula in n: compared exactly at n = 2 to 12', () => {
   it('any right formula finishes the step, C(n,1) and decimals included', () => {
     for (const raw of [
@@ -179,5 +242,35 @@ describe('on the board: a card whose node is written with a letter', () => {
       where: 'numerator',
     });
     expect(run('0').kind).not.toBe('credit');
+  });
+
+  it('a goal he knew, copied: not credited, not a mistake, and he is told to write the calculation', () => {
+    const given: GraphNode = { ...node, expr: { ...A1, given: true } };
+    const o = evaluateLine({
+      raw: 'f(-x)=e^x/(1+e^(2x))',
+      graph: { ...graph, nodes: [given] },
+      table: { kept: [], dropped: [] } as never,
+      card: 'rewrite',
+      credited: new Set(),
+      accepted: [],
+    }).outcome;
+    expect(o).toMatchObject({ kind: 'skipped', what: 'start' });
+    const reply = replyForLine(o, {
+      raw: 'f(-x)=e^x/(1+e^(2x))',
+      misconceptions: new Map(),
+      shown: [],
+      target: null,
+      recap: () => ({ kind: 'neutral', code: 'generic' }),
+    });
+    expect(reply.verdict).toEqual({
+      kind: 'ungraded',
+      outcome: 'unexplained',
+      node: 'parity',
+    });
+    expect(reply.parts).toContainEqual({
+      kind: 'note',
+      tone: 'info',
+      note: { kind: 'neutral', code: 'expr_show_start' },
+    });
   });
 });

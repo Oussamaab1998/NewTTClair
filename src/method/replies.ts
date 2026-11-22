@@ -176,6 +176,21 @@ export function replyForLine(
       parts,
     };
   }
+  if (o.kind === 'skipped') {
+    // A goal he knew (f(x), the « Montrer que » form) with no calculation
+    // before it: like a value alone, nothing is credited or counted against
+    // him; he writes the calculation, as on the copy.
+    parts.push(
+      note('info', {
+        kind: 'neutral',
+        code: o.what === 'start' ? 'expr_show_start' : 'expr_show_simplify',
+      }),
+    );
+    return {
+      verdict: { kind: 'ungraded', outcome: 'unexplained', node: o.node.id },
+      parts,
+    };
+  }
   if (o.kind === 'repeat' || o.kind === 'other_step') {
     parts.push(note('info', { kind: 'neutral', code: o.kind }));
     return {
@@ -558,8 +573,9 @@ export function reviewSimilar(
   const parts: ReplyPart[] = [];
   const labelOf = (id: string | undefined): string | undefined =>
     graph.nodes.find(n => n.id === id)?.label;
+  const onTheWay = new Map<string, string[]>();
   for (const raw of lines) {
-    const r = reviewLine(graph, table, raw, credited);
+    const r = reviewLine(graph, table, raw, credited, onTheWay);
     if (r.nodeId && r.outcome === 'credit') {
       credited.add(r.nodeId);
     }

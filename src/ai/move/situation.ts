@@ -380,7 +380,9 @@ export function diagnose(ctx: QuestionCtx, req: MoveRequest): Diagnosis {
         slip = bare(last.match.misconception);
       } else if (last.match?.verdict === 'unexplained') {
         lines.push(
-          `Unexplained: his number is the right value of ${last.match.node}, written with no calculation. It is NOT credited: ask where it comes from (which branches, which paths); never confirm it as his result.`,
+          ctx.pack.domain === 'analysis'
+            ? `Unexplained: his line ends on the form of ${last.match.node} the question already gives, with no calculation before it (the goal copied, or named right after the start). It is NOT credited: ask for the calculation that leads there, line by line as on the exam copy; never confirm it as his result.`
+            : `Unexplained: his number is the right value of ${last.match.node}, written with no calculation. It is NOT credited: ask where it comes from (which branches, which paths); never confirm it as his result.`,
         );
       }
       const there = onQuestion(ctx, req, last, step);

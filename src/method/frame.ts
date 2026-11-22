@@ -93,7 +93,12 @@ export type LineOutcome =
       kind: 'expr_wrong';
       where?: 'numerator' | 'denominator' | 'both' | 'whole';
       parentheses?: 'numerator' | 'denominator';
-    };
+    }
+  /**
+   * A goal he knew before writing, reached with no calculation shown
+   * (src/method/exprLine.ts `skipped`): right, not credited, not a mistake.
+   */
+  | { kind: 'skipped'; node: GraphNode; what: 'start' | 'simplify' };
 
 export interface LineEvaluation {
   readback: Readback | null;
@@ -197,13 +202,23 @@ export function reviewLine(
   table: MutationTable,
   raw: string,
   credited: ReadonlySet<string>,
+  /**
+   * His right lines on the way of each step written with a letter, by node,
+   * oldest first: the caller keeps it across his lines and this adds to it.
+   */
+  onTheWay: Map<string, string[]> = new Map(),
 ): ReviewedLine {
   // A similar question written with a letter: a line in the goal's form
-  // settles its step, a known wrong line is its slip.
+  // settles its step (a goal he knew, after its calculation), a known wrong
+  // line is its slip.
   for (const n of graph.nodes.filter(x => x.main && x.expr)) {
-    const v = judgeExprLine(n.expr!, [], raw);
+    const before = onTheWay.get(n.id) ?? [];
+    const v = judgeExprLine(n.expr!, before, raw);
     if (v.kind === 'accepted' && v.final) {
       return { outcome: 'credit', nodeId: n.id };
+    }
+    if (v.kind === 'accepted') {
+      onTheWay.set(n.id, [...before, raw]);
     }
     if (v.kind === 'wrong' && v.slip) {
       return { outcome: 'slip', id: v.slip, nodeId: n.id };
@@ -251,6 +266,8 @@ function exprOutcome(
       return { kind: 'unreadable', reason: 'not_a_number' };
     case 'unchanged':
       return { kind: 'repeat', node };
+    case 'skipped':
+      return { kind: 'skipped', node, what: v.what };
     case 'mismatch': {
       const sides = exprSides(raw);
       const shown = sides

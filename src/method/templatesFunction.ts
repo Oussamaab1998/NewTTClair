@@ -200,6 +200,8 @@ function buildParity(args: Args): Graph {
       { expr: parity === 'even' ? opposite : expr, id: 'odd_for_even' },
       ...slips(args, 'knownWrong'),
     ],
+    // f(x) is known before he writes: f(−x) = f(x) alone proves nothing.
+    given: true,
   };
   if (!equalsRef(spec, spec.goals[0]!)) {
     throw new EngineError(`fn_parity: f(-x) is not ${spec.goals[0]}`);
@@ -300,6 +302,9 @@ function buildDerivative(args: Args): Graph {
     goals: unique([target, ...strs(args, 'goals')]),
     goalNames: ["f'(x)"],
     knownWrong: slips(args, 'knownWrong'),
+    // The « Montrer que » form: the derivative's calculation comes first
+    // (a « Calculer » similar question asks for it too, as on the copy).
+    given: true,
   };
   return graphOf('fn_derivative', ['rule', 'inner', 'derive'], [
     exprNode('inner_d', 'inner', 'part', innerSpec, "v'(x)"),

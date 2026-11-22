@@ -794,6 +794,9 @@ function exprMatch(o: LineOutcome, node: string): GraphVerdict {
       return { verdict: 'repeat', node };
     case 'mutation':
       return { verdict: 'slip', slip: o.id, node, strength: o.strength };
+    case 'skipped':
+      // A goal he knew, with no calculation: right, not credited, no mistake.
+      return { verdict: 'unexplained', node };
     default:
       return { verdict: 'no_match' };
   }

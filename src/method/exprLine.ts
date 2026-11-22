@@ -7,7 +7,9 @@
  * quantity the step asks (`ref`) when he has none. The step is finished when
  * the last side is written in one of the goal's forms (a name such as
  * `f(x)` counts as its form), or, for a formula in n, as soon as a correct
- * formula is written.
+ * formula is written. When he knows the goal before writing (a parity, a
+ * « Montrer que »), the goal must come after a calculation, as on the exam
+ * copy: written alone it is a copy of the question and finishes nothing.
  *
  * Nothing is evaluated by the language: x is compared by numeric samples
  * (`checkEquivalence`, the old lesson's lines checker), n exactly at the
@@ -44,6 +46,13 @@ export interface ExprSpec {
   knownWrong: readonly { expr: string; id: string }[];
   /** Points near which samples are skipped. */
   exclude?: readonly number[];
+  /**
+   * He knows the goal before he writes (f(x) for a parity, the « Montrer
+   * que » form of a derivative): a line that reaches it finishes the step
+   * only with the calculation before it, on an earlier line or earlier in
+   * the chain, and with the goal written in its form (not only its name).
+   */
+  given?: boolean;
 }
 
 export type ExprVerdict =
@@ -53,6 +62,13 @@ export type ExprVerdict =
   /** No sample could compare it (all undefined): ask for another writing. */
   | { kind: 'undetermined' }
   | { kind: 'accepted'; final: boolean; jumped: boolean }
+  /**
+   * A given goal reached with no calculation shown (`spec.given`): `start`,
+   * the goal is all he wrote (copied from the question); `simplify`, the
+   * start then the goal's name, with no simplified form between them. Right,
+   * but nothing is finished and nothing counts against him.
+   */
+  | { kind: 'skipped'; what: 'start' | 'simplify' }
   /** Two sides of his own line that differ (`at`: the first "=" that does not hold). */
   | { kind: 'mismatch'; at: number }
   | {
@@ -247,7 +263,21 @@ export function judgeExprLine(
       return { kind: 'mismatch', at: sides.length - 1 };
     }
   }
-  const final = named || isGoalForm(sides[sides.length - 1]!, spec);
+  const reached = isGoalForm(sides[sides.length - 1]!, spec);
+  const final = named || reached;
+  if (final && spec.given) {
+    // The goal is known: its name right after the start is no calculation,
+    // and the goal alone is a copy, unless a form on the way came first.
+    if (!reached) {
+      return { kind: 'skipped', what: 'simplify' };
+    }
+    const worked =
+      accepted.length > 0 ||
+      sides.slice(0, -1).some(sd => !isGoalForm(sd, spec));
+    if (!worked) {
+      return { kind: 'skipped', what: 'start' };
+    }
+  }
   return {
     kind: 'accepted',
     final,

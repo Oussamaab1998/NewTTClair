@@ -237,6 +237,8 @@ export interface Frame {
   lastRaw?: string;
   /** Lines steps: the lines accepted so far. */
   lines?: string[];
+  /** A method step written with a letter (f(−x), f′(x)): his right lines on the way, oldest first. */
+  exprLines?: string[];
   /** A repair script: the stage he is at, the acts used (cap), the "that is all" taps on an incomplete list. */
   stage?: number;
   acts?: number;

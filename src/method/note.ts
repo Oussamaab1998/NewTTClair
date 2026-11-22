@@ -24,7 +24,11 @@ export type NeutralCode =
   | 'expr_denominator'
   | 'expr_whole'
   /** The fraction bar does not cover a whole sum: brackets. */
-  | 'expr_parentheses';
+  | 'expr_parentheses'
+  /** The goal he knew (f(x), the « Montrer que » form) written alone: the calculation comes first. */
+  | 'expr_show_start'
+  /** The start, then the goal's name: the simplified form is missing between them. */
+  | 'expr_show_simplify';
 
 export type MethodNote =
   /** After the plan is ordered: "‹card› comes after ‹cards›, because it uses their results". */
