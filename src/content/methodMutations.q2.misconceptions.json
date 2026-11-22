@@ -5,6 +5,8 @@
     "category": "math",
     "description": "The draws are counted from the other colour.",
     "signature": "4*3*2/(3*2*1) for 'no red'",
+    "title": "Compter avec l’autre couleur",
+    "why": "On compte les boules de la couleur demandée, pas celles de l’autre couleur.",
     "repairComponent": "method:small_box",
     "feedback": {
       "ar": [
@@ -33,6 +35,8 @@
     "category": "math",
     "description": "The count of the earlier event is used for this event.",
     "signature": "60 for 'no red'",
+    "title": "Reprendre le nombre de l’événement d’avant",
+    "why": "Chaque événement a ses propres tirages. On compte ceux de cet événement.",
     "repairComponent": "method:claim_test",
     "feedback": {
       "ar": [
@@ -61,6 +65,8 @@
     "category": "math",
     "description": "The opposite of the earlier event is taken for this event.",
     "signature": "1 - P(A) for P(B)",
+    "title": "Prendre le contraire de l’événement d’avant",
+    "why": "Cet événement n’est pas le contraire du précédent. On le calcule pour lui-même.",
     "repairComponent": "method:claim_test",
     "feedback": {
       "ar": [
@@ -89,6 +95,8 @@
     "category": "math",
     "description": "The opposite of 'exactly one' is taken for 'at least one'.",
     "signature": "1 - P(A) for 'at least one'",
+    "title": "Faire 1 moins le mauvais événement",
+    "why": "Le contraire de « au moins une » est « aucune ». On fait 1 moins la probabilité de « aucune ».",
     "repairComponent": "method:claim_test",
     "feedback": {
       "ar": [
@@ -117,6 +125,8 @@
     "category": "math",
     "description": "Two probabilities are added that do not cover all the cases.",
     "signature": "P(A) + P(B) for 'at least one'",
+    "title": "Additionner des cas qui ne couvrent pas tout",
+    "why": "Les cas additionnés doivent couvrir tout l’événement, sans en oublier un.",
     "feedback": {
       "ar": [
         {
@@ -144,6 +154,8 @@
     "category": "math",
     "description": "The probability of the opposite event is given.",
     "signature": "1/6 for 'at least one'",
+    "title": "Oublier le 1 moins",
+    "why": "La probabilité trouvée est celle de l’événement contraire. Il reste à faire 1 moins ce nombre.",
     "feedback": {
       "ar": [
         {
@@ -171,6 +183,8 @@
     "category": "math",
     "description": "The count of 'exactly one' is given for 'at least one'.",
     "signature": "60 for 'at least one'",
+    "title": "Calculer « une seule » quand on demande « au moins une »",
+    "why": "« Au moins une » compte aussi les tirages avec deux ou trois boules de cette couleur.",
     "feedback": {
       "ar": [
         {
@@ -198,6 +212,8 @@
     "category": "math",
     "description": "The count of the opposite event is given as the wanted count.",
     "signature": "20 for 'at least one'",
+    "title": "Donner le nombre de l’événement contraire",
+    "why": "Ce nombre compte l’événement contraire. On l’enlève du nombre total de tirages.",
     "feedback": {
       "ar": [
         {

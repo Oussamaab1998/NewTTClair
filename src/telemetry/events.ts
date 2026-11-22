@@ -344,11 +344,56 @@ export const EventSchema = z.discriminatedUnion('t', [
     /** B4 (2026-10-22): queued by the rules with no card (the walk-through replaced it). */
     silent: z.literal(true).optional(),
   }),
+  // «Mes erreurs» (docs/MISTAKES_PLAN.md): the engine named an error in his
+  // work on the board; `stepId` is the step, or `solo` when only the node is
+  // known. No line text: the line stays in the error log on the phone.
+  z.strictObject({
+    ...base,
+    t: z.literal('error_noted'),
+    misconceptionId: Id,
+    node: Id.optional(),
+    source: z.enum(['line', 'pick', 'similar']),
+  }),
+  // Accounts (D95, docs/ACCOUNTS_PLAN.md): its own session `account-…`,
+  // exerciseId and questionId `account`, stepId the action. Never the code,
+  // the e-mail, the phone or the password.
+  z.strictObject({
+    ...base,
+    t: z.literal('account'),
+    action: z.enum([
+      'created',
+      'signed_in',
+      'signed_out',
+      'deleted',
+      'took_over',
+      'signed_out_elsewhere',
+    ]),
+    kind: z.enum(['email', 'phone']).optional(),
+  }),
+  z.strictObject({
+    ...base,
+    t: z.literal('code'),
+    action: z.enum(['checked', 'accepted', 'refused']),
+    reason: z
+      .enum(['unknown', 'used', 'expired', 'too_many', 'offline', 'signed_out'])
+      .optional(),
+  }),
+  // «Mes erreurs»: the list and «Revoir» (its own session `errors-…`,
+  // exerciseId `mistakes`, questionId `errors`; `stepId` is the error id, or
+  // `list`). `correct`: his tap or pick found the wrong part / the right line.
+  z.strictObject({
+    ...base,
+    t: z.literal('error_review'),
+    action: z.enum(['list', 'filter', 'open', 'tap', 'pick', 'understood']),
+    misconceptionId: Id.optional(),
+    correct: z.boolean().optional(),
+    filter: z.enum(['all', 'nouvelle', 'en_cours', 'reussie']).optional(),
+  }),
 ]);
 export type Event = z.infer<typeof EventSchema>;
 export type EventType = Event['t'];
 
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
+export type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
   ? Omit<T, K>
   : never;
 

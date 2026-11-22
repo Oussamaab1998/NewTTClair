@@ -111,6 +111,20 @@ const samples: Record<EventType, Record<string, unknown>> = {
       representation: 'EventPicker',
     },
   },
+  account: { t: 'account', action: 'created', kind: 'phone' },
+  code: { t: 'code', action: 'refused', reason: 'used' },
+  error_review: {
+    t: 'error_review',
+    action: 'tap',
+    misconceptionId: 'mut.adds_along_path',
+    correct: true,
+  },
+  error_noted: {
+    t: 'error_noted',
+    misconceptionId: 'mut.adds_along_path',
+    node: 'a_and_f',
+    source: 'line',
+  },
   teacher_note: {
     t: 'teacher_note',
     noteId: 'note-12',

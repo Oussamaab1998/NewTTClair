@@ -29,11 +29,8 @@ import {
 } from './board';
 import type { QuestionCtx } from './conductor/conductor';
 import type { ConductorState } from './conductor/types';
-import {
-  forgetWarmup,
-  loadProfile,
-  saveProfile,
-} from '../ai/profile/profile';
+import { forgetWarmup, loadProfile, saveProfile } from '../ai/profile/profile';
+import { forgetExercise, loadErrors, saveErrors } from '../mistakes/log';
 
 export interface QuestionRecord {
   v: 1;
@@ -339,8 +336,8 @@ export function clearResume(
 
 /**
  * «ابدا من جديد»: the exercise starts from scratch, so its question records,
- * resume points and the AI-led screen's carried results go (the event log
- * keeps its history).
+ * resume points, the AI-led screen's carried results and its errors in «Mes
+ * erreurs» go (the event log keeps its history).
  */
 export function clearExerciseProgress(
   store: KeyValueStore,
@@ -352,6 +349,8 @@ export function clearExerciseProgress(
     store.remove(resumeKey(exerciseId, q));
     store.remove(`ai.carried.v1.${exerciseId}.${q}`);
   }
+  // «Mes erreurs» forgets what he did in it.
+  saveErrors(store, forgetExercise(loadErrors(store), exerciseId));
   // Started from scratch: its warm-up is asked again.
   const profile = loadProfile(store);
   if (profile) {

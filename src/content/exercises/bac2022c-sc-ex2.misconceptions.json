@@ -4,6 +4,8 @@
     "skillId": "simultaneous-draw",
     "description": "Counts ordered draws in a simultaneous draw (each group counted once per order).",
     "signature": "720 for C(10,3); 360 for the draws of A",
+    "title": "Compter les tirages dans l’ordre",
+    "why": "Les boules sont tirées en même temps : un même groupe ne compte qu’une fois, quel que soit l’ordre.",
     "repairComponent": "GroupBoxes",
     "feedback": {
       "ar": [
@@ -31,6 +33,8 @@
     "skillId": "combinations-count",
     "description": "Counts balls instead of draws.",
     "signature": "10 for the number of draws",
+    "title": "Compter les boules au lieu des tirages",
+    "why": "Un tirage, c’est un groupe de boules prises ensemble. On compte les groupes possibles.",
     "repairComponent": "OutcomeSpace",
     "feedback": {
       "ar": [
@@ -85,6 +89,8 @@
     "skillId": "simultaneous-draw",
     "description": "Counts as if each ball were put back before the next one.",
     "signature": "1000 draws; P(A) = 54/125; P(B) = 27/125",
+    "title": "Compter comme si on remettait les boules",
+    "why": "Ici, une boule tirée n’est pas remise. Elle ne peut pas sortir une deuxième fois.",
     "repairComponent": "OutcomeSpace",
     "feedback": {
       "ar": [
@@ -247,6 +253,8 @@
     "skillId": "event-as-set",
     "description": "Reads «une seule» as «au moins une».",
     "signature": "P(A) = 5/6 (at least one red)",
+    "title": "Calculer « au moins une » quand on demande « une seule »",
+    "why": "« Une seule » veut dire exactement une. « Au moins une » compte aussi deux ou trois.",
     "repairComponent": "EventPicker",
     "feedback": {
       "ar": [
@@ -327,6 +335,8 @@
     "skillId": "event-as-set",
     "description": "Selects exactly the draws outside the event.",
     "signature": "EventPicker: the complement selected",
+    "title": "Choisir les tirages hors de l’événement",
+    "why": "On choisit les tirages qui réalisent l’événement, pas ceux qui ne le réalisent pas.",
     "repairComponent": "EventPicker",
     "feedback": {
       "ar": [
@@ -381,6 +391,8 @@
     "skillId": "ordering-vs-choosing",
     "description": "Divides the ordered count by the number of balls in a box instead of the number of orderings of a box.",
     "signature": "240 = 720 / 3 for C(10,3); 8 = 24 / 3 for 4 balls, 3 drawn",
+    "title": "Diviser par le nombre de boules au lieu des ordres",
+    "why": "Pour enlever l’ordre, on divise par le nombre de façons de ranger les boules d’un groupe.",
     "repairComponent": "GroupBoxes",
     "feedback": {
       "ar": [
@@ -463,6 +475,8 @@
     "category": "math",
     "description": "Gives the number of balls of one colour as the reason to multiply.",
     "signature": "multiplies because there are more black balls",
+    "title": "Multiplier parce qu’une couleur a plus de boules",
+    "why": "On multiplie parce que chaque choix d’une couleur va avec chaque choix de l’autre, pas à cause du nombre de boules.",
     "feedback": {
       "ar": [
         {

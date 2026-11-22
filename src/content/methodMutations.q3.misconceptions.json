@@ -5,6 +5,8 @@
     "category": "math",
     "description": "Question 3 slip p_single_trial.",
     "signature": "p_single_trial",
+    "title": "Donner la probabilité d’un seul tirage pour toute la suite",
+    "why": "Une suite de tirages indépendants, c’est le produit des probabilités de chaque tirage.",
     "repairComponent": "method:independence",
     "feedback": {
       "ar": [
@@ -33,6 +35,8 @@
     "category": "math",
     "description": "Question 3 slip forgets_failures.",
     "signature": "forgets_failures",
+    "title": "Oublier les échecs dans la suite",
+    "why": "La suite contient aussi les échecs. On multiplie par la probabilité d’un échec pour chacun d’eux.",
     "feedback": {
       "ar": [
         {
@@ -60,6 +64,8 @@
     "category": "math",
     "description": "Question 3 slip forgets_successes.",
     "signature": "forgets_successes",
+    "title": "Oublier les succès dans la suite",
+    "why": "La suite contient aussi les succès. On multiplie par la probabilité d’un succès pour chacun d’eux.",
     "feedback": {
       "ar": [
         {
@@ -87,6 +93,8 @@
     "category": "math",
     "description": "Question 3 slip adds_instead_of_multiplies.",
     "signature": "adds_instead_of_multiplies",
+    "title": "Additionner les tirages au lieu de les multiplier",
+    "why": "Des tirages indépendants se multiplient. Avec l’addition, on peut dépasser 1.",
     "repairComponent": "method:independence",
     "feedback": {
       "ar": [
@@ -115,6 +123,8 @@
     "category": "math",
     "description": "Question 3 slip reads_choose_as_fraction.",
     "signature": "reads_choose_as_fraction",
+    "title": "Lire le nombre de combinaisons comme une fraction",
+    "why": "Les combinaisons de k parmi n comptent des façons de choisir. Ce n’est pas une division de n par k.",
     "repairComponent": "method:small_box",
     "feedback": {
       "ar": [
@@ -143,6 +153,8 @@
     "category": "math",
     "description": "Question 3 slip n_for_count.",
     "signature": "n_for_count",
+    "title": "Donner n comme nombre de suites",
+    "why": "Le nombre de suites, ce sont les combinaisons de k parmi n, pas n.",
     "repairComponent": "method:slots_bridge",
     "feedback": {
       "ar": [
@@ -171,6 +183,8 @@
     "category": "math",
     "description": "Question 3 slip k_for_count.",
     "signature": "k_for_count",
+    "title": "Donner k comme nombre de suites",
+    "why": "Le nombre de suites, c’est le nombre de façons de placer les succès : les combinaisons de k parmi n.",
     "repairComponent": "method:slots_bridge",
     "feedback": {
       "ar": [
@@ -199,6 +213,8 @@
     "category": "math",
     "description": "Question 3 slip one_sequence_as_P_X_k.",
     "signature": "one_sequence_as_P_X_k",
+    "title": "Donner une seule suite pour toute la probabilité",
+    "why": "Ce nombre est la probabilité d’une seule suite. On multiplie par le nombre de suites qui ont autant de succès.",
     "repairComponent": "method:law_table",
     "feedback": {
       "ar": [
@@ -227,6 +243,8 @@
     "category": "math",
     "description": "Question 3 slip count_given_as_probability.",
     "signature": "count_given_as_probability",
+    "title": "Donner un nombre de suites comme probabilité",
+    "why": "Le nombre de suites n’est pas une probabilité. On le multiplie par la probabilité d’une suite.",
     "repairComponent": "method:law_table",
     "feedback": {
       "ar": [
@@ -255,6 +273,8 @@
     "category": "math",
     "description": "Question 3 slip x_given_as_probability.",
     "signature": "x_given_as_probability",
+    "title": "Donner la valeur de X comme probabilité",
+    "why": "k est une valeur de X, pas une probabilité. On calcule p(X = k).",
     "feedback": {
       "ar": [
         {
@@ -282,6 +302,8 @@
     "category": "math",
     "description": "Question 3 slip law_forgets_failures.",
     "signature": "law_forgets_failures",
+    "title": "Oublier les échecs dans la loi",
+    "why": "Chaque suite contient aussi des échecs : on multiplie par leur probabilité.",
     "repairComponent": "method:law_table",
     "feedback": {
       "ar": [
@@ -310,6 +332,8 @@
     "category": "math",
     "description": "Question 3 slip law_n_for_count.",
     "signature": "law_n_for_count",
+    "title": "Multiplier par n au lieu du nombre de suites",
+    "why": "On multiplie par le nombre de suites, les combinaisons de k parmi n, pas par n.",
     "repairComponent": "method:law_table",
     "feedback": {
       "ar": [
@@ -338,6 +362,8 @@
     "category": "math",
     "description": "Question 3 slip mean_of_one_trial_for_n.",
     "signature": "mean_of_one_trial_for_n",
+    "title": "Donner l’espérance d’une seule épreuve",
+    "why": "Pour n épreuves, l’espérance est n fois p.",
     "repairComponent": "method:mean_runs",
     "feedback": {
       "ar": [
@@ -366,6 +392,8 @@
     "category": "math",
     "description": "Question 3 slip n_instead_of_np.",
     "signature": "n_instead_of_np",
+    "title": "Donner n comme espérance",
+    "why": "L’espérance de la loi binomiale est n fois p, pas n.",
     "repairComponent": "method:mean_runs",
     "feedback": {
       "ar": [
@@ -394,6 +422,8 @@
     "category": "math",
     "description": "Question 3 slip variance_as_mean.",
     "signature": "variance_as_mean",
+    "title": "Donner l’espérance comme variance",
+    "why": "La variance, c’est n fois p fois (1 moins p). Sans le (1 moins p), on retrouve l’espérance.",
     "repairComponent": "method:spread",
     "feedback": {
       "ar": [
@@ -422,6 +452,8 @@
     "category": "math",
     "description": "Question 3 slip variance_forgets_n.",
     "signature": "variance_forgets_n",
+    "title": "Oublier n dans la variance",
+    "why": "Pour n épreuves, la variance est n fois celle d’une seule épreuve.",
     "repairComponent": "method:independence",
     "feedback": {
       "ar": [
@@ -450,6 +482,8 @@
     "category": "math",
     "description": "Question 3 slip variance_p_squared.",
     "signature": "variance_p_squared",
+    "title": "Prendre p fois p pour la variance",
+    "why": "La variance utilise p fois (1 moins p), pas p fois p.",
     "repairComponent": "method:spread",
     "feedback": {
       "ar": [
@@ -478,6 +512,8 @@
     "category": "math",
     "description": "Question 3 slip binomial_for_dependent.",
     "signature": "binomial_for_dependent",
+    "title": "Utiliser la loi binomiale sans remise",
+    "why": "La loi binomiale demande des tirages indépendants. Sans remise, les tirages ne sont pas indépendants.",
     "feedback": {
       "ar": [
         {
