@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   choiceMath: {
     fontFamily: theme.font.family.math.family,

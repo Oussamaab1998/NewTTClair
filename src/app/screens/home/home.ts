@@ -3,18 +3,20 @@
  * computed from what the app already keeps: the catalog, the done parts, the
  * lesson board's question records, the event log and the warm-ups. Pure.
  *
- * - The hero: «كمّل وين وقفت» on the most recent unfinished exercise (at the
- *   question he was on, else the first one not done); with nothing started,
- *   «نقترحو تبدا بـ» the first exercise of his class; his class has none
- *   yet (1ère, a section with no paper yet): «التمارين متاع قسمك في الطريق»
- *   (owner, 2026-11-17: never push a bac exercise on him); everything done:
- *   «كمّلت التمارين الكل».
- * - Effort counts only (questions finished, exercises started, days this
- *   week): never a level or a weakness (D8).
+ * - The hero: «Reprends là où tu en étais» on the most recent unfinished
+ *   exercise (at the question he was on, else the first one not done); with
+ *   nothing started, «Pour commencer» and the first exercise of his class;
+ *   his class has none yet (1ère, a section with no paper yet): «Les
+ *   exercices de ta classe arrivent» (owner, 2026-11-17: never push a bac
+ *   exercise on him); everything done: «Tu as fini tous les exercices». The
+ *   suggestion is never a locked exercise (D95): with every open one of his
+ *   class done, the hero says so too, and the access strip under it says
+ *   what a code opens.
  * - The domains (probability, analysis, sequences, complex: the `domain` ids
  *   of the curriculum map) with their exercises and progress; a domain with
- *   no exercise yet is «قريبا».
- * - The exam sessions, from the exercise ids (`bac2022p-…`, `bac2022c-…`).
+ *   no exercise yet is «Bientôt».
+ * - No effort counts and no exam-session cards (owner, 2026-11-19: removed).
+ *   The exam session of an exercise still names its source in the hero.
  */
 import type { CatalogEntry } from '../../exercises';
 import { partKey } from '../../../state/doneParts';
@@ -74,12 +76,6 @@ export type HomeHero =
   /** His class has no exercise yet. */
   | { kind: 'soon' };
 
-export interface HomeStats {
-  questionsDone: number;
-  exercisesStarted: number;
-  daysThisWeek: number;
-}
-
 export interface HomeDomainCard {
   domain: HomeDomain;
   exercises: number;
@@ -87,46 +83,30 @@ export interface HomeDomainCard {
   total: number;
 }
 
-export interface HomeSessionCard extends ExamSession {
-  exercises: number;
-}
-
 export interface HomeData {
   hero: HomeHero;
-  /** Null when he has not started anything (the counts would all be 0). */
-  stats: HomeStats | null;
+  /** He has started an exercise («Bonjour»; new: «Bienvenue»). */
+  returning: boolean;
   domains: HomeDomainCard[];
-  sessions: HomeSessionCard[];
 }
 
 export interface HomeInput {
   catalog: readonly CatalogEntry[];
   done: ReadonlySet<string>;
   activity: readonly Activity[];
-  /** Days he practised (any time), as local-midnight timestamps or any time in the day. */
-  activeDays: readonly number[];
   warmupSeen: (exerciseId: string) => boolean;
   /**
    * The exercises of his class (from the curriculum map): the suggestion is
    * one of them. Null: any exercise.
    */
   forClass: ReadonlySet<string> | null;
-  now: number;
+  /**
+   * Can this exercise open now (the account's lock, D95)? The suggestion
+   * skips the closed ones; resuming one he started stays (its tap goes
+   * through the guard). Absent: everything is open.
+   */
+  isOpen?: (exerciseId: string) => boolean;
 }
-
-/** Local midnight of the Monday of this week (the Tunisian school week). */
-export function weekStart(now: number): number {
-  const d = new Date(now);
-  d.setHours(0, 0, 0, 0);
-  const sinceMonday = (d.getDay() + 6) % 7;
-  d.setDate(d.getDate() - sinceMonday);
-  return d.getTime();
-}
-
-const dayOf = (t: number) => {
-  const d = new Date(t);
-  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-};
 
 export function homeData(input: HomeInput): HomeData {
   const exercises = input.catalog.flatMap(e =>
@@ -179,7 +159,9 @@ export function homeData(input: HomeInput): HomeData {
     if (mine.length === 0) {
       return { kind: 'soon' };
     }
-    const pick = mine.find(x => !started.includes(x));
+    const pick = mine.find(
+      x => !started.includes(x) && (input.isOpen?.(x.id) ?? true),
+    );
     if (pick) {
       return {
         kind: 'start',
@@ -191,22 +173,6 @@ export function homeData(input: HomeInput): HomeData {
     return { kind: 'allDone' };
   })();
 
-  const from = weekStart(input.now);
-  const days = new Set(
-    [...input.activeDays, ...input.activity.map(a => a.at)]
-      .filter(t => t >= from && t <= input.now)
-      .map(dayOf),
-  );
-  const questionsDone = exercises.reduce((n, x) => n + doneCount(x.id), 0);
-  const stats: HomeStats | null =
-    started.length > 0
-      ? {
-          questionsDone,
-          exercisesStarted: started.length,
-          daysThisWeek: days.size,
-        }
-      : null;
-
   const domains = HOME_DOMAINS.map((domain): HomeDomainCard => {
     const of = exercises.filter(x => x.subject === domain);
     return {
@@ -217,32 +183,15 @@ export function homeData(input: HomeInput): HomeData {
     };
   });
 
-  const sessions = new Map<string, HomeSessionCard>();
-  for (const x of exercises) {
-    const s = examSession(x.id);
-    if (s) {
-      const card = sessions.get(s.id) ?? { ...s, exercises: 0 };
-      card.exercises += 1;
-      sessions.set(s.id, card);
-    }
-  }
-  const sessionList = [...sessions.values()].sort(
-    (a, b) =>
-      b.year - a.year ||
-      (a.kind === b.kind ? 0 : a.kind === 'principale' ? -1 : 1),
-  );
-
-  return { hero, stats, domains, sessions: sessionList };
+  return { hero, returning: started.length > 0, domains };
 }
 
-/** The exercises of a domain or a session (the picker behind a home card). */
+/** The exercises of a domain (the picker behind a home card). */
 export function catalogOf(
   catalog: readonly CatalogEntry[],
-  only: { domain: HomeDomain } | { session: string },
+  only: { domain: HomeDomain },
 ): CatalogEntry[] {
-  return catalog.filter(e =>
-    'domain' in only
-      ? e.result.ok && e.result.loaded.exercise.subject === only.domain
-      : examSession(e.id)?.id === only.session,
+  return catalog.filter(
+    e => e.result.ok && e.result.loaded.exercise.subject === only.domain,
   );
 }

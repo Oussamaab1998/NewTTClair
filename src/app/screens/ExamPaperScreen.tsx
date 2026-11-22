@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 
 import type { LoadedExercise } from '../../content/loader';
 import type { PaperPart, PaperQuestion, Rich } from '../../content/schema';
-import { RichText } from '../../lesson/blocks/RichText';
 import { RichView } from '../../lesson/feed/RichView';
 import { PaperBackground } from '../../lesson/paper/PaperBackground';
 import { doneParts, partKey, type DoneRecord } from '../../state/doneParts';
@@ -235,18 +234,11 @@ export function ExamPaperScreen({
           }
           testID="exam-paper-start"
         >
-          {next.resume ? (
-            // Arabic, then the part label as its own LTR run.
-            <RichText
-              runs={[
-                { ar: `${t('picker.resumeFrom')} ` },
-                { fr: partLabel(next.partId) },
-              ]}
-              style={styles.primaryText}
-            />
-          ) : (
-            <Text style={styles.primaryText}>{t('picker.start')}</Text>
-          )}
+          <Text style={styles.primaryText}>
+            {next.resume
+              ? `${t('picker.resumeFrom')} ${partLabel(next.partId)}`
+              : t('picker.start')}
+          </Text>
         </Pressable>
         {ex.parts.some(p => done.has(partKey(ex.id, p.id))) && (
           <ResetLink exerciseId={ex.id} onPress={() => setResetOpen(true)} />
@@ -363,7 +355,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.tag,
     overflow: 'hidden',
     paddingHorizontal: theme.space.md,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   draftTag: {
     ...theme.font.small,
@@ -374,7 +366,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.tag,
     overflow: 'hidden',
     paddingHorizontal: theme.space.xs,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   body: { flex: 1 },
   // Transparent: the paper (grid) is the body's background.
@@ -461,7 +453,7 @@ const styles = StyleSheet.create({
   soon: {
     ...theme.font.small,
     color: theme.color.inkDisabled,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   bottom: {
     paddingHorizontal: theme.layout.gutter,
@@ -481,5 +473,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
     textAlign: 'center',
+    writingDirection: 'ltr',
   },
 });

@@ -16,14 +16,14 @@ describe('TypingBubble', () => {
     jest.useFakeTimers();
     await render(<TypingBubble />);
     expect(screen.getByTestId('hybrid-waiting')).toHaveTextContent(
-      'الأستاذ يكتب',
+      'Le prof écrit',
     );
     expect(screen.queryByTestId('hybrid-waiting-long')).toBeNull();
     await act(async () => {
       jest.advanceTimersByTime(LONG_WAIT_MS);
     });
     expect(screen.getByTestId('hybrid-waiting-long')).toHaveTextContent(
-      'مازال شوية',
+      'Encore un peu',
     );
   });
 

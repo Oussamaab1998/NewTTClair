@@ -731,6 +731,6 @@ const styles = StyleSheet.create({
   toolLabel: {
     ...theme.font.small,
     color: theme.color.onInk.muted,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

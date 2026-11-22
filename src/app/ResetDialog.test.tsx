@@ -68,7 +68,7 @@ const dialogEvents = () =>
     );
 const RESET = 'reset-bac2022c-ex2';
 
-describe('«ابدا من جديد» (start the exercise from scratch)', () => {
+describe('«Recommencer» (start the exercise from scratch)', () => {
   it('the link shows only on an exercise with a done part', async () => {
     await renderApp({ doneBefore: false });
     expect(screen.queryByTestId(RESET)).toBeNull();
@@ -80,21 +80,21 @@ describe('«ابدا من جديد» (start the exercise from scratch)', () => {
     await renderApp();
     expect(screen.getByTestId('open-1b')).toHaveTextContent('✓1.b');
     expect(screen.getByTestId('resume-bac2022c-ex2')).toHaveTextContent(
-      /كمّل من/,
+      /Continuer à la question/,
     );
     await fireEvent.press(screen.getByTestId(RESET));
     expect(
       screen.getByText(
-        'تحب تبدا التمرين هذا من جديد؟ العلامات متاع التقدّم باش تتمسح.',
+        'Recommencer cet exercice ? Ta progression sera effacée.',
       ),
     ).toBeOnTheScreen();
-    // Focus starts on «لا».
+    // Focus starts on «Annuler».
     expect(focus).toHaveBeenCalledWith(expect.anything(), 'focus');
     await fireEvent.press(screen.getByTestId('reset-confirm'));
     expect(screen.queryByTestId('reset-dialog')).toBeNull();
     expect(screen.getByTestId('open-1b')).toHaveTextContent(/^1\.b$/);
     expect(screen.getByTestId('resume-bac2022c-ex2')).toHaveTextContent(
-      'نبداو',
+      'Commencer',
     );
     expect(screen.queryByTestId(RESET)).toBeNull();
     expect(dialogEvents()).toEqual([
@@ -107,7 +107,7 @@ describe('«ابدا من جديد» (start the exercise from scratch)', () => {
     focus.mockRestore();
   });
 
-  it('three ways to cancel («لا», outside, back gesture): nothing changes, each logged', async () => {
+  it('three ways to cancel («Annuler», outside, back gesture): nothing changes, each logged', async () => {
     await renderApp();
     const open = () => fireEvent.press(screen.getByTestId(RESET));
     await open();
@@ -136,7 +136,7 @@ describe('«ابدا من جديد» (start the exercise from scratch)', () => {
     await fireEvent.press(screen.getByTestId(RESET));
     await fireEvent.press(screen.getByTestId('reset-confirm'));
     expect(screen.getByTestId('exam-q-1b-current')).toBeOnTheScreen();
-    expect(screen.getByTestId('exam-paper-start')).toHaveTextContent('نبداو');
+    expect(screen.getByTestId('exam-paper-start')).toHaveTextContent('Commencer');
     expect(screen.queryByTestId(RESET)).toBeNull();
   });
 

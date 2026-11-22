@@ -57,8 +57,8 @@ import { RichText } from '../../../../lesson/blocks/RichText';
 import { RichView } from '../../../../lesson/feed/RichView';
 import { AskProvider } from './AskProvider';
 import { MathBlock } from '../../../../lesson/math/MathBlock';
-import { toPlainText } from '../../../../lesson/rich/runs';
 import { theme } from '../../../../theme';
+import { exerciseName } from '../../../exercises';
 import { TypingBubble } from '../TypingBubble';
 import { MathKeys } from './MathKeys';
 import { insertKey, latexToTyped, type MathKey } from './typed';
@@ -144,7 +144,7 @@ function Preview({ blocks }: { blocks: readonly TeacherBlock[] }) {
   const first = blocks.find(b => b.type !== 'math');
   const rich: Rich | null =
     first?.type === 'ar'
-      ? { ar: [{ ar: `${t('hybrid.teacher.folded')} ` }, ...first.runs] }
+      ? { ar: [{ fr: `${t('hybrid.teacher.folded')} ` }, ...first.runs] }
       : first?.type === 'fr'
       ? { fr: first.text }
       : null;
@@ -180,7 +180,7 @@ function HisBubble({ his }: { his: His }) {
         )}
         {his.kind === 'menu' && (
           <>
-            <Text style={[styles.hisText, styles.rtl]}>
+            <Text style={[styles.hisText, styles.ltr]}>
               {t(`hybrid.teacher.menu.${his.ask}`)}
             </Text>
             {his.pressed.kind === 'math' ? (
@@ -201,12 +201,12 @@ function HisBubble({ his }: { his: His }) {
           </>
         )}
         {his.kind === 'simpler' && (
-          <Text style={[styles.hisText, styles.rtl]}>
+          <Text style={[styles.hisText, styles.ltr]}>
             {t('hybrid.teacher.notYet')}
           </Text>
         )}
         {his.kind === 'understood' && (
-          <Text style={[styles.hisText, styles.rtl]}>
+          <Text style={[styles.hisText, styles.ltr]}>
             {t('hybrid.teacher.understood')}
           </Text>
         )}
@@ -214,9 +214,10 @@ function HisBubble({ his }: { his: His }) {
       {notes.length > 0 && (
         <RichText
           runs={[
-            { ar: `${t('hybrid.teacher.read')} ` },
             {
-              fr: notes.map(n => `${n.word} = ${n.symbol}`).join(', '),
+              fr: `${t('hybrid.teacher.read')} ${notes
+                .map(n => `${n.word} = ${n.symbol}`)
+                .join(', ')}`,
             },
           ]}
           style={styles.note}
@@ -539,7 +540,15 @@ export function TeacherScreen({
   const title = question
     ? (question.ctx.loaded.exercise.title as Rich | undefined) ?? null
     : null;
-  const exerciseName = title?.ar ? toPlainText(title.ar) : title?.fr ?? '';
+  // Its French name (owner, 2026-11-19: no Arabic exercise names).
+  const name = title?.fr ? exerciseName(title.fr) : '';
+  // «Sur : Arbre de probabilité, question 2».
+  const about = question
+    ? [
+        t('hybrid.teacher.about', { exercise: name }),
+        question.ctx.pack.label,
+      ].join(' ')
+    : '';
   const fieldRtl = text === '' || /^[\s]*[\u0600-\u06FF]/.test(text);
 
   return (
@@ -573,18 +582,13 @@ export function TeacherScreen({
         <View style={styles.chipRow}>
           {!isGeneral && question ? (
             <View style={styles.chip} testID="teacher-chip-exercise">
-              <RichText
-                runs={[
-                  {
-                    ar: `${t('hybrid.teacher.about', {
-                      exercise: exerciseName,
-                    })} `,
-                  },
-                  { fr: question.ctx.pack.label },
-                ]}
+              <Text
                 style={styles.chipText}
                 numberOfLines={1}
-              />
+                accessibilityLanguage="fr"
+              >
+                {about}
+              </Text>
               <Pressable
                 style={styles.chipClose}
                 accessibilityRole="button"
@@ -827,13 +831,13 @@ const styles = StyleSheet.create({
     ...theme.font.header,
     color: theme.color.textPrimary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   subtitle: {
     ...theme.font.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   chipRow: {
     flexDirection: theme.reading.row,
@@ -860,7 +864,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textPrimary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
     flexShrink: 1,
   },
   chipClose: {
@@ -884,7 +888,7 @@ const styles = StyleSheet.create({
   chipBackText: {
     ...theme.font.small,
     color: theme.color.textPrimary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   thread: { flex: 1 },
   threadContent: {
@@ -987,7 +991,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   secondary: {
     flex: 1,
@@ -1004,7 +1008,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textPrimary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   off: { opacity: theme.opacity.disabled },
   link: {
@@ -1016,7 +1020,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.pen,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   bar: {
     backgroundColor: theme.color.surfaceCard,

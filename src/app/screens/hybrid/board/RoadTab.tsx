@@ -76,6 +76,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

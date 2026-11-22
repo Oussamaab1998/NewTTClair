@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textSecondary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
     textAlign: 'right',
   },
   // A line of maths: always left to right.

@@ -105,10 +105,12 @@ async function ask(text: string) {
 describe('TeacherScreen', () => {
   it('shows the header, the exercise chip and an empty thread', async () => {
     await open(fakeAi().ai);
-    expect(screen.getByText('الأستاذ')).toBeTruthy();
-    expect(screen.getByText('يفسّرلك حتى تفهم')).toBeTruthy();
+    expect(screen.getByText('Le prof')).toBeTruthy();
+    expect(
+      screen.getByText("Il t'explique jusqu'à ce que tu comprennes"),
+    ).toBeTruthy();
     expect(screen.getByTestId('teacher-chip-exercise')).toHaveTextContent(
-      /على: تمرين الشجرة، السؤال/,
+      /Sur : Arbre de probabilité, question/,
     );
     expect(screen.getByTestId('teacher-empty')).toBeTruthy();
     expect(screen.getByTestId('teacher-keys')).toBeTruthy();
@@ -149,13 +151,13 @@ describe('TeacherScreen', () => {
       'الكلام هذا كتبو الذكاء الاصطناعي، والحساب يثبّتو المحرّك.',
     );
     expect(screen.getByTestId('teacher-understood')).toHaveTextContent(
-      'فهمت ✓',
+      "J'ai compris ✓",
     );
     expect(screen.getByTestId('teacher-not-yet')).toHaveTextContent(
-      'مازال ما فهمتش',
+      "Je n'ai toujours pas compris",
     );
     expect(screen.getByTestId('teacher-back')).toHaveTextContent(
-      'نرجعو للتمرين',
+      "Retour à l'exercice",
     );
     expect(onEvent).toHaveBeenCalledWith(
       expect.objectContaining({ t: 'teacher_answer', source: 'ai' }),
@@ -167,7 +169,7 @@ describe('TeacherScreen', () => {
     await open(f.ai);
     await fireEvent.press(screen.getByTestId('teacher-chip-off'));
     expect(screen.getByTestId('teacher-chip-general')).toHaveTextContent(
-      /سؤال عام، موش على التمرين/,
+      /Question générale, pas sur l'exercice/,
     );
     await ask('chnwa el far9 bin A ∩ B w A ∪ B');
     expect(f.calls[0]!.general).toBe(true);
@@ -189,7 +191,7 @@ describe('TeacherScreen', () => {
     await act(async () => {});
     expect(f.calls).toHaveLength(0);
     expect(screen.getByTestId('teacher-his')).toHaveTextContent(
-      /شنوّة معناها؟/,
+      /Ça veut dire quoi \?/,
     );
     expect(screen.getByTestId('teacher-mark-glossary')).toBeTruthy();
     expect(screen.getByText('« p de A inter F »')).toBeTruthy();
@@ -207,7 +209,7 @@ describe('TeacherScreen', () => {
     await act(async () => {});
     expect(f.calls).toHaveLength(1);
     expect(f.calls[0]).toMatchObject({
-      question: 'علاش نستعملوها هنا؟',
+      question: "Pourquoi on l'utilise ici ?",
       pressed: 'p(A \\cap F)',
     });
   });
@@ -228,7 +230,7 @@ describe('TeacherScreen', () => {
     );
   });
 
-  it('explains again, simpler, on «مازال ما فهمتش», and closes the buttons on «فهمت ✓»', async () => {
+  it("explains again, simpler, on «Je n'ai toujours pas compris», and closes the buttons on «J'ai compris ✓»", async () => {
     const f = fakeAi();
     const { onEvent } = await open(f.ai);
     await ask('chnwa P(A∩F)');
@@ -240,7 +242,7 @@ describe('TeacherScreen', () => {
     await fireEvent.press(screen.getByTestId('teacher-understood'));
     expect(screen.queryByTestId('teacher-understood')).toBeNull();
     expect(screen.getAllByTestId('teacher-his').pop()).toHaveTextContent(
-      'فهمت ✓',
+      "J'ai compris ✓",
     );
     expect(onEvent).toHaveBeenCalledWith({ t: 'teacher_understood' });
   });

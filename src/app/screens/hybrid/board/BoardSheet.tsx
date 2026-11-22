@@ -146,6 +146,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   legendText: {
     ...theme.font.small,
     color: theme.color.textSecondary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   data: { textDecorationLine: 'underline' },
   tapped: {
@@ -131,6 +131,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

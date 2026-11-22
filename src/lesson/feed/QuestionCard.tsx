@@ -641,7 +641,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   buttonText: {
     ...theme.font.body,

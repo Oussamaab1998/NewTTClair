@@ -1,8 +1,9 @@
 /**
- * «في أنا قسم تقرا؟»: the year cards, then (2ème and up) the section cards.
- * Scientific sections only; labels come from the curriculum map. ClassPicker is
- * the screen (before the first chapter list, and «بدّل»); ClassChoice is just
- * the cards, which the onboarding's first screen reuses.
+ * «Tu es en quelle classe ?»: the year cards, then (2ème and up) the section
+ * cards. Scientific sections only; labels come from the curriculum map, in
+ * French only (owner, 2026-11-19: no Arabic names). ClassPicker is the screen
+ * (before the first chapter list, and «Changer»); ClassChoice is just the
+ * cards, which the onboarding's first screen reuses.
  */
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -58,7 +59,7 @@ export function ClassChoice({ year, section, onYear, onSection }: ClassChoicePro
             key={y}
             selected={year === y}
             big={t(`chapters.yearShort.${y}`)}
-            ar={label(y).ar}
+            sub={label(y).fr}
             onPress={() => onYear(y)}
             testID={`class-year-${y}`}
           />
@@ -73,8 +74,7 @@ export function ClassChoice({ year, section, onYear, onSection }: ClassChoicePro
                 key={s}
                 selected={section === s}
                 icon={s}
-                ar={label(s).ar}
-                fr={label(s).fr}
+                name={label(s).fr}
                 onPress={() => onSection(s)}
                 testID={`class-section-${s}`}
               />
@@ -91,7 +91,7 @@ export const sectionForYear = (y: Year, s: SectionId | null) =>
   s !== null && sectionsOf(y).includes(s) ? s : null;
 
 export interface ClassPickerProps {
-  /** The class to show selected (changing it with «بدّل»). */
+  /** The class to show selected (changing it with «Changer»). */
   initial?: StudentClass | null;
   onPick: (cls: StudentClass) => void;
   onBack?: () => void;
@@ -149,12 +149,13 @@ export function ClassPicker({ initial, onPick, onBack }: ClassPickerProps) {
   );
 }
 
+/** A year card («Bac» over «4ème année secondaire (Bac)») or a section card (icon, name). */
 function Card(p: {
   selected: boolean;
   big?: string;
   icon?: SectionId;
-  ar: string;
-  fr?: string;
+  name?: string;
+  sub?: string;
   onPress: () => void;
   testID: string;
 }) {
@@ -168,7 +169,7 @@ function Card(p: {
       onPress={p.onPress}
       accessibilityRole="radio"
       accessibilityState={{ selected: p.selected }}
-      accessibilityLabel={[p.ar, p.fr].filter(Boolean).join('، ')}
+      accessibilityLabel={[p.big, p.name, p.sub].filter(Boolean).join(', ')}
       testID={p.testID}
     >
       {p.selected && (
@@ -182,15 +183,16 @@ function Card(p: {
           <SectionIcon section={p.icon} size={theme.font.size.title} color={theme.color.pen} />
         )}
         <View style={styles.cardText}>
-          <Text style={styles.cardAr}>{p.ar}</Text>
-          {p.fr !== undefined && <Text style={styles.cardFr}>{p.fr}</Text>}
+          {p.name !== undefined && <Text style={styles.cardName}>{p.name}</Text>}
+          {p.sub !== undefined && <Text style={styles.cardSub}>{p.sub}</Text>}
         </View>
       </View>
     </Pressable>
   );
 }
 
-const rtl = { textAlign: 'right', writingDirection: 'rtl' } as const;
+// French lines (LTR) at the reading start of the right-to-left frame.
+const ltrRight = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: theme.color.paper },
@@ -212,9 +214,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backMark: { ...theme.font.header, color: theme.color.ink },
-  title: { ...theme.font.screenTitle, color: theme.color.ink, ...rtl },
-  lead: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
-  subtitle: { ...theme.font.header, color: theme.color.ink, ...rtl },
+  title: { ...theme.font.screenTitle, color: theme.color.ink, ...ltrRight },
+  lead: { ...theme.font.small, color: theme.color.inkMuted, ...ltrRight },
+  subtitle: { ...theme.font.header, color: theme.color.ink, ...ltrRight },
   grid: {
     flexDirection: theme.reading.row,
     flexWrap: 'wrap',
@@ -266,19 +268,14 @@ const styles = StyleSheet.create({
     gap: theme.space.sm,
   },
   cardText: { flex: 1 },
-  cardAr: {
+  cardName: {
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.callout,
     lineHeight: theme.font.lineHeight.body,
     color: theme.color.ink,
-    ...rtl,
+    ...ltrRight,
   },
-  cardFr: {
-    ...theme.font.small,
-    color: theme.color.inkMuted,
-    textAlign: 'right',
-    writingDirection: 'ltr',
-  },
+  cardSub: { ...theme.font.small, color: theme.color.inkMuted, ...ltrRight },
   next: {
     marginTop: theme.space.sm,
     minHeight: theme.size.touch,
@@ -292,5 +289,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.bodyLarge,
     color: theme.color.card,
+    writingDirection: 'ltr',
   },
 });

@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   label: {
     color: theme.color.textSecondary,
     fontSize: theme.font.size.small,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   text: { flex: 1 },
   chevron: { color: theme.color.ink, fontSize: theme.font.size.body },

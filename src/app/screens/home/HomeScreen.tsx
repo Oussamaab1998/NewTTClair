@@ -1,18 +1,21 @@
 /**
  * The home screen (owner, 2026-11-17: design A, "continue first", in the
- * Cahier look): the greeting on squared paper, the ink «كمّل» card, his
- * effort counts, the domains with their progress, and the exam sessions.
+ * Cahier look): the greeting on squared paper, the ink «Continuer» card and
+ * the domains with their progress. All in French (owner, 2026-11-19: French
+ * names and buttons; no effort counts, no exam-session cards).
  * Computed on mount from what the app keeps (src/app/screens/home/home.ts);
- * mounted again after each lesson, so it is fresh then.
+ * mounted again after each lesson, so it is fresh then. With the account's
+ * lock on (App, D95): the profile button at the top, and the access strip
+ * under the hero («3 exercices ouverts sur 4», «J'ai un code»).
  */
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
+import { formatDay, useAccount } from '../../../account/AccountProvider';
 import { loadProfile } from '../../../ai/profile/profile';
 import { loadRecord } from '../../../hybrid/records';
-import { RichView } from '../../../lesson/feed/RichView';
 import { PaperBackground } from '../../../lesson/paper/PaperBackground';
 import {
   doneParts,
@@ -25,6 +28,7 @@ import type { EventStore } from '../../../telemetry/eventStore';
 import { theme } from '../../../theme';
 import {
   CATALOG,
+  exerciseName,
   partLabel,
   type CatalogEntry,
   type Opened,
@@ -32,7 +36,6 @@ import {
 import { CURRICULUM, SECTION_IDS, trackFor } from '../../../content/curriculum';
 import type { StudentClass } from '../chapters/chapters';
 import { loadStudentClass } from '../chapters/studentClass';
-import { loadActiveDays } from './activeDays';
 import {
   catalogOf,
   examSession,
@@ -42,18 +45,14 @@ import {
   type HomeDomain,
   type HomeDomainCard,
   type HomeHero,
-  type HomeSessionCard,
 } from './home';
 import { DomainIcon, SheetIcon } from './icons';
 
 const SEP = ' · ';
 const FORWARD = '←';
 
-/** What a home card opens: the exercise list, all of it or a part. */
-export type HomeList =
-  | { kind: 'all' }
-  | { kind: 'domain'; domain: HomeDomain }
-  | { kind: 'session'; session: string };
+/** What a home card opens: the exercise list, all of it or a domain's. */
+export type HomeList = { kind: 'all' } | { kind: 'domain'; domain: HomeDomain };
 
 export interface HomeScreenProps {
   onOpen: (opened: Opened) => void;
@@ -63,9 +62,12 @@ export interface HomeScreenProps {
   catalog?: readonly CatalogEntry[];
   eventStore?: Pick<EventStore, 'load'>;
   doneRecord?: Pick<DoneRecord, 'all'>;
-  /** The lesson board's records, the profile and the active days. */
+  /** The lesson board's records and the profile. */
   store?: KeyValueStore;
-  now?: () => number;
+  /** The profile button (shown with the account's lock on). */
+  onProfile?: () => void;
+  /** «J'ai un code» on the access strip (shown with the lock on). */
+  onCode?: () => void;
 }
 
 /** Everything the home reads, once. */
@@ -74,8 +76,8 @@ function readHome(
   eventStore: Pick<EventStore, 'load'> | undefined,
   doneRecord: Pick<DoneRecord, 'all'> | undefined,
   store: KeyValueStore,
-  now: number,
   forClass: ReadonlySet<string> | null,
+  isOpen: (exerciseId: string) => boolean,
 ): HomeData {
   const events = eventStore?.load() ?? [];
   const resets = latestResets(events);
@@ -107,10 +109,9 @@ function readHome(
     catalog,
     done: doneParts(events, doneRecord),
     activity,
-    activeDays: loadActiveDays(store),
     warmupSeen: id => profile?.warmups?.[id] !== undefined,
     forClass,
-    now,
+    isOpen,
   });
 }
 
@@ -140,6 +141,7 @@ function exercisesOfClass(cls: StudentClass): ReadonlySet<string> | null {
 export function HomeScreen(p: HomeScreenProps) {
   const { t } = useTranslation();
   const catalog = p.catalog ?? CATALOG;
+  const account = useAccount();
   const [cls] = useState(() => readClass(p.store ?? appStore()));
   const [data] = useState(() =>
     readHome(
@@ -147,8 +149,8 @@ export function HomeScreen(p: HomeScreenProps) {
       p.eventStore,
       p.doneRecord,
       p.store ?? appStore(),
-      (p.now ?? Date.now)(),
       exercisesOfClass(cls),
+      account.isOpen,
     ),
   );
   // As the chapter screens write it: «Bac · Mathématiques».
@@ -167,30 +169,29 @@ export function HomeScreen(p: HomeScreenProps) {
     >
       <View style={styles.top}>
         <PaperBackground style="grid" />
-        <Text style={styles.hello} accessibilityRole="header">
-          {t(data.stats ? 'home.hello' : 'home.welcome')}
-        </Text>
+        {account.gate && p.onProfile ? (
+          // The greeting at the reading start, the profile at the end.
+          <View style={styles.helloRow}>
+            <Text
+              style={[styles.hello, styles.helloText]}
+              accessibilityRole="header"
+            >
+              {t(data.returning ? 'home.hello' : 'home.welcome')}
+            </Text>
+            <ProfileButton onPress={p.onProfile} />
+          </View>
+        ) : (
+          <Text style={styles.hello} accessibilityRole="header">
+            {t(data.returning ? 'home.hello' : 'home.welcome')}
+          </Text>
+        )}
         <Text style={styles.bac} testID="home-class">
           {classLine}
         </Text>
         <Hero hero={data.hero} catalog={catalog} {...p} />
+        {account.gate && <AccessStrip onCode={p.onCode} />}
       </View>
       <View style={styles.body}>
-        {data.stats && (
-          <View style={styles.stats} testID="home-stats">
-            <Stat
-              n={data.stats.questionsDone}
-              label={t('home.stats.questions')}
-            />
-            <View style={styles.statRule} />
-            <Stat
-              n={data.stats.exercisesStarted}
-              label={t('home.stats.exercises')}
-            />
-            <View style={styles.statRule} />
-            <Stat n={data.stats.daysThisWeek} label={t('home.stats.days')} />
-          </View>
-        )}
         <Text style={styles.section}>{t('home.domainsTitle')}</Text>
         {live.map(d => (
           <DomainCard
@@ -215,22 +216,100 @@ export function HomeScreen(p: HomeScreenProps) {
             ))}
           </View>
         )}
-        {data.sessions.length > 0 && (
-          <>
-            <Text style={styles.section}>{t('home.sessionsTitle')}</Text>
-            <View style={styles.sessions}>
-              {data.sessions.map(s => (
-                <SessionCard
-                  key={s.id}
-                  card={s}
-                  onPress={() => p.onList({ kind: 'session', session: s.id })}
-                />
-              ))}
-            </View>
-          </>
-        )}
       </View>
     </ScrollView>
+  );
+}
+
+/** The profile: a person shape in a round button. */
+function ProfileButton({ onPress }: { onPress: () => void }) {
+  const { t } = useTranslation();
+  const size = theme.font.size.title;
+  return (
+    <Pressable
+      style={({ pressed }) => [styles.profile, pressed && styles.pressed]}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={t('account.profile.button')}
+      testID="home-profile"
+    >
+      <Svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        accessible={false}
+        importantForAccessibility="no-hide-descendants"
+      >
+        <Circle
+          cx="12"
+          cy="8"
+          r="4"
+          fill="none"
+          stroke={theme.color.ink}
+          strokeWidth={theme.border.thick}
+        />
+        <Path
+          d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"
+          fill="none"
+          stroke={theme.color.ink}
+          strokeWidth={theme.border.thick}
+          strokeLinecap="round"
+        />
+      </Svg>
+    </Pressable>
+  );
+}
+
+/**
+ * What is open (D95, mockup 6b): «3 exercices ouverts sur 4» and «J'ai un
+ * code» for a guest (or an account without a code); «Accès complet» and its
+ * end date with a code. Never a word about buying (docs/ACCOUNTS_PLAN.md §5).
+ */
+function AccessStrip({ onCode }: { onCode: (() => void) | undefined }) {
+  const { t } = useTranslation();
+  const { counts, full, state } = useAccount();
+  if (full && state.access.validUntil !== null) {
+    return (
+      <View style={styles.strip} testID="home-access-full">
+        <View style={styles.stripText}>
+          <Text style={styles.stripTitle}>{t('account.strip.full')}</Text>
+          <Text style={styles.stripNote}>
+            {t('account.strip.fullUntil', {
+              // formatDay builds its keys (`account.months.m7`).
+              date: formatDay(
+                state.access.validUntil,
+                t as unknown as Parameters<typeof formatDay>[1],
+              ),
+            })}
+          </Text>
+        </View>
+      </View>
+    );
+  }
+  return (
+    <View style={styles.strip} testID="home-access-open">
+      <View style={styles.stripText}>
+        <Text style={styles.stripTitle}>
+          {t('account.strip.open', { open: counts.open, total: counts.total })}
+        </Text>
+        <Text style={styles.stripNote}>{t('account.strip.openNote')}</Text>
+      </View>
+      {onCode && (
+        <Pressable
+          style={({ pressed }) => [
+            styles.stripButton,
+            pressed && styles.pressed,
+          ]}
+          onPress={onCode}
+          accessibilityRole="button"
+          testID="home-have-code"
+        >
+          <Text style={styles.stripButtonText}>
+            {t('account.strip.haveCode')}
+          </Text>
+        </Pressable>
+      )}
+    </View>
   );
 }
 
@@ -240,7 +319,7 @@ function useCount() {
     n === 1 ? t('home.exerciseOne') : t('home.exercisesMany', { count: n });
 }
 
-/** The ink card: «كمّل وين وقفت», «نقترحو تبدا بـ», or everything done. */
+/** The ink card: «Reprends là où tu en étais», «Pour commencer», or everything done. */
 function Hero({
   hero,
   catalog,
@@ -323,15 +402,14 @@ function Hero({
           </Text>
         </View>
       </View>
-      <View testID="home-hero-title">
-        <RichView
-          rich={{ ar: exercise.title.ar }}
-          color={theme.color.textOnAccent}
-          fontSize={theme.font.size.title}
-          fontFamily={theme.font.family.ui.bold}
-          numberOfLines={2}
-        />
-      </View>
+      <Text
+        style={styles.heroName}
+        numberOfLines={2}
+        accessibilityLanguage="fr"
+        testID="home-hero-title"
+      >
+        {exerciseName(exercise.title.fr)}
+      </Text>
       <Text style={styles.exam}>{exam}</Text>
       {hero.kind === 'resume' && (
         <View
@@ -389,15 +467,6 @@ function Hero({
           </Pressable>
         )}
       </View>
-    </View>
-  );
-}
-
-function Stat({ n, label }: { n: number; label: string }) {
-  return (
-    <View style={styles.stat}>
-      <Text style={styles.statN}>{String(n)}</Text>
-      <Text style={styles.statLabel}>{label}</Text>
     </View>
   );
 }
@@ -503,34 +572,7 @@ function DomainCard({
   );
 }
 
-function SessionCard({
-  card,
-  onPress,
-}: {
-  card: HomeSessionCard;
-  onPress: () => void;
-}) {
-  const { t } = useTranslation();
-  const count = useCount();
-  return (
-    <Pressable
-      style={({ pressed }) => [styles.session, pressed && styles.pressed]}
-      accessibilityRole="button"
-      testID={`home-session-${card.id}`}
-      onPress={onPress}
-    >
-      <Text style={styles.sessionCaps}>
-        {t('home.sessionCaps', { year: card.year })}
-      </Text>
-      <Text style={styles.sessionName}>
-        {t(`home.sessionLong.${card.kind}`)}
-      </Text>
-      <Text style={styles.sessionCount}>{count(card.exercises)}</Text>
-    </Pressable>
-  );
-}
-
-const rtl = { textAlign: 'right', writingDirection: 'rtl' } as const;
+// French lines (LTR) at the reading start of the right-to-left frame.
 const ltrEnd = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
 const styles = StyleSheet.create({
@@ -544,7 +586,59 @@ const styles = StyleSheet.create({
     borderBottomWidth: theme.border.thin,
     borderBottomColor: theme.color.border,
   },
-  hello: { ...theme.font.screenTitle, color: theme.color.ink, ...rtl },
+  hello: { ...theme.font.screenTitle, color: theme.color.ink, ...ltrEnd },
+  helloRow: {
+    flexDirection: theme.reading.row,
+    alignItems: 'center',
+    gap: theme.space.sm,
+  },
+  helloText: { flex: 1 },
+  profile: {
+    width: theme.size.touch,
+    height: theme.size.touch,
+    borderRadius: theme.radius.pill,
+    borderWidth: theme.border.thin,
+    borderColor: theme.color.border,
+    backgroundColor: theme.color.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  // The access strip: French words (LTR) at the reading start, the button at the end.
+  strip: {
+    flexDirection: theme.reading.row,
+    alignItems: 'center',
+    gap: theme.space.md,
+    marginTop: theme.space.md,
+    paddingVertical: theme.space.sm,
+    paddingHorizontal: theme.space.lg,
+    backgroundColor: theme.color.card,
+    borderWidth: theme.border.thin,
+    borderColor: theme.color.border,
+    borderRadius: theme.radius.card,
+  },
+  stripText: { flex: 1 },
+  stripTitle: {
+    ...theme.font.small,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+    ...ltrEnd,
+  },
+  stripNote: { ...theme.font.small, color: theme.color.inkMuted, ...ltrEnd },
+  stripButton: {
+    minHeight: theme.size.touch,
+    justifyContent: 'center',
+    paddingHorizontal: theme.space.md,
+    borderRadius: theme.radius.button,
+    borderWidth: theme.border.line,
+    borderColor: theme.color.ink,
+    backgroundColor: theme.color.card,
+  },
+  stripButtonText: {
+    ...theme.font.small,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
+  },
   bac: {
     fontFamily: theme.font.family.math.family,
     fontSize: theme.font.size.footnote,
@@ -573,7 +667,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.xs,
     paddingHorizontal: theme.space.xs,
     overflow: 'hidden',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   subjectTag: {
     borderRadius: theme.radius.tag,
@@ -590,7 +684,14 @@ const styles = StyleSheet.create({
   heroTitleText: {
     ...theme.font.header,
     color: theme.color.textOnAccent,
-    ...rtl,
+    ...ltrEnd,
+  },
+  heroName: {
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.title,
+    lineHeight: theme.font.lineHeight.relaxed,
+    color: theme.color.textOnAccent,
+    ...ltrEnd,
   },
   exam: {
     fontFamily: theme.font.family.math.family,
@@ -599,7 +700,7 @@ const styles = StyleSheet.create({
     color: theme.color.onInk.muted,
     ...ltrEnd,
   },
-  heroNote: { ...theme.font.small, color: theme.color.onInk.muted, ...rtl },
+  heroNote: { ...theme.font.small, color: theme.color.onInk.muted, ...ltrEnd },
   heroLink: {
     alignSelf: theme.reading.startAlign,
     minHeight: theme.size.touch,
@@ -609,7 +710,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textOnAccent,
     textDecorationLine: 'underline',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   progress: {
     flexDirection: theme.reading.row,
@@ -652,7 +753,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   heroSheet: {
     minWidth: theme.size.touch + theme.space.xxs,
@@ -665,44 +766,13 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: theme.opacity.pressed },
   body: { paddingHorizontal: theme.layout.gutter },
-  stats: {
-    flexDirection: theme.reading.row,
-    marginTop: theme.space.xxl,
-    backgroundColor: theme.color.card,
-    borderWidth: theme.border.thin,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.sheet,
-  },
-  stat: {
-    flex: 1,
-    alignItems: 'center',
-    paddingVertical: theme.space.md,
-    paddingHorizontal: theme.space.xxs,
-  },
-  statRule: {
-    width: theme.border.thin,
-    marginVertical: theme.space.md,
-    backgroundColor: theme.color.border,
-  },
-  statN: {
-    ...theme.font.header,
-    fontFamily: theme.font.family.ui.extraBold,
-    color: theme.color.ink,
-    writingDirection: 'ltr',
-  },
-  statLabel: {
-    ...theme.font.small,
-    color: theme.color.inkMuted,
-    textAlign: 'center',
-    writingDirection: 'rtl',
-  },
   section: {
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
     marginTop: theme.space.section,
     marginBottom: theme.space.md,
-    ...rtl,
+    ...ltrEnd,
   },
   domain: {
     flexDirection: theme.reading.row,
@@ -741,7 +811,7 @@ const styles = StyleSheet.create({
     color: theme.color.inkMuted,
     writingDirection: 'ltr',
   },
-  domainSub: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
+  domainSub: { ...theme.font.small, color: theme.color.inkMuted, ...ltrEnd },
   ring: {
     width: theme.size.homeRing,
     height: theme.size.homeRing,
@@ -772,39 +842,7 @@ const styles = StyleSheet.create({
     color: theme.color.inkMuted,
     ...ltrEnd,
   },
-  soonText: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
-  sessions: {
-    flexDirection: theme.reading.row,
-    flexWrap: 'wrap',
-    gap: theme.space.sm,
-  },
-  session: {
-    flexGrow: 1,
-    flexBasis: 0,
-    minWidth: theme.size.chipMinWidth * 2,
-    padding: theme.space.lg,
-    backgroundColor: theme.color.card,
-    borderWidth: theme.border.thin,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.card,
-    gap: theme.space.xxs,
-  },
-  sessionCaps: {
-    ...theme.font.paperSource,
-    color: theme.color.inkMuted,
-    ...ltrEnd,
-  },
-  sessionName: {
-    ...theme.font.paper,
-    color: theme.color.ink,
-    textDecorationLine: 'underline',
-    ...ltrEnd,
-  },
-  sessionCount: {
-    ...theme.font.small,
-    color: theme.color.inkMuted,
-    ...ltrEnd,
-  },
+  soonText: { ...theme.font.small, color: theme.color.inkMuted, ...ltrEnd },
 });
 
 /** The exercise list behind a home card: its exercises and its subtitle. */
@@ -814,19 +852,9 @@ export function useHomeListPicker(catalog: readonly CatalogEntry[] = CATALOG) {
     if (list.kind === 'all') {
       return { catalog: [...catalog] };
     }
-    if (list.kind === 'domain') {
-      return {
-        catalog: catalogOf(catalog, { domain: list.domain }),
-        subtitle: t(`home.domain.${list.domain}.name`),
-      };
-    }
-    const entries = catalogOf(catalog, { session: list.session });
-    const s = examSession(list.session);
     return {
-      catalog: entries,
-      ...(s && {
-        subtitle: [t(`home.sessionLong.${s.kind}`), String(s.year)].join(' '),
-      }),
+      catalog: catalogOf(catalog, { domain: list.domain }),
+      subtitle: t(`home.domain.${list.domain}.name`),
     };
   };
 }

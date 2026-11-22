@@ -4,6 +4,8 @@
  * «نكمّلو» moves on (screen 1 needs a full class: else it says so), a swipe
  * in reading direction does too, the dots go back, «تخطّي» (screens 2-3) and
  * «نبداو» finish with the class. Reduce motion: every block is just there.
+ * With the account's lock on (App, D95), the class page also offers «J'ai
+ * déjà un compte · Se connecter»: signing in brings his class back.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -23,6 +25,7 @@ import {
   type SectionId,
   type Year,
 } from '../../../content/curriculum';
+import { useAccount } from '../../../account/AccountProvider';
 import { examplesFor } from '../../../content/onboardingExamples';
 import { theme } from '../../../theme';
 import { pickedClass, sectionForYear } from '../chapters/ClassPicker';
@@ -37,15 +40,25 @@ export interface OnboardingScreenProps {
   /** A class already saved (shown selected). */
   initial?: StudentClass | null;
   onDone: (cls: StudentClass) => void;
+  /** «Se connecter» (an account he already has), on the class page with the lock on. */
+  onSignIn?: () => void;
   /** Tests: skip the reduce-motion lookup and show every block at once. */
   still?: boolean;
 }
 
-export function OnboardingScreen({ initial, onDone, still: stillProp }: OnboardingScreenProps) {
+export function OnboardingScreen({
+  initial,
+  onDone,
+  onSignIn,
+  still: stillProp,
+}: OnboardingScreenProps) {
   const { t } = useTranslation();
+  const { gate } = useAccount();
   const [step, setStep] = useState(0);
   const [year, setYear] = useState<Year | null>(initial?.year ?? null);
-  const [section, setSection] = useState<SectionId | null>(initial?.section ?? null);
+  const [section, setSection] = useState<SectionId | null>(
+    initial?.section ?? null,
+  );
   const [nudge, setNudge] = useState(false);
   const still = useReduceMotion(stillProp);
   const picked = pickedClass(year, section);
@@ -83,7 +96,8 @@ export function OnboardingScreen({ initial, onDone, still: stillProp }: Onboardi
     () =>
       PanResponder.create({
         onMoveShouldSetPanResponder: (_, g) =>
-          Math.abs(g.dx) > theme.space.lg && Math.abs(g.dx) > Math.abs(g.dy) * 2,
+          Math.abs(g.dx) > theme.space.lg &&
+          Math.abs(g.dx) > Math.abs(g.dy) * 2,
         onPanResponderRelease: (_, g) => {
           // Reading direction: the next page comes from the left.
           if (g.dx > SWIPE) {
@@ -136,10 +150,18 @@ export function OnboardingScreen({ initial, onDone, still: stillProp }: Onboardi
           />
         )}
         {step === 1 && examples && (
-          <MapStep example={examples.analysis} classLabel={classLabel} still={still} />
+          <MapStep
+            example={examples.analysis}
+            classLabel={classLabel}
+            still={still}
+          />
         )}
         {step === 2 && examples && (
-          <LinesStep example={examples.practice} classLabel={classLabel} still={still} />
+          <LinesStep
+            example={examples.practice}
+            classLabel={classLabel}
+            still={still}
+          />
         )}
       </ScrollView>
       <View style={styles.bottom}>
@@ -151,7 +173,10 @@ export function OnboardingScreen({ initial, onDone, still: stillProp }: Onboardi
               hitSlop={theme.space.sm}
               accessibilityRole="button"
               accessibilityState={{ selected: i === step }}
-              accessibilityLabel={t('onboarding.page', { n: i + 1, total: STEPS })}
+              accessibilityLabel={t('onboarding.page', {
+                n: i + 1,
+                total: STEPS,
+              })}
               testID={`onboarding-dot-${i}`}
             >
               <View style={[styles.dot, i === step && styles.dotOn]} />
@@ -168,6 +193,16 @@ export function OnboardingScreen({ initial, onDone, still: stillProp }: Onboardi
             {step < STEPS - 1 ? t('onboarding.next') : t('onboarding.start')}
           </Text>
         </Pressable>
+        {gate && onSignIn && step === 0 && (
+          <Pressable
+            style={({ pressed }) => [styles.signIn, pressed && styles.pressed]}
+            onPress={onSignIn}
+            accessibilityRole="button"
+            testID="onboarding-sign-in"
+          >
+            <Text style={styles.signInText}>{t('account.welcome.signIn')}</Text>
+          </Pressable>
+        )}
       </View>
     </View>
   );
@@ -194,7 +229,10 @@ function useReduceMotion(forced: boolean | undefined): boolean {
     Promise.resolve(AccessibilityInfo.isReduceMotionEnabled())
       .catch(() => false)
       .then(v => live && setReduce(v));
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduce);
+    const sub = AccessibilityInfo.addEventListener(
+      'reduceMotionChanged',
+      setReduce,
+    );
     return () => {
       live = false;
       sub?.remove();
@@ -247,6 +285,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pressed: { opacity: theme.opacity.pressed },
+  // Quiet: the primary action stays «نكمّلو».
+  signIn: {
+    minHeight: theme.size.touch,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  signInText: {
+    ...theme.font.small,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.pen,
+    writingDirection: 'ltr',
+  },
   ctaText: {
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.reading,

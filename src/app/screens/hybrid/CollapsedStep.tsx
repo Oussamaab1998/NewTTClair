@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textPrimary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   work: {
     flex: 1,
@@ -138,15 +138,16 @@ const styles = StyleSheet.create({
     gap: theme.space.xxs,
   },
   then: { ...theme.font.small, color: theme.color.textSecondary },
+  // French words then their value («Question 1.b»): left to right, at the reading start (right).
   from: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.mathSide.row,
     alignItems: 'center',
     gap: theme.space.xxs,
   },
   fromText: {
     ...theme.font.small,
     color: theme.color.textSecondary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   fromLabel: {
     ...theme.font.small,

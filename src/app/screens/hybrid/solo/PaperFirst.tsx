@@ -74,6 +74,8 @@ export function PaperFirst({
 }
 
 const rtl = { writingDirection: 'rtl', textAlign: 'right' } as const;
+// French lines (LTR) at the reading start of the right-to-left frame.
+const frEnd = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
@@ -86,7 +88,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textSecondary,
-    ...rtl,
+    ...frEnd,
   },
   ask: {
     ...theme.font.body,
@@ -112,12 +114,12 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textPrimary,
-    ...rtl,
+    ...frEnd,
   },
   choiceSub: {
     ...theme.font.small,
     color: theme.color.textSecondary,
-    ...rtl,
+    ...frEnd,
   },
   onInk: { color: theme.color.textOnAccent },
   onInkMuted: { color: theme.color.onInk.muted },

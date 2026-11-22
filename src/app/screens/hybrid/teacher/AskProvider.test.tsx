@@ -87,12 +87,12 @@ describe('long press to ask', () => {
     expect(screen.queryByTestId('ask-menu')).toBeNull();
     await fireEvent.press(screen.getByTestId('select-ask'));
     expect(screen.getByTestId('ask-menu')).toBeTruthy();
-    expect(screen.getByText('نسأل الأستاذ على الكتيبة هاذي')).toBeTruthy();
+    expect(screen.getByText('Demander au prof à propos de ceci')).toBeTruthy();
     for (const label of [
-      'شنوّة معناها؟',
-      'كيفاش نقراها بالفرنسي؟',
-      'علاش نستعملوها هنا؟',
-      'نكتب سؤالي وحدي',
+      'Ça veut dire quoi ?',
+      'Comment ça se lit en français ?',
+      "Pourquoi on l'utilise ici ?",
+      "J'écris ma question",
     ]) {
       expect(screen.getByText(label)).toBeTruthy();
     }
@@ -116,7 +116,7 @@ describe('long press to ask', () => {
       </AskProvider>,
     );
     await longPressAsk('ask-fr');
-    expect(screen.getByText('اختار شنوّة تحب تفهم:')).toBeTruthy();
+    expect(screen.getByText('Choisis ce que tu veux comprendre :')).toBeTruthy();
     expect(screen.getByTestId('ask-chip-montrer')).toBeTruthy();
     expect(screen.getByTestId('ask-chip-arbre')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('ask-chip-arbre'));
@@ -225,7 +225,7 @@ describe('long press to ask', () => {
     );
     const el = screen.getByTestId('ask-math');
     expect(el.props.accessibilityActions).toEqual([
-      { name: 'longpress', label: 'نسأل الأستاذ' },
+      { name: 'longpress', label: 'Demander au prof' },
     ]);
     await fireEvent(el, 'accessibilityAction', {
       nativeEvent: { actionName: 'longpress' },

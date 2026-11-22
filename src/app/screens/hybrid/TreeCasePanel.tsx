@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   text: {
     ...theme.font.small,
@@ -232,6 +232,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

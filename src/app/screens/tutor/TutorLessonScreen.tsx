@@ -20,9 +20,9 @@ import {
 } from 'react-native';
 
 import type { LoadedExercise } from '../../../content/loader';
-import type { Rich } from '../../../content/schema';
 import { StudentBubble } from '../../../lesson/feed/Bubbles';
 import { RichView } from '../../../lesson/feed/RichView';
+import { exerciseName } from '../../exercises';
 import type { MessagesTransport } from '../../../ai/transport/messagesApi';
 import type { KeyValueStore } from '../../../storage/kv';
 import { theme } from '../../../theme';
@@ -153,7 +153,6 @@ export function TutorLessonScreen(p: TutorLessonScreenProps) {
       ? last.id
       : null;
 
-  const title = p.loaded.exercise.title as Rich;
   const label =
     p.loaded.exercise.paper?.parts
       .flatMap(part => part.questions)
@@ -190,11 +189,14 @@ export function TutorLessonScreen(p: TutorLessonScreenProps) {
           <Text style={styles.headerMark}>{BACK_MARK}</Text>
         </Pressable>
         <View style={styles.headerTitle}>
-          <RichView
-            rich={title.ar ? { ar: title.ar } : title}
+          {/* Its French name (owner, 2026-11-19: no Arabic exercise names). */}
+          <Text
+            style={styles.headerName}
             numberOfLines={1}
-            mathScroll={false}
-          />
+            accessibilityLanguage="fr"
+          >
+            {exerciseName(p.loaded.exercise.title.fr)}
+          </Text>
           <View style={styles.headerSubRow}>
             <Text style={styles.headerSub}>{t('ai.question')}</Text>
             <Text style={styles.headerSub}>{label}</Text>
@@ -352,6 +354,12 @@ const styles = StyleSheet.create({
   },
   headerMark: { ...theme.font.header, color: theme.color.textPrimary },
   headerTitle: { flex: 1 },
+  headerName: {
+    ...theme.font.body,
+    color: theme.color.textPrimary,
+    textAlign: 'right',
+    writingDirection: 'ltr',
+  },
   headerSubRow: {
     flexDirection: theme.reading.row,
     gap: theme.space.xs,

@@ -45,7 +45,7 @@ export const AT = {
   remembered: 6000,
 } as const;
 
-/** Screen 1: the wordmark, then «في أنا قسم تقرا؟». */
+/** Screen 1: the wordmark, then «Tu es en quelle classe ?» (French, LTR). */
 export function ClassStep(p: {
   year: Year | null;
   section: SectionId | null;
@@ -62,7 +62,7 @@ export function ClassStep(p: {
         <Text style={styles.tagline}>{t('onboarding.tagline')}</Text>
       </Reveal>
       <Reveal at={AT.title} still={p.still}>
-        <Text style={styles.title}>{t('chapters.classTitle')}</Text>
+        <Text style={[styles.title, styles.ltr]}>{t('chapters.classTitle')}</Text>
         <Text style={styles.lead}>{t('onboarding.classLead')}</Text>
       </Reveal>
       <Reveal at={AT.statement} still={p.still}>
@@ -318,6 +318,8 @@ const styles = StyleSheet.create({
   wordmarkMarkBig: { borderRadius: theme.radius.xl, paddingHorizontal: theme.space.xs },
   tagline: { ...theme.font.body, color: theme.color.inkMuted, ...rtl },
   title: { ...theme.font.screenTitle, color: theme.color.ink, ...rtl },
+  // A French line (the class question): LTR, still at the reading start.
+  ltr: { writingDirection: 'ltr' },
   lead: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
   nudge: {
     ...theme.font.small,

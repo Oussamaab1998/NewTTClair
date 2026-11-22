@@ -41,6 +41,7 @@ Files: `src/content/exercises/<id>.json` and `<id>.misconceptions.json`. Copy th
 - Each question is one method step: a plan (3 to 5 cards), steps where he writes a line or picks a card, the recipe, the similar questions.
 - Arabic is in `ar` runs, Tunisian darija, with French math words kept in French in their own `fr` runs. Math is never inside an Arabic run: it goes in `math`.
 - The warm-up (`docs/WARMUP.md`): 3 or more main questions, each `topic` a short French term.
+- Every error the board can name (its slips, its known wrong values, its cards with a misconception) has a `title` and a `why` in simple French, for «Mes erreurs» (`docs/MISTAKES_PLAN.md`). A slip already in a library keeps its words; a new one gets them where it is written.
 - `reviewed: false` everywhere.
 
 Check: `npm run check:exercise -- <id> --stage 1`
@@ -95,8 +96,9 @@ Check: `npm run check:exercise -- <id>`, until «Ready».
 | Rule | Code | Test over every exercise |
 |---|---|---|
 | It loads: schema, engine values, method graphs, walk-throughs | `loadChecked` in `src/app/exercises.ts` | `src/app/exerciseCoverage.test.ts` |
-| Its own question ids and Arabic title | `tools/exercise/check.ts` | `ExercisePicker.test.tsx`, `exerciseCoverage.test.ts` |
+| Its own question ids and French name (its French title after «Exercice n :») | `tools/exercise/check.ts` | `ExercisePicker.test.tsx`, `exerciseCoverage.test.ts` |
 | The warm-up | `src/warmup/warmup.ts` | `src/warmup/warmup.test.ts` |
+| Its errors' French title and why | `src/mistakes/words.ts` | `src/mistakes/words.test.ts` |
 | The maps fit the exercise | `src/hybrid/tour/checks.ts` | `exerciseCoverage.test.ts` |
 | The help | `src/content/help/checks.ts` | `src/content/help/help.test.ts` |
 | In its chapter, its section | `tools/exercise/check.ts` | `src/content/curriculum.test.ts` |

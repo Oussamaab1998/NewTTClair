@@ -142,15 +142,17 @@ export function FoundTab({
 const styles = StyleSheet.create({
   wrap: { gap: theme.space.section },
   question: { gap: theme.space.sm },
+  // French words then their value («Question 1.b»): left to right, at the reading start (right).
   head: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.mathSide.row,
+    justifyContent: 'flex-end',
     alignItems: 'center',
     gap: theme.space.xs,
   },
   title: {
     ...theme.font.header,
     color: theme.color.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   titleLabel: {
     ...theme.font.header,
@@ -170,14 +172,14 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.tag,
     overflow: 'hidden',
     paddingHorizontal: theme.space.md,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   section: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   paper: {
     padding: theme.space.md,
@@ -217,7 +219,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   card: {
     gap: theme.space.xs,

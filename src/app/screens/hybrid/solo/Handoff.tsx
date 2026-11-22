@@ -73,7 +73,7 @@ export function Handoff({
             </Text>
             <View style={styles.stepText}>
               <RichView rich={s.title} fontSize={theme.font.size.callout} />
-              <Text style={styles.small}>
+              <Text style={[styles.small, styles.fr]}>
                 {s.status === 'done'
                   ? t('hybrid.solo.stepDone')
                   : s.status === 'now'
@@ -107,8 +107,12 @@ export function Handoff({
 }
 
 const rtl = { writingDirection: 'rtl', textAlign: 'right' } as const;
+// French lines (LTR) at the reading start of the right-to-left frame.
+const frEnd = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
 const styles = StyleSheet.create({
+  // A French label (LTR) where the style is shared with derja sentences.
+  fr: { writingDirection: 'ltr' },
   root: { flex: 1 },
   content: {
     padding: theme.layout.gutter,
@@ -127,7 +131,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.correct.text,
-    ...rtl,
+    ...frEnd,
   },
   line: {
     direction: 'ltr',

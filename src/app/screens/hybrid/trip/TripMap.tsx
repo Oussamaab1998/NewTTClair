@@ -637,8 +637,10 @@ export const TripMap = memo(function TripMapImpl({
 const styles = StyleSheet.create({
   map: { gap: theme.space.md },
   grow: { flex: 1 },
+  // French words then their value («Question 1.b»): left to right, at the reading start (right).
   inline: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.mathSide.row,
+    justifyContent: 'flex-end',
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: theme.space.xxs,
@@ -654,12 +656,12 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   small: {
     ...theme.font.small,
     color: theme.color.textSecondary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   soft: {
     gap: theme.space.sm,
@@ -707,7 +709,7 @@ const styles = StyleSheet.create({
   qLabel: {
     ...theme.font.small,
     color: theme.color.textSecondary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   qLabelNow: {
     fontFamily: theme.font.family.ui.bold,
@@ -788,11 +790,12 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   his: { gap: theme.space.xxxs },
+  // «✓ Trouvé»: French, left to right.
   foundRow: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.mathSide.row,
     alignItems: 'center',
     gap: theme.space.xxs,
   },
@@ -808,7 +811,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.correct.text,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   hisLine: {
     borderRadius: theme.radius.chip,
@@ -897,6 +900,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

@@ -17,7 +17,7 @@ import fs from 'node:fs';
 
 import { TUTOR_NOTES } from '../../src/ai/packs/notes';
 import { bannedIn } from '../../src/ai/prompt/lexicon';
-import { CATALOG, loadChecked } from '../../src/app/exercises';
+import { CATALOG, exerciseName, loadChecked } from '../../src/app/exercises';
 import { CURRICULUM } from '../../src/content/curriculum';
 import {
   HELP_CHECKS,
@@ -31,7 +31,8 @@ import { questionCtx } from '../../src/hybrid/conductor/conductor';
 import { tripIssues, zodLines } from '../../src/hybrid/tour/checks';
 import { planStep, tourFor } from '../../src/hybrid/tour/tour';
 import { parseLatexSubset } from '../../src/lesson/math/latexSubset';
-import { findRunIssues, toPlainText } from '../../src/lesson/rich/runs';
+import { findRunIssues } from '../../src/lesson/rich/runs';
+import { exerciseWordIssues } from '../../src/mistakes/words';
 import { warmupIssues, warmupTopics } from '../../src/warmup/warmup';
 import {
   filesOf,
@@ -160,10 +161,10 @@ function boardRows(loaded: LoadedExercise, raw: unknown): string[] {
   });
 }
 
-/** Question ids are unique across the app (a part is found by its id alone); titles tell the cards apart. */
+/** Question ids are unique across the app (a part is found by its id alone); French names tell the cards apart. */
 function clashes(id: string, loaded: LoadedExercise): string[] {
   const out: string[] = [];
-  const title = toPlainText(loaded.exercise.title.ar);
+  const title = exerciseName(loaded.exercise.title.fr);
   for (const e of CATALOG) {
     if (e.id === id || !e.result.ok) {
       continue;
@@ -179,8 +180,8 @@ function clashes(id: string, loaded: LoadedExercise): string[] {
         }'s (prefix them: «t1» → «s3t1»)`,
       );
     }
-    if (toPlainText(other.title.ar) === title) {
-      out.push(`the Arabic title «${title}» is also ${e.id}'s`);
+    if (exerciseName(other.title.fr) === title) {
+      out.push(`the French name «${title}» is also ${e.id}'s (its French title after «Exercice n :»)`);
     }
   }
   return out;
@@ -343,6 +344,13 @@ function check(id: string, fast: boolean): Stage[] {
         'its warm-up (3+ questions, Tunisian Arabic, drawable formulas)',
         warmupRows(loaded, raw),
         rel(files.exercise),
+      ),
+    );
+    s1.push(
+      row(
+        'every error it can name has a French title and why («Mes erreurs»)',
+        exerciseWordIssues(loaded, raw),
+        `its misconceptions file or the slip library (src/content/*.misconceptions.json)`,
       ),
     );
   } else {

@@ -10,6 +10,9 @@ import { theme, type FeedbackTone } from '../../theme';
 import { isolateInline } from '../rich/runs';
 import { MathBlock } from '../math/MathBlock';
 
+/** A message in Arabic letters (else French: its own LTR line). */
+const ARABIC = /[\u0600-\u06FF]/;
+
 /**
  * Feed pencils (DESIGN.md §3): green = correct, red pencil = a wrong answer's
  * note (the reducer's `warning` tone; `danger` looks the same), highlighter =
@@ -56,9 +59,16 @@ export const StudentBubble = memo(function StudentBubbleImpl({
     case 'typed':
       body = <Text style={styles.typed}>{content.raw}</Text>;
       break;
-    case 'message':
-      body = <Text style={styles.rtl}>{t(`lesson.${content.message}`)}</Text>;
+    case 'message': {
+      // His tap echoed: «Je ne sais pas» is French (LTR); older messages are Arabic.
+      const said = t(`lesson.${content.message}`);
+      body = (
+        <Text style={[styles.rtl, !ARABIC.test(said) && styles.fr]}>
+          {said}
+        </Text>
+      );
       break;
+    }
     case 'quote':
       body = (
         <>
@@ -265,6 +275,8 @@ export function Writeup({ lines }: { lines: string[] }) {
 }
 
 const styles = StyleSheet.create({
+  // A French label (LTR) where the style is shared with derja sentences.
+  fr: { writingDirection: 'ltr' },
   rtl: {
     writingDirection: 'rtl',
     textAlign: 'right',

@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useAccount } from '../../../account/AccountProvider';
 import { CURRICULUM, type Domain } from '../../../content/curriculum';
 import { doneParts, type DoneRecord } from '../../../state/doneParts';
 import { appStore } from '../../../storage/appStore';
@@ -42,10 +43,15 @@ export interface ChaptersFlowProps {
 
 export function ChaptersFlow(p: ChaptersFlowProps) {
   const { t } = useTranslation();
+  const account = useAccount();
   const [store] = useState(() => p.store ?? appStore());
-  const [cls, setCls] = useState<StudentClass | null>(() => loadStudentClass(store));
+  const [cls, setCls] = useState<StudentClass | null>(() =>
+    loadStudentClass(store),
+  );
   const [picking, setPicking] = useState(false);
-  const [done] = useState(() => doneParts(p.eventStore?.load() ?? [], p.doneRecord));
+  const [done] = useState(() =>
+    doneParts(p.eventStore?.load() ?? [], p.doneRecord),
+  );
   const [ownChapter, setOwnChapter] = useState<string | null>(null);
   const chapterId = p.chapterId !== undefined ? p.chapterId : ownChapter;
   const setChapterId = (id: string | null) => {
@@ -61,6 +67,8 @@ export function ChaptersFlow(p: ChaptersFlowProps) {
         initial={cls}
         onPick={next => {
           saveStudentClass(store, next);
+          // Kept with the account too (signed in), and its open list.
+          account.classChanged(next);
           setCls(next);
           setPicking(false);
           setChapterId(null);

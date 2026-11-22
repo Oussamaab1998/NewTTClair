@@ -129,12 +129,12 @@ const styles = StyleSheet.create({
   text: {
     ...theme.font.small,
     color: theme.color.textSecondary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   long: {
     ...theme.font.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

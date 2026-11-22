@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     ...theme.font.header,
     color: theme.color.ink,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   sub: {
     ...theme.font.small,
@@ -113,6 +113,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

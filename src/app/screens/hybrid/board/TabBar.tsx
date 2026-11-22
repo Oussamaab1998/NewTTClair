@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
   text: {
     ...theme.font.small,
     color: theme.color.textPrimary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   textOn: { fontFamily: theme.font.family.ui.bold },
   label: {

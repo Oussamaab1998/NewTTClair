@@ -1,8 +1,9 @@
 /**
- * «الدروس»: the student's official chapter list. Counts, then the chapters
+ * «Chapitres»: the student's official chapter list. Counts, then the chapters
  * that have exercises now (or an honest «in the works» card), then the whole
  * programme by domain with a domain filter. A chapter without exercises says
- * «قريبا» with a clock and a dashed edge (never colour alone).
+ * «Bientôt» with a clock and a dashed edge (never colour alone). All the
+ * words are French (owner, 2026-11-19).
  */
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -194,7 +195,7 @@ function NowCard({ row, onOpen }: { row: ChapterRow; onOpen: (id: string) => voi
   );
 }
 
-/** A row of the whole programme: with its question count, or «قريبا». */
+/** A row of the whole programme: with its question count, or «Bientôt». */
 function Row({ row, onOpen }: { row: ChapterRow; onOpen: (id: string) => void }) {
   const { t } = useTranslation();
   const soon = row.exercises.length === 0;
@@ -228,7 +229,7 @@ function Row({ row, onOpen }: { row: ChapterRow; onOpen: (id: string) => void })
   );
 }
 
-const rtl = { textAlign: 'right', writingDirection: 'rtl' } as const;
+// French lines (LTR) at the reading start of the right-to-left frame.
 const ltrRight = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
 const styles = StyleSheet.create({
@@ -254,7 +255,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backMark: { ...theme.font.header, color: theme.color.ink },
-  title: { ...theme.font.screenTitle, color: theme.color.ink, ...rtl },
+  title: { ...theme.font.screenTitle, color: theme.color.ink, ...ltrRight },
   classChip: {
     alignSelf: theme.reading.startAlign,
     flexDirection: theme.reading.row,
@@ -272,6 +273,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.small,
     color: theme.color.pen,
+    writingDirection: 'ltr',
   },
   pressed: { opacity: theme.opacity.pressed },
   tiles: { flexDirection: theme.reading.row, gap: theme.space.sm, marginTop: theme.space.xs },
@@ -285,12 +287,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.lg,
   },
   tileNumber: { ...theme.font.header, color: theme.color.ink, ...ltrRight },
-  tileLabel: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
+  tileLabel: { ...theme.font.small, color: theme.color.inkMuted, ...ltrRight },
   section: {
     ...theme.font.header,
     color: theme.color.ink,
     marginTop: theme.space.lg,
-    ...rtl,
+    ...ltrRight,
   },
   now: {
     backgroundColor: theme.color.card,
@@ -344,13 +346,13 @@ const styles = StyleSheet.create({
     lineHeight: theme.font.lineHeight.body,
     color: theme.color.ink,
     textAlign: 'center',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   emptyBody: {
     ...theme.font.small,
     color: theme.color.inkMuted,
     textAlign: 'center',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   filters: { flexDirection: theme.reading.row, flexWrap: 'wrap', gap: theme.space.xs },
   filter: {
@@ -415,7 +417,7 @@ const styles = StyleSheet.create({
     paddingVertical: theme.space.xxxs,
   },
   tagSoon: { backgroundColor: theme.color.border },
-  tagSoonText: { ...theme.font.small, color: theme.color.ink },
+  tagSoonText: { ...theme.font.small, color: theme.color.ink, writingDirection: 'ltr' },
   tagOk: { backgroundColor: theme.color.correct.bg },
   tagOkText: {
     fontFamily: theme.font.family.ui.bold,

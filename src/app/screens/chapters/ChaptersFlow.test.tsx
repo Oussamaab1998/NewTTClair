@@ -2,6 +2,9 @@ import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 
 import '../../../i18n';
+import { AccountProvider } from '../../../account/AccountProvider';
+import { fakeAccountService } from '../../../account/fakeService';
+import { saveAccount } from '../../../account/state';
 import { memoryStore } from '../../../storage/kv';
 import { ChaptersFlow } from './ChaptersFlow';
 import { saveStudentClass } from './studentClass';
@@ -46,19 +49,19 @@ describe('chapter picker', () => {
     expect(screen.getByTestId('tile-available')).toHaveTextContent(/2/);
   });
 
-  it('chapters with exercises first; the others say «قريبا»', async () => {
+  it('chapters with exercises first; the others say «Bientôt»', async () => {
     const store = memoryStore();
     saveStudentClass(store, { year: '4s', section: 'sciences-experimentales' });
     await renderFlow({ store, doneRecord: doneRecord('bac2022c-sc-ex2/1') });
     const finite = screen.getByTestId('chapter-now-4s-se.probabilites-ensemble-fini');
     expect(finite).toHaveTextContent(/1\/6/);
-    expect(screen.getByTestId('chapter-row-4s-se.statistiques')).toHaveTextContent(/قريبا/);
+    expect(screen.getByTestId('chapter-row-4s-se.statistiques')).toHaveTextContent(/Bientôt/);
     expect(
       screen.getByTestId('chapter-row-4s-se.variables-aleatoires'),
-    ).not.toHaveTextContent(/قريبا/);
+    ).not.toHaveTextContent(/Bientôt/);
   });
 
-  it('a home domain card starts on that filter; «الكل» shows every domain', async () => {
+  it('a home domain card starts on that filter; «Tous» shows every domain', async () => {
     const store = memoryStore();
     saveStudentClass(store, { year: '4s', section: 'mathematiques' });
     await renderFlow({ store, domain: 'probability' });
@@ -78,7 +81,7 @@ describe('chapter picker', () => {
     });
     await fireEvent.press(screen.getByTestId('chapter-now-4s-se.variables-aleatoires'));
     const card = screen.getByTestId('chapter-exercise-bac2022c-sc-ex2');
-    expect(within(card).getByText('الأسئلة اللي تخصّ الدرس هذا برك')).toBeOnTheScreen();
+    expect(within(card).getByText('Seulement les questions de ce chapitre')).toBeOnTheScreen();
     expect(within(card).queryByTestId('chapter-part-bac2022c-sc-ex2-1')).toBeNull();
     expect(within(card).getByTestId('chapter-part-bac2022c-sc-ex2-3a')).toHaveTextContent(
       /✓ 3\.a/,
@@ -93,7 +96,7 @@ describe('chapter picker', () => {
     expect(screen.getByTestId('chapter-list')).toBeOnTheScreen();
   });
 
-  it('a chapter without exercises says «قريبا»', async () => {
+  it('a chapter without exercises says «Bientôt»', async () => {
     const store = memoryStore();
     saveStudentClass(store, { year: '4s', section: 'mathematiques' });
     await renderFlow({ store });
@@ -107,10 +110,10 @@ describe('chapter picker', () => {
     await renderFlow({ store });
     expect(screen.getByTestId('chapters-empty')).toBeOnTheScreen();
     expect(screen.getByTestId('chapters-change-class')).toHaveTextContent(/1ère année/);
-    expect(screen.getByTestId('chapter-row-1s.fonctions-affines')).toHaveTextContent(/قريبا/);
+    expect(screen.getByTestId('chapter-row-1s.fonctions-affines')).toHaveTextContent(/Bientôt/);
   });
 
-  it('«بدّل» opens the picker on the current class; back keeps it', async () => {
+  it('«Changer» opens the picker on the current class; back keeps it', async () => {
     const store = memoryStore();
     saveStudentClass(store, { year: '3s', section: 'sciences-techniques' });
     const { onBack } = await renderFlow({ store });
@@ -132,5 +135,47 @@ describe('chapter picker', () => {
     expect(screen.getByTestId('chapter-4s-m.probabilites')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('chapter-back'));
     expect(onChapter).toHaveBeenLastCalledWith(null);
+  });
+
+  it('with the lock on, a closed exercise shows its lock and still opens on tap (the guard is the parent\'s)', async () => {
+    const store = memoryStore();
+    saveStudentClass(store, { year: '4s', section: 'sciences-experimentales' });
+    // The server's open list for his class holds one exercise of this chapter.
+    saveAccount(store, {
+      session: null,
+      access: { plan: 'open', validUntil: null },
+      open: { '4s:sciences-experimentales': ['bac2022c-sc-ex2'] },
+    });
+    const onOpen = jest.fn();
+    await render(
+      <AccountProvider
+        service={fakeAccountService(memoryStore())}
+        store={store}
+        eventSink={{ append() {} }}
+      >
+        <ChaptersFlow
+          onOpen={onOpen}
+          onBack={() => {}}
+          store={store}
+          chapterId="4s-se.probabilites-ensemble-fini"
+        />
+      </AccountProvider>,
+    );
+    const locked = screen.getByTestId('chapter-exercise-bac2022p-sc-ex2');
+    expect(
+      within(locked).getByTestId('lock-bac2022p-sc-ex2'),
+    ).toHaveTextContent('Verrouillé');
+    expect(screen.queryByTestId('lock-bac2022c-sc-ex2')).toBeNull();
+    await fireEvent.press(screen.getByTestId('chapter-go-bac2022p-sc-ex2'));
+    expect(onOpen).toHaveBeenLastCalledWith(
+      expect.objectContaining({ exerciseId: 'bac2022p-sc-ex2' }),
+    );
+  });
+
+  it('without the lock (no provider): no lock tag', async () => {
+    const store = memoryStore();
+    saveStudentClass(store, { year: '4s', section: 'sciences-experimentales' });
+    await renderFlow({ store, chapterId: '4s-se.probabilites-ensemble-fini' });
+    expect(screen.queryByTestId('lock-bac2022p-sc-ex2')).toBeNull();
   });
 });

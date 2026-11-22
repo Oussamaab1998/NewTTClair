@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { Rich, Warmup } from '../../../../content/schema';
 import { RichView } from '../../../../lesson/feed/RichView';
+import { exerciseName } from '../../../exercises';
 import { CardsPick } from '../../../../lesson/feed/method/CardsPick';
 import { Worksheet } from '../../../../lesson/worksheet/Worksheet';
 import { theme } from '../../../../theme';
@@ -106,14 +107,14 @@ export function WarmupScreen(p: WarmupScreenProps) {
         </Pressable>
         <View style={styles.headerTitle}>
           <Text style={styles.overline}>{t('warmup.title')}</Text>
-          <RichView
-            rich={p.title.ar ? { ar: p.title.ar } : p.title}
+          {/* Its French name (owner, 2026-11-19: no Arabic exercise names). */}
+          <Text
+            style={styles.headerName}
             numberOfLines={1}
-            mathScroll={false}
-            fontSize={theme.font.size.title}
-            fontFamily={theme.font.family.ui.bold}
-            color={theme.color.ink}
-          />
+            accessibilityLanguage="fr"
+          >
+            {exerciseName(p.title.fr ?? '')}
+          </Text>
           {asking && (
             <View
               style={styles.progress}
@@ -245,7 +246,7 @@ export function WarmupScreen(p: WarmupScreenProps) {
           {q.input.kind === 'line' ? (
             <Worksheet
               key={q.id}
-              step={{ id: q.id, label: { ar: [{ ar: t('warmup.answer') }] } }}
+              step={{ id: q.id, label: { ar: [{ fr: t('warmup.answer') }] } }}
               prompt={null}
               lines={NO_LINES}
               tiles={NO_TILES}
@@ -292,6 +293,8 @@ export function WarmupScreen(p: WarmupScreenProps) {
 }
 
 const rtl = { textAlign: 'right', writingDirection: 'rtl' } as const;
+// French lines (LTR) at the reading start of the right-to-left frame.
+const frEnd = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
@@ -317,12 +320,20 @@ const styles = StyleSheet.create({
   },
   headerMark: { ...theme.font.header, color: theme.color.ink },
   headerTitle: { flex: 1, gap: theme.space.xxxs },
+  headerName: {
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.title,
+    lineHeight: theme.font.lineHeight.relaxed,
+    color: theme.color.ink,
+    textAlign: 'right',
+    writingDirection: 'ltr',
+  },
   overline: {
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.caption,
     lineHeight: theme.font.lineHeight.body - theme.space.xs,
     color: theme.color.pen,
-    ...rtl,
+    ...frEnd,
   },
   progress: {
     flexDirection: theme.reading.row,
@@ -367,7 +378,7 @@ const styles = StyleSheet.create({
   title: {
     ...theme.font.header,
     color: theme.color.ink,
-    ...rtl,
+    ...frEnd,
   },
   lead: { ...theme.font.body, color: theme.color.ink, ...rtl },
   points: { gap: theme.space.sm },
@@ -391,7 +402,7 @@ const styles = StyleSheet.create({
     padding: theme.space.lg,
     gap: theme.space.sm,
   },
-  checksLabel: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
+  checksLabel: { ...theme.font.small, color: theme.color.inkMuted, ...frEnd },
   chips: {
     flexDirection: theme.reading.row,
     flexWrap: 'wrap',
@@ -416,7 +427,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: theme.space.xs,
   },
-  tagLabel: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
+  tagLabel: { ...theme.font.small, color: theme.color.inkMuted, ...frEnd },
   prompt: { gap: theme.space.xs },
   note: { ...theme.font.small, color: theme.color.textSecondary, ...rtl },
   actions: {
@@ -438,13 +449,13 @@ const styles = StyleSheet.create({
   secondaryText: {
     ...theme.font.body,
     color: theme.color.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   link: {
     ...theme.font.small,
     color: theme.color.textSecondary,
     textDecorationLine: 'underline',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   footer: {
     paddingHorizontal: theme.layout.gutter,
@@ -468,6 +479,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

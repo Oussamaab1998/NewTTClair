@@ -13,7 +13,13 @@ import { toPlainText } from '../../lesson/rich/runs';
 import { fixedClock, type EventLog } from '../../telemetry/log';
 import { setDevTools } from '../devFlags';
 import { appPaperQuestions } from '../../content/paper';
-import { allParts, CATALOG, findPart, partLabel } from '../exercises';
+import {
+  allParts,
+  CATALOG,
+  exerciseName,
+  findPart,
+  partLabel,
+} from '../exercises';
 import { ExercisePicker } from './ExercisePicker';
 import { createDoneRecord } from '../../state/doneParts';
 import { memoryStore } from '../../storage/kv';
@@ -73,16 +79,18 @@ describe('lesson header', () => {
   it('title, French subtitle, draft tag, back; no dev row in normal mode', async () => {
     await renderApp('A1');
     expect(screen.getByTestId('lesson-title')).toHaveTextContent(
-      'تمرين دراسة الدالة',
+      "Étude d'une fonction",
     );
     expect(screen.getByText(/^Exercice 4/)).toBeOnTheScreen();
     expect(screen.getByTestId('lesson-part')).toHaveTextContent('A.1');
     // Short tag; the full sentence stays for screen readers.
-    expect(screen.getByTestId('draft-tag')).toHaveTextContent('مسودّة');
-    expect(screen.getByLabelText('مسودّة: مازال ما راجعهاش أستاذ.')).toBe(
+    expect(screen.getByTestId('draft-tag')).toHaveTextContent('Brouillon');
+    expect(
+      screen.getByLabelText('Brouillon : pas encore relu par un enseignant.'),
+    ).toBe(
       screen.getByTestId('draft-tag'),
     );
-    expect(screen.getByLabelText('رجوع للتمارين')).toBe(
+    expect(screen.getByLabelText('Retour aux exercices')).toBe(
       screen.getByTestId('back-to-picker'),
     );
     for (const id of ['toggle-events', 'export-queue', 'export-events']) {
@@ -140,10 +148,13 @@ describe('ExercisePicker', () => {
       }
       const { exercise } = e.result.loaded;
       expect(screen.getByTestId(`exercise-${e.id}`)).toBeOnTheScreen();
-      // The Arabic title (its plain text), «Exercice n» from the number field.
+      // Its French name (never the Arabic title), «Exercice n» from the number field.
+      expect(screen.getByTestId(`name-${e.id}`)).toHaveTextContent(
+        exerciseName(exercise.title.fr),
+      );
       expect(
-        screen.getByLabelText(toPlainText(exercise.title.ar)),
-      ).toBeOnTheScreen();
+        screen.queryByText(toPlainText(exercise.title.ar)),
+      ).toBeNull();
       // Two papers of a session can both have «Exercice 2»: look inside the card.
       expect(
         within(screen.getByTestId(`exercise-${e.id}`)).getByText(
@@ -219,7 +230,7 @@ describe('ExercisePicker', () => {
   });
 });
 
-describe('picker cards: done parts, current part, «كمّل من»', () => {
+describe('picker cards: done parts, current part, «Continuer à la question»', () => {
   const partDone = (questionId: string, answered: number): Event =>
     ({
       id: `pd-${questionId}-${answered}`,
@@ -241,20 +252,20 @@ describe('picker cards: done parts, current part, «كمّل من»', () => {
     return store;
   };
 
-  it('no history: «نبداو», the first part is current, not-built questions are not pressable', async () => {
+  it('no history: «Commencer», the first part is current, not-built questions are not pressable', async () => {
     await render(
       <ExercisePicker onOpen={() => undefined} eventStore={storeWith([])} />,
     );
     expect(screen.getByTestId('resume-bac2022c-ex2')).toHaveTextContent(
-      'نبداو',
+      'Commencer',
     );
-    expect(screen.getByLabelText('السؤال 1.b, التالي')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Question 1.b, suivante')).toBeOnTheScreen();
     const soon = screen.getByTestId('soon-2b');
     expect(soon.props.accessibilityState).toEqual({ disabled: true });
     expect(soon.props.onPress).toBeUndefined();
   });
 
-  it('a done part gets ✓ and «كمّل من» the next one; revealed-only does not count', async () => {
+  it('a done part gets ✓ and «Continuer à la question» the next one; revealed-only does not count', async () => {
     const opened: string[] = [];
     await render(
       <ExercisePicker
@@ -263,14 +274,14 @@ describe('picker cards: done parts, current part, «كمّل من»', () => {
       />,
     );
     expect(screen.getByTestId('open-1b')).toHaveTextContent('✓1.b');
-    expect(screen.getByLabelText('السؤال 2.a, التالي')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Question 2.a, suivante')).toBeOnTheScreen();
     expect(screen.getByTestId('resume-bac2022c-ex2')).toHaveTextContent(
-      /كمّل من/,
+      'Continuer à la question 2.a',
     );
     // A1 was only revealed: not done, so ex4 still starts.
     expect(screen.getByTestId('open-A1')).toHaveTextContent('A.1');
     expect(screen.getByTestId('resume-bac2022c-ex4')).toHaveTextContent(
-      'نبداو',
+      'Commencer',
     );
     await fireEvent.press(screen.getByTestId('resume-bac2022c-ex2'));
     expect(opened).toEqual(['2a']);
@@ -331,10 +342,10 @@ describe('two papers of one session (E5)', () => {
   it('each card shows its section next to the subject', async () => {
     await renderApp();
     expect(screen.getByTestId('section-bac2022c-ex2')).toHaveTextContent(
-      'رياضيات',
+      'Maths',
     );
     expect(screen.getByTestId('section-bac2022c-ex4')).toHaveTextContent(
-      'رياضيات',
+      'Maths',
     );
   });
   it('the «Exercice 2» cards differ by their section tag and title', async () => {
@@ -346,12 +357,18 @@ describe('two papers of one session (E5)', () => {
     ).length;
     expect(twos).toBeGreaterThanOrEqual(3);
     expect(screen.getAllByText('Exercice 2')).toHaveLength(twos);
-    expect(screen.getByLabelText('تمرين الشجرة')).toBeOnTheScreen();
-    expect(screen.getByTestId('section-bac2022c-sc-ex2')).toHaveTextContent(
-      'علوم تجريبية',
+    expect(screen.getByTestId('name-bac2022p-sc-ex2')).toHaveTextContent(
+      'Arbre de probabilité',
     );
-    expect(screen.getByLabelText('تمرين الكور الحمر والكحل')).toBeOnTheScreen();
-    expect(screen.getByLabelText('تمرين الاحتمالات')).toBeOnTheScreen();
+    expect(screen.getByTestId('section-bac2022c-sc-ex2')).toHaveTextContent(
+      'Sc. exp.',
+    );
+    expect(screen.getByTestId('name-bac2022c-sc-ex2')).toHaveTextContent(
+      'Probabilités (urne rouge et noire)',
+    );
+    expect(screen.getByTestId('name-bac2022c-ex2')).toHaveTextContent(
+      /^Probabilités$/,
+    );
   });
   it('the new exercise opens on question «1» (label without a dot)', async () => {
     await renderApp('bac2022c-sc-ex2/1');

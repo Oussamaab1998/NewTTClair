@@ -12,8 +12,7 @@ import { filesOf, rel } from '../../tools/exercise/files';
 import { HELP_SOURCES } from '../content/help/help';
 import { tripIssues } from '../hybrid/tour/checks';
 import { TRIP_FILE_ISSUES, tripFileFor } from '../hybrid/tour/tour';
-import { toPlainText } from '../lesson/rich/runs';
-import { CATALOG } from './exercises';
+import { CATALOG, exerciseName } from './exercises';
 
 const IDS = CATALOG.map(e => e.id);
 
@@ -35,10 +34,11 @@ test('every exercise of the app loads', () => {
 });
 
 // Question ids: ExercisePicker.test.tsx («part ids are unique across exercises»).
-test('exercise ids and Arabic titles are unique across the app', () => {
+test('exercise ids and French names are unique across the app', () => {
   expect(new Set(IDS).size).toBe(IDS.length);
+  // The name every card and header shows (exerciseName of the French title).
   const titles = IDS.map(id =>
-    toPlainText(loadedOf(id).loaded.exercise.title.ar),
+    exerciseName(loadedOf(id).loaded.exercise.title.fr),
   );
   expect(titles.filter((t, i) => titles.indexOf(t) !== i)).toEqual([]);
 });

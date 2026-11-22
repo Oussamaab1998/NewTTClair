@@ -155,7 +155,8 @@ describe('LessonScreen (Exercise 4, A1)', () => {
     await renderA1();
     await tap('option-yes');
     await tap('predict-option-same');
-    await keys('e', 'pow', 'x', '+', '*', '1');
+    // → leaves the exponent first: + stays in it since D97.
+    await keys('e', 'pow', 'x', 'right', '+', '*', '1');
     await tap('lines-active-check');
     expect(lastByTestId('lines-active-unreadable')).toBeOnTheScreen();
     expect(log.all().filter(e => e.t === 'answer')).toHaveLength(1);

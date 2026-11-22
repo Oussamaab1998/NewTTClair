@@ -334,7 +334,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
     flex: 1,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
     textAlign: 'right',
   },
   dots: {
@@ -404,7 +404,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textPrimary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   foldText: { flex: 1 },
 });

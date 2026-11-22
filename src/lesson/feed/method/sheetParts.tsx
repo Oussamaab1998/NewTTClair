@@ -220,13 +220,13 @@ const styles = StyleSheet.create({
   label: {
     color: theme.color.textSecondary,
     fontSize: theme.font.size.small,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   status: {
     alignSelf: theme.reading.endAlign,
     color: theme.color.textSecondary,
     fontSize: theme.font.size.small,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   finding: {
     gap: theme.space.xs,

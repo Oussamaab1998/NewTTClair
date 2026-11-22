@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     flex: 1,
     ...theme.font.header,
     color: theme.color.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   close: {
     width: theme.size.touch,
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.small,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
     marginTop: theme.space.sm,
   },
   paperSheet: {

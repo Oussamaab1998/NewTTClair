@@ -65,7 +65,7 @@ const sheetEvents = () =>
     );
 
 describe('«الورقة» sheet (DESIGN.md §4.3)', () => {
-  it('A1: the statement, A1 current, the questions not built yet as «قريبا»', async () => {
+  it('A1: the statement, A1 current, the questions not built yet as «Bientôt»', async () => {
     await renderPart('A1');
     await fireEvent.press(screen.getByTestId('paper-open'));
     expect(screen.getByTestId('paper-statement')).toHaveTextContent(
@@ -76,7 +76,7 @@ describe('«الورقة» sheet (DESIGN.md §4.3)', () => {
     );
     for (const id of ['A2', 'A3', 'A4']) {
       const row = screen.getByTestId(`paper-q-${id}-soon`);
-      expect(row).toHaveTextContent(/قريبا/);
+      expect(row).toHaveTextContent(/Bientôt/);
       expect(row.props.onPress).toBeUndefined();
     }
     // The exam wording, as transcribed.

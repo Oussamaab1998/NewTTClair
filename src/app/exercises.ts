@@ -108,6 +108,16 @@ const PAPER_LABELS = new Map<string, string>(
   ),
 );
 
+/**
+ * The exercise's name as every screen shows it, in French (owner, 2026-11-19:
+ * no Arabic names for exercises): «Exercice 2 : arbre de probabilité» →
+ * «Arbre de probabilité» («Exercice n» is shown beside it).
+ */
+export function exerciseName(titleFr: string): string {
+  const name = titleFr.replace(/^Exercice\s+\d+\s*:\s*/u, '').trim();
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
 /** A part id written as the exam numbers its questions: "1", "1b", "A1". */
 const EXAM_NUMBERED = /^[A-Z]?\d+[a-z]?$/;
 

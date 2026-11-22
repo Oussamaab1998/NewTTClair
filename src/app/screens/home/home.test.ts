@@ -1,7 +1,7 @@
 /**
- * The home's data (src/app/screens/home/home.ts): the «كمّل» card on the
- * last unfinished exercise, the first suggestion from his section, effort
- * counts only, the domains and the exam sessions.
+ * The home's data (src/app/screens/home/home.ts): the «Continuer» card on the
+ * last unfinished exercise, the first suggestion from his section, and the
+ * domains (no effort counts, no exam-session cards: owner, 2026-11-19).
  */
 import { CATALOG } from '../../exercises';
 import { partKey } from '../../../state/doneParts';
@@ -11,7 +11,6 @@ import {
   catalogOf,
   examSession,
   homeData,
-  weekStart,
   type Activity,
   type HomeInput,
 } from './home';
@@ -24,10 +23,8 @@ const input = (over: Partial<HomeInput> = {}): HomeInput => ({
   catalog: CATALOG,
   done: new Set(),
   activity: [],
-  activeDays: [],
   warmupSeen: () => false,
   forClass: null,
-  now: NOW,
   ...over,
 });
 
@@ -43,7 +40,7 @@ describe('the exam session of an exercise', () => {
   });
 });
 
-describe('the «كمّل» card', () => {
+describe('the «Continuer» card', () => {
   it('with nothing started: the first exercise of his class, its warm-up first', () => {
     const d = homeData(input());
     expect(d.hero).toEqual({
@@ -52,7 +49,7 @@ describe('the «كمّل» card', () => {
       partId: '1a',
       warmup: true,
     });
-    expect(d.stats).toBeNull();
+    expect(d.returning).toBe(false);
     const sc = homeData(
       input({
         forClass: new Set(['bac2022c-sc-ex2', 'bac2022p-sc-ex2']),
@@ -65,7 +62,7 @@ describe('the «كمّل» card', () => {
     });
   });
 
-  it('a class with no exercise yet: «قريبا», never a bac exercise; his own started one still resumes', () => {
+  it('a class with no exercise yet: «Bientôt», never a bac exercise; his own started one still resumes', () => {
     expect(homeData(input({ forClass: new Set() })).hero).toEqual({
       kind: 'soon',
     });
@@ -93,6 +90,26 @@ describe('the «كمّل» card', () => {
         input({ forClass: new Set(['bac2022c-ex2']), done: new Set(parts) }),
       ).hero,
     ).toEqual({ kind: 'allDone' });
+  });
+
+  it('never suggests a locked exercise; a started locked one still resumes', () => {
+    const isOpen = (id: string) => id !== 'bac2022c-ex2';
+    expect(homeData(input({ isOpen })).hero).toMatchObject({
+      kind: 'start',
+      exerciseId: 'bac2022c-sc-ex2',
+    });
+    // Every open one of his class done (or none open): «Tu as fini», not a lock.
+    expect(
+      homeData(input({ forClass: new Set(['bac2022c-ex2']), isOpen })).hero,
+    ).toEqual({ kind: 'allDone' });
+    expect(
+      homeData(
+        input({
+          isOpen,
+          activity: [{ exerciseId: 'bac2022c-ex2', questionId: '1b', at: NOW }],
+        }),
+      ).hero,
+    ).toMatchObject({ kind: 'resume', exerciseId: 'bac2022c-ex2' });
   });
 
   it('resumes the most recent unfinished exercise, at the question he was on', () => {
@@ -151,33 +168,30 @@ describe('the «كمّل» card', () => {
   });
 });
 
-describe('the counts: effort only', () => {
-  it('questions finished, exercises started, days this week (from Monday)', () => {
-    expect(new Date(weekStart(NOW)).getDay()).toBe(1);
-    const d = homeData(
-      input({
-        done: new Set([
-          partKey('bac2022c-ex2', '1a'),
-          partKey('bac2022c-ex2', '1b'),
-          partKey('nope', '1a'),
-        ]),
-        activity: [
-          { exerciseId: 'bac2022c-ex4', questionId: 'A1', at: NOW - DAY },
-        ],
-        // Monday and Tuesday (twice) this week, and the Saturday before: two days.
-        activeDays: [NOW - 2 * DAY, NOW - DAY, NOW - DAY + 1000, NOW - 4 * DAY],
-      }),
-    );
-    expect(d.stats).toEqual({
-      questionsDone: 2,
-      exercisesStarted: 2,
-      daysThisWeek: 2,
-    });
+describe('a returning student', () => {
+  it('has started an exercise (a done part or a question he worked on)', () => {
+    expect(
+      homeData(input({ done: new Set([partKey('bac2022c-ex2', '1a')]) }))
+        .returning,
+    ).toBe(true);
+    expect(
+      homeData(
+        input({
+          activity: [
+            { exerciseId: 'bac2022c-ex4', questionId: 'A1', at: NOW - DAY },
+          ],
+        }),
+      ).returning,
+    ).toBe(true);
+    // A done part of an exercise the app does not have does not count.
+    expect(
+      homeData(input({ done: new Set([partKey('nope', '1a')]) })).returning,
+    ).toBe(false);
   });
 });
 
-describe('the domains and the sessions', () => {
-  it('lists the four domains; the ones with no exercise are «قريبا»', () => {
+describe('the domains', () => {
+  it('lists the four domains; the ones with no exercise are «Bientôt»', () => {
     const d = homeData(
       input({ done: new Set([partKey('bac2022c-ex2', '1a')]) }),
     );
@@ -197,17 +211,7 @@ describe('the domains and the sessions', () => {
     expect(d.domains[0]!.total).toBeGreaterThan(10);
   });
 
-  it('groups the exercises by exam session, the principale first', () => {
-    const d = homeData(input());
-    expect(d.sessions.map(s => [s.id, s.exercises])).toEqual([
-      ['bac2022p', 1],
-      ['bac2022c', 3],
-    ]);
-    expect(catalogOf(CATALOG, { session: 'bac2022c' }).map(e => e.id)).toEqual([
-      'bac2022c-ex2',
-      'bac2022c-sc-ex2',
-      'bac2022c-ex4',
-    ]);
+  it('a domain card lists its exercises', () => {
     expect(catalogOf(CATALOG, { domain: 'analysis' }).map(e => e.id)).toEqual([
       'bac2022c-ex4',
     ]);

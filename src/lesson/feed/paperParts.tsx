@@ -155,10 +155,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.md,
     writingDirection: 'rtl',
   },
+  // «Bientôt»: the app's French word (picker.soon), LTR.
   soonTag: {
     ...theme.font.small,
     color: theme.color.inkDisabled,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   // A proven result (French, LTR): ✓ then the statement.
   resultTag: {

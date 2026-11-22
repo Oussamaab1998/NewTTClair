@@ -2,16 +2,18 @@
  * One chapter: its domain, its textbook title, and our exercises for it. Each
  * card shows its exam source, the parts this chapter covers (done ✓, next,
  * open; any part opens on tap) and one button: start, resume from the next
- * part, or read again. A chapter without exercises says «قريبا».
+ * part, or read again. A chapter without exercises says «Bientôt». All the
+ * words are French (owner, 2026-11-19).
  */
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { RichText } from '../../../lesson/blocks/RichText';
+import { useAccount } from '../../../account/AccountProvider';
 import { theme } from '../../../theme';
-import { partLabel, type Opened } from '../../exercises';
+import { exerciseName, partLabel, type Opened } from '../../exercises';
 import { examSession } from '../home/home';
+import { LockTag } from '../LockTag';
 import type { ChapterExercise, ChapterRow } from './chapters';
 import { ChapterDomainIcon, ClockIcon } from './icons';
 
@@ -25,7 +27,12 @@ export interface ChapterScreenProps {
   onOpen: (opened: Opened) => void;
 }
 
-export function ChapterScreen({ row, classLabel, onBack, onOpen }: ChapterScreenProps) {
+export function ChapterScreen({
+  row,
+  classLabel,
+  onBack,
+  onOpen,
+}: ChapterScreenProps) {
   const { t } = useTranslation();
   const { chapter } = row;
   return (
@@ -51,10 +58,16 @@ export function ChapterScreen({ row, classLabel, onBack, onOpen }: ChapterScreen
             size={theme.font.size.callout}
             color={theme.color.pen}
           />
-          <Text style={styles.domainText}>{t(`chapters.domain.${chapter.domain}`)}</Text>
+          <Text style={styles.domainText}>
+            {t(`chapters.domain.${chapter.domain}`)}
+          </Text>
         </View>
       </View>
-      <Text style={styles.title} accessibilityRole="header" accessibilityLanguage="fr">
+      <Text
+        style={styles.title}
+        accessibilityRole="header"
+        accessibilityLanguage="fr"
+      >
         {chapter.title.fr}
       </Text>
       <Text style={styles.classLine}>{classLabel}</Text>
@@ -67,7 +80,10 @@ export function ChapterScreen({ row, classLabel, onBack, onOpen }: ChapterScreen
         </>
       ) : (
         <View style={styles.soon} testID="chapter-soon">
-          <ClockIcon size={theme.size.homeIcon} color={theme.color.borderControl} />
+          <ClockIcon
+            size={theme.size.homeIcon}
+            color={theme.color.borderControl}
+          />
           <Text style={styles.soonTitle}>{t('chapters.soon')}</Text>
           <Text style={styles.soonBody}>{t('chapters.soonBody')}</Text>
         </View>
@@ -84,6 +100,9 @@ function ExerciseCard({
   onOpen: (opened: Opened) => void;
 }) {
   const { t } = useTranslation();
+  // Closed without a code (the lock is on in App only): a tag; its taps
+  // still go to `onOpen`, whose guard opens the code screen.
+  const locked = !useAccount().isOpen(item.entry.id);
   if (!item.entry.result.ok) {
     return null; // chapters.ts never passes one; never crash
   }
@@ -93,7 +112,9 @@ function ExerciseCard({
     ? t('chapters.examLine', {
         year: session.year,
         session: t(`chapters.session.${session.kind}`),
-        section: exercise.section ? t(`lesson.sectionShort.${exercise.section}`) : '',
+        section: exercise.section
+          ? t(`lesson.sectionShort.${exercise.section}`)
+          : '',
       })
     : '';
   const points = exercise.paper?.points;
@@ -113,10 +134,22 @@ function ExerciseCard({
         </View>
       )}
       <View style={styles.titleLine}>
-        <RichText runs={exercise.title.ar} style={styles.cardTitle} />
-        <Text style={styles.number}>{t('lesson.exerciseLabel', { n: exercise.number })}</Text>
+        <Text style={styles.cardTitle} accessibilityLanguage="fr">
+          {exerciseName(exercise.title.fr)}
+        </Text>
+        <Text style={styles.number}>
+          {t('lesson.exerciseLabel', { n: exercise.number })}
+        </Text>
+        {locked && (
+          <LockTag
+            title={exerciseName(exercise.title.fr)}
+            testID={`lock-${exercise.id}`}
+          />
+        )}
       </View>
-      {item.partial && <Text style={styles.partial}>{t('chapters.partial')}</Text>}
+      {item.partial && (
+        <Text style={styles.partial}>{t('chapters.partial')}</Text>
+      )}
       <View style={styles.chips}>
         {item.parts.map(p => {
           const done = doneSet.has(p);
@@ -126,10 +159,18 @@ function ExerciseCard({
             <Pressable
               key={p}
               onPress={() => open(p)}
-              style={[styles.chip, done && styles.chipDone, current && styles.chipCurrent]}
+              style={[
+                styles.chip,
+                done && styles.chipDone,
+                current && styles.chipCurrent,
+              ]}
               accessibilityRole="button"
               accessibilityLabel={`${t('lesson.part')} ${label}${
-                done ? `, ${t('picker.done')}` : current ? `, ${t('picker.current')}` : ''
+                done
+                  ? `, ${t('picker.done')}`
+                  : current
+                  ? `, ${t('picker.current')}`
+                  : ''
               }`}
               testID={`chapter-part-${exercise.id}-${p}`}
             >
@@ -146,23 +187,19 @@ function ExerciseCard({
         accessibilityRole="button"
         testID={`chapter-go-${exercise.id}`}
       >
-        {item.state === 'started' ? (
-          // Arabic, then the part label as its own LTR run.
-          <RichText
-            runs={[{ ar: `${t('chapters.resumeFrom')} ` }, { fr: partLabel(item.next) }]}
-            style={styles.primaryText}
-          />
-        ) : (
-          <Text style={styles.primaryText}>
-            {item.state === 'done' ? t('chapters.again') : t('chapters.start')}
-          </Text>
-        )}
+        <Text style={styles.primaryText}>
+          {item.state === 'started'
+            ? `${t('chapters.resumeFrom')} ${partLabel(item.next)}`
+            : item.state === 'done'
+            ? t('chapters.again')
+            : t('chapters.start')}
+        </Text>
       </Pressable>
     </View>
   );
 }
 
-const rtl = { textAlign: 'right', writingDirection: 'rtl' } as const;
+// French lines (LTR) at the reading start of the right-to-left frame.
 const ltrRight = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
 const styles = StyleSheet.create({
@@ -199,10 +236,24 @@ const styles = StyleSheet.create({
     borderColor: theme.color.border,
     backgroundColor: theme.color.card,
   },
-  domainText: { ...theme.font.small, color: theme.color.ink, writingDirection: 'ltr' },
-  title: { ...theme.font.screenTitle, color: theme.color.ink, marginTop: theme.space.md, ...ltrRight },
+  domainText: {
+    ...theme.font.small,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
+  },
+  title: {
+    ...theme.font.screenTitle,
+    color: theme.color.ink,
+    marginTop: theme.space.md,
+    ...ltrRight,
+  },
   classLine: { ...theme.font.small, color: theme.color.inkMuted, ...ltrRight },
-  section: { ...theme.font.header, color: theme.color.ink, marginTop: theme.space.lg, ...rtl },
+  section: {
+    ...theme.font.header,
+    color: theme.color.ink,
+    marginTop: theme.space.lg,
+    ...ltrRight,
+  },
   card: {
     backgroundColor: theme.color.card,
     borderWidth: theme.border.line,
@@ -211,17 +262,29 @@ const styles = StyleSheet.create({
     padding: theme.space.lg,
     gap: theme.space.sm,
   },
-  sourceLine: { flexDirection: 'row', justifyContent: 'space-between', gap: theme.space.sm },
-  source: { ...theme.font.small, color: theme.color.inkMuted, writingDirection: 'ltr' },
+  sourceLine: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: theme.space.sm,
+  },
+  source: {
+    ...theme.font.small,
+    color: theme.color.inkMuted,
+    writingDirection: 'ltr',
+  },
   titleLine: {
     flexDirection: theme.reading.row,
     alignItems: 'baseline',
     flexWrap: 'wrap',
     gap: theme.space.sm,
   },
-  cardTitle: { ...theme.font.header, color: theme.color.ink },
-  number: { ...theme.font.small, color: theme.color.inkMuted, writingDirection: 'ltr' },
-  partial: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
+  cardTitle: { ...theme.font.header, color: theme.color.ink, ...ltrRight },
+  number: {
+    ...theme.font.small,
+    color: theme.color.inkMuted,
+    writingDirection: 'ltr',
+  },
+  partial: { ...theme.font.small, color: theme.color.inkMuted, ...ltrRight },
   chips: {
     flexDirection: theme.reading.row,
     flexWrap: 'wrap',
@@ -238,10 +301,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chipDone: { backgroundColor: theme.color.correct.bg, borderColor: theme.color.correct.ink },
-  chipCurrent: { backgroundColor: theme.color.highlighter, borderColor: theme.color.ink },
-  chipText: { ...theme.font.small, color: theme.color.ink, writingDirection: 'ltr' },
-  chipTextDone: { fontFamily: theme.font.family.ui.bold, color: theme.color.correct.text },
+  chipDone: {
+    backgroundColor: theme.color.correct.bg,
+    borderColor: theme.color.correct.ink,
+  },
+  chipCurrent: {
+    backgroundColor: theme.color.highlighter,
+    borderColor: theme.color.ink,
+  },
+  chipText: {
+    ...theme.font.small,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
+  },
+  chipTextDone: {
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.correct.text,
+  },
   primary: {
     marginTop: theme.space.xs,
     minHeight: theme.size.touch,
@@ -254,6 +330,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.body,
     color: theme.color.card,
+    writingDirection: 'ltr',
   },
   soon: {
     marginTop: theme.space.xl,
@@ -270,11 +347,12 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.extraBold,
     fontSize: theme.font.size.bodyLarge,
     color: theme.color.ink,
+    writingDirection: 'ltr',
   },
   soonBody: {
     ...theme.font.small,
     color: theme.color.inkMuted,
     textAlign: 'center',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

@@ -69,7 +69,7 @@ describe('the warm-up gate', () => {
     expect(screen.getByTestId('warmup-topic-w_pairs')).toHaveTextContent(
       /dénombrement/,
     );
-    expect(screen.getByLabelText('السؤال 1 من 4')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Question 1 sur 4')).toBeOnTheScreen();
     expect(screen.getByText('1 / 4')).toBeOnTheScreen();
   });
 

@@ -30,8 +30,8 @@ interface ResetDialogProps {
 }
 
 /**
- * "Start the exercise from scratch" (DESIGN.md §4.5): one question, «لا» (the
- * filled, focused, safe answer) and «ابدا من جديد». Tapping outside or the back
+ * "Start the exercise from scratch" (DESIGN.md §4.5): one question, «Annuler»
+ * (the filled, focused, safe answer) and «Recommencer». Tapping outside or the back
  * gesture cancels. Confirming logs `exercise_reset` and clears the exercise's
  * done marks; its history stays (DECISIONS.md D25). Events: `ResetDialog
  * opened / cancelled { via } / confirmed`, all with the exercise id.
@@ -117,7 +117,7 @@ export function ResetDialog({
           testID="reset-dialog"
         >
           <Text style={styles.question}>{t('reset.question')}</Text>
-          {/* Reading order: «لا» first (right), then the reset. */}
+          {/* Reading order: «Annuler» first (right), then the reset. */}
           <View style={styles.buttons}>
             <Pressable
               ref={no}
@@ -143,7 +143,7 @@ export function ResetDialog({
   );
 }
 
-/** «ابدا من جديد»: quiet, under the primary button (mockup 07). */
+/** «Recommencer»: quiet, under the primary button (mockup 07). */
 export function ResetLink({
   exerciseId,
   onPress,
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.pen,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   scrim: {
     flex: 1,
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     color: theme.color.ink,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   buttons: { flexDirection: theme.reading.row, gap: theme.space.sm },
   button: {
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   // The reset: outlined in the error colour, said in words (not colour alone).
   confirm: {
@@ -225,6 +225,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.error.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });

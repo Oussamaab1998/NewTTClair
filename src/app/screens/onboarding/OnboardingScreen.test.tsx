@@ -2,6 +2,8 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import '../../../i18n';
+import { AccountProvider } from '../../../account/AccountProvider';
+import { fakeAccountService } from '../../../account/fakeService';
 import { memoryStore } from '../../../storage/kv';
 import { OnboardingScreen } from './OnboardingScreen';
 import { ONBOARDING_KEY, isOnboarded, markOnboarded } from './onboardingState';
@@ -17,7 +19,7 @@ describe('onboarding', () => {
   it('asks the class first; «نكمّلو» without one says so and stays', async () => {
     await renderIt();
     expect(screen.getByTestId('onboarding-class')).toBeOnTheScreen();
-    expect(screen.getByText('في أنا قسم تقرا؟')).toBeOnTheScreen();
+    expect(screen.getByText('Tu es en quelle classe ?')).toBeOnTheScreen();
     expect(screen.queryByTestId('onboarding-skip')).toBeNull();
     await next();
     expect(screen.getByTestId('onboarding-nudge')).toBeOnTheScreen();
@@ -45,7 +47,7 @@ describe('onboarding', () => {
     expect(screen.getByText('p(A) = 1/10')).toBeOnTheScreen();
     expect(screen.getByText('ama fama zouz kour fihom 0 ?')).toBeOnTheScreen();
     expect(screen.getByLabelText('p(A) = 2/10, سطر فيه غلطة')).toBeOnTheScreen();
-    expect(screen.getByTestId('onboarding-next')).toHaveTextContent('نبداو');
+    expect(screen.getByTestId('onboarding-next')).toHaveTextContent('Commencer');
     await next();
     expect(onDone).toHaveBeenCalledWith({ year: '4s', section: 'mathematiques' });
   });
@@ -83,6 +85,36 @@ describe('onboarding', () => {
     expect(screen.getByTestId('class-section-sciences')).not.toBeSelected();
     await next();
     expect(screen.getByTestId('onboarding-nudge')).toBeOnTheScreen();
+  });
+});
+
+describe('«Se connecter» on the class page', () => {
+  it('only with the lock on, on the class page; it calls onSignIn', async () => {
+    const onSignIn = jest.fn();
+    const store = memoryStore();
+    await render(
+      <AccountProvider
+        service={fakeAccountService(memoryStore())}
+        store={store}
+        eventSink={{ append() {} }}
+      >
+        <OnboardingScreen onDone={jest.fn()} onSignIn={onSignIn} still />
+      </AccountProvider>,
+    );
+    expect(screen.getByTestId('onboarding-sign-in')).toHaveTextContent(
+      'J’ai déjà un compte · Se connecter',
+    );
+    await fireEvent.press(screen.getByTestId('onboarding-sign-in'));
+    expect(onSignIn).toHaveBeenCalledTimes(1);
+    // The next pages (the examples) do not offer it.
+    await fireEvent.press(screen.getByTestId('class-year-1s'));
+    await next();
+    expect(screen.queryByTestId('onboarding-sign-in')).toBeNull();
+  });
+
+  it('without the lock: never', async () => {
+    await renderIt({ onSignIn: jest.fn() });
+    expect(screen.queryByTestId('onboarding-sign-in')).toBeNull();
   });
 });
 

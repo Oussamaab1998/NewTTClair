@@ -1,8 +1,9 @@
 /**
- * The home screen: a new student gets «مرحبا بيك» and one suggested exercise
- * (its warm-up first), no counts; a returning one gets «كمّل وين وقفت» at the
- * question he was on and his effort counts. The domain and session cards open
- * the exercise list; the sheet opens the exam paper.
+ * The home screen, all in French: a new student gets «Bienvenue» and one
+ * suggested exercise (its warm-up first); a returning one gets «Reprends là
+ * où tu en étais» at the question he was on. No effort counts and no
+ * exam-session cards (owner, 2026-11-19). The domain cards open the chapters;
+ * the sheet opens the exam paper.
  */
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -13,7 +14,6 @@ import { CATALOG } from '../../exercises';
 import { partKey } from '../../../state/doneParts';
 import { memoryStore } from '../../../storage/kv';
 import { HomeScreen } from './HomeScreen';
-import { noteActiveDay } from './activeDays';
 import { saveStudentClass } from '../chapters/studentClass';
 
 beforeAll(() => i18n.changeLanguage('ar-TN'));
@@ -32,7 +32,6 @@ function home(over: Partial<React.ComponentProps<typeof HomeScreen>> = {}) {
       eventStore={{ load: () => [] }}
       doneRecord={{ all: () => ({}) }}
       store={memoryStore()}
-      now={() => NOW}
       {...over}
     />
   );
@@ -40,21 +39,25 @@ function home(over: Partial<React.ComponentProps<typeof HomeScreen>> = {}) {
 }
 
 describe('the home screen', () => {
-  it('a new student: welcome, one suggested exercise with its warm-up, no counts', async () => {
+  it('a new student: welcome, one suggested exercise with its warm-up, in French', async () => {
     const h = home();
     await render(h.el);
-    expect(screen.getByText('مرحبا بيك')).toBeOnTheScreen();
+    expect(screen.getByText('Bienvenue')).toBeOnTheScreen();
     expect(screen.getByTestId('home-hero-start')).toBeOnTheScreen();
-    expect(screen.getByText('نقترحو تبدا بـ')).toBeOnTheScreen();
+    expect(screen.getByText('Pour commencer')).toBeOnTheScreen();
+    // Its French name, never the Arabic title.
+    expect(screen.getByTestId('home-hero-title')).toHaveTextContent(
+      'Probabilités',
+    );
     expect(
       screen.getByText(
-        'قبل التمرين، شوية أسئلة صغار باش نعرفو منين نبداو معاك.',
+        "Avant l'exercice, quelques petites questions pour savoir par où commencer avec toi.",
       ),
     ).toBeOnTheScreen();
     expect(
       screen.getByText('Contrôle 2022 · Maths · Exercice 2'),
     ).toBeOnTheScreen();
-    expect(screen.queryByTestId('home-stats')).toBeNull();
+    expect(screen.getByText('Commencer')).toBeOnTheScreen();
     // No class picked yet: the bac Maths.
     expect(screen.getByTestId('home-class')).toHaveTextContent(
       'Bac · Mathématiques',
@@ -66,9 +69,8 @@ describe('the home screen', () => {
     });
   });
 
-  it('a returning student: «كمّل وين وقفت» at his question, and his counts', async () => {
+  it('a returning student: «Reprends là où tu en étais» at his question', async () => {
     const store = memoryStore();
-    noteActiveDay(store, NOW);
     const h = home({
       store,
       doneRecord: {
@@ -81,15 +83,16 @@ describe('the home screen', () => {
       },
     });
     await render(h.el);
-    expect(screen.getByText('عسلامة')).toBeOnTheScreen();
+    expect(screen.getByText('Bonjour')).toBeOnTheScreen();
     expect(screen.getByTestId('home-hero-resume')).toBeOnTheScreen();
+    expect(screen.getByText('Reprends là où tu en étais')).toBeOnTheScreen();
     expect(
       screen.getByText('Contrôle 2022 · Maths · Exercice 2 · Question 1.b'),
     ).toBeOnTheScreen();
-    expect(screen.getByLabelText('كمّلت 1 من 6')).toBeOnTheScreen();
-    expect(screen.getByTestId('home-stats')).toHaveTextContent(
-      /1أسئلة كمّلتهم1تمارين بديتهم1أيام هالجمعة/,
-    );
+    expect(
+      screen.getByLabelText('1 sur 6 questions terminées'),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Continuer')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('home-resume'));
     expect(h.onOpen).toHaveBeenCalledWith({
       exerciseId: 'bac2022c-ex2',
@@ -99,7 +102,7 @@ describe('the home screen', () => {
     expect(h.onPaper).toHaveBeenCalledWith('bac2022c-ex2');
   });
 
-  it('the domains open their exercises; the empty ones are «قريبا»; the sessions too', async () => {
+  it('the domains open their chapters; the empty ones are «Bientôt»; no counts, no session cards', async () => {
     const h = home();
     await render(h.el);
     // Counted from the app's exercises (a new one changes the number, not the test).
@@ -107,20 +110,19 @@ describe('the home screen', () => {
       e => e.result.ok && e.result.loaded.exercise.subject === 'probability',
     ).length;
     expect(screen.getByTestId('home-domain-probability')).toHaveTextContent(
-      new RegExp(`Probabilités${probability} exercicesالاحتمالات`),
+      new RegExp(`Probabilités${probability} exercicesDénombrement, lois`),
     );
     expect(screen.getByTestId('home-soon-sequences')).toHaveTextContent(
-      /Suitesقريبا/,
+      /SuitesBientôt/,
     );
+    expect(screen.getByText('Chapitres')).toBeOnTheScreen();
+    expect(screen.queryByTestId('home-stats')).toBeNull();
+    expect(screen.queryByTestId('home-session-bac2022p')).toBeNull();
+    expect(screen.queryByText('Sujets du bac')).toBeNull();
     await fireEvent.press(screen.getByTestId('home-domain-analysis'));
     expect(h.onList).toHaveBeenCalledWith({
       kind: 'domain',
       domain: 'analysis',
-    });
-    await fireEvent.press(screen.getByTestId('home-session-bac2022p'));
-    expect(h.onList).toHaveBeenCalledWith({
-      kind: 'session',
-      session: 'bac2022p',
     });
   });
 
@@ -142,14 +144,14 @@ describe('the home screen', () => {
     });
   });
 
-  it('a class with no exercise yet (1ère): «التمارين متاع قسمك في الطريق», the bac ones one link away', async () => {
+  it('a class with no exercise yet (1ère): «Les exercices de ta classe arrivent», the bac ones one link away', async () => {
     const store = memoryStore();
     saveStudentClass(store, { year: '1s', section: null });
     const h = home({ store });
     await render(h.el);
     expect(screen.getByTestId('home-class')).toHaveTextContent('1ère année');
     expect(screen.getByTestId('home-hero-soon')).toHaveTextContent(
-      /التمارين متاع قسمك في الطريق/,
+      /Les exercices de ta classe arrivent/,
     );
     expect(screen.queryByTestId('home-start')).toBeNull();
     await fireEvent.press(screen.getByTestId('home-see-bac'));

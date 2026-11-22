@@ -65,7 +65,7 @@ const paperEvents = () =>
     );
 
 describe('the exam paper screen (DESIGN.md §4.4, mockups 05 / 06 / 07)', () => {
-  it('«شوف الورقة» opens the whole exercise 4 as printed, not the lesson', async () => {
+  it("«Voir l'énoncé» opens the whole exercise 4 as printed, not the lesson", async () => {
     await renderApp();
     await fireEvent.press(screen.getByTestId('paper-screen-bac2022c-ex4'));
     expect(screen.getByTestId('exam-paper')).toBeOnTheScreen();
@@ -76,7 +76,7 @@ describe('the exam paper screen (DESIGN.md §4.4, mockups 05 / 06 / 07)', () => 
     expect(screen.getByTestId('exam-paper-heading')).toHaveTextContent(
       'Exercice 4 (7 points)',
     );
-    expect(screen.getByTestId('exam-paper-points')).toHaveTextContent('7 نقاط');
+    expect(screen.getByTestId('exam-paper-points')).toHaveTextContent('7 points');
     for (const [i, h] of ['Partie A', 'Partie B', 'Partie C'].entries()) {
       expect(screen.getByTestId(`exam-part-${i}`)).toHaveTextContent(
         new RegExp(h),
@@ -103,10 +103,10 @@ describe('the exam paper screen (DESIGN.md §4.4, mockups 05 / 06 / 07)', () => 
     await renderApp([{ exerciseId: 'bac2022c-ex2', questionId: '1b' }]);
     await fireEvent.press(screen.getByTestId('paper-screen-bac2022c-ex2'));
     expect(screen.getByTestId('exam-q-1b-done')).toBeOnTheScreen();
-    expect(screen.getByLabelText('كملتو')).toBeOnTheScreen();
+    expect(screen.getByLabelText('faite')).toBeOnTheScreen();
     expect(screen.getByTestId('exam-q-2a-current')).toBeOnTheScreen();
-    // No transcribed wording: only the label and «قريبا».
-    expect(screen.getByTestId('exam-q-1a-soon')).toHaveTextContent(/قريبا/);
+    // No transcribed wording: only the label and «Bientôt».
+    expect(screen.getByTestId('exam-q-1a-soon')).toHaveTextContent(/Bientôt/);
     // Ex2 has no confirmed points: «Exercice 2» alone, no points tag.
     expect(screen.getByTestId('exam-paper-heading')).toHaveTextContent(
       /^Exercice 2$/,

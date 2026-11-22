@@ -69,11 +69,15 @@ export const CasePanel = memo(function CasePanelImpl({
     <View style={styles.panel} testID="case-panel">
       <Text style={styles.title}>{t('hybrid.case.title')}</Text>
       <Text style={styles.text}>{t('hybrid.case.intro')}</Text>
-      <Text style={styles.label}>{t('hybrid.case.contents')}</Text>
+      <Text style={[styles.label, styles.fr]}>
+        {t('hybrid.case.contents')}
+      </Text>
       <Text style={styles.ltr} testID="case-balls">
         {balls.map(b => b.label).join('  ')}
       </Text>
-      <Text style={styles.label}>{t('hybrid.case.drawn')}</Text>
+      <Text style={[styles.label, styles.fr]}>
+        {t('hybrid.case.drawn')}
+      </Text>
       <Text style={styles.ltr} testID="case-drawn">
         {String(spec.k)}
       </Text>
@@ -113,6 +117,8 @@ export const CasePanel = memo(function CasePanelImpl({
 });
 
 const styles = StyleSheet.create({
+  // A French label (LTR) where the style is shared with derja sentences.
+  fr: { writingDirection: 'ltr' },
   panel: {
     gap: theme.space.xs,
     padding: theme.space.md,
@@ -127,7 +133,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   text: {
     ...theme.font.small,
@@ -167,6 +173,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
 });
