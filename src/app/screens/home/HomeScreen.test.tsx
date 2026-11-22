@@ -10,7 +10,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import '../../../i18n';
 import i18n from '../../../i18n';
-import { CATALOG } from '../../exercises';
+import { CATALOG, summaryOf } from '../../exercises';
 import { partKey } from '../../../state/doneParts';
 import { memoryStore } from '../../../storage/kv';
 import { HomeScreen } from './HomeScreen';
@@ -106,9 +106,10 @@ describe('the home screen', () => {
     const h = home();
     await render(h.el);
     // Counted from the app's exercises (a new one changes the number, not the test).
-    const probability = CATALOG.filter(
-      e => e.result.ok && e.result.loaded.exercise.subject === 'probability',
-    ).length;
+    const probability = CATALOG.filter(e => {
+      const s = summaryOf(e);
+      return s.ok && s.subject === 'probability';
+    }).length;
     expect(screen.getByTestId('home-domain-probability')).toHaveTextContent(
       new RegExp(`Probabilités${probability} exercicesDénombrement, lois`),
     );

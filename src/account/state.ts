@@ -7,7 +7,7 @@
  */
 import { z } from 'zod';
 
-import type { CatalogEntry } from '../app/exercises';
+import { summaryOf, type CatalogEntry } from '../app/exercises';
 import type { StudentClass } from '../app/screens/chapters/chapters';
 import { trackFor } from '../content/curriculum';
 import type { KeyValueStore } from '../storage/kv';
@@ -98,7 +98,7 @@ export function defaultOpen(
   cls: StudentClass | null,
   catalog: readonly CatalogEntry[],
 ): string[] {
-  const inApp = catalog.filter(e => e.result.ok).map(e => e.id);
+  const inApp = catalog.filter(e => summaryOf(e).ok).map(e => e.id);
   const track = cls ? trackFor(cls.year, cls.section) : null;
   const ofClass = track
     ? track.chapters.flatMap(c => c.exercises.map(e => e.id))

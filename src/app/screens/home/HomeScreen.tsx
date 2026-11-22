@@ -33,6 +33,7 @@ import {
   CATALOG,
   exerciseName,
   partLabel,
+  summaryOf,
   type CatalogEntry,
   type Opened,
 } from '../../exercises';
@@ -96,10 +97,11 @@ function readHome(
     }));
   const profile = loadProfile(store);
   for (const e of catalog) {
-    if (!e.result.ok) {
+    const s = summaryOf(e);
+    if (!s.ok) {
       continue;
     }
-    const parts = e.result.loaded.exercise.parts.map(p => p.id);
+    const parts = s.parts;
     for (const q of parts) {
       const rec = loadRecord(store, e.id, q);
       if (rec) {
@@ -577,10 +579,11 @@ function Hero({
     );
   }
   const entry = catalog.find(e => e.id === hero.exerciseId);
-  if (!entry?.result.ok) {
+  // Its summary: the home shows before any exercise is loaded (launch time).
+  const exercise = entry ? { ...summaryOf(entry), id: entry.id } : null;
+  if (!exercise?.ok) {
     return null;
   }
-  const exercise = entry.result.loaded.exercise;
   const session = examSession(exercise.id);
   const exam = [
     t('home.examLine', {
@@ -620,7 +623,7 @@ function Hero({
             accessibilityLanguage="fr"
             testID="home-hero-title"
           >
-            {exerciseName(exercise.title.fr)}
+            {exerciseName(exercise.titleFr)}
           </Text>
           <Text style={styles.exam}>{exam}</Text>
         </View>

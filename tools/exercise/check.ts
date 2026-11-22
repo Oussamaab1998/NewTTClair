@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import { TUTOR_NOTES } from '../../src/ai/packs/notes';
 import { bannedIn } from '../../src/ai/prompt/lexicon';
 import { CATALOG, exerciseName, loadChecked } from '../../src/app/exercises';
+import { summarize } from '../../src/app/catalogSummary';
 import { CURRICULUM } from '../../src/content/curriculum';
 import {
   HELP_CHECKS,
@@ -467,6 +468,19 @@ function check(id: string, fast: boolean): Stage[] {
       register,
     ),
   );
+  {
+    // The lists read this summary at launch instead of loading the exercise.
+    const e = CATALOG.find(x => x.id === id);
+    s4.push(
+      row(
+        'its summary is up to date (src/app/catalogIndex.generated.json)',
+        e && JSON.stringify(e.summary) !== JSON.stringify(summarize(e.result))
+          ? ['out of date']
+          : [],
+        'npm run catalog:index',
+      ),
+    );
+  }
   s4.push(
     row(
       'its help is read (src/content/help/help.ts)',

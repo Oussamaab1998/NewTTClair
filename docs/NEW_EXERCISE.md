@@ -8,7 +8,7 @@ How to add an exercise (a bac paper, a 3ème exercise, our own) so it follows ev
 |---|---|---|
 | Start | `npm run new-exercise -- <id> --chapter <chapter-id> --subject probability` | Creates the files with placeholders. Nothing is in the app yet: the app and `npm run check` stay as they were while the exercise is written. |
 | After each piece of work | `npm run check:exercise -- <id> --stage <n>` | One ✓ or ✗ per rule for stages 1 to n, each ✗ with where to fix it, then the next thing to do. About one second. |
-| Stages 1 to 3 pass | `npm run new-exercise -- <id> --register` | Puts it in the app: `src/app/exercises.ts`, the trips and help registries, its chapter in `src/content/curriculumMap.json`. It refuses while stages 1 to 3 fail. |
+| Stages 1 to 3 pass | `npm run new-exercise -- <id> --register` | Puts it in the app: `src/app/exercises.ts` (and its summary in `src/app/catalogIndex.generated.json`), the trips and help registries, its chapter in `src/content/curriculumMap.json`. It refuses while stages 1 to 3 fail. After editing an exercise that is already in the app: `npm run catalog:index` (a test says when). |
 | Stage 4 | `npm run check:exercise -- <id>` | Every stage, then the exercise's own tests. Ends with «Ready». |
 | Last | `npm run check` | Lint, types, every test of the app. |
 

@@ -20,7 +20,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { formatDay } from '../../../account/AccountProvider';
 import { formatPhone } from '../../../account/identifier';
-import { CATALOG } from '../../exercises';
+import { CATALOG, summaryOf } from '../../exercises';
 import { exerciseName } from '../../../mistakes/view';
 import { theme } from '../../../theme';
 
@@ -39,7 +39,8 @@ export function exerciseTitle(id: string | null | undefined): string | null {
     return null;
   }
   const e = CATALOG.find(x => x.id === id);
-  return e?.result.ok ? exerciseName(e.result.loaded.exercise.title.fr) : null;
+  const s = e ? summaryOf(e) : null;
+  return s?.ok ? exerciseName(s.titleFr) : null;
 }
 
 /**

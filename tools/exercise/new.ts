@@ -244,6 +244,26 @@ Next (docs/NEW_EXERCISE.md):
 
 // ---------------------------------------------------------------------------
 
+/**
+ * The exercise's line in the catalog (src/app/exercises.ts), as prettier
+ * writes it: the JSON is `require`d in a function, so it loads when opened.
+ */
+function catalogEntry(id: string): string {
+  const load = (file: string) => {
+    const one = `    () => require('../content/exercises/${file}'),`;
+    return one.length <= 80
+      ? one
+      : `    () =>\n      require('../content/exercises/${file}'),`;
+  };
+  return [
+    '  entry(',
+    `    '${id}',`,
+    load(`${id}.json`),
+    load(`${id}.misconceptions.json`),
+    '  ),',
+  ].join('\n');
+}
+
 /** Writes `line` just above the marker line of `file` (once: an id already there is left alone). */
 function insertAt(
   file: string,
@@ -338,21 +358,9 @@ function register(id: string, args: string[]): void {
   };
   add(
     REGISTRIES.catalog,
-    'imports',
-    `import ${name} from '../content/exercises/${id}.json';`,
-    `exercises/${id}.json'`,
-  );
-  add(
-    REGISTRIES.catalog,
-    'imports',
-    `import ${name}Misconceptions from '../content/exercises/${id}.misconceptions.json';`,
-    `exercises/${id}.misconceptions.json'`,
-  );
-  add(
-    REGISTRIES.catalog,
     'entries',
-    `  entry(${name}, ${name}Misconceptions),`,
-    `entry(${name},`,
+    catalogEntry(id),
+    `exercises/${id}.json'`,
   );
   add(
     REGISTRIES.tour,
@@ -374,6 +382,12 @@ function register(id: string, args: string[]): void {
     fs.writeFileSync(REGISTRIES.curriculum, json(map));
     done.push(`${rel(REGISTRIES.curriculum)}: ${chapterId} → ${id}`);
   }
+  // The lists read the exercise's summary without loading it (docs/PERFORMANCE.md).
+  execFileSync('npx', ['tsx', path.join(__dirname, 'catalogIndex.ts')], {
+    cwd: ROOT,
+    stdio: 'pipe',
+  });
+  done.push('src/app/catalogIndex.generated.json: its summary');
   console.log(
     done.length > 0
       ? `\n${id} is in the app:\n  ${done.join('\n  ')}`

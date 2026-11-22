@@ -1,34 +1,28 @@
 /**
- * The exercises the app offers, each loaded once from its JSON. The picker
- * and the lesson read titles and parts from here, never from a list in code.
+ * The exercises the app offers. The picker and the lesson read titles and
+ * parts from here, never from a list in code.
+ *
+ * An exercise is loaded (and checked) the first time its `result` or `raw`
+ * is read, not at launch: checking all of them held the first screen back
+ * (docs/PERFORMANCE.md). The screens that list every exercise read its
+ * `summary` (catalogSummary.ts) and leave it unloaded.
  */
-import ex2 from '../content/exercises/bac2022c-ex2.json';
-import ex2Misconceptions from '../content/exercises/bac2022c-ex2.misconceptions.json';
-import exSc2 from '../content/exercises/bac2022c-sc-ex2.json';
-import exSc2Misconceptions from '../content/exercises/bac2022c-sc-ex2.misconceptions.json';
-import ex4 from '../content/exercises/bac2022c-ex4.json';
-import ex4Misconceptions from '../content/exercises/bac2022c-ex4.misconceptions.json';
-import exTree from '../content/exercises/bac2022p-sc-ex2.json';
-import exTreeMisconceptions from '../content/exercises/bac2022p-sc-ex2.misconceptions.json';
-import ex3sSeDenombrementEx2 from '../content/exercises/3s-se-denombrement-ex2.json';
-import ex3sSeDenombrementEx2Misconceptions from '../content/exercises/3s-se-denombrement-ex2.misconceptions.json';
-import ex3sSeDenombrementEx1 from '../content/exercises/3s-se-denombrement-ex1.json';
-import ex3sSeDenombrementEx1Misconceptions from '../content/exercises/3s-se-denombrement-ex1.misconceptions.json';
-import ex3sSeProbabilitesEx2 from '../content/exercises/3s-se-probabilites-ex2.json';
-import ex3sSeProbabilitesEx2Misconceptions from '../content/exercises/3s-se-probabilites-ex2.misconceptions.json';
-// new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import { loadExercise, type LoadResult } from '../content/loader';
 import { checkWalkthroughs } from '../lesson/walkthroughCheck';
 import { appPaperQuestions } from '../content/paper';
-import { allPaperQuestions, type Rich } from '../content/schema';
+import type { Rich } from '../content/schema';
 import { partKey } from '../state/doneParts';
+import { summarize, type CatalogSummary } from './catalogSummary';
+import catalogIndex from './catalogIndex.generated.json';
 
 export interface CatalogEntry {
-  /** From the raw JSON, so a card exists even when loading fails. */
-  id: string;
-  result: LoadResult;
+  /** Known without loading, so a card exists even when loading fails. */
+  readonly id: string;
+  readonly result: LoadResult;
   /** The JSON as authored (the AI tutor's pack reads the method steps from it). */
-  raw?: unknown;
+  readonly raw?: unknown;
+  /** From catalogIndex.generated.json (the app's own exercises only). */
+  readonly summary?: CatalogSummary;
 }
 
 /** Loads, then checks what needs the lesson content (walk-throughs, B4): any error fails the load. */
@@ -44,24 +38,87 @@ export function loadChecked(
   return errors.length > 0 ? { ok: false, errors } : r;
 }
 
-const entry = (raw: { id: string }, misconceptions: unknown): CatalogEntry => ({
-  id: raw.id,
-  result: loadChecked(raw, misconceptions),
-  raw,
-});
+const INDEX = catalogIndex as unknown as Readonly<
+  Record<string, CatalogSummary | undefined>
+>;
+
+/**
+ * An exercise loaded when first read. `load` and `loadMisconceptions` are
+ * `require` calls in a function, so Metro runs the JSON module only then.
+ */
+export function entry(
+  id: string,
+  load: () => unknown,
+  loadMisconceptions: () => unknown,
+  index: Readonly<Record<string, CatalogSummary | undefined>> = INDEX,
+): CatalogEntry {
+  let result: LoadResult | undefined;
+  const e: CatalogEntry = {
+    id,
+    get result() {
+      result ??= loadChecked(load(), loadMisconceptions());
+      return result;
+    },
+    get raw() {
+      return load();
+    },
+  };
+  // Not enumerable: a copy with another `result` ({ ...e, result }) is
+  // summarised from that result, not from this exercise's file.
+  const summary = index[id];
+  if (summary) {
+    Object.defineProperty(e, 'summary', { value: summary, enumerable: false });
+  }
+  return e;
+}
+
+/** What the lists need from an exercise: its index line, else from its loaded content. */
+export const summaryOf = (e: CatalogEntry): CatalogSummary =>
+  e.summary ?? summarize(e.result);
 
 /** In exam order. */
 export const CATALOG: readonly CatalogEntry[] = [
-  entry(ex2, ex2Misconceptions),
+  entry(
+    'bac2022c-ex2',
+    () => require('../content/exercises/bac2022c-ex2.json'),
+    () => require('../content/exercises/bac2022c-ex2.misconceptions.json'),
+  ),
   // Same session, Sciences expérimentales paper: also «Exercice 2» (section tag tells them apart).
-  entry(exSc2, exSc2Misconceptions),
-  entry(ex4, ex4Misconceptions),
+  entry(
+    'bac2022c-sc-ex2',
+    () => require('../content/exercises/bac2022c-sc-ex2.json'),
+    () => require('../content/exercises/bac2022c-sc-ex2.misconceptions.json'),
+  ),
+  entry(
+    'bac2022c-ex4',
+    () => require('../content/exercises/bac2022c-ex4.json'),
+    () => require('../content/exercises/bac2022c-ex4.misconceptions.json'),
+  ),
   // Session principale, Sciences expérimentales: the probability tree.
-  entry(exTree, exTreeMisconceptions),
-  entry(ex3sSeDenombrementEx2, ex3sSeDenombrementEx2Misconceptions),
-  entry(ex3sSeDenombrementEx1, ex3sSeDenombrementEx1Misconceptions),
-  entry(ex3sSeProbabilitesEx2, ex3sSeProbabilitesEx2Misconceptions),
-  // new-exercise: entries
+  entry(
+    'bac2022p-sc-ex2',
+    () => require('../content/exercises/bac2022p-sc-ex2.json'),
+    () => require('../content/exercises/bac2022p-sc-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-denombrement-ex2',
+    () => require('../content/exercises/3s-se-denombrement-ex2.json'),
+    () =>
+      require('../content/exercises/3s-se-denombrement-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-denombrement-ex1',
+    () => require('../content/exercises/3s-se-denombrement-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-denombrement-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-probabilites-ex2',
+    () => require('../content/exercises/3s-se-probabilites-ex2.json'),
+    () =>
+      require('../content/exercises/3s-se-probabilites-ex2.misconceptions.json'),
+  ),
+  // new-exercise: entries (npm run new-exercise -- <id> --register writes above)
 ];
 
 export interface Opened {
@@ -70,9 +127,9 @@ export interface Opened {
 }
 
 /**
- * The loaded exercise holding this part. `partId` alone finds the first
- * exercise with it; `exerciseId/partId` names the exercise (two papers can
- * both have a question «1»).
+ * The exercise holding this part. `partId` alone finds the first exercise
+ * with it; `exerciseId/partId` names the exercise (two papers can both have
+ * a question «1»).
  */
 export function findPart(
   ref: string,
@@ -82,40 +139,37 @@ export function findPart(
   const exerciseId = slash < 0 ? null : ref.slice(0, slash);
   const partId = ref.slice(slash + 1);
   for (const e of catalog) {
-    if (
-      (exerciseId === null || e.id === exerciseId) &&
-      e.result.ok &&
-      e.result.loaded.exercise.parts.some(p => p.id === partId)
-    ) {
+    if (exerciseId !== null && e.id !== exerciseId) {
+      continue;
+    }
+    const s = summaryOf(e);
+    if (s.ok && s.parts.includes(partId)) {
       return { exerciseId: e.id, partId };
     }
   }
   return null;
 }
 
-/** Every part of every loaded exercise, in order (dev part switch). */
+/** Every part of every exercise that loads, in order (dev part switch). */
 export const allParts = (
   catalog: readonly CatalogEntry[] = CATALOG,
 ): Opened[] =>
-  catalog.flatMap(e =>
-    e.result.ok
-      ? e.result.loaded.exercise.parts.map(p => ({
-          exerciseId: e.id,
-          partId: p.id,
-        }))
-      : [],
-  );
+  catalog.flatMap(e => {
+    const s = summaryOf(e);
+    return s.ok ? s.parts.map(partId => ({ exerciseId: e.id, partId })) : [];
+  });
 
 /** The paper's own label of each part that has one, by part id (ids are unique across exercises). */
-const PAPER_LABELS = new Map<string, string>(
-  CATALOG.flatMap(e =>
-    e.result.ok && e.result.loaded.exercise.paper
-      ? allPaperQuestions(e.result.loaded.exercise.paper).map(
-          q => [q.id, q.label] as [string, string],
-        )
-      : [],
-  ),
-);
+let paperLabels: ReadonlyMap<string, string> | null = null;
+const paperLabel = (id: string): string | undefined => {
+  paperLabels ??= new Map(
+    CATALOG.flatMap(e => {
+      const s = summaryOf(e);
+      return s.ok ? Object.entries(s.paperLabels) : [];
+    }),
+  );
+  return paperLabels.get(id);
+};
 
 /**
  * The exercise's name as every screen shows it, in French (owner, 2026-11-19:
@@ -136,11 +190,8 @@ const EXAM_NUMBERED = /^[A-Z]?\d+[a-z]?$/;
  * «1», so a later exercise's parts are named "t1"...) shows the paper's label.
  */
 export const partLabel = (id: string) =>
-  !EXAM_NUMBERED.test(id) && PAPER_LABELS.has(id)
-    ? PAPER_LABELS.get(id)!
-    : id.length < 2
-    ? id
-    : `${id.slice(0, -1)}.${id.slice(-1)}`;
+  (!EXAM_NUMBERED.test(id) ? paperLabel(id) : undefined) ??
+  (id.length < 2 ? id : `${id.slice(0, -1)}.${id.slice(-1)}`);
 
 /** A part chip on a picker card (DESIGN.md §4.1). */
 export type ChipState = 'done' | 'current' | 'available' | 'soon';

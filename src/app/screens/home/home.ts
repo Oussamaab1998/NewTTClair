@@ -18,7 +18,7 @@
  * - No effort counts and no exam-session cards (owner, 2026-11-19: removed).
  *   The exam session of an exercise still names its source in the hero.
  */
-import type { CatalogEntry } from '../../exercises';
+import { summaryOf, type CatalogEntry } from '../../exercises';
 import { partKey } from '../../../state/doneParts';
 
 export const HOME_DOMAINS = [
@@ -109,11 +109,12 @@ export interface HomeInput {
 }
 
 export function homeData(input: HomeInput): HomeData {
-  const exercises = input.catalog.flatMap(e =>
-    e.result.ok ? [e.result.loaded.exercise] : [],
-  );
-  const partsOf = (id: string) =>
-    exercises.find(x => x.id === id)?.parts.map(p => p.id) ?? [];
+  // Summaries: the home lists every exercise without loading one (launch time).
+  const exercises = input.catalog.flatMap(e => {
+    const s = summaryOf(e);
+    return s.ok ? [{ ...s, id: e.id }] : [];
+  });
+  const partsOf = (id: string) => exercises.find(x => x.id === id)?.parts ?? [];
   const isDone = (exerciseId: string, partId: string) =>
     input.done.has(partKey(exerciseId, partId));
   const doneCount = (id: string) =>
@@ -166,8 +167,8 @@ export function homeData(input: HomeInput): HomeData {
       return {
         kind: 'start',
         exerciseId: pick.id,
-        partId: pick.parts[0]!.id,
-        warmup: pick.warmup !== undefined && !input.warmupSeen(pick.id),
+        partId: pick.parts[0]!,
+        warmup: pick.warmup && !input.warmupSeen(pick.id),
       };
     }
     return { kind: 'allDone' };
@@ -191,7 +192,8 @@ export function catalogOf(
   catalog: readonly CatalogEntry[],
   only: { domain: HomeDomain },
 ): CatalogEntry[] {
-  return catalog.filter(
-    e => e.result.ok && e.result.loaded.exercise.subject === only.domain,
-  );
+  return catalog.filter(e => {
+    const s = summaryOf(e);
+    return s.ok && s.subject === only.domain;
+  });
 }

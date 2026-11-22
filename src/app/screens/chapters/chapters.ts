@@ -14,7 +14,7 @@ import {
   trackFor,
 } from '../../../content/curriculum';
 import { partKey } from '../../../state/doneParts';
-import { CATALOG, type CatalogEntry } from '../../exercises';
+import { CATALOG, summaryOf, type CatalogEntry } from '../../exercises';
 
 /** The student's class: 1ère has no section. */
 export interface StudentClass {
@@ -60,10 +60,11 @@ function exercisesOfChapter(
 ): ChapterExercise[] {
   return chapter.exercises.flatMap(link => {
     const entry = catalog.find(e => e.id === link.id);
-    if (!entry?.result.ok) {
+    const s = entry ? summaryOf(entry) : null;
+    if (!entry || !s?.ok) {
       return [];
     }
-    const all = entry.result.loaded.exercise.parts.map(p => p.id);
+    const all = s.parts;
     const parts = (link.parts ?? all).filter(p => all.includes(p));
     if (parts.length === 0) {
       return [];

@@ -25,7 +25,7 @@ import {
   loadStudentClass,
   saveStudentClass,
 } from '../app/screens/chapters/studentClass';
-import { CATALOG, type CatalogEntry } from '../app/exercises';
+import { CATALOG, summaryOf, type CatalogEntry } from '../app/exercises';
 import type { KeyValueStore } from '../storage/kv';
 import type { DistributiveOmit, Event, EventDraft } from '../telemetry/events';
 import { defaultClock, EventLog } from '../telemetry/log';
@@ -226,7 +226,7 @@ export function AccountProvider({
 
   const api = useMemo((): AccountApi => {
     const cls = loadStudentClass(store);
-    const total = catalog.filter(e => e.result.ok).length;
+    const total = catalog.filter(e => summaryOf(e).ok).length;
     const isFullNow = isFull(state.access, now());
     return {
       gate,
