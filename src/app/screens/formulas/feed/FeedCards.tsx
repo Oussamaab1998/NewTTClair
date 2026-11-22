@@ -368,7 +368,7 @@ const TAG = {
     text: { color: theme.color.textSecondary },
   }),
   review: StyleSheet.create({
-    box: { borderColor: theme.color.pen, backgroundColor: theme.color.pen },
+    box: { borderColor: theme.color.penEdge, backgroundColor: theme.color.penFill },
     text: { color: theme.color.textOnAccent },
   }),
   draft: StyleSheet.create({

@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.md,
   },
   // The safe answer: filled ink.
-  no: { backgroundColor: theme.color.ink },
+  no: { backgroundColor: theme.color.inkFill },
   noText: {
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,

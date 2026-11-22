@@ -254,15 +254,15 @@ const styles = StyleSheet.create({
   },
   bar: {
     width: theme.chart.barWidth,
-    backgroundColor: theme.color.actionPrimary,
+    backgroundColor: theme.color.penFill,
     borderTopLeftRadius: theme.radius.xs,
     borderTopRightRadius: theme.radius.xs,
   },
   // The tapped bar: pen fill and an ink outline (shape, not colour alone).
   barOn: {
-    backgroundColor: theme.color.pen,
+    backgroundColor: theme.color.penFill,
     borderWidth: theme.border.active,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
   },
   pLabel: {
     fontFamily: theme.font.family.ui.regular,
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: theme.chart.axisThickness,
-    backgroundColor: theme.color.textPrimary,
+    backgroundColor: theme.color.inkFill,
   },
   xLabel: {
     position: 'absolute',

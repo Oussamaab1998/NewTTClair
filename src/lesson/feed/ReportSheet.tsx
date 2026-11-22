@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
   send: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.pill,
-    backgroundColor: theme.color.actionPrimary,
+    backgroundColor: theme.color.penFill,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: theme.space.sm,
@@ -282,5 +282,5 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.callout,
   },
   // Solid, not opacity: the white label stays at 4.59:1.
-  sendDisabled: { backgroundColor: theme.color.inkDisabled },
+  sendDisabled: { backgroundColor: theme.color.inkDisabledFill },
 });

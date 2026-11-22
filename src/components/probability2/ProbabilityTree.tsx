@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
     borderWidth: theme.border.line,
     borderColor: theme.color.borderControl,
   },
-  leafOn: { borderColor: theme.color.ink, borderWidth: theme.border.selected },
+  leafOn: { borderColor: theme.color.inkEdge, borderWidth: theme.border.selected },
   pressed: { backgroundColor: theme.color.highlighter, opacity: theme.opacity.dimmed },
   slot: { gap: theme.space.xxs },
   slotLive: { minHeight: T.pathSlot },

@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     width: theme.space.xl,
     height: theme.space.xl,
     borderRadius: theme.space.xl,
-    backgroundColor: theme.color.pen,
+    backgroundColor: theme.color.penFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

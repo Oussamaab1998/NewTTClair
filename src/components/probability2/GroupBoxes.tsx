@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
   },
   // Open box: highlighter and an ink border; the chevron turns down (shape, not colour alone).
   boxOn: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },

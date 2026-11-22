@@ -1,9 +1,11 @@
 /**
- * «Chapitres»: the student's official chapter list. Counts, then the chapters
- * that have exercises now (or an honest «in the works» card), then the whole
- * programme by domain with a domain filter. A chapter without exercises says
- * «Bientôt» with a clock and a dashed edge (never colour alone). All the
- * words are French (owner, 2026-11-19).
+ * «Chapitres»: the student's official chapter list (« Cahier vivant » mockup
+ * 1b, docs/REDESIGN_PLAN.md stage 6): the class, one quiet line of counts,
+ * the chapters that have exercises now (or an honest «in the works» card),
+ * then the whole programme as a route by domain, with a one-line domain
+ * filter. A chapter without exercises is a short row on the route that says
+ * «Bientôt» with a clock and a dashed stop (never colour alone). All the
+ * words are French (owner, 2026-11-19), read left to right (default 1).
  */
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -20,8 +22,9 @@ import {
   HourglassIcon,
 } from './icons';
 
-const BACK_MARK = '→';
-const OPEN_MARK = '‹';
+const BACK_MARK = '←';
+const OPEN_MARK = '›';
+const SEP = ' · ';
 
 export interface ChapterListScreenProps {
   list: ChapterList;
@@ -40,6 +43,10 @@ export function ChapterListScreen(p: ChapterListScreenProps) {
   const groups = p.list.groups.filter(
     g => p.filter === 'all' || g.domain === p.filter,
   );
+  const availableLine = `${p.list.available.length} ${t(
+    'chapters.withExercises',
+  )}`;
+  const totalLine = `${total} ${t('chapters.inProgramme')}`;
   return (
     <ScrollView
       style={styles.root}
@@ -59,28 +66,40 @@ export function ChapterListScreen(p: ChapterListScreenProps) {
             <Text style={styles.backMark}>{BACK_MARK}</Text>
           </Pressable>
         )}
-        <Text style={styles.title} accessibilityRole="header">
-          {t('chapters.title')}
-        </Text>
+        <View style={styles.grow} />
+        <Pressable
+          style={({ pressed }) => [styles.classChip, pressed && styles.pressed]}
+          onPress={p.onChangeClass}
+          accessibilityRole="button"
+          accessibilityLabel={`${t('chapters.changeA11y')}: ${p.classLabel}`}
+          testID="chapters-change-class"
+        >
+          <SchoolIcon size={theme.font.size.callout} color={theme.color.pen} />
+          <Text style={styles.classText}>{p.classLabel}</Text>
+          <Text style={styles.changeText}>{t('chapters.change')}</Text>
+        </Pressable>
       </View>
-      <Pressable
-        style={({ pressed }) => [styles.classChip, pressed && styles.pressed]}
-        onPress={p.onChangeClass}
-        accessibilityRole="button"
-        accessibilityLabel={`${t('chapters.changeA11y')}: ${p.classLabel}`}
-        testID="chapters-change-class"
-      >
-        <SchoolIcon size={theme.font.size.bodyLarge} color={theme.color.pen} />
-        <Text style={styles.classText}>{p.classLabel}</Text>
-        <Text style={styles.changeText}>{t('chapters.change')}</Text>
-      </Pressable>
-      <View style={styles.tiles}>
-        <Tile n={total} label={t('chapters.inProgramme')} testID="tile-total" />
-        <Tile
-          n={p.list.available.length}
-          label={t('chapters.withExercises')}
+      <Text style={styles.title} accessibilityRole="header">
+        {t('chapters.title')}
+      </Text>
+      <View style={styles.counts}>
+        <Text
+          style={styles.countText}
           testID="tile-available"
-        />
+          accessibilityLabel={`${p.list.available.length} ${t(
+            'chapters.withExercises',
+          )}`}
+        >
+          {availableLine}
+        </Text>
+        <Text style={styles.countText}>{SEP}</Text>
+        <Text
+          style={styles.countText}
+          testID="tile-total"
+          accessibilityLabel={totalLine}
+        >
+          {totalLine}
+        </Text>
       </View>
       {p.list.available.length > 0 ? (
         <>
@@ -91,60 +110,71 @@ export function ChapterListScreen(p: ChapterListScreenProps) {
         </>
       ) : (
         <View style={styles.empty} testID="chapters-empty">
-          <HourglassIcon size={theme.size.homeIcon} color={theme.color.borderControl} />
+          <HourglassIcon
+            size={theme.size.homeIcon}
+            color={theme.color.borderControl}
+          />
           <Text style={styles.emptyTitle}>{t('chapters.emptyTitle')}</Text>
           <Text style={styles.emptyBody}>{t('chapters.emptyBody')}</Text>
         </View>
       )}
       <Text style={styles.section}>{t('chapters.wholeProgramme')}</Text>
-      <View style={styles.filters}>
-        {(['all', ...p.list.groups.map(g => g.domain)] as const).map(f => (
-          <Pressable
-            key={f}
-            style={[styles.filter, p.filter === f && styles.filterOn]}
-            onPress={() => p.onFilter(f)}
-            accessibilityRole="button"
-            accessibilityState={{ selected: p.filter === f }}
-            testID={`chapters-filter-${f}`}
-          >
-            {f !== 'all' && (
-              <ChapterDomainIcon
-                domain={f}
-                size={theme.font.size.callout}
-                color={theme.color.ink}
-              />
-            )}
-            <Text style={[styles.filterText, p.filter === f && styles.filterTextOn]}>
-              {f === 'all' ? t('chapters.all') : t(`chapters.domain.${f}`)}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.filtersScroll}
+        contentContainerStyle={styles.filters}
+      >
+        {(['all', ...p.list.groups.map(g => g.domain)] as const).map(f => {
+          const on = p.filter === f;
+          return (
+            <Pressable
+              key={f}
+              style={[styles.filter, on && styles.filterOn]}
+              onPress={() => p.onFilter(f)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on }}
+              testID={`chapters-filter-${f}`}
+            >
+              {f !== 'all' && (
+                <ChapterDomainIcon
+                  domain={f}
+                  size={theme.font.size.callout}
+                  color={on ? theme.color.textOnAccent : theme.color.ink}
+                />
+              )}
+              <Text style={[styles.filterText, on && styles.filterTextOn]}>
+                {f === 'all' ? t('chapters.all') : t(`chapters.domain.${f}`)}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
       {groups.map(g => (
-        <View key={g.domain} style={styles.group} testID={`chapters-group-${g.domain}`}>
+        <View
+          key={g.domain}
+          style={styles.group}
+          testID={`chapters-group-${g.domain}`}
+        >
           <View style={styles.groupHead}>
             <ChapterDomainIcon
               domain={g.domain}
               size={theme.font.size.callout}
               color={theme.color.inkMuted}
             />
-            <Text style={styles.groupTitle}>{t(`chapters.domain.${g.domain}`)}</Text>
+            <Text style={styles.groupTitle}>
+              {t(`chapters.domain.${g.domain}`)}
+            </Text>
           </View>
-          {g.rows.map(r => (
-            <Row key={r.chapter.id} row={r} onOpen={p.onOpenChapter} />
-          ))}
+          <View style={styles.route}>
+            <View style={styles.routeLine} />
+            {g.rows.map(r => (
+              <Row key={r.chapter.id} row={r} onOpen={p.onOpenChapter} />
+            ))}
+          </View>
         </View>
       ))}
     </ScrollView>
-  );
-}
-
-function Tile({ n, label, testID }: { n: number; label: string; testID: string }) {
-  return (
-    <View style={styles.tile} testID={testID} accessible accessibilityLabel={`${n} ${label}`}>
-      <Text style={styles.tileNumber}>{n}</Text>
-      <Text style={styles.tileLabel}>{label}</Text>
-    </View>
   );
 }
 
@@ -160,8 +190,14 @@ function IconSquare({ row, muted }: { row: ChapterRow; muted?: boolean }) {
   );
 }
 
-/** A chapter that has exercises: bigger, pen edge, with its progress. */
-function NowCard({ row, onOpen }: { row: ChapterRow; onOpen: (id: string) => void }) {
+/** A chapter that has exercises: a big white card with its progress. */
+function NowCard({
+  row,
+  onOpen,
+}: {
+  row: ChapterRow;
+  onOpen: (id: string) => void;
+}) {
   const { t } = useTranslation();
   const share = row.totalParts ? row.doneParts / row.totalParts : 0;
   return (
@@ -178,59 +214,89 @@ function NowCard({ row, onOpen }: { row: ChapterRow; onOpen: (id: string) => voi
       <View style={styles.rowLine}>
         <IconSquare row={row} />
         <View style={styles.nowText}>
-          <Text style={styles.nowDomain}>{t(`chapters.domain.${row.chapter.domain}`)}</Text>
+          <Text style={styles.nowDomain}>
+            {t(`chapters.domain.${row.chapter.domain}`)}
+          </Text>
           <Text style={styles.nowTitle}>{row.chapter.title.fr}</Text>
         </View>
         <Text style={styles.openMark}>{OPEN_MARK}</Text>
       </View>
       <View style={styles.progressLine}>
         <View style={styles.bar}>
-          <View style={[styles.barFill, { width: `${Math.round(share * 100)}%` }]} />
+          <View
+            style={[styles.barFill, { width: `${Math.round(share * 100)}%` }]}
+          />
         </View>
         <Text style={styles.progressText}>
-          {t('chapters.progress', { done: row.doneParts, total: row.totalParts })}
+          {t('chapters.progress', {
+            done: row.doneParts,
+            total: row.totalParts,
+          })}
         </Text>
       </View>
     </Pressable>
   );
 }
 
-/** A row of the whole programme: with its question count, or «Bientôt». */
-function Row({ row, onOpen }: { row: ChapterRow; onOpen: (id: string) => void }) {
+/** A stop on the route: a chapter with its question count, or «Bientôt» on one short line. */
+function Row({
+  row,
+  onOpen,
+}: {
+  row: ChapterRow;
+  onOpen: (id: string) => void;
+}) {
   const { t } = useTranslation();
   const soon = row.exercises.length === 0;
   return (
     <Pressable
-      style={({ pressed }) => [styles.row, soon && styles.rowSoon, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.row,
+        soon && styles.rowSoon,
+        pressed && styles.pressed,
+      ]}
       onPress={() => onOpen(row.chapter.id)}
       accessibilityRole="button"
       accessibilityLabel={`${row.chapter.title.fr}, ${
-        soon ? t('chapters.soon') : t('chapters.questionsA11y', { n: row.totalParts })
+        soon
+          ? t('chapters.soon')
+          : t('chapters.questionsA11y', { n: row.totalParts })
       }`}
       testID={`chapter-row-${row.chapter.id}`}
     >
-      <IconSquare row={row} muted={soon} />
-      <Text style={[styles.rowTitle, soon && styles.rowTitleSoon]}>
-        {row.chapter.title.fr}
-      </Text>
-      {soon ? (
-        <View style={[styles.tag, styles.tagSoon]}>
-          <ClockIcon size={theme.font.size.small} color={theme.color.inkMuted} />
-          <Text style={styles.tagSoonText}>{t('chapters.soon')}</Text>
-        </View>
-      ) : (
-        <View style={[styles.tag, styles.tagOk]}>
-          <PencilIcon size={theme.font.size.small} color={theme.color.correct.text} />
-          <Text style={styles.tagOkText}>{row.totalParts}</Text>
-        </View>
-      )}
-      <Text style={styles.openMarkMuted}>{OPEN_MARK}</Text>
+      <View style={[styles.stop, soon && styles.stopSoon]} />
+      <View style={[styles.rowCard, soon && styles.rowCardSoon]}>
+        <Text style={[styles.rowTitle, soon && styles.rowTitleSoon]}>
+          {row.chapter.title.fr}
+        </Text>
+        {soon ? (
+          <View style={[styles.tag, styles.tagSoon]}>
+            <ClockIcon
+              size={theme.font.size.small}
+              color={theme.color.inkMuted}
+            />
+            <Text style={styles.tagSoonText}>{t('chapters.soon')}</Text>
+          </View>
+        ) : (
+          <View style={[styles.tag, styles.tagOk]}>
+            <PencilIcon
+              size={theme.font.size.small}
+              color={theme.color.correct.text}
+            />
+            <Text style={styles.tagOkText}>{row.totalParts}</Text>
+          </View>
+        )}
+      </View>
     </Pressable>
   );
 }
 
-// French lines (LTR) at the reading start of the right-to-left frame.
-const ltrRight = { textAlign: 'right', writingDirection: 'ltr' } as const;
+// French lines, left to right (the French frame, theme.frame).
+const ltr = {
+  textAlign: theme.frame.textAlign,
+  writingDirection: 'ltr',
+} as const;
+const STOP = theme.size.handoffMark;
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: theme.color.paper },
@@ -239,36 +305,44 @@ const styles = StyleSheet.create({
     paddingBottom: theme.space.scrollEnd,
     gap: theme.space.sm,
   },
+  grow: { flex: 1 },
   headRow: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.frame.row,
     alignItems: 'center',
     gap: theme.space.md,
   },
   back: {
     width: theme.size.touch,
     height: theme.size.touch,
-    borderRadius: theme.radius.button,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.border,
+    borderRadius: theme.size.touch / 2,
     backgroundColor: theme.color.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
   backMark: { ...theme.font.header, color: theme.color.ink },
-  title: { ...theme.font.screenTitle, color: theme.color.ink, ...ltrRight },
+  title: {
+    ...theme.font.screenTitle,
+    fontSize: theme.font.size.title + theme.space.md,
+    lineHeight: theme.font.size.title + theme.space.section,
+    color: theme.color.ink,
+    marginTop: theme.space.sm,
+    ...ltr,
+  },
   classChip: {
-    alignSelf: theme.reading.startAlign,
-    flexDirection: theme.reading.row,
+    flexDirection: theme.frame.row,
     alignItems: 'center',
     gap: theme.space.xs,
-    minHeight: theme.size.touch,
+    minHeight: theme.size.touch - theme.space.xxs,
     paddingHorizontal: theme.space.lg,
     borderRadius: theme.radius.pill,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.borderControl,
     backgroundColor: theme.color.card,
   },
-  classText: { ...theme.font.small, color: theme.color.ink, writingDirection: 'ltr' },
+  classText: {
+    ...theme.font.small,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
+  },
   changeText: {
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.small,
@@ -276,65 +350,65 @@ const styles = StyleSheet.create({
     writingDirection: 'ltr',
   },
   pressed: { opacity: theme.opacity.pressed },
-  tiles: { flexDirection: theme.reading.row, gap: theme.space.sm, marginTop: theme.space.xs },
-  tile: {
-    flex: 1,
-    backgroundColor: theme.color.card,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.card,
-    paddingVertical: theme.space.sm,
-    paddingHorizontal: theme.space.lg,
-  },
-  tileNumber: { ...theme.font.header, color: theme.color.ink, ...ltrRight },
-  tileLabel: { ...theme.font.small, color: theme.color.inkMuted, ...ltrRight },
+  counts: { flexDirection: theme.frame.row, flexWrap: 'wrap' },
+  countText: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
   section: {
     ...theme.font.header,
+    fontFamily: theme.font.family.ui.extraBold,
     color: theme.color.ink,
     marginTop: theme.space.lg,
-    ...ltrRight,
+    ...ltr,
   },
   now: {
     backgroundColor: theme.color.card,
-    borderWidth: theme.border.active,
-    borderColor: theme.color.pen,
-    borderRadius: theme.radius.sheet,
-    padding: theme.space.lg,
+    borderRadius: theme.radius.tile,
+    padding: theme.space.xxl,
     gap: theme.space.md,
   },
-  rowLine: { flexDirection: theme.reading.row, alignItems: 'center', gap: theme.space.md },
+  rowLine: {
+    flexDirection: theme.frame.row,
+    alignItems: 'center',
+    gap: theme.space.md,
+  },
   nowText: { flex: 1 },
-  nowDomain: { ...theme.font.small, color: theme.color.inkMuted, ...ltrRight },
+  nowDomain: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
   nowTitle: {
-    fontFamily: theme.font.family.ui.bold,
+    fontFamily: theme.font.family.ui.extraBold,
     fontSize: theme.font.size.bodyLarge,
     lineHeight: theme.font.lineHeight.body,
     color: theme.color.ink,
-    ...ltrRight,
+    ...ltr,
   },
   openMark: { ...theme.font.header, color: theme.color.pen },
-  openMarkMuted: { ...theme.font.header, color: theme.color.borderControl },
-  progressLine: { flexDirection: theme.reading.row, alignItems: 'center', gap: theme.space.sm },
+  progressLine: {
+    flexDirection: theme.frame.row,
+    alignItems: 'center',
+    gap: theme.space.sm,
+  },
   bar: {
     flex: 1,
     height: theme.size.progressBar,
     borderRadius: theme.radius.xs,
-    backgroundColor: theme.color.border,
+    backgroundColor: theme.color.sunken,
     overflow: 'hidden',
   },
-  // Fills from the reading start (right).
+  // Fills from the reading start (left, in the French frame).
   barFill: {
-    alignSelf: theme.reading.startAlign,
+    alignSelf: theme.frame.startAlign,
     height: '100%',
-    backgroundColor: theme.color.pen,
+    backgroundColor: theme.color.subject.probability,
   },
-  progressText: { ...theme.font.small, color: theme.color.inkMuted, writingDirection: 'ltr' },
+  progressText: {
+    ...theme.font.small,
+    color: theme.color.inkMuted,
+    writingDirection: 'ltr',
+  },
   empty: {
     marginTop: theme.space.lg,
     alignItems: 'center',
     gap: theme.space.xs,
     padding: theme.space.xxl,
-    borderRadius: theme.radius.sheet,
+    borderRadius: theme.radius.tile,
     borderWidth: theme.border.line,
     borderStyle: 'dashed',
     borderColor: theme.color.borderControl,
@@ -354,42 +428,90 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     writingDirection: 'ltr',
   },
-  filters: { flexDirection: theme.reading.row, flexWrap: 'wrap', gap: theme.space.xs },
+  // One line of domains; it scrolls sideways past the screen's edge.
+  filtersScroll: { marginHorizontal: -theme.layout.gutter },
+  filters: {
+    flexDirection: theme.frame.row,
+    gap: theme.space.xs,
+    paddingHorizontal: theme.layout.gutter,
+  },
   filter: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.frame.row,
     alignItems: 'center',
-    gap: theme.space.xxs,
-    minHeight: theme.size.askChipMinHeight,
-    paddingHorizontal: theme.space.md,
-    borderRadius: theme.radius.chip,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.borderControl,
+    gap: theme.space.xs,
+    minHeight: theme.size.touch - theme.space.xxs,
+    paddingHorizontal: theme.space.lg,
+    borderRadius: theme.radius.pill,
     backgroundColor: theme.color.card,
   },
-  filterOn: { backgroundColor: theme.color.highlighter, borderColor: theme.color.ink },
-  filterText: { ...theme.font.small, color: theme.color.ink, writingDirection: 'ltr' },
-  filterTextOn: { fontFamily: theme.font.family.ui.bold },
-  group: { gap: theme.space.xs, marginTop: theme.space.sm },
-  groupHead: { flexDirection: theme.reading.row, alignItems: 'center', gap: theme.space.xs },
-  groupTitle: {
+  filterOn: { backgroundColor: theme.color.inkFill },
+  filterText: {
+    ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
+  },
+  filterTextOn: { color: theme.color.textOnAccent },
+  group: { gap: theme.space.xs, marginTop: theme.space.md },
+  groupHead: {
+    flexDirection: theme.frame.row,
+    alignItems: 'center',
+    gap: theme.space.xs,
+  },
+  groupTitle: {
+    fontFamily: theme.font.family.ui.extraBold,
     fontSize: theme.font.size.footnote,
+    letterSpacing: theme.font.paperSource.letterSpacing,
     color: theme.color.inkMuted,
     writingDirection: 'ltr',
   },
+  // The route: a line down the start side, one stop per chapter.
+  route: { gap: theme.space.xs },
+  routeLine: {
+    position: 'absolute',
+    ...theme.frame.startEdge((STOP - theme.size.roadLine) / 2),
+    top: STOP / 2,
+    bottom: STOP / 2,
+    width: theme.size.roadLine,
+    borderRadius: theme.size.roadLine,
+    backgroundColor: theme.color.sunken,
+  },
   row: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.frame.row,
+    alignItems: 'center',
+    gap: theme.space.md,
+    minHeight: theme.size.touch,
+  },
+  rowSoon: { minHeight: theme.size.touch },
+  stop: {
+    width: STOP,
+    height: STOP,
+    borderRadius: STOP / 2,
+    borderWidth: theme.border.focus,
+    borderColor: theme.color.subject.probability,
+    backgroundColor: theme.color.card,
+  },
+  stopSoon: {
+    borderWidth: theme.border.line,
+    borderStyle: 'dashed',
+    borderColor: theme.color.borderControl,
+    backgroundColor: theme.color.paper,
+  },
+  rowCard: {
+    flex: 1,
+    flexDirection: theme.frame.row,
     alignItems: 'center',
     gap: theme.space.md,
     minHeight: theme.size.touch,
     backgroundColor: theme.color.card,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.border,
     borderRadius: theme.radius.card,
     paddingVertical: theme.space.sm,
     paddingHorizontal: theme.space.lg,
   },
-  rowSoon: { borderStyle: 'dashed', backgroundColor: theme.color.paper },
+  rowCardSoon: {
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+  },
   icon: {
     width: theme.size.homeIcon,
     height: theme.size.homeIcon,
@@ -398,26 +520,33 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconMuted: { backgroundColor: theme.color.border },
+  iconMuted: { backgroundColor: theme.color.track },
   rowTitle: {
     flex: 1,
-    fontFamily: theme.font.family.ui.medium,
+    fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.callout,
     lineHeight: theme.font.lineHeight.body,
     color: theme.color.ink,
-    ...ltrRight,
+    ...ltr,
   },
-  rowTitleSoon: { color: theme.color.inkMuted },
+  rowTitleSoon: {
+    fontFamily: theme.font.family.ui.medium,
+    color: theme.color.inkMuted,
+  },
   tag: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.frame.row,
     alignItems: 'center',
     gap: theme.space.xxxs,
     borderRadius: theme.radius.tag,
     paddingHorizontal: theme.space.xs,
     paddingVertical: theme.space.xxxs,
   },
-  tagSoon: { backgroundColor: theme.color.border },
-  tagSoonText: { ...theme.font.small, color: theme.color.ink, writingDirection: 'ltr' },
+  tagSoon: { backgroundColor: theme.color.sunken },
+  tagSoonText: {
+    ...theme.font.small,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
+  },
   tagOk: { backgroundColor: theme.color.correct.bg },
   tagOkText: {
     fontFamily: theme.font.family.ui.bold,

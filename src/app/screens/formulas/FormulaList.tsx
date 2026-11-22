@@ -240,7 +240,7 @@ const local = StyleSheet.create({
     borderColor: theme.color.borderControl,
     backgroundColor: theme.color.card,
   },
-  filterOn: { backgroundColor: theme.color.ink, borderColor: theme.color.ink },
+  filterOn: { backgroundColor: theme.color.inkFill, borderColor: theme.color.inkEdge },
   filterText: { ...theme.font.small, color: theme.color.textPrimary },
   filterTextOn: { color: theme.color.textOnAccent },
   group: { gap: theme.space.sm },

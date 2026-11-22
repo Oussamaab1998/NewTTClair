@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
   },
   optionOn: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
   },
   modeOn: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },
@@ -348,7 +348,7 @@ const styles = StyleSheet.create({
   // The picked row and column: a tint. The cell where they meet: ink border, highlighter and a dot.
   cellLine: { backgroundColor: theme.color.surfaceMuted },
   cellHit: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },

@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: theme.size.touch,
     borderWidth: theme.border.active,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     borderRadius: theme.radius.button,
     paddingHorizontal: theme.space.md,
     flexDirection: 'row',
@@ -256,12 +256,12 @@ const styles = StyleSheet.create({
     minHeight: theme.size.touch,
     paddingHorizontal: theme.space.lg,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
   // A solid fill, not opacity: the label stays readable (DESIGN.md §2).
-  checkDisabled: { backgroundColor: theme.color.inkDisabled },
+  checkDisabled: { backgroundColor: theme.color.inkDisabledFill },
   checkText: {
     color: theme.color.textOnAccent,
     fontSize: theme.font.size.body,

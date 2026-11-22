@@ -401,7 +401,7 @@ const styles = StyleSheet.create({
   },
   rowOn: {
     borderWidth: theme.border.selected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.surfaceSelected,
   },
   track: {
@@ -413,13 +413,13 @@ const styles = StyleSheet.create({
   },
   dist: {
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.highlighter,
   },
   // The square of the distance: one scale for every position (its side is the distance).
   square: {
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.highlighter,
   },
   stack: {
@@ -431,12 +431,12 @@ const styles = StyleSheet.create({
   },
   segA: {
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.highlighter,
   },
   segB: {
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.surfaceMuted,
   },
   chips: {
@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
   },
   chipOn: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },

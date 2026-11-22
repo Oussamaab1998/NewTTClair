@@ -593,7 +593,7 @@ const styles = StyleSheet.create({
   },
   active: {
     borderWidth: theme.border.active,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     marginTop: theme.space.lg,
   },
   inactive: { opacity: theme.opacity.inactive },
@@ -604,7 +604,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    backgroundColor: theme.color.pen,
+    backgroundColor: theme.color.penFill,
     borderRadius: theme.radius.tag,
     overflow: 'hidden',
     paddingHorizontal: theme.space.md,
@@ -636,7 +636,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   menuMark: { ...theme.font.body, color: theme.color.inkMuted },
-  notSure: { borderStyle: 'dashed', borderColor: theme.color.ink },
+  notSure: { borderStyle: 'dashed', borderColor: theme.color.inkEdge },
   notSureText: {
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,

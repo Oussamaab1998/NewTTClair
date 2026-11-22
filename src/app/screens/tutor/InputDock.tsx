@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
   },
   button: {
     alignSelf: theme.reading.startAlign,
-    backgroundColor: theme.color.actionPrimary,
+    backgroundColor: theme.color.penFill,
     borderRadius: theme.radius.button,
     paddingVertical: theme.space.sm,
     paddingHorizontal: theme.space.xxl,
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
     flex: 1,
     ...theme.font.paper,
     color: theme.color.textPrimary,
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
     borderWidth: theme.border.line,
     borderRadius: theme.radius.button,
     paddingHorizontal: theme.space.md,
@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.surfaceCard,
   },
   send: {
-    backgroundColor: theme.color.actionPrimary,
+    backgroundColor: theme.color.penFill,
     borderRadius: theme.radius.pill,
     width: theme.size.touch,
     height: theme.size.touch,

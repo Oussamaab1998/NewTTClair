@@ -312,7 +312,7 @@ const BADGE = theme.size.toneIcon;
 const styles = StyleSheet.create({
   page: {
     backgroundColor: theme.color.card,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.active,
     borderRadius: theme.radius.card,
     paddingHorizontal: theme.space.lg,
@@ -332,15 +332,15 @@ const styles = StyleSheet.create({
     width: BADGE,
     height: BADGE,
     borderRadius: BADGE / 2,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  badgeLocked: { backgroundColor: theme.color.border },
+  badgeLocked: { backgroundColor: theme.color.track },
   badgeText: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
-    color: theme.color.card,
+    color: theme.color.textOnAccent,
   },
   badgeTextLocked: { color: theme.color.inkMuted },
   title: {
@@ -390,7 +390,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.lg,
     borderWidth: theme.border.line,
     borderStyle: 'dashed',
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.deepDive.bg,
     alignItems: 'center',
     justifyContent: 'center',
@@ -412,14 +412,14 @@ const styles = StyleSheet.create({
     width: theme.size.toneIcon,
     height: theme.size.toneIcon,
     borderRadius: theme.size.toneIcon / 2,
-    backgroundColor: theme.color.correct.ink,
+    backgroundColor: theme.color.correct.fill,
     alignItems: 'center',
     justifyContent: 'center',
   },
   markText: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
-    color: theme.color.card,
+    color: theme.color.textOnAccent,
   },
   off: { opacity: theme.opacity.disabled },
   sheetRoot: {
@@ -444,7 +444,7 @@ const styles = StyleSheet.create({
     width: theme.size.touch,
     height: theme.space.xxs,
     borderRadius: theme.space.xxs,
-    backgroundColor: theme.color.border,
+    backgroundColor: theme.color.track,
   },
   sheetTitle: {
     ...theme.font.body,

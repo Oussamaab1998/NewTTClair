@@ -3,7 +3,9 @@
  * «Mes erreurs». The bar shows only on each tab's first screen (the home
  * itself, the formula feed, the error list) and never during onboarding, a
  * lesson, a drill or the Vérif rapide, so a task keeps the whole screen.
- * Reading order: «Accueil» at the reading start (right).
+ * Order: «Accueil» first, at the left: the French frame reads left to right
+ * (docs/REDESIGN_PLAN.md stage 2). The bar floats on the paper as a dark pill;
+ * the chosen tab is the highlighter.
  *
  * «Accueil» stays mounted while another tab is open, so a lesson or a list
  * is where he left it. «Formules» and «Mes erreurs» mount when chosen, so
@@ -24,6 +26,7 @@ import { liveTeacher, type TeacherAi } from '../hybrid/teacher';
 import { LessonScreen } from '../LessonScreen';
 import { MistakesFlow } from '../mistakes/MistakesFlow';
 import { TabIcon } from './icons';
+import { TabsNav } from './tabsNav';
 import type * as DevOnly from '../../dev';
 
 /** Debug builds only (`-devTeacher canned`); `__DEV__` is false in release, so Metro drops the require. */
@@ -78,70 +81,80 @@ export function MainTabs({
   const onHome = useMemo(() => report('home'), [report]);
   const onFormulas = useMemo(() => report('formulas'), [report]);
   const toHome = useCallback(() => setTab('home'), []);
+  const goTab = useCallback((t: MainTab) => {
+    setTab(t);
+    if (t !== 'home') {
+      setAtRoot(r => ({ ...r, [t]: true }));
+    }
+  }, []);
 
-  const cls = tab === 'formulas' ? (loadStudentClass(kv) ?? DEFAULT_CLASS) : null;
+  const cls = tab === 'formulas' ? loadStudentClass(kv) ?? DEFAULT_CLASS : null;
 
   return (
-    <View style={styles.root} testID="main-tabs">
-      <View style={[styles.fill, tab !== 'home' && styles.hidden]}>
-        {home ? home(onHome) : <LessonScreen home onAtHome={onHome} />}
+    <TabsNav.Provider value={goTab}>
+      <View style={styles.root} testID="main-tabs">
+        <View style={[styles.fill, tab !== 'home' && styles.hidden]}>
+          {home ? home(onHome) : <LessonScreen home onAtHome={onHome} />}
+        </View>
+        {tab === 'formulas' && cls && (
+          <View style={styles.fill}>
+            <FormulasFlow
+              store={kv}
+              year={cls.year}
+              section={cls.section}
+              teacher={liveTeacherAi}
+              onAtRoot={onFormulas}
+            />
+          </View>
+        )}
+        {tab === 'errors' && (
+          <View style={styles.fill}>
+            <MistakesFlow store={kv} onClose={toHome} />
+          </View>
+        )}
+        {atRoot[tab] && <TabBar tab={tab} onTab={goTab} />}
       </View>
-      {tab === 'formulas' && cls && (
-        <View style={styles.fill}>
-          <FormulasFlow
-            store={kv}
-            year={cls.year}
-            section={cls.section}
-            teacher={liveTeacherAi}
-            onAtRoot={onFormulas}
-          />
-        </View>
-      )}
-      {tab === 'errors' && (
-        <View style={styles.fill}>
-          <MistakesFlow store={kv} onClose={toHome} />
-        </View>
-      )}
-      {atRoot[tab] && (
-        <TabBar
-          tab={tab}
-          onTab={t => {
-            setTab(t);
-            if (t !== 'home') {
-              setAtRoot(r => ({ ...r, [t]: true }));
-            }
-          }}
-        />
-      )}
-    </View>
+    </TabsNav.Provider>
   );
 }
 
 function TabBar({ tab, onTab }: { tab: MainTab; onTab: (t: MainTab) => void }) {
   const { t } = useTranslation('nav');
   return (
-    <View style={styles.bar} accessibilityRole="tablist" accessibilityLabel={t('tabs.a11y')}>
-      {MAIN_TABS.map(name => {
-        const on = name === tab;
-        const color = on ? theme.color.ink : theme.color.inkMuted;
-        return (
-          <Pressable
-            key={name}
-            style={styles.tab}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
-            accessibilityLabel={t(`tabs.${name}`)}
-            testID={`main-tab-${name}`}
-            onPress={() => onTab(name)}
-          >
-            <TabIcon name={name} size={theme.size.toneIcon} color={color} />
-            <Text style={[styles.label, on && styles.labelOn]} numberOfLines={1}>
-              {t(`tabs.${name}`)}
-            </Text>
-            <View style={[styles.mark, on && styles.markOn]} />
-          </Pressable>
-        );
-      })}
+    <View style={styles.barWrap}>
+      <View
+        style={styles.bar}
+        accessibilityRole="tablist"
+        accessibilityLabel={t('tabs.a11y')}
+      >
+        {MAIN_TABS.map(name => {
+          const on = name === tab;
+          const color = on ? theme.color.ink : theme.color.onInk.muted;
+          return (
+            <Pressable
+              key={name}
+              style={({ pressed }) => [
+                styles.tab,
+                on && styles.tabOn,
+                pressed && styles.pressed,
+              ]}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={t(`tabs.${name}`)}
+              testID={`main-tab-${name}`}
+              onPress={() => onTab(name)}
+            >
+              <TabIcon name={name} size={theme.size.toneIcon} color={color} />
+              <Text
+                style={[styles.label, on && styles.labelOn]}
+                numberOfLines={1}
+              >
+                {t(`tabs.${name}`)}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -150,27 +163,48 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: theme.color.backgroundApp },
   fill: { flex: 1 },
   hidden: { display: 'none' },
-  bar: {
-    flexDirection: theme.reading.row,
-    borderTopWidth: theme.border.line,
-    borderTopColor: theme.color.borderDefault,
-    backgroundColor: theme.color.card,
+  barWrap: {
+    backgroundColor: theme.color.backgroundApp,
+    paddingHorizontal: theme.layout.gutter,
     paddingTop: theme.space.xs,
-    paddingBottom: theme.space.xs,
+    paddingBottom: theme.space.sm,
+  },
+  bar: {
+    flexDirection: theme.frame.row,
+    alignItems: 'center',
+    height: theme.size.tabBar,
+    borderRadius: theme.radius.tabBar,
+    backgroundColor: theme.color.inkFill,
+    paddingHorizontal: (theme.size.tabBar - theme.size.tabPill) / 2,
+    gap: theme.space.xxs,
   },
   tab: {
     flex: 1,
-    minHeight: theme.size.touch,
+    height: theme.size.tabPill,
+    borderRadius: theme.size.tabPill / 2,
     alignItems: 'center',
     justifyContent: 'center',
     gap: theme.space.xxxs,
   },
-  label: { ...theme.font.small, color: theme.color.inkMuted },
-  labelOn: { fontFamily: theme.font.family.ui.bold, color: theme.color.ink },
-  mark: {
-    width: theme.size.homeIcon,
-    height: theme.space.xxs,
-    borderRadius: theme.radius.xs,
+  // The chosen tab: a highlighter pill, its icon and name side by side.
+  tabOn: {
+    flex: 1.35,
+    flexDirection: theme.frame.row,
+    gap: theme.space.sm,
+    backgroundColor: theme.color.highlighter,
   },
-  markOn: { backgroundColor: theme.color.highlighter },
+  label: {
+    ...theme.font.small,
+    fontSize: theme.font.size.caption,
+    lineHeight: theme.font.size.caption + theme.space.xs,
+    fontFamily: theme.font.family.ui.medium,
+    color: theme.color.onInk.muted,
+  },
+  labelOn: {
+    fontSize: theme.font.size.callout,
+    lineHeight: theme.font.size.callout + theme.space.xs,
+    fontFamily: theme.font.family.ui.extraBold,
+    color: theme.color.ink,
+  },
+  pressed: { opacity: theme.opacity.pressed },
 });

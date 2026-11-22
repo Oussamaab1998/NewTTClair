@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   // Selected: thicker pen border, not colour alone.
   buttonOn: {
     borderWidth: theme.border.active,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.highlighterSoft,
   },
   buttonText: { fontSize: theme.font.size.small, color: theme.color.ink },

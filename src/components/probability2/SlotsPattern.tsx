@@ -625,7 +625,7 @@ const styles = StyleSheet.create({
   cellOn: {
     borderRadius: theme.radius.pill,
     borderWidth: theme.border.selected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.highlighter,
   },
   cellOff: {
@@ -655,7 +655,7 @@ const styles = StyleSheet.create({
   },
   ballOn: {
     borderWidth: theme.border.selected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.highlighter,
   },
   ballOff: {
@@ -696,7 +696,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
   },
   chipOn: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },
@@ -733,7 +733,7 @@ const styles = StyleSheet.create({
   // The earlier row of a duplicate: an ink edge on the highlighter and a mark.
   rowDup: {
     borderWidth: theme.border.selected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.surfaceSelected,
   },
   dupMark: {

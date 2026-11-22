@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
     borderRadius: theme.radius.card,
     borderWidth: theme.border.active,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     padding: theme.space.lg,
     gap: theme.space.lg,
   },
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
   },
   partWrong: {
     borderWidth: theme.border.selected,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.highlighterSoft,
   },
   miss: { ...theme.font.small, color: theme.color.error.noteText },
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
   },
   primaryText: {
     ...theme.font.body,
@@ -348,7 +348,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: theme.radius.button,
     borderWidth: theme.border.line,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.card,
   },
   secondaryText: {

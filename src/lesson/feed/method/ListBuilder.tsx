@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
   },
   ballOn: {
     backgroundColor: theme.color.surfaceSelected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
   },
   ballText: {
     fontFamily: theme.font.family.math.family,
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   confirm: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

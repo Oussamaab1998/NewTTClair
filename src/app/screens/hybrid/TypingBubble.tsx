@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     width: DOT,
     height: DOT,
     borderRadius: DOT / 2,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
   },
   text: {
     ...theme.font.small,

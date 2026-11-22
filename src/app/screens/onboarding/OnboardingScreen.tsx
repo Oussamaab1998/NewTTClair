@@ -274,13 +274,13 @@ const styles = StyleSheet.create({
     width: theme.space.sm,
     height: theme.space.sm,
     borderRadius: theme.radius.xs,
-    backgroundColor: theme.color.border,
+    backgroundColor: theme.color.track,
   },
-  dotOn: { width: theme.space.section, backgroundColor: theme.color.pen },
+  dotOn: { width: theme.space.section, backgroundColor: theme.color.penFill },
   cta: {
     minHeight: theme.size.touch + theme.space.xs,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -300,6 +300,6 @@ const styles = StyleSheet.create({
   ctaText: {
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.reading,
-    color: theme.color.card,
+    color: theme.color.textOnAccent,
   },
 });

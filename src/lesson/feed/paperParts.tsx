@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   rowCurrent: {
     backgroundColor: theme.color.highlighterSoft,
     borderWidth: theme.border.active,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
   },
   // Clearly unavailable: dashed, muted, never pressable.
   rowSoon: {
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     borderRadius: theme.radius.tag,
     overflow: 'hidden',
     paddingHorizontal: theme.space.md,

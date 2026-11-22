@@ -123,9 +123,9 @@ const styles = StyleSheet.create({
     paddingVertical: theme.space.xxxs,
   },
   pillText: { ...theme.font.small, fontFamily: theme.font.family.ui.bold },
-  pillNew: { borderColor: theme.color.ink, backgroundColor: theme.color.card },
+  pillNew: { borderColor: theme.color.inkEdge, backgroundColor: theme.color.card },
   pillNewText: { color: theme.color.ink },
-  pillOn: { borderColor: theme.color.pen, backgroundColor: theme.color.card },
+  pillOn: { borderColor: theme.color.penEdge, backgroundColor: theme.color.card },
   pillOnText: { color: theme.color.pen },
   pillDone: {
     borderColor: theme.color.correct.ink,

@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   },
   rowCurrent: {
     backgroundColor: theme.color.highlighterSoft,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.active,
   },
   mark: {
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  markDone: { backgroundColor: theme.color.pen, borderColor: theme.color.pen },
+  markDone: { backgroundColor: theme.color.penFill, borderColor: theme.color.penEdge },
   markText: {
     color: theme.color.textOnAccent,
     fontSize: theme.font.size.small,

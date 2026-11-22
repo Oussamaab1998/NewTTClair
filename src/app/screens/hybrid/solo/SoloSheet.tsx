@@ -24,6 +24,7 @@ import type {
 import { MathBlock } from '../../../../lesson/math/MathBlock';
 import { lineLatex } from '../../../../method/lineChain';
 import { theme } from '../../../../theme';
+import { QuestionDone } from '../QuestionDone';
 import { ExerciseTab } from '../board/ExerciseTab';
 import { LineEntry } from '../LineEntry';
 import { PartView } from '../StepCard';
@@ -112,26 +113,18 @@ function LastWord({
   );
 }
 
-/** The end of a question written alone: it is done, then what comes next. */
+/** The end of a question written alone: it is done (with the glyph burst), then what comes next. */
 function DoneCard({ ended }: { ended: React.ReactNode }) {
   const { t } = useTranslation();
   return (
-    <>
-      <View style={styles.done} testID="solo-done">
-        <View style={styles.wordRow}>
-          <View style={styles.doneMark}>
-            <Text style={styles.doneMarkText}>
-              {theme.feedback.success.icon}
-            </Text>
-          </View>
-          <Text style={styles.doneHead} accessibilityRole="header">
-            {t('hybrid.solo.doneHead')}
-          </Text>
-        </View>
-        <Text style={styles.doneText}>{t('hybrid.solo.doneAll')}</Text>
-      </View>
+    <QuestionDone
+      heading={t('hybrid.solo.doneHead')}
+      line={t('hybrid.solo.doneAll')}
+      burst
+      testID="solo-done"
+    >
       {ended}
-    </>
+    </QuestionDone>
   );
 }
 
@@ -337,7 +330,7 @@ const styles = StyleSheet.create({
   sub: { ...theme.font.small, color: theme.color.textSecondary, ...rtl },
   page: {
     backgroundColor: theme.color.card,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.active,
     borderRadius: theme.radius.card,
     padding: theme.space.lg,
@@ -403,14 +396,14 @@ const styles = StyleSheet.create({
     width: theme.size.toneIcon,
     height: theme.size.toneIcon,
     borderRadius: theme.size.toneIcon / 2,
-    backgroundColor: theme.color.correct.ink,
+    backgroundColor: theme.color.correct.fill,
     alignItems: 'center',
     justifyContent: 'center',
   },
   doneMarkText: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
-    color: theme.color.card,
+    color: theme.color.textOnAccent,
   },
   doneHead: {
     ...theme.font.header,

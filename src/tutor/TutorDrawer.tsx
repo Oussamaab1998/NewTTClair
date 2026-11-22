@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.lg,
     borderRadius: theme.radius.pill,
     borderWidth: theme.border.thin,
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
     justifyContent: 'center',
   },
   choiceText: {

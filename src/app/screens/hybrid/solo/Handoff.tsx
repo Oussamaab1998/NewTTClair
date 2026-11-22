@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
   },
   stepNow: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.active,
     backgroundColor: theme.color.highlighterSoft,
   },
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   primary: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

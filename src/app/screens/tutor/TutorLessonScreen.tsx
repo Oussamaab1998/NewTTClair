@@ -431,7 +431,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   retry: {
-    backgroundColor: theme.color.actionPrimary,
+    backgroundColor: theme.color.penFill,
     borderRadius: theme.radius.button,
     paddingVertical: theme.space.sm,
     paddingHorizontal: theme.space.xxl,

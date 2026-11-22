@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
     height: theme.pv2.cell,
     borderRadius: theme.radius.pill,
     borderWidth: theme.border.thick,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.highlighter,
   },
   smallKept: {
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     height: theme.pv2.slotShape,
     borderRadius: theme.radius.pill,
     borderWidth: theme.border.selected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.highlighter,
   },
   kept: {

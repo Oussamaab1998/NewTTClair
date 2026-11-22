@@ -58,6 +58,7 @@ import { RichView } from '../../../../lesson/feed/RichView';
 import { AskProvider } from './AskProvider';
 import { MathBlock } from '../../../../lesson/math/MathBlock';
 import { theme } from '../../../../theme';
+import { BrandMark } from '../../../brand/BrandMark';
 import { exerciseName } from '../../../exercises';
 import { TypingBubble } from '../TypingBubble';
 import { MathKeys } from './MathKeys';
@@ -571,6 +572,7 @@ export function TeacherScreen({
           >
             <Text style={styles.closeMark}>{CLOSE_MARK}</Text>
           </Pressable>
+          <BrandMark size={theme.size.brandMark + theme.space.xxs} />
           <View style={styles.titles}>
             <Text style={styles.title} accessibilityRole="header">
               {t('hybrid.teacher.title')}
@@ -812,16 +814,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.layout.gutter,
     paddingVertical: theme.space.md,
     backgroundColor: theme.color.surfaceCard,
-    borderBottomWidth: theme.border.thin,
-    borderBottomColor: theme.color.border,
   },
+  // « Cahier vivant » (mockup 3a, docs/REDESIGN_PLAN.md stage 7): round, borderless.
   close: {
     width: theme.size.touch,
     height: theme.size.touch,
-    borderRadius: theme.radius.button,
-    borderWidth: theme.border.medium,
-    borderColor: theme.color.borderControl,
-    backgroundColor: theme.color.surfaceCard,
+    borderRadius: theme.size.touch / 2,
+    backgroundColor: theme.color.paper,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -829,6 +828,7 @@ const styles = StyleSheet.create({
   titles: { flex: 1 },
   title: {
     ...theme.font.header,
+    fontFamily: theme.font.family.ui.extraBold,
     color: theme.color.textPrimary,
     textAlign: 'right',
     writingDirection: 'ltr',
@@ -849,10 +849,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: theme.space.xs,
     maxWidth: '100%',
-    backgroundColor: theme.color.surfaceCard,
-    borderWidth: theme.border.thin,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.sheet,
+    backgroundColor: theme.color.sunken,
+    borderRadius: theme.radius.pill,
     paddingVertical: theme.space.xxs,
     paddingHorizontal: theme.space.md,
   },
@@ -907,8 +905,8 @@ const styles = StyleSheet.create({
   hisBox: { alignItems: theme.reading.endAlign, gap: theme.space.xxs },
   his: {
     maxWidth: '85%',
-    backgroundColor: theme.color.pen,
-    borderRadius: theme.radius.sheet,
+    backgroundColor: theme.color.penFill,
+    borderRadius: theme.radius.card,
     paddingHorizontal: theme.space.xl,
     paddingVertical: theme.space.md,
     gap: theme.space.xxs,
@@ -939,9 +937,7 @@ const styles = StyleSheet.create({
   },
   answer: {
     backgroundColor: theme.color.surfaceCard,
-    borderColor: theme.color.border,
-    borderWidth: theme.border.thin,
-    borderRadius: theme.radius.sheet,
+    borderRadius: theme.radius.tile,
     paddingHorizontal: theme.space.xl,
     paddingVertical: theme.space.lg,
     gap: theme.space.sm,
@@ -959,8 +955,6 @@ const styles = StyleSheet.create({
     gap: theme.space.sm,
     minHeight: theme.size.touch,
     backgroundColor: theme.color.surfaceCard,
-    borderColor: theme.color.border,
-    borderWidth: theme.border.thin,
     borderRadius: theme.radius.button,
     paddingHorizontal: theme.space.lg,
   },
@@ -982,7 +976,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: theme.space.sm,
@@ -997,9 +991,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    borderWidth: theme.border.medium,
-    borderColor: theme.color.borderControl,
-    backgroundColor: theme.color.surfaceCard,
+    backgroundColor: theme.color.wash,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: theme.space.sm,
@@ -1022,10 +1014,11 @@ const styles = StyleSheet.create({
     color: theme.color.pen,
     writingDirection: 'ltr',
   },
+  // The input dock: a sunken bar, a pill field and a round pen send button.
   bar: {
-    backgroundColor: theme.color.surfaceCard,
-    borderTopWidth: theme.border.thin,
-    borderTopColor: theme.color.border,
+    backgroundColor: theme.color.sunken,
+    borderTopLeftRadius: theme.radius.sheet,
+    borderTopRightRadius: theme.radius.sheet,
     paddingHorizontal: theme.space.lg,
     paddingVertical: theme.space.sm,
     gap: theme.space.sm,
@@ -1039,10 +1032,9 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: theme.size.touch,
     maxHeight: theme.size.touch * 3,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.borderControl,
-    borderRadius: theme.radius.button,
-    paddingHorizontal: theme.space.md,
+    backgroundColor: theme.color.card,
+    borderRadius: theme.radius.pill,
+    paddingHorizontal: theme.space.lg,
     paddingVertical: theme.space.sm,
     ...theme.font.body,
     color: theme.color.textPrimary,
@@ -1050,11 +1042,11 @@ const styles = StyleSheet.create({
   send: {
     width: theme.size.touch,
     height: theme.size.touch,
-    borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    borderRadius: theme.size.touch / 2,
+    backgroundColor: theme.color.penFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  sendOff: { backgroundColor: theme.color.inkDisabled },
+  sendOff: { backgroundColor: theme.color.inkDisabledFill },
   sendText: { ...theme.font.header, color: theme.color.textOnAccent },
 });

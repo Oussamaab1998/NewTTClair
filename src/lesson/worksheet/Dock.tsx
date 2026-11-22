@@ -147,8 +147,8 @@ const styles = StyleSheet.create({
     // 43 pt from the edge were lost (1 in 6), none at 66 pt (2026-11-21).
     paddingBottom: theme.space.sheetBottom,
     backgroundColor: theme.color.card,
-    borderTopLeftRadius: theme.radius.sheet,
-    borderTopRightRadius: theme.radius.sheet,
+    borderTopLeftRadius: theme.radius.sheetTop,
+    borderTopRightRadius: theme.radius.sheetTop,
     // The Cahier draws edges, not shadows (DESIGN.md).
     borderTopWidth: theme.border.line,
     borderColor: theme.color.border,

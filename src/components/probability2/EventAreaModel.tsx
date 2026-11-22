@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
   },
   chipOn: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },

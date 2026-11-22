@@ -319,11 +319,11 @@ const styles = StyleSheet.create({
     height: theme.size.ladderMark,
     borderRadius: theme.size.ladderMark / 2,
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  markExample: { borderColor: theme.color.pen, borderStyle: 'dashed' },
+  markExample: { borderColor: theme.color.penEdge, borderStyle: 'dashed' },
   markText: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
@@ -349,7 +349,7 @@ const styles = StyleSheet.create({
     borderWidth: theme.border.line,
     borderColor: theme.color.borderControl,
   },
-  dotOn: { backgroundColor: theme.color.ink, borderColor: theme.color.ink },
+  dotOn: { backgroundColor: theme.color.inkFill, borderColor: theme.color.inkEdge },
   dotsText: {
     ...theme.font.small,
     fontSize: theme.font.size.caption,

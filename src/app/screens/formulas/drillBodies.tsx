@@ -317,7 +317,7 @@ const local = StyleSheet.create({
   tileMath: { alignSelf: 'center' },
   optionOn: {
     backgroundColor: theme.color.highlighter,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.active,
   },
   tileText: { ...theme.font.small, color: theme.color.textPrimary, textAlign: 'center' },

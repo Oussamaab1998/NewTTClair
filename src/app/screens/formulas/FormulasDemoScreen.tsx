@@ -91,7 +91,7 @@ const local = StyleSheet.create({
     borderColor: theme.color.borderControl,
     backgroundColor: theme.color.card,
   },
-  chipOn: { backgroundColor: theme.color.ink, borderColor: theme.color.ink },
+  chipOn: { backgroundColor: theme.color.inkFill, borderColor: theme.color.inkEdge },
   chipText: { ...theme.font.small, color: theme.color.textPrimary },
   chipTextOn: { color: theme.color.textOnAccent },
 });

@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   },
   wordOn: {
     backgroundColor: theme.color.surfaceSelected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
   },
   text: {
     fontFamily: theme.font.family.math.family,

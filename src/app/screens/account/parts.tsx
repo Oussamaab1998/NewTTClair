@@ -646,7 +646,7 @@ export const styles = StyleSheet.create({
     borderColor: theme.color.borderControl,
     backgroundColor: theme.color.card,
   },
-  switchOn: { backgroundColor: theme.color.ink, borderColor: theme.color.ink },
+  switchOn: { backgroundColor: theme.color.inkFill, borderColor: theme.color.inkEdge },
   switchText: { ...theme.font.small, color: theme.color.textPrimary },
   switchTextOn: {
     color: theme.color.textOnAccent,
@@ -660,8 +660,8 @@ export const styles = StyleSheet.create({
     borderRadius: theme.radius.button,
   },
   pressed: { opacity: theme.opacity.pressed },
-  primary: { backgroundColor: theme.color.ink },
-  primaryOff: { backgroundColor: theme.color.inkDisabled },
+  primary: { backgroundColor: theme.color.inkFill },
+  primaryOff: { backgroundColor: theme.color.inkDisabledFill },
   primaryText: {
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
@@ -670,7 +670,7 @@ export const styles = StyleSheet.create({
   },
   secondary: {
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.card,
   },
   secondaryText: {
@@ -814,7 +814,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  boxOn: { backgroundColor: theme.color.ink, borderColor: theme.color.ink },
+  boxOn: { backgroundColor: theme.color.inkFill, borderColor: theme.color.inkEdge },
   boxMark: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,

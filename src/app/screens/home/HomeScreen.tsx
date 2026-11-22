@@ -1,8 +1,11 @@
 /**
- * The home screen (owner, 2026-11-17: design A, "continue first", in the
- * Cahier look): the greeting on squared paper, the ink «Continuer» card and
- * the domains with their progress. All in French (owner, 2026-11-19: French
- * names and buttons; no effort counts, no exam-session cards).
+ * The home screen (owner, 2026-11-17: design A, "continue first"; restyled
+ * 2026-11-22 as « Cahier vivant » mockup 1a, docs/REDESIGN_PLAN.md stage 2):
+ * the MathClair mark, the greeting with the highlighter, the ink «Continuer»
+ * card with its question road, the «Mes erreurs» and «Formules» tiles (inside
+ * the tabs only), and the domains in a row. All in French, read left to right
+ * (owner, 2026-11-19 and the plan's default 1; no effort counts, no
+ * exam-session cards).
  * Computed on mount from what the app keeps (src/app/screens/home/home.ts);
  * mounted again after each lesson, so it is fresh then. With the account's
  * lock on (App, D95): the profile button at the top, and the access strip
@@ -10,13 +13,13 @@
  */
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
 import { formatDay, useAccount } from '../../../account/AccountProvider';
 import { loadProfile } from '../../../ai/profile/profile';
 import { loadRecord } from '../../../hybrid/records';
-import { PaperBackground } from '../../../lesson/paper/PaperBackground';
+import { errorState, loadErrors } from '../../../mistakes/log';
 import {
   doneParts,
   latestResets,
@@ -46,10 +49,13 @@ import {
   type HomeDomainCard,
   type HomeHero,
 } from './home';
+import { BrandMark } from '../../brand/BrandMark';
+import { Marker } from '../../brand/Marker';
+import { useTabsNav, type TabName } from '../tabs/tabsNav';
 import { DomainIcon, SheetIcon } from './icons';
 
 const SEP = ' · ';
-const FORWARD = '←';
+const FORWARD = '→';
 
 /** What a home card opens: the exercise list, all of it or a domain's. */
 export type HomeList = { kind: 'all' } | { kind: 'domain'; domain: HomeDomain };
@@ -142,6 +148,7 @@ export function HomeScreen(p: HomeScreenProps) {
   const { t } = useTranslation();
   const catalog = p.catalog ?? CATALOG;
   const account = useAccount();
+  const goTab = useTabsNav();
   const [cls] = useState(() => readClass(p.store ?? appStore()));
   const [data] = useState(() =>
     readHome(
@@ -153,6 +160,7 @@ export function HomeScreen(p: HomeScreenProps) {
       account.isOpen,
     ),
   );
+  const [toReview] = useState(() => countToReview(p.store ?? appStore()));
   // As the chapter screens write it: «Bac · Mathématiques».
   const sectionName = CURRICULUM.sections.find(x => x.id === cls.section)?.fr;
   const classLine = [
@@ -168,31 +176,40 @@ export function HomeScreen(p: HomeScreenProps) {
       testID="home-screen"
     >
       <View style={styles.top}>
-        <PaperBackground style="grid" />
-        {account.gate && p.onProfile ? (
-          // The greeting at the reading start, the profile at the end.
-          <View style={styles.helloRow}>
-            <Text
-              style={[styles.hello, styles.helloText]}
-              accessibilityRole="header"
-            >
-              {t(data.returning ? 'home.hello' : 'home.welcome')}
-            </Text>
-            <ProfileButton onPress={p.onProfile} />
+        <View style={styles.brandRow}>
+          <BrandMark />
+          <View
+            style={styles.wordmarkRow}
+            accessible
+            accessibilityRole="header"
+            accessibilityLabel={`${t('onboarding.brandA')}${t(
+              'onboarding.brandB',
+            )}`}
+          >
+            <Text style={styles.wordmark}>{t('onboarding.brandA')}</Text>
+            <Marker style={styles.wordmark}>{t('onboarding.brandB')}</Marker>
           </View>
-        ) : (
-          <Text style={styles.hello} accessibilityRole="header">
-            {t(data.returning ? 'home.hello' : 'home.welcome')}
-          </Text>
-        )}
+          <View style={styles.grow} />
+          {account.gate && p.onProfile && (
+            <ProfileButton onPress={p.onProfile} />
+          )}
+        </View>
+        <Marker style={styles.hello}>
+          {t(data.returning ? 'home.hello' : 'home.welcome')}
+        </Marker>
         <Text style={styles.bac} testID="home-class">
           {classLine}
         </Text>
         <Hero hero={data.hero} catalog={catalog} {...p} />
         {account.gate && <AccessStrip onCode={p.onCode} />}
+        {goTab && <Tiles toReview={toReview} onTab={goTab} />}
       </View>
-      <View style={styles.body}>
-        <Text style={styles.section}>{t('home.domainsTitle')}</Text>
+      <Text style={styles.section}>{t('home.domainsTitle')}</Text>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.domains}
+      >
         {live.map(d => (
           <DomainCard
             key={d.domain}
@@ -200,24 +217,85 @@ export function HomeScreen(p: HomeScreenProps) {
             onPress={() => p.onList({ kind: 'domain', domain: d.domain })}
           />
         ))}
-        {soon.length > 0 && (
-          <View style={styles.soonRow}>
-            {soon.map(d => (
-              <View
-                key={d.domain}
-                style={styles.soon}
-                testID={`home-soon-${d.domain}`}
-              >
-                <Text style={styles.soonName}>
-                  {t(`home.domain.${d.domain}.name`)}
-                </Text>
-                <Text style={styles.soonText}>{t('home.soon')}</Text>
-              </View>
-            ))}
+        {soon.map(d => (
+          <View
+            key={d.domain}
+            style={styles.soon}
+            testID={`home-soon-${d.domain}`}
+          >
+            <View style={[styles.domainIcon, styles.soonIcon]}>
+              <DomainIcon domain={d.domain} color={theme.color.inkMuted} />
+            </View>
+            <Text style={styles.soonName}>
+              {t(`home.domain.${d.domain}.name`)}
+            </Text>
+            <Text style={styles.soonText}>{t('home.soon')}</Text>
           </View>
-        )}
-      </View>
+        ))}
+      </ScrollView>
     </ScrollView>
+  );
+}
+
+/** «Mes erreurs» to review: the ones not «Réussie» yet (D94's statuses; never a score, D8). */
+function countToReview(store: KeyValueStore): number {
+  try {
+    return Object.values(loadErrors(store).entries).filter(
+      e => errorState(e).status !== 'reussie',
+    ).length;
+  } catch {
+    return 0;
+  }
+}
+
+/** Two tiles under the hero (mockup 1a): «Mes erreurs» and «Formules» open their tab. */
+function Tiles({
+  toReview,
+  onTab,
+}: {
+  toReview: number;
+  onTab: (tab: TabName) => void;
+}) {
+  const { t } = useTranslation();
+  const reviewLine =
+    toReview === 0
+      ? t('home.tiles.errorsNone')
+      : toReview === 1
+      ? t('home.tiles.errorsOne')
+      : t('home.tiles.errorsMany', { count: toReview });
+  return (
+    <View style={styles.tiles}>
+      <Pressable
+        style={({ pressed }) => [styles.tile, pressed && styles.pressed]}
+        accessibilityRole="button"
+        testID="home-tile-errors"
+        onPress={() => onTab('errors')}
+      >
+        <Text style={styles.tileTitle}>{t('home.tiles.errors')}</Text>
+        <Text style={styles.tileText}>{reviewLine}</Text>
+        <View style={styles.grow} />
+        <Text style={styles.tileAction}>
+          {t('home.tiles.errorsOpen')} {FORWARD}
+        </Text>
+      </Pressable>
+      <Pressable
+        style={({ pressed }) => [
+          styles.tile,
+          styles.tileFormulas,
+          pressed && styles.pressed,
+        ]}
+        accessibilityRole="button"
+        testID="home-tile-formulas"
+        onPress={() => onTab('formulas')}
+      >
+        <Text style={styles.tileTitle}>{t('home.tiles.formulas')}</Text>
+        <Text style={styles.tileText}>{t('home.tiles.formulasText')}</Text>
+        <View style={styles.grow} />
+        <Text style={styles.tileAction}>
+          {t('home.tiles.formulasOpen')} {FORWARD}
+        </Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -264,6 +342,7 @@ function ProfileButton({ onPress }: { onPress: () => void }) {
  * What is open (D95, mockup 6b): «3 exercices ouverts sur 4» and «J'ai un
  * code» for a guest (or an account without a code); «Accès complet» and its
  * end date with a code. Never a word about buying (docs/ACCOUNTS_PLAN.md §5).
+ * One quiet line under the hero (mockup 1a).
  */
 function AccessStrip({ onCode }: { onCode: (() => void) | undefined }) {
   const { t } = useTranslation();
@@ -317,6 +396,137 @@ function useCount() {
   const { t } = useTranslation();
   return (n: number) =>
     n === 1 ? t('home.exerciseOne') : t('home.exercisesMany', { count: n });
+}
+
+/** A small picture of the exercise's kind on the hero (decorative): a tree, or a curve. */
+function HeroFigure({ subject }: { subject: 'analysis' | 'probability' }) {
+  const muted = theme.color.onInk.track;
+  const mark = theme.color.highlighter;
+  return (
+    <Svg
+      width={theme.size.heroFigureWidth}
+      height={theme.size.heroFigureHeight}
+      viewBox="0 0 150 96"
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+    >
+      {subject === 'probability' ? (
+        <>
+          <Line
+            x1="10"
+            y1="48"
+            x2="70"
+            y2="74"
+            stroke={muted}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <Line
+            x1="82"
+            y1="22"
+            x2="140"
+            y2="38"
+            stroke={muted}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <Line
+            x1="82"
+            y1="74"
+            x2="140"
+            y2="60"
+            stroke={muted}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <Line
+            x1="82"
+            y1="74"
+            x2="140"
+            y2="88"
+            stroke={muted}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <Line
+            x1="10"
+            y1="48"
+            x2="70"
+            y2="22"
+            stroke={mark}
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <Line
+            x1="82"
+            y1="22"
+            x2="140"
+            y2="8"
+            stroke={mark}
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <Circle cx="10" cy="48" r="4" fill={theme.color.textOnAccent} />
+          <Circle cx="76" cy="22" r="4" fill={theme.color.textOnAccent} />
+          <Circle cx="76" cy="74" r="4" fill={theme.color.textOnAccent} />
+        </>
+      ) : (
+        <>
+          <Path
+            d="M8 86H146M14 92V6"
+            stroke={muted}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <Path
+            d="M16 80C34 78 44 20 64 20S88 62 104 54S128 14 142 12"
+            fill="none"
+            stroke={mark}
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <Circle cx="64" cy="20" r="4" fill={theme.color.textOnAccent} />
+        </>
+      )}
+    </Svg>
+  );
+}
+
+/** The questions as a road: done ✓, the current one ringed, the rest to come. */
+function Road({ done, total }: { done: number; total: number }) {
+  const { t } = useTranslation();
+  return (
+    <View
+      style={styles.road}
+      accessible
+      accessibilityLabel={t('home.progressA11y', { done, total })}
+    >
+      {Array.from({ length: total }, (_, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && (
+            <View style={[styles.roadLine, i <= done && styles.roadLineOn]} />
+          )}
+          <View
+            style={[
+              styles.node,
+              i < done && styles.nodeDone,
+              i === done && styles.nodeNow,
+            ]}
+          >
+            <Text
+              style={[
+                styles.nodeText,
+                i < done && styles.nodeTextDone,
+                i === done && styles.nodeTextNow,
+              ]}
+            >
+              {i < done ? theme.feedback.success.icon : String(i + 1)}
+            </Text>
+          </View>
+        </React.Fragment>
+      ))}
+    </View>
+  );
 }
 
 /** The ink card: «Reprends là où tu en étais», «Pour commencer», or everything done. */
@@ -388,9 +598,6 @@ function Hero({
   return (
     <View style={styles.hero} testID={`home-hero-${hero.kind}`}>
       <View style={styles.heroTop}>
-        <Text style={styles.heroLabel}>
-          {t(hero.kind === 'resume' ? 'home.resumeLabel' : 'home.startLabel')}
-        </Text>
         <View
           style={[
             styles.subjectTag,
@@ -401,38 +608,25 @@ function Hero({
             {t(`home.domain.${exercise.subject}.name`)}
           </Text>
         </View>
+        <Text style={styles.heroLabel}>
+          {t(hero.kind === 'resume' ? 'home.resumeLabel' : 'home.startLabel')}
+        </Text>
       </View>
-      <Text
-        style={styles.heroName}
-        numberOfLines={2}
-        accessibilityLanguage="fr"
-        testID="home-hero-title"
-      >
-        {exerciseName(exercise.title.fr)}
-      </Text>
-      <Text style={styles.exam}>{exam}</Text>
-      {hero.kind === 'resume' && (
-        <View
-          style={styles.progress}
-          accessible
-          accessibilityLabel={t('home.progressA11y', {
-            done: hero.done,
-            total: hero.total,
-          })}
-        >
-          <View style={styles.segments}>
-            {Array.from({ length: hero.total }, (_, i) => (
-              <View
-                key={i}
-                style={[styles.segment, i < hero.done && styles.segmentOn]}
-              />
-            ))}
-          </View>
-          <Text style={styles.count}>
-            {t('home.count', { done: hero.done, total: hero.total })}
+      <View style={styles.heroMiddle}>
+        <View style={styles.heroWords}>
+          <Text
+            style={styles.heroName}
+            numberOfLines={2}
+            accessibilityLanguage="fr"
+            testID="home-hero-title"
+          >
+            {exerciseName(exercise.title.fr)}
           </Text>
+          <Text style={styles.exam}>{exam}</Text>
         </View>
-      )}
+        <HeroFigure subject={exercise.subject} />
+      </View>
+      {hero.kind === 'resume' && <Road done={hero.done} total={hero.total} />}
       {hero.kind === 'start' && hero.warmup && (
         <Text style={styles.heroNote}>{t('home.warmupNote')}</Text>
       )}
@@ -499,7 +693,7 @@ function Ring({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke={theme.color.gridLine}
+          stroke={theme.color.sunken}
           strokeWidth={stroke}
         />
         {frac > 0 && (
@@ -523,6 +717,7 @@ function Ring({
   );
 }
 
+/** A domain in the row (mockup 1a): its icon and ring, its name, how many exercises. */
 function DomainCard({
   card,
   onPress,
@@ -544,94 +739,110 @@ function DomainCard({
       testID={`home-domain-${card.domain}`}
       onPress={onPress}
     >
-      <View
-        style={[
-          styles.domainIcon,
-          {
-            backgroundColor: subject
-              ? theme.color.subjectTint[subject]
-              : theme.color.surfaceMuted,
-          },
-        ]}
-      >
-        <DomainIcon domain={card.domain} color={color} />
-      </View>
-      <View style={styles.domainText}>
-        <View style={styles.domainNameRow}>
-          <Text style={styles.domainName}>
-            {t(`home.domain.${card.domain}.name`)}
-          </Text>
-          <Text style={styles.domainCount}>{count(card.exercises)}</Text>
+      <View style={styles.domainTop}>
+        <View
+          style={[
+            styles.domainIcon,
+            {
+              backgroundColor: subject
+                ? theme.color.subjectTint[subject]
+                : theme.color.surfaceMuted,
+            },
+          ]}
+        >
+          <DomainIcon domain={card.domain} color={color} />
         </View>
-        <Text style={styles.domainSub}>
-          {t(`home.domain.${card.domain}.sub`)}
-        </Text>
+        <Ring done={card.done} total={card.total} color={color} />
       </View>
-      <Ring done={card.done} total={card.total} color={color} />
+      <Text style={styles.domainName} numberOfLines={1}>
+        {t(`home.domain.${card.domain}.name`)}
+      </Text>
+      <Text style={styles.domainCount}>{count(card.exercises)}</Text>
+      <Text style={styles.domainSub} numberOfLines={2}>
+        {t(`home.domain.${card.domain}.sub`)}
+      </Text>
     </Pressable>
   );
 }
 
-// French lines (LTR) at the reading start of the right-to-left frame.
-const ltrEnd = { textAlign: 'right', writingDirection: 'ltr' } as const;
+// French lines read left to right (the French frame, theme.frame).
+const ltr = {
+  textAlign: theme.frame.textAlign,
+  writingDirection: 'ltr',
+} as const;
+const DOMAIN_WIDTH = theme.size.homeIcon * 4;
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: theme.color.paper },
   content: { paddingBottom: theme.space.scrollEnd },
+  grow: { flex: 1 },
   top: {
-    overflow: 'hidden',
     paddingHorizontal: theme.layout.gutter,
-    paddingTop: theme.space.section,
-    paddingBottom: theme.space.section,
-    borderBottomWidth: theme.border.thin,
-    borderBottomColor: theme.color.border,
+    paddingTop: theme.space.xxl,
+    gap: theme.space.lg,
   },
-  hello: { ...theme.font.screenTitle, color: theme.color.ink, ...ltrEnd },
-  helloRow: {
-    flexDirection: theme.reading.row,
+  brandRow: {
+    flexDirection: theme.frame.row,
     alignItems: 'center',
     gap: theme.space.sm,
   },
-  helloText: { flex: 1 },
+  wordmark: {
+    fontFamily: theme.font.family.ui.extraBold,
+    fontSize: theme.font.size.title,
+    lineHeight: theme.font.lineHeight.relaxed,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
+  },
+  wordmarkRow: { flexDirection: theme.frame.row },
+  hello: {
+    ...theme.font.screenTitle,
+    fontSize: theme.font.size.title + theme.space.sm,
+    lineHeight: theme.font.size.title + theme.space.section,
+    color: theme.color.ink,
+    marginTop: theme.space.xs,
+    ...ltr,
+  },
   profile: {
     width: theme.size.touch,
     height: theme.size.touch,
     borderRadius: theme.radius.pill,
-    borderWidth: theme.border.thin,
-    borderColor: theme.color.border,
     backgroundColor: theme.color.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  // The access strip: French words (LTR) at the reading start, the button at the end.
+  bac: {
+    alignSelf: theme.frame.startAlign,
+    ...theme.font.small,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+    backgroundColor: theme.color.card,
+    borderRadius: theme.radius.pill,
+    overflow: 'hidden',
+    paddingHorizontal: theme.space.lg,
+    paddingVertical: theme.space.xxs,
+    marginTop: -theme.space.xs,
+    writingDirection: 'ltr',
+  },
+  // The access strip: one quiet line, French words then the button.
   strip: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.frame.row,
     alignItems: 'center',
     gap: theme.space.md,
-    marginTop: theme.space.md,
-    paddingVertical: theme.space.sm,
-    paddingHorizontal: theme.space.lg,
-    backgroundColor: theme.color.card,
-    borderWidth: theme.border.thin,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.card,
   },
   stripText: { flex: 1 },
   stripTitle: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    ...ltrEnd,
+    ...ltr,
   },
-  stripNote: { ...theme.font.small, color: theme.color.inkMuted, ...ltrEnd },
+  stripNote: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
   stripButton: {
     minHeight: theme.size.touch,
     justifyContent: 'center',
-    paddingHorizontal: theme.space.md,
+    paddingHorizontal: theme.space.lg,
     borderRadius: theme.radius.button,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
-    backgroundColor: theme.color.card,
+    backgroundColor: theme.color.wash,
   },
   stripButtonText: {
     ...theme.font.small,
@@ -639,23 +850,14 @@ const styles = StyleSheet.create({
     color: theme.color.ink,
     writingDirection: 'ltr',
   },
-  bac: {
-    fontFamily: theme.font.family.math.family,
-    fontSize: theme.font.size.footnote,
-    lineHeight: theme.font.lineHeight.body - theme.space.xs,
-    color: theme.color.inkMuted,
-    ...ltrEnd,
-  },
   hero: {
-    marginTop: theme.space.xxl,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     borderRadius: theme.radius.hero,
     padding: theme.space.xxl,
-    gap: theme.space.sm,
+    gap: theme.space.lg,
   },
   heroTop: {
-    flexDirection: theme.reading.row,
-    justifyContent: 'space-between',
+    flexDirection: theme.frame.row,
     alignItems: 'center',
     gap: theme.space.sm,
   },
@@ -664,8 +866,8 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
     backgroundColor: theme.color.highlighter,
-    borderRadius: theme.radius.xs,
-    paddingHorizontal: theme.space.xs,
+    borderRadius: theme.radius.tag,
+    paddingHorizontal: theme.space.sm,
     overflow: 'hidden',
     writingDirection: 'ltr',
   },
@@ -681,28 +883,32 @@ const styles = StyleSheet.create({
     color: theme.color.textOnAccent,
     writingDirection: 'ltr',
   },
+  heroMiddle: {
+    flexDirection: theme.frame.row,
+    alignItems: 'center',
+    gap: theme.space.lg,
+  },
+  heroWords: { flex: 1, gap: theme.space.xxs },
   heroTitleText: {
     ...theme.font.header,
     color: theme.color.textOnAccent,
-    ...ltrEnd,
+    ...ltr,
   },
   heroName: {
-    fontFamily: theme.font.family.ui.bold,
-    fontSize: theme.font.size.title,
+    fontFamily: theme.font.family.ui.extraBold,
+    fontSize: theme.font.size.title + theme.space.xxs,
     lineHeight: theme.font.lineHeight.relaxed,
     color: theme.color.textOnAccent,
-    ...ltrEnd,
+    ...ltr,
   },
   exam: {
-    fontFamily: theme.font.family.math.family,
-    fontSize: theme.font.size.small,
-    lineHeight: theme.font.lineHeight.body - theme.space.xxs,
+    ...theme.font.small,
     color: theme.color.onInk.muted,
-    ...ltrEnd,
+    ...ltr,
   },
-  heroNote: { ...theme.font.small, color: theme.color.onInk.muted, ...ltrEnd },
+  heroNote: { ...theme.font.small, color: theme.color.onInk.muted, ...ltr },
   heroLink: {
-    alignSelf: theme.reading.startAlign,
+    alignSelf: theme.frame.startAlign,
     minHeight: theme.size.touch,
     justifyContent: 'center',
   },
@@ -712,33 +918,44 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
     writingDirection: 'ltr',
   },
-  progress: {
-    flexDirection: theme.reading.row,
-    alignItems: 'center',
-    gap: theme.space.sm,
-    marginTop: theme.space.xs,
-  },
-  segments: { flex: 1, flexDirection: theme.reading.row, gap: theme.space.xxs },
-  segment: {
+  road: { flexDirection: theme.frame.row, alignItems: 'center' },
+  roadLine: {
     flex: 1,
-    height: theme.size.progressBar,
-    borderRadius: theme.size.progressBar,
+    height: theme.size.roadLine,
     backgroundColor: theme.color.onInk.track,
   },
-  segmentOn: { backgroundColor: theme.color.highlighter },
-  count: {
-    ...theme.font.small,
+  roadLineOn: { backgroundColor: theme.color.highlighter },
+  node: {
+    width: theme.size.roadNode,
+    height: theme.size.roadNode,
+    borderRadius: theme.size.roadNode / 2,
+    backgroundColor: theme.color.onInk.track,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  nodeDone: { backgroundColor: theme.color.highlighter },
+  nodeNow: {
+    backgroundColor: theme.color.inkFill,
+    borderWidth: theme.border.focus,
+    borderColor: theme.color.highlighter,
+  },
+  nodeText: {
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.small,
     color: theme.color.onInk.muted,
-    writingDirection: 'ltr',
+  },
+  nodeTextDone: { color: theme.color.ink },
+  nodeTextNow: {
+    fontFamily: theme.font.family.ui.extraBold,
+    color: theme.color.textOnAccent,
   },
   heroActions: {
-    flexDirection: theme.reading.row,
-    gap: theme.space.sm,
-    marginTop: theme.space.sm,
+    flexDirection: theme.frame.row,
+    gap: theme.space.md,
   },
   heroButton: {
-    minHeight: theme.size.touch,
-    borderRadius: theme.radius.card,
+    minHeight: theme.size.touch + theme.space.sm,
+    borderRadius: theme.radius.button,
     backgroundColor: theme.color.card,
     alignItems: 'center',
     justifyContent: 'center',
@@ -746,44 +963,74 @@ const styles = StyleSheet.create({
   },
   heroMain: {
     flex: 1,
-    flexDirection: theme.reading.row,
+    flexDirection: theme.frame.row,
     gap: theme.space.sm,
   },
   heroButtonText: {
     ...theme.font.body,
-    fontFamily: theme.font.family.ui.bold,
+    fontFamily: theme.font.family.ui.extraBold,
     color: theme.color.ink,
     writingDirection: 'ltr',
   },
   heroSheet: {
-    minWidth: theme.size.touch + theme.space.xxs,
-    minHeight: theme.size.touch,
-    borderRadius: theme.radius.card,
-    borderWidth: theme.border.thin,
-    borderColor: theme.color.onInk.muted,
+    minWidth: theme.size.touch + theme.space.sm,
+    minHeight: theme.size.touch + theme.space.sm,
+    borderRadius: theme.radius.button,
+    borderWidth: theme.border.line,
+    borderColor: theme.color.onInk.track,
     alignItems: 'center',
     justifyContent: 'center',
   },
   pressed: { opacity: theme.opacity.pressed },
-  body: { paddingHorizontal: theme.layout.gutter },
-  section: {
+  tiles: { flexDirection: theme.frame.row, gap: theme.space.lg },
+  tile: {
+    flex: 1,
+    minHeight: theme.size.homeIcon * 3,
+    backgroundColor: theme.color.card,
+    borderRadius: theme.radius.tile,
+    padding: theme.space.xl,
+    gap: theme.space.xxs,
+  },
+  tileFormulas: { backgroundColor: theme.color.highlighterSoft },
+  tileTitle: {
     ...theme.font.body,
+    fontFamily: theme.font.family.ui.extraBold,
+    color: theme.color.ink,
+    ...ltr,
+  },
+  tileText: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
+  tileAction: {
+    ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+    ...ltr,
+  },
+  section: {
+    ...theme.font.header,
+    fontFamily: theme.font.family.ui.extraBold,
     color: theme.color.ink,
     marginTop: theme.space.section,
     marginBottom: theme.space.md,
-    ...ltrEnd,
+    paddingHorizontal: theme.layout.gutter,
+    ...ltr,
+  },
+  domains: {
+    flexDirection: theme.frame.row,
+    gap: theme.space.lg,
+    paddingHorizontal: theme.layout.gutter,
   },
   domain: {
-    flexDirection: theme.reading.row,
-    alignItems: 'center',
-    gap: theme.space.lg,
+    width: DOMAIN_WIDTH,
     padding: theme.space.xl,
-    marginBottom: theme.space.sm,
+    gap: theme.space.xxs,
     backgroundColor: theme.color.card,
-    borderWidth: theme.border.thin,
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.sheet,
+    borderRadius: theme.radius.tile,
+  },
+  domainTop: {
+    flexDirection: theme.frame.row,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: theme.space.xs,
   },
   domainIcon: {
     width: theme.size.homeIcon,
@@ -792,26 +1039,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  domainText: { flex: 1 },
-  domainNameRow: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    alignItems: 'baseline',
-    gap: theme.space.sm,
-  },
   domainName: {
-    fontFamily: theme.font.family.math.family,
-    fontSize: theme.font.size.bodyLarge,
-    lineHeight: theme.font.lineHeight.relaxed,
+    ...theme.font.body,
+    fontFamily: theme.font.family.ui.extraBold,
     color: theme.color.ink,
-    writingDirection: 'ltr',
+    ...ltr,
   },
-  domainCount: {
-    ...theme.font.small,
-    color: theme.color.inkMuted,
-    writingDirection: 'ltr',
-  },
-  domainSub: { ...theme.font.small, color: theme.color.inkMuted, ...ltrEnd },
+  domainCount: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
+  domainSub: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
   ring: {
     width: theme.size.homeRing,
     height: theme.size.homeRing,
@@ -825,24 +1060,26 @@ const styles = StyleSheet.create({
     color: theme.color.ink,
     writingDirection: 'ltr',
   },
-  soonRow: { flexDirection: theme.reading.row, gap: theme.space.sm },
   soon: {
-    flex: 1,
-    paddingVertical: theme.space.md,
-    paddingHorizontal: theme.space.lg,
+    width: DOMAIN_WIDTH,
+    padding: theme.space.xl,
+    gap: theme.space.xxs,
     borderWidth: theme.border.medium,
     borderStyle: 'dashed',
-    borderColor: theme.color.border,
-    borderRadius: theme.radius.card,
+    borderColor: theme.color.borderControl,
+    borderRadius: theme.radius.tile,
+  },
+  soonIcon: {
+    backgroundColor: theme.color.sunken,
+    marginBottom: theme.space.xs,
   },
   soonName: {
-    fontFamily: theme.font.family.math.family,
-    fontSize: theme.font.size.callout,
-    lineHeight: theme.font.lineHeight.body,
+    ...theme.font.body,
+    fontFamily: theme.font.family.ui.extraBold,
     color: theme.color.inkMuted,
-    ...ltrEnd,
+    ...ltr,
   },
-  soonText: { ...theme.font.small, color: theme.color.inkMuted, ...ltrEnd },
+  soonText: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
 });
 
 /** The exercise list behind a home card: its exercises and its subtitle. */

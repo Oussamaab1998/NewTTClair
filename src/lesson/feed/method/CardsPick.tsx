@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   },
   on: {
     backgroundColor: theme.color.surfaceSelected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
   },
   tried: { borderStyle: 'dashed' },
   text: { flex: 1 },

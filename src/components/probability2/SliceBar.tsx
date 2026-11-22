@@ -115,13 +115,13 @@ const styles = StyleSheet.create({
   },
   empty: { borderStyle: 'dashed', backgroundColor: theme.color.card },
   on: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },
   marked: {
     borderStyle: 'dashed',
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.card,
   },

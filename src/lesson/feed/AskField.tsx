@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
     width: theme.size.touch,
     height: theme.size.touch,
     borderRadius: theme.size.touch / 2,
-    backgroundColor: theme.color.pen,
+    backgroundColor: theme.color.penFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

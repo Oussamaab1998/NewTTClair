@@ -185,14 +185,14 @@ const styles = StyleSheet.create({
     height: theme.size.urnBall,
     borderRadius: theme.size.urnBall / 2,
     borderWidth: theme.border.thick,
-    borderColor: theme.color.textPrimary,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.surfaceCard,
     alignItems: 'center',
     justifyContent: 'center',
   },
   ballOn: {
-    backgroundColor: theme.color.actionPrimary,
-    borderColor: theme.color.actionPrimary,
+    backgroundColor: theme.color.penFill,
+    borderColor: theme.color.penEdge,
     transform: [{ translateY: theme.offset.ballLift }],
   },
   ballText: {
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     color: theme.color.textPrimary,
   },
   colorBallOn: {
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
     transform: [{ translateY: theme.offset.ballLift }],
   },
   ballTextOn: { color: theme.color.textOnAccent },

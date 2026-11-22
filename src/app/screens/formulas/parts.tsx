@@ -265,7 +265,7 @@ export const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
     borderRadius: theme.radius.card,
     borderWidth: theme.border.active,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     padding: theme.space.lg,
     paddingTop: theme.space.xxl,
     gap: theme.space.md,
@@ -274,7 +274,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: -theme.space.md,
     ...theme.reading.startEdge(theme.space.lg),
-    backgroundColor: theme.color.pen,
+    backgroundColor: theme.color.penFill,
     borderRadius: theme.radius.tag,
     paddingHorizontal: theme.space.sm,
   },
@@ -343,7 +343,7 @@ const note = {
 const button = {
   ...StyleSheet.create({
     box: {
-      minHeight: theme.size.touch,
+      minHeight: theme.size.touch + theme.space.sm,
       borderRadius: theme.radius.button,
       alignItems: 'center',
       justifyContent: 'center',
@@ -351,18 +351,15 @@ const button = {
     },
     grow: { flex: 1 },
     pressed: { opacity: theme.opacity.pressed },
-    text: { ...theme.font.body, fontFamily: theme.font.family.ui.bold },
+    text: { ...theme.font.body, fontFamily: theme.font.family.ui.extraBold },
   }),
   primary: StyleSheet.create({
-    box: { backgroundColor: theme.color.ink },
+    box: { backgroundColor: theme.color.inkFill },
     text: { color: theme.color.textOnAccent },
   }),
+  // « Cahier vivant » (docs/REDESIGN_PLAN.md stage 7): a tinted fill, no outline.
   quiet: StyleSheet.create({
-    box: {
-      backgroundColor: theme.color.card,
-      borderWidth: theme.border.line,
-      borderColor: theme.color.borderControl,
-    },
+    box: { backgroundColor: theme.color.wash },
     text: { color: theme.color.textPrimary },
   }),
   dashed: StyleSheet.create({

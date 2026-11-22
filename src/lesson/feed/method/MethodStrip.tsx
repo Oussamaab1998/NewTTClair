@@ -102,9 +102,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dotDone: { backgroundColor: theme.color.pen, borderColor: theme.color.pen },
+  dotDone: { backgroundColor: theme.color.penFill, borderColor: theme.color.penEdge },
   dotCurrent: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.active,
     backgroundColor: theme.color.highlighter,
   },

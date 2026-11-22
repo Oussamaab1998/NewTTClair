@@ -156,7 +156,7 @@ function App() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
-        <StatusBar barStyle="dark-content" />
+        <StatusBar barStyle={theme.statusBar} />
         <Accounts>
           <Root />
         </Accounts>

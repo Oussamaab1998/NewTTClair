@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   // Highlighter under the finger (the tap answers at once).
   pressed: {
     backgroundColor: theme.color.highlighter,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
   },
   label: { flex: 1 },
   mark: {

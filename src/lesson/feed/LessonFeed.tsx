@@ -720,7 +720,7 @@ const styles = StyleSheet.create({
     minHeight: theme.size.touch,
     paddingHorizontal: theme.space.md,
     borderRadius: theme.radius.pill,
-    backgroundColor: theme.color.pen,
+    backgroundColor: theme.color.penFill,
     justifyContent: 'center',
   },
   jumpText: {

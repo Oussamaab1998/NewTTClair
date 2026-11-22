@@ -22,6 +22,21 @@ export const reading = {
   endEdge: (v => ({ left: v })) as Edge,
 } as const;
 
+/**
+ * The French frame of the tab screens (Accueil, Formules, Mes erreurs,
+ * Chapitres): read left to right, like the French they are written in
+ * (docs/REDESIGN_PLAN.md, owner's default 1, 2026-11-22). The lesson keeps
+ * `reading`.
+ */
+export const frame = {
+  row: 'row',
+  startAlign: 'flex-start',
+  endAlign: 'flex-end',
+  textAlign: 'left',
+  startEdge: (v => ({ left: v })) as Edge,
+  endEdge: (v => ({ right: v })) as Edge,
+} as const;
+
 /** Math and exam-paper lines: always LTR, they start at the left. */
 export const mathSide = {
   row: 'row',

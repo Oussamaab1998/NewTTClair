@@ -23,10 +23,12 @@ import {
   shadow,
   size,
   slider,
+  statusBar,
+  isNight,
   space,
   tree,
 } from './tokens';
-import { mathSide, reading } from './sides';
+import { frame, mathSide, reading } from './sides';
 
 export type { FeedbackTone, PaperStyle } from './tokens';
 export { fontFiles } from './tokens';
@@ -55,4 +57,7 @@ export const theme = {
   layout,
   reading,
   mathSide,
+  frame,
+  statusBar,
+  isNight,
 } as const;

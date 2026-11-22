@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
   lifted: {
     position: 'absolute',
     backgroundColor: theme.color.surfaceSelected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.thick,
     borderRadius: theme.radius.xl,
     alignItems: 'center',
@@ -454,7 +454,7 @@ const styles = StyleSheet.create({
   },
   chipOn: {
     backgroundColor: theme.color.surfaceSelected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.thick,
   },
   arText: {

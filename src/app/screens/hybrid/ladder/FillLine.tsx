@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   },
   slotOn: {
     borderStyle: 'solid',
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.deepDive.bg,
   },
   chips: {
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     minWidth: theme.size.fillSlotWidth,
     borderRadius: theme.radius.button,
     borderWidth: theme.border.line,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.card,
     alignItems: 'center',
     justifyContent: 'center',
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
   confirm: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

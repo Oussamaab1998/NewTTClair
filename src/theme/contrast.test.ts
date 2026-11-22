@@ -26,7 +26,7 @@ describe('contrast on the white card (WCAG 2.x)', () => {
       border: r(theme.color.border),
     }).toMatchInlineSnapshot(`
       {
-        "border": 1.52,
+        "border": 1.26,
         "borderControl": 3.65,
         "inkMuted": 6.11,
       }

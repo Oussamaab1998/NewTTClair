@@ -50,12 +50,15 @@ import {
   DockStore,
 } from '../../../lesson/worksheet/Dock';
 import { theme } from '../../../theme';
+import { BrandMark } from '../../brand/BrandMark';
 import type { DevHybridAct } from '../../dev/launch';
 import { BoardSheet } from './board/BoardSheet';
 import { ExerciseTab } from './board/ExerciseTab';
 import { FoundTab } from './board/FoundTab';
 import { RoadTab } from './board/RoadTab';
 import { TabBar, type BoardTab } from './board/TabBar';
+import { StepRoad } from './board/StepRoad';
+import { QuestionDone } from './QuestionDone';
 import { CollapsedStep } from './CollapsedStep';
 import { DevOverlay } from './DevOverlay';
 import { Handoff } from './solo/Handoff';
@@ -126,33 +129,43 @@ function Ended({
   bare?: boolean;
 }) {
   const { t } = useTranslation();
-  return (
-    <View style={styles.ended} testID="hybrid-ended">
-      {!bare && <Text style={styles.endedText}>{t('hybrid.ended.title')}</Text>}
-      <View style={styles.endedActions}>
-        {next && (
-          <Pressable
-            style={styles.primary}
-            accessibilityRole="button"
-            testID="hybrid-next-question"
-            onPress={onNext}
-          >
-            <View style={styles.row}>
-              <Text style={styles.primaryText}>{t('hybrid.ended.next')}</Text>
-              <Text style={styles.primaryText}>{next.label}</Text>
-            </View>
-          </Pressable>
-        )}
+  const actions = (
+    <View style={styles.endedActions}>
+      {next && (
         <Pressable
-          style={styles.secondary}
+          style={styles.primary}
           accessibilityRole="button"
-          testID="hybrid-back-to-list"
-          onPress={onBack}
+          testID="hybrid-next-question"
+          onPress={onNext}
         >
-          <Text style={styles.secondaryText}>{t('hybrid.ended.list')}</Text>
+          <View style={styles.row}>
+            <Text style={styles.primaryText}>{t('hybrid.ended.next')}</Text>
+            <Text style={styles.primaryText}>{next.label}</Text>
+          </View>
         </Pressable>
-      </View>
+      )}
+      <Pressable
+        style={styles.secondary}
+        accessibilityRole="button"
+        testID="hybrid-back-to-list"
+        onPress={onBack}
+      >
+        <Text style={styles.secondaryText}>{t('hybrid.ended.list')}</Text>
+      </Pressable>
     </View>
+  );
+  if (bare) {
+    return <View testID="hybrid-ended">{actions}</View>;
+  }
+  return (
+    <QuestionDone
+      heading={t('hybrid.solo.doneHead')}
+      line={t('hybrid.ended.title')}
+      burst={false}
+      testID="hybrid-ended"
+    >
+      {actions}
+    </QuestionDone>
   );
 }
 
@@ -406,6 +419,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                 <Text style={styles.headerSub}>{t('hybrid.question')}</Text>
                 <Text style={styles.headerSub}>{label}</Text>
               </View>
+              {!touring && <StepRoad steps={s.road.steps} />}
             </View>
             <Pressable
               style={styles.teacher}
@@ -414,6 +428,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
               onPress={openTeacher}
             >
               <Text style={styles.teacherText}>{t('hybrid.teacher.open')}</Text>
+              <BrandMark size={theme.size.toneIcon + theme.space.xxs} />
             </Pressable>
           </View>
           <View style={styles.tabs}>
@@ -549,6 +564,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
               {s.frame && step ? (
                 <>
                   <StepCard
+                    onAsk={askTeacher}
                     frame={s.frame}
                     step={step}
                     stage={s.state.progress.stage}
@@ -663,15 +679,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.lg,
     paddingVertical: theme.space.sm,
     gap: theme.space.md,
-    borderBottomColor: theme.color.borderDefault,
-    borderBottomWidth: theme.border.line,
   },
+  // « Cahier vivant » (docs/REDESIGN_PLAN.md stage 3): round, borderless header buttons.
   headerButton: {
     width: theme.size.touch,
     height: theme.size.touch,
-    borderRadius: theme.radius.button,
-    borderColor: theme.color.borderDefault,
-    borderWidth: theme.border.line,
+    borderRadius: theme.size.touch / 2,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.color.surfaceCard,
@@ -680,6 +693,7 @@ const styles = StyleSheet.create({
   headerTitle: { flex: 1 },
   headerName: {
     ...theme.font.body,
+    fontFamily: theme.font.family.ui.extraBold,
     color: theme.color.textPrimary,
     textAlign: 'right',
     writingDirection: 'ltr',
@@ -725,58 +739,50 @@ const styles = StyleSheet.create({
     gap: theme.space.sm,
     paddingBottom: theme.space.section,
   },
-  ended: {
-    padding: theme.space.lg,
-    borderRadius: theme.radius.card,
-    backgroundColor: theme.color.surfaceSelected,
-    gap: theme.space.md,
-  },
-  endedText: {
-    ...theme.font.body,
-    color: theme.color.textPrimary,
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
-  endedActions: {
-    flexDirection: theme.reading.row,
-    flexWrap: 'wrap',
-    gap: theme.space.sm,
-  },
+  // « Question finie » (stage 5): the next question full width, the list under it.
+  endedActions: { gap: theme.space.sm },
   primary: {
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     borderRadius: theme.radius.button,
     paddingVertical: theme.space.sm,
     paddingHorizontal: theme.space.xxl,
-    minHeight: theme.size.touch,
+    minHeight: theme.size.touch + theme.space.md,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  primaryText: { ...theme.font.body, color: theme.color.textOnAccent },
+  primaryText: {
+    ...theme.font.body,
+    fontFamily: theme.font.family.ui.extraBold,
+    color: theme.color.textOnAccent,
+  },
   secondary: {
-    borderColor: theme.color.borderDefault,
-    borderWidth: theme.border.line,
     borderRadius: theme.radius.button,
     paddingVertical: theme.space.sm,
     paddingHorizontal: theme.space.xxl,
-    minHeight: theme.size.touch,
+    minHeight: theme.size.touch + theme.space.xs,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: theme.color.surfaceCard,
+    backgroundColor: theme.color.wash,
   },
-  secondaryText: { ...theme.font.body, color: theme.color.textPrimary },
+  secondaryText: {
+    ...theme.font.body,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.textPrimary,
+  },
+  // «Le prof»: the MathClair mark and the word, on a white pill.
   teacher: {
     minHeight: theme.size.touch,
-    justifyContent: 'center',
-    paddingHorizontal: theme.space.lg,
+    flexDirection: theme.reading.row,
+    alignItems: 'center',
+    gap: theme.space.xs,
+    paddingHorizontal: theme.space.md,
     borderRadius: theme.radius.pill,
-    borderWidth: theme.border.active,
-    borderColor: theme.color.pen,
     backgroundColor: theme.color.card,
   },
   teacherText: {
     ...theme.font.body,
-    fontFamily: theme.font.family.ui.bold,
-    color: theme.color.pen,
+    fontFamily: theme.font.family.ui.extraBold,
+    color: theme.color.ink,
   },
   switch: {
     alignSelf: 'center',

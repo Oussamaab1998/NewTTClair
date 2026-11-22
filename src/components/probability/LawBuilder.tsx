@@ -633,7 +633,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   activeCell: {
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
     borderWidth: theme.border.focus,
   },
   dashed: { borderStyle: 'dashed', borderWidth: theme.border.thick },
@@ -670,7 +670,7 @@ const styles = StyleSheet.create({
     gap: theme.space.xxxs,
   },
   columnReady: {
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
     borderStyle: 'dashed',
   },
   assigned: {

@@ -111,8 +111,6 @@ const styles = StyleSheet.create({
     width: theme.formulaFeed.railButton,
     height: theme.formulaFeed.railButton,
     borderRadius: theme.radius.pill,
-    borderWidth: theme.border.medium,
-    borderColor: theme.color.borderDefault,
     backgroundColor: theme.color.surfaceCard,
     alignItems: 'center',
     justifyContent: 'center',

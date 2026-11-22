@@ -705,7 +705,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.pill,
     backgroundColor: theme.color.surfaceCard,
     borderWidth: theme.border.thin,
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
   },
   undoChipText: {
     fontSize: theme.font.size.small,
@@ -734,12 +734,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.xs,
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
   // A solid fill, not opacity: the label stays readable (DESIGN.md §2).
-  checkDisabled: { backgroundColor: theme.color.inkDisabled },
+  checkDisabled: { backgroundColor: theme.color.inkDisabledFill },
   checkText: {
     color: theme.color.textOnAccent,
     fontSize: theme.font.size.body,

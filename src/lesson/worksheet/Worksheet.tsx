@@ -904,7 +904,7 @@ const styles = StyleSheet.create({
   // The line being fixed: pen border (and the banner says so in words).
   fixingLine: {
     borderWidth: theme.border.active,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
   },
   lineRow: {
     flexDirection: theme.mathSide.row,
@@ -965,7 +965,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.button,
     borderWidth: theme.border.thin,
     borderStyle: 'dashed',
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.surfaceMuted,
   },
   chip: {
@@ -974,7 +974,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.md,
     borderRadius: theme.radius.pill,
     borderWidth: theme.border.line,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.card,
     justifyContent: 'center',
   },
@@ -996,7 +996,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.md,
     borderRadius: theme.radius.button,
     borderWidth: theme.border.line,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.card,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1024,7 +1024,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.surfaceMuted,
     justifyContent: 'center',
   },
-  layerChipOn: { backgroundColor: theme.color.ink },
+  layerChipOn: { backgroundColor: theme.color.inkFill },
   layerLabel: {
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.small,
@@ -1039,7 +1039,7 @@ const styles = StyleSheet.create({
     gap: theme.space.xs,
     padding: theme.space.xs,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     direction: 'ltr',
   },
   variant: {
@@ -1070,7 +1070,7 @@ const styles = StyleSheet.create({
     minHeight: theme.size.touch,
     paddingHorizontal: theme.space.md,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1081,7 +1081,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.md,
     borderRadius: theme.radius.pill,
     borderWidth: theme.border.line,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.surfaceMuted,
     justifyContent: 'center',
   },
@@ -1100,7 +1100,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  micOn: { backgroundColor: theme.color.pen },
+  micOn: { backgroundColor: theme.color.penFill },
   unfold: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
@@ -1114,7 +1114,7 @@ const styles = StyleSheet.create({
     color: theme.color.ink,
     writingDirection: 'ltr',
   },
-  submitDisabled: { backgroundColor: theme.color.inkDisabled },
+  submitDisabled: { backgroundColor: theme.color.inkDisabledFill },
   submitRow: {
     flexDirection: theme.reading.row,
     alignItems: 'center',

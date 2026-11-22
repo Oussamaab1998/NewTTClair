@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     gap: theme.space.sm,
   },
   line: {
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
     borderWidth: theme.border.thin,
     borderRadius: theme.radius.chip,
     paddingVertical: theme.space.xs,

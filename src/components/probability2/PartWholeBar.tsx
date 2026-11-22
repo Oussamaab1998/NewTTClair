@@ -301,18 +301,18 @@ const styles = StyleSheet.create({
   // The part: highlighter with an ink edge (the pair is in the contrast test).
   fill: {
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.highlighter,
   },
   wholeMark: {
     width: theme.border.selected,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
   },
   // Past the whole: a dashed ink end, an arrow, and the words below.
   over: {
     borderWidth: theme.border.line,
     borderStyle: 'dashed',
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.card,
     alignItems: 'flex-end',
     justifyContent: 'center',

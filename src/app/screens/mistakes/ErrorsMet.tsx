@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textPrimary,
     borderWidth: theme.border.thin,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderRadius: theme.radius.tag,
     paddingHorizontal: theme.space.xs,
   },
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
   },
   primaryText: {
     ...theme.font.body,
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: theme.radius.button,
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
   },
   secondaryText: {
     ...theme.font.body,

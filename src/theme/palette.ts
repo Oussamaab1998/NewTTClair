@@ -37,6 +37,14 @@ export const palette = {
   paper: '#f2f5fb',
   paperGrid: '#dde5f3',
   paperBorder: '#c5d2ea',
+  /** « Cahier vivant » (docs/REDESIGN_PLAN.md, stage 1): the softer, decorative card edge. */
+  paperEdge: '#dfe5f1',
+  /** A quiet surface sunk into the paper: segmented tracks, the keys' fill. */
+  paperSunken: '#e3e9f5',
+  /** A quiet tinted surface: secondary buttons and tiles (ink on it 11.6:1). */
+  penWash: '#e6edfd',
+  /** A key's fill (borderless keys; ink on it 12.3:1). */
+  keyFill: '#eef2fa',
   /** Control edges: 3.65:1 on card, 3.34:1 on paper (WCAG 1.4.11 non-text). */
   controlBorder: '#7486ad',
   ink: '#1b2a57',

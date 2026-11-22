@@ -395,11 +395,11 @@ const styles = StyleSheet.create({
   confirm: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  confirmOff: { backgroundColor: theme.color.inkDisabled },
+  confirmOff: { backgroundColor: theme.color.inkDisabledFill },
   confirmText: {
     color: theme.color.textOnAccent,
     fontFamily: theme.font.family.ui.bold,

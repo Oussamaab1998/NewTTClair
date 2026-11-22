@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   unknown: {
     borderWidth: theme.border.thick,
     borderStyle: 'dashed',
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
   },
   value: {
     fontFamily: theme.font.family.ui.bold,

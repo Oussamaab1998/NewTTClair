@@ -352,7 +352,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.size.progressBar,
     backgroundColor: theme.color.gridLine,
   },
-  segmentOn: { backgroundColor: theme.color.pen },
+  segmentOn: { backgroundColor: theme.color.penFill },
   count: {
     ...theme.font.small,
     color: theme.color.inkMuted,
@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
     height: theme.size.warmupBadge,
     borderRadius: theme.size.warmupBadge,
     borderWidth: theme.border.medium,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
     width: theme.size.warmupBullet,
     height: theme.size.warmupBullet,
     borderRadius: theme.size.warmupBullet,
-    backgroundColor: theme.color.pen,
+    backgroundColor: theme.color.penFill,
   },
   pointText: { ...theme.font.body, color: theme.color.ink, flex: 1, ...rtl },
   checks: {
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
   },
   chip: {
     borderWidth: theme.border.thin,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.surfaceMuted,
     borderRadius: theme.radius.chip,
     paddingHorizontal: theme.space.md,
@@ -469,7 +469,7 @@ const styles = StyleSheet.create({
   primary: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: theme.space.sm,

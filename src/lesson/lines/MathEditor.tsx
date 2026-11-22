@@ -296,9 +296,7 @@ function NodeView({
         return (
           <View style={styles.group} testID="editor-fn-sqrt">
             {glyph(RADICAL)}
-            <View
-              style={[styles.radicand, node.lock && styles.radicandLocked]}
-            >
+            <View style={[styles.radicand, node.lock && styles.radicandLocked]}>
               {body}
             </View>
           </View>
@@ -738,7 +736,7 @@ const styles = StyleSheet.create({
   line: {
     minHeight: E.minHeight,
     borderWidth: theme.border.active,
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     borderRadius: theme.radius.button,
     backgroundColor: theme.color.card,
     paddingHorizontal: theme.space.sm,
@@ -802,7 +800,7 @@ const styles = StyleSheet.create({
   bar: {
     alignSelf: 'stretch',
     height: E.barHeight,
-    backgroundColor: theme.color.textPrimary,
+    backgroundColor: theme.color.inkFill,
   },
   group: { flexDirection: 'row', alignItems: 'center' },
   // The radicand of √: the bar over it is its top border.
@@ -810,7 +808,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     borderTopWidth: E.barHeight,
-    borderTopColor: theme.color.textPrimary,
+    borderTopColor: theme.color.inkEdge,
     paddingHorizontal: theme.space.xxxs,
   },
   radicandLocked: { borderTopColor: theme.color.inkMuted },
@@ -822,7 +820,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: theme.border.thin,
     borderStyle: 'dashed',
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     borderRadius: theme.radius.xs,
     paddingHorizontal: theme.space.xxxs,
     marginHorizontal: theme.space.xxxs,
@@ -830,28 +828,28 @@ const styles = StyleSheet.create({
   chooseArgs: { alignItems: 'flex-start', gap: theme.space.xxxs },
   keys: { gap: E.keyGap, direction: 'ltr' },
   row: { flexDirection: 'row', gap: E.keyGap },
-  // Cahier keys: card fill, 1.5 border, radius 12.
+  // « Cahier vivant » keys (docs/REDESIGN_PLAN.md stage 3, writing mockups 1a-1b):
+  // borderless, on a light fill; the label says what the key is.
   key: {
     flex: 1,
     minWidth: theme.size.touch,
     minHeight: theme.size.touch,
-    borderRadius: theme.radius.button,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.borderControl,
-    backgroundColor: theme.color.card,
+    borderRadius: theme.radius.chip,
+    backgroundColor: theme.color.keyFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
   fixed: { flex: 0, width: theme.size.touch },
   wide: { flex: 0, paddingHorizontal: theme.space.md },
   tool: { backgroundColor: E.color.toolKey },
-  emphasis: { borderColor: theme.color.pen },
+  // The structure key in use (fraction, power): a pen edge, not colour alone.
+  emphasis: {
+    borderWidth: theme.border.line,
+    borderColor: theme.color.penEdge,
+  },
   pressed: { backgroundColor: theme.color.highlighterSoft },
   // Solid colours, not opacity: the label stays readable (4.59:1 on white).
-  keyDisabled: {
-    backgroundColor: theme.color.card,
-    borderColor: theme.color.border,
-  },
+  keyDisabled: { backgroundColor: theme.color.card },
   keyTextDisabled: { color: theme.color.inkDisabled },
   keyText: { fontSize: theme.font.size.title, color: theme.color.ink },
   fracIcon: { alignItems: 'center', gap: E.fracIcon.gap },
@@ -859,13 +857,13 @@ const styles = StyleSheet.create({
     width: E.fracIcon.boxWidth,
     height: E.fracIcon.boxHeight,
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderRadius: theme.radius.xs,
   },
   fracBar: {
     width: E.fracIcon.barWidth,
     height: theme.border.line,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
   },
   keyLetter: {
     fontFamily: theme.font.family.math.family,

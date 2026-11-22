@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   faceOn: {
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
     borderWidth: theme.border.thick,
   },
   faceText: {

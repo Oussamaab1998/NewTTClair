@@ -5,12 +5,24 @@
  */
 import { Platform, StyleSheet } from 'react-native';
 
+import { night } from './night';
+import { nightPalette as n } from './nightPalette';
 import { palette as p } from './palette';
+
+/** The role's light value, or its night one (stage 8b; chosen once at launch). */
+const v = <L extends string, N extends string>(light: L, dark: N): L | N =>
+  night ? dark : light;
+
+/** The night set is on (decided at launch, src/theme/night.ts). */
+export const isNight = night;
+
+/** The status bar's words: dark on the paper, light at night. */
+export const statusBar = night ? 'light-content' : 'dark-content';
 
 export const color = {
   // Re-pointed to the Cahier roles below (DESIGN.md §2).
-  textPrimary: p.ink,
-  textSecondary: p.inkMuted,
+  textPrimary: v(p.ink, n.text),
+  textSecondary: v(p.inkMuted, n.textMuted),
   /** Text on actionPrimary / selected dark surfaces. */
   textOnAccent: p.neutral0,
   textOnInverse: p.neutral0,
@@ -20,32 +32,32 @@ export const color = {
    * for new formulas, pale blue for the review, ruled lines and the margin.
    */
   formulaPage: {
-    page: p.neutral0,
-    review: p.penTint,
-    line: p.paperGrid,
-    margin: p.red200,
+    page: v(p.neutral0, n.surface),
+    review: v(p.penTint, n.penTint),
+    line: v(p.paperGrid, n.edge),
+    margin: v(p.red200, n.redEdge),
   },
   /** Behind the feed and screens (Cahier: flat paper, no grid yet). */
-  backgroundApp: p.paper,
+  backgroundApp: v(p.paper, n.page),
   /** Outermost app container, incl. the status-bar area (same paper). */
-  backgroundRoot: p.paper,
-  surfaceCard: p.neutral0,
+  backgroundRoot: v(p.paper, n.page),
+  surfaceCard: v(p.neutral0, n.surface),
   /** Quiet controls: dev tabs and buttons (Cahier pen tint). */
-  surfaceMuted: p.penTint,
-  surfaceKey: p.neutral0,
-  surfaceKeyPressed: p.highlighterSoft,
+  surfaceMuted: v(p.penTint, n.penTint),
+  surfaceKey: v(p.neutral0, n.raised),
+  surfaceKeyPressed: v(p.highlighterSoft, n.markerSoft),
   /** Selected chip / cell / option (Cahier highlighter, with an ink border). */
-  surfaceSelected: p.highlighter,
+  surfaceSelected: v(p.highlighter, n.marker),
   /** Selected dev tab. */
   surfaceInverse: p.neutral900,
   surfaceBadge: p.neutral800,
   /** The exam-paper writeup (Cahier card). */
-  surfacePaper: p.neutral0,
-  borderPaper: p.paperBorder,
-  borderDefault: p.paperBorder,
+  surfacePaper: v(p.neutral0, n.surface),
+  borderPaper: v(p.paperEdge, n.edge),
+  borderDefault: v(p.paperEdge, n.edge),
 
-  actionPrimary: p.pen,
-  overlayScrim: p.inkScrim,
+  actionPrimary: v(p.pen, n.pen),
+  overlayScrim: v(p.inkScrim, n.scrim),
 
   devConsoleBackground: p.neutral950,
   devConsoleText: p.neutral350,
@@ -53,41 +65,77 @@ export const color = {
   // Cahier roles (docs/DESIGN.md §2). Not used by components yet (D0); the
   // older roles above are re-pointed or replaced phase by phase.
   /** Screen background. */
-  paper: p.paper,
+  paper: v(p.paper, n.page),
   /** The 22 pt grid on paper (only if measured free, DESIGN.md §6). */
-  gridLine: p.paperGrid,
+  gridLine: v(p.paperGrid, n.pageGrid),
   /** Cards, chips, quiet buttons. */
-  card: p.neutral0,
-  /** Card edges, ruling, dividers (decorative: 1.52:1 on card). */
-  border: p.paperBorder,
+  card: v(p.neutral0, n.surface),
+  /** Card edges, ruling, dividers (decorative, softer since the « Cahier vivant » stage 1). */
+  border: v(p.paperEdge, n.edge),
+  /** Empty progress tracks and bars (a fill, not an edge). */
+  track: v(p.paperEdge, n.edge),
+  /** Quiet sunk surface: segmented-control tracks, key fills. */
+  sunken: v(p.paperSunken, n.sunken),
+  /** Quiet tinted surface: secondary buttons and tiles. */
+  wash: v(p.penWash, n.raised),
+  /** A key of the keypads (borderless since stage 3). */
+  keyFill: v(p.keyFill, n.raised),
   /** Edges that identify a control (buttons, chips, keys, fields, slider track): 3.65:1. */
-  borderControl: p.controlBorder,
-  /** Text, primary button fill, icons. */
-  ink: p.ink,
-  /** The primary button while it cannot act (label stays readable: 4.59:1). */
-  inkDisabled: p.inkDisabled,
+  borderControl: v(p.controlBorder, n.control),
+  /**
+   * Text and icons. Since the redesign's stage 8a (docs/REDESIGN_PLAN.md), a
+   * colour is named by what it does, so a night set can give each role its own
+   * value: text and icons here, the strong fill (primary buttons, the home's
+   * card, a selected chip) in `inkFill`, a strong edge in `inkEdge`. Light
+   * values are unchanged. __tests__/colorRoles.test.js keeps them apart.
+   */
+  ink: v(p.ink, n.text),
+  /** Primary buttons, the ink card, selected segments: white text on it. */
+  inkFill: v(p.ink, n.inkFill),
+  /** A strong edge: the selected option, the active card. */
+  inkEdge: v(p.ink, n.inkEdge),
+  /** A disabled label on a card (4.59:1). */
+  inkDisabled: v(p.inkDisabled, n.textDisabled),
+  /** The primary button while it cannot act (white label on it: 4.59:1). */
+  inkDisabledFill: v(p.inkDisabled, n.inkFillDisabled),
   /** Secondary text, labels, subtitles. */
-  inkMuted: p.inkMuted,
-  /** Active question border, tabs, student bubbles, links, cursor, send button. */
-  pen: p.pen,
+  inkMuted: v(p.inkMuted, n.textMuted),
+  /** Links, the cursor, pen-blue text and icons (the student's lines). */
+  pen: v(p.pen, n.pen),
+  /** Pen-blue fills: student bubbles, the send button, done marks (white on it). */
+  penFill: v(p.pen, n.penFill),
+  /** Pen-blue edges: the active field, the current line, a chosen candidate. */
+  penEdge: v(p.pen, n.penEdge),
   /** Selected option or chip, current item. */
-  highlighter: p.highlighter,
+  highlighter: v(p.highlighter, n.marker),
   /** Current row in the sheet, highlighted sentence. */
-  highlighterSoft: p.highlighterSoft,
-  correct: { ink: p.green700, bg: p.green50, text: p.green900 },
+  highlighterSoft: v(p.highlighterSoft, n.markerSoft),
+  correct: {
+    ink: v(p.green700, n.green),
+    bg: v(p.green50, n.greenBg),
+    text: v(p.green900, n.greenText),
+    fill: v(p.green700, n.greenFill),
+  },
   /** Red pencil: the mark (ink) and the error note. */
   error: {
-    ink: p.redPencil,
-    noteBg: p.red50,
-    noteBorder: p.red200,
-    noteText: p.red900,
+    ink: v(p.redPencil, n.red),
+    noteBg: v(p.red50, n.redBg),
+    noteBorder: v(p.red200, n.redEdge),
+    noteText: v(p.red900, n.redText),
   },
   /** On an ink card (the home's «كمّل» card): secondary text (9.8:1) and empty progress segments. */
-  onInk: { muted: p.paperBorder, track: p.inkTrack },
+  onInk: {
+    muted: v(p.paperBorder, n.onInkMuted),
+    track: v(p.inkTrack, n.onInkTrack),
+  },
   /** Draft tag, unreadable-line warning, teacher-note card. */
-  draft: { bg: p.amber50, border: p.amber500, text: p.amber900 },
+  draft: {
+    bg: v(p.amber50, n.amberBg),
+    border: v(p.amber500, n.amberEdge),
+    text: v(p.amber900, n.amberText),
+  },
   /** Deep-dive sheet: tinted fill, dashed pen edge. */
-  deepDive: { bg: p.penTint, edge: p.pen },
+  deepDive: { bg: v(p.penTint, n.penTint), edge: v(p.pen, n.penEdge) },
   /**
    * Coloured urn balls: the letter (R, N) carries the meaning, the fill is
    * secondary; never the error red (redBlack.test.tsx).
@@ -97,31 +145,53 @@ export const color = {
     black: { fill: p.ballBlack, text: p.neutral0 },
   },
   /** Subject tag on picker cards. */
-  subject: { analysis: p.pen, probability: p.teal700 },
+  subject: {
+    analysis: v(p.pen, n.penFill),
+    probability: v(p.teal700, n.tealFill),
+  },
   /** Behind a subject's icon (home domain cards). */
-  subjectTint: { analysis: p.penTint, probability: p.teal50 },
+  subjectTint: {
+    analysis: v(p.penTint, n.penTint),
+    probability: v(p.teal50, n.tealTint),
+  },
   /** Behind the sheet and menus. */
-  scrim: p.inkScrim,
+  scrim: v(p.inkScrim, n.scrim),
 } as const;
 
 /** Feedback tones. Color is never the only signal: each tone has an icon. */
 export const feedback = {
   // Cahier pencils (DESIGN.md §2): green, red pencil, draft amber, highlighter.
-  success: { text: p.green700, surface: p.green50, icon: '✓' },
-  warning: { text: p.amber900, surface: p.amber50, icon: '!' },
-  danger: { text: p.redPencil, surface: p.red50, icon: '✗' },
-  info: { text: p.ink, surface: p.highlighterSoft, icon: 'i' },
+  success: {
+    text: v(p.green700, n.green),
+    surface: v(p.green50, n.greenBg),
+    icon: '✓',
+  },
+  warning: {
+    text: v(p.amber900, n.amberText),
+    surface: v(p.amber50, n.amberBg),
+    icon: '!',
+  },
+  danger: {
+    text: v(p.redPencil, n.red),
+    surface: v(p.red50, n.redBg),
+    icon: '✗',
+  },
+  info: {
+    text: v(p.ink, n.text),
+    surface: v(p.highlighterSoft, n.markerSoft),
+    icon: 'i',
+  },
 } as const;
 export type FeedbackTone = keyof typeof feedback;
 
 /** Categorical colors for data (values of X); always shown with the value as text. */
 export const dataSeries = [
-  p.series1,
-  p.series2,
-  p.series3,
-  p.series4,
-  p.series5,
-  p.series6,
+  v(p.series1, n.series1),
+  v(p.series2, n.series2),
+  v(p.series3, n.series3),
+  v(p.series4, n.series4),
+  v(p.series5, n.series5),
+  v(p.series6, n.series6),
 ] as const;
 
 export const space = {
@@ -154,19 +224,23 @@ export const radius = {
   md: 8,
   lg: 10,
   xl: 12,
-  card: 14,
-  sheet: 16,
+  // « Cahier vivant » (docs/REDESIGN_PLAN.md, stage 1): rounder shapes.
+  card: 20,
+  sheet: 20,
   pill: 22,
   /** Rounded bottom of the urn. */
   urnBase: 40,
-  // Cahier shapes (DESIGN.md §2): card is 14 above.
-  button: 12,
-  chip: 10,
+  button: 16,
+  chip: 12,
   tag: 8,
   /** Top corners of the bottom sheet. */
-  sheetTop: 20,
-  /** The home's «كمّل» card. */
-  hero: 22,
+  sheetTop: 28,
+  /** The home's «Continuer» card. */
+  hero: 26,
+  /** A home tile (bento). */
+  tile: 22,
+  /** The floating tab bar. */
+  tabBar: 32,
 } as const;
 
 export const border = {
@@ -364,6 +438,17 @@ export const size = {
   /** Dev demo: the phone widths the layout is checked at. */
   demoWidthWide: 390,
   demoWidthNarrow: 360,
+  /** « Cahier vivant » (docs/REDESIGN_PLAN.md): the MathClair mark beside the wordmark, the floating tab bar and its pill, the hero's question road node, the hero's figure. */
+  brandMark: 36,
+  tabBar: 64,
+  tabPill: 50,
+  roadNode: 30,
+  roadLine: 3,
+  heroFigureWidth: 112,
+  heroFigureHeight: 72,
+  /** The teacher's tick on a finished question, and the band of maths glyphs above it. */
+  stamp: 60,
+  burst: 56,
   /** «Dis ta ligne» (docs/VOICE_PLAN.md). */
   voice: {
     micIcon: 22,
@@ -541,18 +626,18 @@ export const plot = {
   dash: '6 4',
   shadeOpacity: 0.35,
   color: {
-    curve: p.pen,
-    secondCurve: p.series2,
-    tangent: p.series4,
-    axis: p.inkMuted,
-    guide: p.inkMuted,
-    marker: p.ink,
+    curve: v(p.pen, n.pen),
+    secondCurve: v(p.series2, n.series2),
+    tangent: v(p.series4, n.series4),
+    axis: v(p.inkMuted, n.textMuted),
+    guide: v(p.inkMuted, n.textMuted),
+    marker: v(p.ink, n.text),
     /** Inside of a hollow marker (the mirror point). */
-    surface: p.neutral0,
-    positive: p.green700,
-    negative: p.redPencil,
-    shadePositive: p.green700,
-    shadeNegative: p.redPencil,
+    surface: v(p.neutral0, n.surface),
+    positive: v(p.green700, n.green),
+    negative: v(p.redPencil, n.red),
+    shadePositive: v(p.green700, n.green),
+    shadeNegative: v(p.redPencil, n.red),
   },
 } as const;
 
@@ -563,7 +648,11 @@ export const slider = {
   /** Touch height of the whole slider (rule 7: >= 44 pt). */
   touchHeight: 44,
   // A plain slider (no gradient): control-edge track, pen fill and thumb.
-  color: { track: p.controlBorder, fill: p.pen, thumb: p.pen },
+  color: {
+    track: v(p.controlBorder, n.control),
+    fill: v(p.pen, n.penEdge),
+    thumb: v(p.pen, n.penEdge),
+  },
 } as const;
 
 /** Structured math editor (typed lines). */
@@ -592,17 +681,17 @@ export const editor = {
   /** How long the "<change> · تراجع" chip stays after a structural change (ms). */
   undoChipMs: 4000,
   color: {
-    cursor: p.brand500,
-    slot: p.neutral200,
-    activeSlot: p.brand500,
+    cursor: v(p.brand500, n.pen),
+    slot: v(p.neutral200, n.slot),
+    activeSlot: v(p.brand500, n.slotActive),
     /** The slot the cursor is in (exponent, numerator...). */
-    activeSlotBackground: p.brand50,
+    activeSlotBackground: v(p.brand50, n.slotActiveBg),
     /** The atoms selected by widen. */
-    selection: p.brand100,
+    selection: v(p.brand100, n.selection),
     /** The numerator / denominator a wrong line is localized to. */
-    faultySlot: p.caution50,
+    faultySlot: v(p.caution50, n.faulty),
     /** Arrow / tool keys (a light pen tint, apart from the symbol keys). */
-    toolKey: p.penTint,
+    toolKey: v(p.penTint, n.penTint),
   },
   /** Notebook page (Cahier): the margin column with each line's ✓ / × (marks, not buttons). */
   markColumn: 28,
@@ -644,6 +733,8 @@ export const formulaFeed = {
 export const feed = {
   /** The current card must be out of view this long (ms) before "back to the question" shows. */
   jumpDelayMs: 2000,
+  /** The end card's burst of glyphs (« Question finie »): how long they rise (ms). */
+  burstMs: 600,
 } as const;
 
 /** Inline KaTeX page (WebView fallback renderer). */

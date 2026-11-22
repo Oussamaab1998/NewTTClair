@@ -343,9 +343,9 @@ const local = StyleSheet.create({
     flex: 1,
     height: theme.size.progressBar,
     borderRadius: theme.radius.xs,
-    backgroundColor: theme.color.border,
+    backgroundColor: theme.color.track,
   },
-  segmentOn: { backgroundColor: theme.color.pen },
+  segmentOn: { backgroundColor: theme.color.penFill },
   dots: {
     flexDirection: theme.mathSide.row,
     justifyContent: 'center',
@@ -364,6 +364,6 @@ const local = StyleSheet.create({
   },
   dotRight: { borderColor: theme.color.correct.ink, backgroundColor: theme.color.correct.bg },
   dotWrong: { borderColor: theme.color.error.noteBorder, backgroundColor: theme.color.error.noteBg },
-  dotNow: { borderColor: theme.color.ink, backgroundColor: theme.color.highlighter },
+  dotNow: { borderColor: theme.color.inkEdge, backgroundColor: theme.color.highlighter },
   dotText: { ...theme.font.small, fontFamily: theme.font.family.ui.bold, color: theme.color.textPrimary },
 });

@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
     width: theme.size.touch,
     height: theme.space.xxs,
     borderRadius: theme.space.xxs,
-    backgroundColor: theme.color.border,
+    backgroundColor: theme.color.track,
     marginVertical: theme.space.sm,
   },
   // Reading order: the titles at the start (right), the close button at the end.
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   primary: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: theme.space.sm,

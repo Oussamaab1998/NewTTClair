@@ -224,7 +224,7 @@ export const styles = StyleSheet.create({
   },
   // Selected = highlighter + ink border (DESIGN.md §3); the chip also shows a mark.
   selected: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },
@@ -235,7 +235,7 @@ export const styles = StyleSheet.create({
   dimText: { color: theme.color.inkDisabled },
   buttonDisabled: { borderColor: theme.color.border },
   primaryDisabled: {
-    backgroundColor: theme.color.inkDisabled,
+    backgroundColor: theme.color.inkDisabledFill,
     borderColor: theme.color.inkDisabled,
   },
   pressed: { opacity: theme.opacity.pressed },
@@ -306,8 +306,8 @@ export const styles = StyleSheet.create({
   },
   // The one primary action: filled ink.
   primary: {
-    backgroundColor: theme.color.ink,
-    borderColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
+    borderColor: theme.color.inkEdge,
   },
   buttonText: {
     fontFamily: theme.font.family.ui.regular,

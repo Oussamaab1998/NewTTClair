@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
     borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.card,
     alignItems: 'center',
     justifyContent: 'center',

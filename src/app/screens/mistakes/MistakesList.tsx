@@ -4,6 +4,9 @@
  * French title, his line crossed out, his own fix if he wrote one, and
  * «Revoir». No score, no level, no count (D8). «S'entraîner» comes with the
  * training (docs/MISTAKES_PLAN.md, stage 4).
+ * « Cahier vivant » (mockup 3b, docs/REDESIGN_PLAN.md stage 7): read left to
+ * right (a French tab screen, default 1), the filters as one segmented
+ * control, each error a corrected copy with the red-pencil margin line.
  */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +22,7 @@ import {
 import { theme } from '../../../theme';
 import { ErrorLine, StatusPill } from './parts';
 
-const BACK_MARK = '→';
+const BACK_MARK = '←';
 
 export function MistakesHeader({
   title,
@@ -54,6 +57,7 @@ function ErrorCard({ v, onReview }: { v: ErrorView; onReview: () => void }) {
   const { t } = useTranslation();
   return (
     <View style={styles.card} testID={`error-card-${v.id}`}>
+      <View style={styles.margin} />
       <View style={styles.cardTop}>
         <StatusPill status={v.status} />
         <Text style={styles.where} numberOfLines={1}>
@@ -167,20 +171,17 @@ export const listStyles = StyleSheet.create({
 const styles = StyleSheet.create({
   ...listStyles,
   header: {
-    flexDirection: theme.reading.row,
+    flexDirection: theme.frame.row,
     alignItems: 'center',
-    paddingHorizontal: theme.space.lg,
-    paddingVertical: theme.space.sm,
+    paddingHorizontal: theme.layout.gutter,
+    paddingTop: theme.space.md,
+    paddingBottom: theme.space.xs,
     gap: theme.space.md,
-    borderBottomColor: theme.color.borderDefault,
-    borderBottomWidth: theme.border.line,
   },
   headerButton: {
     width: theme.size.touch,
     height: theme.size.touch,
-    borderRadius: theme.radius.button,
-    borderColor: theme.color.borderDefault,
-    borderWidth: theme.border.line,
+    borderRadius: theme.size.touch / 2,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.color.surfaceCard,
@@ -188,48 +189,63 @@ const styles = StyleSheet.create({
   headerMark: { ...theme.font.header, color: theme.color.textPrimary },
   headerTitle: { flex: 1 },
   headerText: {
-    ...theme.font.header,
+    ...theme.font.screenTitle,
     color: theme.color.textPrimary,
-    textAlign: 'right',
+    textAlign: theme.frame.textAlign,
   },
   headerSub: {
     ...theme.font.small,
     color: theme.color.textSecondary,
-    textAlign: 'right',
+    textAlign: theme.frame.textAlign,
   },
+  // One segmented control on a sunken track (mockup 3b).
   filters: {
-    flexDirection: theme.mathSide.row,
-    flexWrap: 'wrap',
-    gap: theme.space.xs,
+    flexDirection: theme.frame.row,
+    gap: theme.space.xxs,
+    padding: theme.space.xxs,
+    borderRadius: theme.radius.button,
+    backgroundColor: theme.color.sunken,
   },
   filter: {
-    minHeight: theme.size.touch,
+    flex: 1,
+    minHeight: theme.size.touch - theme.space.xxs,
     justifyContent: 'center',
-    paddingHorizontal: theme.space.lg,
-    borderRadius: theme.radius.pill,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.borderControl,
-    backgroundColor: theme.color.card,
+    alignItems: 'center',
+    paddingHorizontal: theme.space.xxs,
+    borderRadius: theme.radius.chip,
   },
-  filterOn: {
-    backgroundColor: theme.color.ink,
-    borderColor: theme.color.ink,
+  filterOn: { backgroundColor: theme.color.card },
+  filterText: {
+    ...theme.font.small,
+    fontFamily: theme.font.family.ui.medium,
+    color: theme.color.textPrimary,
   },
-  filterText: { ...theme.font.small, color: theme.color.textPrimary },
-  filterTextOn: { color: theme.color.textOnAccent },
+  filterTextOn: { fontFamily: theme.font.family.ui.extraBold },
   group: { gap: theme.space.sm },
   groupTitle: {
     ...theme.font.small,
-    fontFamily: theme.font.family.ui.bold,
+    fontFamily: theme.font.family.ui.extraBold,
+    letterSpacing: theme.font.paperSource.letterSpacing,
     color: theme.color.textSecondary,
+    textAlign: theme.frame.textAlign,
   },
+  // A corrected copy: white, the red-pencil margin line down its start side.
   card: {
     backgroundColor: theme.color.card,
-    borderRadius: theme.radius.card,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.border,
-    padding: theme.space.lg,
+    borderRadius: theme.radius.tile,
+    paddingVertical: theme.space.xl,
+    paddingHorizontal: theme.space.xl,
+    paddingStart: theme.space.section + theme.space.md,
     gap: theme.space.sm,
+    overflow: 'hidden',
+  },
+  margin: {
+    position: 'absolute',
+    ...theme.frame.startEdge(theme.space.section - theme.space.xxs),
+    top: 0,
+    bottom: 0,
+    width: theme.border.line,
+    backgroundColor: theme.color.error.noteBorder,
   },
   cardTop: {
     flexDirection: theme.mathSide.row,
@@ -244,25 +260,23 @@ const styles = StyleSheet.create({
   },
   title: {
     ...theme.font.body,
-    fontFamily: theme.font.family.ui.bold,
+    fontFamily: theme.font.family.ui.extraBold,
     color: theme.color.textPrimary,
   },
   text: { ...theme.font.body, color: theme.color.textPrimary },
   picked: { gap: theme.space.xxs },
   pickedLabel: { ...theme.font.small, color: theme.color.error.ink },
   review: {
-    minHeight: theme.size.touch,
+    minHeight: theme.size.touch + theme.space.xs,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: theme.radius.button,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.ink,
-    backgroundColor: theme.color.card,
+    backgroundColor: theme.color.inkFill,
   },
   reviewText: {
     ...theme.font.body,
-    fontFamily: theme.font.family.ui.bold,
-    color: theme.color.textPrimary,
+    fontFamily: theme.font.family.ui.extraBold,
+    color: theme.color.textOnAccent,
   },
   empty: { gap: theme.space.sm, padding: theme.space.lg },
 });

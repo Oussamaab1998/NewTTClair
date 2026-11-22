@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
   },
   chipOn: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.selected,
     backgroundColor: theme.color.surfaceSelected,
   },
@@ -385,7 +385,7 @@ const styles = StyleSheet.create({
   },
   itemOn: {
     borderWidth: theme.border.selected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.surfaceSelected,
   },
   itemNamed: { borderStyle: 'dashed' },
@@ -412,7 +412,7 @@ const styles = StyleSheet.create({
   },
   tableRowWrong: {
     borderWidth: theme.border.selected,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.surfaceSelected,
   },
   headRow: {

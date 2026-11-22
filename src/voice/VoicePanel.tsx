@@ -65,6 +65,62 @@ export function MicIcon({
   );
 }
 
+/**
+ * The three moments of a spoken line as a small road (« Cahier vivant »
+ * mockup 2e): «Un instant…», «Je t'écoute», «Ton choix». Done ✓, the current
+ * one in highlighter (and bold: not colour alone). Decorative for screen
+ * readers: each panel's title already says where he is.
+ */
+function VoiceRoad({ at, dark }: { at: 0 | 1 | 2; dark: boolean }) {
+  const { t } = useTranslation();
+  const labels = [
+    t('worksheet.voice.wait'),
+    t('worksheet.voice.listening'),
+    t('worksheet.voice.choice'),
+  ];
+  return (
+    <View
+      style={styles.road}
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+    >
+      {labels.map((label, i) => (
+        <React.Fragment key={label}>
+          {i > 0 && (
+            <View style={[styles.roadLine, dark && styles.roadLineDark]} />
+          )}
+          <View style={styles.roadStep}>
+            <View
+              style={[
+                styles.roadDot,
+                i < at && styles.roadDotDone,
+                i === at && styles.roadDotNow,
+              ]}
+            >
+              {i < at && (
+                <Text style={styles.roadTick}>
+                  {theme.feedback.success.icon}
+                </Text>
+              )}
+            </View>
+            <Text
+              style={[
+                styles.roadLabel,
+                dark && styles.onDarkMuted,
+                i === at && styles.roadLabelNow,
+                i === at && dark && styles.onDark,
+              ]}
+              numberOfLines={1}
+            >
+              {label}
+            </Text>
+          </View>
+        </React.Fragment>
+      ))}
+    </View>
+  );
+}
+
 export function VoicePanel({
   state,
   onDone,
@@ -90,6 +146,7 @@ export function VoicePanel({
     const lit = Math.round(Math.min(1, Math.max(0, state.level)) * BARS);
     return (
       <View style={[styles.panel, styles.dark]} testID={`${testID}-listening`}>
+        <VoiceRoad at={state.ready ? 1 : 0} dark />
         <View style={styles.titleRow}>
           {!state.ready && (
             <ActivityIndicator
@@ -101,7 +158,11 @@ export function VoicePanel({
             style={[styles.title, styles.onDark]}
             accessibilityLiveRegion="polite"
           >
-            {t(state.ready ? 'worksheet.voice.listening' : 'worksheet.voice.wait')}
+            {t(
+              state.ready
+                ? 'worksheet.voice.listening'
+                : 'worksheet.voice.wait',
+            )}
           </Text>
         </View>
         <View style={styles.words} testID={`${testID}-words`}>
@@ -296,6 +357,7 @@ export function VoicePanel({
   }
   return (
     <View style={styles.panel} testID={`${testID}-choosing`}>
+      <VoiceRoad at={2} dark={false} />
       <View style={styles.heard}>
         <Text style={styles.small}>{t('worksheet.voice.heard')}</Text>
         <Text style={styles.heardText} testID={`${testID}-heard`}>
@@ -346,10 +408,58 @@ export function VoicePanel({
   );
 }
 
+const DOT = theme.size.handoffMark;
+
 const styles = StyleSheet.create({
   panel: { gap: theme.space.sm, direction: 'ltr' },
+  road: { flexDirection: 'row', alignItems: 'center', gap: theme.space.xxs },
+  roadStep: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.space.xxs,
+  },
+  roadLine: {
+    flex: 1,
+    height: theme.border.thick,
+    backgroundColor: theme.color.sunken,
+  },
+  roadLineDark: { backgroundColor: theme.color.onInk.track },
+  roadDot: {
+    width: DOT,
+    height: DOT,
+    borderRadius: DOT / 2,
+    borderWidth: theme.border.line,
+    borderColor: theme.color.borderControl,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  roadDotDone: {
+    backgroundColor: theme.color.correct.bg,
+    borderColor: theme.color.correct.ink,
+  },
+  roadDotNow: {
+    backgroundColor: theme.color.highlighter,
+    borderColor: theme.color.inkEdge,
+    borderWidth: theme.border.thick,
+  },
+  roadTick: {
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.tiny,
+    lineHeight: theme.font.size.tiny + theme.space.xxxs,
+    color: theme.color.correct.ink,
+  },
+  roadLabel: {
+    fontFamily: theme.font.family.ui.medium,
+    fontSize: theme.font.size.caption,
+    color: theme.color.inkMuted,
+    writingDirection: 'ltr',
+  },
+  roadLabelNow: {
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+  },
   dark: {
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     borderRadius: theme.radius.sheet,
     padding: theme.space.md,
   },
@@ -440,7 +550,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.card,
   },
   candidateFirst: {
-    borderColor: theme.color.pen,
+    borderColor: theme.color.penEdge,
     backgroundColor: theme.color.surfaceMuted,
   },
   pressed: { backgroundColor: theme.color.highlighterSoft },
@@ -454,11 +564,11 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.small,
     color: theme.color.ink,
-    backgroundColor: theme.color.border,
+    backgroundColor: theme.color.track,
   },
   letterFirst: {
     color: theme.color.textOnAccent,
-    backgroundColor: theme.color.pen,
+    backgroundColor: theme.color.penFill,
   },
   candidateMath: { flex: 1 },
   likely: {
@@ -477,7 +587,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonDark: { backgroundColor: theme.color.onInk.track },
-  buttonPen: { backgroundColor: theme.color.pen },
+  buttonPen: { backgroundColor: theme.color.penFill },
   buttonLight: { backgroundColor: theme.color.surfaceMuted },
   buttonLabel: {
     fontFamily: theme.font.family.ui.bold,
