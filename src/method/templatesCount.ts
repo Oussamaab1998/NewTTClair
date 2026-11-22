@@ -502,7 +502,15 @@ const countProduct: Template = {
       });
       if (mode === 'subset') {
         // C(10, 4) as the urn's total: 10 × 9 × 8 × 7 not divided (« des rôles là où il n'y en a pas »), ...
-        return nd.id === 'result' ? rawFor(graph, nd) : [];
+        // and, after them, the draws counted with replacement: 10^4.
+        return nd.id === 'result'
+          ? [
+              ...rawFor(graph, nd),
+              ...(places >= 2
+                ? powForms(pool, places).map(e => add('repeats_allowed', e))
+                : []),
+            ]
+          : [];
       }
       if (mode === 'repeat') {
         return nd.id !== 'result'
@@ -575,7 +583,7 @@ const countProduct: Template = {
       }
       return [];
     };
-    return countGraph(
+    const graph = countGraph(
       'count_product',
       mode === 'subset' ? 'unordered' : 'ordered',
       nodes,
@@ -583,6 +591,23 @@ const countProduct: Template = {
       slips,
       { b: frac(p.result), n: frac(pool), k: frac(places) },
     );
+    // C(5, 2) = 10 = 5 × 2: written n × k, the right number is reached by
+    // the wrong road (a trap, never a credit), as `num_same` does.
+    return mode === 'subset' && places >= 2 && pool * places === p.result
+      ? {
+          ...graph,
+          traps: (nd: GraphNode): RawMutation[] =>
+            nd.id === 'result'
+              ? [
+                  {
+                    id: 'n_times_k',
+                    nodeId: 'result',
+                    expr: `${pool}*${places}`,
+                  },
+                ]
+              : [],
+        }
+      : graph;
   },
   call(cardKey, args, ctx) {
     const p = productPlan(args, ctx);

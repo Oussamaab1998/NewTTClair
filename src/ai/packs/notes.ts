@@ -842,4 +842,220 @@ export const TUTOR_NOTES: Readonly<
       ],
     },
   },
+  '3s-se-probabilites-ex2': {
+    pr2q1a: {
+      hybridOnly: true,
+      route: [
+        'Urn: 3 red (R), 2 white (B); two balls drawn WITH replacement (the ball goes back). 3ème: no conditional notation (no p(A/B)); a second-level branch is «the probability of R if the first ball is R».',
+        'Four line cards: first (3/5, 2/5, bare), second (the same 3/5 and 2/5: the urn is unchanged; each value is drawn on two branches), paths (one line per issue: 3/5 × 3/5 = 9/25, 3/5 × 2/5 = 6/25, 2/5 × 3/5 = 6/25, 2/5 × 2/5 = 4/25), check (9/25 + 6/25 + 6/25 + 4/25 = 1).',
+        'Confusions: 3/2 (reds over whites, colours_ratio), 1/5 (one_ball_for_colour), 2/4 on the second draw (the ball kept out although it is put back, removal_assumed), branches added along a path (adds_along_path), RB + BR = 12/25 taken as one issue (one_of_each_for_path), 1/4 for every issue (issues_equally_likely).',
+        'Pictures: an Urn to draw two balls after the read tap, an OutcomeSpace of the 25 draws (RR marked) after the paths. Never first: an issue value.',
+      ],
+      notationAfter: null,
+      skills: [
+        'probability-tree',
+        'probability-by-counting',
+        'multiplication-principle',
+      ],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'Urn',
+          when: 'after the read tap: he draws two balls, the first goes back (explore).',
+        },
+        {
+          name: 'OutcomeSpace',
+          when: 'after the paths: the 25 draws with replacement, RR marked (explore).',
+        },
+      ],
+    },
+    pr2q1b: {
+      hybridOnly: true,
+      route: [
+        'G₁ = «the player wins» = the two balls have the same colour. Event (a pick): G₁ = {RR, BB}. Then an EventPicker of the 25 draws (same colour).',
+        "Paths (lines, bare accepted): p(RR) = 9/25, p(BB) = 4/25 read again on 1.a's tree. Add (a line): 9/25 + 4/25 = 13/25 (also 1 − 6/25 − 6/25).",
+        "Confusions: one issue only (one_path_only), 9/25 × 4/25 (multiplies_paths), 6/25 + 6/25 = 12/25 (the opposite event, complement_event_given), 2/4 (issues_equally_likely), 3/10 + 1/10 (2.b's answer, removal_assumed).",
+        'No label in front of a line (never «p(G1) =»). Never first: 13/25.',
+      ],
+      notationAfter: null,
+      skills: ['event-as-set', 'probability-tree'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'EventPicker',
+          when: 'after the event pick: he taps the same-colour draws among 25 (explore, 3 tries).',
+        },
+      ],
+    },
+    pr2q1c: {
+      hybridOnly: true,
+      route: [
+        'At least one white ball, with replacement. Opposite (a pick): no white ball = {RR}. Then a ComplementView (25 draws, E and its complement).',
+        'None (a line, bare accepted): p(RR) = 9/25. Result (a line): 1 − 9/25 = 16/25 (also 6/25 + 6/25 + 4/25, or 2/5 + 3/5 × 2/5).',
+        'Confusions: 9/25 given as the answer (forgot_one_minus), 12/25 (exactly one white), 1 − 4/25 (the opposite taken as «no red», colour_swapped), 2/5 (first_draw_only), 2/5 + 2/5 (BB counted twice, adds_whites), 1 − 3/10 (removal_assumed).',
+      ],
+      notationAfter: null,
+      skills: ['complement-event', 'au-moins-un', 'probability-tree'],
+      prerequisites: ['complement-event'],
+      components: [
+        {
+          name: 'ComplementView',
+          when: 'after the opposite pick: at least one white from no white, 25 draws (explore).',
+        },
+      ],
+    },
+    pr2q2a: {
+      hybridOnly: true,
+      route: [
+        'WITHOUT replacement: the first ball stays out. Cards (lines): first (3/5, 2/5), after_r (2 R and 2 B remain, so 2/4 and 2/4), after_b (3 R and 1 B remain, so 3/4 and 1/4), paths (3/5 × 2/4 = 3/10 twice, 2/5 × 3/4 = 3/10, 2/5 × 1/4 = 1/10), check (= 1).',
+        'Independent? (a pick after the branches, count_claim on HIS branches): no, R after R (2/4) is smaller than R after B (3/4). «Yes, the same urn» is replacement_assumed.',
+        'Confusions: the full urn again on the second draw (replacement_assumed: 3/5, 9/25 …), the colour not removed (3/4 after R, colour_not_removed), the total not reduced (1/5 after B, total_not_reduced), branches added along a path, the second branch alone.',
+        "RR, RB and BR are all 3/10: the board credits them in the tree's order. OutcomeSpace of the 20 ordered draws after the paths.",
+      ],
+      notationAfter: null,
+      skills: [
+        'probability-tree',
+        'conditional-probability',
+        'multiplication-principle',
+      ],
+      prerequisites: ['probability-tree'],
+      components: [
+        {
+          name: 'OutcomeSpace',
+          when: 'after the paths: the 20 draws without replacement, RR marked (explore).',
+        },
+      ],
+    },
+    pr2q2b: {
+      hybridOnly: true,
+      route: [
+        "G₂ without replacement: the same event {RR, BB} (a pick), read on 2.a's tree. Paths (lines, bare accepted): 3/10, 1/10. Add: 3/10 + 1/10 = 4/10 = 2/5.",
+        '2/5 is everywhere (the first branch B, p(G₂), p(G₃)): a bare 2/5 asks for the calculation; 1 − 3/5 and the first branch alone are traps, never a credit.',
+        "Confusions: 9/25 + 4/25 (1.b's tree, replacement_assumed), 3/10 + 3/10 (the opposite), 3/10 × 1/10 (multiplies_paths), 2/4 + 1/4 (branches of two nodes, adds_branches_for_total).",
+      ],
+      notationAfter: null,
+      skills: ['event-as-set', 'probability-tree'],
+      prerequisites: ['probability-tree'],
+      components: [],
+    },
+    pr2q2c: {
+      hybridOnly: true,
+      route: [
+        'The second ball is white, without replacement. Event (a pick): {RB, BB} (the SECOND letter is B). An OutcomeSpace of the 20 draws (second ball white) follows.',
+        'Add (a line): 3/10 + 1/10 = 2/5 (RB and BB may be written alone first, as steps). Compare (a pick, count_claim): equal to the first ball white, 2/5.',
+        "The right line is the same as 2.b's (RR = RB = 3/10): the event pick carries the reasoning. Confusions: 2/4 or 1/4 alone (a branch), 3/10 + 3/10 (exactly one white), 3/10 + 3/10 + 1/10 (at least one white).",
+      ],
+      notationAfter: null,
+      skills: ['event-as-set', 'probability-tree', 'total-probability'],
+      prerequisites: ['probability-tree'],
+      components: [
+        {
+          name: 'OutcomeSpace',
+          when: 'after the event pick: the 20 draws, the second ball white marked (explore).',
+        },
+      ],
+    },
+    pr2q3a: {
+      hybridOnly: true,
+      route: [
+        'Simultaneous draw: two balls together, no order. Kind (a pick): a group of 2 balls. Stages (a pick): in order there are 5 × 4 draws, each simultaneous draw counted twice. A CompareTwo (20 ordered beside 10 simultaneous) follows.',
+        'Product (a line, counting keys): C(5,2) = 10 or 5 × 4 ÷ 2 = 10.',
+        'Confusions: 5 × 4 = 20 (drop_division), 5² = 25 (repeats_allowed), 5 × 2 = 10 (n_times_k: a right value by a wrong road, a trap).',
+      ],
+      notationAfter: null,
+      skills: [
+        'simultaneous-draw',
+        'ordering-vs-choosing',
+        'combinations-count',
+      ],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'CompareTwo',
+          when: 'after the stages pick: the 20 ordered draws beside the 10 simultaneous ones.',
+        },
+      ],
+    },
+    pr2q3b: {
+      hybridOnly: true,
+      route: [
+        'p(G₃), simultaneous. Lines: total 10 (3.a again, bare), fav C(3,2) + C(2,2) = 3 + 1 = 4, ratio 4/10 = 2/5 (labels card(E), card(G₃), p(G₃)).',
+        'Then a pick (vs_g2): p(G₃) = p(G₂): drawing at once is drawing without replacement without looking at the order. A CompareTwo (8 of 20 beside 4 of 10) follows.',
+        'Confusions: 5 (balls, counts_balls_not_draws), 2 (ball_drawn_twice), 10/4 (swapped), 4/20 (ordered_instead_of_groups).',
+      ],
+      notationAfter: null,
+      skills: [
+        'probability-by-counting',
+        'equiprobability',
+        'combinations-count',
+      ],
+      prerequisites: ['combinations-count'],
+      components: [
+        {
+          name: 'CompareTwo',
+          when: 'after the comparison pick: the same-colour draws, 8 of 20 ordered beside 4 of 10.',
+        },
+      ],
+    },
+    pr2q4: {
+      hybridOnly: true,
+      route: [
+        "Which way is best for the player: no line at all (as Dénombrement Ex1's 4.c). A PredictReveal (guess, then the 25 draws) and a CompareTwo come first.",
+        'Values (a pick): p(G₁) = 13/25, p(G₂) = p(G₃) = 2/5. Compare (count_claim): with replacement (2/5 ≤ 13/25). Conclude (count_claim): more than one chance in two (1/2 ≤ 13/25).',
+        'No decimal is shown (0.52, 0.4): fractions only. The recipe ends the question (no similar question).',
+      ],
+      notationAfter: null,
+      skills: ['probability-by-counting', 'fractions-operations'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'PredictReveal',
+          when: 'after the read tap: he guesses the best way, then sees the 25 draws with the winning ones marked.',
+        },
+        {
+          name: 'CompareTwo',
+          when: 'right after: the winning draws among 25 (with replacement) beside those among 20 (without).',
+        },
+      ],
+    },
+    pr2q5a: {
+      hybridOnly: true,
+      route: [
+        'Three independent games, each won with p = p(G₃) = 2/5 (from 3.b). 3ème: no random variable, no binomial law; a three-level tree G/P (8 paths), the path GGG marked.',
+        'Independent (a pick): multiply along the path GGG. Win (a line, bare): 2/5. Branch (a line): 2/5 × 2/5 × 2/5 = 8/125 (products written out, no power key on fraction lines).',
+        'Confusions: 2/5 (one game, p_single_trial), 2/5 × 2/5 (a game forgotten), 2/5 + 2/5 + 2/5 (adds_instead_of_multiplies), 3/5 × 3/5 × 3/5 (swaps_success_failure).',
+      ],
+      notationAfter: null,
+      skills: ['probability-tree', 'multiplication-principle'],
+      prerequisites: ['probability-tree'],
+      components: [],
+    },
+    pr2q5b: {
+      hybridOnly: true,
+      route: [
+        'Win at least one game. Opposite (a pick): lose the three games, the path PPP. None (lines): 1 − 2/5 = 3/5 (a step), then 3/5 × 3/5 × 3/5 = 27/125. Result: 1 − 27/125 = 98/125.',
+        'Confusions: 27/125 given as the answer (forgot_one_minus), 3 × 2/5 × 3/5 × 3/5 (exactly one, exactly_instead_of_at_least), 1 − 8/125 (the opposite taken as «win all three», complement_of_all), 2/5 (one game, one_game_only).',
+      ],
+      notationAfter: null,
+      skills: ['complement-event', 'au-moins-un', 'probability-tree'],
+      prerequisites: ['complement-event'],
+      components: [],
+    },
+    pr2q5c: {
+      hybridOnly: true,
+      route: [
+        'Win exactly one game. Type (a pick): three paths GPP, PGP, PPG. Seq (a line): 2/5 × 3/5 × 3/5 = 18/125. Count (a line, bare): 3. Law: 3 × 18/125 = 54/125.',
+        'Confusions: 18/125 alone (one path, one_sequence_as_P_X_k), 2/5 × 3/5 (a game forgotten, game_forgotten), 1 for the count (k_for_count).',
+        'Never say «loi binomiale» or «variable aléatoire» (not in the 3ème programme).',
+      ],
+      notationAfter: null,
+      skills: [
+        'probability-tree',
+        'multiplication-principle',
+        'counting-principle',
+      ],
+      prerequisites: ['probability-tree'],
+      components: [],
+    },
+  },
 };

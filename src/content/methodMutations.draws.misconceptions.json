@@ -1,0 +1,557 @@
+[
+  {
+    "id": "mut.colours_ratio",
+    "skillId": "probability-by-counting",
+    "category": "math",
+    "description": "A first-draw branch read as the balls of one colour over the balls of the other colour, not over all the balls.",
+    "signature": "3/2 for 3 red balls and 2 white ones (3 ÷ 2 instead of 3 ÷ 5)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قسمت الكور متاع لون على الكور متاع اللون الآخر؟ التحت لازم يكون الكور الكل."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يقسم الكور متاع لون على الكور متاع اللون الآخر. الاحتمال: الكور متاع اللون على الكور الكل اللي في الصندوق."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.one_ball_for_colour",
+    "skillId": "probability-by-counting",
+    "category": "math",
+    "description": "A branch given as one ball over all the balls, as if the colour had a single ball.",
+    "signature": "1/5 for a red ball among 3 red and 2 white",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الفوق هو كورة وحدة؟ قدّاش من كورة عندها اللون هذا؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ياخذ كورة وحدة على الكور الكل، كأنّ اللون فيه كورة وحدة. الفوق هو عدد الكور الكل اللي عندها اللون هذا."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.removal_assumed",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "The ball is put back, but the second draw is computed as if it had been kept out (the urn after one ball, or 2b's answer).",
+    "signature": "2/4, 3/4, 1/4 for the second draw with replacement; 3/5 × 2/4 = 3/10 for p(RR)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الكورة رجعت للصندوق ولا لا؟ شوف النص قبل ما تنقص كورة."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينقص كورة من الصندوق، أمّا الكورة رجعت قبل التيراج الثاني: الصندوق هو هو، والفروع كيف التيراج الأوّل."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.replacement_assumed",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "The ball is kept out, but the second draw is read on the full urn again (as with replacement).",
+    "signature": "3/5 for R after R without replacement; 3/5 × 3/5 = 9/25 for p(RR)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الكورة الأولى رجعت للصندوق؟ شوف قدّاش من كورة بقات قبل التيراج الثاني."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يقرا التيراج الثاني على الصندوق كامل، أمّا الكورة الأولى ما رجعتش: عاود عدّ الكور اللي بقاو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.colour_not_removed",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "Without replacement, the total goes down by one but the colour of the ball taken out keeps its count.",
+    "signature": "3/4 for R after R (3 reds over 4 balls instead of 2 over 4)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الكورة اللي خرجت، من أنا لون؟ اللون هذا ما نقصش؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينقص الكور الكل بواحدة، أمّا اللون متاع الكورة اللي خرجت ما نقصش. الكورة اللي خرجت تنقص من اللون متاعها زادة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.total_not_reduced",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "Without replacement, the colour taken out goes down by one but the total of the urn is not reduced.",
+    "signature": "1/5 for B after B (1 white over 5 balls instead of 1 over 4)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بعد ما خرجت كورة، الكور الكل قدّاش ولّاو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينقص اللون، أمّا التحت بقى الكور الكل متاع الأوّل. الكورة اللي خرجت تنقص من الكور الكل زادة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.one_of_each_for_path",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "The two issues with one ball of each colour (RB and BR) are taken as one issue.",
+    "signature": "6/25 + 6/25 = 12/25 written for p(RB)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حمراء ومبعد بيضاء، وبيضاء ومبعد حمراء: هوما طريق واحد؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد الطريقين اللي فيهم كورة من كل لون. كل طريق هي "
+        },
+        {
+          "fr": "issue"
+        },
+        {
+          "ar": " وحدها: احتمالها هو ضرب الفرعين متاعها."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.issues_equally_likely",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "The issues of the tree are taken as equally likely: one issue over four, or the winning issues over four.",
+    "signature": "1/4 for p(RR); 2/4 for p(G); 3/4 for at least one white",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " عندهم الكل نفس الحظ؟ شوف الفروع اللي عليهم."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " كأنّهم الكل بنفس الحظ. الفروع موش كيف كيف: احتمال كل "
+        },
+        {
+          "fr": "issue"
+        },
+        {
+          "ar": " هو ضرب الفروع متاعها."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.one_path_only",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "The event holds two issues of the tree, but only one of them is counted.",
+    "signature": "9/25 (p(RR) alone) for two balls of the same colour",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحدث فيه "
+        },
+        {
+          "fr": "issue"
+        },
+        {
+          "ar": " وحدة برك؟ شوف الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " اللي يحقّقوه."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ياخذ "
+        },
+        {
+          "fr": "issue"
+        },
+        {
+          "ar": " وحدة من الحدث. الحدث فيه برشا "
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": ": نزيدو الاحتمالات متاعهم الكل."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.complement_event_given",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "The probability of the opposite event (two different colours) is given as the answer.",
+    "signature": "6/25 + 6/25 = 12/25 for two balls of the same colour",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " هاذم يحقّقو الحدث، ولا العكس متاعو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " متاع العكس. الحدث هو الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " الأخرين، ولا واحد ناقص العدد هذا."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.first_draw_only",
+    "skillId": "au-moins-un",
+    "category": "math",
+    "description": "«At least one» read on the first draw only: the probability of the colour at the first draw.",
+    "signature": "2/5 for at least one white ball in two draws",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب التيراج الأوّل برك؟ السؤال على الزوز تيراجات."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ياخذ الفرع متاع التيراج الأوّل برك. الحدث يتحقّق زادة كي اللون يجي في التيراج الثاني."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.adds_whites",
+    "skillId": "au-moins-un",
+    "category": "math",
+    "description": "The probability of the colour at the first draw and at the second draw are added: the issue with that colour twice is counted twice.",
+    "signature": "2/5 + 2/5 = 4/5 for at least one white ball",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زدت الفرع متاع التيراج الأوّل والفرع متاع الثاني؟ الطريق اللي فيه اللون في الزوز، قدّاش من مرّة حسبتو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد احتمال اللون في التيراج الأوّل واحتمالو في الثاني: الطريق اللي فيه اللون في الزوز يتحسب مرّتين. خوذ العكس، ولا زيد الطرقات وحدة بوحدة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.exactly_one_white",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "«The second ball is white» read as «exactly one white ball»: the issues RB and BR.",
+    "signature": "3/10 + 3/10 = 3/5 for the second ball white",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " هاذم، الكورة الثانية فيهم الكل من اللون المطلوب؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " اللي فيهم كورة وحدة من اللون بالضبط. السؤال على الكورة الثانية برك: الحرف الثاني هو اللي يهمّ."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.at_least_for_second",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "«The second ball is white» read as «at least one white ball»: RB, BR and BB.",
+    "signature": "3/10 + 3/10 + 1/10 = 7/10 for the second ball white",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " هاذم، الكورة الثانية من اللون المطلوب الكل؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " اللي فيهم اللون على الأقل مرّة. السؤال على الكورة الثانية برك: نحّي الـ"
+        },
+        {
+          "fr": "issue"
+        },
+        {
+          "ar": " اللي اللون فيها في الكورة الأولى برك."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.game_forgotten",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "One game is missing on the branch: n − 1 factors instead of n.",
+    "signature": "2/5 × 2/5 = 4/25 for winning three games; 3 × 2/5 × 3/5 = 18/25 for exactly one",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قدّاش من مرّة في الطريق؟ وقدّاش من فرع ضربت؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ناقص فرع: الطريق فيه فرع لكل مرّة. اضرب فرع لكل مرّة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.complement_of_all",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "The opposite of «at least one game won» taken as «all the games won».",
+    "signature": "1 − 8/125 = 117/125 for at least one game won out of three",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العكس متاع «مرّة على الأقل» هو «كل مرّة»؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينقص من واحد احتمال الربح كل مرّة. العكس متاع «مرّة على الأقل» هو «حتى مرّة»: الطريق اللي ما فيه حتى ربح."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.one_game_only",
+    "skillId": "au-moins-un",
+    "category": "math",
+    "description": "«At least one game won» given as the probability of winning one game.",
+    "signature": "2/5 (or 1 − 3/5) for at least one game won out of three",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب مرّة وحدة برك؟ السؤال على المرّات الكل."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ياخذ احتمال مرّة وحدة. السؤال على المرّات الكل: نحسبو بالعكس على الشجرة متاع المرّات."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-draws-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

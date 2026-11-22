@@ -1,0 +1,737 @@
+[
+  {
+    "id": "mut.adds_along_path",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "The two branches of one path are added instead of multiplied.",
+    "signature": "2/3 + 1/4 for p(A ∩ F); 1/3 + 1/4 for p(not A ∩ not F)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زدت الفرعين اللي على الطريق؟ على الطريق التيراجات يجيو ورا بعضهم."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد الفرعين متاع نفس الطريق. على الطريق نضربو الفروع، ما نزيدوش."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.branch_for_path",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "The second branch alone is given for the whole path.",
+    "signature": "1/4 for p(A ∩ F)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا فرع وحدو؟ الـ"
+        },
+        {
+          "fr": "issue"
+        },
+        {
+          "ar": " طريق كامل من البداية."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ياخذ الفرع الثاني وحدو. احتمال الـ"
+        },
+        {
+          "fr": "issue"
+        },
+        {
+          "ar": " يبدا من التيراج الأوّل: نضربو الفرعين."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.first_branch_for_path",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "The first branch alone is given for the whole path.",
+    "signature": "2/3 for p(A ∩ F); 1/3 for p(not A ∩ not F)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا الفرع متاع التيراج الأوّل برك؟ الطريق فيه فرع آخر."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ياخذ الفرع الأوّل وحدو. الطريق يكمّل بالتيراج الثاني: اضرب في الفرع اللي بعدو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.adds_branches_for_total",
+    "skillId": "total-probability",
+    "category": "math",
+    "description": "Second-level branches of two different nodes are added to get the total of an event.",
+    "signature": "3/4 + 1/4 for p(not F); p(F | A) + p(F | not A) for p(F)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زدت فرعين من بلايص مختلفين في الشجرة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد فرعين خارجين من بلايص مختلفين. نزيدو احتمالات "
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " كاملين، موش فروع."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.complement_of_first_branch",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "The complement of a first-level branch is taken for a quantity of another node.",
+    "signature": "1 − 2/3 for p(not F | A) or p(not F); 1 − 1/3 for p(not F | not A)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نقصت من واحد الفرع متاع التيراج الأوّل؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ينقص من واحد فرع متاع التيراج الأوّل: العدد يطابق بالصدفة. الحدث هنا فيه "
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " كاملين، احسبهم على الشجرة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.coincidence",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "One operation on numbers he can see lands on the right value by chance, on no road of the tree.",
+    "signature": "5/12 + 1/3 for p(F | not A); 1/3 + 1/4 for p(not F); 1/4 − 1/6 for p(not A ∩ not F)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد يطابق، أمّا منين جاو الأعداد اللي في حسابك؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العدد يطابق النتيجة بالصدفة: الحساب هذا ما يمشيش على طريق في الشجرة. كل عدد في سطرك يلزم يكون فرع ولا "
+        },
+        {
+          "fr": "issue"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sums_a_column",
+    "skillId": "probability-tree",
+    "category": "math",
+    "description": "Believes the four second-level branches add up to 1 together (a pick only, never matched on a line).",
+    "signature": "p(F | A) + p(not F | A) + p(F | not A) + p(not F | not A) = 1",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زدت الفروع متاع التيراج الثاني الكل؟ كل بلاصة في الشجرة تتحسب وحدها."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد الفروع متاع التيراج الثاني الأربعة. اللي يعطي واحد هو مجموع الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": "، ولا الفروع اللي خارجين من نفس البلاصة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.multiplies_paths",
+    "skillId": "total-probability",
+    "category": "math",
+    "description": "Multiplies the two paths that lead to an event to get its total (a pick only, never matched on a line).",
+    "signature": "p(F) = p(A ∩ F) × p(not A ∩ F)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ضربت احتمالات زوز "
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": "؟ الحدث يجي من هذي ولا من هذي."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يضرب احتمالات الـ"
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": ". نضربو على نفس الطريق برك. "
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " مختلفين ما يتلاقاوش: نزيدو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.forgot_one_minus",
+    "skillId": "probability-by-counting",
+    "category": "math",
+    "description": "The probability of the opposite event is given.",
+    "signature": "1/6 for 'at least one'",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد هذا هو احتمال العكس؟ السؤال على الحدث."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعطي احتمال العكس. الحدث المطلوب: واحد ناقص العدد هذا."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.exactly_instead_of_at_least",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "The count of 'exactly one' is given for 'at least one'.",
+    "signature": "60 for 'at least one'",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب مرّة وحدة بالضبط؟ «على الأقل» أوسع."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب الحالات اللي فيها مرّة وحدة بالضبط. «على الأقل» تضمّ زادة الحالات اللي فيها أكثر."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.colour_swapped",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "The draws are counted from the other colour.",
+    "signature": "4*3*2/(3*2*1) for 'no red'",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب العكس متاع حدث بلون آخر؟ شوف أنا لون يطلب السؤال."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ياخذ العكس متاع «حتى حمراء» عوض «حتى بيضاء». العكس متاع «على الأقل بيضاء» هو الطريق اللي ما فيه حتى بيضاء."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.all_instead_of_at_least",
+    "skillId": "au-moins-un",
+    "category": "math",
+    "description": "The draws made only of that group are counted for « au moins un ».",
+    "signature": "A(4,3) for 720-120",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب الطريق اللي الكورتين فيه بيض برك؟ السؤال أوسع."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب الطريق اللي فيه زوز بيض. «على الأقل وحدة» تضمّ زادة الطرقات اللي فيهم بيضاء وحدة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.repeats_allowed",
+    "skillId": "counting-principle",
+    "category": "math",
+    "description": "Each stage keeps all the members: one member could take two roles (10^3 bureaux instead of 10 × 9 × 8).",
+    "signature": "10^3 for A(10,3)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يخلّي نفس الكورة تخرج زوز مرّات؟ في نفس الوقت، الكورة تخرج مرّة."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ كأنّ الكورة ترجع للصندوق. في نفس الوقت الزوز كور مختلفين: نعدّو بالترتيب بلا ما ترجع، ومبعد نقسمو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.merges_identical_balls",
+    "skillId": "counting-pairs",
+    "category": "math",
+    "description": "The two balls carrying the same number are counted as one ball, so the total is counted on fewer balls.",
+    "signature": "C(4,2) = 6 for the draws of two balls among −1, 0, 0, 1, 2",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حسبت الكور اللي عندهم نفس اللون كورة وحدة؟ الصندوق فيه قدّاش من كورة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الكور اللي عندهم نفس اللون كور مختلفين: عاود العدّ على الكور الكل."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ball_drawn_twice",
+    "skillId": "simultaneous-draw",
+    "category": "math",
+    "description": "Each number is paired with itself, as if one ball could be drawn twice.",
+    "signature": "4 draws with the same number (one per number on the balls)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الكورة الوحدة تنجّم تطلع مرّتين في نفس التيراج؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في نفس الوقت، الكورة ما تخرجش مرّتين: زوز كور من نفس اللون يلزمهم زوز كور مختلفين من اللون هذا."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.p_single_trial",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Question 3 slip p_single_trial.",
+    "signature": "p_single_trial",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد هذا هو احتمال مرّة وحدة؟ السؤال على طريق فيه المرّات الكل."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعطي احتمال مرّة وحدة. السؤال على طريق كامل فيه المرّات الكل: نضربو الفروع."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.adds_instead_of_multiplies",
+    "skillId": "multiplication-principle",
+    "category": "math",
+    "description": "Question 3 slip adds_instead_of_multiplies.",
+    "signature": "adds_instead_of_multiplies",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زدت الاحتمالات؟ المرّات "
+        },
+        {
+          "fr": "indépendantes"
+        },
+        {
+          "ar": ": كيفاش نحسبو على الطريق؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يزيد الاحتمالات. على طريق في الشجرة نضربو الفروع."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.forgets_successes",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Question 3 slip forgets_successes.",
+    "signature": "forgets_successes",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نسيت فرع ربح في الطريق؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ناقص الفروع متاع الربح. الطريق فيه فرع لكل مرّة، ربح ولا خسارة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.forgets_failures",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Question 3 slip forgets_failures.",
+    "signature": "forgets_failures",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نسيت الفروع متاع الخسارة في الطريق؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ناقص الفروع متاع الخسارة: كل مرّة تدخل في احتمال الطريق، حتى المرّات اللي يخسر فيهم."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.one_sequence_as_P_X_k",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Question 3 slip one_sequence_as_P_X_k.",
+    "signature": "one_sequence_as_P_X_k",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا احتمال طريق واحد؟ شوف قدّاش من طريق فيه ربح واحد."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعطي احتمال طريق واحد. فما برشا طرقات فيهم ربح واحد: نضربو في عددهم."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.swaps_success_failure",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "The probability of success and of failure exchanged.",
+    "signature": "n·(3/10)·(7/10)^(n−1); n·3/10 for E(Y)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا احتمال الربح ولا الخسارة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا بدّل الربح بالخسارة: شوف شنوّة يطلب السؤال، الربح ولا الخسارة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.k_for_count",
+    "skillId": "combinations-count",
+    "category": "math",
+    "description": "Question 3 slip k_for_count.",
+    "signature": "k_for_count",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد هذا يعدّ الطرقات؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العدد هذا يعدّ مرّات الربح، موش الطرقات."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.count_given_as_probability",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Question 3 slip count_given_as_probability.",
+    "signature": "count_given_as_probability",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد هذا احتمال؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العدد هذا هو عدد طرقات، موش احتمال: اضربو في احتمال الطريق."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.x_given_as_probability",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Question 3 slip x_given_as_probability.",
+    "signature": "x_given_as_probability",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "القيمة هاذي احتمال؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "القيمة هاذي هي عدد مرّات الربح، موش احتمالها."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.law_forgets_failures",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Question 3 slip law_forgets_failures.",
+    "signature": "law_forgets_failures",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نسيت الفروع متاع الخسارة في الطريق؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السطر هذا ناقص الخسارات: الطريق فيه فرع لكل مرّة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

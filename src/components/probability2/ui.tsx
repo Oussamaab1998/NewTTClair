@@ -18,7 +18,7 @@ export function BallDot({ item, size = 'dot' }: { item: Item; size?: DotSize }) 
       style={[
         styles.dot,
         { width: d, height: d, borderRadius: theme.radius.pill },
-        tone && { backgroundColor: tone.fill, borderColor: tone.fill },
+        tone && { backgroundColor: tone.fill, borderColor: tone.edge },
       ]}
     >
       <Text

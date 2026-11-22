@@ -16,6 +16,7 @@ import {
 } from '../../engine/probability';
 import { RichView } from '../../lesson/feed/RichView';
 import { useEmit, type ViewProps } from '../host';
+import { makeExplored } from '../probability2/finding';
 import {
   ballLabels,
   formatInt,
@@ -42,18 +43,21 @@ const SnapshotSchema = z.object({
   focus: z.string().nullable(),
   legend: z.number().nullable(),
   expanded: z.boolean(),
+  explored: z.boolean().optional(),
 });
 type Snapshot = z.infer<typeof SnapshotSchema>;
 
 /**
  * Every outcome as a chip, optionally with its value and colored by value or
  * by event (teaches listing systematically and C(n, k)). Tapping a chip shows
- * how its value is obtained; tapping a legend value highlights its draws.
+ * how its value is obtained; tapping a legend value highlights its draws. On
+ * the board (`explore`), the first such tap emits `explored`: the gate.
  */
 export function OutcomeSpace(p: ViewProps<OutcomeSpaceProps>) {
   const { t } = useTranslation();
   const { draw, valueFn, colorBy, event, layout, showCount, highlight } =
     p.props;
+  const { explore } = p.props;
   const { balls, k, markDuplicates } = p.props;
   const outcomes = useMemo(
     () => outcomesOf({ balls, draw, k }),
@@ -82,13 +86,29 @@ export function OutcomeSpace(p: ViewProps<OutcomeSpaceProps>) {
   const [legend, setLegend] = useState<number | null>(initial.legend);
   const [expanded, setExpanded] = useState(initial.expanded);
   const focusRef = useRef(focus);
+  const explored = useRef(initial.explored === true);
   const emit = useEmit('OutcomeSpace', p);
   const live = p.mode === 'interactive';
 
   useImperativeHandle(
     p.ref,
-    () => ({ getStateSnapshot: () => ({ focus, legend, expanded }) }),
-    [focus, legend, expanded],
+    () => ({
+      getStateSnapshot: () =>
+        explore
+          ? { focus, legend, expanded, explored: explored.current }
+          : { focus, legend, expanded },
+    }),
+    [focus, legend, expanded, explore],
+  );
+  // The board's gate: his first look at a draw or at a value.
+  const looked = useCallback(
+    (why: string) => {
+      if (explore && !explored.current) {
+        explored.current = true;
+        emit('explored', makeExplored(why, 'done'));
+      }
+    },
+    [emit, explore],
   );
 
   const onChip = useCallback(
@@ -104,8 +124,9 @@ export function OutcomeSpace(p: ViewProps<OutcomeSpaceProps>) {
           inEvent: satisfies(event, o, valueFn ? { valueFn } : {}),
         }),
       });
+      looked('outcome_tapped');
     },
-    [emit, event, outcomes, valueFn],
+    [emit, event, outcomes, valueFn, looked],
   );
 
   const shown =
@@ -187,6 +208,7 @@ export function OutcomeSpace(p: ViewProps<OutcomeSpaceProps>) {
                   const on = legend !== v;
                   setLegend(on ? v : null);
                   emit('legend_toggled', { value: v, on });
+                  looked('legend_tapped');
                 }}
                 accessibilityRole="button"
                 accessibilityState={{ selected: legend === v }}

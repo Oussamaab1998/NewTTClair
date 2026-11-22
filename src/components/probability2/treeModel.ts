@@ -15,18 +15,46 @@ import { makeFinding, type FindingPayload } from './finding';
 import {
   ProbabilityTreePropsSchema,
   engineTree,
+  treeDepth,
   type ProbabilityTreeProps,
+  type TreeEdgeProps,
   type TreeLeafProps,
 } from './schemas';
 import { countForm, parseTreeLabel, valueForm, valueParts } from './treeText';
 
-/** Every branch in reading order: a branch, then the branches leaving its end. */
+const flat = (edges: readonly TreeEdgeProps[]): TreeLeafProps[] =>
+  edges.flatMap(e => [e, ...(e.children ? flat(e.children) : [])]);
+const ends = (edges: readonly TreeEdgeProps[]): string[] =>
+  edges.flatMap(e => (e.children ? ends(e.children) : [e.id]));
+
+/** Every branch in reading order: a branch, then the branches leaving its end (every level). */
 export const allEdges = (p: ProbabilityTreeProps): TreeLeafProps[] =>
-  p.branches.flatMap(b => [b, ...(b.children ?? [])]);
+  flat(p.branches);
 
 /** The ends of the paths, top to bottom. */
-export const leafIds = (p: ProbabilityTreeProps): string[] =>
-  p.branches.flatMap(b => (b.children ? b.children.map(c => c.id) : [b.id]));
+export const leafIds = (p: ProbabilityTreeProps): string[] => ends(p.branches);
+
+/**
+ * The name of a path: the labels along it (G, G, P read «GGP»; words are
+ * kept apart by a space). Null when a label is not a plain letter or word
+ * (a bar over it, or anything drawn as written), or the path does not exist.
+ */
+export function pathName(p: ProbabilityTreeProps, leaf: string): string | null {
+  const path = pathOf(p, leaf);
+  if (!path || path.length === 0) {
+    return null;
+  }
+  const labels = path.map(e => parseTreeLabel(e.latex));
+  if (labels.some(l => l.overline || !l.italic)) {
+    return null;
+  }
+  const texts = labels.map(l => l.text);
+  return texts.join(texts.every(t => t.length === 1) ? '' : ' ');
+}
+
+/** Does the tree write the name of every path at its end (absent: a tree of three levels does)? */
+export const showsPathNames = (p: ProbabilityTreeProps): boolean =>
+  p.pathNames ?? treeDepth(p.branches) > 2;
 
 /** The branches from the root to the end of `id` (the engine walks the tree), or null. */
 export function pathOf(
@@ -116,11 +144,14 @@ export function describeTree(p: ProbabilityTreeProps, t: TFunction): string {
     const text = form.kind === 'frac' ? `${form.num}/${form.den}` : form.text;
     return e.show === 'found' ? t('pv2.tree.found', { value: text }) : text;
   };
-  const sentence = (e: TreeLeafProps, parent: TreeLeafProps | null): string =>
-    [
-      parent
+  const names = showsPathNames(p);
+  // After a branch of the first level: its label; deeper: the labels of the way there.
+  const sentence = (e: TreeEdgeProps, before: readonly TreeEdgeProps[]): string => {
+    const name = names && !e.children ? pathName(p, e.id) : null;
+    return [
+      before.length > 0
         ? t('pv2.tree.branchAfter', {
-            parent: spokenLabel(parent.latex, t),
+            parent: before.map(x => spokenLabel(x.latex, t)).join(', '),
             label: spokenLabel(e.latex, t),
             value: value(e),
           })
@@ -128,18 +159,25 @@ export function describeTree(p: ProbabilityTreeProps, t: TFunction): string {
             label: spokenLabel(e.latex, t),
             value: value(e),
           }),
+      ...(name === null ? [] : [t('pv2.tree.pathName', { name })]),
       ...(p.mark.includes(e.id) ? [t('pv2.tree.marked')] : []),
       ...(p.ask === e.id ? [t('pv2.tree.asked')] : []),
     ].join(' ');
+  };
+  const walk = (
+    edges: readonly TreeEdgeProps[],
+    before: readonly TreeEdgeProps[],
+  ): string[] =>
+    edges.flatMap(e => [
+      sentence(e, before),
+      ...(e.children ? walk(e.children, [...before, e]) : []),
+    ]);
   return [
     t('pv2.tree.title'),
     ...(p.rootCount === undefined
       ? []
       : [t('pv2.tree.root', { count: String(p.rootCount) })]),
-    ...p.branches.flatMap(b => [
-      sentence(b, null),
-      ...(b.children ?? []).map(c => sentence(c, b)),
-    ]),
+    ...walk(p.branches, []),
   ].join(' ');
 }
 

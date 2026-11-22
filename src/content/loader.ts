@@ -938,6 +938,106 @@ function checkLawCharts(spec: ComponentSpec, where: string, errors: string[]) {
   }
 }
 
+/** A tree's branches, every level: their ids and the method-graph nodes they name. */
+function treeEdges(
+  props: unknown,
+): { id: string; node?: string | undefined }[] | null {
+  type E = { id: string; node?: string; children?: E[] };
+  const branches = (props as { branches?: E[] } | null)?.branches;
+  const walk = (es: readonly E[]): E[] =>
+    es.flatMap(e => [e, ...(e.children ? walk(e.children) : [])]);
+  return Array.isArray(branches) ? walk(branches) : null;
+}
+
+/**
+ * A question's own figure (src/hybrid/figure.ts): it renders on the
+ * question's experiment; `sameAs` names another question with a figure of
+ * its own; marks are keyed by the question's plan cards and name branches of
+ * the tree; a branch's node is a node of the method graph of a question that
+ * draws this figure (else its "?" would never fill).
+ */
+function checkPartFigures(
+  ex: Exercise,
+  answers: ReadonlyMap<string, ResolvedAnswer>,
+  errors: string[],
+) {
+  const own = (id: string) => {
+    const f = ex.parts.find(p => p.id === id)?.figure;
+    return f && 'spec' in f ? f : undefined;
+  };
+  const nodesOf = (qid: string): string[] =>
+    [...answers.entries()].flatMap(([key, a]) =>
+      key.startsWith(`${qid}/`) &&
+      a.kind === 'method' &&
+      (a.frame === 'lines' || a.frame === 'cards')
+        ? a.graph.nodes.map(n => n.id)
+        : [],
+    );
+  for (const q of ex.parts) {
+    const f = q.figure;
+    if (!f) {
+      continue;
+    }
+    const where = `${q.id}: figure`;
+    const ownerId = 'sameAs' in f ? f.sameAs : q.id;
+    const owner = own(ownerId);
+    if ('sameAs' in f && (f.sameAs === q.id || !owner)) {
+      errors.push(
+        `${where}: sameAs ${f.sameAs} must name another question with a figure of its own`,
+      );
+      continue;
+    }
+    if (!owner) {
+      continue;
+    }
+    const r = resolveSpec(owner.spec, partContext(ex, q).experiment);
+    if (!r.ok) {
+      if (ownerId === q.id) {
+        errors.push(`${where}: ${owner.spec.component} ${r.reason} (${r.detail})`);
+      }
+      continue;
+    }
+    const edges = treeEdges(r.props);
+    const ids = new Set((edges ?? []).map(e => e.id));
+    const keys = new Set(
+      q.groups.flatMap(g =>
+        g.steps.flatMap(s =>
+          s.kind === 'mframe' && s.frame.type === 'plan'
+            ? s.frame.cards.map(c => c.key)
+            : [],
+        ),
+      ),
+    );
+    for (const [key, marked] of Object.entries(f.marks)) {
+      if (!keys.has(key)) {
+        errors.push(`${where}: marks.${key} is not a plan card of ${q.id}`);
+      }
+      for (const id of marked) {
+        if (edges && !ids.has(id)) {
+          errors.push(`${where}: marks.${key} names no branch ${id}`);
+        }
+      }
+    }
+    if (ownerId === q.id && edges) {
+      const family = ex.parts.filter(
+        p =>
+          p.id === q.id ||
+          (p.figure !== undefined &&
+            'sameAs' in p.figure &&
+            p.figure.sameAs === q.id),
+      );
+      const nodes = new Set(family.flatMap(p => nodesOf(p.id)));
+      for (const e of edges) {
+        if (e.node !== undefined && !nodes.has(e.node)) {
+          errors.push(
+            `${where}: branch ${e.id} names node ${e.node}, a node of no question that draws this figure`,
+          );
+        }
+      }
+    }
+  }
+}
+
 /** Every component spec must render: registered name, props valid for this exercise. */
 function checkComponents(
   ex: Exercise,
@@ -1362,6 +1462,7 @@ export function loadExercise(
   resolveProcedures(exercise, ctx, answers, errors);
   checkFreshVariants(exercise, answers, errors);
   checkComponents(exercise, ctx, misconceptionIds, errors);
+  checkPartFigures(exercise, answers, errors);
 
   // 4. Every formula renders natively, and nothing is left unresolved.
   forEachString(exercise, (s, key) => {

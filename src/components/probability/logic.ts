@@ -46,8 +46,12 @@ export function formatFraction([num, den]: Fraction): string {
   return den === 1 ? n : `${n}/${den}`;
 }
 
-/** The letter of a coloured ball, as on the French exam paper (rouge, noire). */
-export const BALL_LETTER: Record<BallColor, string> = { red: 'R', black: 'N' };
+/** The letter of a coloured ball, as on the French exam paper (rouge, noire, blanche). */
+export const BALL_LETTER: Record<BallColor, string> = {
+  red: 'R',
+  black: 'N',
+  white: 'B',
+};
 
 /** 12 -> "₁₂" (subscript digits). */
 const subscript = (n: number): string =>
@@ -72,7 +76,7 @@ export function colorIndexes(balls: readonly Ball[]): Map<string, number> {
 /**
  * Ball id -> label. With `markDuplicates`, the second ball carrying a value
  * gets a prime (0, 0′), the third two primes, so equal values stay distinguishable.
- * A coloured ball shows its letter instead, numbered within its colour (R₁, N₂).
+ * A coloured ball shows its letter instead, numbered within its colour (R₁, N₂, B₁).
  * A named ball (a small case's a b c d, R1 N1) shows its name.
  */
 export function ballLabels(

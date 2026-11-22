@@ -516,6 +516,24 @@ export const FigureSchema = z.strictObject({
 });
 export type Figure = z.infer<typeof FigureSchema>;
 
+/**
+ * A question's own figure (the tree he builds in 1.a: drawn on its step
+ * card and in «اللي لقيناه» instead of the exercise's), or the figure of
+ * another question it shares (`sameAs`: 1.b and 1.c draw 1.a's tree, with
+ * marks of their own, keyed by their own plan cards). The questions sharing
+ * a figure fill one picture: a branch's `node` names one value across them
+ * (his credited node in the question he is on, else the value an earlier
+ * question of the same figure carried).
+ */
+export const PartFigureSchema = z.union([
+  FigureSchema,
+  z.strictObject({
+    sameAs: Id,
+    marks: FigureSchema.shape.marks,
+  }),
+]);
+export type PartFigure = z.infer<typeof PartFigureSchema>;
+
 /** One of the two similar questions without help (addendum E, 25). */
 export const SimilarSlotSchema = z.strictObject({
   id: Id,
@@ -863,6 +881,8 @@ export const QuestionSchema = z.strictObject({
    * components) uses it instead of the exercise's `experiment`.
    */
   experiment: Id.optional(),
+  /** The question's own figure, or another question's it shares (PartFigureSchema). */
+  figure: PartFigureSchema.optional(),
   groups: z.array(StepGroupSchema).min(1),
   probe: z
     .strictObject({ prompt: RichSchema, answer: AnswerSpecSchema })

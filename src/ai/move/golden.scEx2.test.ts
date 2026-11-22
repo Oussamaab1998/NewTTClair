@@ -33,16 +33,22 @@ describe('bac2022c-sc-ex2: the AI bytes do not move', () => {
     expect(sha(JSON.stringify(moveTools(false)))).toBe('440f45342b57f273');
   });
 
+  // 2026-11-22 (3s-se-probabilites-ex2): the component catalogue the packs
+  // print gained the ball colour "white" (Urn, GroupBoxes, ChoiceProduct) and
+  // question 2's event props the event `at_position`. Nothing else moved:
+  // without those two additions the old hashes come back exactly.
   it.each([
-    ['1', '89c6e3b52546ec80'],
-    ['2', '64488654bae1f721'],
+    ['1', 'a2ac277df4e5d182'],
+    ['2', 'f6b36d161e8cb67a'],
     ['3a', '358d14a6e2107f04'],
     ['3b', '3b113525d1cf4cae'],
   ])('the pack of question %s', (q, hash) => {
     expect(sha(packText(q))).toBe(hash);
   });
 
+  // 2026-11-22: the same two additions (white balls, `at_position`) in the
+  // catalogue the core prompt prints.
   it("the old tutor's core prompt", () => {
-    expect(sha(buildCorePrompt())).toBe('85d5c4ed03993513');
+    expect(sha(buildCorePrompt())).toBe('74eed5b31db456a8');
   });
 });

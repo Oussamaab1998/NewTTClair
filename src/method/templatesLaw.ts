@@ -119,8 +119,34 @@ function multiplicities(values: readonly number[]): Map<number, number> {
   return m;
 }
 
+/**
+ * The names of the event and of the universe on the notes (« p(G_3) »,
+ * « card(E) »): `event` and `universe` of `num_same`, A and Ω by default.
+ */
+const LABEL_NAME = /^(\\Omega|\\overline\{[A-Z]\}|[A-Z])(_\{?\d{1,2}\}?)?$/;
+function labelName(
+  args: Args,
+  key: 'event' | 'universe',
+  fallback: string,
+): string {
+  const v = args[key];
+  if (v === undefined) {
+    return fallback;
+  }
+  if (typeof v !== 'string' || !LABEL_NAME.test(v)) {
+    throw new EngineError(
+      `${key} is a name in LaTeX (G_3, E, \\Omega, \\overline{A})`,
+    );
+  }
+  return v;
+}
+
 /** The three nodes of the total card: ordered draws, orderings of one draw, all draws. */
-function totalNodes(d: Data, bareTotal: boolean): GraphNode[] {
+function totalNodes(
+  d: Data,
+  bareTotal: boolean,
+  universe = '\\Omega',
+): GraphNode[] {
   const ord = fallingValue(d.n, d.k);
   const perDraw = fallingValue(d.k, d.k);
   return [
@@ -160,7 +186,7 @@ function totalNodes(d: Data, bareTotal: boolean): GraphNode[] {
       shape: { kind: 'choose', n: d.n, k: d.k },
       main: true,
       ...(!bareTotal && { proof: true }),
-      label: '\\text{card}(\\Omega)',
+      label: `\\text{card}(${universe})`,
     },
   ];
 }
@@ -247,8 +273,13 @@ function buildSame(args: Args): Graph {
   const result = frac(fav, d.total);
   const ballsSharing = groups.reduce((a, [, m]) => a + m, 0);
   const distinct = multiplicities(d.values).size;
+  const event = labelName(args, 'event', 'A');
   const nodes: GraphNode[] = [
-    ...totalNodes(d, args.reuseTotal === true),
+    ...totalNodes(
+      d,
+      args.reuseTotal === true,
+      labelName(args, 'universe', '\\Omega'),
+    ),
     {
       id: 'fav',
       planCard: 'fav',
@@ -261,7 +292,7 @@ function buildSame(args: Args): Graph {
       inputs: [],
       shape: { kind: 'product', of: [] },
       main: true,
-      label: '\\text{card}(A)',
+      label: `\\text{card}(${event})`,
     },
     {
       id: 'result',
@@ -275,7 +306,7 @@ function buildSame(args: Args): Graph {
       shape: { kind: 'ratio', num: 'fav', den: 'total' },
       main: true,
       reduced: true,
-      label: 'p(A)',
+      label: `p(${event})`,
     },
   ];
   const roads: RawMutation[] = [

@@ -250,8 +250,72 @@ export const COUNT_NODE_MEANING: Readonly<Record<string, string>> = {
     'the parts with at least the asked number of elements (all minus the fewer)',
 };
 
+/**
+ * A tree of two draws from an urn (src/method/templatesDrawTree.ts): every
+ * node is a PROBABILITY read on the tree, never a count. R is a ball of value
+ * 1, B a ball of value 0 (their colours are the exercise's). The 3ème writes
+ * no conditional notation: a second-level branch is "the probability of R
+ * when the first ball is R".
+ */
+export const DRAW_TREE_NODE_MEANING: Readonly<Record<string, string>> = {
+  first_r:
+    'first-level branch: the probability that the first ball is R (R balls / all balls)',
+  first_b:
+    'first-level branch: the probability that the first ball is B (B balls / all balls)',
+  second_r:
+    'second-level branch with replacement: the probability that the second ball is R, the same after R and after B (drawn on two branches)',
+  second_b:
+    'second-level branch with replacement: the probability that the second ball is B, the same after R and after B (drawn on two branches)',
+  r_after_r:
+    'second-level branch without replacement: the probability of R when the first ball is R (the urn has one R fewer)',
+  b_after_r:
+    'second-level branch without replacement: the probability of B when the first ball is R (the urn has one R fewer)',
+  r_after_b:
+    'second-level branch without replacement: the probability of R when the first ball is B (the urn has one B fewer)',
+  b_after_b:
+    'second-level branch without replacement: the probability of B when the first ball is B (the urn has one B fewer)',
+  rr: 'the probability of the issue RR: its two branches multiplied',
+  rb: 'the probability of the issue RB (R first, then B): its two branches multiplied',
+  br: 'the probability of the issue BR (B first, then R): its two branches multiplied',
+  bb: 'the probability of the issue BB: its two branches multiplied',
+  check: 'the check: the four issues added give 1',
+  same: 'the probability that both balls have the same colour: p(RR) + p(BB)',
+  at_least_one:
+    'the probability of at least one ball of the asked colour: 1 minus the issue with none',
+  second:
+    'the probability that the second ball has the asked colour: the two issues ending with it, added',
+};
+
+/** n independent games on a tree of n levels (src/method/templatesBinomial.ts `binomial_extreme`): probabilities. */
+export const GAME_NODE_MEANING: Readonly<Record<string, string>> = {
+  win: 'the probability of winning one game (carried from an earlier question)',
+  lose: 'the probability of losing one game: 1 minus the probability of winning',
+  branch:
+    'the branch where every game is won: the probability of one win multiplied once per game',
+  none: 'the branch where every game is lost: the probability of one loss multiplied once per game',
+  result: 'at least one game won: 1 minus the branch where every game is lost',
+};
+
+/** The templates whose nodes have their own meanings (the move pack asks `nodeMeaning` for them). */
+export const hasOwnMeanings = (g: Graph): boolean =>
+  g.template === 'draw_tree' ||
+  g.template === 'binomial_extreme' ||
+  (g.template?.startsWith('num_') ?? false);
+
 /** A node's meaning for the model: numbered balls and counting questions have their own table. */
 export function nodeMeaning(g: Graph, n: GraphNode): string {
+  if (g.template === 'draw_tree') {
+    const m = DRAW_TREE_NODE_MEANING[n.id];
+    if (m) {
+      return m;
+    }
+  }
+  if (g.template === 'binomial_extreme') {
+    const m = GAME_NODE_MEANING[n.id];
+    if (m) {
+      return m;
+    }
+  }
   if (g.countingKeys) {
     const m = COUNT_NODE_MEANING[n.id];
     if (m) {
@@ -271,8 +335,9 @@ export function nodeMeaning(g: Graph, n: GraphNode): string {
 }
 
 /**
- * The urn line of a pack: red and black balls as before; balls that carry
- * numbers and no colour are listed by their numbers.
+ * The urn line of a pack: red and black balls as before; with white balls,
+ * every colour it holds (R, N, B); balls that carry numbers and no colour
+ * are listed by their numbers.
  */
 export function urnLine(e: Experiment, style: 'exercise' | 'question'): string {
   const numbered = e.urn.every(b => b.color === undefined);
@@ -283,6 +348,29 @@ export function urnLine(e: Experiment, style: 'exercise' | 'question'): string {
       : `Urn: ${e.urn.length} balls numbered ${values}, ${e.k} drawn, draw ${e.draw}.`;
   }
   const reds = e.urn.filter(b => b.color === 'red').length;
+  const whites = e.urn.filter(b => b.color === 'white').length;
+  if (whites > 0) {
+    // White balls (letter B, «blanche»): every colour the urn holds, in this order.
+    const colours = (
+      [
+        ['red', 'R'],
+        ['black', 'N'],
+        ['white', 'B'],
+      ] as const
+    ).flatMap(([colour, letter]) => {
+      const n = e.urn.filter(b => b.color === colour).length;
+      return n === 0 ? [] : [{ colour, letter, n }];
+    });
+    return style === 'exercise'
+      ? `Urn: ${colours
+          .map(c => `${c.n} ${c.colour} (${c.letter}1..${c.letter}${c.n})`)
+          .join(', ')}, ${e.k} drawn, draw: ${
+          e.draw
+        }. "main" lists and engine_call "exercise" use these balls.`
+      : `Urn: ${colours.map(c => `${c.n} ${c.colour}`).join(', ')}, ${
+          e.k
+        } drawn, draw ${e.draw}.`;
+  }
   const blacks = e.urn.length - reds;
   return style === 'exercise'
     ? `Urn: ${reds} red (R1..R${reds}), ${blacks} black (N1..N${blacks}), ${e.k} drawn, draw: ${e.draw}. "main" lists and engine_call "exercise" use these balls.`

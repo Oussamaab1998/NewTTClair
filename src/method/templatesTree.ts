@@ -341,7 +341,12 @@ const sameSignature = (x: Signature, y: Signature): boolean =>
     x.terms.length === y.terms.length &&
     x.terms.every((t, i) => t === y.terms![i]));
 
-function coincidences(
+/**
+ * Single operations on the values he can see (`visible`) that land on the
+ * node's right value and are neither one of its forms nor a named road:
+ * each is a trap `coincidence` (shared with the draw trees, templatesDrawTree.ts).
+ */
+export function coincidences(
   node: GraphNode,
   visible: readonly Fraction[],
   named: readonly RawMutation[],

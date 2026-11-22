@@ -7,7 +7,13 @@
  * never clips. Sizes come from theme.tree. No React.
  */
 import { theme } from '../../theme';
-import type { ProbabilityTreeProps, TreeLeafProps } from './schemas';
+import {
+  treeDepth,
+  type ProbabilityTreeProps,
+  type TreeEdgeProps,
+  type TreeLeafProps,
+} from './schemas';
+import { leafIds, pathName, showsPathNames } from './treeModel';
 import {
   countForm,
   parseTreeLabel,
@@ -115,9 +121,20 @@ export interface LaidLabel {
   box: Box;
 }
 
+export interface LaidName {
+  text: string;
+  size: number;
+  /** The path of the current step (or the one he selected): bold. */
+  bold: boolean;
+  /** Start of the text and its baseline. */
+  x: number;
+  y: number;
+  box: Box;
+}
+
 export interface LaidEdge {
   id: string;
-  level: 1 | 2;
+  level: 1 | 2 | 3;
   /** The end of a path: no branch leaves it. */
   leaf: boolean;
   marked: boolean;
@@ -129,6 +146,8 @@ export interface LaidEdge {
   label: LaidLabel;
   /** Counts mode: the people at the end of the branch. */
   count: LaidValue | null;
+  /** The end of a path, when the tree names its paths: its name (GGG), in one column; else null. */
+  name: LaidName | null;
   /** The row of the end of the branch, from the end of its line (the touch target of a leaf). */
   row: Box;
 }
@@ -299,10 +318,21 @@ function headAt(line: Seg): Pt[] {
   ];
 }
 
+type Level = 1 | 2 | 3;
+interface Placed {
+  e: TreeEdgeProps;
+  level: Level;
+  /** The middle of its row (a path's end) or of the branches leaving it. */
+  y: number;
+  kids: Placed[];
+}
+
 /**
  * Lays the tree out in a box `width` wide. The leaves share the height in
- * even rows; a node sits at the middle of its branches; the two levels get
- * the same branch length, whatever is left once the labels have their room.
+ * even rows; a node sits at the middle of its branches; every level gets the
+ * same branch length, whatever is left once the labels (and the names of the
+ * paths) have their room. A tree of three levels on a step card is sparse:
+ * only its marked branches (and the "?" asked for) write their value.
  */
 export function treeLayout(
   props: ProbabilityTreeProps,
@@ -318,13 +348,23 @@ export function treeLayout(
     : theme.font.size.small;
   const cap = CAP * labelSize;
   const marked = new Set([...props.mark, ...(opts.alsoMarked ?? [])]);
+  const depth = Math.min(3, Math.max(1, treeDepth(props.branches))) as Level;
+  const sparse = props.compact && depth > 2;
+  const names = new Map<string, string>();
+  if (showsPathNames(props)) {
+    for (const id of leafIds(props)) {
+      const n = pathName(props, id);
+      if (n !== null) {
+        names.set(id, n);
+      }
+    }
+  }
 
   // rows
-  const rows = props.branches.reduce(
-    (n, b) => n + (b.children?.length ?? 1),
-    0,
-  );
-  const [share, lo, hi] = props.compact
+  const rows = leafIds(props).length;
+  const [share, lo, hi] = sparse
+    ? [0, T.compactDeepRow, T.compactDeepRow]
+    : props.compact
     ? [T.compactHeight, T.compactRowMin, T.compactRowMax]
     : [T.height, T.rowMin, T.rowMax];
   const rowHeight = Math.max(
@@ -332,12 +372,15 @@ export function treeLayout(
     Math.min(hi, Math.max(lo, share / rows)),
   );
   let row = 0;
-  const nodes = props.branches.map(b => {
-    const ys = (b.children ?? [b]).map(
-      () => T.padY + rowHeight * (row++ + 1 / 2),
-    );
-    return { b, ys, y: (ys[0]! + ys[ys.length - 1]!) / 2 };
-  });
+  const placeAll = (edges: readonly TreeEdgeProps[], level: Level): Placed[] =>
+    edges.map(e => {
+      if (!e.children) {
+        return { e, level, y: T.padY + rowHeight * (row++ + 1 / 2), kids: [] };
+      }
+      const kids = placeAll(e.children, Math.min(3, level + 1) as Level);
+      return { e, level, y: (kids[0]!.y + kids[kids.length - 1]!.y) / 2, kids };
+    });
+  const nodes = placeAll(props.branches, 1);
   const rootY = (nodes[0]!.y + nodes[nodes.length - 1]!.y) / 2;
 
   // columns
@@ -351,28 +394,50 @@ export function treeLayout(
         : 0)
     );
   };
-  const second = props.branches.flatMap(b => b.children ?? []);
-  const deep = second.length > 0;
+  const byLevel: TreeEdgeProps[][] = [[], [], []];
+  const collect = (ps: readonly Placed[]): void =>
+    ps.forEach(q => {
+      byLevel[q.level - 1]!.push(q.e);
+      collect(q.kids);
+    });
+  collect(nodes);
   // interactive: the end of a path is a bordered target, its label centred with some air
   const air = opts.leafSlot === undefined ? 0 : 2 * T.gap;
   const slot = opts.leafSlot === undefined ? 0 : opts.leafSlot - 2 * T.gap;
-  const lone = props.branches.some(b => !b.children);
-  const w1 = Math.max(
-    Math.max(...props.branches.map(endWidth)) + (lone ? air : 0),
-    lone ? slot : 0,
-  );
-  const w2 = deep ? Math.max(Math.max(...second.map(endWidth)) + air, slot) : 0;
+  const columns = byLevel.slice(0, depth).map(es => {
+    const ends = es.some(e => !e.children);
+    return Math.max(
+      Math.max(...es.map(endWidth)) + (ends ? air : 0),
+      ends ? slot : 0,
+    );
+  });
+  const columnOf = (level: Level) => columns[level - 1] ?? 0;
+  const nameWidth = (text: string, bold: boolean) =>
+    textWidth(text, labelSize, bold);
+  const namesWidth = Math.max(0, ...[...names.values()].map(n => nameWidth(n, true)));
+  const namesRoom = names.size > 0 ? T.nameGap + namesWidth : 0;
   const rootText =
     props.rootCount === undefined ? null : String(props.rootCount);
   const rootWidth = rootText === null ? 0 : textWidth(rootText, labelSize);
   const rootX =
     T.padX + (rootText === null ? 0 : rootWidth + T.gap) + T.rootDot;
   const free =
-    width - rootX - T.padX - T.gap - w1 - (deep ? 2 * T.gap + w2 : 0);
-  const span = Math.max(T.minSpan, free / (deep ? 2 : 1));
-  const end1 = rootX + span;
-  const start2 = end1 + T.gap + w1 + T.gap;
-  const end2 = start2 + span;
+    width -
+    rootX -
+    T.padX -
+    T.gap -
+    columns[0]! -
+    columns.slice(1).reduce((n, w) => n + 2 * T.gap + w, 0) -
+    namesRoom;
+  const span = Math.max(T.minSpan, free / depth);
+  // Where the branches of each level start and end.
+  const starts: number[] = [rootX];
+  const ends: number[] = [];
+  for (let l = 0; l < depth; l++) {
+    ends.push(starts[l]! + span);
+    starts.push(ends[l]! + T.gap + columns[l]! + T.gap);
+  }
+  const nameX = ends[depth - 1]! + T.gap + columns[depth - 1]! + T.nameGap;
 
   // Where the values of the branches leaving one node sit along them: all at
   // the same place when two fractions fit one above the other, else by turns
@@ -392,17 +457,18 @@ export function treeLayout(
 
   const edge = (
     e: TreeLeafProps,
-    level: 1 | 2,
+    level: Level,
     from: Pt,
     to: Pt,
     at: number,
     leaf: boolean,
   ): LaidEdge => {
-    const column = level === 1 ? w1 : w2;
+    const column = columnOf(level);
     const line: Seg = { x1: from.x, y1: from.y, x2: to.x, y2: to.y };
     const isMarked = marked.has(e.id);
     const flags = { found: isFound(e), ask: props.ask === e.id };
-    const form = valueForm(e, counts);
+    const form =
+      sparse && !isMarked && !flags.ask ? null : valueForm(e, counts);
     const value = form
       ? place(
           form,
@@ -433,6 +499,8 @@ export function treeLayout(
           cFlags,
         )
       : null;
+    const nameText = leaf ? names.get(e.id) ?? null : null;
+    const nw = nameText === null ? 0 : nameWidth(nameText, isMarked);
     return {
       id: e.id,
       level,
@@ -463,10 +531,24 @@ export function treeLayout(
         },
       },
       count,
+      name:
+        nameText === null
+          ? null
+          : {
+              text: nameText,
+              size: labelSize,
+              bold: isMarked,
+              x: nameX,
+              y: to.y + cap / 2,
+              box: { x: nameX, y: to.y - cap / 2, w: nw, h: cap },
+            },
       row: {
         x: to.x,
         y: to.y - rowHeight / 2,
-        w: Math.min(width - to.x, column + 2 * T.gap),
+        w: Math.min(
+          width - to.x,
+          nameText === null ? column + 2 * T.gap : nameX + nw + T.gap - to.x,
+        ),
         h: rowHeight,
       },
     };
@@ -474,24 +556,17 @@ export function treeLayout(
 
   const root: Pt = { x: rootX, y: rootY };
   const edges: LaidEdge[] = [];
-  const firstAt = valuesAt(nodes.map(n => n.y));
-  nodes.forEach((n, i) => {
-    const kids = n.b.children;
-    edges.push(edge(n.b, 1, root, { x: end1, y: n.y }, firstAt[i]!, !kids));
-    const secondAt = valuesAt(n.ys);
-    kids?.forEach((c, j) =>
-      edges.push(
-        edge(
-          c,
-          2,
-          { x: start2, y: n.y },
-          { x: end2, y: n.ys[j]! },
-          secondAt[j]!,
-          true,
-        ),
-      ),
-    );
-  });
+  const lay = (ps: readonly Placed[], from: Pt): void => {
+    const at = valuesAt(ps.map(q => q.y));
+    ps.forEach((q, i) => {
+      const end: Pt = { x: ends[q.level - 1]!, y: q.y };
+      edges.push(edge(q.e, q.level, from, end, at[i]!, q.kids.length === 0));
+      if (q.kids.length > 0) {
+        lay(q.kids, { x: starts[q.level]!, y: q.y });
+      }
+    });
+  };
+  lay(nodes, root);
 
   const countX = rootX - T.rootDot - T.gap;
   return {

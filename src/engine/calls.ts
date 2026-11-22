@@ -17,6 +17,7 @@ import {
   BallSchema,
   DrawSchema,
   enumerateOutcomes,
+  eventOrderIssue,
   EventSpecSchema,
   expectation,
   law,
@@ -26,6 +27,7 @@ import {
   smallestN,
   ValueFnSchema,
   variance,
+  type EventSpec,
   type Outcome,
 } from './probability';
 import {
@@ -82,6 +84,22 @@ const EventArgs = z.strictObject({
   valueFn: ValueFnSchema.optional(),
 });
 
+/** The draws of an event's question, once the event can be read on them (`at_position` needs an order). */
+function outcomesFor(
+  events: readonly (EventSpec | undefined)[],
+  ctx: CallContext,
+): Outcome[] {
+  const all = outcomes(ctx);
+  const { draw, k } = ctx.experiment!;
+  for (const e of events) {
+    const issue = e ? eventOrderIssue(e, draw, k) : null;
+    if (issue) {
+      throw new EngineError(issue);
+    }
+  }
+  return all;
+}
+
 const def = <A>(d: CallDef<A>): CallDef<unknown> => d as CallDef<unknown>;
 
 export const ENGINE_CALLS = {
@@ -97,20 +115,31 @@ export const ENGINE_CALLS = {
       frac(
         matchingOutcomes(
           a.event,
-          outcomes(ctx),
+          outcomesFor([a.event], ctx),
           a.valueFn ? { valueFn: a.valueFn } : {},
         ).length,
       ),
   }),
-  /** p(event), reduced. */
+  /**
+   * p(event), reduced. With `given`: the probability among the outcomes
+   * where `given` holds (« la probabilité de R si la première boule est R »,
+   * a second-level branch of a tree, no conditional notation).
+   */
   probability: def({
-    args: EventArgs,
-    run: (a, ctx) =>
-      probability(
-        a.event,
-        outcomes(ctx),
-        a.valueFn ? { valueFn: a.valueFn } : {},
-      ).reduced,
+    args: z.strictObject({
+      event: EventSpecSchema,
+      valueFn: ValueFnSchema.optional(),
+      given: EventSpecSchema.optional(),
+    }),
+    run: (a, ctx) => {
+      const opts = a.valueFn ? { valueFn: a.valueFn } : {};
+      const all = outcomesFor([a.event, a.given], ctx);
+      const space = a.given ? matchingOutcomes(a.given, all, opts) : all;
+      if (space.length === 0) {
+        throw new EngineError('the given event never happens');
+      }
+      return probability(a.event, space, opts).reduced;
+    },
   }),
   /** C(n, k). */
   choose: def({

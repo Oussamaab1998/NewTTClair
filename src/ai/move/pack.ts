@@ -21,6 +21,7 @@ import { propsOf } from '../../planner/llm/catalog';
 import { plain, type GraphRuntime } from '../checks/lines';
 import {
   exprNodeLine,
+  hasOwnMeanings,
   nodeMeaning,
   richText,
   urnLine,
@@ -136,7 +137,7 @@ function nodeLine(n: GraphNode, g: Graph): string {
   if (n.expr) {
     return exprNodeLine(n);
   }
-  const meaning = g.template?.startsWith('num_')
+  const meaning = hasOwnMeanings(g)
     ? nodeMeaning(g, n)
     : NODE_MEANING[n.id] ?? `${n.role} (${n.unit})`;
   return `- ${n.id} = ${plain(n.value)}: ${meaning}; card ${n.planCard}${

@@ -1,4 +1,4 @@
-import React, { useImperativeHandle, useMemo, useState } from 'react';
+import React, { useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
@@ -8,6 +8,7 @@ import { probability, satisfies } from '../../engine/probability';
 import { sub } from '../../engine/rational';
 import { MathBlock } from '../../lesson/math/MathBlock';
 import { useEmit, type ViewProps } from '../host';
+import { makeExplored } from '../probability2/finding';
 import { ballLabels, formatFraction, outcomeLabel, outcomesOf } from './logic';
 import type { ComplementViewProps } from './schemas';
 import { ActionButton, OutcomeChip, Panel, styles as ui } from './ui';
@@ -18,6 +19,7 @@ type Side = 'event' | 'complement';
 const SnapshotSchema = z.object({
   revealed: z.boolean(),
   showOutcomes: z.boolean(),
+  explored: z.boolean().optional(),
 });
 
 const UNKNOWN = '?';
@@ -25,12 +27,14 @@ const UNKNOWN = '?';
 /**
  * A bar split into p(E) and p(Ē). One side is known; tapping the "?" side
  * reveals it through the identity p(E) = 1 − p(Ē), written on its own line
- * (teaches "au moins un" through the complement).
+ * (teaches "au moins un" through the complement). On the board (`explore`),
+ * the reveal or the list of the draws emits `explored`: the gate.
  */
 export function ComplementView(p: ViewProps<ComplementViewProps>) {
   const { t } = useTranslation();
   const { balls, draw, k, event, valueFn, direction, interactive, labels } =
     p.props;
+  const { explore } = p.props;
   const outcomes = useMemo(
     () => outcomesOf({ balls, draw, k }),
     [balls, draw, k],
@@ -54,7 +58,17 @@ export function ComplementView(p: ViewProps<ComplementViewProps>) {
   }, []);
   const [revealedState, setRevealed] = useState(initial.revealed);
   const [showOutcomes, setShowOutcomes] = useState(initial.showOutcomes);
+  const explored = useRef(
+    'explored' in initial && initial.explored === true,
+  );
   const emit = useEmit('ComplementView', p);
+  // The board's gate: the unknown side revealed, or the draws listed.
+  const looked = (why: string) => {
+    if (explore && !explored.current) {
+      explored.current = true;
+      emit('explored', makeExplored(why, 'done'));
+    }
+  };
   const live = p.mode === 'interactive' && interactive;
   // Static or readonly views show everything.
   const revealed = revealedState || !interactive || p.mode === 'readonly';
@@ -62,9 +76,12 @@ export function ComplementView(p: ViewProps<ComplementViewProps>) {
   useImperativeHandle(
     p.ref,
     () => ({
-      getStateSnapshot: () => ({ revealed: revealedState, showOutcomes }),
+      getStateSnapshot: () =>
+        explore
+          ? { revealed: revealedState, showOutcomes, explored: explored.current }
+          : { revealed: revealedState, showOutcomes },
     }),
-    [revealedState, showOutcomes],
+    [revealedState, showOutcomes, explore],
   );
 
   const pOf = (side: Side) => (side === 'event' ? pE.reduced : pNotE);
@@ -76,6 +93,7 @@ export function ComplementView(p: ViewProps<ComplementViewProps>) {
     }
     setRevealed(true);
     emit('fraction_revealed', { side: unknown, fraction: [...pOf(unknown)] });
+    looked('revealed');
   };
 
   const nE = pE.num;
@@ -139,6 +157,7 @@ export function ComplementView(p: ViewProps<ComplementViewProps>) {
         onPress={() => {
           setShowOutcomes(!showOutcomes);
           emit('complement_toggled', { showing: !showOutcomes });
+          looked('outcomes_listed');
         }}
         testID="complement-toggle"
       />
