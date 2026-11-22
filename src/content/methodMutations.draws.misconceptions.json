@@ -5,6 +5,8 @@
     "category": "math",
     "description": "A first-draw branch read as the balls of one colour over the balls of the other colour, not over all the balls.",
     "signature": "3/2 for 3 red balls and 2 white ones (3 ÷ 2 instead of 3 ÷ 5)",
+    "title": "Diviser par les boules de l’autre couleur",
+    "why": "En bas de la fraction, on met toutes les boules de l’urne, pas seulement celles de l’autre couleur.",
     "feedback": {
       "ar": [
         {
@@ -32,6 +34,8 @@
     "category": "math",
     "description": "A branch given as one ball over all the balls, as if the colour had a single ball.",
     "signature": "1/5 for a red ball among 3 red and 2 white",
+    "title": "Compter une seule boule pour toute la couleur",
+    "why": "En haut de la fraction, on met toutes les boules de la couleur demandée, pas une seule.",
     "feedback": {
       "ar": [
         {
@@ -59,6 +63,8 @@
     "category": "math",
     "description": "The ball is put back, but the second draw is computed as if it had been kept out (the urn after one ball, or 2b's answer).",
     "signature": "2/4, 3/4, 1/4 for the second draw with replacement; 3/5 × 2/4 = 3/10 for p(RR)",
+    "title": "Enlever une boule dans un tirage avec remise",
+    "why": "Avec remise, la boule revient dans l’urne. Le deuxième tirage se fait sur l’urne complète, avec les mêmes branches que le premier.",
     "feedback": {
       "ar": [
         {
@@ -86,6 +92,8 @@
     "category": "math",
     "description": "The ball is kept out, but the second draw is read on the full urn again (as with replacement).",
     "signature": "3/5 for R after R without replacement; 3/5 × 3/5 = 9/25 for p(RR)",
+    "title": "Garder l’urne complète dans un tirage sans remise",
+    "why": "Sans remise, la première boule reste dehors. Le deuxième tirage se fait sur les boules qui restent dans l’urne.",
     "feedback": {
       "ar": [
         {
@@ -113,6 +121,8 @@
     "category": "math",
     "description": "Without replacement, the total goes down by one but the colour of the ball taken out keeps its count.",
     "signature": "3/4 for R after R (3 reds over 4 balls instead of 2 over 4)",
+    "title": "Oublier d’enlever la boule tirée de sa couleur",
+    "why": "Sans remise, la boule tirée manque au total et aussi à sa couleur. Sa couleur a une boule de moins au deuxième tirage.",
     "feedback": {
       "ar": [
         {
@@ -140,6 +150,8 @@
     "category": "math",
     "description": "Without replacement, the colour taken out goes down by one but the total of the urn is not reduced.",
     "signature": "1/5 for B after B (1 white over 5 balls instead of 1 over 4)",
+    "title": "Oublier d’enlever la boule tirée du total",
+    "why": "Sans remise, l’urne a une boule de moins au deuxième tirage. En bas de la fraction, on met les boules qui restent.",
     "feedback": {
       "ar": [
         {
@@ -167,6 +179,8 @@
     "category": "math",
     "description": "The two issues with one ball of each colour (RB and BR) are taken as one issue.",
     "signature": "6/25 + 6/25 = 12/25 written for p(RB)",
+    "title": "Compter les deux ordres des couleurs dans une seule issue",
+    "why": "Dans l’arbre, l’ordre compte : une couleur puis l’autre n’est pas la même issue que l’inverse. Chaque issue a sa probabilité, le produit de ses branches.",
     "feedback": {
       "ar": [
         {
@@ -200,6 +214,8 @@
     "category": "math",
     "description": "The issues of the tree are taken as equally likely: one issue over four, or the winning issues over four.",
     "signature": "1/4 for p(RR); 2/4 for p(G); 3/4 for at least one white",
+    "title": "Croire que les issues de l’arbre sont équiprobables",
+    "why": "Les branches de l’arbre n’ont pas toutes la même probabilité. La probabilité d’une issue, c’est le produit des branches de son chemin.",
     "feedback": {
       "ar": [
         {
@@ -245,6 +261,8 @@
     "category": "math",
     "description": "The event holds two issues of the tree, but only one of them is counted.",
     "signature": "9/25 (p(RR) alone) for two balls of the same colour",
+    "title": "Prendre une seule issue pour tout l’événement",
+    "why": "Un événement peut contenir plusieurs issues. On additionne les probabilités de toutes ses issues.",
     "feedback": {
       "ar": [
         {
@@ -296,6 +314,8 @@
     "category": "math",
     "description": "The probability of the opposite event (two different colours) is given as the answer.",
     "signature": "6/25 + 6/25 = 12/25 for two balls of the same colour",
+    "title": "Additionner les issues de l’événement contraire",
+    "why": "Ces issues réalisent le contraire de l’événement. On prend les autres issues, ou on fait 1 moins ce nombre.",
     "feedback": {
       "ar": [
         {
@@ -341,6 +361,8 @@
     "category": "math",
     "description": "«At least one» read on the first draw only: the probability of the colour at the first draw.",
     "signature": "2/5 for at least one white ball in two draws",
+    "title": "Regarder seulement le premier tirage pour « au moins une »",
+    "why": "« Au moins une » se réalise aussi quand la couleur sort au deuxième tirage. On regarde les deux tirages, par exemple avec l’événement contraire.",
     "feedback": {
       "ar": [
         {
@@ -368,6 +390,8 @@
     "category": "math",
     "description": "The probability of the colour at the first draw and at the second draw are added: the issue with that colour twice is counted twice.",
     "signature": "2/5 + 2/5 = 4/5 for at least one white ball",
+    "title": "Additionner les deux tirages pour « au moins une »",
+    "why": "Avec cette addition, l’issue où la couleur sort aux deux tirages est comptée deux fois. On passe par l’événement contraire, ou on additionne les issues une par une.",
     "feedback": {
       "ar": [
         {
@@ -395,6 +419,8 @@
     "category": "math",
     "description": "«The second ball is white» read as «exactly one white ball»: the issues RB and BR.",
     "signature": "3/10 + 3/10 = 3/5 for the second ball white",
+    "title": "Confondre « la deuxième boule » avec « une seule boule »",
+    "why": "On regarde seulement la deuxième boule. On garde les issues où elle a la couleur demandée, quelle que soit la première.",
     "feedback": {
       "ar": [
         {
@@ -434,6 +460,8 @@
     "category": "math",
     "description": "«The second ball is white» read as «at least one white ball»: RB, BR and BB.",
     "signature": "3/10 + 3/10 + 1/10 = 7/10 for the second ball white",
+    "title": "Confondre « la deuxième boule » avec « au moins une boule »",
+    "why": "L’issue où seule la première boule a la couleur ne compte pas. On garde les issues où la deuxième boule a la couleur demandée.",
     "feedback": {
       "ar": [
         {
@@ -479,6 +507,8 @@
     "category": "math",
     "description": "One game is missing on the branch: n − 1 factors instead of n.",
     "signature": "2/5 × 2/5 = 4/25 for winning three games; 3 × 2/5 × 3/5 = 18/25 for exactly one",
+    "title": "Oublier une épreuve sur le chemin",
+    "why": "Le chemin a une branche pour chaque épreuve. On multiplie autant de branches qu’il y a d’épreuves.",
     "feedback": {
       "ar": [
         {
@@ -506,6 +536,8 @@
     "category": "math",
     "description": "The opposite of «at least one game won» taken as «all the games won».",
     "signature": "1 − 8/125 = 117/125 for at least one game won out of three",
+    "title": "Prendre « toujours » comme contraire de « au moins une fois »",
+    "why": "Le contraire de « au moins une fois » est « jamais ». On fait 1 moins la probabilité de tout perdre.",
     "feedback": {
       "ar": [
         {
@@ -533,6 +565,8 @@
     "category": "math",
     "description": "«At least one game won» given as the probability of winning one game.",
     "signature": "2/5 (or 1 − 3/5) for at least one game won out of three",
+    "title": "Calculer « au moins une fois » sur une seule épreuve",
+    "why": "« Au moins une fois » regarde toutes les épreuves, pas une seule. On fait 1 moins la probabilité de perdre à chaque épreuve.",
     "feedback": {
       "ar": [
         {

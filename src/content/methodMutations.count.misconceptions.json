@@ -5,6 +5,8 @@
     "category": "math",
     "description": "Each stage keeps all the members: one member could take two roles (10^3 bureaux instead of 10 × 9 × 8).",
     "signature": "10^3 for A(10,3)",
+    "title": "Laisser un même élément être choisi deux fois",
+    "why": "Un élément déjà choisi ne revient pas. À chaque étape, il reste un choix de moins.",
     "feedback": {
       "ar": [
         {
@@ -32,6 +34,8 @@
     "category": "math",
     "description": "The roles are ignored: the bureaux are counted as groups, C(10,3) instead of A(10,3).",
     "signature": "C(10,3) for A(10,3)",
+    "title": "Compter en groupes quand l’ordre compte",
+    "why": "Quand chaque place a son rôle, échanger deux éléments donne un autre choix. On compte dans l’ordre, sans diviser.",
     "feedback": {
       "ar": [
         {
@@ -59,6 +63,8 @@
     "category": "math",
     "description": "Only the constrained places are counted: the free places (the treasurer, the other chairs) are forgotten.",
     "signature": "6*4 for 6*4*8",
+    "title": "Oublier de remplir les places libres",
+    "why": "Les places sans condition doivent aussi être remplies. On compte leurs choix et on multiplie avec les autres.",
     "feedback": {
       "ar": [
         {
@@ -86,6 +92,8 @@
     "category": "math",
     "description": "The free places are filled among all the members, the ones already placed included.",
     "signature": "6*4*10 for 6*4*8",
+    "title": "Remplir les places libres avec tous les éléments",
+    "why": "Les éléments déjà placés ne sont plus libres. On remplit les places libres avec les éléments qui restent.",
     "feedback": {
       "ar": [
         {
@@ -113,6 +121,8 @@
     "category": "math",
     "description": "The free places are counted with one member and one place too few.",
     "signature": "4*3*7! for 4*3*8!",
+    "title": "Compter un élément de moins pour les places libres",
+    "why": "Après les places imposées, on recompte avec soin les éléments qui restent et les places encore libres.",
     "feedback": {
       "ar": [
         {
@@ -140,6 +150,8 @@
     "category": "math",
     "description": "After the constrained places, every place is counted again among all the members.",
     "signature": "4*3*10! for 4*3*8!",
+    "title": "Recompter toutes les places après les places imposées",
+    "why": "Les places imposées sont déjà remplies. Il reste seulement les places libres, avec les éléments qui restent.",
     "feedback": {
       "ar": [
         {
@@ -167,6 +179,8 @@
     "category": "math",
     "description": "The options and the stages are exchanged: stages^options instead of options^stages (10^3 for 3^10).",
     "signature": "10^3 for 3^10",
+    "title": "Échanger la base et l’exposant de la puissance",
+    "why": "La base, c’est le nombre de choix à chaque étape. L’exposant, c’est le nombre d’étapes.",
     "feedback": {
       "ar": [
         {
@@ -194,6 +208,8 @@
     "category": "math",
     "description": "The choices of the stages are added (or multiplied by the number of stages) instead of multiplied together.",
     "signature": "3*10 for 3^10",
+    "title": "Multiplier le nombre de choix par le nombre d’étapes",
+    "why": "Chaque choix d’une étape va avec chaque choix des autres étapes. On multiplie les choix de toutes les étapes entre eux : cela donne une puissance.",
     "feedback": {
       "ar": [
         {
@@ -221,6 +237,8 @@
     "category": "math",
     "description": "The excluded option is still counted at each stage (3^10 when L3 gets no vote).",
     "signature": "3^10 for 2^10",
+    "title": "Garder le choix que l’énoncé interdit",
+    "why": "Un choix interdit par l’énoncé ne compte plus. On l’enlève des choix de chaque étape.",
     "feedback": {
       "ar": [
         {
@@ -248,6 +266,8 @@
     "category": "math",
     "description": "Only the members who take the first option are chosen: the choices of the others are forgotten.",
     "signature": "C(10,4) for C(10,4)*2^6",
+    "title": "Oublier les choix des éléments restants",
+    "why": "Une fois le groupe choisi, chacun des autres éléments fait aussi son choix. On multiplie par leurs choix.",
     "feedback": {
       "ar": [
         {
@@ -275,6 +295,8 @@
     "category": "math",
     "description": "The others' choice is counted once for all of them together, not once for each.",
     "signature": "C(10,4)*2 for C(10,4)*2^6",
+    "title": "Compter un seul choix pour tous les éléments restants",
+    "why": "Chacun des autres éléments choisit seul. On multiplie les choix de chacun, et cela donne une puissance.",
     "feedback": {
       "ar": [
         {
@@ -302,6 +324,8 @@
     "category": "math",
     "description": "The block's places are forgotten: only the order inside the block and the others are counted.",
     "signature": "6!*4! for 5*6!*4!",
+    "title": "Oublier où le bloc peut commencer",
+    "why": "Le bloc ne reste pas toujours au même endroit. On multiplie aussi par le nombre de places où il peut commencer.",
     "feedback": {
       "ar": [
         {
@@ -347,6 +371,8 @@
     "category": "math",
     "description": "The members outside the block are not placed.",
     "signature": "5*6! for 5*6!*4!",
+    "title": "Oublier de placer les éléments hors du bloc",
+    "why": "Les éléments hors du bloc se rangent aussi, sur les places qui restent. On multiplie par leurs façons de se ranger.",
     "feedback": {
       "ar": [
         {
@@ -386,6 +412,8 @@
     "category": "math",
     "description": "The places where the block can start are counted one too few (10 − 6 instead of 10 − 6 + 1).",
     "signature": "4*6!*4! for 5*6!*4!",
+    "title": "Compter une place de départ de moins pour le bloc",
+    "why": "On compte les places de départ du bloc de la première à la dernière, les deux comprises.",
     "feedback": {
       "ar": [
         {
@@ -425,6 +453,8 @@
     "category": "math",
     "description": "The groups holding at least one of the named members are taken out, instead of those holding both.",
     "signature": "C(10,4)-C(8,4) for C(10,4)-C(8,2)",
+    "title": "Enlever les groupes sans aucun des deux",
+    "why": "La condition interdit seulement les deux ensemble. On enlève du total les groupes qui contiennent les deux.",
     "feedback": {
       "ar": [
         {
@@ -452,6 +482,8 @@
     "category": "math",
     "description": "Counted by cases, one case is left out (the two « one of them » cases counted once).",
     "signature": "70+56 for 70+56+56",
+    "title": "Oublier un cas dans un comptage par cas",
+    "why": "Quand on compte par cas, chaque cas compte. On fait la liste de tous les cas avant d’additionner.",
     "feedback": {
       "ar": [
         {
@@ -479,6 +511,8 @@
     "category": "math",
     "description": "The places left beside the named members are chosen among all the members, the named ones included.",
     "signature": "C(10,2) for C(8,2)",
+    "title": "Compléter le groupe en reprenant les éléments imposés",
+    "why": "Les éléments imposés sont déjà dans le groupe. On complète avec les autres éléments seulement.",
     "feedback": {
       "ar": [
         {
@@ -506,6 +540,8 @@
     "category": "math",
     "description": "The members are chosen without splitting them by group: C(10,2) for « 2 filles » instead of C(6,2) × C(4,2).",
     "signature": "C(10,2) for C(6,2)*C(4,2)",
+    "title": "Choisir sans séparer les catégories",
+    "why": "Chaque catégorie se choisit avec ses propres éléments. On fait un choix dans chaque catégorie, puis on multiplie.",
     "feedback": {
       "ar": [
         {
@@ -533,6 +569,8 @@
     "category": "math",
     "description": "The draws made only of that group are counted for « au moins un ».",
     "signature": "A(4,3) for 720-120",
+    "title": "Compter « tous » quand on demande « au moins un »",
+    "why": "« Au moins un » ne veut pas dire « tous ». Les cas avec un seul, ou avec plus d’un, comptent aussi.",
     "feedback": {
       "ar": [
         {
@@ -566,6 +604,8 @@
     "category": "math",
     "description": "« Multiple of 4 and of 6 » read as « multiple of 4 × 6 = 24 »: the multiples of the lcm (12) are wanted.",
     "signature": "60/24 for card(M4 ∩ M6)",
+    "title": "Prendre le produit au lieu du plus petit commun multiple",
+    "why": "Un multiple des deux nombres est un multiple de leur plus petit commun multiple. Ce nombre est parfois plus petit que leur produit.",
     "feedback": {
       "ar": [
         {
@@ -593,6 +633,8 @@
     "category": "math",
     "description": "card(A ∪ B) taken as card(A) + card(B): the elements of A ∩ B are counted twice.",
     "signature": "15 + 10 for card(M4 ∪ M6)",
+    "title": "Compter deux fois les éléments communs dans la réunion",
+    "why": "Les éléments communs sont dans les deux ensembles. Pour la réunion, on additionne les deux cardinaux, puis on enlève une fois les éléments communs.",
     "feedback": {
       "ar": [
         {
@@ -620,6 +662,8 @@
     "category": "math",
     "description": "« Neither A nor B » taken as card(E) − card(A) − card(B): the elements of A ∩ B are removed twice.",
     "signature": "60 − 15 − 10 for neither",
+    "title": "Enlever deux fois les éléments communs",
+    "why": "En enlevant chaque ensemble du total, on enlève deux fois les éléments communs. On enlève plutôt la réunion, qui les compte une seule fois.",
     "feedback": {
       "ar": [
         {
@@ -653,6 +697,8 @@
     "category": "math",
     "description": "n! read as 1 + 2 + … + n instead of the product 1 × 2 × … × n.",
     "signature": "1 + 2 + … + 6 for 6!",
+    "title": "Additionner les nombres d’une factorielle",
+    "why": "Une factorielle est un produit, pas une somme : on multiplie le nombre par tous les entiers plus petits, jusqu’à un.",
     "feedback": {
       "ar": [
         {
@@ -692,6 +738,8 @@
     "category": "math",
     "description": "A(n, p) written with one factor too many: p + 1 factors instead of p.",
     "signature": "7 × 6 × 5 × 4 for A(7,3)",
+    "title": "Écrire un facteur de trop dans le produit",
+    "why": "On écrit autant de facteurs que de places à remplir : un facteur pour chaque place.",
     "feedback": {
       "ar": [
         {
@@ -797,6 +845,8 @@
     "category": "math",
     "description": "(n + 2)!/n! simplified to its top factor only: (n + 2)! = (n + 2)(n + 1) n!, two factors are left.",
     "signature": "n + 2 for (n+2)!/n!",
+    "title": "Garder un seul facteur en simplifiant les factorielles",
+    "why": "Le haut a plusieurs facteurs de plus que le bas. Après la simplification, ils restent tous, multipliés entre eux.",
     "feedback": {
       "ar": [
         {
@@ -824,6 +874,8 @@
     "category": "math",
     "description": "The neighbour of the right n in the table of C(n, k) checked: C(9, 2) = 36 for C(n, 2) = 45.",
     "signature": "C(9,2) for C(n,2) = 45",
+    "title": "Prendre la case voisine dans le tableau",
+    "why": "Il faut la valeur exacte de l’énoncé, pas une valeur proche. On vérifie le nombre choisi par le calcul.",
     "feedback": {
       "ar": [
         {
@@ -851,6 +903,8 @@
     "category": "math",
     "description": "Pascal's rule with the wrong p: C(n − 1, p) + C(n − 1, p + 1) instead of C(n − 1, p − 1) + C(n − 1, p).",
     "signature": "C(9,4) + C(9,5) for C(10,4)",
+    "title": "Additionner les mauvaises cases dans la formule de Pascal",
+    "why": "La formule de Pascal prend la ligne juste au-dessus : la case de la même colonne et celle de la colonne juste avant.",
     "feedback": {
       "ar": [
         {
@@ -896,6 +950,8 @@
     "category": "math",
     "description": "C(n, p) computed directly where the question asks for Pascal's rule (a right value by another road).",
     "signature": "C(10,4) directly for C(10,4) by Pascal",
+    "title": "Calculer directement sans la formule de Pascal",
+    "why": "Le nombre est juste, mais l’énoncé demande la formule de Pascal. On l’écrit avec les deux nombres déjà calculés.",
     "feedback": {
       "ar": [
         {
@@ -956,6 +1012,8 @@
     "category": "math",
     "description": "Binomial expansion without the coefficients C(n, k): (x + 2)^4 = x^4 + 2x^3 + 4x^2 + 8x + 16.",
     "signature": "x^4 + 2x^3 + 4x^2 + 8x + 16 for (x+2)^4",
+    "title": "Oublier les coefficients du binôme",
+    "why": "Chaque terme du développement a son coefficient, lu dans le triangle de Pascal. On le multiplie avec les puissances.",
     "feedback": {
       "ar": [
         {
@@ -1028,6 +1086,8 @@
     "category": "math",
     "description": "The sign of a negative b raised to an odd power forgotten: (−1)^3 = −1 read as 1.",
     "signature": "160 for −160",
+    "title": "Oublier le signe d’un nombre négatif à une puissance impaire",
+    "why": "Un nombre négatif à une puissance impaire reste négatif. On garde le signe moins dans le résultat.",
     "feedback": {
       "ar": [
         {
@@ -1055,6 +1115,8 @@
     "category": "math",
     "description": "The term (2x)^k read as x^k: the coefficient 2^k of x left out.",
     "signature": "C(6,3) for the coefficient of x^3 in (2x − 1)^6",
+    "title": "Oublier le nombre devant x dans le coefficient",
+    "why": "Le nombre devant x est élevé à la puissance avec x. Il entre dans le coefficient.",
     "feedback": {
       "ar": [
         {
@@ -1100,6 +1162,8 @@
     "category": "math",
     "description": "(2x)^k read as 2x^k: the coefficient 2 not raised to the power k.",
     "signature": "C(6,3) × 2 for C(6,3) × 2^3",
+    "title": "Oublier d’élever le nombre devant x à la puissance",
+    "why": "Dans la puissance d’un produit, chaque facteur est élevé à la puissance : le nombre devant x aussi.",
     "feedback": {
       "ar": [
         {
@@ -1145,6 +1209,8 @@
     "category": "math",
     "description": "Σ b^k C(n, k) taken as (1 + 1)^n: b replaced by 1 in the binomial formula.",
     "signature": "2^5 for (1 + 2)^5",
+    "title": "Prendre le deuxième terme du binôme égal à un",
+    "why": "Dans la somme, les puissances à côté des coefficients sont celles du deuxième terme. C’est ce nombre qu’on met dans la formule du binôme.",
     "feedback": {
       "ar": [
         {
@@ -1172,6 +1238,8 @@
     "category": "math",
     "description": "« Check by computing each term » answered with the power again (3^5) instead of the terms (a right value by another road).",
     "signature": "3^5 on the term-by-term check",
+    "title": "Refaire la puissance au lieu de calculer chaque terme",
+    "why": "Le nombre est juste, mais l’énoncé demande de vérifier terme par terme. On calcule chaque terme, puis on les additionne.",
     "feedback": {
       "ar": [
         {
@@ -1199,6 +1267,8 @@
     "category": "math",
     "description": "The empty part (C(n, 0) = 1) forgotten among the parts with fewer elements.",
     "signature": "2^6 − 6 for 2^6 − 1 − 6",
+    "title": "Oublier l’ensemble vide",
+    "why": "L’ensemble vide est aussi un sous-ensemble : celui qui n’a aucun élément. On le compte avec les autres.",
     "feedback": {
       "ar": [
         {
@@ -1244,6 +1314,8 @@
     "category": "math",
     "description": "« At least 2 elements » computed by removing the parts with exactly 2 elements instead of those with fewer than 2.",
     "signature": "2^6 − C(6,2) for 2^6 − 1 − 6",
+    "title": "Enlever les mauvais sous-ensembles pour « au moins »",
+    "why": "Le contraire de « au moins » est « moins de ». On enlève du total les sous-ensembles qui ont moins d’éléments que demandé.",
     "feedback": {
       "ar": [
         {

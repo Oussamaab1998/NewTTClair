@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import React from 'react';
 
+import { CATALOG } from '../app/exercises';
 import { saveStudentClass } from '../app/screens/chapters/studentClass';
 import { memoryStore } from '../storage/kv';
 import type { Event } from '../telemetry/events';
@@ -36,7 +37,9 @@ describe('the account on this phone', () => {
   it('a guest has 3 open exercises of his class; a code with an account opens everything', async () => {
     const { store, events, wrapper } = setup();
     const { result } = await renderHook(() => useAccount(), { wrapper });
-    expect(result.current.counts).toEqual({ open: 3, total: 4 });
+    // The total is every exercise of the app (it grows with each new one).
+    const total = CATALOG.filter(e => e.result.ok).length;
+    expect(result.current.counts).toEqual({ open: 3, total });
     expect(result.current.isOpen('bac2022p-sc-ex2')).toBe(true);
     const closed = ['bac2022c-ex2', 'bac2022c-ex4'].filter(
       id => !result.current.isOpen(id),
