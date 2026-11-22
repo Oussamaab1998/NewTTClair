@@ -28,6 +28,8 @@ export const CALC_ROWS: PadRows = [
 ];
 export const COUNTING_ROW: readonly PadKey[] = ['n', 'k', '!', 'choose'];
 export const NUMBER_COUNTING_ROW: readonly PadKey[] = ['!', 'choose'];
+/** A dénombrement count (3ème): factorials, C(n, k), A(n, k) and powers, numbers only. */
+export const FULL_COUNTING_ROW: readonly PadKey[] = ['!', 'choose', 'arrange', 'pow'];
 export const N_ROW: readonly PadKey[] = ['n', 'pow', 'choose'];
 
 /** An expression with x: its structure keys first, six keys a row (a 280 pt card). */
@@ -48,8 +50,12 @@ const FN_ROWS: PadRows = [
 export const TOOLS: readonly PadKey[] = ['back', 'left', 'right'];
 
 export interface PadOptions {
-  /** Counting keys: n, k, ! and C(n, k) (`true`), or ! and C(n, k) only (`'numbers'`). */
-  counting?: boolean | 'numbers';
+  /**
+   * Counting keys: n, k, ! and C(n, k) (`true`), or ! and C(n, k) only
+   * (`'numbers'`), or a dénombrement count with numbers only: !, C(n, k),
+   * A(n, k) and powers (`'full'`: `A(10,3)`, `3^10`, `5 × 6! × 4!`).
+   */
+  counting?: boolean | 'numbers' | 'full';
   /** A line written with a letter: x (the layered pad) or n (powers and C). */
   letters?: 'x' | 'n';
 }
@@ -69,6 +75,8 @@ export function padLayers({
   const extra =
     letters === 'n'
       ? N_ROW
+      : counting === 'full'
+      ? FULL_COUNTING_ROW
       : counting === 'numbers'
       ? NUMBER_COUNTING_ROW
       : counting
@@ -94,6 +102,7 @@ export type A11yName =
   | 'k'
   | 'factorial'
   | 'choose'
+  | 'arrange'
   | 'x'
   | 'e'
   | 'power'
@@ -122,6 +131,7 @@ export const A11Y: Partial<Record<PadKey, A11yName>> = {
   k: 'k',
   '!': 'factorial',
   choose: 'choose',
+  arrange: 'arrange',
   x: 'x',
   e: 'e',
   pow: 'power',

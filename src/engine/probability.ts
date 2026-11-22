@@ -21,7 +21,7 @@ import {
   type Fraction,
 } from './rational';
 
-export const BallColorSchema = z.enum(['red', 'black']);
+export const BallColorSchema = z.enum(['red', 'black', 'white']);
 export type BallColor = z.infer<typeof BallColorSchema>;
 
 // Ball ids are joined with '-' to build outcome ids.
@@ -65,6 +65,12 @@ export type EventSpec =
   | { id: 'any_value'; args: { value: number } }
   | { id: 'all_equal' }
   | { id: 'value_eq'; args: { valueFn?: ValueFn; value: number } }
+  /**
+   * The ball drawn at that place (1 = the first drawn) carries that value
+   * (« la 2ᵉ boule est blanche »). Only on a draw in order: a simultaneous
+   * draw has no first ball (`eventOrderIssue`).
+   */
+  | { id: 'at_position'; args: { position: number; value: number } }
   | { id: 'not'; args: { event: EventSpec } }
   | { id: 'and' | 'or'; args: { events: EventSpec[] } };
 
@@ -79,6 +85,13 @@ export const EventSpecSchema: z.ZodType<EventSpec> = z.lazy(() =>
       id: z.literal('value_eq'),
       args: z.strictObject({
         valueFn: ValueFnSchema.optional(),
+        value: z.number().int(),
+      }),
+    }),
+    z.strictObject({
+      id: z.literal('at_position'),
+      args: z.strictObject({
+        position: z.number().int().min(1),
         value: z.number().int(),
       }),
     }),
@@ -208,6 +221,15 @@ export function satisfies(
       }
       return evaluateValueFn(fn, outcome) === event.args.value;
     }
+    case 'at_position': {
+      const ball = outcome.balls[event.args.position - 1];
+      if (!ball) {
+        throw new EngineError(
+          `no ball at place ${event.args.position}: ${outcome.balls.length} drawn`,
+        );
+      }
+      return ball.value === event.args.value;
+    }
     case 'not':
       return !satisfies(event.args.event, outcome, ctx);
     case 'and':
@@ -215,6 +237,43 @@ export function satisfies(
     case 'or':
       return event.args.events.some(e => satisfies(e, outcome, ctx));
   }
+}
+
+/** The places an event reads (`at_position`), however deep in not / and / or. */
+export function positionsRead(event: EventSpec): number[] {
+  switch (event.id) {
+    case 'at_position':
+      return [event.args.position];
+    case 'not':
+      return positionsRead(event.args.event);
+    case 'and':
+    case 'or':
+      return event.args.events.flatMap(positionsRead);
+    default:
+      return [];
+  }
+}
+
+/**
+ * Why an event cannot be read on a draw, or null: a place on a simultaneous
+ * draw (no first ball, no second), or a place past the k balls drawn.
+ */
+export function eventOrderIssue(
+  event: EventSpec,
+  draw: Draw,
+  k: number,
+): string | null {
+  const places = positionsRead(event);
+  if (places.length === 0) {
+    return null;
+  }
+  if (draw === 'simultaneous') {
+    return 'at_position needs a draw in order (a simultaneous draw has no first ball)';
+  }
+  const past = places.find(p => p > k);
+  return past !== undefined
+    ? `at_position ${past}: only ${k} balls are drawn`
+    : null;
 }
 
 export function matchingOutcomes(

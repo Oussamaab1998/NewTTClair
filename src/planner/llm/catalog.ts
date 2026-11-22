@@ -108,7 +108,7 @@ export function propsOf(id: ComponentName): string {
   if (!meta) {
     throw new Error(`${id} not in registry`);
   }
-  const s = zodToJsonSchema(meta.schema);
+  const s = zodToJsonSchema(meta.aiSchema ?? meta.schema);
   const drop = new Set([
     ...(LLM_PROPS_EXCLUDED[id] ?? []),
     ...(meta.usesExperiment ? EXPERIMENT_FIELDS : []),

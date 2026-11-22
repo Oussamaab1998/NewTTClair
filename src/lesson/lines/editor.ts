@@ -55,8 +55,11 @@ export type Node =
    * It types, moves, selects and deletes exactly like ( ).
    */
   | { k: 'group'; body: Node[]; fn?: Fn; lock?: true }
-  /** C(n, r): r chosen among n, drawn C with n below and r above (C_n^r). */
-  | { k: 'choose'; n: Node[]; r: Node[]; lock?: true }
+  /**
+   * C(n, r): r chosen among n, drawn C with n below and r above (C_n^r).
+   * With `f: 'A'` it is A(n, r), the arrangements, drawn and read the same way.
+   */
+  | { k: 'choose'; n: Node[]; r: Node[]; f?: 'A'; lock?: true }
   /** A blank of a scaffold: he writes in it; it is never locked. */
   | { k: 'hole'; fill: Node[] };
 
@@ -153,6 +156,8 @@ export type Key =
   | 'group'
   /** An empty C(n, r), the cursor in n. */
   | 'choose'
+  /** An empty A(n, r) (arrangements), the cursor in n. */
+  | 'arrange'
   | 'left'
   | 'right'
   /** Leaves the nearest parenthesis group (the cursor goes after it). */
@@ -234,16 +239,23 @@ function setSlot(
   );
 }
 
-const make = (key: 'frac' | 'pow' | 'group' | 'choose' | Fn): Node =>
+const make = (
+  key: 'frac' | 'pow' | 'group' | 'choose' | 'arrange' | Fn,
+): Node =>
   key === 'frac'
     ? { k: 'frac', num: [], den: [] }
     : key === 'pow'
     ? { k: 'pow', exp: [] }
     : key === 'choose'
     ? { k: 'choose', n: [], r: [] }
+    : key === 'arrange'
+    ? { k: 'choose', n: [], r: [], f: 'A' }
     : isFnKey(key)
     ? { k: 'group', body: [], fn: key }
     : { k: 'group', body: [] };
+
+/** The letter of a C(n, r) node: C, or A for arrangements. */
+const chooseLetter = (n: { f?: 'A' }): 'C' | 'A' => n.f ?? 'C';
 
 const isSym = (n: Node | undefined, ...vs: string[]) =>
   n?.k === 'sym' && vs.includes(n.v);
@@ -614,6 +626,7 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
     case 'pow':
     case 'group':
     case 'choose':
+    case 'arrange':
     case 'ln':
     case 'sqrt':
     case 'abs':
@@ -635,15 +648,16 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
           ...sl.slice(at),
         ]),
         cursor: { path: [...path, { i: at, slot: slotsOf(node)[0]! }], at: 0 },
-        // The undo chip of the analysis lines (no C(n, r) key there).
-        ...(key !== 'choose' && {
-          change:
-            key === 'frac'
-              ? ('fraction' as const)
-              : key === 'pow'
-              ? ('power' as const)
-              : ('group' as const),
-        }),
+        // The undo chip of the analysis lines (no C(n, r) or A(n, r) key there).
+        ...(key !== 'choose' &&
+          key !== 'arrange' && {
+            change:
+              key === 'frac'
+                ? ('fraction' as const)
+                : key === 'pow'
+                ? ('power' as const)
+                : ('group' as const),
+          }),
       };
     }
     case 'left': {
@@ -977,7 +991,7 @@ export function serialize(nodes: readonly Node[]): string {
         case 'group':
           return `${n.fn ?? ''}(${serialize(n.body)})`;
         case 'choose':
-          return `C((${serialize(n.n)}),(${serialize(n.r)}))`;
+          return `${chooseLetter(n)}((${serialize(n.n)}),(${serialize(n.r)}))`;
         case 'hole':
           return `(${serialize(n.fill)})`;
       }
@@ -1015,7 +1029,7 @@ export function toLine(nodes: readonly Node[]): string {
         case 'group':
           return `${n.fn ?? ''}(${toLine(n.body)})`;
         case 'choose':
-          return `C(${toLine(n.n)},${toLine(n.r)})`;
+          return `${chooseLetter(n)}(${toLine(n.n)},${toLine(n.r)})`;
         case 'hole':
           return oneAtom(n.fill) ? toLine(n.fill) : `(${toLine(n.fill)})`;
       }
@@ -1073,15 +1087,17 @@ export function deserialize(raw: string): Node[] | null {
       } else if (c === '^') {
         i += 1;
         nodes.push({ k: 'pow', exp: slot() });
-      } else if (c === 'C') {
-        // "C((n),(r))"
+      } else if (c === 'C' || c === 'A') {
+        // "C((n),(r))", or "A((n),(r))" for arrangements
         i += 1;
         expect('(');
         const n = slot();
         expect(',');
         const r = slot();
         expect(')');
-        nodes.push({ k: 'choose', n, r });
+        nodes.push(
+          c === 'A' ? { k: 'choose', n, r, f: 'A' } : { k: 'choose', n, r },
+        );
       } else if (c === '(') {
         nodes.push(fracOrGroup());
       } else {
@@ -1329,13 +1345,19 @@ function fromSide(
   let i = 0;
   while (i < side.length) {
     const c = side[i]!;
-    if (c === 'C' && side[i + 1] === '(') {
+    if ((c === 'C' || c === 'A') && side[i + 1] === '(') {
       const close = closing(side, i + 1);
       const body = close < 0 ? '' : side.slice(i + 2, close);
       const args = body.split(body.includes(';') ? ';' : ',');
       const n = args.length === 2 ? fromSide(args[0]!, variables, parts) : null;
       const r = n && fromSide(args[1]!, variables, parts);
-      const name = r && hold([{ k: 'choose', n: n!, r }]);
+      const name =
+        r &&
+        hold([
+          c === 'A'
+            ? { k: 'choose', n: n!, r, f: 'A' }
+            : { k: 'choose', n: n!, r },
+        ]);
       if (!name) {
         return null;
       }

@@ -75,6 +75,8 @@ export interface LineEntryProps {
   letters?: 'x' | 'n' | null;
   /** Expressions the statement prints (graph.printed): the piece chips and e-variants of a line with x. */
   printed?: readonly string[];
+  /** The question asks a count: the dénombrement keys (!, C, A, powers) on every line step. */
+  countingKeys?: boolean;
   testID?: string;
 }
 
@@ -154,7 +156,7 @@ export function LineEntry(p: LineEntryProps) {
       tiles={tiles}
       {...(variants && { variants })}
       scaffold={scaffold}
-      counting={countingFor(p.step.key)}
+      counting={p.countingKeys ? 'full' : countingFor(p.step.key)}
       {...(p.letters && { letters: p.letters })}
       readonly={!p.active}
       disabled={p.disabled ?? false}

@@ -12,6 +12,7 @@ import { z } from 'zod';
 import { RichView } from '../../lesson/feed/RichView';
 import type { Outcome } from '../../engine/probability';
 import { useEmit, type ViewProps } from '../host';
+import { makeExplored } from '../probability2/finding';
 import {
   ballLabels,
   colorIndexes,
@@ -23,35 +24,46 @@ import type { UrnProps } from './schemas';
 import { Panel, Readout, styles as ui } from './ui';
 import { theme } from '../../theme';
 
-const SnapshotSchema = z.object({ selected: z.array(z.string()) });
+const SnapshotSchema = z.object({
+  selected: z.array(z.string()),
+  explored: z.boolean().optional(),
+});
 
 /**
- * The urn: balls with their values; in "select" mode the student draws k balls
- * by tapping them (teaches the sample space and the simultaneous draw).
+ * The urn: balls with their values (a coloured ball by its letter: R, N, B
+ * on a white ball drawn with an outline); in "select" mode the student draws
+ * k balls by tapping them (teaches the sample space and the simultaneous
+ * draw). On the board (`explore`), drawing k balls emits `explored`: the gate.
  */
 export function Urn(p: ViewProps<UrnProps>) {
   const { t } = useTranslation();
-  const { balls, draw, k, mode, markDuplicates, valueFn, insight } = p.props;
+  const { balls, draw, k, mode, markDuplicates, valueFn, insight, explore } =
+    p.props;
   const labels = useMemo(
     () => ballLabels(balls, markDuplicates),
     [balls, markDuplicates],
   );
   const colorIndex = useMemo(() => colorIndexes(balls), [balls]);
-  const initial = useMemo(() => {
-    const snap = SnapshotSchema.safeParse(p.snapshot);
-    return snap.success ? snap.data.selected : p.props.selected ?? [];
+  const snap = useMemo(() => {
+    const parsed = SnapshotSchema.safeParse(p.snapshot);
+    return parsed.success ? parsed.data : null;
     // Initial state only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const initial = snap?.selected ?? p.props.selected ?? [];
   const sel = useRef<string[]>(initial);
+  const explored = useRef(snap?.explored === true);
   const [selected, setSelected] = useState<string[]>(initial);
   const emit = useEmit('Urn', p);
   const canTap = p.mode === 'interactive' && mode === 'select';
 
   useImperativeHandle(
     p.ref,
-    () => ({ getStateSnapshot: () => ({ selected }) }),
-    [selected],
+    () => ({
+      getStateSnapshot: () =>
+        explore ? { selected, explored: explored.current } : { selected },
+    }),
+    [selected, explore],
   );
 
   const toggle = useCallback(
@@ -82,9 +94,13 @@ export function Urn(p: ViewProps<UrnProps>) {
           outcomeId: o.id,
           ...(valueFn && { value: valueOf(valueFn, o) }),
         });
+        if (explore && !explored.current) {
+          explored.current = true;
+          emit('explored', makeExplored('draw_complete', 'done'));
+        }
       }
     },
-    [balls, emit, k, valueFn],
+    [balls, emit, k, valueFn, explore],
   );
 
   const complete = selected.length === k ? drawnOutcome(balls, selected) : null;
@@ -114,7 +130,7 @@ export function Urn(p: ViewProps<UrnProps>) {
                 styles.ball,
                 tone
                   ? [
-                      { backgroundColor: tone.fill, borderColor: tone.fill },
+                      { backgroundColor: tone.fill, borderColor: tone.edge },
                       on && styles.colorBallOn,
                     ]
                   : on && styles.ballOn,

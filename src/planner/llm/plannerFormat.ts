@@ -51,6 +51,11 @@ export const LLM_PROPS_EXCLUDED: Partial<Record<ComponentName, string[]>> = {
   LawChart: ['law'],
   // Simulation 2026-10-22: invented marker fields; the curve alone is enough.
   FunctionPlot: ['markers'],
+  // The lesson board's gate (authored script frames only): the AI never holds a stage.
+  Urn: ['explore'],
+  OutcomeSpace: ['explore'],
+  EventPicker: ['explore'],
+  ComplementView: ['explore'],
 };
 
 /** Placeholder whose JSON Schema is replaced by the per-component anyOf. */

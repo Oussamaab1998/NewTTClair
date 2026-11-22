@@ -9,7 +9,7 @@ import { parseExpression, toLatex } from '../engine/expression';
 import { fractionToLatex, fractionToPlain } from '../engine/format';
 import type { Fraction } from '../engine/rational';
 import type { Finding, Rich } from '../content/schema';
-import type { Graph, GraphNode } from './graph';
+import { chainOpts, type Graph, type GraphNode } from './graph';
 import { exprSides } from './exprLine';
 import { evalChain } from './lineChain';
 
@@ -47,7 +47,7 @@ export function isExplained(g: Graph, nodeId: string, raw: string): boolean {
   if (n.expr) {
     return true;
   }
-  const c = evalChain(raw);
+  const c = evalChain(raw, chainOpts(g));
   if (c.kind === 'unreadable') {
     return false;
   }
@@ -156,7 +156,7 @@ export function fillSkeleton(input: {
     if (raw === undefined || !isExplained(input.graph, id, raw)) {
       return null;
     }
-    const c = evalChain(raw);
+    const c = evalChain(raw, chainOpts(input.graph));
     return c.kind === 'unreadable' ? null : c.value;
   };
   // A step written with a letter: the last side of his last line.

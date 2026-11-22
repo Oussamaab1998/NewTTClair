@@ -88,6 +88,17 @@ describe('a method exercise loads', () => {
     expect(!r.ok && r.errors.join(' ')).toMatch(/zzz/);
   });
 
+  it('refuses graph names for a node the graph does not have', () => {
+    const raw = methodExercise();
+    const step = raw.parts[0]!.groups[0]!.steps[1] as unknown as {
+      graph: { names?: Record<string, unknown> };
+    };
+    step.graph.names = { zzz_node: { ar: [{ ar: 'كلمة' }] } };
+    const r = loadExercise(raw, misc);
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.errors.join(' ')).toMatch(/has no node zzz_node/);
+  });
+
   it('refuses a wrong-value row that names an unknown misconception', () => {
     const r = loadExercise(methodExercise(), []);
     expect(r.ok).toBe(false);

@@ -8,7 +8,12 @@
 import type { PlanCardRef } from '../content/schema';
 import { readback, type Readback } from './factorForm';
 import { exprSides, judgeExprLine } from './exprLine';
-import type { Graph, GraphNode, PlanCardKey } from './graph';
+import {
+  chainOpts,
+  type Graph,
+  type GraphNode,
+  type PlanCardKey,
+} from './graph';
 import { evalChain, mismatchLine, type ChainFailure } from './lineChain';
 import {
   matchLine,
@@ -132,7 +137,7 @@ export function evaluateLine(input: {
       ),
     };
   }
-  const line = evalChain(input.raw);
+  const line = evalChain(input.raw, chainOpts(input.graph));
   if (line.kind === 'unreadable') {
     return {
       readback: null,
@@ -231,7 +236,7 @@ export function reviewLine(
       };
     }
   }
-  const line = evalChain(raw);
+  const line = evalChain(raw, chainOpts(graph));
   if (line.kind === 'unreadable') {
     return { outcome: 'other' };
   }

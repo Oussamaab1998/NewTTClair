@@ -24,23 +24,37 @@ import type {
 // The domain templates register when the library is loaded.
 import { HIS_BLANK } from './findings';
 import './library';
-import { buildGraphFor, templateOf } from './templates';
+import { buildGraphFor, templateOf, type GraphCtx } from './templates';
 import { studentFacingIssues } from './words';
 
 type Block = Exercise['parts'][number]['groups'][number]['steps'][number];
 
+/** The red (value 1) and black (value 0) counts of an experiment, when it has only those two. */
 export function urnCounts(
-  ex: Exercise,
+  experiment: Exercise['experiment'],
 ): { reds: number; blacks: number; k: number } | null {
-  const urn = ex.experiment?.urn;
+  const urn = experiment?.urn;
   if (!urn) {
     return null;
   }
   const reds = urn.filter(b => b.value === 1).length;
   const blacks = urn.filter(b => b.value === 0).length;
   return reds + blacks === urn.length
-    ? { reds, blacks, k: ex.experiment!.k }
+    ? { reds, blacks, k: experiment!.k }
     : null;
+}
+
+/** What a question's templates build on: its own experiment (named), else the exercise's. */
+function baseOf(
+  ex: Exercise,
+  part: Exercise['parts'][number],
+): Omit<GraphCtx, 'inputs'> {
+  const experiment =
+    (part.experiment !== undefined
+      ? ex.experiments?.[part.experiment]
+      : undefined) ?? ex.experiment;
+  const urn = urnCounts(experiment) ?? undefined;
+  return { ...(urn && { urn }), ...(experiment && { experiment }) };
 }
 
 function hasCycle(cards: readonly PlanCard[]): boolean {
@@ -108,12 +122,13 @@ type Head = { now: Rich; why: Rich; next: Rich };
 
 function expandOne(
   ex: Exercise,
+  part: Exercise['parts'][number],
   m: MethodStep,
   errors: string[],
 ): Step[] | null {
   const before = errors.length;
   const err = (msg: string) => errors.push(`${m.id}: ${msg}`);
-  const urn = urnCounts(ex) ?? undefined;
+  const onUrn = baseOf(ex, part);
   const tpl = templateOf(m.graph.template);
   let nodeIds = new Set<string>();
   if (!tpl) {
@@ -121,7 +136,7 @@ function expandOne(
   } else if (!m.inputs) {
     // With inputs from an earlier question the graph can only be built by the loader (it has them); it checks it there.
     try {
-      const g = buildGraphFor(m.graph, { ...(urn && { urn }), inputs: {} });
+      const g = buildGraphFor(m.graph, { ...onUrn, inputs: {} });
       nodeIds = new Set(g.nodes.map(n => n.id));
     } catch (e) {
       err(`graph: ${(e as Error).message}`);
@@ -203,7 +218,7 @@ function expandOne(
   }
   for (const slot of m.similar ?? []) {
     try {
-      buildGraphFor(slot.graph, { ...(urn && { urn }), inputs: {} });
+      buildGraphFor(slot.graph, { ...onUrn, inputs: {} });
     } catch (e) {
       err(`similar ${slot.id}: ${(e as Error).message}`);
     }
@@ -505,7 +520,7 @@ export function expandMethodSteps(ex: Exercise): {
           return [s];
         }
         touched = true;
-        return expandOne(ex, s, errors) ?? [];
+        return expandOne(ex, p, s, errors) ?? [];
       }),
     })),
   }));

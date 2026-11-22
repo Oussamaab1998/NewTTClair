@@ -7,9 +7,17 @@ import { z } from 'zod';
 
 import { FN_IDS, evalFn, limitProbe, toRational } from './analysis';
 import {
+  chooseInverse,
+  MAX_ENUMERATION,
+  outcomeCountOf,
+} from './combinatorics';
+import { parseCountingAnswer } from './expression/counting';
+import { intSetCount, IntSetSpecSchema, MAX_INT_SET_N } from './intSets';
+import {
   BallSchema,
   DrawSchema,
   enumerateOutcomes,
+  eventOrderIssue,
   EventSpecSchema,
   expectation,
   law,
@@ -19,6 +27,7 @@ import {
   smallestN,
   ValueFnSchema,
   variance,
+  type EventSpec,
   type Outcome,
 } from './probability';
 import {
@@ -27,6 +36,7 @@ import {
   EngineError,
   frac,
   mul,
+  pow,
   sub,
   type Fraction,
 } from './rational';
@@ -56,13 +66,39 @@ function outcomes(ctx: CallContext): Outcome[] {
     throw new EngineError('this call needs an exercise experiment');
   }
   const { urn, draw, k } = ctx.experiment;
+  // 3^10 votes or 10! seatings are counted by formula (countExpr), never listed.
+  const size = outcomeCountOf(draw, urn.length, k);
+  if (size > MAX_ENUMERATION) {
+    throw new EngineError(
+      `${size} outcomes: too many to list (cap ${MAX_ENUMERATION}); use countExpr`,
+    );
+  }
   return enumerateOutcomes(urn, draw, k);
 }
+
+/** A counting expression is at most this long (the lines editor's limit). */
+const COUNT_EXPR_MAX = 200;
 
 const EventArgs = z.strictObject({
   event: EventSpecSchema,
   valueFn: ValueFnSchema.optional(),
 });
+
+/** The draws of an event's question, once the event can be read on them (`at_position` needs an order). */
+function outcomesFor(
+  events: readonly (EventSpec | undefined)[],
+  ctx: CallContext,
+): Outcome[] {
+  const all = outcomes(ctx);
+  const { draw, k } = ctx.experiment!;
+  for (const e of events) {
+    const issue = e ? eventOrderIssue(e, draw, k) : null;
+    if (issue) {
+      throw new EngineError(issue);
+    }
+  }
+  return all;
+}
 
 const def = <A>(d: CallDef<A>): CallDef<unknown> => d as CallDef<unknown>;
 
@@ -79,20 +115,31 @@ export const ENGINE_CALLS = {
       frac(
         matchingOutcomes(
           a.event,
-          outcomes(ctx),
+          outcomesFor([a.event], ctx),
           a.valueFn ? { valueFn: a.valueFn } : {},
         ).length,
       ),
   }),
-  /** p(event), reduced. */
+  /**
+   * p(event), reduced. With `given`: the probability among the outcomes
+   * where `given` holds (« la probabilité de R si la première boule est R »,
+   * a second-level branch of a tree, no conditional notation).
+   */
   probability: def({
-    args: EventArgs,
-    run: (a, ctx) =>
-      probability(
-        a.event,
-        outcomes(ctx),
-        a.valueFn ? { valueFn: a.valueFn } : {},
-      ).reduced,
+    args: z.strictObject({
+      event: EventSpecSchema,
+      valueFn: ValueFnSchema.optional(),
+      given: EventSpecSchema.optional(),
+    }),
+    run: (a, ctx) => {
+      const opts = a.valueFn ? { valueFn: a.valueFn } : {};
+      const all = outcomesFor([a.event, a.given], ctx);
+      const space = a.given ? matchingOutcomes(a.given, all, opts) : all;
+      if (space.length === 0) {
+        throw new EngineError('the given event never happens');
+      }
+      return probability(a.event, space, opts).reduced;
+    },
   }),
   /** C(n, k). */
   choose: def({
@@ -101,6 +148,14 @@ export const ENGINE_CALLS = {
       k: z.number().int().min(0),
     }),
     run: a => frac(choose(a.n, a.k)),
+  }),
+  /** The whole n with C(n, k) = value (« C(n, 2) = 45 »: 10); none: refused. */
+  chooseSolve: def({
+    args: z.strictObject({
+      k: z.number().int().min(1).max(10),
+      value: z.number().int().min(1),
+    }),
+    run: a => frac(chooseInverse(a.k, a.value)),
   }),
   /** 1 − p, for complement exercises that are not about the urn. */
   oneMinus: def({
@@ -175,6 +230,64 @@ export const ENGINE_CALLS = {
           ...(a.nMin !== undefined && { nMin: a.nMin }),
         }),
       ),
+  }),
+  /**
+   * The exact value of a counting expression: C(a,b), A(a,b), n!, ^, + − ×
+   * and brackets ("C(10,4) - C(8,2)", "5*6!*4!", "3^10"), read by the
+   * Worksheet's own parser (`parseCountingAnswer`), so a formula value needs
+   * no factor typed by hand. A count is a whole number ≥ 0: anything else,
+   * an unreadable expression or an argument past the exact limits is refused.
+   */
+  countExpr: def({
+    args: z.strictObject({ expr: z.string().min(1).max(COUNT_EXPR_MAX) }),
+    run: a => {
+      const r = parseCountingAnswer(a.expr);
+      if (!r.ok) {
+        throw new EngineError(`cannot count "${a.expr}" (${r.reason})`);
+      }
+      const [num, den] = r.value;
+      if (den !== 1 || num < 0) {
+        throw new EngineError(
+          `"${a.expr}" is ${num}/${den}, not a whole count`,
+        );
+      }
+      return r.value;
+    },
+  }),
+  /**
+   * The cardinal of a set of whole numbers of E = {1, …, n} built from
+   * « multiple of d », and / or / not (src/engine/intSets.ts): card(M₄) is
+   * `{ n: 60, set: { id: 'multiple_of', args: { d: 4 } } }`. Counted by
+   * listing E, never by a formula. Needs no experiment.
+   */
+  intSetCount: def({
+    args: z.strictObject({
+      n: z.number().int().min(1).max(MAX_INT_SET_N),
+      set: IntSetSpecSchema,
+    }),
+    run: a => frac(intSetCount(a.n, a.set)),
+  }),
+  /**
+   * The coefficient of x^k in the expansion of (a·x + b)^n: C(n, k) a^k
+   * b^(n−k), exact and signed (the coefficient of x³ in (2x − 1)⁶ is
+   * −160). Past the safe integers it is refused, never rounded.
+   */
+  binomialCoef: def({
+    args: z.strictObject({
+      n: z.number().int().min(0).max(60),
+      a: z.number().int(),
+      b: z.number().int(),
+      k: z.number().int().min(0),
+    }),
+    run: a => {
+      if (a.k > a.n) {
+        throw new EngineError(`no x^${a.k} in a power ${a.n}`);
+      }
+      return mul(
+        mul(frac(choose(a.n, a.k)), pow(frac(a.a), a.k)),
+        pow(frac(a.b), a.n - a.k),
+      );
+    },
   }),
   /** Product of integers (numeric twins: 0 × 2). */
   product: def({

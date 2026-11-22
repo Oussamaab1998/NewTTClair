@@ -17,6 +17,7 @@ import { z } from 'zod';
 import type { CaseSpec } from '../ai/session/state';
 import { fractionToPlain } from '../engine/format';
 import { isExplained } from '../method/findings';
+import { chainOpts } from '../method/graph';
 import { evalChain } from '../method/lineChain';
 import type { KeyValueStore } from '../storage/kv';
 import {
@@ -173,7 +174,7 @@ function valuesOf(
   const graph = ctx.pack.main?.graph;
   const out: Record<string, string> = {};
   for (const [node, raw] of Object.entries(lines)) {
-    const c = evalChain(raw);
+    const c = evalChain(raw, graph ? chainOpts(graph) : {});
     if (graph && c.kind !== 'unreadable' && isExplained(graph, node, raw)) {
       out[node] = fractionToPlain(c.value);
     }

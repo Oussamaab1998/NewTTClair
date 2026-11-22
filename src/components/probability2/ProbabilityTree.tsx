@@ -58,17 +58,20 @@ const SnapshotSchema = z.object({
 });
 
 /**
- * A probability tree as the exam prints it: the root at the left, two levels
- * of branches (A or not A, then F or not F), drawn left to right in every
- * locale. On a branch: its value as given, a value the student found (bold,
- * with a tick), a "?" in a box (the one asked for now has a thick edge), or
- * nothing. The branches of the current step are thicker and end with an
- * arrowhead. In counts mode the same tree counts people: a whole number at
- * the root and at the end of each branch, no probability. `compact` is the
- * step-card size (no frame). The picture computes nothing: every value is a
- * prop. Interactive: a tap on the end of a path marks it and writes its
- * visible values as a product, never the result; `explored` once every path
- * was looked at (it is not a gate: a read-only tree never holds the lesson).
+ * A probability tree as the exam prints it: the root at the left, two or
+ * three levels of branches (A or not A, then F or not F; or three games won
+ * or lost), drawn left to right in every locale. On a branch: its value as
+ * given, a value the student found (bold, with a tick), a "?" in a box (the
+ * one asked for now has a thick edge), or nothing. The branches of the
+ * current step are thicker and end with an arrowhead. At the end of each
+ * path, its name when the tree names them (GGG; bold on the marked path). In
+ * counts mode the same tree counts people: a whole number at the root and at
+ * the end of each branch, no probability. `compact` is the step-card size
+ * (no frame; a tree of three levels then writes values on its marked
+ * branches only). The picture computes nothing: every value is a prop.
+ * Interactive: a tap on the end of a path marks it and writes its visible
+ * values as a product, never the result; `explored` once every path was
+ * looked at (it is not a gate: a read-only tree never holds the lesson).
  */
 export function ProbabilityTree(p: ViewProps<ProbabilityTreeProps>) {
   const { t } = useTranslation();
@@ -299,6 +302,20 @@ function Edge({ edge: e }: { edge: LaidEdge }) {
         />
       )}
       {e.count && <Value value={e.count} id={e.id} role="count" />}
+      {e.name && (
+        <SvgText
+          testID={`tree-name-${e.id}`}
+          x={e.name.x}
+          y={e.name.y}
+          fontSize={e.name.size}
+          fontFamily={theme.font.family.math.family}
+          fontStyle={theme.font.style.italic}
+          {...(e.name.bold && { fontWeight: theme.font.weight.bold })}
+          fill={INK}
+        >
+          {e.name.text}
+        </SvgText>
+      )}
     </G>
   );
 }

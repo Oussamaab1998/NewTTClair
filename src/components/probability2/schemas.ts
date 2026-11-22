@@ -12,6 +12,7 @@ import { MAX_ENUMERATION, choose } from '../../engine/combinatorics';
 import {
   assertNoCoincidence,
   distinctAtGrid,
+  type PoolSpec,
   type StageSpec,
 } from '../../engine/coincidence';
 import { spreadFrame } from '../../engine/distribution';
@@ -30,6 +31,7 @@ import {
   sumRat,
 } from '../../engine/rationalFormat';
 import { repeatedRuns, tally } from '../../engine/runs';
+import { MAX_STAGES, stagedFactors } from '../../engine/stagedCount';
 import { checkTree, type TreeBranch } from '../../engine/tree';
 import { URN_TEMPLATES, generateUrnVariant } from '../../engine/urnVariants';
 import {
@@ -133,18 +135,51 @@ export function resolvedBoxMode(p: GroupBoxesProps): 'show_all' | 'one_box_expan
 
 const Label = z.string().regex(/^[A-Za-z0-9]{1,10}$/);
 
+/** Items of a ChoiceProduct pool (each one a chip when its stage is open). */
+export const MAX_POOL = 10;
+
+/**
+ * One stage of a ChoiceProduct, of one of three kinds:
+ * - a list: `balls` or `labels`, and `size` (pick 1 item, or a pair...), as
+ *   in the two-stage picture;
+ * - a stage of the pool: `from`, a group's label or `all` (one item of what
+ *   is left; with `pool.repeat` the whole group again);
+ * - a block: `block`, the group glued side by side over the places of the
+ *   pool (one place per item); the only stage of its picture.
+ */
 const StageSchema = z
   .strictObject({
-    /** Arabic name of the stage ("a red ball"): content text, checked as any Rich. */
+    /** Arabic name of the stage ("a red ball", «président»): content text, checked as any Rich. */
     title: RichSchema.optional(),
+    /** Its short LTR name in the strip of more than 4 stages (m1, L2). Default: its number. */
+    tag: Label.optional(),
     balls: z.array(BallSchema).min(1).max(8).optional(),
     labels: z.array(Label).min(1).max(8).optional(),
-    /** How many of the items the student picks (1: one item; 2: a pair). */
-    size: z.number().int().min(1).max(3),
+    /** A list stage: how many of the items the student picks (1: one item; 2: a pair). */
+    size: z.number().int().min(1).max(3).optional(),
+    /** A pool stage: one item of the group with this label, or `all` (any item left). */
+    from: Label.optional(),
+    /** A block stage: the label of the group glued in the block. */
+    block: Label.optional(),
   })
   .superRefine((s, ctx) => {
+    const list = s.balls !== undefined || s.labels !== undefined || s.size !== undefined;
+    if ([list, s.from !== undefined, s.block !== undefined].filter(Boolean).length !== 1) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a stage lists its items (balls or labels, and size), takes from the pool (from) or is a block (block)',
+      });
+      return;
+    }
+    if (!list) {
+      return;
+    }
     if ((s.balls === undefined) === (s.labels === undefined)) {
       ctx.addIssue({ code: 'custom', message: 'a stage has balls or labels, not both and not neither' });
+      return;
+    }
+    if (s.size === undefined) {
+      ctx.addIssue({ code: 'custom', path: ['size'], message: 'a list stage says how many items are picked' });
       return;
     }
     const n = (s.balls ?? s.labels)!.length;
@@ -170,29 +205,101 @@ const StageSchema = z
   });
 export type StageProps = z.output<typeof StageSchema>;
 
+/**
+ * The items the pool and block stages share, in groups: 6 girls F1..F6 and
+ * 4 boys G1..G4 (each item is labelled by its group and its number).
+ */
+const PoolSchema = z.strictObject({
+  groups: z
+    .array(z.strictObject({ label: Label, count: z.number().int().min(1).max(MAX_POOL) }))
+    .min(1)
+    .max(3),
+  /** true: every stage chooses in its whole group again (a vote: 3, 3, ..., 3). false: what a stage takes is gone (10, 9, 8). */
+  repeat: z.boolean().default(false),
+});
+export type PoolProps = z.output<typeof PoolSchema>;
+
+/** The engine's view of a stage. */
+export function stageSpecOf(s: StageProps): StageSpec {
+  if (s.from !== undefined) {
+    return { from: s.from };
+  }
+  if (s.block !== undefined) {
+    return { block: s.block };
+  }
+  const n = (s.balls ?? s.labels ?? []).length;
+  return s.size === 1 ? { options: n } : { n, k: s.size ?? 1 };
+}
+
+/** The engine's view of the pool. */
+export const poolSpecOf = (pool: PoolProps): PoolSpec => ({
+  groups: pool.groups.map(g => ({ name: g.label, count: g.count })),
+  repeat: pool.repeat,
+});
+
 export const ChoiceProductPropsSchema = z
   .strictObject({
-    stages: z.array(StageSchema).length(2),
-    /** and: rows x columns. or: the two lists end to end. */
+    /** 2 to 10 stages (a block stage stands alone). */
+    stages: z.array(StageSchema).min(1).max(MAX_STAGES),
+    /** The items the pool and block stages take from; absent for list stages. */
+    pool: PoolSchema.optional(),
+    /** and: the stages multiply (rows x columns for two lists). or: they add (end to end). */
     mode: z.enum(['and', 'or']).default('and'),
-    /** The student can switch between the two pictures (they are two different counts). */
+    /** The student can switch between the two pictures (they are two different counts). A block has no switch. */
     allowSwitch: z.boolean().default(true),
-    /** The counts must tell a + b from a x b, and a choice of k from its balls. */
+    /** The counts must tell a + b from a x b, a choice of k from its balls, a shrinking stage from a repeated one... */
     meantToDistinguish: z.boolean().default(true),
     insight: RichSchema.optional(),
   })
   .superRefine((p, ctx) => {
+    if (p.pool) {
+      const total = p.pool.groups.reduce((sum, g) => sum + g.count, 0);
+      if (total > MAX_POOL) {
+        ctx.addIssue({ code: 'custom', path: ['pool'], message: `${total} items: a pool holds at most ${MAX_POOL}` });
+        return;
+      }
+    }
+    const stages = p.stages.map(stageSpecOf);
+    const pool = p.pool && poolSpecOf(p.pool);
+    const st = engineIssue(ctx, ['stages'], () => stagedFactors(stages, pool));
+    if (!st) {
+      return;
+    }
+    if (st.shape === 'block' && p.mode === 'or') {
+      ctx.addIssue({ code: 'custom', path: ['mode'], message: 'a block multiplies its factors: no OR' });
+      return;
+    }
     if (p.meantToDistinguish) {
-      const stages: StageSpec[] = p.stages.map(s => {
-        const n = (s.balls ?? s.labels ?? []).length;
-        return s.size === 1 ? { options: n } : { n, k: s.size };
-      });
       engineIssue(ctx, ['stages'], () =>
-        assertNoCoincidence({ kind: 'staged', mode: p.mode, stages }),
+        assertNoCoincidence({ kind: 'staged', mode: p.mode, stages, ...(pool && { pool }) }),
       );
     }
   });
 export type ChoiceProductProps = z.output<typeof ChoiceProductPropsSchema>;
+
+/**
+ * ChoiceProduct as the AI reads it: the two-list form only (the shape it had
+ * before the stages of a pool and the block). Every spec of this form is
+ * checked by ChoiceProductPropsSchema like any other; the AI is told about
+ * the pool and the block at the AI-selector round, not before, so the cached
+ * prompts of the urn lesson stay byte-identical (src/ai/move/golden.scEx2.test.ts).
+ */
+export const ChoiceProductAiPropsSchema = z.strictObject({
+  stages: z
+    .array(
+      z.strictObject({
+        title: RichSchema.optional(),
+        balls: z.array(BallSchema).min(1).max(8).optional(),
+        labels: z.array(Label).min(1).max(8).optional(),
+        size: z.number().int().min(1).max(3),
+      }),
+    )
+    .length(2),
+  mode: z.enum(['and', 'or']).default('and'),
+  allowSwitch: z.boolean().default(true),
+  meantToDistinguish: z.boolean().default(true),
+  insight: RichSchema.optional(),
+});
 
 // ---------------------------------------------------------------------------
 // SlotsPattern
@@ -949,22 +1056,37 @@ const TreeLeafSchema = z.strictObject({
     .regex(/^[a-z][a-z0-9_]{0,30}$/)
     .optional(),
 });
-const TreeBranchSchema = TreeLeafSchema.extend({
+/** A branch of the second level: the end of a path, or the node of a third level. */
+const TreeMidSchema = TreeLeafSchema.extend({
   children: z.array(TreeLeafSchema).min(2).max(4).optional(),
 });
+const TreeBranchSchema = TreeLeafSchema.extend({
+  children: z.array(TreeMidSchema).min(2).max(4).optional(),
+});
 export type TreeLeafProps = z.output<typeof TreeLeafSchema>;
+export type TreeMidProps = z.output<typeof TreeMidSchema>;
 export type TreeBranchProps = z.output<typeof TreeBranchSchema>;
+/** Any branch of the tree, with what leaves its end (every level reads the same). */
+export type TreeEdgeProps = TreeLeafProps & {
+  children?: readonly TreeEdgeProps[] | undefined;
+};
+/** A tree with a third level has at most this many paths (8 rows on a phone). */
+export const MAX_DEEP_TREE_PATHS = 8;
 
 /** The tree as the engine reads it: a branch with no `p` is not known yet. */
-export function engineTree(branches: readonly TreeBranchProps[]): TreeBranch[] {
-  const one = (b: TreeLeafProps): TreeBranch => ({
-    id: b.id,
-    p: b.p === undefined ? null : parseRat(b.p),
+export function engineTree(branches: readonly TreeEdgeProps[]): TreeBranch[] {
+  return branches.map(b => {
+    const one: TreeBranch = {
+      id: b.id,
+      p: b.p === undefined ? null : parseRat(b.p),
+    };
+    return b.children ? { ...one, children: engineTree(b.children) } : one;
   });
-  return branches.map(b =>
-    b.children ? { ...one(b), children: b.children.map(one) } : one(b),
-  );
 }
+
+/** How many levels the tree has (1 to 3). */
+export const treeDepth = (edges: readonly TreeEdgeProps[]): number =>
+  Math.max(0, ...edges.map(e => 1 + (e.children ? treeDepth(e.children) : 0)));
 
 export const ProbabilityTreePropsSchema = z
   .strictObject({
@@ -975,19 +1097,38 @@ export const ProbabilityTreePropsSchema = z
     ask: TreeEdgeId.optional(),
     /** Counts mode: the people at the root; every branch then shows its `count` at its end (no probability on the branch). */
     rootCount: z.number().int().positive().optional(),
-    /** The step-card size. */
+    /**
+     * The step-card size. A tree of three levels on a step card writes a
+     * value only on its marked branches (and the "?" asked for): the names
+     * of the paths carry the reading.
+     */
     compact: z.boolean().default(false),
+    /**
+     * At the end of every path, its name: the labels along it (G G G read
+     * «GGG»), bold when the path is marked. Absent: on for a tree of three
+     * levels, off otherwise.
+     */
+    pathNames: z.boolean().optional(),
   })
   .superRefine((p, ctx) => {
     const bad = (path: (string | number)[], message: string) =>
       ctx.addIssue({ code: 'custom', path, message });
     const counts = p.rootCount !== undefined;
     const where = new Map<string, (string | number)[]>();
-    p.branches.forEach((b, i) => {
-      where.set(b.id, ['branches', i]);
-      b.children?.forEach((c, j) => where.set(c.id, ['branches', i, 'children', j]));
-    });
+    const place = (edges: readonly TreeEdgeProps[], path: (string | number)[]) =>
+      edges.forEach((e, i) => {
+        where.set(e.id, [...path, i]);
+        if (e.children) {
+          place(e.children, [...path, i, 'children']);
+        }
+      });
+    place(p.branches, ['branches']);
     const at = (id: string | null) => (id === null ? [] : where.get(id) ?? []);
+    const paths = (edges: readonly TreeEdgeProps[]): number =>
+      edges.reduce((n, e) => n + (e.children ? paths(e.children) : 1), 0);
+    if (treeDepth(p.branches) > 2 && paths(p.branches) > MAX_DEEP_TREE_PATHS) {
+      bad(['branches'], `a tree of three levels has at most ${MAX_DEEP_TREE_PATHS} paths`);
+    }
 
     // ids, the range of every known probability, and the sum at each node whose branches are all known
     const issues = engineIssue(ctx, ['branches'], () => checkTree(engineTree(p.branches)));
@@ -1025,12 +1166,19 @@ export const ProbabilityTreePropsSchema = z
         bad(path, `the counts add up to ${sum}, not ${parent}`);
       }
     };
-    level(p.branches, ['branches'], p.rootCount);
-    p.branches.forEach((b, i) => {
-      if (b.children) {
-        level(b.children, ['branches', i, 'children'], b.count);
-      }
-    });
+    const levels = (
+      edges: readonly TreeEdgeProps[],
+      path: (string | number)[],
+      parent: number | undefined,
+    ) => {
+      level(edges, path, parent);
+      edges.forEach((e, i) => {
+        if (e.children) {
+          levels(e.children, [...path, i, 'children'], e.count);
+        }
+      });
+    };
+    levels(p.branches, ['branches'], p.rootCount);
 
     p.mark.forEach((id, i) => {
       if (!where.has(id)) {

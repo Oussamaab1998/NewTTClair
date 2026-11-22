@@ -140,7 +140,13 @@ export function blanks(nodes: readonly Node[]): Node[] {
         });
         break;
       case 'choose':
-        out.push({ k: 'choose', n: blanks(n.n), r: blanks(n.r), lock: true });
+        out.push({
+          k: 'choose',
+          n: blanks(n.n),
+          r: blanks(n.r),
+          ...(n.f && { f: n.f }),
+          lock: true,
+        });
         break;
       case 'hole':
         out.push({ k: 'hole', fill: [] });

@@ -26,6 +26,7 @@ import { PART_WHOLE_REVEALS } from './probability2/partWhole';
 import { REPEATED_RUNS_REVEALS } from './probability2/runsModel';
 import {
   BinomialExplorerPropsSchema,
+  ChoiceProductAiPropsSchema,
   ChoiceProductPropsSchema,
   EventAreaModelPropsSchema,
   GroupBoxesPropsSchema,
@@ -85,6 +86,11 @@ interface Entry extends RegistryEntry<unknown> {
    */
   reveals?: readonly RevealRule[];
   /**
+   * The props the AI is told about when they are narrower than `schema` (a
+   * spec of this form is still checked by `schema`). Missing: `schema`.
+   */
+  aiSchema?: z.ZodType;
+  /**
    * false keeps the component out of the AI planner's menu and prompt
    * (docs/COMPONENTS_PROBABILITY_V2_DECISIONS.md, Q3). Missing means offered, so
    * nothing registered before this field changes.
@@ -101,6 +107,13 @@ const entry = <S extends z.ZodType>(
   e: Omit<Entry, 'schema'> & { schema: S },
 ): Entry => e as unknown as Entry;
 
+/**
+ * The v1 probability components hold a stage only on the lesson board, where
+ * a script frame's picture sets `explore` (the guided lesson and the AI never
+ * do: there they are as before, no gate).
+ */
+const exploring = (p: Record<string, unknown>) => p.explore === true;
+
 export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
   Urn: entry({
     schema: UrnPropsSchema,
@@ -108,6 +121,9 @@ export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
     weight: 'light',
     teaches: ['sample-space', 'simultaneous-draw'],
     usesExperiment: true,
+    // explored: k balls drawn
+    gate: ['explored'],
+    gateIf: exploring,
   }),
   OutcomeSpace: entry({
     schema: OutcomeSpacePropsSchema,
@@ -115,6 +131,9 @@ export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
     weight: 'light',
     teaches: ['counting-pairs', 'simultaneous-draw', 'random-variable-values'],
     usesExperiment: true,
+    // explored: the first tap on a draw or on a value of the legend
+    gate: ['explored'],
+    gateIf: exploring,
   }),
   EventPicker: entry({
     schema: EventPickerPropsSchema,
@@ -122,6 +141,9 @@ export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
     weight: 'light',
     teaches: ['event-as-set', 'au-moins-un', 'probability-favorable-possible'],
     usesExperiment: true,
+    // explored: the first right check (or, skipped, the last wrong one allowed)
+    gate: ['explored'],
+    gateIf: exploring,
   }),
   ComplementView: entry({
     schema: ComplementViewPropsSchema,
@@ -129,6 +151,9 @@ export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
     weight: 'light',
     teaches: ['complement', 'au-moins-un'],
     usesExperiment: true,
+    // explored: the unknown side revealed, or the draws listed
+    gate: ['explored'],
+    gateIf: exploring,
   }),
   LawBuilder: entry({
     schema: LawBuilderPropsSchema,
@@ -160,6 +185,8 @@ export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
   }),
   ChoiceProduct: entry({
     schema: ChoiceProductPropsSchema,
+    // The AI reads the two-list form until the AI-selector round.
+    aiSchema: ChoiceProductAiPropsSchema,
     kind: 'visual',
     weight: 'light',
     teaches: ['choices-and-product', 'multiplication-principle'],

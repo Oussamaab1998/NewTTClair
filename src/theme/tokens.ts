@@ -141,8 +141,10 @@ export const color = {
    * secondary; never the error red (redBlack.test.tsx).
    */
   ball: {
-    red: { fill: p.ballRed, text: p.neutral0 },
-    black: { fill: p.ballBlack, text: p.neutral0 },
+    red: { fill: p.ballRed, text: p.neutral0, edge: p.ballRed },
+    black: { fill: p.ballBlack, text: p.neutral0, edge: p.ballBlack },
+    /** White on the white card: the ink outline draws the ball (its letter B carries the meaning). */
+    white: { fill: p.neutral0, text: p.ink, edge: p.ink },
   },
   /** Subject tag on picker cards. */
   subject: {
@@ -516,6 +518,13 @@ export const tree = {
   compactHeight: 152,
   compactRowMin: 38,
   compactRowMax: 44,
+  /**
+   * A tree of three levels on a step card (8 paths: 216 pt): only the marked
+   * branches write a value, so a row needs room for a label, not a fraction.
+   */
+  compactDeepRow: 26,
+  /** Between the label at the end of a path and the name of the path (GGG). */
+  nameGap: 12,
   padX: 6,
   padY: 4,
   /** A branch is never shorter than this, however wide the labels are. */

@@ -1,5 +1,6 @@
 import { choose } from '../../engine/combinatorics';
 import {
+  ChoiceProductAiPropsSchema,
   ChoiceProductPropsSchema,
   GroupBoxesPropsSchema,
   resolvedBoxMode,
@@ -134,11 +135,14 @@ describe('ChoiceProduct props', () => {
     expect(issues(r)).toMatch(/subset_as_n/);
   });
 
-  it('caps: at most 15 options per stage, at most 8 items, exactly 2 stages', () => {
+  it('caps: at most 15 options per stage, at most 8 items, 2 to 10 stages', () => {
     expect(ChoiceProductPropsSchema.safeParse({ stages: [reds(4), blacks(8, 4)] }).success).toBe(false);
     expect(ChoiceProductPropsSchema.safeParse({ stages: [reds(4), { balls: rn(0, 6), size: 3 }] }).success).toBe(false); // C(6,3) = 20
     expect(ChoiceProductPropsSchema.safeParse({ stages: [reds(4)] }).success).toBe(false);
-    expect(ChoiceProductPropsSchema.safeParse({ stages: [reds(3), reds(3), reds(3)] }).success).toBe(false);
+    // 2 to 10 stages since 3S-SE-DENOMBREMENT-EX2 (it was exactly 2): three lists of the same reds
+    // are three stages with the same options, 3 x 3 x 3 = 27; eleven are refused.
+    expect(ChoiceProductPropsSchema.safeParse({ stages: [reds(3), reds(3), reds(3)] }).success).toBe(true);
+    expect(ChoiceProductPropsSchema.safeParse({ stages: Array.from({ length: 11 }, () => reds(3)) }).success).toBe(false);
   });
 
   it.each([
@@ -158,5 +162,83 @@ describe('ChoiceProduct props', () => {
       allowSwitch: false,
     });
     expect(r.success).toBe(true);
+  });
+});
+
+describe('ChoiceProduct props: more stages, a pool, a block (3S-SE-DENOMBREMENT-EX2)', () => {
+  const CLUB = { groups: [{ label: 'F', count: 6 }, { label: 'G', count: 4 }] };
+  const all = { from: 'all' };
+  const ok = (p: unknown) => ChoiceProductPropsSchema.safeParse(p).success;
+  const why = (p: unknown) => issues(ChoiceProductPropsSchema.safeParse(p));
+
+  it('the five uses of the plan validate', () => {
+    expect(ok({ pool: { groups: [{ label: 'M', count: 4 }] }, stages: [all, all] })).toBe(true); // dn2q1a twin, 12
+    expect(ok({ pool: CLUB, stages: [{ from: 'F' }, { from: 'G' }, all] })).toBe(true); // dn2q1b, 192
+    expect(
+      ok({
+        pool: { groups: [{ label: 'L', count: 3 }], repeat: true },
+        stages: Array.from({ length: 10 }, (_, i) => ({ tag: `m${i + 1}`, from: 'all' })),
+      }),
+    ).toBe(true); // dn2q3a, 3^10
+    expect(ok({ pool: CLUB, stages: Array.from({ length: 10 }, () => all) })).toBe(true); // dn2q4a, 10!
+    expect(ok({ pool: CLUB, stages: [{ block: 'F' }] })).toBe(true); // dn2q4b, 5 x 6! x 4!
+  });
+
+  it('a pool repeats only when it says so (default: without repetition)', () => {
+    const r = ChoiceProductPropsSchema.safeParse({ pool: CLUB, stages: [all, all] });
+    expect(r.success && r.data.pool?.repeat).toBe(false);
+  });
+
+  it('2 to 10 list stages: three starters x mains x desserts; the dn2q3a twin as two lists of the same books (3 x 3 = 9)', () => {
+    const labels = (p: string, n: number) => ({ labels: Array.from({ length: n }, (_, i) => `${p}${i + 1}`), size: 1 });
+    expect(ok({ stages: [labels('a', 3), labels('b', 4), labels('c', 2)] })).toBe(true);
+    expect(ok({ stages: Array.from({ length: 10 }, (_, i) => labels(`s${i}x`, 3)) })).toBe(true);
+    expect(ok({ stages: Array.from({ length: 11 }, (_, i) => labels(`s${i}x`, 3)) })).toBe(false);
+    const books = { labels: ['L1', 'L2', 'L3'], size: 1 };
+    expect(ok({ stages: [books, books] })).toBe(true);
+  });
+
+  it.each([
+    ['a stage of two kinds', { pool: CLUB, stages: [{ from: 'F', labels: ['a', 'b'], size: 1 }, all] }, /a stage lists its items/],
+    ['list and pool stages mixed', { pool: CLUB, stages: [{ labels: ['a', 'b', 'c'], size: 1 }, all] }, /all lists, all from the pool, or one block/],
+    ['a pool for list stages', { pool: CLUB, stages: [{ labels: ['a', 'b', 'c'], size: 1 }, { labels: ['d', 'e', 'f', 'g'], size: 1 }] }, /a pool is for stages/],
+    ['pool stages without a pool', { stages: [all, all] }, /need a pool/],
+    ['an unknown group', { pool: CLUB, stages: [{ from: 'X' }, all] }, /no group X/],
+    ['a group run out', { pool: CLUB, stages: Array.from({ length: 5 }, () => ({ from: 'G' })) }, /nothing left/],
+    ['a limited stage after an any stage', { pool: CLUB, stages: [all, { from: 'F' }] }, /limited stages come before/],
+    ['a pool above 10 items', { pool: { groups: [{ label: 'F', count: 6 }, { label: 'G', count: 5 }] }, stages: [all, all] }, /at most 10/],
+    ['a group named all', { pool: { groups: [{ label: 'all', count: 4 }] }, stages: [all, all] }, /not a group name/],
+    ['a block with another stage', { pool: CLUB, stages: [{ block: 'F' }, all] }, /or one block/],
+    ['two blocks', { pool: CLUB, stages: [{ block: 'F' }, { block: 'G' }] }, /only stage/],
+    ['a block on a repeating pool', { pool: { ...CLUB, repeat: true }, stages: [{ block: 'F' }] }, /cannot repeat/],
+    ['a block in OR', { pool: CLUB, stages: [{ block: 'F' }], mode: 'or' }, /no OR/],
+  ])('refuses %s', (_label, props, message) => {
+    expect(ok(props)).toBe(false);
+    expect(why(props)).toMatch(message);
+  });
+
+  it('the coincidence guard on the new kinds, and meantToDistinguish false to show them anyway', () => {
+    const books = (n: number) => ({ groups: [{ label: 'L', count: n }], repeat: true });
+    const voters = (n: number) => Array.from({ length: n }, () => all);
+    expect(why({ pool: books(3), stages: voters(3) })).toMatch(/swapped_power/); // 3^3 = 27 both ways
+    expect(why({ pool: books(2), stages: voters(4) })).toMatch(/swapped_power/); // 2^4 = 4^2
+    expect(why({ pool: books(2), stages: voters(2) })).toMatch(/sum_instead_of_product/); // 2 + 2 = 2 x 2
+    expect(why({ pool: { groups: [{ label: 'F', count: 1 }, { label: 'G', count: 4 }] }, stages: [{ block: 'F' }] })).toMatch(
+      /block_inside_forgotten/,
+    ); // a block of one: 1! = 1
+    expect(ok({ pool: books(3), stages: voters(3), meantToDistinguish: false })).toBe(true);
+    // the dn2q3a twin: 2 voters of 3 books = 9
+    expect(ok({ pool: books(3), stages: voters(2) })).toBe(true);
+  });
+});
+
+describe('ChoiceProduct as the AI reads it: the two-list form', () => {
+  it('a spec of the AI form is a spec of the component; the pool and the block are not in the AI form', () => {
+    const two = { stages: [{ labels: ['a', 'b', 'c'], size: 1 }, { labels: ['p', 'q', 'r', 's'], size: 1 }] };
+    expect(ChoiceProductAiPropsSchema.safeParse(two).success).toBe(true);
+    expect(ChoiceProductPropsSchema.safeParse(two).success).toBe(true);
+    const pool = { pool: { groups: [{ label: 'M', count: 4 }] }, stages: [{ from: 'all' }, { from: 'all' }] };
+    expect(ChoiceProductAiPropsSchema.safeParse(pool).success).toBe(false);
+    expect(ChoiceProductPropsSchema.safeParse(pool).success).toBe(true);
   });
 });

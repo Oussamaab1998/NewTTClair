@@ -16,6 +16,9 @@ import ex2 from '../../content/trips.bac2022c-ex2.json';
 import ex4 from '../../content/trips.bac2022c-ex4.json';
 import tree from '../../content/trips.bac2022p-sc-ex2.json';
 import scEx2 from '../../content/trips.sc-ex2.json';
+import ex3sSeDenombrementEx2 from '../../content/trips.3s-se-denombrement-ex2.json';
+import ex3sSeDenombrementEx1 from '../../content/trips.3s-se-denombrement-ex1.json';
+import ex3sSeProbabilitesEx2 from '../../content/trips.3s-se-probabilites-ex2.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import type { QuestionCtx } from '../conductor/conductor';
 import type { ActOut, ConductorState, Reason } from '../conductor/types';
@@ -34,6 +37,9 @@ const SOURCES: readonly unknown[] = [
   tree,
   ex2,
   ex4,
+  ex3sSeDenombrementEx2,
+  ex3sSeDenombrementEx1,
+  ex3sSeProbabilitesEx2,
   // new-exercise: sources
 ];
 export const TRIP_FILE_ISSUES: string[] = [];

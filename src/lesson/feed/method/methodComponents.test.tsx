@@ -7,10 +7,12 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import '../../../i18n';
+import i18n from '../../../i18n';
 import type { FindingResult, SkeletonRow } from '../../../method/findings';
 import type { Roadmap } from '../../../method/roadmap';
 import { CardsPick } from './CardsPick';
 import { ListBuilder } from './ListBuilder';
+import { MethodNoteView } from './MethodNoteView';
 import { MethodSheet } from './MethodSheet';
 
 const ar = (t: string) => ({ ar: [{ ar: t }] });
@@ -283,5 +285,48 @@ describe('MethodFrameCard: the stages of a repair script', () => {
     await view(3, onSubmit);
     await fireEvent.press(screen.getByTestId('repair-looked'));
     expect(onSubmit).toHaveBeenCalledWith({ explored: true });
+  });
+});
+
+describe('MethodNoteView: what a right line counts', () => {
+  const credit = {
+    kind: 'credit' as const,
+    nodeId: 'result',
+    support: false,
+    derivation: 'exact' as const,
+    unsimplified: false,
+  };
+
+  it("names it in the exercise's words, French terms in their own run", async () => {
+    await render(
+      <MethodNoteView
+        note={{
+          ...credit,
+          name: { ar: [{ ar: 'الـ' }, { fr: 'bureaux' }, { ar: ' الكل' }] },
+          nameKey: 'countNode.result',
+        }}
+      />,
+    );
+    expect(screen.getByText(/bureaux/)).toBeOnTheScreen();
+    expect(screen.queryByText(/الاحتمال/)).toBeNull();
+  });
+
+  it('a counting line with no name: the counting words, never the urn words', async () => {
+    await render(
+      <MethodNoteView note={{ ...credit, nameKey: 'countNode.result' }} />,
+    );
+    expect(
+      screen.getByText(new RegExp(i18n.t('method.countNode.result'))),
+    ).toBeOnTheScreen();
+    expect(
+      screen.queryByText(new RegExp(i18n.t('method.node.result'))),
+    ).toBeNull();
+  });
+
+  it('a probability line keeps its words', async () => {
+    await render(<MethodNoteView note={credit} />);
+    expect(
+      screen.getByText(new RegExp(i18n.t('method.node.result'))),
+    ).toBeOnTheScreen();
   });
 });

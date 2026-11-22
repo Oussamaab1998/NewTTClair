@@ -24,6 +24,7 @@ interface UrnProps { balls: Ball[]; draw: Draw; k: number; mode: "display"|"sele
   markDuplicates?: boolean /* subtle mark so two "0" balls are distinguishable */ }
 ```
 Events: `ball_toggled {ballId, selected}`, `selection_complete {ballIds, value?}`.
+Coloured balls: `red` (R), `black` (N), `white` (B, a white fill drawn by an ink outline: the letter carries the meaning, 2026-11-22).
 Cap (D35): every urn component refuses more than 60 draws, except `Urn` in `display` mode, which lists none (the 10-ball, 120-draw urn of `bac2022c-sc-ex2`).
 Teaches: sample space, simultaneous draw. Insight slot: "the pair (a,b) is the same as (b,a)".
 
@@ -55,6 +56,9 @@ Bar split P(E) vs P(not E), with the identity written on its own line.
 interface ComplementViewProps { event: EventSpec; balls: Ball[]; draw: Draw; k: number; direction: "to_complement"|"from_complement"; interactive?: boolean }
 ```
 Events: `complement_toggled`, `fraction_revealed`. Teaches: "au moins un" via the complement, P(B)=1-3/10.
+
+### The lesson board's gate (Urn, OutcomeSpace, EventPicker, ComplementView; 2026-11-22)
+On the board, a script frame's picture sets `explore: true`: the component then holds its stage (registry `gate: ['explored']`, `gateIf: explore`) and emits `explored {why, how}` once (the probability2 payload): Urn when k balls are drawn (`select` mode only: a displayed urn with `explore` is refused), OutcomeSpace at the first tap on a draw or a legend value, ComplementView when the unknown side is revealed or the draws are listed, EventPicker at the first right check (`how: done`) or, as the way out, when its `maxAttempts` wrong checks are spent (`how: skipped`; `explore` requires `maxAttempts`). The snapshot then carries `explored`. Without `explore` (the default: the guided lesson, its content, the AI, which is never offered the prop) nothing changes: no gate, no `explored`, the same snapshot.
 
 ## 5. `LawBuilder` (task)
 Table of x vs P(X=x) that fills as the student works.

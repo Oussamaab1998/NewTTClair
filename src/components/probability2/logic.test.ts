@@ -201,6 +201,22 @@ describe('reveals: what each component puts on screen by construction', () => {
     expect(reveal(CHOICE_PRODUCT_REVEALS, twin, 60)).toBeNull();
     expect(reveal(CHOICE_PRODUCT_REVEALS, twin, 18)?.value).toBe('total');
   });
+  it('ChoiceProduct with a pool: the stage counts and the pool are on screen; the total only after the picks', () => {
+    const club = { groups: [{ label: 'F', count: 6 }, { label: 'G', count: 4 }] };
+    const bureau = { pool: club, stages: [{ from: 'F' }, { from: 'G' }, { from: 'all' }] };
+    expect(reveal(CHOICE_PRODUCT_REVEALS, bureau, 8)?.value).toBe('stage_sizes');
+    expect(reveal(CHOICE_PRODUCT_REVEALS, bureau, 10)?.value).toBe('stage_sizes'); // the pool
+    expect(reveal(CHOICE_PRODUCT_REVEALS, bureau, 192)?.value).toBe('total');
+    expect(reveal(CHOICE_PRODUCT_REVEALS, bureau, 720)).toBeNull();
+  });
+  it('ChoiceProduct block: the places and the groups by props; 5, 6!, 4! and 86400 once it has slid', () => {
+    const photo = { pool: { groups: [{ label: 'F', count: 6 }, { label: 'G', count: 4 }] }, stages: [{ block: 'F' }] };
+    expect(reveal(CHOICE_PRODUCT_REVEALS, photo, 10)?.value).toBe('stage_sizes');
+    expect(reveal(CHOICE_PRODUCT_REVEALS, photo, 5)?.value).toBe('total');
+    expect(reveal(CHOICE_PRODUCT_REVEALS, photo, 720)?.value).toBe('total');
+    expect(reveal(CHOICE_PRODUCT_REVEALS, photo, 86400)?.value).toBe('total');
+    expect(reveal(CHOICE_PRODUCT_REVEALS, photo, 17280)).toBeNull(); // 6! x 4!, the slip, is never shown
+  });
   it('props that do not parse reveal nothing (the host shows its fallback instead)', () => {
     expect(reveal(GROUP_BOXES_REVEALS, { balls: 'x' }, 10)).toBeNull();
     expect(reveal(CHOICE_PRODUCT_REVEALS, {}, 10)).toBeNull();

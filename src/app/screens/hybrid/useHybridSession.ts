@@ -182,6 +182,8 @@ export interface HybridView {
   target: Rich | null;
   /** The letter a plan card's lines are written with (x, n), or null. */
   lettersOf: (cardKey: string | null) => 'x' | 'n' | null;
+  /** The question asks a count: every line step gets the dénombrement keys (!, C, A, powers). */
+  countingKeys: boolean;
   steps: BoardStep[];
   strip: Strip;
   /** Exchanges on the step now (the reply that moved him here first). */
@@ -750,6 +752,7 @@ export function useHybridSession(o: {
           )?.expr?.variable ?? null,
     [ctx],
   );
+  const countingKeys = ctx.pack.main?.graph.countingKeys === true;
 
   const sheets = useMemo(
     () => ({
@@ -804,6 +807,7 @@ export function useHybridSession(o: {
     printed: statementExprs,
     target,
     lettersOf,
+    countingKeys,
     steps,
     strip,
     card,

@@ -57,6 +57,25 @@ export function arrangements(n: number, k: number): number {
   return out;
 }
 
+/**
+ * The whole n with C(n, k) = value (« C(n, 2) = 45 »: n = 10). C(n, k) grows
+ * with n from n = k, so n is unique when it exists; none: it throws.
+ */
+export function chooseInverse(k: number, value: number): number {
+  assertCount('chooseInverse', k, value);
+  if (k < 1 || value < 1) {
+    throw new EngineError('chooseInverse needs k >= 1 and a value >= 1');
+  }
+  let n = k;
+  while (choose(n, k) < value) {
+    n++;
+  }
+  if (choose(n, k) !== value) {
+    throw new EngineError(`no whole n with C(n, ${k}) = ${value}`);
+  }
+  return n;
+}
+
 /** The row n of Pascal's triangle, C(n, 0) ... C(n, n). */
 export function pascalRow(n: number): number[] {
   assertCount('pascalRow', n);

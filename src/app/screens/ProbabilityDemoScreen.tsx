@@ -17,6 +17,8 @@ import type { Experiment } from '../../engine/calls';
 import { probe } from '../../perf/probe';
 import { theme } from '../../theme';
 import type * as DevOnly from '../dev';
+import { CHOICE_STAGES_CASES } from './choiceProductDemo';
+import { PROBABILITES_EX2_CASES } from './probabilitesEx2Demo';
 
 // Demo-only sample data (Exercise 2 urn); specs list only the props they change.
 const EXPERIMENT: Experiment = {
@@ -918,6 +920,12 @@ const CASES: DemoCase[] = [
     },
     replay: { snapshot: { selected: 'a.f', tapped: ['a.f'], explored: null } },
   },
+  // ChoiceProduct with more stages (docs/exercises/3S-SE-DENOMBREMENT-EX2.md),
+  // appended so every case above keeps its index.
+  ...CHOICE_STAGES_CASES,
+  // The board pieces of 3s-se-probabilites-ex2 (three-level tree, white
+  // balls, the v1 components' board gate), appended for the same reason.
+  ...PROBABILITES_EX2_CASES,
 ];
 
 /**

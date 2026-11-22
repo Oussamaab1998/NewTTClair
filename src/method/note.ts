@@ -47,6 +47,10 @@ export type MethodNote =
        * formula and not words (a tree: p(A ∩ F)): shown on its own line.
        */
       label?: string;
+      /** What the node counts, in the exercise's words (the graph's `names`). */
+      name?: Rich;
+      /** Else the i18n key (under `method.`) of what it counts: a counting question's words. */
+      nameKey?: string;
     }
   /** A card placed before what it uses: the card and what it still needs. */
   | { kind: 'plan_violation'; card: Rich; needs: Rich[] }
@@ -80,6 +84,9 @@ export type MethodNote =
       id?: string;
       /** The credited node as the exam writes it (see the credit note). */
       label?: string;
+      /** What the credited node counts (see the credit note). */
+      name?: Rich;
+      nameKey?: string;
     }
   /** The result differs from what the statement gives: his line and the target, side by side. */
   | { kind: 'target'; line: string; target: Rich };

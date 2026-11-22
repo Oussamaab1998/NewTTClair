@@ -13,6 +13,7 @@ import {
   BallSchema,
   DrawSchema,
   enumerateOutcomes,
+  eventOrderIssue,
   EventSpecSchema,
   law,
   validateUrn,
@@ -37,6 +38,15 @@ const experimentFields = {
   draw: DrawSchema,
   k: z.number().int().min(1).max(4),
 };
+
+/**
+ * On the lesson board (a script frame's picture): the component holds its
+ * stage until the student has acted on it, and emits `explored` then (its
+ * registry gate). Off by default: no gate and no `explored`, so the guided
+ * lesson, its content and the AI planner see the component as before (the
+ * AI is never offered this prop: src/planner/llm/plannerFormat.ts).
+ */
+const exploreField = z.boolean().default(false);
 
 const FractionTuple = z.tuple([z.number().int(), z.number().int().min(1)]);
 
@@ -114,6 +124,8 @@ function needsValueFn(event: EventSpec): boolean {
   switch (event.id) {
     case 'value_eq':
       return event.args.valueFn === undefined;
+    case 'at_position':
+      return false;
     case 'not':
       return needsValueFn(event.args.event);
     case 'and':
@@ -124,8 +136,14 @@ function needsValueFn(event: EventSpec): boolean {
   }
 }
 
+/** The event's valueFn, and its places (`at_position` needs a draw in order and a place drawn). */
 function checkEventValueFn(
-  p: { event?: EventSpec | undefined; valueFn?: ValueFn | undefined },
+  p: {
+    event?: EventSpec | undefined;
+    valueFn?: ValueFn | undefined;
+    draw?: z.infer<typeof DrawSchema>;
+    k?: number;
+  },
   ctx: Ctx,
 ) {
   if (p.event && p.valueFn === undefined && needsValueFn(p.event)) {
@@ -134,6 +152,13 @@ function checkEventValueFn(
       path: ['valueFn'],
       message: 'value_eq needs a valueFn',
     });
+  }
+  const order =
+    p.event && p.draw !== undefined && p.k !== undefined
+      ? eventOrderIssue(p.event, p.draw, p.k)
+      : null;
+  if (order) {
+    ctx.addIssue({ code: 'custom', path: ['event'], message: order });
   }
 }
 
@@ -147,12 +172,21 @@ export const UrnPropsSchema = z
     /** Shows the value of the selected draw (e.g. the product) once k balls are chosen. */
     valueFn: ValueFnSchema.optional(),
     insight: RichSchema.optional(),
+    /** The board's gate: explored once he has drawn k balls (select mode only). */
+    explore: exploreField,
   })
   .superRefine((p, ctx) => {
     if (p.mode === 'display') {
       checkDrawable(p, ctx);
     } else {
       checkExperiment(p, ctx);
+    }
+    if (p.explore && p.mode !== 'select') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['explore'],
+        message: 'explore needs mode select (a displayed urn has nothing to tap)',
+      });
     }
     const ids = new Set(p.balls.map(b => b.id));
     if (p.selected?.some(id => !ids.has(id))) {
@@ -177,6 +211,8 @@ export const OutcomeSpacePropsSchema = z
     highlight: z.array(z.string()).optional(),
     markDuplicates: z.boolean().default(true),
     insight: RichSchema.optional(),
+    /** The board's gate: explored at his first tap on a draw (or a value of the legend). */
+    explore: exploreField,
   })
   .superRefine((p, ctx) => {
     checkExperiment(p, ctx);
@@ -212,6 +248,11 @@ export const EventPickerPropsSchema = z
     /** Shows each draw's value (e.g. the product) on its chip. */
     showValues: z.boolean().default(false),
     markDuplicates: z.boolean().default(true),
+    /**
+     * The board's gate: explored at his first right check, or (how
+     * "skipped") once `maxAttempts` wrong checks are spent: the way out.
+     */
+    explore: exploreField,
   })
   .superRefine((p, ctx) => {
     checkExperiment(p, ctx);
@@ -221,6 +262,13 @@ export const EventPickerPropsSchema = z
         code: 'custom',
         path: ['showValues'],
         message: 'showValues needs a valueFn',
+      });
+    }
+    if (p.explore && p.maxAttempts === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['maxAttempts'],
+        message: 'explore needs maxAttempts (the gate must have a way out)',
       });
     }
   });
@@ -240,6 +288,8 @@ export const ComplementViewPropsSchema = z
     labels: z
       .strictObject({ event: MathString, complement: MathString })
       .optional(),
+    /** The board's gate: explored when he reveals the unknown side or lists the draws. */
+    explore: exploreField,
   })
   .superRefine((p, ctx) => {
     checkExperiment(p, ctx);

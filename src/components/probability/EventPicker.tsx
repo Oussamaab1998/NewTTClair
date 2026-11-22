@@ -11,6 +11,7 @@ import { z } from 'zod';
 
 import { RichView } from '../../lesson/feed/RichView';
 import { useEmit, type ViewProps } from '../host';
+import { makeExplored } from '../probability2/finding';
 import {
   ballLabels,
   diagnoseSelection,
@@ -40,6 +41,7 @@ const SnapshotSchema = z.object({
   done: z.boolean(),
   lastExtra: z.array(z.string()),
   lastMissed: z.number().int().min(0),
+  explored: z.boolean().optional(),
 });
 type Snapshot = z.infer<typeof SnapshotSchema>;
 
@@ -54,13 +56,15 @@ const EMPTY: Snapshot = {
 /**
  * Task: tap every outcome that satisfies the event, then check. Feedback marks
  * the extra draws and says how many are missing, never which (the answer
- * itself only comes at the end of the hint ladder, CLAUDE.md rule 6).
+ * itself only comes at the end of the hint ladder, CLAUDE.md rule 6). On the
+ * board (`explore`), the first right check emits `explored` (the gate); the
+ * last wrong check allowed (`maxAttempts`) emits it as skipped: the way out.
  */
 export function EventPicker(p: ViewProps<EventPickerProps>) {
   const { t } = useTranslation();
   const { balls, draw, k, event, valueFn, prompt, reveal, showFraction } =
     p.props;
-  const { maxAttempts, showValues, markDuplicates } = p.props;
+  const { maxAttempts, showValues, markDuplicates, explore } = p.props;
   const outcomes = useMemo(
     () => outcomesOf({ balls, draw, k }),
     [balls, draw, k],
@@ -85,6 +89,7 @@ export function EventPicker(p: ViewProps<EventPickerProps>) {
     extra: initial.lastExtra,
     missed: initial.lastMissed,
   });
+  const explored = useRef(initial.explored === true);
   const emit = useEmit('EventPicker', p);
   const locked = maxAttempts !== undefined && attempts >= maxAttempts && !done;
   const live = p.mode === 'interactive' && !done && !locked;
@@ -105,9 +110,10 @@ export function EventPicker(p: ViewProps<EventPickerProps>) {
         done,
         lastExtra: last.extra,
         lastMissed: last.missed,
+        ...(explore && { explored: explored.current }),
       }),
     }),
-    [attempts, done, last, selected],
+    [attempts, done, last, selected, explore],
   );
 
   const toggle = useCallback(
@@ -152,8 +158,20 @@ export function EventPicker(p: ViewProps<EventPickerProps>) {
       attempt,
       misconceptionHints: d.misconceptionHints,
     });
-    if (!d.isCorrect && maxAttempts !== undefined && attempt >= maxAttempts) {
+    const spent =
+      !d.isCorrect && maxAttempts !== undefined && attempt >= maxAttempts;
+    if (spent) {
       emit('attempts_exhausted', { attempts: attempt });
+    }
+    // The board's gate: his first right check; the way out once his checks are spent.
+    if (explore && !explored.current && (d.isCorrect || spent)) {
+      explored.current = true;
+      emit(
+        'explored',
+        d.isCorrect
+          ? makeExplored('correct', 'done')
+          : makeExplored('attempts_spent', 'skipped'),
+      );
     }
     if (p.mode === 'interactive') {
       p.onResult?.({

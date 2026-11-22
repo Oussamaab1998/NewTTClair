@@ -22,6 +22,7 @@ import {
   type Fraction,
 } from '../engine/rational';
 import { sameRat } from '../engine/rationalFormat';
+import type { Rich } from '../content/schema';
 import type { ExprSpec } from './exprLine';
 
 export type Order = 'unordered' | 'ordered';
@@ -64,6 +65,17 @@ export interface GraphNode {
   reduced?: boolean;
   /** How the exam writes what the node is (LaTeX: `p(\\overline{A} \\cap F)`). */
   label?: string;
+  /**
+   * What the node counts, in the exercise's own words (« les bureaux sans
+   * garçon »): from the content's graph `names`, set by `buildGraphFor`.
+   */
+  name?: Rich;
+  /**
+   * The i18n key (under `method.`) of what the node counts when the content
+   * gives no name: a counting question's nodes get `countNode.<id>`, never the
+   * urn words of `method.node` (`buildGraphFor`).
+   */
+  nameKey?: string;
   /**
    * A step written with a letter (f(−x) down to f(x), a derivative, a formula
    * in n): his lines are judged by `judgeExprLine` (src/method/exprLine.ts),
@@ -119,7 +131,24 @@ export interface Graph {
    * from his own lines (src/lesson/worksheet/pieces.ts, hard rule 6).
    */
   printed?: readonly string[];
+  /**
+   * His lines may hold powers of whole numbers (`3^10 = 59049`, a vote of
+   * 10 members among 3 books): the board reads `^` on this question only
+   * (`evalChain`'s `allowPow`). Absent: a `^` is unreadable, as before.
+   */
+  powers?: boolean;
+  /**
+   * The question asks a count (« combien de bureaux »): every line step of it
+   * gets the dénombrement keys (!, C(n, k), A(n, k), powers; numbers only).
+   * Absent: the keys come from the step's card key, as before.
+   */
+  countingKeys?: boolean;
 }
+
+/** How the board reads a line of this graph's question (powers or not). */
+export const chainOpts = (g: Pick<Graph, 'powers'>): { allowPow: boolean } => ({
+  allowPow: g.powers === true,
+});
 
 export const nodeOf = (g: Graph, id: string): GraphNode => {
   const n = g.nodes.find(x => x.id === id);

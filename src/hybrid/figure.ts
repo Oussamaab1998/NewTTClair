@@ -1,13 +1,18 @@
 /**
- * The figure an exam prints beside its statement (a probability tree), as
- * the lesson board draws it. Pure, zero AI, opt-in by data: an exercise
- * without a `figure` gets null everywhere.
- * - printed: exactly as authored (an empty branch stays empty), for
- *   «التمرين» and the trip;
+ * The figure the board draws beside a question (a probability tree), as the
+ * lesson board draws it. Pure, zero AI, opt-in by data: an exercise and a
+ * question without a `figure` get null everywhere.
+ * - printed: the exercise's figure exactly as authored (an empty branch
+ *   stays empty), for «التمرين» and the trip;
+ * - a question's own figure (the tree he builds in 1.a, or the one of
+ *   another question it shares: 1.b and 1.c draw 1.a's) replaces the
+ *   exercise's on its step card and in «اللي لقيناه»;
  * - live: on the step card and in «اللي لقيناه», a branch that names a
  *   method-graph node shows his value once he has it (credited in this
- *   question, or carried from an earlier one) and a "?" until then; the step
- *   card's copy is compact and marks what the step he is on is about;
+ *   question, or carried from an earlier one: for a question's figure, only
+ *   from the questions that share it) and a "?" until then; the step card's
+ *   copy is compact and marks what the step he is on is about (a tree of
+ *   three levels then writes values on those branches only);
  * - a small tree example (a case counted whole): the same picture with
  *   counts of people instead of probabilities.
  * Nothing here shows a value he has not earned: a "?" carries no value at
@@ -31,7 +36,10 @@ import { isTouring, planStep } from './tour/tour';
 /** The tree's props as content writes them (defaults not applied yet). */
 export type TreeProps = z.input<typeof ProbabilityTreePropsSchema>;
 type Branch = TreeProps['branches'][number];
-type Leaf = NonNullable<Branch['children']>[number];
+type Mid = NonNullable<Branch['children']>[number];
+type Leaf = NonNullable<Mid['children']>[number];
+/** Any branch, at any level, with what leaves its end. */
+type Edge = Leaf & { children?: readonly Edge[] | undefined };
 export type TreeCase = Extract<CaseSpec, { kind: 'tree' }>;
 
 const TREE = 'ProbabilityTree';
@@ -55,8 +63,9 @@ const specOf = (spec: ComponentSpec, props: TreeProps): ComponentSpec => ({
   props: props as unknown as JsonObject,
 });
 
-const edgesOf = (branches: readonly Branch[]): Leaf[] =>
-  branches.flatMap(b => [b, ...(b.children ?? [])]);
+/** Every branch, every level, in reading order. */
+const edgesOf = (branches: readonly Edge[]): Edge[] =>
+  branches.flatMap(b => [b, ...(b.children ? edgesOf(b.children) : [])]);
 
 /** The exercise figure exactly as authored (blank branches stay blank), or null. */
 export function printedFigure(ctx: {
@@ -66,24 +75,67 @@ export function printedFigure(ctx: {
 }
 
 /**
+ * The figure of a question: its own (or the one it shares, with its own
+ * marks) and the questions that draw that same figure; else the exercise's
+ * figure (family null: any earlier question fills it). Null without either,
+ * and for a reference the loader would refuse.
+ */
+export function questionFigure(
+  loaded: LoadedExercise,
+  questionId: string,
+): { figure: Figure; family: string[] | null } | null {
+  const parts = loaded.exercise.parts;
+  const own = parts.find(p => p.id === questionId)?.figure;
+  if (!own) {
+    const ex = loaded.exercise.figure;
+    return ex ? { figure: ex, family: null } : null;
+  }
+  const ownerId = 'sameAs' in own ? own.sameAs : questionId;
+  const owner = parts.find(p => p.id === ownerId)?.figure;
+  if (!owner || !('spec' in owner)) {
+    return null;
+  }
+  const family = parts
+    .filter(
+      p =>
+        p.id === ownerId ||
+        (p.figure !== undefined &&
+          'sameAs' in p.figure &&
+          p.figure.sameAs === ownerId),
+    )
+    .map(p => p.id);
+  return { figure: { spec: owner.spec, marks: own.marks }, family };
+}
+
+/**
  * His value of a node, as a rational string, or null: credited on this
  * question's graph (the engine's value of the node), else carried from an
- * earlier question (the value its record kept).
+ * earlier question (the value its record kept): any question for the
+ * exercise's figure, only a question of the same figure for a question's
+ * own (1.a's p(RR) is not 2.a's).
  */
 function valueFinder(
   ctx: QuestionCtx,
   s: ConductorState,
+  family: readonly string[] | null,
 ): (node: string) => string | null {
   const credited = new Set(s.session.credited.main ?? []);
   const nodes = ctx.pack.main?.graph.nodes ?? [];
   const carried = Object.entries(s.carried ?? {});
+  const from = (key: string): boolean => {
+    if (family === null) {
+      return true;
+    }
+    const q = key.slice(0, key.lastIndexOf('/'));
+    return q !== ctx.questionId && family.includes(q);
+  };
   return node => {
     const own = credited.has(node) ? nodes.find(n => n.id === node) : undefined;
     if (own) {
       return ratToString(own.value);
     }
     for (const [key, c] of carried) {
-      const v = key.endsWith(`/${node}`) ? parseRat(c.value) : null;
+      const v = key.endsWith(`/${node}`) && from(key) ? parseRat(c.value) : null;
       if (v) {
         return ratToString(v);
       }
@@ -111,13 +163,18 @@ function cardKeyOf(ctx: QuestionCtx, step: MethodFrameStep): string | null {
 function fill(
   figure: Figure,
   found: (node: string) => string | null,
-  o: { kind: 'step' | 'found'; cardKey: string | null },
+  o: {
+    kind: 'step' | 'found';
+    cardKey: string | null;
+    /** The nodes of the step's card (his lines there give them). */
+    cardNodes: ReadonlySet<string>;
+  },
 ): LiveFigure {
   const tree = treeOf(figure.spec);
   if (!tree) {
     return { spec: figure.spec, signature: `${o.kind}|as-authored` };
   }
-  const edge = (e: Leaf): Leaf => {
+  const edge = (e: Edge): Edge => {
     if (e.node === undefined) {
       return e;
     }
@@ -126,13 +183,15 @@ function fill(
       return { ...e, p: value, show: 'found' };
     }
     // A "?" holds no value at all, even one the content wrote on the branch.
-    const hidden: Leaf = { ...e, show: 'hidden' };
+    const hidden: Edge = { ...e, show: 'hidden' };
     delete hidden.p;
     return hidden;
   };
-  const branches: Branch[] = tree.branches.map(b =>
-    b.children ? { ...edge(b), children: b.children.map(edge) } : edge(b),
-  );
+  const filled = (es: readonly Edge[]): Edge[] =>
+    es.map(e =>
+      e.children ? { ...edge(e), children: filled(e.children) } : edge(e),
+    );
+  const branches = filled(tree.branches as readonly Edge[]);
   const edges = edgesOf(branches);
   const ids = new Set(edges.map(e => e.id));
   const step = o.kind === 'step';
@@ -141,12 +200,21 @@ function fill(
     step && o.cardKey !== null
       ? (figure.marks[o.cardKey] ?? []).filter(id => ids.has(id))
       : [];
+  // The "?" asked for: the branch of the card's own node; else, on a marked
+  // branch, one of the card's nodes (a question's figure: a card that gives
+  // two branches, 2.a's « après R »).
+  const hidden = (e: Edge) => e.show === 'hidden' && e.node !== undefined;
   const ask = step
-    ? edges.find(e => e.node === o.cardKey && e.show === 'hidden')?.id
+    ? (
+        edges.find(e => hidden(e) && e.node === o.cardKey) ??
+        edges.find(
+          e => hidden(e) && mark.includes(e.id) && o.cardNodes.has(e.node!),
+        )
+      )?.id
     : undefined;
   const props: TreeProps = {
     ...tree,
-    branches,
+    branches: branches as Branch[],
     mark,
     compact: step,
   };
@@ -165,6 +233,16 @@ function fill(
     ].join('|'),
   };
 }
+
+/** The nodes of the question's graph a plan card settles. */
+const nodesOfCard = (ctx: QuestionCtx, cardKey: string | null): Set<string> =>
+  new Set(
+    cardKey === null
+      ? []
+      : (ctx.pack.main?.graph.nodes ?? [])
+          .filter(n => n.planCard === cardKey)
+          .map(n => n.id),
+  );
 
 /**
  * The compact figure of the step card: null without a figure, while the
@@ -193,23 +271,35 @@ export function stepFigure(
       signature: `similar|${step.frame.slot.id}`,
     };
   }
-  const figure = ctx.loaded.exercise.figure;
-  return figure
-    ? fill(figure, valueFinder(ctx, s), {
-        kind: 'step',
-        cardKey: cardKeyOf(ctx, step),
-      })
-    : null;
+  const q = questionFigure(ctx.loaded, ctx.questionId);
+  if (!q) {
+    return null;
+  }
+  const cardKey = cardKeyOf(ctx, step);
+  return fill(q.figure, valueFinder(ctx, s, q.family), {
+    kind: 'step',
+    cardKey,
+    // The exercise's figure asks only the branch named by the card (as before).
+    cardNodes:
+      q.family === null ? new Set<string>() : nodesOfCard(ctx, cardKey),
+  });
 }
 
-/** The figure with everything he found so far, full size, nothing marked («اللي لقيناه»). */
+/**
+ * The figure with everything he found so far, full size, nothing marked
+ * («اللي لقيناه»; the trip may draw it too: the full tree, filled).
+ */
 export function foundFigure(
   ctx: QuestionCtx,
   s: ConductorState,
 ): LiveFigure | null {
-  const figure = ctx.loaded.exercise.figure;
-  return figure
-    ? fill(figure, valueFinder(ctx, s), { kind: 'found', cardKey: null })
+  const q = questionFigure(ctx.loaded, ctx.questionId);
+  return q
+    ? fill(q.figure, valueFinder(ctx, s, q.family), {
+        kind: 'found',
+        cardKey: null,
+        cardNodes: new Set(),
+      })
     : null;
 }
 

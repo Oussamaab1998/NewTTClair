@@ -19,8 +19,19 @@ import { RichView } from '../RichView';
 const plain = (r: Rich): string =>
   [r.ar ? toPlainText(r.ar) : '', r.fr ?? ''].join(' ').trim();
 
-const nodeLabel = (t: TFunction, id: string): string =>
-  t(`method.node.${id}`, { defaultValue: id });
+/**
+ * What a credited node counts, in words: the exercise's own words come as
+ * Rich (`name`, drawn on their own line); else a counting question's words
+ * (`nameKey`); else the urn words of `method.node`.
+ */
+const nodeLabel = (
+  t: TFunction,
+  id: string,
+  nameKey?: string,
+): string =>
+  nameKey !== undefined
+    ? t(`method.${nameKey}`, { defaultValue: t('method.countNode.other') })
+    : t(`method.node.${id}`, { defaultValue: id });
 
 /** What a screen reader says for the note. */
 export function noteSpoken(t: TFunction, note: MethodNote): string {
@@ -47,9 +58,11 @@ export function noteSpoken(t: TFunction, note: MethodNote): string {
     case 'credit':
       return note.label !== undefined
         ? `${t('method.credit.title')} ${t('method.credit.gives')}`
-        : `${t('method.credit.title')} ${t(
-            'method.credit.counts',
-          )} ${nodeLabel(t, note.nodeId)}`;
+        : `${t('method.credit.title')} ${t('method.credit.counts')} ${
+            note.name !== undefined
+              ? plain(note.name)
+              : nodeLabel(t, note.nodeId, note.nameKey)
+          }`;
     case 'plan_violation':
       return `${plain(note.card)} ${t('method.plan.needs')} ${note.needs
         .map(plain)
@@ -76,7 +89,11 @@ export function noteSpoken(t: TFunction, note: MethodNote): string {
         .map(plain)
         .join('. ')}`;
     case 'review':
-      return reviewLabel(t, note);
+      return note.outcome === 'credit' &&
+        note.label === undefined &&
+        note.name !== undefined
+        ? `${reviewLabel(t, note)} ${plain(note.name)}`
+        : reviewLabel(t, note);
     case 'target':
       return `${t('method.target.lead')} ${plain(note.target)}`;
   }
@@ -89,7 +106,13 @@ const reviewLabel = (
   note.outcome === 'credit'
     ? note.label !== undefined
       ? t('method.credit.gives')
-      : `${t('method.review.credit')} ${nodeLabel(t, note.nodeId ?? '')}`
+      : note.name !== undefined
+      ? t('method.review.credit')
+      : `${t('method.review.credit')} ${nodeLabel(
+          t,
+          note.nodeId ?? '',
+          note.nameKey,
+        )}`
     : note.outcome === 'slip'
     ? `${t('method.review.slip')} ${t(`method.mut.${note.id ?? ''}`, {
         defaultValue: t('method.review.slipUnknown'),
@@ -164,10 +187,20 @@ export function MethodNoteView({ note }: { note: MethodNote }) {
               </Text>
               <MathBlock latex={note.label} fontSize={theme.font.size.body} />
             </>
+          ) : note.name !== undefined ? (
+            // The exercise's words (French terms in their own runs): their own line.
+            <>
+              <Text style={styles.text}>
+                {note.support ? '' : `${t('method.credit.title')} `}
+                {t('method.credit.counts')}
+              </Text>
+              <RichView rich={note.name} />
+            </>
           ) : (
             <Text style={styles.text}>
               {note.support ? '' : `${t('method.credit.title')} `}
-              {t('method.credit.counts')} {nodeLabel(t, note.nodeId)}
+              {t('method.credit.counts')}{' '}
+              {nodeLabel(t, note.nodeId, note.nameKey)}
             </Text>
           )}
           {note.derivation === 'absent' && (
@@ -283,6 +316,9 @@ export function MethodNoteView({ note }: { note: MethodNote }) {
             fontSize={theme.font.size.body}
           />
           <Text style={styles.text}>{reviewLabel(t, note)}</Text>
+          {note.outcome === 'credit' &&
+            note.label === undefined &&
+            note.name !== undefined && <RichView rich={note.name} />}
           {note.outcome === 'credit' && note.label !== undefined && (
             <MathBlock latex={note.label} fontSize={theme.font.size.body} />
           )}

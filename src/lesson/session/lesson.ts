@@ -45,6 +45,7 @@ import {
   deepDiveContext,
   deepDiveRepresentation,
   isTaskStep,
+  partContext,
   stepKey,
   variantContext,
   type AskedStep,
@@ -3036,7 +3037,7 @@ export function stepForRef(content: LessonContent, ref: AskRef): FrameStep {
   return step;
 }
 
-/** The urn a card's components use: a variant's own experiment, else the exercise's. */
+/** The urn a card's components use: a variant's or a question's own experiment, else the exercise's. */
 export function experimentForRef(
   content: LessonContent,
   ref: AskRef,
@@ -3053,5 +3054,7 @@ export function experimentForRef(
       return deepDiveContext(content.loaded.exercise, dive).experiment;
     }
   }
-  return content.loaded.exercise.experiment;
+  return ref.scope === 'main'
+    ? partContext(content.loaded.exercise, ref.questionId).experiment
+    : content.loaded.exercise.experiment;
 }

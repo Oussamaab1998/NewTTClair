@@ -41,6 +41,8 @@ export interface SoloSheetProps {
   printed?: readonly string[];
   levelOf: (node: string | null) => SkillLevel;
   lettersOf: (cardKey: string | null) => 'x' | 'n' | null;
+  /** The question asks a count: the dénombrement keys (!, C, A, powers). */
+  countingKeys?: boolean;
   /** His solo lines and their marks, oldest first. */
   sheet: readonly Exchange[];
   readback: { literal: string; grouped: string } | null;
@@ -185,6 +187,7 @@ export function SoloSheet(p: SoloSheetProps) {
       givens={p.givens}
       {...(p.printed && { printed: p.printed })}
       letters={p.lettersOf(p.stepKey)}
+      {...(p.countingKeys && { countingKeys: true })}
     />
   );
   return (

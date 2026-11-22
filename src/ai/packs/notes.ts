@@ -415,4 +415,647 @@ export const TUTOR_NOTES: Readonly<
       components: [],
     },
   },
+  /**
+   * The reading club (3ème Sc. exp., dénombrement; docs/exercises/3S-SE-DENOMBREMENT-EX2.md):
+   * 10 members, 6 girls (Rim one of them), 4 boys (Omar one of them). Four
+   * situations, each its own experiment: a bureau (3 roles, in order), a
+   * comité (4 members, no roles), a vote (each of the 10 members picks one of
+   * 3 books, repetition allowed), a photo (10 numbered chairs). Counting only:
+   * no probability is asked. Hybrid lesson only; no result is written here,
+   * the engine computes every value. The keypad does not give A(n,k), C, !
+   * and ^ on these cards yet: accept the line however he types it.
+   */
+  '3s-se-denombrement-ex2': {
+    dn2q1a: {
+      hybridOnly: true,
+      route: [
+        'A bureau is an ORDERED choice: three different roles, one member each. The read word is « différents » (a member holds one role only).',
+        'Kind (card kind, a pick): order matters, a member cannot hold two roles. Stages (card stages, a pick, then a small twin picture: 4 members, 2 roles): 10 choices, then one fewer, then one fewer.',
+        'Product (card product): A(10,3) = 10 × 9 × 8. Confusions: 10^3 (a member in two roles), C(10,3) (the roles ignored), adding the stages.',
+        'Never first: that the choices shrink by one, or the product.',
+      ],
+      notationAfter: null,
+      skills: [
+        'ordering-vs-choosing',
+        'counting-principle',
+        'multiplication-principle',
+      ],
+      prerequisites: ['listing-systematically'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'the twin after the stages pick: 4 members, président then secrétaire, he picks one per stage and sees the shrinking stage.',
+        },
+      ],
+    },
+    dn2q1b: {
+      hybridOnly: true,
+      route: [
+        'Constrained roles first (card kind, a pick): the président is a girl, the secrétaire a boy; the trésorier is free.',
+        'First (card first): girls × boys for the two constrained roles. Rest (card rest): the trésorier among the members left, 10 − 2 (a bare count is accepted here).',
+        'Product (card product): first × rest. Confusions: the trésorier among all 10 (× 10), the trésorier forgotten (only the two constrained roles), the stages added.',
+        'Never first: which roles come first, or the number left for the trésorier.',
+      ],
+      notationAfter: null,
+      skills: ['counting-principle', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'after his product line: three stages (a girl, a boy, one of the rest) to see his count as a picture.',
+        },
+      ],
+    },
+    dn2q1c: {
+      hybridOnly: true,
+      route: [
+        '« Au moins un garçon »: the direct count has many cases; the contrary is « aucun garçon », a bureau of three girls (card kind, a pick). This is the idea of the question: never say it first.',
+        'None (card none): the girls-only bureaux, in order: A(6,3). Trap: C(10,3) lands on the same number by chance; written that way it is the slip « order ignored », not his result.',
+        'Fav (card fav): all the bureaux (question 1a) minus the girls-only ones. Confusions: the girls-only count not subtracted, « exactly one boy », « only boys » (A(4,3)).',
+      ],
+      notationAfter: null,
+      skills: ['au-moins-un', 'complement-event', 'counting-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [],
+    },
+    dn2q2a: {
+      hybridOnly: true,
+      route: [
+        'A comité has no roles (« sans fonctions »): order does not matter (card kind, a pick).',
+        'Stages (card stages, a pick, then CompareTwo on 4 members: 2-role bureaux against 2-member comités): counted with roles, each comité appears once per ordering of its 4 members.',
+        'Product (card product): C(10,4), or 10 × 9 × 8 × 7 divided by 4 × 3 × 2 × 1. Confusions: A(10,4) (roles where there are none), divided by 4 instead of 4!, n × k.',
+        'Never first: the division by the orderings.',
+      ],
+      notationAfter: null,
+      skills: ['ordering-vs-choosing', 'combinations-count'],
+      prerequisites: ['counting-principle', 'brackets-division'],
+      components: [
+        {
+          name: 'CompareTwo',
+          when: 'after the stages pick: a ChoiceProduct twin (2 roles among 4) beside GroupBoxes (pairs among 4), 12 against 6.',
+        },
+      ],
+    },
+    dn2q2b: {
+      hybridOnly: true,
+      route: [
+        'Exactly 2 girls in a comité of 4: 2 girls AND 2 boys. Each kind is chosen among its own members.',
+        'Reds (card reds): C(6,2). Blacks (card blacks): C(4,2). Fav (card fav): their product.',
+        'Confusions: the two counts added, C(10,2) (members chosen without the girls/boys split), one part only, an ordered count for a group.',
+        'Never first: that the two choices multiply.',
+      ],
+      notationAfter: null,
+      skills: [
+        'choices-and-product',
+        'combinations-count',
+        'multiplication-principle',
+      ],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'GroupBoxes',
+          when: 'after his product line: the 210 comités split by their number of girls, one box at a time.',
+        },
+      ],
+    },
+    dn2q2c: {
+      hybridOnly: true,
+      route: [
+        '« Au moins un garçon » in a comité: the contrary is « aucun garçon », four girls (card kind, a pick).',
+        'None (card none): C(6,4). Fav (card fav): all the comités (question 2a) minus it.',
+        'Confusions: « exactly one boy » (C(4,1) × C(6,3)), the girls-only count not subtracted, an ordered count for the girls.',
+      ],
+      notationAfter: null,
+      skills: ['au-moins-un', 'complement-event', 'combinations-count'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [],
+    },
+    dn2q2d: {
+      hybridOnly: true,
+      route: [
+        'Rim and Omar refuse to be together: the condition breaks only when BOTH are in the comité (card kind, a pick). Not « at least one of them », not « neither ».',
+        'Both (card both): Rim and Omar in, 2 places left among the 8 others: C(8,2). Confusion: the 2 places chosen among all 10.',
+        'Subtract (card subtract): all the comités minus those with both. The check by cases (neither, Rim only, Omar only) is accepted too. Confusions: the « both » count not subtracted, the comités with neither subtracted, a case left out.',
+      ],
+      notationAfter: null,
+      skills: ['complement-event', 'combinations-count'],
+      prerequisites: ['event-as-set'],
+      components: [],
+    },
+    dn2q3a: {
+      hybridOnly: true,
+      route: [
+        "A result of the vote is an ordered LIST of 10 votes (« dans l'ordre des membres »), books can repeat (card kind, a pick).",
+        'Stages (card stages, a pick, then a twin picture: 2 members, 3 books): every member has the same 3 choices.',
+        'Product (card product): 3^10. Confusions: 10^3 (books and members swapped), 3 × 10 or 3 + 3 + … (choices added), shrinking choices.',
+        'Never first: who is the base and who is the exponent.',
+      ],
+      notationAfter: null,
+      skills: [
+        'counting-principle',
+        'multiplication-principle',
+        'powers-rules',
+      ],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'the twin after the stages pick (2 members × 3 books), then the 10-member strip after his line.',
+        },
+      ],
+    },
+    dn2q3b: {
+      hybridOnly: true,
+      route: [
+        'L3 gets no vote: no member may pick it, 2 books are left for each (card kind, then card stages, two picks).',
+        'Product (card product): 2^10. Confusions: 10^2 (swapped), 3^10 (the exclusion ignored), 2 × 10.',
+      ],
+      notationAfter: null,
+      skills: ['event-as-set', 'counting-principle', 'powers-rules'],
+      prerequisites: ['multiplication-principle'],
+      components: [],
+    },
+    dn2q3c: {
+      hybridOnly: true,
+      route: [
+        'A small picture first (SlotsPattern, 6 members, 2 marked): a result is fixed by WHO votes L1.',
+        'Choose (card choose): the 4 members voting L1, together: C(10,4). Fill (card fill): the 6 others vote L2, one way (1). Product (card product): C(10,4) × 1.',
+        'Confusions: A(10,4) (the order of the 4 counted). Here « forgot the others » is the right value (× 1): never call it a slip.',
+      ],
+      notationAfter: null,
+      skills: ['combinations-count', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'SlotsPattern',
+          when: 'before the first line: 6 slots, he marks the 2 members who vote L1.',
+        },
+      ],
+    },
+    dn2q3d: {
+      hybridOnly: true,
+      route: [
+        'L1 exactly 4: choose the 4 (card choose, the same count as in 3c, reused when he has it), then each of the 6 others votes L2 or L3 (card fill): 2^6.',
+        'Product (card product): C(10,4) × 2^6. Confusions: C(10,4) alone (the others forgotten), C(10,4) × 2 (one choice for all six together), 6^2 for 2^6, A(10,4).',
+      ],
+      notationAfter: null,
+      skills: [
+        'combinations-count',
+        'multiplication-principle',
+        'powers-rules',
+      ],
+      prerequisites: ['counting-principle'],
+      components: [],
+    },
+    dn2q4a: {
+      hybridOnly: true,
+      route: [
+        'A disposition: the 10 members on 10 numbered chairs, each on one chair (card kind, a pick).',
+        'Stages (card stages, a pick): 10 choices for chair 1, then one fewer, down to 1. Product (card product): 10!.',
+        'Confusions: 10^10 (a member on two chairs), the choices added.',
+      ],
+      notationAfter: null,
+      skills: ['counting-principle', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'after his line: the 10 shrinking stages as a strip.',
+        },
+      ],
+    },
+    dn2q4b: {
+      hybridOnly: true,
+      route: [
+        'The 6 girls side by side form one block that slides over the chairs; inside it the girls change places (card kind, a pick).',
+        'Positions (card positions): the block starts at chair 1 … 5: 10 − 6 + 1. Inside (card inside): 6! for the girls in the block × 4! for the boys on the other chairs. Product (card product): positions × inside (5! × 6! is another right road).',
+        'Confusions: the positions forgotten (6! × 4!), the boys forgotten (5 × 6!), one position too few (10 − 6).',
+      ],
+      notationAfter: null,
+      skills: ['counting-principle', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'ChoiceProduct',
+          when: 'after his product line: the block stage, he slides it to every position.',
+        },
+      ],
+    },
+    dn2q4c: {
+      hybridOnly: true,
+      route: [
+        'Constrained chairs first (card first): chair 1 one of the 4 boys, chair 10 one of the 3 other boys, so 4 × 3.',
+        'Rest (card rest): the 8 other members on the 8 other chairs: 8!. Product (card product): first × rest.',
+        'Confusions: one chair too few (7!), every chair counted again (× 10!), the rest forgotten, the rest among all 10.',
+      ],
+      notationAfter: null,
+      skills: ['counting-principle', 'multiplication-principle'],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [],
+    },
+  },
+  '3s-se-denombrement-ex1': {
+    dn1q1a: {
+      hybridOnly: true,
+      route: [
+        'E = {1, …, 60}; M4 and M6 are the multiples of 4 and of 6 in E. Three counts, one line each (cards mult_a, mult_b, mult_both); a bare value is accepted on each.',
+        'mult_a: 60 ÷ 4; mult_b: 60 ÷ 6. mult_both: a multiple of 4 AND of 6 is a multiple of their lcm 12, so 60 ÷ 12.',
+        'Confusion to watch: the product 4 × 6 = 24 taken as the common multiple (60 ÷ 24, or 2 multiples of 24): slip lcm_as_product.',
+        'Never first: the lcm, or any of the three counts.',
+      ],
+      notationAfter: null,
+      skills: ['counting-principle', 'listing-systematically'],
+      prerequisites: ['order-of-operations'],
+      components: [],
+    },
+    dn1q1b: {
+      hybridOnly: true,
+      route: [
+        'card(M4 ∪ M6) from the three counts of 1.a. Formula (card formula, a pick): card(A ∪ B) = card(A) + card(B) − card(A ∩ B). Twice (card twice, a pick): the common multiples (12, 24, …) are counted once with M4 and once with M6.',
+        'Union (card union, a line): 15 + 10 − 5 (the 1.a counts may be written again as supports).',
+        'Confusion: 15 + 10 = 25, the common multiples counted twice (intersection_not_removed).',
+        'Never first: the formula or the subtraction.',
+      ],
+      notationAfter: null,
+      skills: ['event-as-set', 'counting-principle'],
+      prerequisites: ['complement-event'],
+      components: [],
+    },
+    dn1q1c: {
+      hybridOnly: true,
+      route: [
+        '« ni … ni »: the elements outside M4 ∪ M6. Opposite (card opposite, a pick): count the union and remove it from card(E) = 60.',
+        'Union (card union, a line): the 1.b value again, the bare value is enough. Neither (card neither, a line): 60 − 20.',
+        'Confusions: 60 − 15 − 10 = 35 (the common multiples removed twice, common_removed_twice); 20 given as the answer (the union itself, forgot_to_subtract).',
+      ],
+      notationAfter: null,
+      skills: ['complement-event', 'event-as-set'],
+      prerequisites: ['event-as-set'],
+      components: [],
+    },
+    dn1q2a: {
+      hybridOnly: true,
+      route: [
+        'Four lines: factorial (6! = 6 × 5 × … × 1), arrangement (A(7,3) = 7 × 6 × 5), combination (C(7,3) = A(7,3) ÷ 3!), check (3! × C(7,3) gives A(7,3) back).',
+        'After the arrangement line a small twin picture (4 elements: 2 ordered places beside the groups of 2) shows why the combination divides by the orderings of a group.',
+        'Confusions: 6! as a sum (21, factorial_as_sum); A(7,3) with a fourth factor (840, extra_factor); C(7,3) on the arrangement card (order_ignored); 210 on the combination card (not divided, drop_division); dividing by 3 instead of 3! (divide_by_k_not_k_factorial).',
+      ],
+      notationAfter: null,
+      skills: ['ordering-vs-choosing', 'combinations-count', 'counting-principle'],
+      prerequisites: ['brackets-division', 'order-of-operations'],
+      components: [
+        {
+          name: 'CompareTwo',
+          when: 'after the arrangement line: ChoiceProduct (2 ordered places among 4) beside GroupBoxes (the groups of 2 among 4).',
+        },
+      ],
+    },
+    dn1q2b: {
+      hybridOnly: true,
+      route: [
+        'Definition (card definition, a pick): n! = 1 × 2 × … × n. Expand (card expand, a pick): (n + 2)! = (n + 2)(n + 1) × n!.',
+        'Simplify (card simplify, lines in n): from (n+2)!/n! down to a side without ! and without a fraction, (n + 1)(n + 2) or n² + 3n + 2; each side must equal the one before it (checked at n = 2 … 12).',
+        'Confusions: 2 (the factorials subtracted, factorial_quotient_as_difference), (n + 2)/n (the ! cancelled, factorial_cancelled), n + 2 (one factor only, factorial_one_factor).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'counting-principle'],
+      prerequisites: ['algebraic-fractions'],
+      components: [],
+    },
+    dn1q2c: {
+      hybridOnly: true,
+      route: [
+        'Formula (card formula, lines in n): C(n,2) = n(n − 1)/2, a side without C, A or ! ends it.',
+        'Table (card table, a pick): he reads n in the values of C(n,2) for n = 9, 10, 11 (36, 45, 55); the engine finds n = 10 as the only solution. The algebra route (n(n − 1) = 90) is not on the board yet.',
+        'Check (card check, a line): C(10,2) = 10 × 9 ÷ 2 = 45, the calculation is asked (not the bare value).',
+        'Confusions: the neighbour of the table (C(9,2) = 36 or C(11,2) = 55, table_neighbour); the division forgotten (90, or n(n − 1) as the formula, drop_division).',
+      ],
+      notationAfter: null,
+      skills: ['combinations-count', 'listing-systematically'],
+      prerequisites: ['brackets-division'],
+      components: [],
+    },
+    dn1q3a: {
+      hybridOnly: true,
+      route: [
+        'Left (card left): C(9,3) = 9 × 8 × 7 / (3 × 2 × 1). Right (card right): C(9,4) = 9 × 8 × 7 × 6 / (4 × 3 × 2 × 1).',
+        'Pascal (card pascal): C(10,4) = C(9,3) + C(9,4) with n = 10, p = 4.',
+        'Confusions: the wrong p in Pascal (C(9,4) + C(9,5) or C(9,2) + C(9,3), pascal_wrong_p); C(10,4) computed directly (a right value by a forbidden road, pascal_not_used: ask for the two values of the step before); the urn slips of a combination (no division, dividing by p).',
+      ],
+      notationAfter: null,
+      skills: ['combinations-count', 'brackets-division'],
+      prerequisites: ['order-of-operations'],
+      components: [],
+    },
+    dn1q3b: {
+      hybridOnly: true,
+      route: [
+        'Keep (card keep, a pick): choosing the 6 taken is choosing the 4 left. Rule (card rule, a pick): C(n, p) = C(n, n − p).',
+        'Symmetric (card symmetric, a line): C(10,6) = C(10,4) = 210, the value of 3.a; "sans calcul" means no new product.',
+        'Never first: that 10 − 6 = 4, or the value of 3.a.',
+      ],
+      notationAfter: null,
+      skills: ['combinations-count', 'ordering-vs-choosing'],
+      prerequisites: ['combinations-count'],
+      components: [],
+    },
+    dn1q4a: {
+      hybridOnly: true,
+      route: [
+        'Formula (card formula, a pick): a = x, b = 2, n = 4. Row (card row, a pick): row 4 of the Pascal triangle, 1 4 6 4 1, then a SlotsPattern picture that builds the row.',
+        'Expand (card expand, lines in x): each side equivalent to the one before (checked on 36 points), ending on x⁴ + 8x³ + 24x² + 32x + 16 in any order; x⁴ + 4x³×2 + 6x²×2² + 4x×2³ + 2⁴ is a step.',
+        'Confusions: the powers of 2 forgotten (x⁴ + 4x³ + 6x² + 4x + 16, binomial_powers_forgotten), the coefficients forgotten (x⁴ + 2x³ + 4x² + 8x + 16, binomial_coefficients_forgotten), x⁴ + 16 (power_of_sum_as_sum).',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules', 'distributivity', 'combinations-count'],
+      prerequisites: ['distributivity', 'powers-rules'],
+      components: [
+        {
+          name: 'SlotsPattern',
+          when: 'after the row pick: build_pascal mode on 4 slots, the row C(4,0) … C(4,4) built by listing.',
+        },
+      ],
+    },
+    dn1q4b: {
+      hybridOnly: true,
+      route: [
+        'A,b (card ab, a pick): a = 2x and b = −1 (the sign goes with b). Term (card term, a pick): the x³ term is C(6,3) a³ b³.',
+        'Coef (card coef, a line): C(6,3) × 2³ × (−1)³ = −160, a signed value.',
+        'Confusions: 160 (the sign forgotten, sign_forgotten), 20 or −20 ((2x)³ read as x³, inner_coefficient_forgotten), 40 or −40 (2 not raised to the power, inner_power_forgotten).',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules', 'sign-of-product', 'combinations-count'],
+      prerequisites: ['sign-of-product', 'powers-rules'],
+      components: [],
+    },
+    dn1q4c: {
+      hybridOnly: true,
+      route: [
+        'A proof for every n, so the board has no line here: three picks. Recognise (card recognise): the binomial formula (coefficients C(n,k) times powers).',
+        'A,b (card ab): a = 1 and b = 2 (not a = b = 1, which gives 2ⁿ). Ones (card ones): 1ᵏ = 1, so the sum is (1 + 2)ⁿ = 3ⁿ.',
+        'No similar question (a similar question is judged by lines). 4.d checks the case n = 5 with lines.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules', 'combinations-count'],
+      prerequisites: ['powers-rules'],
+      components: [],
+    },
+    dn1q4d: {
+      hybridOnly: true,
+      route: [
+        'Recall (card recall, a pick): S is the sum of 4.c with n = 5. Power (card power, a line): 3⁵ = 243, the calculation is asked.',
+        'Terms (card terms, a line): 1 + 2 × 5 + 4 × 10 + 8 × 10 + 16 × 5 + 32 × 1 = 243; each term may be written on its own line first.',
+        'Confusions: 2⁵ = 32 (b taken as 1, b_taken_as_one); 3⁵ written again on the terms card (terms_not_computed: ask for each term).',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules', 'combinations-count'],
+      prerequisites: ['powers-rules'],
+      components: [],
+    },
+    dn1q5a: {
+      hybridOnly: true,
+      route: [
+        'The statement says « parties »; the board says « sous-ensembles » (the method words refuse « partie »). By size (card by_size, a pick): parts with 0, 1, …, 6 elements, the empty set included.',
+        'Sum (card sum, a pick): C(6,0) + … + C(6,6) = (1 + 1)⁶. Parts (card parts, a line): 2⁶ = 64.',
+        'Confusions: 6² = 36 (base and exponent swapped), 2 × 6 = 12 (multiplied instead of raised, adds_stages).',
+      ],
+      notationAfter: null,
+      skills: ['combinations-count', 'powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [],
+    },
+    dn1q5b: {
+      hybridOnly: true,
+      route: [
+        'Exactly (card exactly, a line): C(6,2) = 15, then a SlotsPattern picture (6 slots, 2 marked) lists them. Fewer (card fewer, a line): the empty set and the 6 singletons, 1 + 6 = 7.',
+        'At least (card at_least, a line): 64 − 1 − 6 = 57 (64 from 5.a may be written again).',
+        'Confusions: 64 − 6 = 58 (the empty set forgotten, empty_part_forgotten), 64 − 15 = 49 (the parts with exactly 2 removed, removed_wrong_parts), 15 given for « at least » (exactly_instead_of_at_least).',
+      ],
+      notationAfter: null,
+      skills: ['combinations-count', 'complement-event'],
+      prerequisites: ['complement-event'],
+      components: [
+        {
+          name: 'SlotsPattern',
+          when: 'after the exactly line: guided mode, 6 slots with 2 marked, the 15 choices listed.',
+        },
+      ],
+    },
+  },
+  '3s-se-probabilites-ex2': {
+    pr2q1a: {
+      hybridOnly: true,
+      route: [
+        'Urn: 3 red (R), 2 white (B); two balls drawn WITH replacement (the ball goes back). 3ème: no conditional notation (no p(A/B)); a second-level branch is «the probability of R if the first ball is R».',
+        'Four line cards: first (3/5, 2/5, bare), second (the same 3/5 and 2/5: the urn is unchanged; each value is drawn on two branches), paths (one line per issue: 3/5 × 3/5 = 9/25, 3/5 × 2/5 = 6/25, 2/5 × 3/5 = 6/25, 2/5 × 2/5 = 4/25), check (9/25 + 6/25 + 6/25 + 4/25 = 1).',
+        'Confusions: 3/2 (reds over whites, colours_ratio), 1/5 (one_ball_for_colour), 2/4 on the second draw (the ball kept out although it is put back, removal_assumed), branches added along a path (adds_along_path), RB + BR = 12/25 taken as one issue (one_of_each_for_path), 1/4 for every issue (issues_equally_likely).',
+        'Pictures: an Urn to draw two balls after the read tap, an OutcomeSpace of the 25 draws (RR marked) after the paths. Never first: an issue value.',
+      ],
+      notationAfter: null,
+      skills: [
+        'probability-tree',
+        'probability-by-counting',
+        'multiplication-principle',
+      ],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'Urn',
+          when: 'after the read tap: he draws two balls, the first goes back (explore).',
+        },
+        {
+          name: 'OutcomeSpace',
+          when: 'after the paths: the 25 draws with replacement, RR marked (explore).',
+        },
+      ],
+    },
+    pr2q1b: {
+      hybridOnly: true,
+      route: [
+        'G₁ = «the player wins» = the two balls have the same colour. Event (a pick): G₁ = {RR, BB}. Then an EventPicker of the 25 draws (same colour).',
+        "Paths (lines, bare accepted): p(RR) = 9/25, p(BB) = 4/25 read again on 1.a's tree. Add (a line): 9/25 + 4/25 = 13/25 (also 1 − 6/25 − 6/25).",
+        "Confusions: one issue only (one_path_only), 9/25 × 4/25 (multiplies_paths), 6/25 + 6/25 = 12/25 (the opposite event, complement_event_given), 2/4 (issues_equally_likely), 3/10 + 1/10 (2.b's answer, removal_assumed).",
+        'No label in front of a line (never «p(G1) =»). Never first: 13/25.',
+      ],
+      notationAfter: null,
+      skills: ['event-as-set', 'probability-tree'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'EventPicker',
+          when: 'after the event pick: he taps the same-colour draws among 25 (explore, 3 tries).',
+        },
+      ],
+    },
+    pr2q1c: {
+      hybridOnly: true,
+      route: [
+        'At least one white ball, with replacement. Opposite (a pick): no white ball = {RR}. Then a ComplementView (25 draws, E and its complement).',
+        'None (a line, bare accepted): p(RR) = 9/25. Result (a line): 1 − 9/25 = 16/25 (also 6/25 + 6/25 + 4/25, or 2/5 + 3/5 × 2/5).',
+        'Confusions: 9/25 given as the answer (forgot_one_minus), 12/25 (exactly one white), 1 − 4/25 (the opposite taken as «no red», colour_swapped), 2/5 (first_draw_only), 2/5 + 2/5 (BB counted twice, adds_whites), 1 − 3/10 (removal_assumed).',
+      ],
+      notationAfter: null,
+      skills: ['complement-event', 'au-moins-un', 'probability-tree'],
+      prerequisites: ['complement-event'],
+      components: [
+        {
+          name: 'ComplementView',
+          when: 'after the opposite pick: at least one white from no white, 25 draws (explore).',
+        },
+      ],
+    },
+    pr2q2a: {
+      hybridOnly: true,
+      route: [
+        'WITHOUT replacement: the first ball stays out. Cards (lines): first (3/5, 2/5), after_r (2 R and 2 B remain, so 2/4 and 2/4), after_b (3 R and 1 B remain, so 3/4 and 1/4), paths (3/5 × 2/4 = 3/10 twice, 2/5 × 3/4 = 3/10, 2/5 × 1/4 = 1/10), check (= 1).',
+        'Independent? (a pick after the branches, count_claim on HIS branches): no, R after R (2/4) is smaller than R after B (3/4). «Yes, the same urn» is replacement_assumed.',
+        'Confusions: the full urn again on the second draw (replacement_assumed: 3/5, 9/25 …), the colour not removed (3/4 after R, colour_not_removed), the total not reduced (1/5 after B, total_not_reduced), branches added along a path, the second branch alone.',
+        "RR, RB and BR are all 3/10: the board credits them in the tree's order. OutcomeSpace of the 20 ordered draws after the paths.",
+      ],
+      notationAfter: null,
+      skills: [
+        'probability-tree',
+        'conditional-probability',
+        'multiplication-principle',
+      ],
+      prerequisites: ['probability-tree'],
+      components: [
+        {
+          name: 'OutcomeSpace',
+          when: 'after the paths: the 20 draws without replacement, RR marked (explore).',
+        },
+      ],
+    },
+    pr2q2b: {
+      hybridOnly: true,
+      route: [
+        "G₂ without replacement: the same event {RR, BB} (a pick), read on 2.a's tree. Paths (lines, bare accepted): 3/10, 1/10. Add: 3/10 + 1/10 = 4/10 = 2/5.",
+        '2/5 is everywhere (the first branch B, p(G₂), p(G₃)): a bare 2/5 asks for the calculation; 1 − 3/5 and the first branch alone are traps, never a credit.',
+        "Confusions: 9/25 + 4/25 (1.b's tree, replacement_assumed), 3/10 + 3/10 (the opposite), 3/10 × 1/10 (multiplies_paths), 2/4 + 1/4 (branches of two nodes, adds_branches_for_total).",
+      ],
+      notationAfter: null,
+      skills: ['event-as-set', 'probability-tree'],
+      prerequisites: ['probability-tree'],
+      components: [],
+    },
+    pr2q2c: {
+      hybridOnly: true,
+      route: [
+        'The second ball is white, without replacement. Event (a pick): {RB, BB} (the SECOND letter is B). An OutcomeSpace of the 20 draws (second ball white) follows.',
+        'Add (a line): 3/10 + 1/10 = 2/5 (RB and BB may be written alone first, as steps). Compare (a pick, count_claim): equal to the first ball white, 2/5.',
+        "The right line is the same as 2.b's (RR = RB = 3/10): the event pick carries the reasoning. Confusions: 2/4 or 1/4 alone (a branch), 3/10 + 3/10 (exactly one white), 3/10 + 3/10 + 1/10 (at least one white).",
+      ],
+      notationAfter: null,
+      skills: ['event-as-set', 'probability-tree', 'total-probability'],
+      prerequisites: ['probability-tree'],
+      components: [
+        {
+          name: 'OutcomeSpace',
+          when: 'after the event pick: the 20 draws, the second ball white marked (explore).',
+        },
+      ],
+    },
+    pr2q3a: {
+      hybridOnly: true,
+      route: [
+        'Simultaneous draw: two balls together, no order. Kind (a pick): a group of 2 balls. Stages (a pick): in order there are 5 × 4 draws, each simultaneous draw counted twice. A CompareTwo (20 ordered beside 10 simultaneous) follows.',
+        'Product (a line, counting keys): C(5,2) = 10 or 5 × 4 ÷ 2 = 10.',
+        'Confusions: 5 × 4 = 20 (drop_division), 5² = 25 (repeats_allowed), 5 × 2 = 10 (n_times_k: a right value by a wrong road, a trap).',
+      ],
+      notationAfter: null,
+      skills: [
+        'simultaneous-draw',
+        'ordering-vs-choosing',
+        'combinations-count',
+      ],
+      prerequisites: ['ordering-vs-choosing'],
+      components: [
+        {
+          name: 'CompareTwo',
+          when: 'after the stages pick: the 20 ordered draws beside the 10 simultaneous ones.',
+        },
+      ],
+    },
+    pr2q3b: {
+      hybridOnly: true,
+      route: [
+        'p(G₃), simultaneous. Lines: total 10 (3.a again, bare), fav C(3,2) + C(2,2) = 3 + 1 = 4, ratio 4/10 = 2/5 (labels card(E), card(G₃), p(G₃)).',
+        'Then a pick (vs_g2): p(G₃) = p(G₂): drawing at once is drawing without replacement without looking at the order. A CompareTwo (8 of 20 beside 4 of 10) follows.',
+        'Confusions: 5 (balls, counts_balls_not_draws), 2 (ball_drawn_twice), 10/4 (swapped), 4/20 (ordered_instead_of_groups).',
+      ],
+      notationAfter: null,
+      skills: [
+        'probability-by-counting',
+        'equiprobability',
+        'combinations-count',
+      ],
+      prerequisites: ['combinations-count'],
+      components: [
+        {
+          name: 'CompareTwo',
+          when: 'after the comparison pick: the same-colour draws, 8 of 20 ordered beside 4 of 10.',
+        },
+      ],
+    },
+    pr2q4: {
+      hybridOnly: true,
+      route: [
+        "Which way is best for the player: no line at all (as Dénombrement Ex1's 4.c). A PredictReveal (guess, then the 25 draws) and a CompareTwo come first.",
+        'Values (a pick): p(G₁) = 13/25, p(G₂) = p(G₃) = 2/5. Compare (count_claim): with replacement (2/5 ≤ 13/25). Conclude (count_claim): more than one chance in two (1/2 ≤ 13/25).',
+        'No decimal is shown (0.52, 0.4): fractions only. The recipe ends the question (no similar question).',
+      ],
+      notationAfter: null,
+      skills: ['probability-by-counting', 'fractions-operations'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'PredictReveal',
+          when: 'after the read tap: he guesses the best way, then sees the 25 draws with the winning ones marked.',
+        },
+        {
+          name: 'CompareTwo',
+          when: 'right after: the winning draws among 25 (with replacement) beside those among 20 (without).',
+        },
+      ],
+    },
+    pr2q5a: {
+      hybridOnly: true,
+      route: [
+        'Three independent games, each won with p = p(G₃) = 2/5 (from 3.b). 3ème: no random variable, no binomial law; a three-level tree G/P (8 paths), the path GGG marked.',
+        'Independent (a pick): multiply along the path GGG. Win (a line, bare): 2/5. Branch (a line): 2/5 × 2/5 × 2/5 = 8/125 (products written out, no power key on fraction lines).',
+        'Confusions: 2/5 (one game, p_single_trial), 2/5 × 2/5 (a game forgotten), 2/5 + 2/5 + 2/5 (adds_instead_of_multiplies), 3/5 × 3/5 × 3/5 (swaps_success_failure).',
+      ],
+      notationAfter: null,
+      skills: ['probability-tree', 'multiplication-principle'],
+      prerequisites: ['probability-tree'],
+      components: [],
+    },
+    pr2q5b: {
+      hybridOnly: true,
+      route: [
+        'Win at least one game. Opposite (a pick): lose the three games, the path PPP. None (lines): 1 − 2/5 = 3/5 (a step), then 3/5 × 3/5 × 3/5 = 27/125. Result: 1 − 27/125 = 98/125.',
+        'Confusions: 27/125 given as the answer (forgot_one_minus), 3 × 2/5 × 3/5 × 3/5 (exactly one, exactly_instead_of_at_least), 1 − 8/125 (the opposite taken as «win all three», complement_of_all), 2/5 (one game, one_game_only).',
+      ],
+      notationAfter: null,
+      skills: ['complement-event', 'au-moins-un', 'probability-tree'],
+      prerequisites: ['complement-event'],
+      components: [],
+    },
+    pr2q5c: {
+      hybridOnly: true,
+      route: [
+        'Win exactly one game. Type (a pick): three paths GPP, PGP, PPG. Seq (a line): 2/5 × 3/5 × 3/5 = 18/125. Count (a line, bare): 3. Law: 3 × 18/125 = 54/125.',
+        'Confusions: 18/125 alone (one path, one_sequence_as_P_X_k), 2/5 × 3/5 (a game forgotten, game_forgotten), 1 for the count (k_for_count).',
+        'Never say «loi binomiale» or «variable aléatoire» (not in the 3ème programme).',
+      ],
+      notationAfter: null,
+      skills: [
+        'probability-tree',
+        'multiplication-principle',
+        'counting-principle',
+      ],
+      prerequisites: ['probability-tree'],
+      components: [],
+    },
+  },
 };

@@ -102,9 +102,10 @@ export interface WorksheetProps {
   /**
    * Counting keys: `true` for formulas (n, k, ! and C(n, k)); `'numbers'` for
    * a count written with numbers only (! and C(n, k): a line with letters
-   * cannot be read there).
+   * cannot be read there); `'full'` for a dénombrement count with numbers
+   * only (!, C(n, k), A(n, k) and powers: `A(10,3)`, `3^10`, `5 × 6! × 4!`).
    */
-  counting?: boolean | 'numbers';
+  counting?: boolean | 'numbers' | 'full';
   /**
    * A step written with a letter: x (with e and powers: f(−x), a
    * derivative) or n (with powers and C(n, k): a formula in n).
@@ -761,7 +762,7 @@ const Pad = memo(function PadImpl({
   disabled,
   testID,
 }: {
-  counting: boolean | 'numbers';
+  counting: boolean | 'numbers' | 'full';
   letters?: 'x' | 'n';
   variants: readonly Variant[];
   onKey: (k: Key) => void;
@@ -800,7 +801,13 @@ const Pad = memo(function PadImpl({
         grow={grow}
         small={label.length > 2}
         tool={TOOLS.includes(k)}
-        emphasis={k === 'div' || k === 'choose' || k === 'frac' || k === 'pow'}
+        emphasis={
+          k === 'div' ||
+          k === 'choose' ||
+          k === 'arrange' ||
+          k === 'frac' ||
+          k === 'pow'
+        }
         {...(k === 'frac' && { icon: <FracIcon /> })}
         {...(withVariants && {
           onLongPress: () => setOpen(true),
