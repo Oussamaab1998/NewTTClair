@@ -312,10 +312,15 @@ function build(ctx: QuestionCtx): MovePack {
   const experiment = experimentOf(ctx);
   const out: string[] = [
     `# Question pack: exercise ${ex.id}, question ${q.label} (id "${q.questionId}")`,
-    `Statement (exam French): ${richText(ex.statement as Rich)}`,
+    ...(ex.statement
+      ? [`Statement (exam French): ${richText(ex.statement as Rich)}`]
+      : []),
   ];
   if (experiment) {
     out.push(urnLine(experiment, 'question'));
+  }
+  if (q.intro) {
+    out.push(`Its part's opening (exam French): ${q.intro}`);
   }
   out.push(`Question (exam French): ${q.wording}`);
   const target = [...ctx.frames.values()].find(f => f.target)?.target;

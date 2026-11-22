@@ -1,7 +1,8 @@
 /**
  * Every exercise of the app (CATALOG) is complete, whoever wrote it and
  * whenever (docs/NEW_EXERCISE.md): it loads, it has its own question ids and
- * title, its maps (trips) fit it, and it has a play test. The help, the
+ * title, its statement holds no question, its maps (trips) fit it, and it has
+ * a play test. The help, the
  * warm-up and the chapter are checked over the same list by help.test.ts,
  * warmup.test.ts and curriculum.test.ts. `npm run check:exercise -- <id>`
  * runs these rules on one exercise while it is being written.
@@ -10,6 +11,7 @@ import fs from 'node:fs';
 
 import { filesOf, rel } from '../../tools/exercise/files';
 import { HELP_SOURCES } from '../content/help/help';
+import { statementIssues } from '../content/paper';
 import { tripIssues } from '../hybrid/tour/checks';
 import { TRIP_FILE_ISSUES, tripFileFor } from '../hybrid/tour/tour';
 import { CATALOG, exerciseName } from './exercises';
@@ -49,6 +51,10 @@ test('every trips file parses; every help file belongs to an exercise of the app
 });
 
 describe.each(IDS)('%s', id => {
+  test(`${id}: its statement is only the opening, no question printed twice`, () => {
+    expect(statementIssues(loadedOf(id).loaded.exercise)).toEqual([]);
+  });
+
   test(`${id}: its maps fit it (one per question, the plan cards, earlier results)`, () => {
     const { loaded, raw } = loadedOf(id);
     const file = tripFileFor(id);

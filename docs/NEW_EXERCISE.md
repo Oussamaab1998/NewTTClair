@@ -25,7 +25,7 @@ How to add an exercise (a bac paper, a 3ème exercise, our own) so it follows ev
 
 Write it in `docs/exercises/<ID>.md` (the skeleton command creates it):
 
-- the statement in French, as printed;
+- the whole exercise in French, as printed;
 - the questions, one line each, and what each one uses from the ones before;
 - every number, as the engine computes it (the engine call and its result). Never a value typed by hand. If the official correction gives another value, write it down: the engine is right until proven otherwise (see `docs/exercises/EX2_PROBABILITY.md`);
 - each question's steps (the plan cards), what he writes or picks at each step, and the components on the board;
@@ -37,6 +37,7 @@ Show the plan to the owner and wait for a yes. Then go on.
 
 Files: `src/content/exercises/<id>.json` and `<id>.misconceptions.json`. Copy the shape of an exercise of the same kind: `bac2022p-sc-ex2` (a probability tree), `bac2022c-ex2` (counting, a law, the binomial law), `bac2022c-ex4` (a function).
 
+- `statement` is only the text printed before question 1, what all parts share («Une urne contient 3 boules rouges…»). A part's opening («Tirage successif avec remise : …») goes in that part's `paper` `intro`, each question in its `wording`. The screens print the statement, then each part's opening above its first question, so a question copied into the statement shows twice. A paper that starts with «1.» has no `statement`. Stage 1 checks it.
 - Every value shown as a fact is `\val{id}`, computed by the engine from `values`.
 - Each question is one method step: a plan (3 to 5 cards), steps where he writes a line or picks a card, the recipe, the similar questions.
 - Arabic is in `ar` runs, Tunisian darija, with French math words kept in French in their own `fr` runs. Math is never inside an Arabic run: it goes in `math`.

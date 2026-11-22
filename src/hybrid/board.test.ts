@@ -334,7 +334,7 @@ describe('board: the sheets', () => {
       new Set(),
       tappedWords(ctx1, start!),
     );
-    expect(before.statement.marks).toEqual([
+    expect(before.statement!.marks).toEqual([
       { word: 'quatre', kind: 'data' },
       { word: 'six', kind: 'data' },
       { word: 'trois', kind: 'data' },
@@ -357,12 +357,44 @@ describe('board: the sheets', () => {
       new Set(['2']),
       tappedWords(ctx1, started),
     );
-    expect(after.statement.marks).toEqual(before.statement.marks);
+    expect(after.statement!.marks).toEqual(before.statement!.marks);
     expect(after.questions[1]!.state).toBe('done');
     expect(after.results.map(r => [r.id, r.why])).toEqual([
       ['p_A_1_2', 'given'],
       ['p_B_2_2', 'proven'],
     ]);
+  });
+
+  it('«التمرين» of a paper in parts: the statement is the shared opening, each part opens above its first question', () => {
+    const urn = CATALOG.find(e => e.id === '3s-se-probabilites-ex2')!;
+    const ex = urn.result.ok ? urn.result.loaded : null;
+    const sheet = exerciseSheet(ex!, 'pr2q2a', new Set(), []);
+    expect(sheet.statement!.rich.fr).toMatch(
+      /^Une urne contient 3 boules rouges .* On note R une boule rouge et B une boule blanche\.$/,
+    );
+    const openings = sheet.questions
+      .filter(q => q.intro.length > 0)
+      .map(q => [q.id, q.intro[0]!.rich.fr!.split(' :')[0]]);
+    expect(openings).toEqual([
+      ['pr2q1a', 'Tirage successif avec remise'],
+      ['pr2q2a', 'Tirage successif sans remise'],
+      ['pr2q3a', 'Tirage simultané'],
+      ['pr2q5a', expect.stringMatching(/^Le joueur joue trois parties\./)],
+    ]);
+    // A number of a part's opening is data, as in the statement.
+    expect(
+      sheet.questions.find(q => q.id === 'pr2q5a')!.intro[0]!.marks,
+    ).toContainEqual({ word: 'trois', kind: 'data' });
+    // A paper that starts with «1.»: no statement card, the first part opens.
+    const sets = CATALOG.find(e => e.id === '3s-se-denombrement-ex1')!;
+    const first = exerciseSheet(
+      sets.result.ok ? sets.result.loaded : null!,
+      'dn1q1a',
+      new Set(),
+      [],
+    );
+    expect(first.statement).toBeNull();
+    expect(first.questions[0]!.intro[0]!.rich.fr).toMatch(/^Soit E = /);
   });
 
   it('marks numbers written in words or digits, once each', () => {

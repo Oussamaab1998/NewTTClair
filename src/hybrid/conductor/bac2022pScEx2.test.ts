@@ -501,7 +501,7 @@ describe('nothing of the method is on the paper before he finds it (rule 6)', ()
 
   it('«التمرين» underlines no number word: the data are on the tree', () => {
     const sheet = exerciseSheet(loaded!, 't1', new Set(), []);
-    expect(sheet.statement.marks).toEqual([]);
+    expect(sheet.statement!.marks).toEqual([]);
     expect(sheet.figure).not.toBeNull();
   });
 });

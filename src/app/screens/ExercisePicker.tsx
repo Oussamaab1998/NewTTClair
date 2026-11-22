@@ -8,6 +8,7 @@ import { MathBlock } from '../../lesson/math/MathBlock';
 import { doneParts, type DoneRecord } from '../../state/doneParts';
 import type { EventStore } from '../../telemetry/eventStore';
 import { clearExerciseProgress } from '../../hybrid/records';
+import { exerciseOpening } from '../../content/paper';
 import type { KeyValueStore } from '../../storage/kv';
 import { appStore } from '../../storage/appStore';
 import { theme } from '../../theme';
@@ -201,7 +202,8 @@ function ExerciseCard({
     );
   }
   const { exercise } = entry.result.loaded;
-  const lead = statementLead(exercise.statement);
+  const opening = exerciseOpening(exercise);
+  const lead = opening ? statementLead(opening) : null;
   const chips = pickerChips(exercise, done);
   const next = resumeTarget(exercise, done);
   const open = (partId: string) => onOpen({ exerciseId: entry.id, partId });
@@ -249,15 +251,16 @@ function ExerciseCard({
           {t('lesson.exerciseLabel', { n: exercise.number })}
         </Text>
       </View>
-      {'math' in lead ? (
-        <View style={styles.lead}>
-          <MathBlock latex={lead.math} />
-        </View>
-      ) : (
-        <Text style={styles.leadFr} accessibilityLanguage="fr">
-          {lead.fr}
-        </Text>
-      )}
+      {lead &&
+        ('math' in lead ? (
+          <View style={styles.lead}>
+            <MathBlock latex={lead.math} />
+          </View>
+        ) : (
+          <Text style={styles.leadFr} accessibilityLanguage="fr">
+            {lead.fr}
+          </Text>
+        ))}
       <Text
         style={styles.title}
         accessibilityLanguage="fr"

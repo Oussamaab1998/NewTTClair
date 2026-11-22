@@ -11,6 +11,7 @@
  * misses for the simulation report, and the phrase coverage dev report.
  */
 import type { Rich } from '../../content/schema';
+import { partIntro } from '../../content/paper';
 import { parseNumeric } from '../../engine/format';
 import { choose, frac } from '../../engine/rational';
 import type { LessonContent } from '../../lesson/session/lesson';
@@ -139,12 +140,17 @@ export function solutionConcepts(
   if (!step) {
     return out;
   }
-  const prompt = 'prompt' in step ? (step.prompt as Rich | undefined) : undefined;
-  const hints = ('hints' in step ? (step.hints as Rich[] | undefined) : undefined) ?? [];
+  const prompt =
+    'prompt' in step ? (step.prompt as Rich | undefined) : undefined;
+  const hints =
+    ('hints' in step ? (step.hints as Rich[] | undefined) : undefined) ?? [];
   // Shown before the options: the statement, the question goal, the prompt;
   // and the hints already used.
   const before = [
     ...richStrings(content.loaded.exercise.statement as Rich | undefined),
+    ...partIntro(content.loaded.exercise, content.question.id).flatMap(
+      richStrings,
+    ),
     ...richStrings(content.question.goal as Rich | undefined),
     ...richStrings(prompt),
     ...hints.slice(0, o.hintsUsed ?? 0).flatMap(richStrings),
@@ -389,7 +395,9 @@ export function phraseCoverage(content: LessonContent): PhraseCoverageRow[] {
   return rows.sort((x, y) => order[x.scope] - order[y.scope]);
 }
 
-export function formatPhraseCoverage(rows: readonly PhraseCoverageRow[]): string {
+export function formatPhraseCoverage(
+  rows: readonly PhraseCoverageRow[],
+): string {
   const without = rows.filter(r => r.effective === 0);
   return [
     '| step | scope | kind | fr | ar | still count |',
@@ -450,7 +458,9 @@ function evaluateFormula(text: string): number | null {
     (_m, a, b, c, d, e, f) =>
       `(${choose(Number(a ?? c ?? e), Number(b ?? d ?? f))})`,
   );
-  const line = latexToLine(withBinoms.replace(/×|÷/g, m => (m === '×' ? '*' : '/')));
+  const line = latexToLine(
+    withBinoms.replace(/×|÷/g, m => (m === '×' ? '*' : '/')),
+  );
   if (line === null || !/[*/()+-]/.test(line) || /[A-Za-z]/.test(line)) {
     return null;
   }

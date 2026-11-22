@@ -27,6 +27,7 @@ import {
 import { HELP_SOURCES } from '../../src/content/help/help';
 import { HelpFileSchema } from '../../src/content/help/schema';
 import type { LoadedExercise } from '../../src/content/loader';
+import { statementIssues } from '../../src/content/paper';
 import { questionCtx } from '../../src/hybrid/conductor/conductor';
 import { tripIssues, zodLines } from '../../src/hybrid/tour/checks';
 import { planStep, tourFor } from '../../src/hybrid/tour/tour';
@@ -181,7 +182,9 @@ function clashes(id: string, loaded: LoadedExercise): string[] {
       );
     }
     if (exerciseName(other.title.fr) === title) {
-      out.push(`the French name «${title}» is also ${e.id}'s (its French title after «Exercice n :»)`);
+      out.push(
+        `the French name «${title}» is also ${e.id}'s (its French title after «Exercice n :»)`,
+      );
     }
   }
   return out;
@@ -330,6 +333,15 @@ function check(id: string, fast: boolean): Stage[] {
       row(
         'reviewed: false (a teacher reads it before release)',
         loaded.exercise.reviewed ? ['reviewed is true'] : [],
+      ),
+    );
+    s1.push(
+      row(
+        'its statement is only the opening before question 1 (no question in it)',
+        statementIssues(loaded.exercise),
+        `${rel(
+          files.exercise,
+        )}: "statement" (a part's opening goes in its paper "intro")`,
       ),
     );
     s1.push(

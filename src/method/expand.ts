@@ -186,7 +186,7 @@ function expandOne(
       err(`${p.id}: unknown place after ${p.after}`);
     }
   }
-  const statement = (m.read.sentence ?? ex.statement.fr ?? '').toLowerCase();
+  const statement = (m.read.sentence ?? ex.statement?.fr ?? '').toLowerCase();
   for (const t of m.read.targets) {
     if (!statement.includes(t.token.toLowerCase())) {
       err(
@@ -378,7 +378,7 @@ function expandOne(
       sentence:
         m.read.sentence ??
         sentenceWith(
-          ex.statement.fr ?? '',
+          ex.statement?.fr ?? '',
           m.read.targets.map(t => t.token),
         ),
       targets: m.read.targets,

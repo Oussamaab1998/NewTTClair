@@ -210,7 +210,9 @@ describe(\`\${ID} on the board, no AI\`, () => {
 
 ## Stage 0: the plan (show it to the owner, wait for a yes)
 
-- The statement, in French as printed: ${FR_TODO}
+- The whole exercise, in French as printed: ${FR_TODO}
+  (In the JSON, "statement" is only the text before question 1; a part's
+  opening goes in its paper "intro", each question in its "wording".)
 - The questions, one line each: what is asked, what it uses from the ones before.
 - The numbers: every value as the engine computes it (the engine call and its
   result). Never a value typed by hand; an official-correction value that

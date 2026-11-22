@@ -12,7 +12,7 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import type { LoadedExercise } from '../../content/loader';
-import { appPaperParts, appPaperQuestions } from '../../content/paper';
+import { appPaperParts, appPaperRows } from '../../content/paper';
 import type { PaperQuestion } from '../../content/schema';
 import { partKey } from '../../state/doneParts';
 import { PaperBackground } from '../paper/PaperBackground';
@@ -39,7 +39,8 @@ interface PaperSheetProps {
 /**
  * «الورقة» (DESIGN.md §4.3): the exam paper over the dimmed lesson. The
  * statement in the exam's wording, the question list (done ✓, the current one
- * «انت هنا», available, not built yet «قريبا»), and the results proven so far.
+ * «انت هنا», available, not built yet «قريبا»; a part's opening above its
+ * first question), and the results proven so far.
  * Rows are not tappable. Opens scrolled to the current question. The scrim
  * is a sibling behind the sheet, never its parent: a pressable around the
  * sheet took the touch and its body did not scroll (owner, 2026-11-10).
@@ -73,7 +74,7 @@ export function PaperSheet({
     });
   };
   // The parts the app teaches (Parts B / C of ex4 are on the paper screen only).
-  const questions = appPaperQuestions(ex);
+  const rows = appPaperRows(ex);
   const section = appPaperParts(ex)[0]?.heading;
   const isDone = (id: string) => done.has(partKey(ex.id, id));
   const stateOf = (q: PaperQuestion): RowState =>
@@ -134,24 +135,41 @@ export function PaperSheet({
             contentContainerStyle={styles.bodyContent}
             testID="paper-scroll"
           >
-            <View style={styles.statement} testID="paper-statement">
-              <RichView rich={ex.statement} variant="paper" />
-            </View>
-            {questions.map(q => (
-              <QuestionRow
-                key={q.id}
-                q={q}
-                state={stateOf(q)}
-                onLayout={
-                  q.id === currentPartId
-                    ? (e: LayoutChangeEvent) => {
-                        currentY.current = e.nativeEvent.layout.y;
-                        scrollToCurrent();
-                      }
-                    : undefined
-                }
-              />
-            ))}
+            {ex.statement && (
+              <View style={styles.statement} testID="paper-statement">
+                <RichView rich={ex.statement} variant="paper" />
+              </View>
+            )}
+            {rows.map(({ question: q, intro }) => {
+              // The current question's place: its part's opening when it has one.
+              const place =
+                q.id === currentPartId
+                  ? (e: LayoutChangeEvent) => {
+                      currentY.current = e.nativeEvent.layout.y;
+                      scrollToCurrent();
+                    }
+                  : undefined;
+              return (
+                <React.Fragment key={q.id}>
+                  {intro.length > 0 && (
+                    <View
+                      style={styles.statement}
+                      onLayout={place}
+                      testID={`paper-intro-${q.id}`}
+                    >
+                      {intro.map((r, i) => (
+                        <RichView key={i} rich={r} variant="paper" />
+                      ))}
+                    </View>
+                  )}
+                  <QuestionRow
+                    q={q}
+                    state={stateOf(q)}
+                    onLayout={intro.length > 0 ? undefined : place}
+                  />
+                </React.Fragment>
+              );
+            })}
             {proven.length > 0 && (
               <View style={styles.proven} testID="paper-proven">
                 <Text style={styles.provenTitle}>{t('paper.proven')}</Text>

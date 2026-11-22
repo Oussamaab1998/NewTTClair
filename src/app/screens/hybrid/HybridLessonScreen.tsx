@@ -385,7 +385,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
   // while he writes lines, to start from it (owner, 2026-11-22).
   const definition = useMemo(() => {
     const e = p.loaded.exercise;
-    return e.subject === 'analysis' && e.statement.math
+    return e.subject === 'analysis' && e.statement?.math
       ? { math: e.statement.math }
       : null;
   }, [p.loaded.exercise]);

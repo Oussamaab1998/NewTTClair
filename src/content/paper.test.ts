@@ -6,7 +6,14 @@ import ex2Misconceptions from './fixtures/ex2Misconceptions.v050.json';
 import ex4 from './fixtures/ex4.v010.json';
 import ex4Misconceptions from './fixtures/ex4Misconceptions.v010.json';
 import { loadExercise } from './loader';
-import { appPaperParts, appPaperQuestions } from './paper';
+import {
+  appPaperParts,
+  appPaperQuestions,
+  appPaperRows,
+  exerciseOpening,
+  partIntro,
+  statementIssues,
+} from './paper';
 import type { Exercise, Rich } from './schema';
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
@@ -139,6 +146,66 @@ describe('the exam paper (number, subject, paper)', () => {
  * verified by the product owner on 2026-10-21), not with the exam itself: no
  * exam PDF is in the repo.
  */
+describe('the statement is the opening; a part opens above its first question', () => {
+  it("rows: a part's heading and opening on its first question only", () => {
+    const ex = loaded(ex4, ex4Misconceptions);
+    expect(
+      appPaperRows(ex).map(r => [
+        r.question.id,
+        r.heading?.fr ?? null,
+        r.intro.length,
+      ]),
+    ).toEqual([
+      ['A1', 'Partie A', 0],
+      ['A2', null, 0],
+      ['A3', null, 0],
+      ['A4', null, 0],
+    ]);
+    expect(appPaperRows(ex).map(r => r.question)).toEqual(
+      appPaperQuestions(ex),
+    );
+  });
+
+  it("partIntro: the opening of the question's own part (every question of it)", () => {
+    const ex = loaded(ex4, ex4Misconceptions);
+    for (const id of ['B1', 'B3']) {
+      expect(partIntro(ex, id).map(r => r.fr)).toEqual([
+        'Soit F la fonction définie sur ]0, +∞[ par',
+      ]);
+    }
+    expect(partIntro(ex, 'A1')).toEqual([]);
+    expect(partIntro(ex, 'no-such-question')).toEqual([]);
+  });
+
+  it("exerciseOpening: the statement, else the first part's opening, else question 1", () => {
+    const ex = loaded(ex4, ex4Misconceptions);
+    expect(exerciseOpening(ex)).toBe(ex.statement);
+    const bare = clone(ex);
+    delete bare.statement;
+    expect(exerciseOpening(bare)?.fr).toBe('Montrer que f est paire.');
+    bare.paper!.parts[0]!.intro = [{ fr: 'Soit E = {1, 2, 3}.' }];
+    expect(exerciseOpening(bare)?.fr).toBe('Soit E = {1, 2, 3}.');
+  });
+
+  it("statementIssues: a question or a part's opening copied into the statement", () => {
+    expect(statementIssues(loaded(ex4, ex4Misconceptions))).toEqual([]);
+    const withQuestion = ex4Copy();
+    withQuestion.statement.fr += ' 1. Montrer que f est paire.';
+    expect(statementIssues(loaded(withQuestion, ex4Misconceptions))).toEqual([
+      expect.stringContaining('«Montrer que f est paire.»'),
+    ]);
+    const withOpening = ex4Copy();
+    withOpening.statement.fr += ' Pour tout n ∈ ℕ*, on pose';
+    expect(statementIssues(loaded(withOpening, ex4Misconceptions))).toEqual([
+      expect.stringContaining("a part's opening («Pour tout n ∈ ℕ*, on pose»)"),
+    ]);
+    // A short wording («Montrer que») may stand in an opening by chance.
+    const short = ex4Copy();
+    short.statement.fr += ' Montrer que';
+    expect(statementIssues(loaded(short, ex4Misconceptions))).toEqual([]);
+  });
+});
+
 describe('paper wording is transcribed, never paraphrased', () => {
   const doc = fs.readFileSync(
     path.resolve(__dirname, '../../docs/exercises/EX4_ANALYSIS.md'),

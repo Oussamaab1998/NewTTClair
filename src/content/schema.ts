@@ -1268,7 +1268,12 @@ export const ExerciseSchema = z
      * have an «Exercice 2» (picker tag, lesson and sheet subtitles).
      */
     section: z.enum(['mathematiques', 'sciences-experimentales']).optional(),
-    statement: RichSchema,
+    /**
+     * The opening the whole exercise shares, exam French: only the text
+     * printed before question 1. A part's own opening is its paper `intro`;
+     * the questions are the paper's. Absent when the paper starts with «1.».
+     */
+    statement: RichSchema.optional(),
     /** The figure printed beside the statement (a probability tree), with what each step marks on it. */
     figure: FigureSchema.optional(),
     /** The warm-up asked once before the exercise (its own questions). */

@@ -53,6 +53,7 @@ import {
   type ResolvedAnswer,
   type TaskStep,
 } from '../../content/loader';
+import { partIntro } from '../../content/paper';
 import type {
   Asks,
   Block,
@@ -2913,11 +2914,16 @@ export function startLesson(content: LessonContent, at = 0): StepResult {
     events: [],
     at,
   };
-  append(d, {
-    kind: 'statement',
-    depth: 0,
-    rich: content.loaded.exercise.statement,
-  });
+  // The paper above the question: what all parts share, its part's opening.
+  const opening = [
+    ...(content.loaded.exercise.statement
+      ? [content.loaded.exercise.statement]
+      : []),
+    ...partIntro(content.loaded.exercise, content.question.id),
+  ];
+  for (const rich of opening) {
+    append(d, { kind: 'statement', depth: 0, rich });
+  }
   append(d, { kind: 'statement', depth: 0, rich: content.question.goal });
   advance(d);
   return { state: d.s, events: d.events };

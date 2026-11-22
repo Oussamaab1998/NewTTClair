@@ -5,6 +5,8 @@
  *   teaches (a part holding at least one authored question), with
  *   sub-questions flattened to «a) …» lines, exactly as before the paper was
  *   nested (D6).
+ * - A part's opening (`intro`) is printed above its first question
+ *   everywhere: the exercise `statement` holds only what all parts share.
  */
 import type { Exercise, PaperPart, PaperQuestion, Rich } from './schema';
 
@@ -41,15 +43,103 @@ export function flatWording(q: PaperQuestion): Rich[] | undefined {
 
 /** The questions of the parts the app teaches, sub-questions flattened. */
 export function appPaperQuestions(exercise: Exercise): PaperQuestion[] {
+  return appPaperRows(exercise).map(r => r.question);
+}
+
+/**
+ * A question of the app's list, with what the paper prints above it: on a
+ * part's first question, the part's heading («Partie B») and opening
+ * (« Tirage successif sans remise : … »); empty on the others.
+ */
+export interface PaperRow {
+  question: PaperQuestion;
+  heading: Rich | null;
+  intro: Rich[];
+}
+
+/** The questions of the parts the app teaches, each part's opening on its first one. */
+export function appPaperRows(exercise: Exercise): PaperRow[] {
   return appPaperParts(exercise).flatMap(part =>
-    part.questions.map(q => {
+    part.questions.map((q, i) => {
       const wording = flatWording(q);
       return {
-        id: q.id,
-        label: q.label,
-        status: q.status,
-        ...(wording && { wording }),
+        question: {
+          id: q.id,
+          label: q.label,
+          status: q.status,
+          ...(wording && { wording }),
+        },
+        heading: i === 0 ? part.heading ?? null : null,
+        intro: i === 0 ? part.intro ?? [] : [],
       };
     }),
   );
+}
+
+/**
+ * The opening of the paper part that holds this question (« Le joueur joue
+ * trois parties… »): what the question means without the rest of the paper.
+ * Empty when the part has none.
+ */
+export function partIntro(exercise: Exercise, questionId: string): Rich[] {
+  const part = exercise.paper?.parts.find(p =>
+    p.questions.some(q => q.id === questionId),
+  );
+  return part?.intro ?? [];
+}
+
+/**
+ * Where the exercise starts, for a one-line lead: its statement, else its
+ * first part's opening, else its first question (a paper that starts with «1.»).
+ */
+export function exerciseOpening(exercise: Exercise): Rich | undefined {
+  const first = appPaperParts(exercise)[0];
+  return (
+    exercise.statement ?? first?.intro?.[0] ?? first?.questions[0]?.wording?.[0]
+  );
+}
+
+/** Words of a text, spaces evened out, for «is this text in that one». */
+const evened = (t: string): string => t.replace(/\s+/g, ' ').trim();
+/** Shorter texts («Calculer», «Montrer que») may stand in an opening by chance. */
+const PROBE_MIN = 20;
+
+/**
+ * The statement holds only what all parts share (docs/NEW_EXERCISE.md):
+ * a question's wording or a part's opening inside it is printed twice on
+ * every screen (the statement, then the question cards). One line each.
+ */
+export function statementIssues(exercise: Exercise): string[] {
+  const statement = evened(exercise.statement?.fr ?? '');
+  if (!statement || !exercise.paper) {
+    return [];
+  }
+  const inStatement = (r: Rich): boolean => {
+    const t = evened(r.fr ?? '');
+    return t.length >= PROBE_MIN && statement.includes(t);
+  };
+  const short = (r: Rich): string => {
+    const t = evened(r.fr ?? '');
+    return t.length > 50 ? `${t.slice(0, 50)}…` : t;
+  };
+  return exercise.paper.parts.flatMap(part => [
+    ...(part.intro ?? [])
+      .filter(inStatement)
+      .map(
+        r =>
+          `the statement holds a part's opening («${short(
+            r,
+          )}»): it belongs in that part's paper intro only`,
+      ),
+    ...part.questions.flatMap(q =>
+      [...(q.wording ?? []), ...(q.subs ?? []).flatMap(s => s.wording)]
+        .filter(inStatement)
+        .map(
+          r =>
+            `the statement holds question ${q.label} («${short(
+              r,
+            )}»): keep only the text printed before question 1`,
+        ),
+    ),
+  ]);
 }

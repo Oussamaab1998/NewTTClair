@@ -203,7 +203,7 @@ export function ExamPaperScreen({
             >
               {heading}
             </Text>
-            <RichView rich={ex.statement} variant="paper" />
+            {ex.statement && <RichView rich={ex.statement} variant="paper" />}
             {ex.figure && (
               // The figure the exam prints beside the statement (a probability tree), as printed.
               <FigureView

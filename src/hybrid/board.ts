@@ -14,7 +14,7 @@ import type { SessionState } from '../ai/session/state';
 import type { ComponentSpec, JsonObject } from '../components/contract';
 import type { Experiment } from '../engine/calls';
 import { stepKey, type LoadedExercise } from '../content/loader';
-import { appPaperQuestions } from '../content/paper';
+import { appPaperQuestions, appPaperRows } from '../content/paper';
 import type { MethodFrameStep, Rich } from '../content/schema';
 import {
   buildFindings,
@@ -412,7 +412,8 @@ export interface MarkedRich {
 export type PaperRowState = 'done' | 'current' | 'available' | 'soon';
 
 export interface ExerciseSheet {
-  statement: MarkedRich;
+  /** The opening all parts share (null: the paper starts with «1.»). */
+  statement: MarkedRich | null;
   /** The figure the exam prints beside the statement, as printed (null: none). */
   figure: ComponentSpec | null;
   questions: {
@@ -420,6 +421,10 @@ export interface ExerciseSheet {
     label: string;
     state: PaperRowState;
     wording: MarkedRich[];
+    /** On a part's first question: the part's heading («Partie A»), else null. */
+    heading: Rich | null;
+    /** On a part's first question: the part's opening, printed above it. */
+    intro: MarkedRich[];
   }[];
   /** Results the statement gives, and results of questions he finished. */
   results: {
@@ -516,7 +521,7 @@ export function exerciseSheet(
   const ex = loaded.exercise;
   // With a figure the data are printed on it, not written as number words.
   const numberWords = ex.figure === undefined;
-  const questions = appPaperQuestions(ex).map(q => ({
+  const questions = appPaperRows(ex).map(({ question: q, heading, intro }) => ({
     id: q.id,
     label: q.label,
     state: (q.status === 'soon'
@@ -527,6 +532,8 @@ export function exerciseSheet(
       ? 'done'
       : 'available') as PaperRowState,
     wording: (q.wording ?? []).map(w => marked(w, tapped, numberWords)),
+    heading,
+    intro: intro.map(w => marked(w, tapped, numberWords)),
   }));
   const results = ex.parts.flatMap(p => {
     const r = ex.results.find(x => x.id === p.expected);
@@ -543,7 +550,7 @@ export function exerciseSheet(
       : [];
   });
   return {
-    statement: marked(ex.statement, tapped, numberWords),
+    statement: ex.statement ? marked(ex.statement, tapped, numberWords) : null,
     figure: printedFigure({ loaded }),
     questions,
     results,

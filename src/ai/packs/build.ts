@@ -9,6 +9,7 @@
 import type { Experiment } from '../../engine/calls';
 import { frac } from '../../engine/rational';
 import type { LoadedExercise } from '../../content/loader';
+import { partIntro } from '../../content/paper';
 import type { Rich } from '../../content/schema';
 import type { ReadEffect } from '../../method/frame';
 import type { Graph, GraphNode } from '../../method/graph';
@@ -50,6 +51,11 @@ export interface QuestionPack {
   questionId: string;
   label: string;
   wording: string;
+  /**
+   * The opening of the question's part, printed above it (« Le joueur joue
+   * trois parties… »): what the wording means. Absent when the part has none.
+   */
+  intro?: string;
   main: GraphRuntime | null;
   /**
    * The main graph's domain; null (or absent, in a pack built by hand) for an
@@ -63,7 +69,7 @@ export interface QuestionPack {
   recipe: { clean: string[]; kinds: Record<string, string> } | null;
   notes: QuestionNotes | null;
   /**
-   * Numbers of the statement and the question wording ("4", "0.5", "1/2");
+   * Numbers of the statement, the part's opening and the question wording ("4", "0.5", "1/2");
    * on a tree question also the fractions its figure gives ("5/12").
    */
   given: string[];
@@ -481,11 +487,13 @@ export function buildExercisePack(
       const v = loaded.values.get(id);
       return v ? plain(v) : m;
     });
-  const statement = richText(ex.statement as Rich);
+  const statement = richText(ex.statement as Rich | undefined);
   const questions = new Map<string, QuestionPack>();
   const sections: string[] = [
     `# Exercise ${ex.id}`,
-    `Statement (French, exam wording): ${statement}`,
+    statement
+      ? `Statement (French, exam wording): ${statement}`
+      : 'Statement: none (the paper starts with question 1; each part has its own opening).',
   ];
   const experiment =
     'experiment' in ex && ex.experiment ? (ex.experiment as Experiment) : null;
@@ -500,6 +508,9 @@ export function buildExercisePack(
       .find(st => st.kind === 'method');
     const pq = paperQuestions.find(q => q.id === part.id);
     const wording = (pq?.wording ?? []).map(w => richText(w as Rich)).join(' ');
+    const intro = partIntro(ex, part.id)
+      .map(w => richText(w))
+      .join(' ');
     const notes = notesOf[part.id] ?? null;
     let main: GraphRuntime | null = null;
     for (const [key, a] of loaded.answers) {
@@ -530,7 +541,7 @@ export function buildExercisePack(
       return node ? [plain(node.value)] : [];
     });
     const given = [
-      ...givenNumbers(main, [statement, wording]),
+      ...givenNumbers(main, [statement, intro, wording]),
       ...(experiment ? [String(experiment.urn.length)] : []),
       ...carried,
     ];
@@ -538,6 +549,7 @@ export function buildExercisePack(
       questionId: part.id,
       label: pq?.label ?? part.id,
       wording,
+      ...(intro && { intro }),
       main,
       domain: main?.graph.domain ?? null,
       plan,
@@ -556,6 +568,9 @@ export function buildExercisePack(
     const sec: string[] = [
       '',
       `## Question ${pq?.label ?? part.id} (id "${part.id}")`,
+      ...(intro
+        ? [`Its part's opening (French, printed above it): ${intro}`]
+        : []),
       `Exam wording (French): ${wording}`,
     ];
     if (step?.target) {

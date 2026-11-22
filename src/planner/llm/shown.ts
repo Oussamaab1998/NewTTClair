@@ -15,6 +15,7 @@
  */
 import { resolveSpec } from '../../components/registry';
 import { stepKey as keyOf, type LoadedExercise } from '../../content/loader';
+import { partIntro } from '../../content/paper';
 import type { Experiment } from '../../engine/calls';
 import {
   enumerateOutcomes,
@@ -173,6 +174,7 @@ export function shownValues(content: LessonContent, at: ShownAt): Set<string> {
   const { loaded, question: q } = content;
   const texts: string[] = [];
   strings(loaded.exercise.statement, texts);
+  strings(partIntro(loaded.exercise, q.id), texts);
   strings(q.goal, texts);
   const set = new Set<string>();
   for (const b of loaded.exercise.experiment?.urn ?? []) {
@@ -358,7 +360,12 @@ export function lineAnswerIn(
 
 /** Numerator and denominator of a quotient (the goal's parts), or []. */
 function partsOf(ast: unknown): unknown[] {
-  const n = ast as { type?: string; op?: string; left?: unknown; right?: unknown };
+  const n = ast as {
+    type?: string;
+    op?: string;
+    left?: unknown;
+    right?: unknown;
+  };
   return n.type === 'binary' && n.op === '/' ? [n.left, n.right] : [];
 }
 

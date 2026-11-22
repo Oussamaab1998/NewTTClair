@@ -65,7 +65,17 @@ export function teacherContext(
   const ex = ctx.loaded.exercise;
   const out: string[] = [
     `Exercise ${ex.id}, question ${ctx.pack.label} (id ${ctx.questionId}).`,
-    `Statement (exam French): ${clip(richText(ex.statement as Rich), 1_200)}`,
+    ...(ex.statement
+      ? [
+          `Statement (exam French): ${clip(
+            richText(ex.statement as Rich),
+            1_200,
+          )}`,
+        ]
+      : []),
+    ...(ctx.pack.intro
+      ? [`Its part's opening (exam French): ${clip(ctx.pack.intro, 400)}`]
+      : []),
     `Question (exam French): ${clip(ctx.pack.wording, 400)}`,
   ];
   const frame = view(ctx, state);

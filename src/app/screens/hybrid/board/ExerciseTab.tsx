@@ -2,7 +2,7 @@
  * «التمرين»: the exam paper as printed (French, left to right): the
  * statement, its figure when it has one (a tree, exactly as printed: an
  * empty branch stays empty), every question (the one now highlighted,
- * finished ones ✓),
+ * finished ones ✓) with its part's opening above a part's first one,
  * the data and the words he found underlined, and the results: the one the
  * statement gives, and those of the questions he finished.
  */
@@ -59,30 +59,57 @@ export function ExerciseTab({
           {t('hybrid.exercise.tapped')}
         </Text>
       </View>
-      <View style={styles.statement} testID="exercise-statement">
-        <Marked m={sheet.statement} testID="exercise-statement-text" />
-        {sheet.figure && (
-          <FigureView
-            spec={sheet.figure}
-            signature="printed"
-            testID="exercise-figure"
-          />
-        )}
-      </View>
-      {sheet.questions.map(q => (
-        <QuestionRow
-          key={q.id}
-          q={{ id: q.id, label: q.label, status: 'available' }}
-          state={q.state}
-          onLayout={q.state === 'current' ? now?.onLayout : undefined}
-          testID={`board-q-${q.id}-${q.state}`}
-          {...(q.state === 'current' &&
-            now && { actions: now.actions, onPress: now.onPress })}
-          wording={q.wording.map((w, i) => (
-            <Marked key={i} m={w} testID={`board-q-${q.id}-text-${i}`} />
-          ))}
-        />
-      ))}
+      {(sheet.statement || sheet.figure) && (
+        <View style={styles.statement} testID="exercise-statement">
+          {sheet.statement && (
+            <Marked m={sheet.statement} testID="exercise-statement-text" />
+          )}
+          {sheet.figure && (
+            <FigureView
+              spec={sheet.figure}
+              signature="printed"
+              testID="exercise-figure"
+            />
+          )}
+        </View>
+      )}
+      {sheet.questions.map(q => {
+        const opening = q.heading !== null || q.intro.length > 0;
+        // The place of the question he is at: its part's opening when it has
+        // one, so the screen that scrolls to it shows what the question means.
+        const place = q.state === 'current' ? now?.onLayout : undefined;
+        return (
+          <React.Fragment key={q.id}>
+            {opening && (
+              <View
+                style={styles.statement}
+                onLayout={place}
+                testID={`board-intro-${q.id}`}
+              >
+                {q.heading?.fr !== undefined && (
+                  <Text style={styles.heading} accessibilityRole="header">
+                    {q.heading.fr}
+                  </Text>
+                )}
+                {q.intro.map((w, i) => (
+                  <Marked key={i} m={w} testID={`board-intro-${q.id}-${i}`} />
+                ))}
+              </View>
+            )}
+            <QuestionRow
+              q={{ id: q.id, label: q.label, status: 'available' }}
+              state={q.state}
+              onLayout={opening ? undefined : place}
+              testID={`board-q-${q.id}-${q.state}`}
+              {...(q.state === 'current' &&
+                now && { actions: now.actions, onPress: now.onPress })}
+              wording={q.wording.map((w, i) => (
+                <Marked key={i} m={w} testID={`board-q-${q.id}-text-${i}`} />
+              ))}
+            />
+          </React.Fragment>
+        );
+      })}
       {given.length > 0 && (
         <View style={styles.results} testID="exercise-given">
           <Text style={styles.resultsTitle}>{t('hybrid.exercise.given')}</Text>
@@ -138,6 +165,12 @@ const styles = StyleSheet.create({
     borderColor: theme.color.border,
     borderRadius: theme.radius.card,
     padding: theme.space.lg,
+  },
+  heading: {
+    ...theme.font.body,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
   },
   results: { gap: theme.space.sm, alignItems: theme.reading.startAlign },
   resultsTitle: {
