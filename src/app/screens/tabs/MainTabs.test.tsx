@@ -1,0 +1,90 @@
+import '../../../i18n';
+
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import React, { useEffect, useState } from 'react';
+import { Pressable, Text } from 'react-native';
+
+import { memoryStore } from '../../../storage/kv';
+import { saveStudentClass } from '../chapters/studentClass';
+import { MainTabs } from './MainTabs';
+
+/** A stand-in for the home: «open» starts a lesson (no more home), «back» ends it. */
+function FakeHome({ onAtHome }: { onAtHome: (at: boolean) => void }) {
+  const [inLesson, setInLesson] = useState(false);
+  useEffect(() => onAtHome(!inLesson), [inLesson, onAtHome]);
+  return inLesson ? (
+    <Pressable testID="fake-back" onPress={() => setInLesson(false)}>
+      <Text>lesson</Text>
+    </Pressable>
+  ) : (
+    <Pressable testID="fake-open" onPress={() => setInLesson(true)}>
+      <Text>home</Text>
+    </Pressable>
+  );
+}
+
+async function open() {
+  const store = memoryStore();
+  saveStudentClass(store, { year: '3s', section: 'mathematiques' });
+  await render(<MainTabs store={store} home={onAtHome => <FakeHome onAtHome={onAtHome} />} />);
+  return store;
+}
+
+const bar = () => screen.queryByTestId('main-tab-home');
+
+describe('the bottom tabs', () => {
+  it('on the home: «Accueil», «Formules», «Mes erreurs», the home chosen', async () => {
+    await open();
+    for (const label of ['Accueil', 'Formules', 'Mes erreurs']) {
+      expect(screen.getByText(label)).toBeTruthy();
+    }
+    expect(screen.getByTestId('main-tab-home')).toHaveProp('accessibilityState', { selected: true });
+  });
+
+  it('hidden during a lesson, back after it', async () => {
+    await open();
+    await fireEvent.press(screen.getByTestId('fake-open'));
+    expect(bar()).toBeNull();
+    await fireEvent.press(screen.getByTestId('fake-back'));
+    expect(bar()).toBeTruthy();
+  });
+
+  it('«Formules»: the feed with the bar; «Toutes» opens the list, hidden during training', async () => {
+    await open();
+    await fireEvent.press(screen.getByTestId('main-tab-formulas'));
+    expect(screen.getByTestId('formulas-feed')).toBeTruthy();
+    expect(bar()).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('feed-list'));
+    expect(screen.getByTestId('formulas-list')).toBeTruthy();
+    expect(screen.getByText('3ème · Fonction dérivée')).toBeTruthy();
+    expect(bar()).toBeNull();
+    await fireEvent.press(screen.getByTestId('formula-row-deriv.quotient'));
+    await fireEvent.press(screen.getByTestId('formula-card-train'));
+    expect(screen.getByTestId('formulas-drill')).toBeTruthy();
+    expect(bar()).toBeNull();
+    // Closing the training goes back to the card, the list, then the feed: the bar is back.
+    await fireEvent.press(screen.getByTestId('formulas-back'));
+    await fireEvent.press(screen.getByTestId('formulas-back'));
+    await fireEvent.press(screen.getByTestId('formulas-back'));
+    expect(screen.getByTestId('formulas-feed')).toBeTruthy();
+    expect(bar()).toBeTruthy();
+  });
+
+  it('«Mes erreurs»: the list; its back button goes home', async () => {
+    await open();
+    await fireEvent.press(screen.getByTestId('main-tab-errors'));
+    expect(screen.getByTestId('errors-list')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('errors-back'));
+    expect(screen.getByTestId('fake-open')).toBeTruthy();
+    expect(screen.getByTestId('main-tab-home')).toHaveProp('accessibilityState', { selected: true });
+  });
+
+  it('the home keeps its place while another tab is open', async () => {
+    await open();
+    await fireEvent.press(screen.getByTestId('fake-open'));
+    await fireEvent.press(screen.getByTestId('fake-back'));
+    await fireEvent.press(screen.getByTestId('main-tab-formulas'));
+    await fireEvent.press(screen.getByTestId('main-tab-home'));
+    expect(screen.getByTestId('fake-open')).toBeTruthy();
+  });
+});
