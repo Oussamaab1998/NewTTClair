@@ -560,7 +560,13 @@ export function reviewSimilar(
   table: MutationTable,
   lines: readonly string[],
 ): {
-  reviews: { raw: string; outcome: string; id?: string; nodeId?: string }[];
+  reviews: {
+    raw: string;
+    outcome: string;
+    id?: string;
+    nodeId?: string;
+    strength?: 'confirmed' | 'asked';
+  }[];
   parts: ReplyPart[];
 } {
   const credited = new Set<string>();
@@ -569,6 +575,7 @@ export function reviewSimilar(
     outcome: string;
     id?: string;
     nodeId?: string;
+    strength?: 'confirmed' | 'asked';
   }[] = [];
   const parts: ReplyPart[] = [];
   const labelOf = (id: string | undefined): string | undefined =>
@@ -580,11 +587,17 @@ export function reviewSimilar(
       credited.add(r.nodeId);
     }
     reviews.push({ raw, ...r });
+    // The note shows the outcome; how sure the slip is stays out of it.
+    const shown = {
+      outcome: r.outcome,
+      ...(r.nodeId !== undefined && { nodeId: r.nodeId }),
+      ...(r.id !== undefined && { id: r.id }),
+    };
     parts.push(
       note(r.outcome === 'credit' ? 'success' : 'info', {
         kind: 'review',
         raw,
-        ...r,
+        ...shown,
         ...(r.outcome === 'credit' &&
           labelOf(r.nodeId) !== undefined && { label: labelOf(r.nodeId)! }),
       }),

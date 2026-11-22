@@ -52,6 +52,9 @@ export const INSTANT_REASONS = [
   'solo_credit',
   'solo_note',
   'solo_wrong',
+  // A sentence chosen for a part of the copy (D100): right (the part is written), or not.
+  'solo_pick',
+  'solo_pick_wrong',
   // «نكمّلو خطوة بخطوة» after «تعطّلت؟»: the steps go on from the first one not done.
   'handoff',
 ] as const;
@@ -109,8 +112,9 @@ export interface FrameProgress {
  * He writes the question alone, like in the exam (student test 2026-11-18):
  * every line is judged against all the line steps not done yet. `from`: the
  * route index he started from (steps before it are done); `done`: the line
- * steps his solo lines finished, in any order. `on` false: he handed over to
- * the steps (they skip `done`).
+ * steps his solo lines finished, and the picks of the copy he chose right
+ * (D100), in any order. `on` false: he handed over to the steps (they skip
+ * `done`).
  */
 export interface SoloProgress {
   on: boolean;
@@ -164,6 +168,31 @@ export interface ActOut {
   /** An ambiguous division: he says how he meant it before the line is judged. */
   readback?: { literal: string; grouped: string };
 }
+
+/**
+ * A part of « Ma copie » (D100), in the copy's order: a sentence he chooses
+ * (a pick of the copy), or the calculation (every line step of the question,
+ * one worksheet). A sentence after the calculation opens when the line steps
+ * before it are done.
+ */
+export type SoloPart =
+  | {
+      kind: 'sentence';
+      frameId: string;
+      /** The part's French name (L'ensemble, La conclusion). */
+      title: string;
+      status: 'open' | 'locked' | 'done';
+      options: { id: string; copy: string }[];
+      /** The sentence he chose right, as written on the copy (null: not yet). */
+      written: string | null;
+    }
+  | {
+      kind: 'calc';
+      steps: string[];
+      status: 'open' | 'done';
+      /** His lines that count, step by step (a line with x keeps its way). */
+      lines: string[];
+    };
 
 /** What the screen shows for the frame he is on. */
 export interface FrameView {

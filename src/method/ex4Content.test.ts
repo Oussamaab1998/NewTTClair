@@ -46,8 +46,13 @@ const PARTS = ['A1', 'A2', 'A3a', 'A3b', 'A4'] as const;
 
 const entry = CATALOG.find(e => e.id === 'bac2022c-ex4')!;
 const loaded = entry.result.ok ? entry.result.loaded : null;
-const methods = (exRaw.parts as { id: string; groups: { steps: { kind: string }[] }[] }[]).map(
-  p => p.groups.flatMap(g => g.steps).find(s => s.kind === 'method') as unknown as MethodStep,
+const methods = (
+  exRaw.parts as { id: string; groups: { steps: { kind: string }[] }[] }[]
+).map(
+  p =>
+    p.groups
+      .flatMap(g => g.steps)
+      .find(s => s.kind === 'method') as unknown as MethodStep,
 );
 
 /** Every Arabic run and every formula of a JSON value. */
@@ -83,7 +88,10 @@ describe('the exercise loads and every question of Partie A opens on the board',
   it('each part is a text step and a method block, and has conductor frames', () => {
     for (const id of PARTS) {
       const part = exRaw.parts.find(p => p.id === id)!;
-      expect(part.groups[0]!.steps.map(s => s.kind)).toEqual(['text', 'method']);
+      expect(part.groups[0]!.steps.map(s => s.kind)).toEqual([
+        'text',
+        'method',
+      ]);
       expect(hasConductorFrames(loaded!, entry.raw, id)).toBe(true);
     }
   });
@@ -140,7 +148,10 @@ describe('picks, hints and words', () => {
 
   it('hints 1 and 2 of every card and pick hold no digit and no formula', () => {
     for (const m of methods) {
-      const ladders = [...m.plan.cards.map(c => c.hints), ...m.picks.map(p => p.hints)];
+      const ladders = [
+        ...m.plan.cards.map(c => c.hints),
+        ...m.picks.map(p => p.hints),
+      ];
       for (const hints of ladders) {
         for (const h of hints.slice(0, 2)) {
           const w = walk(h);
@@ -168,7 +179,11 @@ describe('picks, hints and words', () => {
     for (const f of NEW_FILES) {
       const w = walk(JSON.parse(fs.readFileSync(f, 'utf8')));
       for (const text of w.ar) {
-        expect({ f, text, banned: bannedIn(text) }).toEqual({ f, text, banned: [] });
+        expect({ f, text, banned: bannedIn(text) }).toEqual({
+          f,
+          text,
+          banned: [],
+        });
         expect({ text, issues: findRunIssues([{ ar: text }]) }).toEqual({
           text,
           issues: [],
@@ -366,5 +381,46 @@ describe('every question plays to its recipe on the board, with no AI', () => {
     const r = play('A4', [pick('k_axis'), pick('k_both'), line('1/2')]);
     expect(r.reasons).toEqual(['tour_done', 'pick_ok', 'pick_ok', 'credit']);
     expect(r.at).toBe('mA4.x_plot');
+  });
+});
+
+describe('« Ma copie »: every pick is a sentence of the copy (D100)', () => {
+  const picks = (
+    exRaw as unknown as {
+      parts: { id: string; groups: { steps: MethodStep[] }[] }[];
+    }
+  ).parts.flatMap(p =>
+    p.groups
+      .flatMap(g => g.steps)
+      .filter(s => s.kind === 'method')
+      .flatMap(s => (s.picks ?? []).map(pk => ({ q: p.id, pk }))),
+  );
+
+  it('each pick has a French title and one exam sentence per card, all different', () => {
+    expect(picks.length).toBe(9);
+    for (const { q, pk } of picks) {
+      expect([q, pk.id, (pk.copy?.title.length ?? 0) > 0]).toEqual([
+        q,
+        pk.id,
+        true,
+      ]);
+      const sentences = pk.cards.map(c => c.copy ?? '');
+      expect([q, pk.id, new Set(sentences).size]).toEqual([
+        q,
+        pk.id,
+        pk.cards.length,
+      ]);
+      for (const s of [pk.copy!.title, ...sentences]) {
+        // Exam French: no Arabic letters, no LaTeX, an ending a copy has.
+        expect([q, s, /[؀-ۿ]/.test(s) || s.includes('\\')]).toEqual([
+          q,
+          s,
+          false,
+        ]);
+      }
+      for (const s of sentences) {
+        expect([q, s, /[.]$/.test(s)]).toEqual([q, s, true]);
+      }
+    }
   });
 });

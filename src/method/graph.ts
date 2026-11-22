@@ -113,6 +113,12 @@ export interface Graph {
   domain?: 'tree' | 'analysis';
   /** Numbers the statement gives that are not in its text (the branches printed on a figure). */
   givens?: readonly Fraction[];
+  /**
+   * Expressions the statement prints (a function's definition), in the
+   * engine's syntax: the worksheet's piece chips come only from these and
+   * from his own lines (src/lesson/worksheet/pieces.ts, hard rule 6).
+   */
+  printed?: readonly string[];
 }
 
 export const nodeOf = (g: Graph, id: string): GraphNode => {

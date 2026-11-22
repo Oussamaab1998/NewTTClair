@@ -441,24 +441,57 @@ export const CardOptionSchema = z.strictObject({
   feedback: RichSchema.optional(),
   /** What the evaluator tests (a prediction, a formula): src/method/cards.ts. */
   claim: JsonRecord.optional(),
+  /**
+   * The card as a sentence of the exam copy (French, its math in Unicode),
+   * chosen on « Ma copie » when its pick is a part of the copy (`copy`).
+   */
+  copy: z.string().min(1).optional(),
 });
 export type CardOption = z.infer<typeof CardOptionSchema>;
 
+/** A pick that is a part of the exam copy: its French name on « Ma copie ». */
+const PickCopySchema = z.strictObject({ title: z.string().min(1) });
+
+/** A pick that is a part of the copy has a sentence on every card. */
+const copyOnEveryCard = (
+  p: {
+    copy?: unknown;
+    cards: readonly { id: string; copy?: string | undefined }[];
+  },
+  ctx: z.RefinementCtx,
+) => {
+  if (p.copy === undefined) {
+    return;
+  }
+  for (const c of p.cards) {
+    if (c.copy === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `card ${c.id}: a pick of the copy needs its sentence (copy)`,
+      });
+    }
+  }
+};
+
 /** A pick of one card, placed after a plan card's lines (or after the plan, the read tap, another pick). */
-export const CardsFrameSchema = z.strictObject({
-  id: Id,
-  /** A plan card id, `plan`, `read`, or the id of another pick. */
-  after: Id,
-  short: RichSchema,
-  header: MethodHeaderSchema,
-  prompt: RichSchema,
-  hints: z.array(RichSchema).max(3),
-  deepDiveId: Id.optional(),
-  /** What happens after the pick (src/method/cards.ts); default: right or wrong. */
-  evaluator: Id.default('pick'),
-  args: JsonRecord.default({}),
-  cards: z.array(CardOptionSchema).min(2).max(5),
-});
+export const CardsFrameSchema = z
+  .strictObject({
+    id: Id,
+    /** A plan card id, `plan`, `read`, or the id of another pick. */
+    after: Id,
+    short: RichSchema,
+    header: MethodHeaderSchema,
+    prompt: RichSchema,
+    hints: z.array(RichSchema).max(3),
+    deepDiveId: Id.optional(),
+    /** What happens after the pick (src/method/cards.ts); default: right or wrong. */
+    evaluator: Id.default('pick'),
+    args: JsonRecord.default({}),
+    cards: z.array(CardOptionSchema).min(2).max(5),
+    /** A part of the exam copy: chosen on « Ma copie » as one of its sentences (D100). */
+    copy: PickCopySchema.optional(),
+  })
+  .superRefine(copyOnEveryCard);
 export type CardsFrame = z.infer<typeof CardsFrameSchema>;
 
 /** The student's recipe: 3 to 5 sentence cards from a pool with distractors, beside the clean card. */
@@ -693,6 +726,8 @@ const MethodFrameSchema = z.discriminatedUnion('type', [
     evaluator: Id,
     args: JsonRecord,
     cards: z.array(CardOptionSchema).min(2).max(5),
+    /** A part of the exam copy (the pick's `copy`). */
+    copy: PickCopySchema.optional(),
   }),
   z.strictObject({
     type: z.literal('recipe'),
@@ -962,6 +997,14 @@ export const MisconceptionSchema = z.strictObject({
    * only a value was typed). Says what to do next, never the answer.
    */
   feedbackConfirmed: RichSchema.optional(),
+  /**
+   * «Mes erreurs» (docs/MISTAKES_PLAN.md): the error's name, in simple
+   * French, as an infinitive phrase («Additionner les branches d'un même
+   * chemin»). Never a value of an exercise.
+   */
+  title: z.string().min(1).max(70).optional(),
+  /** «Mes erreurs»: the rule, one or two short sentences in simple French. */
+  why: z.string().min(1).max(220).optional(),
   trust: TrustSchema,
 });
 export const MisconceptionLibrarySchema = z.array(MisconceptionSchema);
@@ -1137,7 +1180,9 @@ export const WarmupQuestionSchema = z.strictObject({
       answer: z.string().min(1),
       /** Known wrong values (a calculation each), with what they say about him. */
       wrong: z
-        .array(z.strictObject({ expr: z.string().min(1), means: z.string().min(1) }))
+        .array(
+          z.strictObject({ expr: z.string().min(1), means: z.string().min(1) }),
+        )
         .default([]),
       /** Extra keys: the counting keys ! and C. */
       keys: z.enum(['counting']).optional(),

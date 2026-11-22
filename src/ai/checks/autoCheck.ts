@@ -31,7 +31,8 @@ export type StudentAct =
   | { kind: 'line'; raw: string; readback?: 'grouped' | 'literal' }
   /** A formula typed as text (letters n, k): checked by src/ai/checks/formula.ts. */
   | { kind: 'formula'; raw: string }
-  | { kind: 'choice'; optionId: string }
+  /** A card picked; `frame`: on « Ma copie », the pick (a part of the copy) it answers. */
+  | { kind: 'choice'; optionId: string; frame?: string }
   | { kind: 'order'; ids: string[] }
   | { kind: 'tap_word'; token: string }
   | { kind: 'list'; groups: string[][] }

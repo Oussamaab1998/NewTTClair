@@ -190,6 +190,8 @@ export interface ReviewedLine {
   nodeId?: string;
   /** The mutation id of a slip. */
   id?: string;
+  /** A slip: `confirmed` when his calculation is the slip's own road, `asked` when only the value is («Mes erreurs» counts confirmed ones). */
+  strength?: 'confirmed' | 'asked';
 }
 
 /**
@@ -221,7 +223,12 @@ export function reviewLine(
       onTheWay.set(n.id, [...before, raw]);
     }
     if (v.kind === 'wrong' && v.slip) {
-      return { outcome: 'slip', id: v.slip, nodeId: n.id };
+      return {
+        outcome: 'slip',
+        id: v.slip,
+        nodeId: n.id,
+        strength: 'confirmed',
+      };
     }
   }
   const line = evalChain(raw);
@@ -244,6 +251,7 @@ export function reviewLine(
         outcome: 'slip',
         id: m.candidate.id,
         nodeId: m.candidate.nodeId,
+        strength: m.strength,
       };
     }
   }

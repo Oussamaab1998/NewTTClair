@@ -3,18 +3,22 @@
  * writing (f(x) for « f est paire », the « Montrer que » form of f′) finishes
  * a step only after its calculation, as on the exam copy. Seen 2026-11-22:
  * one line, the last one of the copy, ended the question on the solo sheet.
+ * Since D100 « Ma copie » also asks the copy's sentences (the domain, the
+ * conclusion...), chosen from French sentences with traps.
  */
 import type { StudentAct } from '../../ai/checks/autoCheck';
 import { passTour } from '../tour/passTour';
+import { errorsOfAct } from '../../mistakes/fromBoard';
 import {
   act,
   applyFallback,
+  soloParts,
   startQuestion,
   view,
   type QuestionCtx,
 } from './conductor';
 import { ctxFor, line } from './playKit';
-import type { ActOut, ConductorState } from './types';
+import type { ActOut, ConductorState, SoloPart } from './types';
 
 const ID = 'bac2022c-ex4';
 const SOLO: StudentAct = { kind: 'solo' };
@@ -43,6 +47,28 @@ const noteCodes = (out: ActOut): string[] =>
   out.reply.flatMap(x =>
     x.kind === 'note' && x.note.kind === 'neutral' ? [x.note.code] : [],
   );
+
+/** A sentence of the copy chosen on the sheet. */
+const choose = (frame: string, optionId: string): StudentAct => ({
+  kind: 'choice',
+  optionId,
+  frame,
+});
+
+/** The parts of « Ma copie » in words: kind or title, and status. */
+const partsOf = (ctx: QuestionCtx, s: ConductorState): string[] =>
+  soloParts(ctx, s).map(
+    (x: SoloPart) => `${x.kind === 'calc' ? 'calcul' : x.title}: ${x.status}`,
+  );
+
+/** The right sentence of a part (the card the engine takes). */
+function rightOf(ctx: QuestionCtx, frame: string): string {
+  const f = ctx.frames.get(frame)!.frame;
+  if (f.type !== 'cards') {
+    throw new Error(`${frame} is not a pick`);
+  }
+  return f.cards.find(c => c.truth === 'true')!.id;
+}
 
 describe('« Montrer que f est paire » written alone', () => {
   it.each([
@@ -74,20 +100,19 @@ describe('« Montrer que f est paire » written alone', () => {
     expect(noteCodes(named.out)).toEqual(['expr_show_simplify']);
   });
 
-  it('the calculation ends it: on one chain, or line by line', () => {
+  it('the calculation finishes the calculation part, on one chain or line by line', () => {
     const { ctx, state } = solo('A1');
     const chain = play(ctx, [line(`${START}=${SIMPLE}=f(x)`)], state);
     expect(chain.out.reason).toBe('solo_credit');
-    expect(chain.state.done).toBe(true);
+    expect(chain.state.solo?.done).toEqual(['mA1.c_rewrite']);
     const first = play(ctx, [line(START)], state);
     expect(first.out.reason).toBe('solo_note');
-    expect(first.state.done).toBe(false);
     const second = play(ctx, [line(SIMPLE)], first.state);
     expect(second.out.reason).toBe('solo_credit');
-    expect(second.state.done).toBe(true);
+    expect(second.state.solo?.done).toEqual(['mA1.c_rewrite']);
   });
 
-  it('after a copied line, writing the calculation still ends it', () => {
+  it('after a copied line, writing the calculation still counts', () => {
     const { ctx, state } = solo('A1');
     const r = play(
       ctx,
@@ -95,7 +120,157 @@ describe('« Montrer que f est paire » written alone', () => {
       state,
     );
     expect(r.out.reason).toBe('solo_credit');
+    expect(r.state.solo?.done).toEqual(['mA1.c_rewrite']);
+  });
+});
+
+describe('« Ma copie » in its parts (D100)', () => {
+  it('the copy of « f est paire »: the domain, the calculation, the conclusion, locked until the calculation', () => {
+    const { ctx, state } = solo('A1');
+    expect(partsOf(ctx, state)).toEqual([
+      "L'ensemble: open",
+      'calcul: open',
+      'La conclusion: locked',
+    ]);
+    const domain = soloParts(ctx, state)[0]!;
+    expect(domain).toMatchObject({
+      kind: 'sentence',
+      frameId: 'mA1.c_domain',
+      written: null,
+    });
+    expect(
+      domain.kind === 'sentence' && domain.options.map(o => o.copy),
+    ).toContain('Pour tout réel x, −x ∈ ℝ.');
+  });
+
+  it('the calculation alone no longer ends the question: its sentences are left', () => {
+    const { ctx, state } = solo('A1');
+    const r = play(ctx, [line(`${START}=${SIMPLE}=f(x)`)], state);
+    expect(r.state.done).toBe(false);
+    expect(partsOf(ctx, r.state)).toEqual([
+      "L'ensemble: open",
+      'calcul: done',
+      'La conclusion: open',
+    ]);
+  });
+
+  it("a wrong sentence is answered with its trap's explanation, counts in «Mes erreurs», and writes nothing", () => {
+    const { ctx, state } = solo('A1');
+    const a = choose('mA1.c_domain', 'k_negative');
+    const r = act(ctx, state, a);
+    expect(r.out).toMatchObject({ tier: 'instant', reason: 'solo_pick_wrong' });
+    expect(r.out.reply).toContainEqual(
+      expect.objectContaining({ kind: 'feedback', tone: 'warning' }),
+    );
+    expect(
+      r.out.reply.some(x => x.kind === 'message' && x.tone === 'success'),
+    ).toBe(false);
+    expect(r.state.solo?.done).toEqual([]);
+    expect(errorsOfAct(ctx, state, a, r).errors).toEqual([
+      expect.objectContaining({
+        id: 'domain_symmetry_meaning',
+        frameId: 'mA1.c_domain',
+        kind: 'pick',
+      }),
+    ]);
+  });
+
+  it('the right sentence is written on the copy, in French', () => {
+    const { ctx, state } = solo('A1');
+    const r = play(ctx, [choose('mA1.c_domain', 'k_sym')], state);
+    expect(r.out.reason).toBe('solo_pick');
+    expect(r.out.reply[0]).toEqual({
+      kind: 'student',
+      content: { kind: 'rich', rich: { fr: 'Pour tout réel x, −x ∈ ℝ.' } },
+    });
+    expect(soloParts(ctx, r.state)[0]).toMatchObject({
+      status: 'done',
+      written: 'Pour tout réel x, −x ∈ ℝ.',
+    });
+    expect(r.state.picks['mA1.c_domain']).toBe('k_sym');
+  });
+
+  it('the conclusion takes nothing before its calculation', () => {
+    const { ctx, state } = solo('A1');
+    const r = play(ctx, [choose('mA1.c_conclude', 'k_even')], state);
+    expect(r.out.reason).toBe('not_now');
+    expect(r.state.solo?.done).toEqual([]);
+  });
+
+  it('every part written, in any order the locks allow: the question is done', () => {
+    const { ctx, state } = solo('A1');
+    const r = play(
+      ctx,
+      [
+        line(`${START}=${SIMPLE}=f(x)`),
+        choose('mA1.c_conclude', 'k_even'),
+        choose('mA1.c_domain', 'k_sym'),
+      ],
+      state,
+    );
+    expect(r.out).toMatchObject({ reason: 'solo_pick', advanced: true });
     expect(r.state.done).toBe(true);
+    expect(soloParts(ctx, r.state)).toEqual([
+      expect.objectContaining({ written: 'Pour tout réel x, −x ∈ ℝ.' }),
+      expect.objectContaining({
+        kind: 'calc',
+        status: 'done',
+        lines: [`${START}=${SIMPLE}=f(x)`],
+      }),
+      expect.objectContaining({ written: 'Donc f est paire.' }),
+    ]);
+  });
+
+  it('«تعطّلت؟» with the domain left: the steps go back to it', () => {
+    const { ctx, state } = solo('A1');
+    const r = play(
+      ctx,
+      [line(`${START}=${SIMPLE}=f(x)`), { kind: 'steps' }],
+      state,
+    );
+    expect(view(ctx, r.state)?.frameId).toBe('mA1.c_domain');
+  });
+
+  it('every question of Partie A can be written alone to the end', () => {
+    const LINES: Record<string, string[]> = {
+      A1: [`${START}=${SIMPLE}=f(x)`],
+      A2: ['f(x)=e^(-x)/(e^(-2x)+1)', '0/(0+1)=0'],
+      A3a: [
+        '2e^(2x)',
+        "f'(x)=(e^x(1+e^(2x))-e^x*2e^(2x))/(1+e^(2x))^2",
+        '(1-e^(2x))e^x/(1+e^(2x))^2',
+      ],
+      A3b: ['1/(1+1)=1/2'],
+      A4: ['1/(1+1)=1/2'],
+    };
+    for (const q of Object.keys(LINES)) {
+      const { ctx, state } = solo(q);
+      let s = state;
+      for (const raw of LINES[q]!) {
+        s = play(ctx, [line(raw)], s).state;
+      }
+      for (const part of soloParts(ctx, s)) {
+        if (part.kind === 'sentence') {
+          s = play(
+            ctx,
+            [choose(part.frameId, rightOf(ctx, part.frameId))],
+            s,
+          ).state;
+        }
+      }
+      expect([
+        q,
+        partsOf(ctx, s).every(x => x.endsWith('done')),
+        s.done,
+      ]).toEqual([q, true, true]);
+    }
+  });
+
+  it('a question with no sentence of the copy keeps the sheet of lines (probability)', () => {
+    const ctx = ctxFor('bac2022p-sc-ex2', 't1');
+    const { state } = play(ctx, [SOLO], startQuestion(ctx));
+    expect(state.solo?.on).toBe(true);
+    expect(soloParts(ctx, state)).toEqual([]);
   });
 });
 
@@ -110,7 +285,7 @@ describe('« Montrer que f′(x) = … » written alone', () => {
     expect(r.state.done).toBe(false);
   });
 
-  it('the quotient rule written out, then the given form: done', () => {
+  it('the quotient rule written out, then the given form: the calculation is done', () => {
     const { ctx, state } = solo('A3a');
     const r = play(
       ctx,
@@ -122,7 +297,7 @@ describe('« Montrer que f′(x) = … » written alone', () => {
       state,
     );
     expect(r.out.reason).toBe('solo_credit');
-    expect(r.state.done).toBe(true);
+    expect(partsOf(ctx, r.state)).toEqual(['La règle: open', 'calcul: done']);
   });
 });
 

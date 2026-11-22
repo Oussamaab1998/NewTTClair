@@ -84,6 +84,7 @@ import {
   type FrameProgress,
   type FrameView,
   type Reason,
+  type SoloPart,
   type SoloProgress,
 } from './types';
 import { caseBridge, treeBridge, treeOpening } from './bridge';
@@ -1003,45 +1004,64 @@ function onLine(
 }
 
 // ---------------------------------------------------------------------------
-// Written alone (student test 2026-11-18): the solo sheet.
+// Written alone (student test 2026-11-18): the solo sheet, « Ma copie ».
 
-/** The line steps he still has to write alone, in his route's order. */
+/** A pick that is a part of the exam copy (D100): its French name, or null. */
+function copyTitle(step: MethodFrameStep | undefined): string | null {
+  const f = step?.frame;
+  return f?.type === 'cards' && f.copy ? f.copy.title : null;
+}
+
+/** A step he writes on the sheet: a line step, or a sentence of the copy. */
+function onSheet(ctx: QuestionCtx, id: string): boolean {
+  const step = ctx.frames.get(id);
+  return step?.frame.type === 'lines' || copyTitle(step) !== null;
+}
+
+/** The steps he still has to write alone (lines, sentences of the copy), in his route's order. */
 function soloLeft(
   ctx: QuestionCtx,
   s: ConductorState,
   solo: SoloProgress,
 ): string[] {
   return s.route.filter(
-    (id, i) =>
-      i >= solo.from &&
-      ctx.frames.get(id)?.frame.type === 'lines' &&
-      !solo.done.includes(id),
+    (id, i) => i >= solo.from && onSheet(ctx, id) && !solo.done.includes(id),
   );
 }
 
-/** Can he write this question alone from where he is (a line step is left)? */
+/** The line steps among them: each line he writes is judged on these. */
+function soloLinesLeft(
+  ctx: QuestionCtx,
+  s: ConductorState,
+  solo: SoloProgress,
+): string[] {
+  return soloLeft(ctx, s, solo).filter(
+    id => ctx.frames.get(id)?.frame.type === 'lines',
+  );
+}
+
+/** Can he write this question alone from where he is (a line or a sentence of the copy is left)? */
 export function soloPossible(ctx: QuestionCtx, s: ConductorState): boolean {
   if (s.done) {
     return false;
   }
   const from = isTouring(ctx, s) ? 0 : s.at;
   const route = isTouring(ctx, s)
-    ? [...ctx.frames.keys()].filter(
-        id => ctx.frames.get(id)?.frame.type === 'lines',
-      )
+    ? [...ctx.frames.keys()].filter(id => onSheet(ctx, id))
     : s.route;
   return route.some(
     (id, i) =>
       (isTouring(ctx, s) || i >= from) &&
-      ctx.frames.get(id)?.frame.type === 'lines' &&
+      onSheet(ctx, id) &&
       !(s.solo?.done ?? []).includes(id),
   );
 }
 
 /**
  * Where the steps go on after «تعطّلت؟»: the first step not done. A line
- * step is done when a solo line finished it; a card step (a reason to pick)
- * is behind him when he finished a line step after it alone.
+ * step or a sentence of the copy is done when he finished it on the sheet;
+ * another card step (a reason to pick) is behind him when he finished a step
+ * after it alone.
  */
 export function soloAt(
   ctx: QuestionCtx,
@@ -1057,7 +1077,7 @@ export function soloAt(
   });
   for (let i = solo.from; i < s.route.length; i++) {
     const id = s.route[i]!;
-    if (ctx.frames.get(id)?.frame.type === 'lines') {
+    if (onSheet(ctx, id)) {
       if (!done.has(id)) {
         return i;
       }
@@ -1066,6 +1086,82 @@ export function soloAt(
     }
   }
   return s.route.length;
+}
+
+/** The main node a line step settles (its credited line is in `nodeLines`). */
+function mainNodeOf(ctx: QuestionCtx, step: MethodFrameStep): string | null {
+  const f = step.frame;
+  const answer = answerOf(ctx, step);
+  if (
+    f.type !== 'lines' ||
+    answer?.kind !== 'method' ||
+    answer.frame !== 'lines'
+  ) {
+    return null;
+  }
+  return (
+    answer.graph.nodes.find(n => n.planCard === f.key && n.main)?.id ?? null
+  );
+}
+
+/**
+ * The parts of « Ma copie » (D100), in the copy's order: each sentence of
+ * the copy (a pick with `copy`), and one calculation part where the first
+ * line step is (all the line steps, one worksheet). A sentence after a line
+ * step not done is locked: the conclusion comes after its calculation. Empty
+ * when the question has no sentence of the copy (the sheet is lines only).
+ */
+export function soloParts(ctx: QuestionCtx, s: ConductorState): SoloPart[] {
+  const solo = s.solo;
+  if (!solo || !s.route.some(id => copyTitle(ctx.frames.get(id)) !== null)) {
+    return [];
+  }
+  const doneAt = (id: string, i: number) =>
+    i < solo.from || solo.done.includes(id);
+  const parts: SoloPart[] = [];
+  let calc: Extract<SoloPart, { kind: 'calc' }> | null = null;
+  let linesLeft = false;
+  for (let i = 0; i < s.route.length; i++) {
+    const id = s.route[i]!;
+    const step = ctx.frames.get(id);
+    if (!step) {
+      continue;
+    }
+    const f = step.frame;
+    if (f.type === 'lines') {
+      if (!calc) {
+        calc = { kind: 'calc', steps: [], status: 'done', lines: [] };
+        parts.push(calc);
+      }
+      calc.steps.push(id);
+      if (!doneAt(id, i)) {
+        calc.status = 'open';
+        linesLeft = true;
+        continue;
+      }
+      const node = mainNodeOf(ctx, step);
+      const line = node !== null ? s.nodeLines[node] : undefined;
+      if (line !== undefined) {
+        calc.lines.push(...line.split('\n'));
+      }
+      continue;
+    }
+    const title = copyTitle(step);
+    if (f.type !== 'cards' || title === null) {
+      continue;
+    }
+    const done = doneAt(id, i);
+    const picked = s.picks[id];
+    parts.push({
+      kind: 'sentence',
+      frameId: id,
+      title,
+      status: done ? 'done' : linesLeft ? 'locked' : 'open',
+      options: f.cards.map(c => ({ id: c.id, copy: c.copy ?? '' })),
+      written: done ? f.cards.find(c => c.id === picked)?.copy ?? null : null,
+    });
+  }
+  return parts;
 }
 
 /** «نكتب الحل وحدي»: the sheet opens where he is (steps behind him stay done). */
@@ -1089,8 +1185,9 @@ function soloStart(ctx: QuestionCtx, s: ConductorState): ActOut {
  * in his route's order, and the first one it is right for takes it (a step
  * finished, or a right line on the way). Not right for any: what the first
  * step left says about it (a known slip's own text), never an AI call; he
- * fixes it, or hands over to the steps. «نكمّلو خطوة بخطوة»: the steps go on
- * from the first one not done (soloAt), the solo lines stay his.
+ * fixes it, or hands over to the steps. A sentence chosen for a part of the
+ * copy is judged as its pick is in the steps. «نكمّلو خطوة بخطوة»: the
+ * steps go on from the first one not done (soloAt), the solo work stays his.
  */
 function soloAct(
   ctx: QuestionCtx,
@@ -1106,10 +1203,13 @@ function soloAct(
     s.done = s.at >= s.route.length;
     return { state: s, out: out('handoff', [], true) };
   }
+  if (a.kind === 'choice' && a.frame !== undefined) {
+    return soloPick(ctx, s, a.frame, a.optionId);
+  }
   if (a.kind !== 'line') {
     return { state: s, out: out('not_now', []) };
   }
-  const left = soloLeft(ctx, s, solo);
+  const left = soloLinesLeft(ctx, s, solo);
   let first: { state: ConductorState; out: ActOut } | null = null;
   for (const id of left) {
     const step = ctx.frames.get(id);
@@ -1160,7 +1260,63 @@ function soloAct(
   );
 }
 
-/** The sheet after a solo line: the step it finished, where a hand-over would go, the end. */
+/**
+ * A sentence chosen for a part of the copy (D100): judged as its pick is in
+ * the steps (the same cards, traps and explanations). Right: the part is
+ * written. A locked part (the conclusion before its calculation) or a part
+ * done already takes nothing.
+ */
+function soloPick(
+  ctx: QuestionCtx,
+  s: ConductorState,
+  frameId: string,
+  optionId: string,
+): { state: ConductorState; out: ActOut } {
+  const open = soloParts(ctx, s).some(
+    x => x.kind === 'sentence' && x.frameId === frameId && x.status === 'open',
+  );
+  const step = ctx.frames.get(frameId);
+  const f = step?.frame;
+  const answer = step ? answerOf(ctx, step) : undefined;
+  if (
+    !open ||
+    f?.type !== 'cards' ||
+    answer?.kind !== 'method' ||
+    answer.frame !== 'cards'
+  ) {
+    return { state: s, out: out('not_now', []) };
+  }
+  const reply = replyForCards(f, optionId, {
+    graph: answer.graph,
+    lines: s.nodeLines,
+    misconceptions: ctx.loaded.misconceptions,
+    shown: [],
+  });
+  if (!reply) {
+    return { state: s, out: out('not_now', []) };
+  }
+  // His sentence as the copy writes it (French), not the card's derja.
+  const copy = f.cards.find(c => c.id === optionId)?.copy;
+  const parts = reply.parts.map(
+    (x): ReplyPart =>
+      x.kind === 'student' && copy !== undefined
+        ? { kind: 'student', content: { kind: 'rich', rich: { fr: copy } } }
+        : x,
+  );
+  if (reply.verdict.correct) {
+    s.picks[frameId] = optionId;
+    return soloSettle(ctx, s, frameId, out('solo_pick', parts), 'solo_pick');
+  }
+  return soloSettle(
+    ctx,
+    s,
+    null,
+    out('solo_pick_wrong', parts),
+    'solo_pick_wrong',
+  );
+}
+
+/** The sheet after a solo act: the step it finished, where a hand-over would go, the end. */
 function soloSettle(
   ctx: QuestionCtx,
   s: ConductorState,
@@ -1169,7 +1325,15 @@ function soloSettle(
   reason: Reason,
 ): { state: ConductorState; out: ActOut } {
   const solo = s.solo!;
-  if (finished && reason === 'solo_credit' && !solo.done.includes(finished)) {
+  const right =
+    reason === 'solo_credit' ||
+    reason === 'solo_note' ||
+    reason === 'solo_pick';
+  if (
+    finished &&
+    (reason === 'solo_credit' || reason === 'solo_pick') &&
+    !solo.done.includes(finished)
+  ) {
     solo.done.push(finished);
   }
   solo.on = true;
@@ -1179,21 +1343,20 @@ function soloSettle(
   const left = soloLeft(ctx, s, solo);
   s.done = left.length === 0;
   const typed = o.reply.filter(x => x.kind === 'student');
-  // What the board says about a line that does not count: its notes and
-  // explanations (a bare "wrong" is replaced by the sheet's own word).
+  // What the board says about a line or a sentence that does not count: its
+  // notes and explanations (a bare "wrong" is replaced by the sheet's own word).
   const explained = o.reply.filter(
     x => x.kind === 'feedback' || x.kind === 'note',
   );
-  const reply: ReplyPart[] =
-    reason === 'solo_credit' || reason === 'solo_note'
-      ? [...typed, { kind: 'message', tone: 'success', message: 'correct' }]
-      : reason === 'unreadable'
-      ? o.reply
-      : [
-          ...typed,
-          ...(explained.length > 0
-            ? explained
-            : [{ kind: 'message', tone: 'info', message: 'wrong' } as const]),
-        ];
+  const reply: ReplyPart[] = right
+    ? [...typed, { kind: 'message', tone: 'success', message: 'correct' }]
+    : reason === 'unreadable'
+    ? o.reply
+    : [
+        ...typed,
+        ...(explained.length > 0
+          ? explained
+          : [{ kind: 'message', tone: 'info', message: 'wrong' } as const]),
+      ];
   return { state: s, out: out(reason, reply, s.done) };
 }

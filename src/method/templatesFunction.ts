@@ -374,7 +374,14 @@ const template = (
     const key = `${id}|${JSON.stringify(args)}`;
     let g = CACHE.get(key);
     if (!g) {
-      g = build(args);
+      const built = build(args);
+      // The function's definition is printed in every statement of these
+      // templates ("Soit f la fonction définie par…"); a target is not
+      // always printed ("Calculer f′(x)"), so it is never a chip.
+      g =
+        typeof args.expr === 'string'
+          ? { ...built, printed: [args.expr] }
+          : built;
       CACHE.set(key, g);
     }
     return g;

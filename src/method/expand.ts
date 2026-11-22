@@ -387,6 +387,7 @@ function expandOne(
       evaluator: p.evaluator,
       args: p.args,
       cards: p.cards,
+      ...(p.copy && { copy: p.copy }),
     },
   });
   const extraFrame = (x: ExtraFrame, group: string): MethodFrameStep => ({
