@@ -132,6 +132,12 @@ const layout = (y: number, height = 100) => ({
   nativeEvent: { layout: { x: 0, y, width: 320, height } },
 });
 
+/** The last finished step folded above the card: opens it (its exchanges show). */
+const openLastDone = () =>
+  fireEvent.press(
+    screen.getAllByTestId(/^collapsed-(?!.*-(?:chevron|body|reused)$)/).at(-1)!,
+  );
+
 describe('HybridLessonScreen: the paper first', () => {
   it('opens on the exam paper, this question highlighted, with the two ways to work it', async () => {
     await renderQ();
@@ -139,16 +145,26 @@ describe('HybridLessonScreen: the paper first', () => {
     expect(paper.getByTestId('exercise-statement')).toBeOnTheScreen();
     expect(paper.getByTestId('board-q-1-current')).toBeOnTheScreen();
     expect(paper.getByTestId('board-q-3b-available')).toBeOnTheScreen();
-    // Two ways: write it alone, or the steps.
-    expect(paper.getAllByRole('button').map(b => b.props.testID)).toEqual([
-      'paper-solo',
+    // Two ways, in this question's card (owner, 2026-11-22): the steps
+    // first, then writing alone; no other button on the paper.
+    const card = within(paper.getByTestId('board-q-1-current'));
+    expect(card.getAllByRole('button').map(b => b.props.testID)).toEqual([
       'paper-steps',
+      'paper-solo',
     ]);
+    expect(paper.getAllByRole('button')).toHaveLength(2);
     await tap('paper-steps');
     expect(screen.queryByTestId('paper-first')).toBeNull();
     expect(screen.getByTestId('step-card')).toBeOnTheScreen();
     // The question's map is in «الطريق».
     await onRoad('trip-step-c_total-now', 'trip-step-c_fav-later');
+  });
+
+  it('a tap on the question card itself starts the steps', async () => {
+    await renderQ();
+    await tap('board-q-1-current');
+    expect(screen.queryByTestId('paper-first')).toBeNull();
+    expect(screen.getByTestId('step-card')).toBeOnTheScreen();
   });
 
   it('«نكتب الحل وحدي»: the solo sheet credits his line, «تعطّلت؟» hands over to the next step', async () => {
@@ -211,14 +227,23 @@ describe('HybridLessonScreen: the instant path', () => {
     await onRoad('trip-step-c_total-now');
 
     await write('10×9×8÷(3×2×1)=120');
+    // The finished step folds above with its exchanges; the next step
+    // starts alone (owner, 2026-11-22). A tap opens it, another folds it.
+    expect(screen.getByTestId('collapsed-c_total')).toBeOnTheScreen();
+    expect(screen.queryByTestId('note-credit')).toBeNull();
+    await tap('collapsed-c_total');
     expect(last('note-credit')).toBeOnTheScreen();
     expect(last('note-recap')).toBeOnTheScreen();
-    expect(screen.getByTestId('collapsed-c_total')).toBeOnTheScreen();
+    await tap('collapsed-c_total');
+    expect(screen.queryByTestId('collapsed-c_total-body')).toBeNull();
     await onRoad('trip-step-c_total-done');
 
     await write('4×15=60');
     await tap('pick-card-r_true');
+    // The pick finished its step: it folds above, opened here to read it.
+    await openLastDone();
     expect(screen.getByTestId('exchange-pick_ok')).toBeOnTheScreen();
+    await openLastDone();
     await write('60÷120=1÷2');
     // His steps are done; «الطريق» is at the end of the map (the recipe).
     await onRoad('trip-step-c_ratio-done', 'trip-after-recipe-now');
@@ -227,7 +252,10 @@ describe('HybridLessonScreen: the instant path', () => {
       await tap(`plan-card-${id}`);
     }
     await tap('plan-confirm');
+    // The recipe finished its step: it folds above, opened here to read it.
+    await openLastDone();
     expect(screen.getByTestId('exchange-recipe')).toBeOnTheScreen();
+    await openLastDone();
     await onRoad('trip-after-similar-now');
     // A similar question is without help.
     expect(screen.queryByTestId('hybrid-dont-know')).toBeNull();

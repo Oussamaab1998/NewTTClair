@@ -5,7 +5,13 @@
  * هنا» / «قريبا») and a result tag (a mark, then the result as printed).
  */
 import React from 'react';
-import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type LayoutChangeEvent,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { PaperQuestion, Rich } from '../../content/schema';
@@ -23,6 +29,8 @@ export function QuestionRow({
   onLayout,
   wording,
   testID,
+  actions,
+  onPress,
 }: {
   q: PaperQuestion;
   state: RowState;
@@ -30,20 +38,17 @@ export function QuestionRow({
   /** The wording drawn by the caller (default: the exam's lines as printed). */
   wording?: React.ReactNode;
   testID?: string;
+  /**
+   * What he can do from this question, under its wording (the paper first:
+   * «Pas à pas» and «J'écris seul», owner 2026-11-22); a tap on the card
+   * outside them does `onPress`.
+   */
+  actions?: React.ReactNode;
+  onPress?: () => void;
 }) {
   const { t } = useTranslation();
-  return (
-    <View
-      style={[
-        styles.row,
-        state === 'current' && styles.rowCurrent,
-        state === 'soon' && styles.rowSoon,
-      ]}
-      {...(onLayout && { onLayout })}
-      accessible
-      accessibilityState={{ disabled: state === 'soon' }}
-      testID={testID ?? `paper-q-${q.id}-${state}`}
-    >
+  const head = (
+    <>
       <View style={[styles.num, state === 'current' && styles.numCurrent]}>
         <Text style={styles.numText}>{q.label}</Text>
       </View>
@@ -67,6 +72,40 @@ export function QuestionRow({
       {state === 'soon' && (
         <Text style={styles.soonTag}>{t('picker.soon')}</Text>
       )}
+    </>
+  );
+  const id = testID ?? `paper-q-${q.id}-${state}`;
+  if (actions) {
+    // The card is a shortcut for its first action; its buttons are what a
+    // screen reader offers (the card itself is not one more stop).
+    return (
+      <Pressable
+        style={[styles.card, state === 'current' && styles.rowCurrent]}
+        {...(onLayout && { onLayout })}
+        {...(onPress && { onPress })}
+        accessible={false}
+        testID={id}
+      >
+        <View style={styles.head} accessible>
+          {head}
+        </View>
+        {actions}
+      </Pressable>
+    );
+  }
+  return (
+    <View
+      style={[
+        styles.row,
+        state === 'current' && styles.rowCurrent,
+        state === 'soon' && styles.rowSoon,
+      ]}
+      {...(onLayout && { onLayout })}
+      accessible
+      accessibilityState={{ disabled: state === 'soon' }}
+      testID={id}
+    >
+      {head}
     </View>
   );
 }
@@ -106,6 +145,20 @@ const styles = StyleSheet.create({
     borderColor: theme.color.border,
     borderRadius: theme.radius.card,
     padding: theme.space.lg,
+  },
+  // A row with its actions under it: the same card, in a column.
+  card: {
+    gap: theme.space.md,
+    backgroundColor: theme.color.card,
+    borderWidth: theme.border.line,
+    borderColor: theme.color.border,
+    borderRadius: theme.radius.card,
+    padding: theme.space.lg,
+  },
+  head: {
+    flexDirection: theme.mathSide.row,
+    alignItems: 'center',
+    gap: theme.space.md,
   },
   rowCurrent: {
     backgroundColor: theme.color.highlighterSoft,

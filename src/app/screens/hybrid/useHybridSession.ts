@@ -186,8 +186,14 @@ export interface HybridView {
   countingKeys: boolean;
   steps: BoardStep[];
   strip: Strip;
-  /** Exchanges on the step now (the reply that moved him here first). */
+  /** Exchanges on the step now (a step he just finished keeps its own; see `kept`). */
   card: Exchange[];
+  /**
+   * The exchanges of each step he finished here, by step key (owner,
+   * 2026-11-22: a finished step folds above, the new step starts alone; he
+   * opens a folded step to read them again). Not kept across launches.
+   */
+  kept: Readonly<Record<string, readonly Exchange[]>>;
   /** Free text and its answers (the chat drawer). */
   chat: Exchange[];
   /** He writes the question alone: the solo sheet is the screen. */
@@ -370,6 +376,11 @@ export function useHybridSession(o: {
     () => extras.current.components,
   );
   const [card, setCard] = useState<Exchange[]>([]);
+  const cardNow = useRef<Exchange[]>([]);
+  cardNow.current = card;
+  const [kept, setKept] = useState<
+    Readonly<Record<string, readonly Exchange[]>>
+  >({});
   const [chat, setChat] = useState<Exchange[]>([]);
   const [sheet, setSheet] = useState<Exchange[]>([]);
   const [readback, setReadback] = useState<HybridView['readback']>(null);
@@ -487,29 +498,45 @@ export function useHybridSession(o: {
     [ctx, store, eventSink],
   );
 
-  /** Puts an exchange on the card (or in the chat); a step that moved starts its card with it. */
-  const show = useCallback((x: Exchange, toChat: boolean, moved: boolean) => {
-    const put = (list: Exchange[]) => {
-      const i = list.findIndex(e => e.id === x.id);
-      if (i >= 0) {
-        const copy = [...list];
-        copy[i] = x;
-        return copy;
-      }
-      return [...list, x].slice(-CARD_MAX);
-    };
-    const visible = x.said !== null || x.his.length > 0 || x.pending;
-    if (toChat) {
-      setChat(put);
-      if (moved) {
+  /**
+   * Puts an exchange on the card (or in the chat). A step he finished
+   * (`finished`: its key) keeps its card with this last exchange, and the
+   * next step starts empty; any other move starts its card with it.
+   */
+  const show = useCallback(
+    (
+      x: Exchange,
+      toChat: boolean,
+      moved: boolean,
+      finished: string | null = null,
+    ) => {
+      const put = (list: readonly Exchange[]) => {
+        const i = list.findIndex(e => e.id === x.id);
+        if (i >= 0) {
+          const copy = [...list];
+          copy[i] = x;
+          return copy;
+        }
+        return [...list, x].slice(-CARD_MAX);
+      };
+      const visible = x.said !== null || x.his.length > 0 || x.pending;
+      if (toChat) {
+        setChat(put);
+        if (moved) {
+          setCard([]);
+        }
+      } else if (finished !== null) {
+        const all = visible ? put(cardNow.current) : [...cardNow.current];
+        setKept(k => ({ ...k, [finished]: all }));
         setCard([]);
+      } else if (moved) {
+        setCard(visible ? [x] : []);
+      } else if (visible) {
+        setCard(put);
       }
-    } else if (moved) {
-      setCard(visible ? [x] : []);
-    } else if (visible) {
-      setCard(put);
-    }
-  }, []);
+    },
+    [],
+  );
 
   const send = useCallback(
     async (a: StudentAct) => {
@@ -550,6 +577,17 @@ export function useHybridSession(o: {
       // «نبداو» starts his first step's card, as a step that moved.
       const moved =
         r.out.advanced || isTouring(ctx, before) !== isTouring(ctx, r.state);
+      // The step this act finished (its key), to fold it with its exchanges.
+      const was = isTouring(ctx, before)
+        ? undefined
+        : boardSteps(ctx, before).find(b => b.frameIds.includes(frameId));
+      const finished =
+        r.out.advanced &&
+        was !== undefined &&
+        was.status !== 'done' &&
+        boardSteps(ctx, r.state).find(b => b.key === was.key)?.status === 'done'
+          ? was.key
+          : null;
       const his = hisOf(a, r.out);
       const base = {
         id,
@@ -581,6 +619,7 @@ export function useHybridSession(o: {
           { ...base, said: prepared(ctx, r.state, r.out, templates) },
           toChat,
           moved,
+          finished,
         );
         log('instant', 0);
         persist(before, r.state);
@@ -619,6 +658,7 @@ export function useHybridSession(o: {
         },
         toChat,
         moved,
+        finished,
       );
       log(move ? 'move' : 'prepared', move?.costUsd ?? 0);
       persist(before, next);
@@ -811,6 +851,7 @@ export function useHybridSession(o: {
     steps,
     strip,
     card,
+    kept,
     chat,
     solo: state.solo?.on === true,
     soloPossible: soloPossible(ctx, state),

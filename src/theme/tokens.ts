@@ -424,6 +424,9 @@ export const size = {
   fillSlotHeight: 52,
   ladderMark: 22,
   ladderDot: 10,
+  /** A help level's picture tile (owner, 2026-11-22: help design A), and a method step's number. */
+  ladderTile: 38,
+  ladderStep: 24,
   legendSymbol: 44,
   /** Select any text (mockups 4a-4c): a handle's dot, and the magnifier above the finger. */
   selectDot: 14,

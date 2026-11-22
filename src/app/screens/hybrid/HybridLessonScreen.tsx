@@ -57,7 +57,6 @@ import { ExerciseTab } from './board/ExerciseTab';
 import { FoundTab } from './board/FoundTab';
 import { RoadTab } from './board/RoadTab';
 import { TabBar, type BoardTab } from './board/TabBar';
-import { StepRoad } from './board/StepRoad';
 import { QuestionDone } from './QuestionDone';
 import { CollapsedStep } from './CollapsedStep';
 import { DevOverlay } from './DevOverlay';
@@ -367,6 +366,29 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
   // The question's own experiment (a bureau, a comité), else the exercise's.
   const experiment = partContext(p.loaded.exercise, p.questionId).experiment;
   const labelOf = (id: string) => questionLabels[id] ?? id;
+  // Finished steps he opened again in the timeline (they fold by default).
+  const [openSteps, setOpenSteps] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const toggleStep = useCallback(
+    (key: string) =>
+      setOpenSteps(o => {
+        const n = new Set(o);
+        if (!n.delete(key)) {
+          n.add(key);
+        }
+        return n;
+      }),
+    [],
+  );
+  // An analysis exercise's function (« f(x) = … »), pinned with the goal
+  // while he writes lines, to start from it (owner, 2026-11-22).
+  const definition = useMemo(() => {
+    const e = p.loaded.exercise;
+    return e.subject === 'analysis' && e.statement.math
+      ? { math: e.statement.math }
+      : null;
+  }, [p.loaded.exercise]);
   // The line step the solo sheet writes for (its keys: C(n,k), x...).
   const soloKey = useMemo(() => {
     const done = s.state.solo?.done ?? [];
@@ -420,7 +442,6 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                 <Text style={styles.headerSub}>{t('hybrid.question')}</Text>
                 <Text style={styles.headerSub}>{label}</Text>
               </View>
-              {!touring && <StepRoad steps={s.road.steps} />}
             </View>
             <Pressable
               style={styles.teacher}
@@ -443,16 +464,31 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
           {!touring &&
             !(solo && handoff) &&
             (solo || s.frame?.type === 'lines') &&
-            s.target && (
-              <View
-                style={styles.goal}
-                accessibilityLabel={t('hybrid.goal.a11y')}
-                testID="hybrid-goal"
-              >
-                <Text style={styles.goalTag}>{t('hybrid.goal.tag')}</Text>
-                <View style={styles.goalMath}>
-                  <RichView rich={s.target} variant="paper" />
-                </View>
+            (s.target || definition) && (
+              <View style={styles.goalBox}>
+                {definition && (
+                  <View
+                    style={styles.goal}
+                    accessibilityLabel={t('hybrid.goal.definitionA11y')}
+                    testID="hybrid-definition"
+                  >
+                    <View style={styles.goalMath}>
+                      <RichView rich={definition} variant="paper" />
+                    </View>
+                  </View>
+                )}
+                {s.target && (
+                  <View
+                    style={styles.goal}
+                    accessibilityLabel={t('hybrid.goal.a11y')}
+                    testID="hybrid-goal"
+                  >
+                    <Text style={styles.goalTag}>{t('hybrid.goal.tag')}</Text>
+                    <View style={styles.goalMath}>
+                      <RichView rich={s.target} variant="paper" />
+                    </View>
+                  </View>
+                )}
               </View>
             )}
           {touring ? (
@@ -555,6 +591,9 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                   <CollapsedStep
                     key={x.key}
                     step={x}
+                    {...(s.kept[x.key] && { exchanges: s.kept[x.key] })}
+                    open={openSteps.has(x.key)}
+                    onToggle={toggleStep}
                     fromLabel={
                       x.fromQuestionId !== null
                         ? labelOf(x.fromQuestionId)
@@ -566,7 +605,6 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
               {s.frame && step ? (
                 <>
                   <StepCard
-                    onAsk={askTeacher}
                     frame={s.frame}
                     step={step}
                     stage={s.state.progress.stage}
@@ -713,16 +751,20 @@ const styles = StyleSheet.create({
     paddingVertical: theme.space.xs,
   },
   // « BUT »: highlighter strip under the tabs, a tag then the math.
-  goal: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.space.sm,
+  // The pinned box: the function (analysis), then what to show (« BUT »).
+  goalBox: {
+    gap: theme.space.xxs,
     marginHorizontal: theme.layout.gutter,
     marginBottom: theme.space.xs,
     paddingHorizontal: theme.space.md,
     paddingVertical: theme.space.xs,
     borderRadius: theme.radius.button,
     backgroundColor: theme.color.highlighterSoft,
+  },
+  goal: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.space.sm,
     direction: 'ltr',
   },
   goalTag: {

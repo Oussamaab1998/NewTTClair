@@ -156,8 +156,9 @@ export function replyForLine(
     return { verdict: { kind: 'ungraded', outcome: 'mismatch' }, parts };
   }
   if (o.kind === 'support') {
+    // Named by a formula, his line is read back as right («f(−x) = …» ✓).
     parts.push(
-      note('info', {
+      note(o.node.label !== undefined ? 'success' : 'info', {
         kind: 'credit',
         nodeId: o.node.id,
         support: true,

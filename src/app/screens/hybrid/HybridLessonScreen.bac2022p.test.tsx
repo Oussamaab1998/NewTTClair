@@ -85,6 +85,12 @@ async function renderQ(
   return { store, doneRecord, onNext, view };
 }
 
+/** The last finished step folded above the card: opens it (its exchanges show). */
+const openLastDone = () =>
+  fireEvent.press(
+    screen.getAllByTestId(/^collapsed-(?!.*-(?:chevron|body|reused)$)/).at(-1)!,
+  );
+
 describe(`${ID}: the hybrid board opens for every question`, () => {
   it.each(['t1', 't2', 't3', 't4'])(
     '%s: its method frames lead the board',
@@ -135,7 +141,10 @@ describe(`${ID}: question 1 on the instant path`, () => {
     await keys('×');
     await tile(fractionToPlain(T.f_given_a));
     await write(`=${T.a_and_f[0]}÷${T.a_and_f[1]}`);
+    // The finished step folds above with its exchanges (owner, 2026-11-22).
+    await openLastDone();
     expect(last('note-credit')).toBeOnTheScreen();
+    await openLastDone();
     await tap('board-tabs-found');
     expect(screen.getByTestId('skeleton-math-k1')).toBeOnTheScreen();
     expect(screen.queryByTestId('skeleton-math-k2')).toBeNull();
@@ -143,7 +152,10 @@ describe(`${ID}: question 1 on the instant path`, () => {
 
     // The pick: the event comes by two paths.
     await tap('pick-card-k_sum');
+    // The pick finished its step: it folds above, opened here to read it.
+    await openLastDone();
     expect(screen.getByTestId('exchange-pick_ok')).toBeOnTheScreen();
+    await openLastDone();
 
     // The value the statement prints, alone: not his result yet.
     await write(`${T.na_and_f[0]}÷${T.na_and_f[1]}`);
@@ -165,7 +177,10 @@ describe(`${ID}: question 1 on the instant path`, () => {
       await tap(`plan-card-${id}`);
     }
     await tap('plan-confirm');
+    // The recipe finished its step: it folds above, opened here to read it.
+    await openLastDone();
     expect(screen.getByTestId('exchange-recipe')).toBeOnTheScreen();
+    await openLastDone();
     expect(screen.queryByTestId('hybrid-dont-know')).toBeNull();
     expect(drawn(figure().getByTestId('tree-num-a'))).toBe('4');
     await write('4÷5→×3÷8=3÷10');

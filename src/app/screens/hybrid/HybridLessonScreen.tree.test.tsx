@@ -83,6 +83,12 @@ async function renderTree(
   return store;
 }
 
+/** The last finished step folded above the card: opens it (its exchanges show). */
+const openLastDone = () =>
+  fireEvent.press(
+    screen.getAllByTestId(/^collapsed-(?!.*-(?:chevron|body|reused)$)/).at(-1)!,
+  );
+
 describe('HybridLessonScreen: an exercise with a figure', () => {
   it('shows the tree on the step card: what the statement prints, a "?" where he must find, the step marked', async () => {
     await renderTree();
@@ -199,6 +205,8 @@ describe('HybridLessonScreen: an exercise with a figure', () => {
     await tap('worksheet-key-*');
     await tap('worksheet-tile-1');
     await write('=3÷10');
+    // The finished step folds above with its exchanges (owner, 2026-11-22).
+    await openLastDone();
     expect(screen.getByTestId('exchange-credit')).toBeOnTheScreen();
     expect(loadResume(store, ctx)?.state.nodeLines.a_and_f).toBe(
       '(3/5)*(1/2)=3/10',

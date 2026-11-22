@@ -7,7 +7,7 @@
  * statement gives, and those of the questions he finished.
  */
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { ExerciseSheet, MarkedRich } from '../../../../hybrid/board';
@@ -34,7 +34,18 @@ function Marked({ m, testID }: { m: MarkedRich; testID: string }) {
   );
 }
 
-export function ExerciseTab({ sheet }: { sheet: ExerciseSheet }) {
+export function ExerciseTab({
+  sheet,
+  now,
+}: {
+  sheet: ExerciseSheet;
+  /** The question he is at: its actions in its card, a tap on the card, its place. */
+  now?: {
+    actions: React.ReactNode;
+    onPress: () => void;
+    onLayout?: (e: LayoutChangeEvent) => void;
+  };
+}) {
   const { t } = useTranslation();
   const given = sheet.results.filter(r => r.why === 'given');
   const proven = sheet.results.filter(r => r.why === 'proven');
@@ -63,8 +74,10 @@ export function ExerciseTab({ sheet }: { sheet: ExerciseSheet }) {
           key={q.id}
           q={{ id: q.id, label: q.label, status: 'available' }}
           state={q.state}
-          onLayout={undefined}
+          onLayout={q.state === 'current' ? now?.onLayout : undefined}
           testID={`board-q-${q.id}-${q.state}`}
+          {...(q.state === 'current' &&
+            now && { actions: now.actions, onPress: now.onPress })}
           wording={q.wording.map((w, i) => (
             <Marked key={i} m={w} testID={`board-q-${q.id}-text-${i}`} />
           ))}

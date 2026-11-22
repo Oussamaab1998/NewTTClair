@@ -57,7 +57,9 @@ export function noteSpoken(t: TFunction, note: MethodNote): string {
       }`;
     case 'credit':
       return note.label !== undefined
-        ? `${t('method.credit.title')} ${t('method.credit.gives')}`
+        ? note.support
+          ? `${t('method.credit.title')} ${t('method.credit.goOn')}`
+          : t('method.credit.title')
         : `${t('method.credit.title')} ${t('method.credit.counts')} ${
             note.name !== undefined
               ? plain(note.name)
@@ -179,14 +181,13 @@ export function MethodNoteView({ note }: { note: MethodNote }) {
       return (
         <View style={styles.block} testID="note-credit">
           {note.label !== undefined ? (
-            // A node named by a formula: the words, then the formula on its own line.
-            <>
-              <Text style={styles.text}>
-                {note.support ? '' : `${t('method.credit.title')} `}
-                {t('method.credit.gives')}
-              </Text>
-              <MathBlock latex={note.label} fontSize={theme.font.size.body} />
-            </>
+            // A node named by a formula: his line is read back with the name
+            // («f(−x) = …», owner 2026-11-22), so the note only says it is right.
+            <Text style={styles.text}>
+              {note.support
+                ? `${t('method.credit.title')} ${t('method.credit.goOn')}`
+                : t('method.credit.title')}
+            </Text>
           ) : note.name !== undefined ? (
             // The exercise's words (French terms in their own runs): their own line.
             <>

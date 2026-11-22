@@ -74,8 +74,6 @@ import { TutorMessage } from '../tutor/TutorMessage';
 import { ladderFor } from '../../../content/help/help';
 import { CasePanel, type CaseBusy } from './CasePanel';
 import { LadderView } from './ladder/LadderView';
-import { HelpSheet } from './ladder/HelpSheet';
-import type { AskRequest } from './teacher/types';
 import { FigureView } from './FigureView';
 import { DockHidden } from '../../../lesson/worksheet/Dock';
 import { LineEntry } from './LineEntry';
@@ -319,8 +317,6 @@ function Label({ label, rich }: { label: string; rich: Rich | null }) {
 }
 
 export interface StepCardProps {
-  /** A long press in the help sheet asks the teacher (the sheet closes first). */
-  onAsk?: (r: AskRequest) => void;
   frame: FrameView;
   step: MethodFrameStep;
   /** The repair stage he is at. */
@@ -420,18 +416,6 @@ export function StepCard(p: StepCardProps) {
       : ladderFor(p.state.exerciseId, p.state.questionId, frame.frameId);
   const level = frame.ladder ?? 0;
   const revealed = p.exchanges.some(x => x.reason === 'reveal');
-  // «Je ne sais pas» on levels 1 and 2 opens the help sheet (stage 4); the
-  // third level (the line to fill) stays on the step, where he writes.
-  // It opens when the level rises while he is here (not on a resumed step).
-  const [helpOpen, setHelpOpen] = useState(false);
-  const lastLevel = useRef(level);
-  useEffect(() => {
-    if (level > lastLevel.current) {
-      setHelpOpen(level === 1 || level === 2);
-    }
-    lastLevel.current = level;
-  }, [level]);
-  useEffect(() => setHelpOpen(false), [frame.frameId]);
   // On a line step the third level's line to fill is where he writes.
   const filling =
     ladder !== null &&
@@ -559,27 +543,7 @@ export function StepCard(p: StepCardProps) {
           testID="step-figure"
         />
       )}
-      {ladder && (
-        <HelpSheet
-          open={helpOpen && level > 0 && level < 3}
-          ladder={ladder}
-          level={level}
-          lines={frame.type === 'lines'}
-          waiting={p.waiting}
-          nextLabel={dontKnowLabel}
-          exerciseId={p.state.exerciseId}
-          onAsk={
-            p.onAsk &&
-            (r => {
-              setHelpOpen(false);
-              p.onAsk?.(r);
-            })
-          }
-          onMore={() => act('dont_know', { kind: 'dont_know' })}
-          onClose={() => setHelpOpen(false)}
-        />
-      )}
-      {ladder && level > 0 && !helpOpen && (
+      {ladder && level > 0 && (
         <LadderView
           // A new step starts its ladder folded the same way.
           key={frame.frameId}
@@ -716,20 +680,6 @@ export function StepCard(p: StepCardProps) {
             >
               {dontKnowLabel}
             </Text>
-            {ladder && level < 3 && (
-              <View
-                style={styles.levelDots}
-                accessible={false}
-                importantForAccessibility="no-hide-descendants"
-              >
-                {[0, 1, 2].map(i => (
-                  <View
-                    key={i}
-                    style={[styles.levelDot, i < level && styles.levelDotOn]}
-                  />
-                ))}
-              </View>
-            )}
           </View>
         </Pressable>
       )}
@@ -1107,30 +1057,22 @@ const styles = StyleSheet.create({
     textAlign: 'right',
     writingDirection: 'rtl',
   },
-  // «Je ne sais pas»: a quiet highlighter pill (mockup 2a), the help level as dots.
+  // «Je ne sais pas» (owner, 2026-11-22: the old look, not the redesign's pill).
   chip: {
     alignSelf: theme.reading.startAlign,
     minHeight: theme.size.touch,
     justifyContent: 'center',
-    paddingHorizontal: theme.space.xl,
+    paddingHorizontal: theme.space.lg,
     borderRadius: theme.radius.pill,
-    backgroundColor: theme.color.highlighterSoft,
+    borderWidth: theme.border.line,
+    borderColor: theme.color.borderControl,
+    backgroundColor: theme.color.surfaceKey,
   },
   chipText: {
     ...theme.font.body,
-    fontFamily: theme.font.family.ui.bold,
     color: theme.color.textPrimary,
     writingDirection: 'ltr',
   },
-  levelDots: { flexDirection: theme.reading.row, gap: theme.space.xxs },
-  levelDot: {
-    width: theme.size.ladderDot - theme.space.xxxs,
-    height: theme.size.ladderDot - theme.space.xxxs,
-    borderRadius: theme.size.ladderDot,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.draft.text,
-  },
-  levelDotOn: { backgroundColor: theme.color.draft.text },
   // «ورّيني الحل الكامل»: the last thing the help gives, quieter than a button.
   link: {
     alignSelf: 'center',

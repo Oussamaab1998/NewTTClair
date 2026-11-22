@@ -944,21 +944,43 @@ function onLine(
         raw,
       ),
   });
+  // A right line named by a formula (f(−x), p(A ∩ F)) is read back with its
+  // name, «f(−x) = …», when he wrote the value alone; the note then only says
+  // it is right (owner, 2026-11-22: «هذا السطر يحسب» was not clear).
+  const named = replied.parts.find(
+    x => x.kind === 'note' && x.note.kind === 'credit',
+  );
+  const readBack =
+    named?.kind === 'note' &&
+    named.note.kind === 'credit' &&
+    named.note.label !== undefined &&
+    !raw.includes('=')
+      ? named.note.label
+      : undefined;
   // A line written with a letter is shown as math (his own writing, drawn).
-  const reply = exprMain
-    ? {
-        ...replied,
-        parts: replied.parts.map(
-          (x): ReplyPart =>
-            x.kind === 'student' && x.content.kind === 'typed'
-              ? {
-                  kind: 'student',
-                  content: { kind: 'rich', rich: { math: lineLatex(raw) } },
-                }
-              : x,
-        ),
-      }
-    : replied;
+  const reply =
+    exprMain || readBack !== undefined
+      ? {
+          ...replied,
+          parts: replied.parts.map(
+            (x): ReplyPart =>
+              x.kind === 'student' && x.content.kind === 'typed'
+                ? {
+                    kind: 'student',
+                    content: {
+                      kind: 'rich',
+                      rich: {
+                        math:
+                          readBack !== undefined
+                            ? `${readBack} = ${lineLatex(raw)}`
+                            : lineLatex(raw),
+                      },
+                    },
+                  }
+                : x,
+          ),
+        }
+      : replied;
   const v = reply.verdict;
   if (v.kind === 'unreadable') {
     return out('unreadable', reply.parts);
