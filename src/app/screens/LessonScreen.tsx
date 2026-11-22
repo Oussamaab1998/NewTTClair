@@ -405,6 +405,7 @@ export function LessonScreen({
         <ChaptersFlow
           domain={list.domain}
           onOpen={open}
+          onPaper={setPaperFor}
           onBack={() => {
             setList(null);
             setChapter(null);
@@ -1550,7 +1551,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.color.card,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.line,
     borderRadius: theme.radius.button,
   },
@@ -1581,10 +1582,10 @@ const styles = StyleSheet.create({
     marginHorizontal: theme.layout.gutter,
     marginBottom: theme.space.sm,
     borderRadius: theme.size.progressBar,
-    backgroundColor: theme.color.border,
+    backgroundColor: theme.color.track,
     overflow: 'hidden',
   },
-  progressFill: { backgroundColor: theme.color.pen },
+  progressFill: { backgroundColor: theme.color.penFill },
   devRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -1605,7 +1606,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.xs,
   },
   partOn: {
-    borderColor: theme.color.actionPrimary,
+    borderColor: theme.color.penEdge,
     borderWidth: theme.border.thick,
   },
   partText: {

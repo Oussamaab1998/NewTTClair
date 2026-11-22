@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useAccount } from '../../account/AccountProvider';
 import { PaperBackground } from '../../lesson/paper/PaperBackground';
 import { MathBlock } from '../../lesson/math/MathBlock';
-import { doneParts, partKey, type DoneRecord } from '../../state/doneParts';
+import { doneParts, type DoneRecord } from '../../state/doneParts';
 import type { EventStore } from '../../telemetry/eventStore';
 import { clearExerciseProgress } from '../../hybrid/records';
 import type { KeyValueStore } from '../../storage/kv';
@@ -30,7 +30,9 @@ import {
 } from '../exercises';
 import type * as DevOnly from '../dev';
 import { paperStyle } from '../paperStyle';
-import { ResetDialog, ResetLink } from '../ResetDialog';
+import { ResetDialog } from '../ResetDialog';
+import { exerciseStarted } from '../startedExercise';
+import { StartActions } from './StartActions';
 import { LockTag } from './LockTag';
 
 /** Debug builds only (launch arguments); Metro drops it in release. */
@@ -132,6 +134,7 @@ export function ExercisePicker({
             onOpen={onOpen}
             onPaper={onPaper}
             onReset={canReset ? () => setResetFor(e) : undefined}
+            store={progressStore ?? appStore()}
           />
         ))}
         <View style={styles.more} testID="picker-more-soon">
@@ -168,13 +171,16 @@ function ExerciseCard({
   onOpen,
   onPaper,
   onReset,
+  store,
 }: {
   entry: CatalogEntry;
   done: ReadonlySet<string>;
   onOpen: (opened: Opened) => void;
   onPaper: ((exerciseId: string) => void) | undefined;
-  /** «Recommencer» (shown only when a part of this exercise is done). */
+  /** «Recommencer» (shown once the exercise is started). */
   onReset: (() => void) | undefined;
+  /** Where the lesson board keeps his questions (started or not). */
+  store: KeyValueStore;
 }) {
   const { t } = useTranslation();
   // Closed without a code (the lock is on in App only): a tag; its taps
@@ -199,7 +205,12 @@ function ExerciseCard({
   const chips = pickerChips(exercise, done);
   const next = resumeTarget(exercise, done);
   const open = (partId: string) => onOpen({ exerciseId: entry.id, partId });
-  const anyDone = exercise.parts.some(p => done.has(partKey(entry.id, p.id)));
+  const started = exerciseStarted(store, exercise, done);
+  const goLabel = next.resume
+    ? `${t('picker.resumeFrom')} ${partLabel(next.partId)}`
+    : started
+    ? t('home.resume')
+    : t('picker.start');
   return (
     <View style={styles.card} testID={`exercise-${entry.id}`}>
       {/* Reading order: the tags (subject, section, draft), then «Exercice n». */}
@@ -270,26 +281,14 @@ function ExerciseCard({
           <Text style={styles.quietLinkText}>{t('picker.viewPaper')}</Text>
         </Pressable>
       )}
-      <Pressable
-        onPress={() => open(next.partId)}
-        style={styles.primary}
-        accessibilityRole="button"
-        accessibilityLabel={
-          next.resume
-            ? `${t('picker.resumeFrom')} ${partLabel(next.partId)}`
-            : t('picker.start')
-        }
-        testID={`resume-${entry.id}`}
-      >
-        <Text style={styles.primaryText}>
-          {next.resume
-            ? `${t('picker.resumeFrom')} ${partLabel(next.partId)}`
-            : t('picker.start')}
-        </Text>
-      </Pressable>
-      {onReset && anyDone && (
-        <ResetLink exerciseId={entry.id} onPress={onReset} />
-      )}
+      <StartActions
+        started={started}
+        goLabel={goLabel}
+        onGo={() => open(next.partId)}
+        onReset={onReset}
+        goTestID={`resume-${entry.id}`}
+        resetTestID={`reset-${entry.id}`}
+      />
     </View>
   );
 }
@@ -468,7 +467,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.correct.bg,
   },
   chipCurrent: {
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     backgroundColor: theme.color.highlighter,
   },
   chipSoon: {
@@ -503,7 +502,7 @@ const styles = StyleSheet.create({
   primary: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: theme.space.lg,

@@ -12,7 +12,9 @@ import { doneParts, type DoneRecord } from '../../../state/doneParts';
 import { appStore } from '../../../storage/appStore';
 import type { KeyValueStore } from '../../../storage/kv';
 import type { EventStore } from '../../../telemetry/eventStore';
-import type { Opened } from '../../exercises';
+import { CATALOG, type Opened } from '../../exercises';
+import { clearExerciseProgress } from '../../../hybrid/records';
+import { ResetDialog } from '../../ResetDialog';
 import { ChapterListScreen } from './ChapterListScreen';
 import { ChapterScreen } from './ChapterScreen';
 import { ClassPicker } from './ClassPicker';
@@ -29,8 +31,11 @@ export interface ChaptersFlowProps {
   onBack: () => void;
   /** The home card's domain: its filter starts on. */
   domain?: Domain;
-  eventStore?: Pick<EventStore, 'load'>;
-  doneRecord?: Pick<DoneRecord, 'all'>;
+  /** With `append` and `clearExercise` (the app's stores), «Recommencer» resets here. */
+  eventStore?: Pick<EventStore, 'load'> & Partial<Pick<EventStore, 'append'>>;
+  doneRecord?: Pick<DoneRecord, 'all'> & Partial<Pick<DoneRecord, 'clearExercise'>>;
+  /** «Voir l'énoncé» on each exercise (any exercise's paper, code or not). */
+  onPaper?: (exerciseId: string) => void;
   /** Where the class is kept (the app's store by default; tests inject memory). */
   store?: KeyValueStore;
   /**
@@ -49,9 +54,12 @@ export function ChaptersFlow(p: ChaptersFlowProps) {
     loadStudentClass(store),
   );
   const [picking, setPicking] = useState(false);
-  const [done] = useState(() =>
-    doneParts(p.eventStore?.load() ?? [], p.doneRecord),
-  );
+  const readDone = () => doneParts(p.eventStore?.load() ?? [], p.doneRecord);
+  const [done, setDone] = useState(readDone);
+  // «Recommencer» on a chapter's exercise: its reset dialog.
+  const [resetFor, setResetFor] = useState<string | null>(null);
+  const append = p.eventStore?.append;
+  const clearExercise = p.doneRecord?.clearExercise;
   const [ownChapter, setOwnChapter] = useState<string | null>(null);
   const chapterId = p.chapterId !== undefined ? p.chapterId : ownChapter;
   const setChapterId = (id: string | null) => {
@@ -83,13 +91,42 @@ export function ChaptersFlow(p: ChaptersFlowProps) {
   const classLabel = section ? `${yearShort} · ${section}` : yearShort;
   const row = chapterId ? chapterRow(chapterId, done) : null;
   if (row) {
+    const resetEntry = CATALOG.find(e => e.id === resetFor);
+    const resetExercise =
+      resetEntry?.result.ok === true ? resetEntry.result.loaded.exercise : null;
+    const canReset = append !== undefined && clearExercise !== undefined;
     return (
-      <ChapterScreen
-        row={row}
-        classLabel={classLabel}
-        onBack={() => setChapterId(null)}
-        onOpen={p.onOpen}
-      />
+      <>
+        <ChapterScreen
+          row={row}
+          classLabel={classLabel}
+          onBack={() => setChapterId(null)}
+          onOpen={p.onOpen}
+          store={store}
+          {...(p.onPaper && { onPaper: p.onPaper })}
+          {...(canReset && { onReset: setResetFor })}
+        />
+        {canReset && (
+          <ResetDialog
+            exercise={resetExercise}
+            eventStore={{ append: events => append.call(p.eventStore, events) }}
+            doneRecord={{
+              clearExercise: id => clearExercise.call(p.doneRecord, id),
+            }}
+            onClose={reset => {
+              setResetFor(null);
+              if (reset && resetExercise) {
+                clearExerciseProgress(
+                  store,
+                  resetExercise.id,
+                  resetExercise.parts.map(q => q.id),
+                );
+                setDone(readDone());
+              }
+            }}
+          />
+        )}
+      </>
     );
   }
   return (

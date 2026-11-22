@@ -172,6 +172,50 @@ describe('chapter picker', () => {
     );
   });
 
+  it('a closed exercise\'s paper opens without a code; «Recommencer» only once started (owner, 2026-11-22)', async () => {
+    const store = memoryStore();
+    saveStudentClass(store, { year: '4s', section: 'sciences-experimentales' });
+    saveAccount(store, {
+      session: null,
+      access: { plan: 'open', validUntil: null },
+      open: { '4s:sciences-experimentales': ['bac2022c-sc-ex2'] },
+    });
+    const onPaper = jest.fn();
+    await render(
+      <AccountProvider
+        service={fakeAccountService(memoryStore())}
+        store={store}
+        eventSink={{ append() {} }}
+      >
+        <ChaptersFlow
+          onOpen={() => {}}
+          onBack={() => {}}
+          onPaper={onPaper}
+          store={store}
+          chapterId="4s-se.probabilites-ensemble-fini"
+          eventStore={{ load: () => [], append() {} }}
+          doneRecord={{
+            ...doneRecord('bac2022c-sc-ex2/1'),
+            clearExercise() {},
+          }}
+        />
+      </AccountProvider>,
+    );
+    // Closed (no code) and never started: its paper still opens.
+    await fireEvent.press(screen.getByTestId('chapter-paper-bac2022p-sc-ex2'));
+    expect(onPaper).toHaveBeenLastCalledWith('bac2022p-sc-ex2');
+    expect(screen.getByTestId('chapter-go-bac2022p-sc-ex2')).toHaveTextContent(
+      'Commencer',
+    );
+    expect(screen.queryByTestId('chapter-reset-bac2022p-sc-ex2')).toBeNull();
+    // Started (a part done): «Continuer…» and «Recommencer», which asks first.
+    expect(screen.getByTestId('chapter-go-bac2022c-sc-ex2')).toHaveTextContent(
+      /Continuer/,
+    );
+    await fireEvent.press(screen.getByTestId('chapter-reset-bac2022c-sc-ex2'));
+    expect(screen.getByText('Recommencer cet exercice ? Ta progression sera effacée.')).toBeOnTheScreen();
+  });
+
   it('without the lock (no provider): no lock tag', async () => {
     const store = memoryStore();
     saveStudentClass(store, { year: '4s', section: 'sciences-experimentales' });

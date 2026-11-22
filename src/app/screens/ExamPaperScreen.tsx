@@ -11,7 +11,12 @@ import type { EventStore } from '../../telemetry/eventStore';
 import { EventLog, type LogClock } from '../../telemetry/log';
 import { theme } from '../../theme';
 import { partLabel, resumeTarget } from '../exercises';
-import { ResetDialog, ResetLink } from '../ResetDialog';
+import { ResetDialog } from '../ResetDialog';
+import { clearExerciseProgress } from '../../hybrid/records';
+import { appStore } from '../../storage/appStore';
+import type { KeyValueStore } from '../../storage/kv';
+import { exerciseStarted } from '../startedExercise';
+import { StartActions } from './StartActions';
 import type * as DevOnly from '../dev';
 import { paperStyle } from '../paperStyle';
 import { FigureView } from './hybrid/FigureView';
@@ -41,6 +46,8 @@ interface ExamPaperScreenProps {
   clock?: LogClock;
   /** Exposes the log (tests). */
   onLog?: (log: EventLog) => void;
+  /** Where the lesson board keeps his questions (started or not; cleared by «Recommencer»). */
+  store?: KeyValueStore;
 }
 
 /**
@@ -48,7 +55,10 @@ interface ExamPaperScreenProps {
  * 06 / 07, without any gating): source line, «Exercice n (p points)», the
  * statement, every part with its questions and a) b) c) items, in the exam's
  * French (STIX). Marks: ✓ done, the current question highlighted, «قريبا»
- * where the wording is not transcribed. The bottom button is the picker's.
+ * where the wording is not transcribed. The bottom buttons are the picker's:
+ * «Commencer», or «Continuer» and «Recommencer» once started (owner,
+ * 2026-11-22). Any exercise's paper opens, with or without a code: only
+ * starting it asks for one (LessonScreen's guard).
  */
 export function ExamPaperScreen({
   loaded,
@@ -58,6 +68,7 @@ export function ExamPaperScreen({
   onStart,
   clock,
   onLog,
+  store = appStore(),
 }: ExamPaperScreenProps) {
   const { t } = useTranslation();
   const ex = loaded.exercise;
@@ -97,6 +108,7 @@ export function ExamPaperScreen({
   const [paper] = useState(paperStyle);
 
   const next = resumeTarget(ex, done);
+  const started = exerciseStarted(store, ex, done);
   const markOf = (q: PaperQuestion): Mark =>
     done.has(partKey(ex.id, q.id))
       ? 'done'
@@ -223,26 +235,20 @@ export function ExamPaperScreen({
         </ScrollView>
       </View>
       <View style={styles.bottom}>
-        <Pressable
-          onPress={start}
-          style={styles.primary}
-          accessibilityRole="button"
-          accessibilityLabel={
+        <StartActions
+          started={started}
+          goLabel={
             next.resume
               ? `${t('picker.resumeFrom')} ${partLabel(next.partId)}`
+              : started
+              ? t('home.resume')
               : t('picker.start')
           }
-          testID="exam-paper-start"
-        >
-          <Text style={styles.primaryText}>
-            {next.resume
-              ? `${t('picker.resumeFrom')} ${partLabel(next.partId)}`
-              : t('picker.start')}
-          </Text>
-        </Pressable>
-        {ex.parts.some(p => done.has(partKey(ex.id, p.id))) && (
-          <ResetLink exerciseId={ex.id} onPress={() => setResetOpen(true)} />
-        )}
+          onGo={start}
+          onReset={() => setResetOpen(true)}
+          goTestID="exam-paper-start"
+          resetTestID={`reset-${ex.id}`}
+        />
       </View>
       <ResetDialog
         exercise={resetOpen ? ex : null}
@@ -252,6 +258,12 @@ export function ExamPaperScreen({
         onClose={reset => {
           setResetOpen(false);
           if (reset) {
+            // As the exercise list's reset: the board's kept questions go too.
+            clearExerciseProgress(
+              store,
+              ex.id,
+              ex.parts.map(q => q.id),
+            );
             setDone(readDone());
           }
         }}
@@ -331,7 +343,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.color.card,
-    borderColor: theme.color.ink,
+    borderColor: theme.color.inkEdge,
     borderWidth: theme.border.line,
     borderRadius: theme.radius.button,
   },
@@ -351,7 +363,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     borderRadius: theme.radius.tag,
     overflow: 'hidden',
     paddingHorizontal: theme.space.md,
@@ -447,7 +459,7 @@ const styles = StyleSheet.create({
     width: theme.size.paperDot,
     height: theme.size.paperDot,
     borderRadius: theme.size.paperDot / 2,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     marginTop: theme.space.sm,
   },
   soon: {
@@ -463,7 +475,7 @@ const styles = StyleSheet.create({
   primary: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,
-    backgroundColor: theme.color.ink,
+    backgroundColor: theme.color.inkFill,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: theme.space.lg,
