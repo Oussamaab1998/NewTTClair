@@ -1,5 +1,6 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import {
+  PanResponder,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -12,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import {
   type Cursor,
   type EditorState,
+  type Fn,
   type Key,
   type LineIssue,
   type Node,
@@ -20,7 +22,70 @@ import {
   type Sym,
 } from './editor';
 import { theme } from '../../theme';
-import { scrollForCursor } from './lineScroll';
+import { dragSteps, scrollForCursor } from './lineScroll';
+
+/** A finger held this long on the line grabs the cursor; then it slides it. */
+const HOLD_MS = 300;
+/** A finger that moves more than this before the hold is a scroll or a tap. */
+const HOLD_SLOP_PT = 6;
+
+/**
+ * Drag the cursor along the line (WRITING_KEYPAD_PLAN.md): hold the finger
+ * still for HOLD_MS, then slide it; one place per DRAG_STEP_PT. A quick
+ * swipe still scrolls a long line and a tap still places the cursor.
+ */
+function useCursorDrag(onDrag: ((dir: 'left' | 'right') => void) | undefined) {
+  const [grabbed, setGrabbed] = useState(false);
+  const armed = useRef(false);
+  const done = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const drag = useRef(onDrag);
+  drag.current = onDrag;
+  const stop = () => {
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+    armed.current = false;
+    done.current = 0;
+    setGrabbed(false);
+  };
+  const responder = useRef(
+    PanResponder.create({
+      // The hold starts on touch down; the child (scroll, symbols) keeps the touch.
+      onStartShouldSetPanResponderCapture: () => {
+        if (drag.current) {
+          timer.current = setTimeout(() => {
+            armed.current = true;
+            setGrabbed(true);
+          }, HOLD_MS);
+        }
+        return false;
+      },
+      onMoveShouldSetPanResponderCapture: (_e, g) => {
+        if (!armed.current && Math.abs(g.dx) > HOLD_SLOP_PT && timer.current) {
+          // It moved before the hold: a scroll, not a drag.
+          clearTimeout(timer.current);
+          timer.current = null;
+        }
+        return armed.current;
+      },
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderMove: (_e, g) => {
+        const n = dragSteps(g.dx, done.current);
+        for (let i = 0; i < Math.abs(n); i += 1) {
+          drag.current?.(n > 0 ? 'right' : 'left');
+        }
+        done.current += n;
+      },
+      onPanResponderRelease: stop,
+      onPanResponderTerminate: stop,
+    }),
+  ).current;
+  useEffect(() => stop, []);
+  // A touch that ends before the hold (a tap) disarms it.
+  return { grabbed, handlers: responder.panHandlers, onTouchEnd: stop };
+}
 
 const E = theme.editor;
 const sizeAt = (depth: number) =>
@@ -215,22 +280,52 @@ function NodeView({
           <Slot nodes={node.exp} path={at('exp')} depth={depth + 1} ctx={ctx} />
         </View>
       );
-    case 'group':
+    case 'group': {
+      const glyph = (text: string) => (
+        <Text
+          style={[styles.sym, node.lock && styles.locked, { fontSize: size }]}
+        >
+          {text}
+        </Text>
+      );
+      const body = (
+        <Slot nodes={node.body} path={at('body')} depth={depth} ctx={ctx} />
+      );
+      if (node.fn === 'sqrt') {
+        // √ with its bar over the radicand, as on paper.
+        return (
+          <View style={styles.group} testID="editor-fn-sqrt">
+            {glyph(RADICAL)}
+            <View
+              style={[styles.radicand, node.lock && styles.radicandLocked]}
+            >
+              {body}
+            </View>
+          </View>
+        );
+      }
+      if (node.fn === 'abs') {
+        return (
+          <View style={styles.group} testID="editor-fn-abs">
+            {glyph('|')}
+            {body}
+            {glyph('|')}
+          </View>
+        );
+      }
+      // ln(…), sin(…): the name upright, as in the rendered formulas.
       return (
-        <View style={styles.group}>
-          <Text
-            style={[styles.sym, node.lock && styles.locked, { fontSize: size }]}
-          >
-            {PAREN.open}
-          </Text>
-          <Slot nodes={node.body} path={at('body')} depth={depth} ctx={ctx} />
-          <Text
-            style={[styles.sym, node.lock && styles.locked, { fontSize: size }]}
-          >
-            {PAREN.close}
-          </Text>
+        <View
+          style={styles.group}
+          {...(node.fn && { testID: `editor-fn-${node.fn}` })}
+        >
+          {node.fn && glyph(node.fn)}
+          {glyph(PAREN.open)}
+          {body}
+          {glyph(PAREN.close)}
         </View>
       );
+    }
     case 'choose':
       return (
         <View style={styles.group}>
@@ -265,6 +360,7 @@ function NodeView({
 }
 
 const PAREN = { open: '(', close: ')' };
+const RADICAL = '\u221A';
 
 /** The editor line (horizontal scroll for long lines); tap a slot or a symbol to move the cursor. */
 export function EditorLine({
@@ -272,6 +368,7 @@ export function EditorLine({
   onKey,
   mark,
   showFlash = false,
+  onDrag,
   testID,
 }: {
   state: EditorState;
@@ -279,8 +376,11 @@ export function EditorLine({
   mark?: Mark;
   /** Show the node a wrap just made (the card times it). */
   showFlash?: boolean;
+  /** Hold then slide on the line: one cursor place each step (useCursorDrag). */
+  onDrag?: (dir: 'left' | 'right') => void;
   testID?: string;
 }) {
+  const cursorDrag = useCursorDrag(onDrag);
   // A line wider than the field scrolls: the cursor stays in view (typing at
   // the end, ← back to the start), with an inner margin on both sides.
   const scroll = useRef<ScrollViewInstance>(null);
@@ -288,6 +388,8 @@ export function EditorLine({
   const cursorRef = useRef<React.ComponentRef<typeof View>>(null);
   const scrollX = useRef(0);
   const viewWidth = useRef(0);
+  /** Where the math starts in the field (a tap left of it goes to the line's start). */
+  const rowX = useRef(0);
   /** Scroll so the cursor is in view (after an edit, a layout, a size change). */
   const follow = () => {
     const c = cursorRef.current;
@@ -321,10 +423,16 @@ export function EditorLine({
     }),
   };
   return (
-    <View style={styles.line}>
+    <View
+      style={[styles.line, cursorDrag.grabbed && styles.lineGrabbed]}
+      {...cursorDrag.handlers}
+      onTouchEnd={cursorDrag.onTouchEnd}
+      onTouchCancel={cursorDrag.onTouchEnd}
+    >
       <ScrollView
         ref={scroll}
         horizontal
+        scrollEnabled={!cursorDrag.grabbed}
         onLayout={e => {
           viewWidth.current = e.nativeEvent.layout.width;
           follow();
@@ -334,12 +442,38 @@ export function EditorLine({
           scrollX.current = e.nativeEvent.contentOffset.x;
         }}
         scrollEventThrottle={LINE_SCROLL_THROTTLE_MS}
-        contentContainerStyle={styles.lineContent}
+        contentContainerStyle={[styles.lineContent, styles.lineFill]}
         testID={testID}
       >
-        <View ref={content} style={styles.lineRow}>
-          <Slot nodes={state.root} path={[]} depth={0} ctx={ctx} />
-        </View>
+        {/* A tap on the field outside the math (beside it, above, below)
+            goes back to the main line: to its end, or to its start when it
+            is left of the math (owner, 2026-11-21: out of an exponent or a
+            denominator by a tap on the empty field). */}
+        <Pressable
+          onPress={
+            onKey &&
+            (e => {
+              const left = e.nativeEvent?.locationX ?? Infinity;
+              onKey({
+                focus: [],
+                at: left < rowX.current ? 0 : state.root.length,
+              });
+            })
+          }
+          disabled={!onKey}
+          style={styles.lineTapArea}
+          testID={testID && `${testID}-field`}
+        >
+          <View
+            ref={content}
+            style={styles.lineRow}
+            onLayout={e => {
+              rowX.current = e.nativeEvent.layout.x;
+            }}
+          >
+            <Slot nodes={state.root} path={[]} depth={0} ctx={ctx} />
+          </View>
+        </Pressable>
       </ScrollView>
     </View>
   );
@@ -395,9 +529,23 @@ const LABEL: Record<string, string> = {
   '-': '−',
   div: '÷',
   choose: CHOOSE,
+  ln: 'ln',
+  sqrt: '\u221A',
+  abs: '|\u25A1|',
+  sin: 'sin',
+  cos: 'cos',
+  tan: 'tan',
 };
 
-export type KeyId = Sym | 'frac' | 'div' | 'pow' | 'group' | 'choose' | 'close';
+export type KeyId =
+  | Sym
+  | Fn
+  | 'frac'
+  | 'div'
+  | 'pow'
+  | 'group'
+  | 'choose'
+  | 'close';
 
 /** Default keys for A1-A3 lines; content can narrow them (contextual keys). */
 export const DEFAULT_KEYS: readonly KeyId[] = [
@@ -486,9 +634,14 @@ export function EditorKeys({
   );
 }
 
+/** A long press on a key with variants (shorter than the system's 500 ms). */
+const LONG_PRESS_MS = 350;
+
 export function KeyButton<K>({
   k,
   onKey,
+  onLongPress,
+  hint,
   label,
   a11y,
   testID,
@@ -520,13 +673,18 @@ export function KeyButton<K>({
   emphasis?: boolean;
   /** A drawn glyph instead of the text label (the label stays for tests / a11y). */
   icon?: React.ReactNode;
+  /** A long press (the key's variants), and what it does, for screen readers. */
+  onLongPress?: () => void;
+  hint?: string;
 }) {
   return (
     <Pressable
       onPress={() => onKey(k)}
+      {...(onLongPress && { onLongPress, delayLongPress: LONG_PRESS_MS })}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={a11y}
+      {...(hint && { accessibilityHint: hint })}
       accessibilityState={{ disabled }}
       testID={testID}
       style={({ pressed }) => [
@@ -558,7 +716,7 @@ export function KeyButton<K>({
 }
 
 /** The fraction key: a box over a bar over a box (from the mockups). */
-function FracIcon() {
+export function FracIcon() {
   return (
     <View style={styles.fracIcon} accessible={false}>
       <View style={styles.fracBox} />
@@ -587,6 +745,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
   },
+  // The cursor is grabbed (a held finger slides it): highlighter fill.
+  lineGrabbed: { backgroundColor: theme.color.highlighterSoft },
   lineContent: {
     alignItems: 'center',
     paddingHorizontal: theme.space.xxs,
@@ -594,6 +754,14 @@ const styles = StyleSheet.create({
     direction: 'ltr',
   },
   lineRow: { flexDirection: 'row', alignItems: 'center', direction: 'ltr' },
+  // The line's content fills the field, so every tap in it lands somewhere.
+  lineFill: { flexGrow: 1 },
+  lineTapArea: {
+    flexGrow: 1,
+    alignSelf: 'stretch',
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+  },
   slot: { flexDirection: 'row', alignItems: 'flex-end', direction: 'ltr' },
   empty: {
     borderWidth: theme.border.thin,
@@ -637,6 +805,15 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.textPrimary,
   },
   group: { flexDirection: 'row', alignItems: 'center' },
+  // The radicand of √: the bar over it is its top border.
+  radicand: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    borderTopWidth: E.barHeight,
+    borderTopColor: theme.color.textPrimary,
+    paddingHorizontal: theme.space.xxxs,
+  },
+  radicandLocked: { borderTopColor: theme.color.inkMuted },
   // A scaffold's given parts: muted ink (its blanks are boxed, not colour alone).
   locked: { color: theme.color.inkMuted },
   hole: {

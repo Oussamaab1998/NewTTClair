@@ -1,4 +1,5 @@
 import {
+  FN_KEYS,
   apply,
   deserialize,
   diagnose,
@@ -207,14 +208,23 @@ describe('editor: real A1 lines typed key by key (no arrows)', () => {
 });
 
 describe('editor: exponent rule', () => {
-  it('+ leaves the exponent; a digit or a letter stays in it', () => {
-    expect(serialize(run(['e', 'pow', '2', 'x', '+', '1']).root)).toBe(
-      'e^(2x)+1',
+  it('+ and − stay in the exponent: e^{x+1}, e^{2x−1}, e^{−x} (owner, 2026-11-21)', () => {
+    expect(serialize(run(['e', 'pow', 'x', '+', '1']).root)).toBe('e^(x+1)');
+    expect(serialize(run(['e', 'pow', '2', 'x', '-', '1']).root)).toBe(
+      'e^(2x-1)',
+    );
+    expect(serialize(run(['e', 'pow', '-', 'x']).root)).toBe('e^(-x)');
+  });
+  it('× and the fraction key leave the exponent', () => {
+    expect(serialize(run(['e', 'pow', 'x', '*', '2']).root)).toBe('e^(x)*2');
+    expect(serialize(run(['2', '+', 'e', 'pow', 'x', 'frac', '3']).root)).toBe(
+      '2+((e^(x))/(3))',
     );
   });
-  it('− stays at the start of the exponent, leaves it elsewhere', () => {
-    expect(serialize(run(['e', 'pow', '-', 'x']).root)).toBe('e^(-x)');
-    expect(serialize(run(['e', 'pow', 'x', '-', '1']).root)).toBe('e^(x)-1');
+  it('a tap on the main line leaves it: e^{x+1} + 1', () => {
+    const s = run(['e', 'pow', 'x', '+', '1']);
+    const out = apply(s, { focus: [], at: s.root.length });
+    expect(serialize(run(['+', '1'], out).root)).toBe('e^(x+1)+1');
   });
   it('→ always leaves the exponent, even with the cursor inside it', () => {
     let s = run(['e', 'pow', '2', 'x', 'left']);
@@ -223,9 +233,9 @@ describe('editor: exponent rule', () => {
     expect(s.cursor).toEqual({ path: [], at: 2 });
     expect(serialize(apply(s, 'x').root)).toBe('e^(2x)x');
   });
-  it('nested exponents: + leaves both', () => {
-    expect(serialize(run(['e', 'pow', 'x', 'pow', '2', '+', '1']).root)).toBe(
-      'e^(x^(2))+1',
+  it('nested exponents: × leaves both', () => {
+    expect(serialize(run(['e', 'pow', 'x', 'pow', '2', '*', '3']).root)).toBe(
+      'e^(x^(2))*3',
     );
   });
 });
@@ -569,9 +579,9 @@ describe('editor: copy the previous line (fromExpression)', () => {
     expect(serialize(s.root)).toBe('((e^(-x))/(1+e^(-2x)))');
     expect(sameValue(serialize(s.root), START)).toBe('equivalent');
   });
-  it('what the keys cannot write gives null (decimals, functions)', () => {
+  it('what the keys cannot write gives null (decimals, π)', () => {
     expect(fromExpression('0.5x', ['x'])).toBeNull();
-    expect(fromExpression('sqrt(x)', ['x'])).toBeNull();
+    expect(fromExpression('pi*x', ['x'])).toBeNull();
   });
   it('line 1 from a copy of the start: 16 presses (24 typed from scratch)', () => {
     const keys: Key[] = [
@@ -588,20 +598,21 @@ describe('editor: copy the previous line (fromExpression)', () => {
       '((e^(-x)*e^(2x))/((1+e^(-2x))*e^(2x)))',
     );
   });
-  it('line 2 from a copy of line 1: 19 presses (10 typed from scratch)', () => {
+  it('line 2 from a copy of line 1: 20 presses (11 typed from scratch)', () => {
     const line1 = fromExpression('((e^(-x)*e^(2x))/((1+e^(-2x))*e^(2x)))', [
       'x',
     ])!;
     const keys: Key[] = [
       'left',
       ...(['back', 'back', 'back', 'back'] as Key[]), // empty the denominator
-      ...(['e', 'pow', '2', 'x', '+', '1'] as Key[]),
+      // → leaves the exponent: + would stay in it (e^{2x+1}).
+      ...(['e', 'pow', '2', 'x', 'right', '+', '1'] as Key[]),
       'up',
       ...(['back', 'back', 'back', 'back'] as Key[]), // numerator back to e
       'pow',
       'x',
     ];
-    expect(1 + keys.length).toBe(19);
+    expect(1 + keys.length).toBe(20);
     expect(
       serialize(run(keys, { root: line1, cursor: { path: [], at: 1 } }).root),
     ).toBe('((e^(x))/(e^(2x)+1))');
@@ -946,5 +957,95 @@ describe('editor: scaffolds (holes and locks)', () => {
         { i: 0, slot: 'fill' },
       ],
     });
+  });
+});
+
+describe('editor: function keys (ln, √, |x|, sin, cos, tan)', () => {
+  const read = (nodes: Node[]) =>
+    parseExpression(toLine(nodes), { variables: ['x'] }).ok;
+  it('a function key opens a named group, read as the parser reads it', () => {
+    const s = run(['2', 'ln', 'x']);
+    expect(serialize(s.root)).toBe('2ln(x)');
+    expect(toLine(s.root)).toBe('2ln(x)');
+    expect(s.cursor.path).toEqual([{ i: 1, slot: 'body' }]);
+    // The key that made the group offers its undo chip.
+    expect(run(['2', 'ln']).change).toBe('group');
+    expect(read(s.root)).toBe(true);
+  });
+  it('every function round-trips and the parser reads its products', () => {
+    for (const fn of FN_KEYS) {
+      const keys: Key[] = ['x', fn, '1', '+', 'x', 'right', '*', 'e', 'pow', 'x'];
+      const s = run(keys);
+      expect(serialize(s.root)).toBe(`x${fn}(1+x)*e^(x)`);
+      expect(deserialize(serialize(s.root))).toEqual(s.root);
+      expect(read(s.root)).toBe(true);
+    }
+  });
+  it('the value is the function of the body (√, |x|)', () => {
+    expect(sameValue(toLine(run(['sqrt', 'x', '+', '1']).root), 'sqrt(x+1)')).toBe(
+      'equivalent',
+    );
+    expect(sameValue(toLine(run(['abs', 'x', '-', '1']).root), 'abs(x-1)')).toBe(
+      'equivalent',
+    );
+  });
+  it('close leaves a function group; ⌫ removes an empty one, or a filled one whole', () => {
+    expect(serialize(run(['sqrt', 'x', 'close', '+', '1']).root)).toBe(
+      'sqrt(x)+1',
+    );
+    expect(run(['ln', 'back']).root).toEqual([]);
+    expect(run(['ln', 'x', 'right', 'back']).root).toEqual([]);
+  });
+  it('a selection is wrapped by a function key', () => {
+    const s = run(['2', 'x', 'widen', 'abs']);
+    expect(serialize(s.root)).toBe('2abs(x)');
+    expect(s.change).toBe('group');
+  });
+  it('fromExpression writes functions as function groups and exp(u) as e^(u)', () => {
+    expect(serialize(fromExpression('sqrt(x+1)', ['x'])!)).toBe('sqrt(x+1)');
+    expect(serialize(fromExpression('x*ln(x)', ['x'])!)).toBe('x*ln(x)');
+    expect(serialize(fromExpression('2ln(x)', ['x'])!)).toBe('2ln(x)');
+    expect(serialize(fromExpression('exp(2x)', ['x'])!)).toBe('e^(2x)');
+    expect(serialize(fromExpression('abs(x-1)', ['x'])!)).toBe('abs(x-1)');
+  });
+  it('the name survives the string the reducer gets (deserialize)', () => {
+    const nodes = fromExpression('ln(x+1)', ['x'])!;
+    expect(deserialize(serialize(nodes))).toEqual(nodes);
+  });
+});
+
+describe('editor: a fraction in an exponent (owner, 2026-11-21)', () => {
+  const lineOf = (keys: Key[]) => toLine(run(keys).root);
+  it('an empty exponent takes the fraction: e^{1/x}', () => {
+    const s = run(['e', 'pow', 'frac']);
+    expect(s.cursor.path).toEqual([
+      { i: 1, slot: 'exp' },
+      { i: 0, slot: 'num' },
+    ]);
+    expect(lineOf(['e', 'pow', 'frac', '1', 'down', 'x'])).toBe('e^(1/x)');
+    expect(
+      parseExpression(lineOf(['e', 'pow', 'frac', '1', 'down', 'x']), {
+        variables: ['x'],
+      }).ok,
+    ).toBe(true);
+  });
+  it('right after a sign too: e^{-1/x}, e^{x+1/x}', () => {
+    expect(lineOf(['e', 'pow', '-', 'frac', '1', 'down', 'x'])).toBe(
+      'e^(-1/x)',
+    );
+    expect(lineOf(['e', 'pow', 'x', '+', 'frac', '1', 'down', 'x'])).toBe(
+      'e^(x+1/x)',
+    );
+  });
+  it('after a term, the power goes over a bar; the fraction inside is the other reading', () => {
+    const s = run(['e', 'pow', 'x', 'frac']);
+    expect(serialize(s.root)).toBe('((e^(x))/())');
+    expect(s.alt && serialize(s.alt.root)).toBe('e^(((x)/()))');
+    // Taken, its cursor is in the new denominator: e^{x/2}.
+    expect(toLine(run(['2'], s.alt).root)).toBe('e^(x/2)');
+  });
+  it('any next key drops the other reading', () => {
+    const s = run(['e', 'pow', 'x', 'frac']);
+    expect(apply(s, '2').alt).toBeUndefined();
   });
 });

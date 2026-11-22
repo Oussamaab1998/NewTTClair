@@ -20,3 +20,16 @@ export function scrollForCursor(
   }
   return null;
 }
+
+/** A drag on the line: one cursor place per this many points (WRITING_KEYPAD_PLAN.md). */
+export const DRAG_STEP_PT = 14;
+
+/**
+ * Cursor places to move now for a drag at `dx` points from where it started,
+ * when `done` places were already moved (signed: + is →, − is ←). Whole steps
+ * only, so a finger that stops does not make the cursor creep.
+ */
+export function dragSteps(dx: number, done: number, step = DRAG_STEP_PT): number {
+  const total = Math.sign(dx) * Math.floor(Math.abs(dx) / step);
+  return total - done;
+}

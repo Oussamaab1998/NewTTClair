@@ -29,7 +29,9 @@ import {
   scaffoldLevel,
   sourceFor,
 } from '../../../lesson/worksheet/scaffold';
-import { buildTiles } from '../../../lesson/worksheet/tiles';
+import { padLayers } from '../../../lesson/worksheet/keys';
+import { eVariants, pieceTiles } from '../../../lesson/worksheet/pieces';
+import { buildTiles, MAX_TILES } from '../../../lesson/worksheet/tiles';
 import { Worksheet } from '../../../lesson/worksheet/Worksheet';
 
 /** Keys n, k, ! and C(n, k) on the steps that build a counting formula. */
@@ -49,6 +51,12 @@ const countingFor = (key: string | null): boolean | 'numbers' =>
     ? 'numbers'
     : false;
 
+const NO_PRINTED: readonly string[] = [];
+/** The keys of the first layer of a line with x (keys.ts). */
+const FX_KEYS: ReadonlySet<string> = new Set(
+  padLayers({ letters: 'x' })[0]!.rows.flat(),
+);
+
 export interface LineEntryProps {
   active: boolean;
   onLine: (raw: string) => void;
@@ -65,6 +73,8 @@ export interface LineEntryProps {
   givens?: readonly string[];
   /** A step written with a letter: the keys of x (e, powers) or of n (powers, C). */
   letters?: 'x' | 'n' | null;
+  /** Expressions the statement prints (graph.printed): the piece chips and e-variants of a line with x. */
+  printed?: readonly string[];
   testID?: string;
 }
 
@@ -94,16 +104,28 @@ export function LineEntry(p: LineEntryProps) {
   const [page, setPage] = useState<Page>(emptyPage);
   const session = p.state.session;
   const givens = p.givens;
-  const tiles = useMemo(
-    () =>
-      buildTiles(
-        // Equal values are shown once (buildTiles), whichever list they are in.
-        givens && givens.length > 0
-          ? [...givens, ...session.given]
-          : session.given,
-        session.lines,
-      ),
-    [givens, session.given, session.lines],
+  const printed = p.printed ?? NO_PRINTED;
+  const withX = p.letters === 'x';
+  const tiles = useMemo(() => {
+    const numbers = buildTiles(
+      // Equal values are shown once (buildTiles), whichever list they are in.
+      givens && givens.length > 0
+        ? [...givens, ...session.given]
+        : session.given,
+      session.lines,
+    );
+    // A line with x: the pieces of the statement and of his lines first; a
+    // number that is already a key of « f(x) » (1, 2) is not a tile twice.
+    return withX
+      ? [
+          ...pieceTiles(printed, session.lines),
+          ...numbers.filter(n => !FX_KEYS.has(n.text)),
+        ].slice(0, MAX_TILES)
+      : numbers;
+  }, [givens, printed, withX, session.given, session.lines]);
+  const variants = useMemo(
+    () => (withX ? eVariants(printed, session.lines) : undefined),
+    [withX, printed, session.lines],
   );
   const dontKnows = p.state.progress.dontKnows;
   const scaffold = useMemo(() => {
@@ -130,6 +152,7 @@ export function LineEntry(p: LineEntryProps) {
       prompt={null}
       lines={marked.lines}
       tiles={tiles}
+      {...(variants && { variants })}
       scaffold={scaffold}
       counting={countingFor(p.step.key)}
       {...(p.letters && { letters: p.letters })}

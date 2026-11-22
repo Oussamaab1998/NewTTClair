@@ -149,22 +149,47 @@ export function newDraft(template: Node[] | null = null): Draft {
   };
 }
 
-/** How a key is logged: its name, "tap", or the tile's value. */
+/** How a key is logged: its name, "tap", or what a tile, chip or variant put in. */
 const keyName = (key: Key): string =>
   typeof key === 'string'
     ? key
     : 'focus' in key
     ? 'tap'
-    : `tile:${serialize(key.insert)}`;
+    : `${key.via ?? 'tile'}:${serialize(key.insert)}`;
 
 export function press(d: Draft, key: Key): Draft {
+  return pressAs(d, key, keyName(key));
+}
+
+/**
+ * A key logged under another name: a cursor move made by a drag on the line
+ * is "drag:left" / "drag:right" in the key trace.
+ */
+export function pressAs(d: Draft, key: Key, name: string): Draft {
   return {
     ...d,
     editor: apply(d.editor, key),
     issue: null,
-    keys: [...d.keys, keyName(key)],
+    keys: [...d.keys, name],
     touched: true,
   };
+}
+
+/**
+ * « Mettre dans l'exposant »: the other reading of the last fraction key
+ * (`EditorState.alt`), the fraction inside the exponent (e^{1/□}).
+ */
+export function intoExponent(d: Draft): Draft {
+  const alt = d.editor.alt;
+  return alt
+    ? {
+        ...d,
+        editor: alt,
+        issue: null,
+        keys: [...d.keys, 'into_exponent'],
+        touched: true,
+      }
+    : d;
 }
 
 /** Tap an earlier line: it comes back in the editor to be fixed. */

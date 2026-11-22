@@ -21,6 +21,7 @@
     "tutor": "tsx tools/tutor-harness/cli.ts",
     "new-exercise": "tsx tools/exercise/new.ts",
     "check:exercise": "tsx tools/exercise/check.ts",
+    "check:formulas": "tsx tools/formulas/check.ts",
     "postinstall": "node tools/llm-config/gen.js",
     "check:release-key": "node tools/release-key-check/check.js",
     "check:release-dev": "node tools/release-dev-check/check.js"
@@ -67,5 +68,18 @@
   },
   "engines": {
     "node": ">= 22.11.0"
+  },
+  "codegenConfig": {
+    "name": "TteclairSpecs",
+    "type": "modules",
+    "jsSrcsDir": "src/native",
+    "android": {
+      "javaPackageName": "com.newttclair.specs"
+    },
+    "ios": {
+      "modulesProvider": {
+        "SpeechLine": "RCTSpeechLine"
+      }
+    }
   }
 }

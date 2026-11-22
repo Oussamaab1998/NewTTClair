@@ -132,7 +132,12 @@ export function blanks(nodes: readonly Node[]): Node[] {
         out.push({ k: 'pow', exp: blanks(n.exp), lock: true });
         break;
       case 'group':
-        out.push({ k: 'group', body: blanks(n.body), lock: true });
+        out.push({
+          k: 'group',
+          body: blanks(n.body),
+          ...(n.fn && { fn: n.fn }),
+          lock: true,
+        });
         break;
       case 'choose':
         out.push({ k: 'choose', n: blanks(n.n), r: blanks(n.r), lock: true });

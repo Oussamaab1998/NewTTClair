@@ -13,7 +13,16 @@
  * waits for an answer, every control is off and dimmed (`disabled`), and
  * «نثبّت» shows a spinner when his line is the act being answered (`busy`).
  */
-import React, { memo, useCallback, useEffect, useState } from 'react';
+import React, {
+  memo,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -25,19 +34,21 @@ import { useTranslation } from 'react-i18next';
 
 import type { Rich } from '../../content/schema';
 import { RichView } from '../feed/RichView';
-import { isEmpty, type Key, type Node } from '../lines/editor';
+import { isEmpty, toLine, type Key, type Node } from '../lines/editor';
 import {
   EditorLine,
+  FracIcon,
   KEY_LABEL,
   KeyButton,
   MathLine,
-  type KeyId,
 } from '../lines/MathEditor';
 import { theme } from '../../theme';
 import {
   finish,
   newDraft,
+  intoExponent,
   press,
+  pressAs,
   reopen,
   stepRuns,
   type Draft,
@@ -45,6 +56,18 @@ import {
   type SheetLine,
   type SheetStep,
 } from './model';
+import {
+  cleanHeard,
+  hintsFor,
+  readSpoken,
+  type Candidate,
+} from '../../voice/spokenMath';
+import { useSpeech } from '../../voice/SpeechContext';
+import type { VoiceStatus } from '../../voice/speech';
+import { MicIcon, VoicePanel, type VoiceState } from '../../voice/VoicePanel';
+import { useDock, useDockFolded, useDockHidden } from './Dock';
+import { a11yName, padLayers, TOOLS, VARIANT_KEYS, type PadKey } from './keys';
+import type { Variant } from './pieces';
 import type { Scaffold } from './scaffold';
 import type { Tile } from './tiles';
 
@@ -64,8 +87,10 @@ export interface WorksheetProps {
   prompt: Rich | null;
   /** The page so far, oldest first (kept by the caller with model.ts). */
   lines: readonly SheetLine[];
-  /** Number tiles (tiles.ts); keep the array stable between renders. */
+  /** Number tiles (tiles.ts) and piece chips (pieces.ts); keep the array stable between renders. */
   tiles: readonly Tile[];
+  /** The long press on e (pieces.ts eVariants), lines with x; keep it stable. */
+  variants?: readonly Variant[];
   /** Support from his own earlier line (scaffold.ts), or null; keep it stable (useMemo). */
   scaffold: Scaffold | null;
   /**
@@ -97,45 +122,6 @@ export interface WorksheetProps {
   testID?: string;
 }
 
-type PadKey = KeyId | 'back' | 'left' | 'right';
-
-/** Calculator rows, left to right whatever the UI language. */
-const ROWS: readonly (readonly PadKey[])[] = [
-  ['7', '8', '9', 'group', 'close', 'back'],
-  ['4', '5', '6', '*', 'div', 'left'],
-  ['1', '2', '3', '+', '-', 'right'],
-  ['0', ',', '='],
-];
-const COUNTING_ROW: readonly PadKey[] = ['n', 'k', '!', 'choose'];
-const NUMBER_COUNTING_ROW: readonly PadKey[] = ['!', 'choose'];
-const X_ROW: readonly PadKey[] = ['x', 'e', 'pow'];
-const N_ROW: readonly PadKey[] = ['n', 'pow', 'choose'];
-const TOOLS: readonly PadKey[] = ['back', 'left', 'right'];
-
-/** Spoken names of the keys that are not digits (i18n worksheet.key.*). */
-const A11Y = {
-  '+': 'plus',
-  '-': 'minus',
-  '*': 'times',
-  div: 'div',
-  '=': 'equals',
-  ',': 'comma',
-  group: 'open',
-  close: 'close',
-  back: 'back',
-  left: 'left',
-  right: 'right',
-  n: 'n',
-  k: 'k',
-  '!': 'factorial',
-  choose: 'choose',
-  x: 'x',
-  e: 'e',
-  pow: 'power',
-} as const;
-const a11yName = (k: PadKey) =>
-  k in A11Y ? A11Y[k as keyof typeof A11Y] : null;
-
 const CHECK_MARK = '✓';
 /** The engine's mark beside a line: a shape first, colour second. */
 const MARKS: Record<LineMark, { icon: string; color: string }> = {
@@ -156,6 +142,7 @@ export function Worksheet({
   prompt,
   lines,
   tiles,
+  variants = NO_VARIANTS,
   scaffold,
   onSubmit,
   counting = false,
@@ -178,7 +165,176 @@ export function Worksheet({
   }, [scaffold, template]);
 
   const onKey = useCallback((k: Key) => setDraft(d => press(d, k)), []);
+  const onVariant = useCallback(
+    (v: Variant) =>
+      setDraft(d =>
+        'insert' in v
+          ? press(d, { insert: v.insert, via: 'variant' })
+          : v.keys.reduce((dd, k) => pressAs(dd, k, `variant:${String(k)}`), d),
+      ),
+    [],
+  );
   const onOpen = useCallback((line: SheetLine) => setDraft(reopen(line)), []);
+  // « Mettre dans l'exposant », after a fraction key that put a power over a
+  // bar (editor `alt`), until the next key (a 4 s timer was gone before a
+  // tap on the simulator, 2026-11-21).
+  const alt = draft.editor.alt;
+  const onIntoExponent = useCallback(() => setDraft(intoExponent), []);
+  // Only a line with x docks: its pad is two rows. The calculator of a
+  // probability line is five, and docked it left the step card ~180 pt on an
+  // iPhone 17 Pro (simulator, 2026-11-21): it stays under the page as before.
+  const screenDock = useDock();
+  const dock = letters === 'x' ? screenDock : null;
+  const folded = useDockFolded(dock);
+  const hiddenHere = useDockHidden();
+  const owner = useId();
+  // A tap on the line brings folded keys back.
+  const onLineKey = useCallback(
+    (k: Key) => {
+      if (typeof k === 'object' && 'focus' in k) {
+        dock?.fold(false);
+      }
+      onKey(k);
+    },
+    [dock, onKey],
+  );
+  const onDrag = useCallback(
+    (dir: 'left' | 'right') => setDraft(d => pressAs(d, dir, `drag:${dir}`)),
+    [],
+  );
+  // «Dis ta ligne» (docs/VOICE_PLAN.md): lines with x, where the phone can.
+  const speech = useSpeech();
+  // «download»: French is not on the phone yet; the mic offers to get it.
+  const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>('none');
+  const voiceOn = voiceStatus !== 'none';
+  useEffect(() => {
+    let alive = true;
+    setVoiceStatus('none');
+    if (speech && letters === 'x' && !readonly) {
+      speech
+        .status()
+        .then(s => alive && setVoiceStatus(s))
+        .catch(() => undefined);
+    }
+    return () => {
+      alive = false;
+    };
+  }, [speech, letters, readonly]);
+  const [voice, setVoice] = useState<VoiceState | null>(null);
+  const stopVoice = useRef<(() => void) | null>(null);
+  useEffect(() => () => stopVoice.current?.(), []);
+  // What makes a reading more likely: the statement's pieces and his lines.
+  const voiceContext = useMemo(
+    () => [
+      ...tiles.filter(x => x.source === 'piece').map(x => toLine(x.nodes)),
+      ...lines.map(l => toLine(l.nodes)),
+    ],
+    [tiles, lines],
+  );
+  const listen = useCallback(async () => {
+    if (!speech) {
+      return;
+    }
+    if (voiceStatus === 'download') {
+      setVoice({ kind: 'download' });
+      return;
+    }
+    stopVoice.current?.();
+    if (!(await speech.permission())) {
+      setVoice({ kind: 'error', code: 'no_permission' });
+      return;
+    }
+    let heard: string[] = [];
+    let failed = false;
+    setVoice({ kind: 'listening', words: '', level: 0, ready: false });
+    stopVoice.current = speech.start(hintsFor(voiceContext), {
+      onReady: () =>
+        setVoice(v => (v?.kind === 'listening' ? { ...v, ready: true } : v)),
+      onResult: (transcripts, final) => {
+        heard = transcripts;
+        if (!final) {
+          // Words came: the recognizer hears, whatever it said before.
+          setVoice(v =>
+            v?.kind === 'listening'
+              ? { ...v, ready: true, words: cleanHeard(transcripts[0] ?? '') }
+              : v,
+          );
+        }
+      },
+      onLevel: level =>
+        setVoice(v => (v?.kind === 'listening' ? { ...v, level } : v)),
+      onError: code => {
+        failed = true;
+        setVoice({ kind: 'error', code });
+      },
+      onEnd: () => {
+        stopVoice.current?.();
+        stopVoice.current = null;
+        if (failed) {
+          return;
+        }
+        setVoice(v =>
+          v?.kind === 'listening' || v?.kind === 'reading'
+            ? heard.length === 0 || heard[0] === ''
+              ? { kind: 'error', code: 'no_speech' }
+              : {
+                  kind: 'choosing',
+                  heard: cleanHeard(heard[0] ?? ''),
+                  candidates: readSpoken(heard, voiceContext).candidates,
+                }
+            : v,
+        );
+      },
+    });
+  }, [speech, voiceContext, voiceStatus]);
+  const downloadFrench = useCallback(async () => {
+    if (!speech) {
+      return;
+    }
+    setVoice({ kind: 'downloading', percent: null });
+    const result = await speech.download(percent =>
+      setVoice(v => (v?.kind === 'downloading' ? { ...v, percent } : v)),
+    );
+    if (result === 'done') {
+      setVoiceStatus('ready');
+    }
+    // He may have gone back to the keyboard meanwhile: then say nothing.
+    setVoice(v =>
+      v?.kind === 'downloading' ? { kind: 'downloaded', result } : v,
+    );
+  }, [speech]);
+  const doneVoice = useCallback(() => {
+    setVoice(v => (v?.kind === 'listening' ? { kind: 'reading' } : v));
+    speech?.stop();
+  }, [speech]);
+  const closeVoice = useCallback(() => {
+    speech?.cancel();
+    stopVoice.current?.();
+    stopVoice.current = null;
+    setVoice(null);
+  }, [speech]);
+  // Hold the mic while speaking: let go to finish (a quick tap keeps listening).
+  const micDown = useRef(0);
+  const onPick = useCallback(
+    (c: Candidate, index: number) => {
+      const heard = voice?.kind === 'choosing' ? voice.heard : '';
+      setDraft(d => {
+        const p = press(d, { insert: c.nodes, via: 'voice' });
+        return {
+          ...p,
+          keys: [
+            ...d.keys,
+            `heard:${heard}`,
+            `voice_pick:${index}`,
+            ...p.keys.slice(d.keys.length),
+          ],
+        };
+      });
+      setVoice(null);
+    },
+    [voice],
+  );
+
   const fresh = () => newDraft(dropped ? null : template);
   const submit = () => {
     const r = finish(draft);
@@ -201,6 +357,159 @@ export function Worksheet({
       `worksheet.issue.${draft.issue.kind}`,
     )}`;
   const submitLabel = `${CHECK_MARK} ${t('worksheet.submit')}`;
+
+  // The line, its chips and its keys: in the screen's dock when it has one.
+  const writing = readonly ? null : (
+    <View style={styles.writing} testID={`${testID}-writing`}>
+      {draft.fixing !== null && (
+        <View style={styles.banner} testID={`${testID}-fixing`}>
+          <Text style={styles.arabic}>{t('worksheet.fixing')}</Text>
+          <Pressable
+            onPress={() => setDraft(fresh())}
+            disabled={disabled}
+            style={[styles.textButton, disabled && styles.off]}
+            accessibilityRole="button"
+            accessibilityState={{ disabled }}
+            testID={`${testID}-fix-cancel`}
+          >
+            <Text style={styles.textButtonLabel}>
+              {t('worksheet.cancelFix')}
+            </Text>
+          </Pressable>
+        </View>
+      )}
+      {alt && (
+        <Pressable
+          onPress={onIntoExponent}
+          disabled={disabled}
+          style={({ pressed }) => [styles.altChip, pressed && styles.pressed]}
+          accessibilityRole="button"
+          testID={`${testID}-into-exponent`}
+        >
+          <Text style={styles.altChipLabel}>{t('worksheet.intoExponent')}</Text>
+        </Pressable>
+      )}
+      <View style={styles.lineAndSubmit}>
+        <View style={styles.draft} accessibilityLabel={t('worksheet.line')}>
+          <EditorLine
+            state={draft.editor}
+            onKey={onLineKey}
+            onDrag={onDrag}
+            {...(draft.issue && { mark: draft.issue })}
+            testID={`${testID}-draft`}
+          />
+        </View>
+        {voiceOn && (
+          <Pressable
+            onPressIn={() => {
+              micDown.current = Date.now();
+              if (voice?.kind !== 'listening') {
+                listen();
+              }
+            }}
+            onPressOut={() => {
+              if (Date.now() - micDown.current > HOLD_TO_TALK_MS) {
+                doneVoice();
+              }
+            }}
+            disabled={disabled}
+            style={({ pressed }) => [
+              styles.mic,
+              (pressed || voice?.kind === 'listening') && styles.micOn,
+              disabled && styles.off,
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel={t('worksheet.voice.mic')}
+            accessibilityHint={t('worksheet.voice.micHint')}
+            testID={`${testID}-mic`}
+          >
+            <MicIcon
+              color={
+                voice?.kind === 'listening'
+                  ? theme.color.textOnAccent
+                  : theme.color.pen
+              }
+            />
+          </Pressable>
+        )}
+        {/* « Valider » keeps its word, beside the line (owner, 2026-11-21). */}
+        <Pressable
+          onPress={submit}
+          disabled={!canSubmit}
+          style={[styles.submit, !canSubmit && styles.submitDisabled]}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !canSubmit, busy }}
+          testID={`${testID}-submit`}
+        >
+          <View style={styles.submitRow}>
+            {busy && (
+              <ActivityIndicator
+                size="small"
+                color={theme.color.textOnAccent}
+                testID={`${testID}-submit-busy`}
+              />
+            )}
+            <Text style={styles.submitLabel}>{submitLabel}</Text>
+          </View>
+        </Pressable>
+      </View>
+      {issue && (
+        <Text style={[styles.arabic, styles.issue]} testID={`${testID}-issue`}>
+          {issue}
+        </Text>
+      )}
+      {voice ? (
+        <VoicePanel
+          state={voice}
+          onDone={doneVoice}
+          onCancel={closeVoice}
+          onPick={onPick}
+          onAgain={listen}
+          onKeyboard={closeVoice}
+          onDownload={downloadFrench}
+          testID={`${testID}-voice`}
+        />
+      ) : folded ? (
+        <Pressable
+          onPress={() => dock?.fold(false)}
+          style={styles.unfold}
+          accessibilityRole="button"
+          testID={`${testID}-unfold`}
+        >
+          <Text style={styles.unfoldLabel}>{t('worksheet.unfold')}</Text>
+        </Pressable>
+      ) : (
+        <>
+          <Tiles
+            tiles={tiles}
+            onKey={onKey}
+            disabled={disabled}
+            testID={testID}
+          />
+          <Pad
+            counting={counting}
+            {...(letters && { letters })}
+            variants={variants}
+            onKey={onKey}
+            onVariant={onVariant}
+            disabled={disabled}
+            testID={testID}
+          />
+        </>
+      )}
+    </View>
+  );
+  useLayoutEffect(() => {
+    if (dock) {
+      if (writing && !hiddenHere) {
+        dock.put(owner, writing);
+      } else {
+        dock.clear(owner);
+      }
+    }
+  });
+  useEffect(() => () => dock?.clear(owner), [dock, owner]);
+
   return (
     <View style={styles.root} testID={testID}>
       {prompt && (
@@ -227,91 +536,24 @@ export function Worksheet({
           </View>
         ))}
       </View>
-      {!readonly && (
-        <View style={styles.writing}>
-          {lastStep !== step.id && (
-            <StepLabel step={step} testID={`${testID}-step-now`} />
-          )}
-          {draft.fixing !== null && (
-            <View style={styles.banner} testID={`${testID}-fixing`}>
-              <Text style={styles.arabic}>{t('worksheet.fixing')}</Text>
-              <Pressable
-                onPress={() => setDraft(fresh())}
-                disabled={disabled}
-                style={[styles.textButton, disabled && styles.off]}
-                accessibilityRole="button"
-                accessibilityState={{ disabled }}
-                testID={`${testID}-fix-cancel`}
-              >
-                <Text style={styles.textButtonLabel}>
-                  {t('worksheet.cancelFix')}
-                </Text>
-              </Pressable>
-            </View>
-          )}
-          {scaffold && !dropped && draft.fixing === null && (
-            <ScaffoldView
-              scaffold={scaffold}
-              shown={ownShown}
-              disabled={disabled}
-              onToggle={() => setOwnShown(s => !s)}
-              onDrop={() => {
-                setDropped(true);
-                setDraft(newDraft(null));
-              }}
-              testID={testID}
-            />
-          )}
-          <View accessibilityLabel={t('worksheet.line')}>
-            <EditorLine
-              state={draft.editor}
-              onKey={onKey}
-              {...(draft.issue && { mark: draft.issue })}
-              testID={`${testID}-draft`}
-            />
-          </View>
-          {issue && (
-            <Text
-              style={[styles.arabic, styles.issue]}
-              testID={`${testID}-issue`}
-            >
-              {issue}
-            </Text>
-          )}
-          <Tiles
-            tiles={tiles}
-            onKey={onKey}
-            disabled={disabled}
-            testID={testID}
-          />
-          <Pad
-            counting={counting}
-            {...(letters && { letters })}
-            onKey={onKey}
-            disabled={disabled}
-            testID={testID}
-          />
-          <Pressable
-            onPress={submit}
-            disabled={!canSubmit}
-            style={[styles.submit, !canSubmit && styles.submitDisabled]}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !canSubmit, busy }}
-            testID={`${testID}-submit`}
-          >
-            <View style={styles.submitRow}>
-              {busy && (
-                <ActivityIndicator
-                  size="small"
-                  color={theme.color.textOnAccent}
-                  testID={`${testID}-submit-busy`}
-                />
-              )}
-              <Text style={styles.submitLabel}>{submitLabel}</Text>
-            </View>
-          </Pressable>
-        </View>
+      {!readonly && lastStep !== step.id && (
+        <StepLabel step={step} testID={`${testID}-step-now`} />
       )}
+      {!readonly && scaffold && !dropped && draft.fixing === null && (
+        <ScaffoldView
+          scaffold={scaffold}
+          shown={ownShown}
+          disabled={disabled}
+          onToggle={() => setOwnShown(o => !o)}
+          onDrop={() => {
+            setDropped(true);
+            setDraft(newDraft(null));
+          }}
+          testID={testID}
+        />
+      )}
+      {/* Without a dock, the writing part stays under the page (as before). */}
+      {!dock && writing}
     </View>
   );
 }
@@ -375,7 +617,7 @@ const PageLine = memo(function PageLineImpl({
         </Text>
       </View>
       {line.history.length > 0 && (
-        <Text style={[styles.arabic, styles.fixed]}>
+        <Text style={[styles.arabic, styles.fixed, styles.fr]}>
           {t('worksheet.fixed')}
         </Text>
       )}
@@ -424,7 +666,9 @@ function ScaffoldView({
   if (scaffold.level === 2) {
     return (
       <View style={styles.scaffold}>
-        <Text style={styles.arabic}>{t('worksheet.scaffold.yours')}</Text>
+        <Text style={[styles.arabic, styles.fr]}>
+          {t('worksheet.scaffold.yours')}
+        </Text>
         <MathLine
           nodes={scaffold.from.nodes}
           testID={`${testID}-scaffold-yours`}
@@ -470,73 +714,170 @@ const Tiles = memo(function TilesImpl({
   }
   return (
     <View style={styles.tiles} accessibilityLabel={t('worksheet.tiles')}>
-      {tiles.map((tile, i) => (
-        <Pressable
-          key={tile.text}
-          onPress={() => onKey({ insert: tile.nodes })}
-          disabled={disabled}
-          style={({ pressed }) => [
-            styles.tile,
-            pressed && styles.pressed,
-            disabled && styles.off,
-          ]}
-          accessibilityRole="button"
-          accessibilityLabel={tile.text}
-          accessibilityHint={t('worksheet.tile')}
-          accessibilityState={{ disabled }}
-          testID={`${testID}-tile-${i}`}
-        >
-          <Text style={styles.tileText}>{tile.text}</Text>
-        </Pressable>
-      ))}
+      {tiles.map((tile, i) => {
+        const piece = tile.source === 'piece';
+        return (
+          <Pressable
+            key={tile.text}
+            onPress={() =>
+              onKey({ insert: tile.nodes, via: piece ? 'piece' : 'tile' })
+            }
+            disabled={disabled}
+            style={({ pressed }) => [
+              styles.tile,
+              piece && styles.piece,
+              pressed && styles.pressed,
+              disabled && styles.off,
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel={tile.text}
+            accessibilityHint={t(piece ? 'worksheet.piece' : 'worksheet.tile')}
+            accessibilityState={{ disabled }}
+            testID={`${testID}-tile-${i}`}
+          >
+            {piece ? (
+              <MathLine nodes={tile.nodes} testID={`${testID}-piece-${i}`} />
+            ) : (
+              <Text style={styles.tileText}>{tile.text}</Text>
+            )}
+          </Pressable>
+        );
+      })}
     </View>
   );
 });
 
+const NO_VARIANTS: readonly Variant[] = [];
+/** Held longer than this, letting go of the mic ends the listening. */
+const HOLD_TO_TALK_MS = 400;
+
+/** The keys of a line: one calculator, or layers (« f(x) », « 123 », « Fonctions »). */
 const Pad = memo(function PadImpl({
   counting,
   letters,
+  variants,
   onKey,
+  onVariant,
   disabled,
   testID,
 }: {
   counting: boolean | 'numbers';
   letters?: 'x' | 'n';
+  variants: readonly Variant[];
   onKey: (k: Key) => void;
+  onVariant: (v: Variant) => void;
   disabled: boolean;
   testID: string;
 }) {
   const { t } = useTranslation();
-  const rows =
-    letters === 'x'
-      ? [...ROWS, X_ROW]
-      : letters === 'n'
-      ? [...ROWS, N_ROW]
-      : counting === 'numbers'
-      ? [...ROWS, NUMBER_COUNTING_ROW]
-      : counting
-      ? [...ROWS, COUNTING_ROW]
-      : ROWS;
+  const layers = useMemo(
+    () => padLayers({ counting, ...(letters && { letters }) }),
+    [counting, letters],
+  );
+  const [at, setAt] = useState(0);
+  const [open, setOpen] = useState(false);
+  const layer = layers[Math.min(at, layers.length - 1)]!;
+  const layered = layers.length > 1;
+  // Any key closes the variants (a tap elsewhere on the pad).
+  const tap = useCallback(
+    (k: PadKey) => {
+      setOpen(false);
+      onKey(k);
+    },
+    [onKey],
+  );
+  const key = (k: PadKey, grow = true) => {
+    const name = a11yName(k);
+    const label = KEY_LABEL[k] ?? k;
+    const withVariants = VARIANT_KEYS.includes(k) && variants.length > 0;
+    return (
+      <KeyButton<PadKey>
+        key={k}
+        k={k}
+        onKey={tap}
+        label={label}
+        a11y={name ? t(`worksheet.key.${name}`) : k}
+        grow={grow}
+        small={label.length > 2}
+        tool={TOOLS.includes(k)}
+        emphasis={k === 'div' || k === 'choose' || k === 'frac' || k === 'pow'}
+        {...(k === 'frac' && { icon: <FracIcon /> })}
+        {...(withVariants && {
+          onLongPress: () => setOpen(true),
+          hint: t('worksheet.variantsHint'),
+        })}
+        disabled={disabled}
+        testID={`${testID}-key-${k}`}
+      />
+    );
+  };
   return (
     <View style={styles.pad}>
-      {rows.map((row, r) => (
-        <View key={r} style={styles.padRow}>
-          {row.map(k => {
-            const name = a11yName(k);
+      {layered && (
+        <View style={styles.layerRow} testID={`${testID}-layers`}>
+          {layers.map((l, i) => {
+            const selected = l.id === layer.id;
             return (
-              <KeyButton<PadKey>
-                key={k}
-                k={k}
-                onKey={onKey}
-                label={KEY_LABEL[k] ?? k}
-                a11y={name ? t(`worksheet.key.${name}`) : k}
-                tool={TOOLS.includes(k)}
-                emphasis={k === 'div' || k === 'choose'}
+              <Pressable
+                key={l.id}
+                onPress={() => {
+                  setOpen(false);
+                  setAt(i);
+                }}
                 disabled={disabled}
-                testID={`${testID}-key-${k}`}
-              />
+                style={[
+                  styles.layerChip,
+                  selected && styles.layerChipOn,
+                  disabled && styles.off,
+                ]}
+                accessibilityRole="tab"
+                accessibilityState={{ selected, disabled }}
+                testID={`${testID}-layer-${l.id}`}
+              >
+                <Text
+                  style={[styles.layerLabel, selected && styles.layerLabelOn]}
+                >
+                  {t(`worksheet.layer.${l.id}`)}
+                </Text>
+              </Pressable>
             );
           })}
+          <View style={styles.layerSpace} />
+          {key('back', false)}
+        </View>
+      )}
+      {open && (
+        <View
+          style={styles.variants}
+          accessibilityLabel={t('worksheet.variants')}
+          testID={`${testID}-variants`}
+        >
+          {variants.map(v => (
+            <Pressable
+              key={v.id}
+              onPress={() => {
+                setOpen(false);
+                onVariant(v);
+              }}
+              style={({ pressed }) => [
+                styles.variant,
+                pressed && styles.pressed,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={v.id}
+              testID={`${testID}-variant-${v.id}`}
+            >
+              <MathLine nodes={v.nodes} />
+            </Pressable>
+          ))}
+        </View>
+      )}
+      {layer.rows.map((row, r) => (
+        <View key={`${layer.id}-${r}`} style={styles.padRow}>
+          {/* Rows with fewer keys keep the key width of the first row. */}
+          {row.map(k =>
+            key(k, !layered || row.length === layer.rows[0]!.length),
+          )}
         </View>
       ))}
     </View>
@@ -544,6 +885,8 @@ const Pad = memo(function PadImpl({
 });
 
 const styles = StyleSheet.create({
+  // A French label (LTR) where the style is shared with derja sentences.
+  fr: { writingDirection: 'ltr' },
   root: { gap: theme.space.sm },
   page: { gap: theme.space.sm },
   run: { gap: theme.space.xxs },
@@ -639,7 +982,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.small,
     color: theme.color.pen,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   tiles: {
     flexDirection: theme.mathSide.row,
@@ -666,13 +1009,110 @@ const styles = StyleSheet.create({
     writingDirection: 'ltr',
   },
   pad: { gap: theme.editor.keyGap, direction: 'ltr' },
+  // The layer chips, with ⌫ at their end (on every layer).
+  layerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.space.xs,
+    direction: 'ltr',
+  },
+  layerSpace: { flex: 1 },
+  layerChip: {
+    minHeight: theme.size.touch,
+    paddingHorizontal: theme.space.md,
+    borderRadius: theme.radius.pill,
+    backgroundColor: theme.color.surfaceMuted,
+    justifyContent: 'center',
+  },
+  layerChipOn: { backgroundColor: theme.color.ink },
+  layerLabel: {
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.small,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
+  },
+  layerLabelOn: { color: theme.color.textOnAccent },
+  // The long press on e: its variants, above the keys.
+  variants: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.space.xs,
+    padding: theme.space.xs,
+    borderRadius: theme.radius.button,
+    backgroundColor: theme.color.ink,
+    direction: 'ltr',
+  },
+  variant: {
+    minWidth: theme.size.touch,
+    minHeight: theme.size.touch,
+    paddingHorizontal: theme.space.sm,
+    borderRadius: theme.radius.button,
+    backgroundColor: theme.color.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  // A piece of an expression: highlighter fill (a number tile has a pen border).
+  piece: {
+    backgroundColor: theme.color.highlighterSoft,
+    borderColor: theme.color.highlighterSoft,
+    paddingHorizontal: theme.space.sm,
+  },
   padRow: { flexDirection: theme.mathSide.row, gap: theme.editor.keyGap },
+  // The line and « Valider » share a row (the line takes the room left).
+  lineAndSubmit: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.space.xs,
+    direction: 'ltr',
+  },
+  draft: { flex: 1 },
   submit: {
     minHeight: theme.size.touch,
+    paddingHorizontal: theme.space.md,
     borderRadius: theme.radius.button,
     backgroundColor: theme.color.ink,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  // The other reading of the fraction key: a pen-bordered chip over the line.
+  altChip: {
+    alignSelf: 'flex-start',
+    minHeight: theme.size.touch,
+    paddingHorizontal: theme.space.md,
+    borderRadius: theme.radius.pill,
+    borderWidth: theme.border.line,
+    borderColor: theme.color.pen,
+    backgroundColor: theme.color.surfaceMuted,
+    justifyContent: 'center',
+  },
+  altChipLabel: {
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.small,
+    color: theme.color.pen,
+    writingDirection: 'ltr',
+  },
+  // The mic beside the line: pen tint, filled while it listens.
+  mic: {
+    width: theme.size.touch,
+    height: theme.size.touch,
+    borderRadius: theme.size.touch / 2,
+    backgroundColor: theme.color.surfaceMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  micOn: { backgroundColor: theme.color.pen },
+  unfold: {
+    minHeight: theme.size.touch,
+    borderRadius: theme.radius.button,
+    backgroundColor: theme.color.surfaceMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  unfoldLabel: {
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.small,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
   },
   submitDisabled: { backgroundColor: theme.color.inkDisabled },
   submitRow: {

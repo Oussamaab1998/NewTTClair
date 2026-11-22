@@ -50,7 +50,11 @@ export type Node =
   | { k: 'frac'; num: Node[]; den: Node[]; lock?: true }
   /** Superscript applied to the node before it. */
   | { k: 'pow'; exp: Node[]; lock?: true }
-  | { k: 'group'; body: Node[]; lock?: true }
+  /**
+   * A parenthesis group; with `fn`, a named one: ln(…), √…, |…|, sin(…).
+   * It types, moves, selects and deletes exactly like ( ).
+   */
+  | { k: 'group'; body: Node[]; fn?: Fn; lock?: true }
   /** C(n, r): r chosen among n, drawn C with n below and r above (C_n^r). */
   | { k: 'choose'; n: Node[]; r: Node[]; lock?: true }
   /** A blank of a scaffold: he writes in it; it is never locked. */
@@ -77,6 +81,12 @@ export interface EditorState {
   flash?: { path: PathStep[]; index: number };
   /** A structural change this key made (the card offers its undo). */
   change?: Change;
+  /**
+   * The other reading of this key, offered once (the Worksheet's chip): the
+   * fraction key that left an exponent to put the power over a bar also
+   * reads as a fraction inside the exponent (e^{1/□}). Any key drops it.
+   */
+  alt?: EditorState;
 }
 
 export type Change =
@@ -122,8 +132,20 @@ export const SYMBOLS = [
   '!',
 ] as const;
 export type Sym = (typeof SYMBOLS)[number];
+
+/**
+ * Function keys: each opens a named group, written as the safe parser reads
+ * it (`ln(x)`, `sqrt(x)`, `abs(x)`, `sin(x)`). The parser reads every product
+ * a student writes with them (`2ln(x)`, `xln(x)`, `ln(x)(1+x)`).
+ */
+export const FN_KEYS = ['ln', 'sqrt', 'abs', 'sin', 'cos', 'tan'] as const;
+export type Fn = (typeof FN_KEYS)[number];
+export const isFnKey = (k: unknown): k is Fn =>
+  typeof k === 'string' && (FN_KEYS as readonly string[]).includes(k);
+
 export type Key =
   | Sym
+  | Fn
   | 'frac'
   /** ÷: the fraction key under its school name (same behaviour). */
   | 'div'
@@ -142,8 +164,11 @@ export type Key =
   | 'clear'
   /** A tap: the cursor goes to `at` in that slot (default: its end). */
   | { focus: PathStep[]; at?: number }
-  /** A number tile: these nodes go in at the cursor. */
-  | { insert: Node[] };
+  /**
+   * A tile: these nodes go in at the cursor. `via` names what was tapped in
+   * the key trace (a number tile by default, a piece chip, a key variant).
+   */
+  | { insert: Node[]; via?: 'tile' | 'piece' | 'variant' | 'voice' };
 
 export const emptyEditor = (): EditorState => ({
   root: [],
@@ -209,13 +234,15 @@ function setSlot(
   );
 }
 
-const make = (key: 'frac' | 'pow' | 'group' | 'choose'): Node =>
+const make = (key: 'frac' | 'pow' | 'group' | 'choose' | Fn): Node =>
   key === 'frac'
     ? { k: 'frac', num: [], den: [] }
     : key === 'pow'
     ? { k: 'pow', exp: [] }
     : key === 'choose'
     ? { k: 'choose', n: [], r: [] }
+    : isFnKey(key)
+    ? { k: 'group', body: [], fn: key }
     : { k: 'group', body: [] };
 
 const isSym = (n: Node | undefined, ...vs: string[]) =>
@@ -226,16 +253,23 @@ const isDigit = (n: Node | undefined) => n?.k === 'sym' && /^[0-9]$/.test(n.v);
 /** A term goes back to the last + or − of its slot, or to the "=" of its side. */
 const TERM_EDGE = ['+', '-', '='];
 
-/** Keys that leave an exponent before acting (see the rule above). */
-function leavesExponent(key: Key, at: number): boolean {
-  return (
-    key === '+' ||
-    key === '*' ||
-    key === 'frac' ||
-    key === 'right' ||
-    (key === '-' && at > 0)
-  );
-}
+/**
+ * Keys that leave an exponent before acting: ×, → and the fraction key after
+ * a term (the hand test's e^{-x}×e^{2x} stays two powers; e^x then the
+ * fraction key puts the power over a bar, its other reading is offered as
+ * `alt`). + and − stay inside, so e^{x+1} and e^{2x-1} are typed as they read
+ * (owner, 2026-11-21). In an empty exponent, or right after a sign, the
+ * fraction key stays inside: e^{1/x}, e^{-1/x}. He leaves with a tap on the
+ * main line or the empty field, → or a drag.
+ */
+const leavesExponent = (
+  key: Key,
+  slot: readonly Node[],
+  at: number,
+): boolean =>
+  key === '*' ||
+  key === 'right' ||
+  (key === 'frac' && at > 0 && !isSym(slot[at - 1], '+', '-'));
 
 /** The fraction key with a term left of the cursor: it becomes the numerator. */
 function wrapTerm({ root, cursor: { path, at } }: EditorState) {
@@ -388,7 +422,7 @@ function widen(s: EditorState): EditorState {
 function applyToSelection(s: EditorState, sel: Selection, key: Key) {
   const { root } = s;
   const { path } = sel;
-  const wrapping = key === 'frac' || key === 'group';
+  const wrapping = key === 'frac' || key === 'group' || isFnKey(key);
   const [from, to] = wrapping
     ? trimSigns(getSlot(root, path), sel.from, sel.to)
     : [sel.from, sel.to];
@@ -412,6 +446,15 @@ function applyToSelection(s: EditorState, sel: Selection, key: Key) {
       ...sl.slice(to),
     ]);
   const flash = { path, index: from };
+  if (isFnKey(key)) {
+    // A function key wraps the selection: ln(…), √…, |…|.
+    return {
+      root: replace([{ k: 'group', body: picked, fn: key }]),
+      cursor: { path, at: from + 1 },
+      flash,
+      change: 'group' as const,
+    };
+  }
   switch (key) {
     case 'widen':
       return widen(s);
@@ -520,9 +563,16 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
   if (key === '=' && path.length > 0) {
     return applyPlain({ root, cursor: { path: [], at: path[0]!.i + 1 } }, key);
   }
-  if (last?.slot === 'exp' && leavesExponent(key, at)) {
+  if (last?.slot === 'exp' && leavesExponent(key, slot, at)) {
     const out = { root, cursor: { path: parent, at: last.i + 1 } };
-    return key === 'right' ? out : apply(out, key);
+    if (key === 'right') {
+      return out;
+    }
+    const done = apply(out, key);
+    // The fraction key put the power over a bar; inside the exponent is the
+    // other reading, offered once.
+    const inside = key === 'frac' ? wrapTerm(s) : null;
+    return inside ? { ...done, alt: inside } : done;
   }
   if (typeof key === 'object') {
     if ('insert' in key) {
@@ -563,7 +613,13 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
     case 'frac':
     case 'pow':
     case 'group':
-    case 'choose': {
+    case 'choose':
+    case 'ln':
+    case 'sqrt':
+    case 'abs':
+    case 'sin':
+    case 'cos':
+    case 'tan': {
       if (!writable(root, path)) {
         return s;
       }
@@ -919,7 +975,7 @@ export function serialize(nodes: readonly Node[]): string {
         case 'pow':
           return `^(${serialize(n.exp)})`;
         case 'group':
-          return `(${serialize(n.body)})`;
+          return `${n.fn ?? ''}(${serialize(n.body)})`;
         case 'choose':
           return `C((${serialize(n.n)}),(${serialize(n.r)}))`;
         case 'hole':
@@ -957,7 +1013,7 @@ export function toLine(nodes: readonly Node[]): string {
         case 'pow':
           return `^(${toLine(n.exp)})`;
         case 'group':
-          return `(${toLine(n.body)})`;
+          return `${n.fn ?? ''}(${toLine(n.body)})`;
         case 'choose':
           return `C(${toLine(n.n)},${toLine(n.r)})`;
         case 'hole':
@@ -1003,6 +1059,13 @@ export function deserialize(raw: string): Node[] | null {
       const c = raw[i];
       if (c === undefined || c === ')' || c === '/') {
         return nodes;
+      }
+      // A function group, before the symbols ("tan(" is not t, a, n).
+      const fn = FN_KEYS.find(f => raw.startsWith(`${f}(`, i));
+      if (fn) {
+        i += fn.length;
+        nodes.push({ k: 'group', body: slot(), fn });
+        continue;
       }
       if (symbols.includes(c)) {
         nodes.push({ k: 'sym', v: c });
@@ -1187,7 +1250,8 @@ export interface FromOptions {
  * A parsed expression as editor nodes (copy the previous line or the start
  * expression into the editor). Parentheses only where the reading needs
  * them, as in the rendered formula; null for what the keys cannot write
- * (decimals, functions, π; decimals are fine in a written line).
+ * (decimals, π; decimals are fine in a written line). Functions become
+ * function groups, exp(u) becomes e^(u).
  */
 export function fromExpression(
   src: string,
@@ -1328,8 +1392,19 @@ function fromAst(n: Expr, ctx: AstCtx): Node[] | null {
         ctx.parts.get(n.name) ??
         (symbols.includes(n.name) ? [{ k: 'sym', v: n.name }] : null)
       );
-    case 'call':
-      return null;
+    case 'call': {
+      const arg = fromAst(n.arg, ctx);
+      if (!arg) {
+        return null;
+      }
+      // exp(u) is written as the keys write it: e^(u).
+      return n.fn === 'exp'
+        ? [
+            { k: 'sym', v: 'e' },
+            { k: 'pow', exp: arg },
+          ]
+        : [{ k: 'group', body: arg, fn: n.fn }];
+    }
     case 'unary': {
       const arg = wrapIf(
         n.arg,

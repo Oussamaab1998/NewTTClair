@@ -14,7 +14,8 @@ export interface Tile {
   text: string;
   /** What a tap inserts (a fraction is a stacked fraction). */
   nodes: Node[];
-  source: 'given' | 'earned';
+  /** A number of the statement, a value he earned, or a piece of an expression (pieces.ts). */
+  source: 'given' | 'earned' | 'piece';
 }
 
 /** At most this many tiles (one row on a phone); the newest earned values stay. */

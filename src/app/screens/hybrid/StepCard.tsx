@@ -75,6 +75,7 @@ import { ladderFor } from '../../../content/help/help';
 import { CasePanel, type CaseBusy } from './CasePanel';
 import { LadderView } from './ladder/LadderView';
 import { FigureView } from './FigureView';
+import { DockHidden } from '../../../lesson/worksheet/Dock';
 import { LineEntry } from './LineEntry';
 import { TreeCasePanel } from './TreeCasePanel';
 import { TypingBubble } from './TypingBubble';
@@ -340,6 +341,8 @@ export interface StepCardProps {
   figure?: LiveFigure | null;
   /** Numbers a figure gives (its printed branches): tiles beside the statement's. */
   givens?: readonly string[];
+  /** Expressions the statement prints: the piece chips of a line with x. */
+  printed?: readonly string[];
   /** The letter a plan card's lines are written with (x, n), or null. */
   lettersOf?: (cardKey: string | null) => 'x' | 'n' | null;
   /**
@@ -637,12 +640,15 @@ export function StepCard(p: StepCardProps) {
         onLayout={layoutOf('paper')}
         testID="step-input"
       >
-        <FrameInput
-          key={`${frame.frameId}.${p.stage}`}
-          {...p}
-          onAct={inputAct}
-          lineBusy={busy('line')}
-        />
+        {/* Hidden, its line and keys leave the board's dock too (D97). */}
+        <DockHidden hidden={box || filling}>
+          <FrameInput
+            key={`${frame.frameId}.${p.stage}`}
+            {...p}
+            onAct={inputAct}
+            lineBusy={busy('line')}
+          />
+        </DockHidden>
       </View>
       {HELPED.has(frame.type) && !box && !(ladder && revealed) && (
         <Pressable
@@ -713,7 +719,7 @@ function FrameInput(p: InputProps) {
   const caseTitle = t(onTree ? 'hybrid.case.treeTitle' : 'hybrid.case.title');
   const label = useMemo(
     () =>
-      onCase ? { ar: [{ ar: caseTitle }] } : step.short ?? { ar: [{ ar: '' }] },
+      onCase ? { ar: [{ fr: caseTitle }] } : step.short ?? { ar: [{ ar: '' }] },
     [onCase, caseTitle, step.short],
   );
   const sheet = (node: string | null, key: string | null) => ({
@@ -723,6 +729,7 @@ function FrameInput(p: InputProps) {
     disabled: p.waiting,
     busy: p.lineBusy,
     ...(p.givens && { givens: p.givens }),
+    ...(p.printed && { printed: p.printed }),
     letters: p.lettersOf?.(key) ?? null,
   });
   // The inputs that are not the worksheet are dimmed as one (the worksheet dims its own controls).
@@ -870,6 +877,7 @@ function RepairInput({
             disabled={p.waiting}
             busy={p.lineBusy}
             {...(p.givens && { givens: p.givens })}
+            {...(p.printed && { printed: p.printed })}
           />
         </View>
       );
@@ -931,20 +939,20 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textSecondary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   headerText: { flex: 1 },
   headerPlain: {
     ...theme.font.small,
     color: theme.color.textPrimary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   similar: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textPrimary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   exchange: { gap: theme.space.sm },
   his: { alignItems: theme.reading.endAlign },
@@ -960,7 +968,7 @@ const styles = StyleSheet.create({
   hisChipText: {
     ...theme.font.small,
     color: theme.color.pen,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   fold: {
     flexDirection: theme.reading.row,
@@ -990,7 +998,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   aiMark: {
     ...theme.font.small,
@@ -1026,7 +1034,7 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   input: { gap: theme.space.sm },
   // The paper while a small box is open: kept, not shown (the bar says where it went).
@@ -1060,7 +1068,7 @@ const styles = StyleSheet.create({
   chipText: {
     ...theme.font.body,
     color: theme.color.textPrimary,
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   // «ورّيني الحل الكامل»: the last thing the help gives, quieter than a button.
   link: {
@@ -1074,7 +1082,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.pen,
     textDecorationLine: 'underline',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   // Off while an answer is on its way: dimmed, and announced as disabled.
   off: { opacity: theme.opacity.disabled },

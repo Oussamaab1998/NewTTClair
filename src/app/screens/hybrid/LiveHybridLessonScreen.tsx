@@ -11,6 +11,8 @@ import { localLlmConfig } from '../../../config/llm';
 import { liveAi } from '../../../hybrid/live';
 import { liveTeacher } from './teacher';
 import { appStore } from '../../../storage/appStore';
+import { nativeSpeech } from '../../../voice/speech';
+import { SpeechProvider } from '../../../voice/SpeechContext';
 import type * as DevOnly from '../../dev';
 import type * as DevLaunch from '../../dev/launch';
 import {
@@ -52,13 +54,23 @@ export function LiveHybridLessonScreen(
     }),
   );
   const [devActs] = useState(() => devLaunch?.devHybridActsAtLaunch() ?? []);
+  // «Dis ta ligne»: the phone's recognizer, on the device (docs/VOICE_PLAN.md).
+  const [speech] = useState(() =>
+    nativeSpeech({
+      audioFile: devLaunch?.devVoiceFileAtLaunch() ?? null,
+      allowServer: devLaunch?.devVoiceServerAtLaunch() ?? false,
+      noHints: devLaunch?.devVoiceNoHintsAtLaunch() ?? false,
+    }),
+  );
   return (
-    <HybridLessonScreen
-      {...p}
-      mover={ai.mover}
-      templates={ai.templates}
-      teacher={teacher}
-      {...(devActs.length > 0 && { devActs })}
-    />
+    <SpeechProvider engine={speech}>
+      <HybridLessonScreen
+        {...p}
+        mover={ai.mover}
+        templates={ai.templates}
+        teacher={teacher}
+        {...(devActs.length > 0 && { devActs })}
+      />
+    </SpeechProvider>
   );
 }

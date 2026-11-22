@@ -13,9 +13,9 @@ The structured editor (`src/lesson/lines/editor.ts`, no React) is a tree: symbol
 The variable `x` (and `e`) is the italic math-font letter on keys and in the line; multiplication is `×` with space around it (as + and −).
 
 ## Typing
-- **Exponents** never swallow the rest of a line: `+`, `×` and the fraction key leave the exponent first; `−` stays inside only at the start of the exponent (e^{−x}), elsewhere it leaves too; digits, letters, power and `( )` stay inside; `→` always leaves it.
+- **Exponents** (changed 2026-11-21, owner): `+` and `−` stay inside, so e^{x+1} and e^{2x−1} are typed as they read. `×` leaves the exponent first, so the hand test's e^{−x} × e^{2x} stays two powers. The fraction key after a term in the exponent also leaves it: e^x then the fraction key gives (e^x)/□. Until the next key, a chip « ↑ Mettre dans l'exposant » offers the other reading, e^{x/□}, with the cursor in its denominator (`EditorState.alt`; logged `into_exponent`). In an empty exponent, or right after a sign in it, the fraction key stays inside: e^{1/x}, e^{−1/x}. The long press on e also offers e^{□/□}. Digits, letters, power and `( )` stay inside, and `→` always leaves. To leave after a sign he taps the main line or the empty field, or uses `→` or a drag.
 - **Fraction key in a denominator** (kept, product owner, 2026-10-21): it wraps the term on its left like anywhere else, so nested fractions such as (1/u)/(1+1/u²) stay typable; the undo chip («تزاد كسر · تراجع») is shown, and ⌫ in the new empty denominator dissolves it.
-- **Fraction key**, no selection: wraps the term left of the cursor (back to the last `+` or `−` of the slot) as the numerator, cursor in the denominator; with nothing there, an empty fraction. (A fraction inside an exponent cannot be typed.)
+- **Fraction key**, no selection: wraps the term left of the cursor (back to the last `+` or `−` of the slot) as the numerator, cursor in the denominator; with nothing there, an empty fraction. (In an exponent: see the exponent rule above.)
 - **`)`** leaves the nearest parenthesis group (shown with the `( )` key).
 
 ## Deleting (⌫)
@@ -28,7 +28,7 @@ The variable `x` (and `e`) is the italic math-font letter on keys and in the lin
 - `←` / `→`: one place; at a structure, they step into it (← enters at its end, → at its start); at a slot edge they leave it (→ from a numerator goes to its denominator). In an exponent, `→` always leaves.
 - `↓`: innermost structure first, from the cursor outwards: in an exponent, back to its base (cursor right after the base); in a numerator, to the end of its denominator; otherwise nothing.
 - `↑`: if a power is just after or just before the cursor, into its exponent (at its end); else, from a denominator to the end of its numerator (innermost first); otherwise nothing.
-- **Tap**: on a symbol, the cursor goes right after it; on a slot (an empty box, or around its content), to the end of that slot. Touch area of a symbol: the glyph plus 3 pt left/right and 8 pt above/below (`editor.tapSlop`).
+- **Tap**: on a symbol, the cursor goes right after it; on a slot (an empty box, or around its content), to the end of that slot. On the field outside the math (beside it, above, below), to the end of the main line, or to its start when left of it. This is how he gets out of an exponent or a denominator in one tap (owner, 2026-11-21). Touch area of a symbol: the glyph plus 3 pt left/right and 8 pt above/below (`editor.tapSlop`).
 
 ## Selecting and wrapping (Phase 1: widen only; the "تحديد" mode is not built)
 - **Atoms**: a number (a run of digits), a letter, a sign, a group or a fraction, each with the powers that follow it (e^{2x} is one atom).
@@ -43,10 +43,22 @@ Every key that changes the line (not cursor moves) saves the previous state; `�
 After a structural change (a fraction, power or parentheses added, a wrap, or a structure removed by ⌫), a chip above the end of the field names it with `تراجع` ("تزاد كسر · تراجع") for 4 s (`editor.undoChipMs`); a tap is the same as the undo key. It goes with the next key. It sits above the field, so nothing moves under the student's finger and the cursor stays visible.
 
 ## Copying the previous line
-While the field is empty, «⧉ نسخ السطر السابق» sits inside it: it copies the last accepted line, or the start expression when there is none (the expression only, without its "f(−x) =" label), as editable math with the cursor at the end. It is undoable and logged as `line_copied { from: last_line | start }` (an input, not an answer). A line checked with exactly the same writing as the previous one (term order included; only redundant parentheses ignored) is not a new line: «هذا نفس السطر، بدّل حاجة.», logged `unchanged_line`, neither right nor wrong, not a hint; the note goes with the next key. Presses (tests): line 1 from a copy of the start 16 (24 typed); line 2 from a copy of line 1 19 (10 typed: retyping is shorter there).
+While the field is empty, «⧉ نسخ السطر السابق» sits inside it: it copies the last accepted line, or the start expression when there is none (the expression only, without its "f(−x) =" label), as editable math with the cursor at the end. It is undoable and logged as `line_copied { from: last_line | start }` (an input, not an answer). A line checked with exactly the same writing as the previous one (term order included; only redundant parentheses ignored) is not a new line: «هذا نفس السطر، بدّل حاجة.», logged `unchanged_line`, neither right nor wrong, not a hint; the note goes with the next key. Presses (tests): line 1 from a copy of the start 16 (24 typed); line 2 from a copy of line 1 20 (11 typed: retyping is shorter there; one → each to leave the exponent since + stays in it).
 
 ## Checking
 `✓` checks the line. Unreadable lines are named and the spot is marked (empty slot, two signs in a row, a sign at the start (− allowed) or end, a power on nothing), logged as `invalid_input { reason }`, never graded; the warning goes away with the next key. Every key press is in the logged `input_trace`.
+
+## Function keys (D97)
+- `ln`, `sqrt`, `abs`, `sin`, `cos` and `tan` open a named group (`{ k: 'group', fn }`). Everything above about ( ) holds for them: they type, move, wrap a selection, delete as one piece, and dissolve when empty. `close` leaves them.
+- They are written as the safe parser reads them: `ln(x)`, `sqrt(x+1)`, `abs(x-1)`, `2ln(x)`, `xln(x)`, `ln(x)(1+x)`. `deserialize` and `fromExpression` read them back, and `exp(u)` becomes `e^(u)`.
+- Drawn: ln(…) and sin(…) with the name upright, √ with a bar over its radicand, |…|.
+
+## Keypad v3 (the board's Worksheet, D97)
+- **Layers for lines with x:** « f(x) » (x, e, fraction, power, ( ), ), + − × =, 1, 2), « 123 » (digits, comma, ← →) and « Fonctions ». ⌫ is beside the layer chips, on every layer. The catalog is `src/lesson/worksheet/keys.ts`; probability lines keep their calculator.
+- **Long press on e** (350 ms): eˣ, the powers of e in the statement and his credited lines, then e^□ (the cursor in the empty exponent). One tap puts the variant in; any key closes them.
+- **Chips:** pieces of the statement's printed expressions and of his credited lines (sums in parentheses, ln(…), √…, powers of e; at most 4; short ones only). They are never pieces of a form a step must reach.
+- **Drag on the line:** hold the finger still for 300 ms (the line turns highlighter yellow), then slide; one place per 14 pt (`dragSteps`). A quick swipe still scrolls a long line, and a tap still places the cursor.
+- **Dock:** on the board, a line with x has its line with « ✓ Valider » beside it, the chips and the keys under the scroll (`Dock.tsx`). Probability lines keep the calculator inline. Scrolling up folds the chips and keys; a tap on the line or « Clavier ▴ » unfolds them. The bottom row stays 66 pt from the screen edge: closer, quick taps were lost on the simulator.
 
 ## Backlog for the redesign (not now)
 Fraction key icon (stacked box, bar, box); undo / redo glyphs; key widths in the last symbol row; the dev status line mixes Arabic labels and Latin values.
