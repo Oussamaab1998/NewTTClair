@@ -40,11 +40,15 @@ import {
 
 import type { LoadedExercise } from '../../../content/loader';
 import { appPaperQuestions } from '../../../content/paper';
-import type { Rich } from '../../../content/schema';
 import type { Mover, Templates } from '../../../hybrid/mover';
-import { RichView } from '../../../lesson/feed/RichView';
 import type { DoneRecord } from '../../../state/doneParts';
 import type { KeyValueStore } from '../../../storage/kv';
+import { RichView } from '../../../lesson/feed/RichView';
+import {
+  DockProvider,
+  DockSlot,
+  DockStore,
+} from '../../../lesson/worksheet/Dock';
 import { theme } from '../../../theme';
 import type { DevHybridAct } from '../../dev/launch';
 import { BoardSheet } from './board/BoardSheet';
@@ -66,6 +70,12 @@ import {
   type TeacherAi,
 } from './teacher';
 import { useHybridSession } from './useHybridSession';
+import { loadErrors } from '../../../mistakes/log';
+import { errorView, type ErrorView } from '../../../mistakes/view';
+import { appStore } from '../../../storage/appStore';
+import { CATALOG, exerciseName } from '../../exercises';
+import { ErrorsMet } from '../mistakes/ErrorsMet';
+import { MistakesFlow } from '../mistakes/MistakesFlow';
 
 const BACK_MARK = '→';
 /** How long «الطريق» flashes once «نبداو» puts the map there. */
@@ -78,6 +88,8 @@ const REVEAL_BAND = 0.6;
 const SCROLL_THROTTLE_MS = 100;
 /** A glide that never reported its end is over after this long (ms). */
 const GLIDE_MAX_MS = 2000;
+/** A finger that takes the board up this far folds the dock's keys (D97). */
+const FOLD_SCROLL_PT = 24;
 
 export interface HybridLessonScreenProps {
   loaded: LoadedExercise;
@@ -105,15 +117,18 @@ function Ended({
   next,
   onNext,
   onBack,
+  bare = false,
 }: {
   next: { id: string; label: string } | null;
   onNext: () => void;
   onBack: () => void;
+  /** Only the actions: the solo sheet's end card says it is done (D100). */
+  bare?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <View style={styles.ended} testID="hybrid-ended">
-      <Text style={styles.endedText}>{t('hybrid.ended.title')}</Text>
+      {!bare && <Text style={styles.endedText}>{t('hybrid.ended.title')}</Text>}
       <View style={styles.endedActions}>
         {next && (
           <Pressable
@@ -153,6 +168,20 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
     ...(p.doneRecord && { doneRecord: p.doneRecord }),
   });
   const [tab, setTab] = useState<BoardTab | null>(null);
+  // «Mes erreurs» over the board (null: closed), on one error or its list.
+  const [errorsAt, setErrorsAt] = useState<{ id: string | null } | null>(null);
+  const [errorStore] = useState(() => p.store ?? appStore());
+  const { ended: questionDone, errorsHere } = s;
+  const errorsMet = useMemo(() => {
+    if (!questionDone || errorsHere.length === 0) {
+      return [];
+    }
+    const log = loadErrors(errorStore);
+    return errorsHere.flatMap((id): ErrorView[] => {
+      const v = errorView(log, id, CATALOG);
+      return v ? [v] : [];
+    });
+  }, [questionDone, errorsHere, errorStore]);
   const scroll = useRef<ScrollViewInstance>(null);
   const openRoad = useCallback(() => setTab('road'), []);
   // «نبداو»: the map goes into «الطريق»; the segment flashes for a moment.
@@ -289,14 +318,23 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
       });
     }, SETTLE_MS);
   }, []);
-  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    port.current.offset = e.nativeEvent.contentOffset.y;
-  }, []);
+  // The dock (D97): the line and its keys at the bottom of the board.
+  const [dock] = useState(() => new DockStore());
+  const onScroll = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const y = e.nativeEvent.contentOffset.y;
+      // His finger takes the board up to read earlier lines: fold the keys.
+      if (touching.current && y < port.current.offset - FOLD_SCROLL_PT) {
+        dock.fold(true);
+      }
+      port.current.offset = y;
+    },
+    [dock],
+  );
   const onCardLayout = useCallback((e: LayoutChangeEvent) => {
     cardY.current = e.nativeEvent.layout.y;
   }, []);
 
-  const title = p.loaded.exercise.title as Rich;
   const questions = useMemo(
     () => appPaperQuestions(p.loaded.exercise),
     [p.loaded.exercise],
@@ -343,197 +381,257 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
     >
       {/* A long press on a formula or on the paper's French asks the teacher. */}
       <AskProvider exerciseId={s.ctx.exerciseId} onAsk={askTeacher}>
-        <View style={styles.header}>
-          <Pressable
-            style={styles.headerButton}
-            accessibilityRole="button"
-            accessibilityLabel={t('hybrid.back')}
-            testID="hybrid-back"
-            onPress={p.onBack}
-          >
-            <Text style={styles.headerMark}>{BACK_MARK}</Text>
-          </Pressable>
-          <View style={styles.headerTitle}>
-            <RichView
-              rich={title.ar ? { ar: title.ar } : title}
-              numberOfLines={1}
-              mathScroll={false}
-            />
-            <View style={styles.row}>
-              <Text style={styles.headerSub}>{t('hybrid.question')}</Text>
-              <Text style={styles.headerSub}>{label}</Text>
+        <DockProvider store={dock}>
+          <View style={styles.header}>
+            <Pressable
+              style={styles.headerButton}
+              accessibilityRole="button"
+              accessibilityLabel={t('hybrid.back')}
+              testID="hybrid-back"
+              onPress={p.onBack}
+            >
+              <Text style={styles.headerMark}>{BACK_MARK}</Text>
+            </Pressable>
+            <View style={styles.headerTitle}>
+              {/* Its French name (owner, 2026-11-19: no Arabic exercise names). */}
+              <Text
+                style={styles.headerName}
+                numberOfLines={1}
+                accessibilityLanguage="fr"
+                testID="hybrid-exercise-name"
+              >
+                {exerciseName(p.loaded.exercise.title.fr)}
+              </Text>
+              <View style={styles.row}>
+                <Text style={styles.headerSub}>{t('hybrid.question')}</Text>
+                <Text style={styles.headerSub}>{label}</Text>
+              </View>
             </View>
+            <Pressable
+              style={styles.teacher}
+              accessibilityRole="button"
+              testID="hybrid-teacher"
+              onPress={openTeacher}
+            >
+              <Text style={styles.teacherText}>{t('hybrid.teacher.open')}</Text>
+            </Pressable>
           </View>
-          <Pressable
-            style={styles.teacher}
-            accessibilityRole="button"
-            testID="hybrid-teacher"
-            onPress={openTeacher}
-          >
-            <Text style={styles.teacherText}>{t('hybrid.teacher.open')}</Text>
-          </Pressable>
-        </View>
-        <View style={styles.tabs}>
-          <TabBar
-            selected={null}
-            flash={flash ? 'road' : null}
-            onSelect={setTab}
-          />
-        </View>
-        {touring ? (
-          <PaperFirst
-            sheet={s.sheets.exercise()}
-            soloPossible={s.soloPossible}
-            waiting={s.waiting}
-            onSolo={startSolo}
-            onSteps={start}
-          />
-        ) : solo && handoff ? (
-          <Handoff
-            lines={soloLines}
-            steps={s.road.steps}
-            waiting={s.waiting}
-            onGo={goSteps}
-            onBack={() => setHandoff(false)}
-          />
-        ) : solo ? (
-          <SoloSheet
-            paper={s.sheets.exercise}
-            state={s.state}
-            stepKey={soloKey}
-            givens={s.givens}
-            levelOf={s.levelOf}
-            lettersOf={s.lettersOf}
-            sheet={s.sheet}
-            readback={s.readback}
-            waiting={s.waiting}
-            onLine={raw => send({ kind: 'line', raw })}
-            onReadback={s.chooseReadback}
-            onStuck={() => setHandoff(true)}
-          />
-        ) : (
-          <ScrollView
-            ref={scroll}
-            style={styles.main}
-            contentContainerStyle={styles.mainContent}
-            keyboardShouldPersistTaps="handled"
-            // Growing content never moves the screen (only `reveal` does).
-            onContentSizeChange={(_w, h) => {
-              port.current.content = h;
-            }}
-            onLayout={e => {
-              port.current.height = e.nativeEvent.layout.height;
-            }}
-            onTouchStart={() => {
-              touching.current = true;
-              glideUntil.current = 0;
-            }}
-            onTouchEnd={() => {
-              touching.current = false;
-            }}
-            onTouchCancel={() => {
-              touching.current = false;
-            }}
-            onScrollBeginDrag={() => {
-              touching.current = true;
-            }}
-            onMomentumScrollBegin={() => {
-              glideUntil.current = Date.now() + GLIDE_MAX_MS;
-            }}
-            onMomentumScrollEnd={e => {
-              glideUntil.current = 0;
-              onScroll(e);
-            }}
-            onScrollEndDrag={e => {
-              touching.current = false;
-              onScroll(e);
-            }}
-            onScroll={onScroll}
-            scrollEventThrottle={SCROLL_THROTTLE_MS}
-            testID="hybrid-main"
-          >
-            {s.steps
-              .filter(x => x.status === 'done')
-              .map(x => (
-                <CollapsedStep
-                  key={x.key}
-                  step={x}
-                  fromLabel={
-                    x.fromQuestionId !== null ? labelOf(x.fromQuestionId) : null
-                  }
-                  onPress={openRoad}
-                />
-              ))}
-            {s.frame && step ? (
-              <>
-                <StepCard
-                  frame={s.frame}
-                  step={step}
-                  stage={s.state.progress.stage}
-                  similarLines={s.state.progress.lines}
-                  next={s.strip.next}
-                  exchanges={s.card}
-                  readback={s.readback}
-                  waiting={s.waiting}
-                  experiment={experiment}
-                  live={s.live}
-                  onAct={s.send}
-                  onReadback={s.chooseReadback}
-                  onFinishMove={exchangeId => s.finishComponent({ exchangeId })}
-                  onFinishPicture={spec => s.finishComponent({ spec })}
-                  state={s.state}
-                  levelOf={s.levelOf}
-                  figure={s.figure}
-                  givens={s.givens}
-                  lettersOf={s.lettersOf}
-                  onReveal={reveal}
-                  onLayout={onCardLayout}
-                />
-                {/* He can switch to writing the rest alone at any step. */}
-                {s.soloPossible && (
-                  <Pressable
-                    style={[styles.switch, s.waiting && styles.off]}
-                    accessibilityRole="button"
-                    disabled={s.waiting}
-                    testID="hybrid-switch-solo"
-                    onPress={startSolo}
-                  >
-                    <Text style={styles.switchText}>
-                      {t('hybrid.solo.switch')}
-                    </Text>
-                  </Pressable>
-                )}
-              </>
-            ) : (
-              <>
-                {s.card.map(x => (
-                  <ExchangeView key={x.id} x={x} live={null} />
+          <View style={styles.tabs}>
+            <TabBar
+              selected={null}
+              flash={flash ? 'road' : null}
+              onSelect={setTab}
+            />
+          </View>
+          {/* What the statement asks to show, pinned while he writes lines (D97). */}
+          {!touring &&
+            !(solo && handoff) &&
+            (solo || s.frame?.type === 'lines') &&
+            s.target && (
+              <View
+                style={styles.goal}
+                accessibilityLabel={t('hybrid.goal.a11y')}
+                testID="hybrid-goal"
+              >
+                <Text style={styles.goalTag}>{t('hybrid.goal.tag')}</Text>
+                <View style={styles.goalMath}>
+                  <RichView rich={s.target} variant="paper" />
+                </View>
+              </View>
+            )}
+          {touring ? (
+            <PaperFirst
+              sheet={s.sheets.exercise()}
+              soloPossible={s.soloPossible}
+              waiting={s.waiting}
+              onSolo={startSolo}
+              onSteps={start}
+            />
+          ) : solo && handoff ? (
+            <Handoff
+              lines={soloLines}
+              steps={s.road.steps}
+              waiting={s.waiting}
+              onGo={goSteps}
+              onBack={() => setHandoff(false)}
+            />
+          ) : solo ? (
+            <SoloSheet
+              paper={s.sheets.exercise}
+              state={s.state}
+              stepKey={soloKey}
+              givens={s.givens}
+              printed={s.printed}
+              levelOf={s.levelOf}
+              lettersOf={s.lettersOf}
+              sheet={s.sheet}
+              readback={s.readback}
+              waiting={s.waiting}
+              onLine={raw => send({ kind: 'line', raw })}
+              onReadback={s.chooseReadback}
+              onStuck={() => setHandoff(true)}
+              parts={s.soloParts}
+              onPick={(frame, optionId) =>
+                send({ kind: 'choice', optionId, frame })
+              }
+              done={s.ended}
+              ended={
+                <>
+                  <ErrorsMet
+                    errors={errorsMet}
+                    onReview={id => setErrorsAt({ id })}
+                    onAll={() => setErrorsAt({ id: null })}
+                  />
+                  <Ended
+                    bare
+                    next={next}
+                    onNext={() => next && p.onNext?.(next.id)}
+                    onBack={p.onBack}
+                  />
+                </>
+              }
+            />
+          ) : (
+            <ScrollView
+              ref={scroll}
+              style={styles.main}
+              contentContainerStyle={styles.mainContent}
+              keyboardShouldPersistTaps="handled"
+              // Growing content never moves the screen (only `reveal` does).
+              onContentSizeChange={(_w, h) => {
+                port.current.content = h;
+              }}
+              onLayout={e => {
+                port.current.height = e.nativeEvent.layout.height;
+              }}
+              onTouchStart={() => {
+                touching.current = true;
+                glideUntil.current = 0;
+              }}
+              onTouchEnd={() => {
+                touching.current = false;
+              }}
+              onTouchCancel={() => {
+                touching.current = false;
+              }}
+              onScrollBeginDrag={() => {
+                touching.current = true;
+              }}
+              onMomentumScrollBegin={() => {
+                glideUntil.current = Date.now() + GLIDE_MAX_MS;
+              }}
+              onMomentumScrollEnd={e => {
+                glideUntil.current = 0;
+                onScroll(e);
+              }}
+              onScrollEndDrag={e => {
+                touching.current = false;
+                onScroll(e);
+              }}
+              onScroll={onScroll}
+              scrollEventThrottle={SCROLL_THROTTLE_MS}
+              testID="hybrid-main"
+            >
+              {s.steps
+                .filter(x => x.status === 'done')
+                .map(x => (
+                  <CollapsedStep
+                    key={x.key}
+                    step={x}
+                    fromLabel={
+                      x.fromQuestionId !== null
+                        ? labelOf(x.fromQuestionId)
+                        : null
+                    }
+                    onPress={openRoad}
+                  />
                 ))}
-                <Ended
-                  next={next}
-                  onNext={() => next && p.onNext?.(next.id)}
-                  onBack={p.onBack}
+              {s.frame && step ? (
+                <>
+                  <StepCard
+                    frame={s.frame}
+                    step={step}
+                    stage={s.state.progress.stage}
+                    similarLines={s.state.progress.lines}
+                    next={s.strip.next}
+                    exchanges={s.card}
+                    readback={s.readback}
+                    waiting={s.waiting}
+                    experiment={experiment}
+                    live={s.live}
+                    onAct={s.send}
+                    onReadback={s.chooseReadback}
+                    onFinishMove={exchangeId =>
+                      s.finishComponent({ exchangeId })
+                    }
+                    onFinishPicture={spec => s.finishComponent({ spec })}
+                    state={s.state}
+                    levelOf={s.levelOf}
+                    figure={s.figure}
+                    givens={s.givens}
+                    printed={s.printed}
+                    lettersOf={s.lettersOf}
+                    onReveal={reveal}
+                    onLayout={onCardLayout}
+                  />
+                  {/* He can switch to writing the rest alone at any step. */}
+                  {s.soloPossible && (
+                    <Pressable
+                      style={[styles.switch, s.waiting && styles.off]}
+                      accessibilityRole="button"
+                      disabled={s.waiting}
+                      testID="hybrid-switch-solo"
+                      onPress={startSolo}
+                    >
+                      <Text style={styles.switchText}>
+                        {t('hybrid.solo.switch')}
+                      </Text>
+                    </Pressable>
+                  )}
+                </>
+              ) : (
+                <>
+                  {s.card.map(x => (
+                    <ExchangeView key={x.id} x={x} live={null} />
+                  ))}
+                  <ErrorsMet
+                    errors={errorsMet}
+                    onReview={id => setErrorsAt({ id })}
+                    onAll={() => setErrorsAt({ id: null })}
+                  />
+                  <Ended
+                    next={next}
+                    onNext={() => next && p.onNext?.(next.id)}
+                    onBack={p.onBack}
+                  />
+                </>
+              )}
+            </ScrollView>
+          )}
+          {/* The line being written and its keys (Worksheet), under the scroll. */}
+          <DockSlot testID="hybrid-dock" />
+          {__DEV__ && <DevOverlay entries={s.dev} />}
+          <BoardSheet tab={tab} onTab={setTab} onClose={() => setTab(null)}>
+            {/* The sheet is a modal of its own: its selection layer lives inside it. */}
+            <AskProvider exerciseId={s.ctx.exerciseId} onAsk={askFromSheet}>
+              {tab === 'exercise' && (
+                <ExerciseTab sheet={s.sheets.exercise()} />
+              )}
+              {tab === 'road' && (
+                <RoadTab
+                  road={s.sheets.road()}
+                  questionLabels={questionLabels}
                 />
-              </>
-            )}
-          </ScrollView>
-        )}
-        {__DEV__ && <DevOverlay entries={s.dev} />}
-        <BoardSheet tab={tab} onTab={setTab} onClose={() => setTab(null)}>
-          {/* The sheet is a modal of its own: its selection layer lives inside it. */}
-          <AskProvider exerciseId={s.ctx.exerciseId} onAsk={askFromSheet}>
-            {tab === 'exercise' && <ExerciseTab sheet={s.sheets.exercise()} />}
-            {tab === 'road' && (
-              <RoadTab road={s.sheets.road()} questionLabels={questionLabels} />
-            )}
-            {tab === 'found' && (
-              <FoundTab
-                found={s.sheets.found()}
-                figure={s.sheets.foundFigure()}
-              />
-            )}
-          </AskProvider>
-        </BoardSheet>
+              )}
+              {tab === 'found' && (
+                <FoundTab
+                  found={s.sheets.found()}
+                  figure={s.sheets.foundFigure()}
+                />
+              )}
+            </AskProvider>
+          </BoardSheet>
+        </DockProvider>
       </AskProvider>
       {/* Last child of the root: it fills the board (not a Modal, see teacher/index.ts). */}
       <TeacherScreen
@@ -544,6 +642,15 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
         ai={p.teacher ?? noTeacher}
         initial={teacherAsk}
       />
+      {errorsAt && (
+        <View style={[StyleSheet.absoluteFill, styles.layer]}>
+          <MistakesFlow
+            initialId={errorsAt.id}
+            onClose={() => setErrorsAt(null)}
+            store={errorStore}
+          />
+        </View>
+      )}
     </KeyboardAvoidingView>
   );
 }
@@ -571,12 +678,47 @@ const styles = StyleSheet.create({
   },
   headerMark: { ...theme.font.header, color: theme.color.textPrimary },
   headerTitle: { flex: 1 },
-  row: { flexDirection: theme.reading.row, gap: theme.space.xs },
+  headerName: {
+    ...theme.font.body,
+    color: theme.color.textPrimary,
+    textAlign: 'right',
+    writingDirection: 'ltr',
+  },
+  // French words then their value («Question 1.b»): left to right, at the reading start (right).
+  row: {
+    flexDirection: theme.mathSide.row,
+    justifyContent: 'flex-end',
+    gap: theme.space.xs,
+  },
   headerSub: { ...theme.font.small, color: theme.color.textSecondary },
   tabs: {
     paddingHorizontal: theme.layout.gutter,
     paddingVertical: theme.space.xs,
   },
+  // « BUT »: highlighter strip under the tabs, a tag then the math.
+  goal: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.space.sm,
+    marginHorizontal: theme.layout.gutter,
+    marginBottom: theme.space.xs,
+    paddingHorizontal: theme.space.md,
+    paddingVertical: theme.space.xs,
+    borderRadius: theme.radius.button,
+    backgroundColor: theme.color.highlighterSoft,
+    direction: 'ltr',
+  },
+  goalTag: {
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.caption,
+    color: theme.color.ink,
+    backgroundColor: theme.color.highlighter,
+    paddingHorizontal: theme.space.xs,
+    borderRadius: theme.radius.xs,
+    overflow: 'hidden',
+    writingDirection: 'ltr',
+  },
+  goalMath: { flex: 1 },
   main: { flex: 1 },
   mainContent: {
     padding: theme.layout.gutter,
@@ -646,7 +788,8 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.pen,
     textDecorationLine: 'underline',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
   },
   off: { opacity: theme.opacity.disabled },
+  layer: { backgroundColor: theme.color.backgroundApp },
 });

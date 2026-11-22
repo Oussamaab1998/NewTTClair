@@ -265,6 +265,17 @@ describe('HybridLessonScreen: the instant path', () => {
     expect(screen.getByTestId('collapsed-c_total')).toBeOnTheScreen();
   });
 
+  it('a probability line keeps its calculator under the page (no dock); the printed target is pinned (D97)', async () => {
+    await renderQ();
+    await startTrip();
+    expect(screen.queryByTestId('hybrid-dock')).toBeNull();
+    expect(
+      within(screen.getByTestId('hybrid-main')).getByTestId('worksheet-key-1'),
+    ).toBeOnTheScreen();
+    // « BUT »: what the statement asks to show (« Montrer que P(A) = … »).
+    expect(screen.getByTestId('hybrid-goal')).toBeOnTheScreen();
+  });
+
   it('resumes an unfinished question where he left it', async () => {
     const { store, view } = await renderQ();
     await startTrip();
@@ -354,7 +365,7 @@ describe('HybridLessonScreen: the sheets', () => {
     expect(sheet.getByTestId('trip-q-1-current')).toBeOnTheScreen();
     expect(sheet.getByTestId('trip-step-c_total-now')).toBeOnTheScreen();
     expect(sheet.getByTestId('trip-step-c_total-tag')).toHaveTextContent(
-      'نبداو من هنا',
+      'On commence ici',
     );
     expect(sheet.queryByTestId(/^trip-line-/)).toBeNull();
   });
@@ -366,7 +377,7 @@ describe('HybridLessonScreen: the sheets', () => {
     let road = within(screen.getByTestId('road-tab'));
     expect(road.getByTestId('trip-step-c_total-now')).toBeOnTheScreen();
     expect(road.getByTestId('trip-step-c_total-tag')).toHaveTextContent(
-      'توّا هنا',
+      'Tu es ici',
     );
     expect(road.getByTestId('trip-step-c_fav-later')).toBeOnTheScreen();
     await tap('board-close');
@@ -423,7 +434,7 @@ describe('HybridLessonScreen: the sheets', () => {
     expect(road.queryByTestId('road-method-card')).toBeNull();
     // The exercise from above is folded to one line; a tap opens it.
     expect(road.getByTestId('trip-overview-toggle')).toHaveTextContent(
-      /السؤال1من4/,
+      /Question1sur4/,
     );
     expect(road.queryByTestId('trip-q-2')).toBeNull();
     await fireEvent.press(road.getByTestId('trip-overview-toggle'));
@@ -505,8 +516,8 @@ describe('HybridLessonScreen: the small case', () => {
       expect(screen.queryByTestId('hybrid-waiting')).toBeNull(),
     );
     const labels = screen.getAllByTestId(/^worksheet-step-\d+$/);
-    expect(labels.at(-1)).toHaveTextContent(/الصندوق الصغير/);
-    expect(labels[0]).not.toHaveTextContent(/الصندوق الصغير/);
+    expect(labels.at(-1)).toHaveTextContent(/La petite boîte/);
+    expect(labels[0]).not.toHaveTextContent(/La petite boîte/);
 
     await tap('case-back');
     expect(screen.queryByTestId('case-panel')).toBeNull();

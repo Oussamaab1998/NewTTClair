@@ -17,6 +17,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import type { Rich } from '../../../content/schema';
 
 import type { StudentAct } from '../../../ai/checks/autoCheck';
 import {
@@ -62,6 +63,7 @@ import {
   applyFallback,
   applyMove,
   questionCtx,
+  soloParts,
   soloPossible,
   startQuestion,
   view,
@@ -72,6 +74,7 @@ import type {
   ConductorState,
   FrameView,
   Reason,
+  SoloPart,
   Tier,
 } from '../../../hybrid/conductor/types';
 import {
@@ -102,6 +105,15 @@ import {
 import type { ReplyPart } from '../../../method/replies';
 import type { StudentContent } from '../../../lesson/session/types';
 import { appDoneRecord } from '../../appDoneRecord';
+import { appEventStore } from '../../appEventStore';
+import {
+  errorEvents,
+  errorsOfAct,
+  withActErrors,
+} from '../../../mistakes/fromBoard';
+import { loadErrors, saveErrors } from '../../../mistakes/log';
+import type { Event } from '../../../telemetry/events';
+import { defaultClock, EventLog } from '../../../telemetry/log';
 import { partKey, type DoneRecord } from '../../../state/doneParts';
 import { appStore } from '../../../storage/appStore';
 import type { KeyValueStore } from '../../../storage/kv';
@@ -164,6 +176,10 @@ export interface HybridView {
   figure: LiveFigure | null;
   /** Numbers the figure gives (its printed branches), for the worksheet's tiles. */
   givens: readonly string[];
+  /** Expressions the statement prints (the function's definition): the piece chips. */
+  printed: readonly string[];
+  /** What the statement asks to show (« Montrer que … »), pinned over his lines; null: nothing printed. */
+  target: Rich | null;
   /** The letter a plan card's lines are written with (x, n), or null. */
   lettersOf: (cardKey: string | null) => 'x' | 'n' | null;
   steps: BoardStep[];
@@ -178,6 +194,8 @@ export interface HybridView {
   soloPossible: boolean;
   /** His lines on the solo sheet and their marks, oldest first. */
   sheet: Exchange[];
+  /** « Ma copie » in its parts (D100); empty: the sheet is lines only. */
+  soloParts: SoloPart[];
   /** An ambiguous division: both readings, he says which he meant. */
   readback: { literal: string; grouped: string } | null;
   waiting: boolean;
@@ -187,6 +205,8 @@ export interface HybridView {
   chooseReadback: (choice: 'grouped' | 'literal') => void;
   /** His level on a node's skill when the question opened. */
   levelOf: (node: string | null) => SkillLevel;
+  /** The errors the engine named in this question, since it opened (ids, first first; «Mes erreurs»). */
+  errorsHere: readonly string[];
   live: LiveComponent;
   /** «كمّلت» under a live component: a move's (by exchange id) or the step's own picture. */
   finishComponent: (
@@ -211,6 +231,8 @@ const SOLO_REASONS: ReadonlySet<Reason> = new Set([
   'solo_credit',
   'solo_note',
   'solo_wrong',
+  'solo_pick',
+  'solo_pick_wrong',
 ]);
 
 const ctxCache = new WeakMap<LoadedExercise, Map<string, QuestionCtx | null>>();
@@ -302,6 +324,8 @@ export function useHybridSession(o: {
   templates?: Templates;
   store?: KeyValueStore;
   doneRecord?: DoneRecord;
+  /** Where the board's events go (default: the app's event log). */
+  eventSink?: { append(events: readonly Event[]): void };
 }): HybridView {
   const ctx = hybridCtx(o.loaded, o.raw, o.questionId);
   if (!ctx) {
@@ -408,6 +432,59 @@ export function useHybridSession(o: {
     [store, doneRecord, ctx],
   );
 
+  // «Mes erreurs»: the errors the engine named in an act, and his fixes
+  // (docs/MISTAKES_PLAN.md), with an `error_noted` event each.
+  const eventSink = o.eventSink;
+  const errorEventLog = useRef<EventLog | null>(null);
+  const [errorsHere, setErrorsHere] = useState<readonly string[]>([]);
+  const noteErrors = useCallback(
+    (
+      before: ConductorState,
+      a: StudentAct,
+      r: { state: ConductorState; out: ActOut },
+    ) => {
+      const found = errorsOfAct(ctx, before, a, r);
+      if (found.errors.length === 0 && found.fixes.length === 0) {
+        return;
+      }
+      const where = { exerciseId: ctx.exerciseId, questionId: ctx.questionId };
+      try {
+        saveErrors(
+          store,
+          withActErrors(loadErrors(store), found, where, Date.now()),
+        );
+        const ids = found.errors.map(e => e.id);
+        if (ids.length > 0) {
+          setErrorsHere(prev => [
+            ...prev,
+            ...ids.filter(
+              (id, i) => !prev.includes(id) && ids.indexOf(id) === i,
+            ),
+          ]);
+        }
+        const drafts = errorEvents(found, ctx.questionId);
+        if (drafts.length > 0) {
+          errorEventLog.current ??= new EventLog(
+            {
+              sessionId: `board-${ctx.exerciseId}-${
+                ctx.questionId
+              }-${Date.now().toString(36)}`,
+              studentId: 'local-anon',
+              exerciseId: ctx.exerciseId,
+              contentVersion: ctx.loaded.exercise.contentVersion,
+            },
+            defaultClock,
+            eventSink ?? appEventStore(),
+          );
+          errorEventLog.current.append(drafts);
+        }
+      } catch {
+        // The board never stops for its notes.
+      }
+    },
+    [ctx, store, eventSink],
+  );
+
   /** Puts an exchange on the card (or in the chat); a step that moved starts its card with it. */
   const show = useCallback((x: Exchange, toChat: boolean, moved: boolean) => {
     const put = (list: Exchange[]) => {
@@ -442,6 +519,7 @@ export function useHybridSession(o: {
         view(ctx, before)?.frameId ?? (isTouring(ctx, before) ? 'trip' : '');
       const t0 = Date.now();
       const r = act(ctx, before, a);
+      noteErrors(before, a, r);
       const id = nextId();
       const toChat = a.kind === 'free';
       // The solo sheet keeps every line he writes there, with its mark.
@@ -545,7 +623,7 @@ export function useHybridSession(o: {
       busy.current = false;
       setWaiting(false);
     },
-    [ctx, mover, templates, show, persist],
+    [ctx, mover, templates, show, persist, noteErrors],
   );
 
   const chooseReadback = useCallback(
@@ -637,6 +715,7 @@ export function useHybridSession(o: {
   const reused = useMemo(() => reusedSteps(ctx, state), [ctx, state]);
   const strip = useMemo(() => stripOf(steps, road), [steps, road]);
   const frame = useMemo(() => view(ctx, state), [ctx, state]);
+  const parts = useMemo(() => soloParts(ctx, state), [ctx, state]);
   const figure = useMemo(() => stepFigure(ctx, state), [ctx, state]);
   // The numbers the figure shows: what the statement prints on it, then what
   // he found in earlier questions (the live tree writes them on its branches).
@@ -649,6 +728,18 @@ export function useHybridSession(o: {
       printed.length > 0 && carriedKey ? carriedKey.split(' ') : [];
     return [...new Set([...printed, ...earlier])];
   }, [ctx, carriedKey]);
+
+  // The step's `target` is, by its definition, printed in the statement.
+  const target = useMemo(
+    () =>
+      [...ctx.frames.values()].find(f => f.target !== undefined)?.target ??
+      null,
+    [ctx],
+  );
+  const statementExprs = useMemo(
+    () => ctx.pack.main?.graph.printed ?? [],
+    [ctx],
+  );
 
   const lettersOf = useCallback(
     (cardKey: string | null) =>
@@ -710,6 +801,8 @@ export function useHybridSession(o: {
     frame,
     figure,
     givens,
+    printed: statementExprs,
+    target,
     lettersOf,
     steps,
     strip,
@@ -718,6 +811,7 @@ export function useHybridSession(o: {
     solo: state.solo?.on === true,
     soloPossible: soloPossible(ctx, state),
     sheet,
+    soloParts: parts,
     readback,
     waiting,
     ended: state.done,
@@ -725,6 +819,7 @@ export function useHybridSession(o: {
     send: sendAct,
     chooseReadback,
     levelOf,
+    errorsHere,
     live: {
       onEvent: e => {
         events.current.push({ name: e.name, payload: e.payload });

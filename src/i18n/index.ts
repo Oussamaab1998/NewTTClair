@@ -5,14 +5,19 @@ import arTN from './ar-TN.json';
 import fr from './fr.json';
 import formulasArTN from './formulas/ar-TN.json';
 import formulasFr from './formulas/fr.json';
+import navArTN from './nav/ar-TN.json';
+import navFr from './nav/fr.json';
 
 export const LOCALES = ['ar-TN', 'fr'] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** «Formules» (docs/FORMULAS_PLAN.md) keeps its words in its own namespace. */
+/**
+ * «Formules» (docs/FORMULAS_PLAN.md) and the bottom tabs (`nav`) keep their
+ * words in their own namespaces.
+ */
 export const resources = {
-  'ar-TN': { translation: arTN, formulas: formulasArTN },
-  fr: { translation: fr, formulas: formulasFr },
+  'ar-TN': { translation: arTN, formulas: formulasArTN, nav: navArTN },
+  fr: { translation: fr, formulas: formulasFr, nav: navFr },
 } as const;
 
 export function isRtlLocale(locale: Locale): boolean {

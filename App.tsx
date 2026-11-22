@@ -9,9 +9,11 @@ import {
 } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { AccountProvider } from './src/account/AccountProvider';
+import type { AccountService } from './src/account/service';
+import { appEventStore } from './src/app/appEventStore';
 import { AnalysisDemoScreen } from './src/app/screens/AnalysisDemoScreen';
 import { BidiTestScreen } from './src/app/screens/BidiTestScreen';
-import { LessonScreen } from './src/app/screens/LessonScreen';
 import { LessonUiDemoScreen } from './src/app/screens/LessonUiDemoScreen';
 import {
   PROBABILITY_DEMO_COMPONENTS,
@@ -19,8 +21,11 @@ import {
 } from './src/app/screens/ProbabilityDemoScreen';
 import { WorksheetDemoScreen } from './src/app/screens/WorksheetDemoScreen';
 import { FormulasDemoScreen } from './src/app/screens/formulas/FormulasDemoScreen';
+import { MainTabs } from './src/app/screens/tabs/MainTabs';
 import { setDevTools, useDevTools } from './src/app/devFlags';
 import type * as DevOnly from './src/app/dev';
+import { appStore } from './src/storage/appStore';
+import type { KeyValueStore } from './src/storage/kv';
 import { theme } from './src/theme';
 
 type Tab =
@@ -84,7 +89,7 @@ function Root() {
       <View
         style={[styles.screen, shown !== 'bidi' && { paddingTop: insets.top }]}
       >
-        {shown === 'lesson' && <LessonScreen home />}
+        {shown === 'lesson' && <MainTabs />}
         {shown === 'demo' && <LessonUiDemoScreen />}
         {shown === 'proba' && <ProbabilityDemoScreen />}
         {shown === 'analyse' && <AnalysisDemoScreen />}
@@ -114,12 +119,47 @@ function Root() {
   );
 }
 
+/**
+ * The account and its lock (D95, docs/ACCOUNTS_PLAN.md): on in debug builds
+ * only for now, on the fake server (it holds its codes in clear, so it is
+ * never bundled in release). Release: no provider, everything open as
+ * before, until the real server exists. `-devAccount guest|full|reset` is
+ * applied to the store before the provider reads it.
+ */
+function Accounts({ children }: { children: React.ReactNode }) {
+  const [wiring] = useState<{
+    store: KeyValueStore;
+    service: AccountService;
+  } | null>(() => {
+    if (!devOnly) {
+      return null;
+    }
+    const store = appStore();
+    devOnly.applyDevAccountAtLaunch(store);
+    return { store, service: devOnly.fakeAccountService(store) };
+  });
+  if (!wiring) {
+    return <>{children}</>;
+  }
+  return (
+    <AccountProvider
+      service={wiring.service}
+      store={wiring.store}
+      eventSink={appEventStore()}
+    >
+      {children}
+    </AccountProvider>
+  );
+}
+
 function App() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
         <StatusBar barStyle="dark-content" />
-        <Root />
+        <Accounts>
+          <Root />
+        </Accounts>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

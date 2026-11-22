@@ -15,6 +15,16 @@ export const color = {
   textOnAccent: p.neutral0,
   textOnInverse: p.neutral0,
 
+  /**
+   * The «Formules» feed's notebook page (FORMULAS_FEED_PLAN.md, F5): white
+   * for new formulas, pale blue for the review, ruled lines and the margin.
+   */
+  formulaPage: {
+    page: p.neutral0,
+    review: p.penTint,
+    line: p.paperGrid,
+    margin: p.red200,
+  },
   /** Behind the feed and screens (Cahier: flat paper, no grid yet). */
   backgroundApp: p.paper,
   /** Outermost app container, incl. the status-bar area (same paper). */
@@ -354,6 +364,20 @@ export const size = {
   /** Dev demo: the phone widths the layout is checked at. */
   demoWidthWide: 390,
   demoWidthNarrow: 360,
+  /** «Dis ta ligne» (docs/VOICE_PLAN.md). */
+  voice: {
+    micIcon: 22,
+    /** The words heard so far (two lines). */
+    wordsMinHeight: 56,
+    /** The level bars: their row, one bar's width, and its height (lowest + step per bar, wrapping at the range). */
+    barsRow: 28,
+    bar: 4,
+    barMin: 8,
+    barStep: 5,
+    barRange: 18,
+    /** The A, B, C circle of a candidate. */
+    letter: 26,
+  },
 } as const;
 
 /**
@@ -585,6 +609,35 @@ export const editor = {
   mark: 20,
   /** The drawn fraction key icon: box, bar, box. */
   fracIcon: { boxWidth: 12, boxHeight: 8, barWidth: 16, gap: 2 },
+} as const;
+
+/** The «Formules» feed (FORMULAS_FEED_PLAN.md, F5): the page, the left rail, the formula sizes. */
+export const formulaFeed = {
+  /**
+   * The margin line, just right of the rail's column (so the rail sits in
+   * the margin and the line never crosses its words), and its width.
+   */
+  marginAt: 54,
+  marginWidth: 1.5,
+  /** The column kept free on the left of every card, for the rail. */
+  railColumn: 52,
+  /** A rail button's circle, and the gap between buttons. */
+  railButton: 38,
+  railGap: 12,
+  /** A new card's formula, and the smallest it shrinks to before it breaks at "=" (then scrolls). */
+  formula: 26,
+  formulaMin: 16,
+  /** A review question's formula. */
+  question: 22,
+  questionMin: 15,
+  /** Off-screen room to measure a formula's natural width (wider than any phone). */
+  measureWidth: 4000,
+  /** The rhythm bar's segments. */
+  segment: 4,
+  /** The note «Réponds d’abord pour continuer»: how long it stays (ms). */
+  toastMs: 1600,
+  /** The help sheet's largest height, as a share of the feed. */
+  sheetMaxShare: 0.7,
 } as const;
 
 /** Lesson feed timing. */

@@ -38,12 +38,12 @@
     }
   },
   "picker": {
-    "title": "Choisir un exercice",
+    "title": "Choisis un exercice",
     "back": "Retour aux exercices",
-    "resumeFrom": "Reprendre à",
+    "resumeFrom": "Continuer à la question",
     "start": "Commencer",
     "soon": "Bientôt",
-    "moreSoon": "D’autres exercices bientôt",
+    "moreSoon": "D'autres exercices arrivent bientôt",
     "section": {
       "mathematiques": "Maths",
       "sciences-experimentales": "Sc. exp."
@@ -52,13 +52,13 @@
       "analysis": "Analyse",
       "probability": "Probabilités"
     },
-    "done": "fait",
-    "current": "suivant",
+    "done": "faite",
+    "current": "suivante",
     "viewPaper": "Voir l'énoncé"
   },
   "lesson": {
     "title": "Exercice 2 : probabilités",
-    "unreviewed": "Brouillon : contenu non relu par un enseignant.",
+    "unreviewed": "Brouillon : pas encore relu par un enseignant.",
     "draftTag": "Brouillon",
     "exerciseLabel": "Exercice {{n}}",
     "sectionShort": {
@@ -628,6 +628,57 @@
     },
     "tiles": "Tes nombres",
     "tile": "Ajouter ce nombre à la ligne",
+    "piece": "Ajouter ce morceau à la ligne",
+    "voice": {
+      "mic": "Dire la ligne",
+      "micHint": "Touche pour parler, ou garde le doigt appuyé pendant que tu parles",
+      "listening": "Je t'écoute",
+      "sayIt": "Lis ta ligne comme au tableau.",
+      "wait": "Un instant…",
+      "waitHint": "Parle quand tu vois « Je t'écoute ».",
+      "words": "Mots utiles :",
+      "done": "✓ J'ai fini",
+      "cancel": "Annuler",
+      "reading": "Je lis ta ligne",
+      "heard": "J'ai entendu :",
+      "quote": "« {{words}} »",
+      "meant": "Tu voulais dire :",
+      "likely": "le plus probable",
+      "again": "Redire",
+      "keyboard": "Clavier",
+      "none": "Je n'ai pas compris cette ligne.",
+      "tip": "Dis « sur » pour une fraction, « puissance » puis « fin de la puissance », et « parenthèse » puis « fermez la parenthèse ».",
+      "error": {
+        "no_permission": "Autorise le micro (et la reconnaissance vocale) dans les réglages du téléphone pour dire ta ligne.",
+        "no_speech": "Je n'ai rien entendu. Réessaie, un peu plus près du téléphone.",
+        "no_on_device": "Ce téléphone ne reconnaît pas encore le français sans Internet. Écris ta ligne au clavier.",
+        "other": "La voix ne marche pas pour le moment. Écris ta ligne au clavier."
+      },
+      "download": {
+        "title": "La voix a besoin du français",
+        "body": "Pour dire ta ligne sans Internet, ton téléphone doit télécharger le français. Une seule fois, de préférence en Wi-Fi.",
+        "start": "Télécharger",
+        "later": "Plus tard",
+        "retry": "Réessayer",
+        "progress": "Téléchargement du français…",
+        "percent": "Téléchargement du français… {{percent}} %",
+        "done": "Le français est prêt. Tu peux dire ta ligne.",
+        "say": "Dire ma ligne",
+        "scheduled": "Le téléchargement se fera dès que le téléphone sera en Wi-Fi. Écris au clavier en attendant.",
+        "started": "Le téléchargement a commencé. Réessaie le micro dans quelques minutes.",
+        "failed": "Le téléchargement n'a pas marché. Vérifie Internet et réessaie."
+      }
+    },
+    "intoExponent": "↑ Mettre dans l'exposant",
+    "unfold": "Clavier ▴",
+    "variants": "Puissances de e",
+    "variantsHint": "Appui long : les puissances de e de l'exercice",
+    "layer": {
+      "calc": "Calcul",
+      "fx": "f(x)",
+      "digits": "123",
+      "fn": "Fonctions"
+    },
     "key": {
       "plus": "+",
       "minus": "−",
@@ -646,7 +697,14 @@
       "choose": "combinaison",
       "x": "x",
       "e": "e",
-      "power": "puissance"
+      "power": "puissance",
+      "fraction": "fraction",
+      "ln": "logarithme népérien",
+      "sqrt": "racine carrée",
+      "abs": "valeur absolue",
+      "sin": "sinus",
+      "cos": "cosinus",
+      "tan": "tangente"
     },
     "issue": {
       "empty_slot": "Une case est vide (marquée) : remplis-la ou efface-la.",
@@ -671,9 +729,9 @@
   },
   "reset": {
     "link": "Recommencer",
-    "question": "Recommencer cet exercice ? Les marques de progression seront effacées.",
+    "question": "Recommencer cet exercice ? Ta progression sera effacée.",
     "confirm": "Recommencer",
-    "cancel": "Non"
+    "cancel": "Annuler"
   },
   "method": {
     "credit": {
@@ -708,7 +766,7 @@
     "plan": {
       "confirm": "Valider le plan",
       "slot": "Étape {{n}}",
-      "pool": "Étapes",
+      "pool": "Les étapes",
       "needs": "a besoin de",
       "before": "avant."
     },
@@ -732,8 +790,8 @@
     },
     "readback": {
       "ask": "Que veux-tu diviser ?",
-      "grouped": "diviser par tous les nombres ensemble",
-      "literal": "diviser par le premier nombre seulement, puis multiplier"
+      "grouped": "Diviser par tous les nombres ensemble",
+      "literal": "Diviser par le premier nombre seulement, puis multiplier"
     },
     "line": {
       "keys": "Touches de calcul",
@@ -780,7 +838,7 @@
     },
     "recipe": {
       "slot": "Ligne {{n}}",
-      "pool": "Phrases",
+      "pool": "Les phrases",
       "confirm": "Valider ma recette",
       "mine": "Ma recette",
       "clean": "La recette propre",
@@ -902,7 +960,7 @@
       "solo": "J'écris la solution seul",
       "soloSub": "Comme à l'examen. Chaque ligne est validée seule.",
       "steps": "On avance pas à pas",
-      "stepsSub": "La question en petites étapes, avec le professeur.",
+      "stepsSub": "La question en petites étapes, avec le prof.",
       "note": "Tu peux changer de façon quand tu veux. Un appui long sur un mot ou un symbole pour poser une question."
     },
     "solo": {
@@ -918,16 +976,38 @@
       "stuck": "Bloqué ? On continue pas à pas d'ici",
       "switch": "J'écris la suite seul",
       "doneTitle": "Ce que tu as écrit seul",
-      "doneKept": "Ces lignes te sont comptées, tu les retrouves dans « Ce qu'on a trouvé ».",
+      "doneKept": "Ces lignes te sont comptées, tu les retrouves dans « Trouvé ».",
       "lead": "Pas de souci. On continue ensemble depuis l'étape où tu t'es arrêté.",
       "leadNone": "Pas de souci. On commence ensemble par la première étape.",
       "stepDone": "écrite seul",
       "stepHere": "on commence ici",
       "stepLater": "à venir",
       "go": "On continue pas à pas",
-      "back": "Je réessaie seul"
+      "back": "Je réessaie seul",
+      "calc": "Le calcul",
+      "chipSentence": "une phrase",
+      "chipLines": "ligne par ligne",
+      "chipRight": "juste",
+      "chipWritten": "écrit seul",
+      "choose": "Choisir la phrase",
+      "locked": "S'ouvre quand le calcul est fini",
+      "chooseTitle": "{{part}} : choisis ta phrase",
+      "close": "Fermer",
+      "doneHead": "Question finie",
+      "partA11y": "Partie {{n}}, {{title}}",
+      "chooseSub": "La phrase que tu choisis s'écrit sur ta copie.",
+      "pickWrong": "Cette phrase ne compte pas.",
+      "pickAgain": "Choisis une autre phrase.",
+      "anyOrder": "Commence par la partie que tu veux.",
+      "sentenceLeftOne": "Il reste une phrase, et ta copie est finie.",
+      "sentenceLeftMore": "Il reste des phrases, et ta copie est finie.",
+      "doneAll": "Tu as écrit toute la copie seul, comme à l'examen."
     },
     "back": "Retour",
+    "goal": {
+      "tag": "BUT",
+      "a11y": "Ce que l'énoncé demande de montrer"
+    },
     "question": "Question",
     "strip": {
       "similar": "Questions semblables"
@@ -936,7 +1016,7 @@
       "label": "Les feuilles de la question",
       "exercise": "L'exercice",
       "road": "Le chemin",
-      "found": "Ce qu'on a trouvé"
+      "found": "Trouvé"
     },
     "kind": {
       "plan": "Le plan",
@@ -1068,7 +1148,7 @@
         "more": "Un mot de plus",
         "less": "Un mot de moins",
         "sentence": "La phrase entière",
-        "ask": "Demander au professeur",
+        "ask": "Demander au prof",
         "chosen": "Sélection :",
         "parts": "Choisir une partie :",
         "about": "Sur :"
@@ -1108,11 +1188,11 @@
       },
       "menu": {
         "title": "Demander au prof à propos de ceci",
-        "titleWords": "Demander au professeur à propos de ces mots",
+        "titleWords": "Demander au prof à propos de ces mots",
         "meaning": "Ça veut dire quoi ?",
         "reading": "Comment ça se lit en français ?",
         "use": "Pourquoi on l'utilise ici ?",
-        "darija": "Qu'est-ce que ça veut dire en darija ?",
+        "darija": "Qu'est-ce que ça veut dire en derja ?",
         "task": "Qu'est-ce qu'on me demande de faire ?",
         "rephrase": "Je n'ai pas compris, explique autrement",
         "example": "Donne-moi un exemple",
@@ -1150,42 +1230,31 @@
   "home": {
     "hello": "Bonjour",
     "welcome": "Bienvenue",
-    "resumeLabel": "Reprends où tu t'es arrêté",
-    "startLabel": "On te propose de commencer par",
+    "resumeLabel": "Reprends là où tu en étais",
+    "startLabel": "Pour commencer",
     "warmupNote": "Avant l'exercice, quelques petites questions pour savoir par où commencer avec toi.",
-    "resume": "Reprendre",
+    "resume": "Continuer",
     "start": "Commencer",
     "allDoneTitle": "Tu as fini tous les exercices",
     "allDoneText": "De nouveaux exercices arrivent bientôt. Tu peux refaire celui que tu veux.",
     "seeAll": "Voir les exercices",
     "soonNote": "On y travaille. Ils apparaîtront ici dès qu'ils seront prêts.",
     "seeBac": "Voir les exercices du bac",
-    "paper": "La feuille",
+    "paper": "Voir l'énoncé",
     "examLine": "{{session}} · {{section}} · Exercice {{n}}",
     "examQuestion": "Question {{q}}",
     "session": {
       "principale": "Principale {{year}}",
       "controle": "Contrôle {{year}}"
     },
-    "sessionLong": {
-      "principale": "Session principale",
-      "controle": "Session de contrôle"
-    },
-    "sessionCaps": "BAC · {{year}}",
     "section": {
       "mathematiques": "Maths",
       "sciences-experimentales": "Sc. exp."
     },
     "count": "{{done}} / {{total}}",
     "percent": "{{p}}%",
-    "progressA11y": "{{done}} sur {{total}} terminées",
-    "stats": {
-      "questions": "Questions terminées",
-      "exercises": "Exercices commencés",
-      "days": "Jours cette semaine"
-    },
+    "progressA11y": "{{done}} sur {{total}} questions terminées",
     "domainsTitle": "Chapitres",
-    "sessionsTitle": "Sujets du bac",
     "soon": "Bientôt",
     "exerciseOne": "1 exercice",
     "exercisesMany": "{{count}} exercices",
@@ -1220,15 +1289,15 @@
     "soon": "Bientôt",
     "questionsA11y": "{{n}} questions",
     "emptyTitle": "Les exercices de ta classe arrivent",
-    "emptyBody": "Tout le programme est ici ; chaque chapitre s'ouvre quand ses exercices sont prêts.",
+    "emptyBody": "Tout le programme est ici. Chaque chapitre s'ouvre quand ses exercices sont prêts.",
     "exercises": "Exercices",
     "partial": "Seulement les questions de ce chapitre",
     "soonBody": "Les exercices de ce chapitre ne sont pas encore prêts.",
     "start": "Commencer",
-    "resumeFrom": "Continuer à",
+    "resumeFrom": "Continuer à la question",
     "again": "Refaire",
     "classTitle": "Tu es en quelle classe ?",
-    "classLead": "Pour te montrer exactement les chapitres de ton programme.",
+    "classLead": "Pour te montrer les chapitres de ton programme.",
     "classSection": "Et ta section ?",
     "classNext": "Continuer",
     "domain": {
@@ -1261,9 +1330,9 @@
     "progress": "{{done}}/{{total}}"
   },
   "onboarding": {
-    "brandA": "TTe",
+    "brandA": "Math",
     "brandB": "Clair",
-    "tutorName": "TTeClair",
+    "tutorName": "MathClair",
     "tagline": "Les maths, pas à pas, expliquées en derja.",
     "classLead": "Pour te montrer des exemples de ton programme, exactement.",
     "pickFirst": "Choisis ta classe et ta section pour continuer.",
@@ -1283,5 +1352,198 @@
     "next": "Continuer",
     "start": "Commencer",
     "skip": "Passer"
+  },
+  "errors": {
+    "title": "Mes erreurs",
+    "subtitle": "Tes erreurs, et où tu les as faites",
+    "filters": {
+      "all": "Toutes",
+      "nouvelle": "Nouvelles",
+      "en_cours": "En cours",
+      "reussie": "Réussies"
+    },
+    "filtersA11y": "Filtrer les erreurs",
+    "status": {
+      "nouvelle": "Nouvelle",
+      "en_cours": "En cours",
+      "reussie": "Réussie"
+    },
+    "where": "{{exercise}} · Question {{question}}",
+    "wrote": "Tu as écrit",
+    "fixed": "Correction",
+    "picked": "Tu as choisi",
+    "review": "Revoir",
+    "emptyTitle": "Pas encore d’erreur notée",
+    "emptyText": "Quand l’app reconnaît une erreur dans ton calcul, elle arrive ici, pour la revoir.",
+    "back": "Retour",
+    "reviewTitle": "Revoir l’erreur",
+    "tapPrompt": "Touche ce qui est faux dans ta ligne.",
+    "tapRight": "Oui, ici.",
+    "tapWrong": "Pas ici. Regarde encore ta ligne.",
+    "tapShown": "C’est ici.",
+    "choosePrompt": "Touche la ligne juste.",
+    "chooseRight": "Oui, c’est la bonne ligne.",
+    "chooseWrong": "Non, c’est ta ligne d’avant, avec l’erreur.",
+    "understood": "J’ai compris",
+    "rule": "La règle",
+    "whyNot": "Pourquoi ça ne marche pas",
+    "outOfRange": {
+      "above": "Ton résultat dépasse 1. Une probabilité n’est jamais plus grande que 1.",
+      "below": "Ton résultat est négatif. Une probabilité n’est jamais négative."
+    },
+    "toList": "Retour à Mes erreurs",
+    "end": {
+      "title": "Une erreur à revoir",
+      "added": "Ajoutée à Mes erreurs",
+      "all": "Toutes mes erreurs"
+    }
+  },
+  "account": {
+    "back": "Retour",
+    "months": {
+      "m1": "janvier",
+      "m2": "février",
+      "m3": "mars",
+      "m4": "avril",
+      "m5": "mai",
+      "m6": "juin",
+      "m7": "juillet",
+      "m8": "août",
+      "m9": "septembre",
+      "m10": "octobre",
+      "m11": "novembre",
+      "m12": "décembre"
+    },
+    "date": "{{day}} {{month}} {{year}}",
+    "welcome": {
+      "openTitle": "3 exercices ouverts pour commencer",
+      "point1": "Les exercices de ta classe et de ta section",
+      "point2": "Pas à pas, ligne par ligne",
+      "point3": "Un code d’activation ouvre tout le reste",
+      "start": "Commencer",
+      "startNote": "Sans compte. Tu choisis ta classe juste après.",
+      "signIn": "J’ai déjà un compte · Se connecter"
+    },
+    "strip": {
+      "open": "{{open}} exercices ouverts sur {{total}}",
+      "openNote": "Un code d’activation ouvre le reste",
+      "full": "Accès complet",
+      "fullUntil": "jusqu’au {{date}}",
+      "haveCode": "J’ai un code"
+    },
+    "lock": {
+      "locked": "Verrouillé",
+      "open": "Ouvert",
+      "a11y": "{{title}}, verrouillé. Un code d’activation l’ouvre."
+    },
+    "code": {
+      "title": "Entre ton code d’activation",
+      "text": "Il ouvre tous les exercices. Tu crées ton compte juste après, pour garder ton accès.",
+      "textSignedIn": "Il ouvre tous les exercices de ton compte.",
+      "locked": "« {{title}} » est verrouillé.",
+      "field": "Code d’activation",
+      "hint": "Majuscules ou minuscules, avec ou sans tiret : c’est pareil.",
+      "badChars": "Un code n’a pas ces caractères : {{chars}}.",
+      "check": "Vérifier le code",
+      "activate": "Activer le code",
+      "checking": "Vérification…",
+      "later": "Plus tard",
+      "refused": {
+        "unknown": "Ce code n’existe pas. Vérifie les lettres.",
+        "used": "Ce code est déjà utilisé.",
+        "expired": "Ce code a expiré.",
+        "too_many": "Trop d’essais. Réessaie dans une heure.",
+        "offline": "Pas de connexion. Réessaie quand tu as internet.",
+        "signed_out": "Connecte-toi d’abord à ton compte."
+      }
+    },
+    "create": {
+      "title": "Crée ton compte",
+      "codeOk": "Ton code est bon.",
+      "codeOkNote": "Il s’active avec ton compte.",
+      "with": "Se connecter avec",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "emailLabel": "Adresse e-mail",
+      "phoneLabel": "Numéro de téléphone",
+      "phonePrefix": "+216",
+      "passwordLabel": "Mot de passe",
+      "passwordHint": "8 caractères au moins.",
+      "show": "Afficher",
+      "hide": "Masquer",
+      "parents": "Mes parents sont d’accord pour que j’utilise MathClair.",
+      "submit": "Créer mon compte et activer",
+      "submitting": "Création…",
+      "privacy": "Ton compte s’ouvre sur un seul téléphone à la fois. L’IA ne voit jamais ton numéro ni ton e-mail, seulement tes lignes de maths.",
+      "haveAccount": "J’ai déjà un compte · Se connecter",
+      "errors": {
+        "invalid_email": "Cette adresse e-mail n’est pas complète.",
+        "invalid_phone": "Un numéro tunisien a 8 chiffres.",
+        "weak_password": "Le mot de passe doit avoir 8 caractères au moins.",
+        "parents": "Coche la case : tes parents doivent être d’accord.",
+        "exists": "Un compte existe déjà avec cet identifiant. Connecte-toi.",
+        "offline": "Pas de connexion. Réessaie quand tu as internet.",
+        "redeem": "Ton compte est créé, mais le code ne s’est pas activé. {{reason}}"
+      }
+    },
+    "done": {
+      "title": "Ton compte est activé",
+      "text": "Tous les exercices sont ouverts jusqu’au {{date}}.",
+      "what": "Ce qui est ouvert",
+      "point1": "Tous les exercices de l’app, et les nouveaux",
+      "point2": "Le professeur, sur chaque exercice",
+      "point3": "Mes erreurs, pour revoir et s’entraîner",
+      "open": "Ouvrir « {{title}} »",
+      "home": "Retour à l’accueil"
+    },
+    "signIn": {
+      "title": "Se connecter",
+      "subtitle": "Retrouve ta classe et ton accès",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "forgot": "Mot de passe oublié",
+      "noAccount": "Un compte se crée avec un code d’activation.",
+      "wrong": "Identifiant ou mot de passe incorrect.",
+      "offline": "Pas de connexion. Réessaie quand tu as internet.",
+      "otherTitle": "Ton compte est ouvert sur un autre téléphone",
+      "otherText": "Il s’ouvre sur un seul téléphone à la fois. Si tu continues ici, il se ferme sur l’autre.",
+      "otherContinue": "Continuer ici",
+      "otherCancel": "Annuler"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "emailText": "Entre ton adresse e-mail : tu reçois un lien pour choisir un nouveau mot de passe.",
+      "send": "Envoyer le lien",
+      "sent": "Si un compte existe avec cette adresse, un e-mail arrive dans quelques minutes.",
+      "phoneText": "Pour un compte avec un numéro de téléphone, écris à l’équipe MathClair : elle te donne un nouveau mot de passe."
+    },
+    "profile": {
+      "title": "Profil",
+      "guestTitle": "Sans compte",
+      "guestOpen": "{{open}} exercices ouverts sur {{total}}",
+      "guestText": "Ta progression est enregistrée sur ce téléphone. Avec un code d’activation, tu crées ton compte et tout s’ouvre.",
+      "haveCode": "J’ai un code",
+      "signIn": "J’ai déjà un compte · Se connecter",
+      "account": "Mon compte",
+      "myAccess": "Mon accès",
+      "full": "Accès complet",
+      "until": "jusqu’au {{date}}",
+      "afterEnd": "Après cette date, les 3 exercices de départ restent ouverts. Ta progression reste.",
+      "openPlan": "Accès de départ",
+      "class": "Ma classe",
+      "change": "Changer",
+      "device": "Ce téléphone",
+      "deviceText": "Ton compte est ouvert sur ce téléphone, et sur lui seul. Ta progression est enregistrée ici.",
+      "shortcuts": "Raccourcis",
+      "errors": "Mes erreurs",
+      "signOut": "Se déconnecter",
+      "delete": "Supprimer mon compte",
+      "deleteTitle": "Supprimer ton compte",
+      "deleteText": "Ton compte et ton accès sont supprimés. Un code déjà utilisé ne revient pas. Ta progression reste sur ce téléphone.",
+      "deleteConfirm": "Supprimer",
+      "deleteCancel": "Annuler",
+      "signedOutElsewhere": "Ton compte a été ouvert sur un autre téléphone. Tu es déconnecté ici.",
+      "button": "Profil"
+    }
   }
 }

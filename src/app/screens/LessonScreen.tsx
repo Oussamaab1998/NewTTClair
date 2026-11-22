@@ -21,16 +21,20 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { toPlainText } from '../../lesson/rich/runs';
 import type { LoadedExercise } from '../../content/loader';
 import {
   allParts,
   CATALOG,
+  exerciseName,
   findPart,
   partLabel,
+  resumeTarget,
   type Opened,
 } from '../exercises';
+import { useAccount } from '../../account/AccountProvider';
+import { AccountFlow, type AccountRoute } from './account/AccountFlow';
 import { ChaptersFlow } from './chapters/ChaptersFlow';
+import { ClassPicker } from './chapters/ClassPicker';
 import { loadStudentClass, saveStudentClass } from './chapters/studentClass';
 import { OnboardingScreen } from './onboarding/OnboardingScreen';
 import { isOnboarded, markOnboarded } from './onboarding/onboardingState';
@@ -124,6 +128,8 @@ import {
 } from '../devFlags';
 import type { EventLog, LogClock } from '../../telemetry/log';
 import { theme } from '../../theme';
+import { seedErrors } from '../../mistakes/seed';
+import { MistakesFlow } from './mistakes/MistakesFlow';
 
 /** Debug builds only; `__DEV__` is false in release, so Metro drops the require. */
 const devOnly: typeof DevOnly | null = __DEV__
@@ -172,6 +178,17 @@ interface LessonScreenProps {
    * (tests, the default): the exercise list is the first screen.
    */
   home?: boolean;
+  /**
+   * Whether the home itself shows (not the onboarding, a list, an account
+   * page, the paper or a lesson): the bottom tabs show only then (MainTabs).
+   */
+  onAtHome?: (atHome: boolean) => void;
+}
+
+/** An account screen shown as the page (D95), and the locked exercise that opened it. */
+interface AccountPage {
+  route: AccountRoute;
+  exerciseId?: string | null;
 }
 
 /** The home (when on), the exercise picker, then a part played from JSON. */
@@ -179,9 +196,38 @@ export function LessonScreen({
   initialPart = launchPart(),
   ...props
 }: LessonScreenProps) {
-  const [opened, setOpened] = useState<Opened | null>(() =>
+  // The account's lock (on in App's debug builds; without its provider
+  // everything is open). Every way into an exercise goes through `open`.
+  const account = useAccount();
+  const [atLaunch] = useState<Opened | null>(() =>
     initialPart === undefined ? null : findPart(initialPart),
   );
+  const launchLocked =
+    atLaunch !== null && !account.isOpen(atLaunch.exerciseId);
+  const [opened, setOpened] = useState<Opened | null>(() =>
+    launchLocked ? null : atLaunch,
+  );
+  // An account screen as the page: a locked exercise's code screen, the
+  // home's profile or «J'ai un code», the onboarding's «Se connecter»
+  // (`-devAccountScreen` in debug builds).
+  const [accountPage, setAccountPage] = useState<AccountPage | null>(() => {
+    if (launchLocked && atLaunch) {
+      return { route: 'code', exerciseId: atLaunch.exerciseId };
+    }
+    const route = devOnly?.devAccountScreenAtLaunch();
+    return route ? { route } : null;
+  });
+  // The class picker opened from the profile's «Changer».
+  const [classPage, setClassPage] = useState(false);
+  /** The guard: a closed exercise opens the code screen instead. */
+  const open = (o: Opened): boolean => {
+    if (!account.isOpen(o.exerciseId)) {
+      setAccountPage({ route: 'code', exerciseId: o.exerciseId });
+      return false;
+    }
+    setOpened(o);
+    return true;
+  };
   const eventStore = props.eventStore ?? appEventStore();
   const doneRecord = props.doneRecord ?? appDoneRecord();
   // `-devReset <exerciseId>` (debug builds): the real reset, once, before the
@@ -198,6 +244,10 @@ export function LessonScreen({
         entry.loaded.exercise.id,
         entry.loaded.exercise.parts.map(q => q.id),
       );
+    }
+    // `-devErrors seed|open` (debug builds): «Mes erreurs» with 11 seeded errors.
+    if (devOnly?.devErrorsAtLaunch()) {
+      seedErrors(appStore(), Date.now());
     }
     // `-devMarkDone exerciseId/questionId` (debug builds): mark it done once.
     const mark = devOnly?.devMarkDoneAtLaunch();
@@ -227,15 +277,81 @@ export function LessonScreen({
   // The home's card that opened the exercise list (null: the home itself).
   const [list, setList] = useState<HomeList | null>(null);
   const listPicker = useHomeListPicker();
+  // «Mes erreurs» as a page (`-devErrors open`; the home card comes with stage 5).
+  const [errorsPage, setErrorsPage] = useState(
+    () => devOnly?.devErrorsAtLaunch() === 'open',
+  );
   // The chapter open in the chapter picker (a lesson started there comes back to it).
   const [chapter, setChapter] = useState<string | null>(null);
   // The onboarding, once per install, before the home (`-devOnboarding on|off`).
   const [onboarded, setOnboarded] = useState(() => {
     const dev = devOnly?.devOnboardingAtLaunch();
-    return !props.home || dev === 'off' || (dev !== 'on' && isOnboarded(appStore()));
+    return (
+      !props.home || dev === 'off' || (dev !== 'on' && isOnboarded(appStore()))
+    );
   });
   const result = CATALOG.find(e => e.id === opened?.exerciseId)?.result;
   const paperEntry = CATALOG.find(e => e.id === paperFor)?.result;
+  // The bottom tabs (MainTabs) show on the home itself only.
+  const inLesson = !!opened && !!result?.ok;
+  const atHome =
+    !!props.home &&
+    onboarded &&
+    !inLesson &&
+    list === null &&
+    !errorsPage &&
+    !classPage &&
+    !accountPage &&
+    !paperEntry?.ok;
+  const { onAtHome } = props;
+  useEffect(() => {
+    onAtHome?.(atHome);
+  }, [atHome, onAtHome]);
+  if (errorsPage && !opened) {
+    return <MistakesFlow onClose={() => setErrorsPage(false)} />;
+  }
+  if (classPage && !opened) {
+    const kv = appStore();
+    return (
+      <ClassPicker
+        initial={loadStudentClass(kv)}
+        onPick={cls => {
+          saveStudentClass(kv, cls);
+          account.classChanged(cls);
+          setClassPage(false);
+        }}
+        onBack={() => setClassPage(false)}
+      />
+    );
+  }
+  if (accountPage && !opened) {
+    return (
+      <AccountFlow
+        initial={accountPage.route}
+        exerciseId={accountPage.exerciseId ?? null}
+        onClose={() => setAccountPage(null)}
+        onOpenExercise={exerciseId => {
+          // As a picker card: its first part not done (or its first part).
+          const entry = CATALOG.find(e => e.id === exerciseId)?.result;
+          setAccountPage(null);
+          if (entry?.ok) {
+            const done = doneParts(eventStore.load(), doneRecord);
+            open({
+              exerciseId,
+              partId: resumeTarget(entry.loaded.exercise, done).partId,
+            });
+          }
+        }}
+        onErrors={() => setErrorsPage(true)}
+        onChangeClass={() => setClassPage(true)}
+        onSignedIn={() => {
+          // His class came back with the account: the onboarding is done.
+          markOnboarded(appStore(), Date.now());
+          setOnboarded(true);
+        }}
+      />
+    );
+  }
   if ((!opened || !result?.ok) && paperEntry?.ok) {
     return (
       <ExamPaperScreen
@@ -244,8 +360,10 @@ export function LessonScreen({
         doneRecord={doneRecord}
         onBack={() => setPaperFor(null)}
         onStart={partId => {
-          setPaperFor(null);
-          setOpened({ exerciseId: paperEntry.loaded.exercise.id, partId });
+          // A locked exercise keeps its paper under the code screen.
+          if (open({ exerciseId: paperEntry.loaded.exercise.id, partId })) {
+            setPaperFor(null);
+          }
         }}
         {...(props.clock && { clock: props.clock })}
       />
@@ -259,9 +377,11 @@ export function LessonScreen({
           onDone={cls => {
             const kv = appStore();
             saveStudentClass(kv, cls);
+            account.classChanged(cls);
             markOnboarded(kv, Date.now());
             setOnboarded(true);
           }}
+          onSignIn={() => setAccountPage({ route: 'signin' })}
         />
       );
     }
@@ -269,12 +389,13 @@ export function LessonScreen({
       // Mounted again after each lesson: what it shows is read fresh then.
       return (
         <HomeScreen
-          onOpen={setOpened}
+          onOpen={open}
           onPaper={setPaperFor}
           onList={setList}
+          onProfile={() => setAccountPage({ route: 'profile' })}
+          onCode={() => setAccountPage({ route: 'code' })}
           eventStore={eventStore}
           doneRecord={doneRecord}
-          {...(props.clock && { now: () => props.clock!.now() })}
         />
       );
     }
@@ -283,7 +404,7 @@ export function LessonScreen({
       return (
         <ChaptersFlow
           domain={list.domain}
-          onOpen={setOpened}
+          onOpen={open}
           onBack={() => {
             setList(null);
             setChapter(null);
@@ -298,7 +419,7 @@ export function LessonScreen({
     // Mounted again after each lesson: done parts are read fresh then.
     return (
       <ExercisePicker
-        onOpen={setOpened}
+        onOpen={open}
         onPaper={setPaperFor}
         eventStore={eventStore}
         doneRecord={doneRecord}
@@ -993,8 +1114,8 @@ function Lesson({
             onLongPress={() => setDevTools(!devToolsEnabled())}
             testID="lesson-title"
           >
-            <Text style={styles.title}>
-              {toPlainText(loaded.exercise.title.ar)}
+            <Text style={styles.title} accessibilityLanguage="fr">
+              {exerciseName(loaded.exercise.title.fr)}
             </Text>
           </Pressable>
           <View style={styles.subtitleRow}>
@@ -1495,7 +1616,7 @@ const styles = StyleSheet.create({
   title: {
     ...theme.font.header,
     textAlign: 'right',
-    writingDirection: 'rtl',
+    writingDirection: 'ltr',
     color: theme.color.ink,
   },
   events: {
