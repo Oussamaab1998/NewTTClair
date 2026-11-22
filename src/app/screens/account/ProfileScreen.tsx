@@ -2,17 +2,19 @@
  * «Profil» (mockups 6g guest, 6h account). A guest: his open exercises,
  * «J'ai un code», «Se connecter». An account: who is signed in (partly
  * hidden), his access and its date, this phone, «Se déconnecter» and
- * «Supprimer mon compte» (asked first). Both: his class with «Changer», and
- * «Mes erreurs».
+ * «Supprimer mon compte» (asked first). Both: his class with «Changer»,
+ * «Mes erreurs», and «Mode nuit» (owner, 2026-11-22: he changes it whenever he
+ * wants; the app restarts to load the colours, src/app/nightMode.ts).
  */
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { useAccount } from '../../../account/AccountProvider';
 import { CURRICULUM } from '../../../content/curriculum';
 import type { KeyValueStore } from '../../../storage/kv';
 import { theme } from '../../../theme';
+import { restartForColours, saveNightChoice } from '../../nightMode';
 import { loadStudentClass } from '../chapters/studentClass';
 import {
   AccountScreen,
@@ -52,6 +54,15 @@ export function ProfileScreen({
   const account = useAccount();
   const session = account.state.session;
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // «Mode nuit»: the set in use now; after a change, his new choice (and a
+  // note when the app cannot restart by itself).
+  const [nightOn, setNightOn] = useState(theme.isNight);
+  const [nightLater, setNightLater] = useState(false);
+  const switchNight = (on: boolean) => {
+    setNightOn(on);
+    saveNightChoice(store, on);
+    setNightLater(!restartForColours());
+  };
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -227,6 +238,31 @@ export function ProfileScreen({
             <Text style={shared.muted}>{ROW_MARK}</Text>
           </Pressable>
         </>
+      )}
+      <Text style={shared.section}>{t('account.profile.display')}</Text>
+      <View
+        style={[shared.card, shared.rowSpread]}
+        testID="account-profile-night"
+      >
+        <View style={shared.grow}>
+          <Text style={shared.title}>{t('account.profile.night')}</Text>
+          <Text style={shared.muted}>{t('account.profile.nightText')}</Text>
+        </View>
+        <Switch
+          value={nightOn}
+          onValueChange={switchNight}
+          trackColor={{
+            false: theme.color.borderControl,
+            true: theme.color.penFill,
+          }}
+          accessibilityLabel={t('account.profile.night')}
+          testID="account-profile-night-switch"
+        />
+      </View>
+      {nightLater && (
+        <Text style={shared.muted} testID="account-profile-night-later">
+          {t('account.profile.nightLater')}
+        </Text>
       )}
       {failed && (
         <AlertLine

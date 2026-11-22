@@ -410,6 +410,27 @@ describe('the profile', () => {
     expect(screen.getByTestId('account-profile')).toBeTruthy();
   });
 
+  it('«Mode nuit»: his choice is kept; without the restart module, it applies at the next launch', async () => {
+    await open('profile');
+    expect(screen.getByTestId('account-profile-night-switch')).toHaveProp(
+      'value',
+      false,
+    );
+    await fireEvent(
+      screen.getByTestId('account-profile-night-switch'),
+      'valueChange',
+      true,
+    );
+    expect(appStore().getString('theme.night.v1')).toBe('on');
+    expect(screen.getByTestId('account-profile-night-later')).toBeTruthy();
+    await fireEvent(
+      screen.getByTestId('account-profile-night-switch'),
+      'valueChange',
+      false,
+    );
+    expect(appStore().getString('theme.night.v1')).toBe('off');
+  });
+
   it('after signing in: who he is and «Ce téléphone»; deleting asks first', async () => {
     const service = fakeAccountService(memoryStore());
     const store = memoryStore();

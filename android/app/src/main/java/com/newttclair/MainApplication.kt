@@ -6,6 +6,7 @@ import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
+import com.newttclair.apprestart.AppRestartPackage
 import com.newttclair.speech.SpeechLinePackage
 
 class MainApplication : Application(), ReactApplication {
@@ -17,6 +18,7 @@ class MainApplication : Application(), ReactApplication {
         PackageList(this).packages.apply {
           // «Dis ta ligne»: the app's own speech module (docs/VOICE_PLAN.md).
           add(SpeechLinePackage())
+          add(AppRestartPackage())
         },
     )
   }
