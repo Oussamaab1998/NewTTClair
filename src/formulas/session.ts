@@ -6,7 +6,7 @@
  * - a tap or a judged line turned into a recorded answer;
  * - when a rule comes back, in words.
  */
-import type { Year } from '../content/curriculum';
+import { YEARS, type Track, type Year } from '../content/curriculum';
 import { rng } from '../engine/expression/equivalence';
 import type { Node } from '../engine/expression';
 import { kindsFor, type DrillItem, type DrillKind } from './drills/drills';
@@ -15,12 +15,12 @@ import {
   addDays,
   dayStart,
   ruleState,
-  type FormulaAnswer,
+  type DrillAnswer,
   type FormulaLog,
   type FormulaState,
 } from './log';
 import type { FormulaRule } from './schema';
-import { tracksFor, type VisibleRule } from './visible';
+import { nearestTrack, tracksFor, type VisibleRule } from './visible';
 import type { SectionId } from '../content/curriculum';
 
 export interface PlannedItem {
@@ -48,7 +48,7 @@ function hasCall(node: Node): boolean {
  * powers, fractions): not for a rule whose f′ has a root or a ln.
  */
 export function typable(rule: FormulaRule): boolean {
-  return !hasCall(parseLaw(rule.law.d));
+  return rule.kind === 'derivative' && !hasCall(parseLaw(rule.law.d));
 }
 
 export function kindsOnScreen(
@@ -120,30 +120,47 @@ export function themePlan(
 
 export interface RulePlace {
   year: Year;
+  chapterId: string;
   chapter: string;
   reminder: boolean;
   /** The chapter's place in its track (textbook order). */
   order: number;
+  /** Across years: the year first, then the chapter (earlier years first). */
+  rank: number;
 }
 
-/** Where a rule sits for this student: his track's chapter, or the year before's. */
+const placeIn = (rule: FormulaRule, track: Track | null, reminder: boolean): RulePlace | null => {
+  const order = track?.chapters.findIndex(c => rule.chapters.includes(c.id)) ?? -1;
+  const chapter = track?.chapters[order];
+  return track && chapter
+    ? {
+        year: track.year,
+        chapterId: chapter.id,
+        chapter: chapter.title.fr,
+        reminder,
+        order,
+        rank: YEARS.indexOf(track.year) * 1000 + order,
+      }
+    : null;
+};
+
+/**
+ * Where a rule sits for this student: his track's chapter, or the year
+ * before's; in the merged view (visible.ts), a rule of another year sits in
+ * its nearest track's chapter.
+ */
 export function placeOf(
   rule: FormulaRule,
   year: Year,
   section: SectionId | null,
 ): RulePlace | null {
   const { own, before } = tracksFor(year, section);
-  for (const [track, reminder] of [
-    [own, false],
-    [before, true],
-  ] as const) {
-    const order = track?.chapters.findIndex(c => rule.chapters.includes(c.id)) ?? -1;
-    const chapter = track?.chapters[order];
-    if (track && chapter) {
-      return { year: track.year, chapter: chapter.title.fr, reminder, order };
-    }
-  }
-  return null;
+  const other = nearestTrack(rule, section);
+  return (
+    placeIn(rule, own, false) ??
+    placeIn(rule, before, true) ??
+    (other ? placeIn(rule, other, YEARS.indexOf(other.year) < YEARS.indexOf(year)) : null)
+  );
 }
 
 export type ListFilter = 'all' | FormulaState['status'];
@@ -160,7 +177,7 @@ export interface ListGroup {
   rows: ListRow[];
 }
 
-/** The rules in groups of one chapter, his own year first, in the theme's order. */
+/** The rules in groups of one chapter: his year and later years first (earlier first), then the reminders. */
 export function listGroups(
   visible: readonly VisibleRule[],
   log: FormulaLog,
@@ -187,7 +204,7 @@ export function listGroups(
   return [...groups.values()].sort(
     (a, b) =>
       Number(a.place.reminder) - Number(b.place.reminder) ||
-      a.place.order - b.place.order,
+      a.place.rank - b.place.rank,
   );
 }
 
@@ -202,7 +219,7 @@ export type TapChoice =
 export function tapVerdict(
   item: DrillItem,
   choice: TapChoice,
-): Pick<FormulaAnswer, 'verdict' | 'trapId'> {
+): Pick<DrillAnswer, 'verdict' | 'trapId'> {
   if (item.kind === 'complete' && choice.kind === 'complete') {
     return { verdict: item.tiles[choice.tile]?.right ? 'right' : 'wrong' };
   }

@@ -5,9 +5,9 @@ import {
   ruleLatex,
   trapLatex,
 } from './display';
-import { ruleById } from './themes';
+import { derivativeById } from './themes';
 
-const quotient = ruleById('deriv.quotient')!;
+const quotient = derivativeById('deriv.quotient');
 
 describe('the LaTeX is drawn from the checked expressions', () => {
   it('draws U as u′ and V as v′', () => {

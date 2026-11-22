@@ -49,7 +49,51 @@ The owner liked the tap-through mockups on 2026-11-19 (10 screens, also on the p
   - Fixed from that pass: (ln u)′ was drawn (ln(u))′; the «Calcule» verdict was below the keypad.
   - Seen once: «Suivant» needed a second tap twice on the simulator, probably a tap during a re-render; not reproduced.
   - The worksheet's own «نثبّت» button stays in Arabic (shared component).
-- Next: stage 5, the ways in. These edit `LessonScreen.tsx`, the home and the chapter screen, and join the events to `src/telemetry/events.ts` and `docs/DATA.md`. Other work currently has uncommitted changes in those files: the «Mes erreurs» work, and an accounts session that is editing App.tsx, the home and onboarding right now.
+- **Navigation: bottom tabs (owner, 2026-11-19, option A of the navigation mockup; not committed).**
+  - `src/app/screens/tabs/MainTabs.tsx` has three tabs, «Accueil», «Formules» and «Mes erreurs», with «Accueil» at the reading start (right). Icons are in `tabs/icons.tsx`; the words are in their own i18n namespace `nav`.
+  - App.tsx renders `<MainTabs />` where it rendered `<LessonScreen home />`.
+  - When the bar shows:
+    - only on each tab's first screen;
+    - LessonScreen reports its own first screen through a new optional prop `onAtHome` (false during onboarding, a list, an account page, the paper or a lesson);
+    - FormulasFlow reports through `onAtList`, so the bar hides during a drill and the Vérif rapide;
+    - «Mes erreurs» uses `MistakesFlow` as it is, so the bar stays during its «Revoir».
+  - What each tab keeps:
+    - «Accueil» stays mounted while another tab is open;
+    - «Formules» and «Mes erreurs» mount fresh each time;
+    - the «Formules» list has no back button when it is a tab.
+  - Tests: `tabs/MainTabs.test.tsx` (with a stand-in home) and `LessonScreen.tabs.test.tsx`.
+  - Seen on the iPhone 17 Pro sim: the home with the bar, «Formules», «Mes erreurs», and no bar in a lesson.
+  - It can only be committed after the «Mes erreurs» work, because it imports `MistakesFlow`, which is not committed yet. It also touches App.tsx and LessonScreen.tsx, which hold that session's and the accounts session's uncommitted changes.
+- Next: stage 5, the other ways in. These edit `LessonScreen.tsx`, the home and the chapter screen, and join the events to `src/telemetry/events.ts` and `docs/DATA.md`. Other work currently has uncommitted changes in those files: the «Mes erreurs» work, and an accounts session that is editing App.tsx, the home and onboarding right now.
+
+## Feed v2: the open feed (owner, 2026-11-19; not built)
+
+The owner wants the «Formules» tab to become a vertical full-screen feed, scrolled like TikTok. It was shown in three chat mockups: the first feed, the open feed with the review rhythm, and the side-rail fix. The build plan is `docs/FORMULAS_FEED_PLAN.md`. His choices so far:
+
+1. **An open feed, not a daily one** ("to not limit us and force us to add more").
+   - The feed holds a large bank of formulas and rules: his year's chapters plus the year before's, from the curriculum map.
+   - Chapter chips at the top: «Tout mon programme», then one chip per chapter, and «Rappel de 3ème».
+   - No "du jour" wording. The home card becomes «Formules · reprendre».
+2. **The rhythm is 5 new formulas, then a review.**
+   - The review is the 5 formulas just seen, shuffled, as quick tests, plus 1 or 2 older formulas that are due.
+   - A review card cannot be swiped past before it is answered.
+   - A formula he misses comes back in the next review.
+   - When the bank is used up, only reviews are left.
+3. **Each card asks for one tap.**
+   - «Je la connais» is proven in the review; his word alone never makes a formula Retenue (decision 3).
+   - «Calcule» stays outside the feed (it needs the keypad), as «S'entraîner : Calcule» after a review.
+4. **Look:** one formula per screen, centered, on a ruled notebook page. Reviews use the pale blue page.
+5. **Help buttons: a side rail («Exemple», «Piège», «TTeClair») on the reading end (left)** (owner chose option A over a row under the formula).
+   - The rail's column is kept free on every card, so a formula never goes under a button.
+   - Long formulas shrink to fit, down to a minimum size.
+   - Below that size, a formula breaks at "=" onto two lines, then scrolls sideways as the last resort.
+   - Check this on the narrowest screens (360 dp Android, iPhone SE) before release.
+6. **The bank needs a wider rule format.**
+   - Today a rule is only "the derivative of of is d".
+   - The bank also needs identities (ln(ab) = ln a + ln b, cos²x + sin²x = 1, P(Ā) = 1 − P(A), uₙ = u₀ + nr) that the engine checks on numbers.
+   - It also needs theorems and conditions, which a teacher must review.
+   - Rough size: 1ère about 60, 2ème about 80, 3ème about 100 to 120, Bac about 120 to 160 per section; shared across sections.
+   - First a list (names only, per year and chapter) for the owner or a teacher to check, then full entries chapter by chapter.
 
 ## Decisions (defaults; the owner can change any)
 
@@ -71,6 +115,11 @@ The owner liked the tap-through mockups on 2026-11-19 (10 screens, also on the p
    - They are reminders, not new lessons. They go straight into the Vérif rapide, with no training first. A miss opens the rule card and the drills, and the rule follows the normal schedule from there.
    - For Dérivées, this means a 3ème student sees 3ème rules only (2ème has no derivatives, checked in the curriculum map). A Bac student sees the Bac rules and the 3ème rules. The rule matters more for later themes: for Suites, a 3ème student also gets the 2ème rules on arithmetic and geometric sequences.
    - The year comes from `student.class.v1`. The section decides the chapters, through the curriculum map.
+   - **For now, merged (owner, 2026-11-19: "show the formulas to all the year sections together, we will make them merged for now").** Every student, whatever the year and section, sees every formula (`MERGED = true` in `src/formulas/visible.ts`; this decision's rule is kept behind `MERGED = false`).
+     - A formula of a year before his is still a reminder («Rappel de 3ème», due at once). His year's and later years' formulas wait until he meets them, so a 1ère student gets nothing due on day one.
+     - A formula of another year sits in its own year's chapter, in his section's track when it has one: a 3ème student sees «Bac · Fonction logarithme népérien», a 1ère student «3ème · Fonction dérivée».
+     - The feed gives earlier years first: a 3ème student gets his 9 derivative rules, then the 3 Bac ones. A Bac student's feed is unchanged.
+     - The chapter chips cover every chapter with a formula, with the year when it is not his.
 
 ## Stage 1: the rules (content and checks)
 

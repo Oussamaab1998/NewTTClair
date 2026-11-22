@@ -1,8 +1,8 @@
 import { CHECK_MAX, dueRules, formulaDigest, pickCheck } from './check';
 import { FormulaCheckFields, FormulaDrillFields, FormulaViewFields } from './events';
-import { emptyFormulas, noteAnswer, type FormulaAnswer } from './log';
+import { emptyFormulas, noteAnswer, type DrillAnswer } from './log';
 import { THEMES } from './themes';
-import { tracksFor, visibleRules } from './visible';
+import { MERGED, tracksFor, visibleRules } from './visible';
 
 const day = (n: number, hour = 10) => new Date(2026, 10, n, hour).getTime();
 const ids = (xs: readonly { rule: { id: string } }[]) => xs.map(x => x.rule.id);
@@ -40,22 +40,43 @@ describe('which rules a student sees (decision 8)', () => {
     expect(ids(v.filter(x => x.reminder)).sort()).toEqual([...THIRD].sort());
   });
 
-  it('3ème: its own rules only (2ème has no derivatives)', () => {
-    const v = visibleRules(THEMES, '3s', 'sciences-experimentales');
+  it('decision 8 (merged off): 3ème sees its own rules only (2ème has no derivatives)', () => {
+    const v = visibleRules(THEMES, '3s', 'sciences-experimentales', false);
     expect(ids(v).sort()).toEqual([...THIRD].sort());
     expect(v.every(x => !x.reminder)).toBe(true);
   });
 
-  it('1ère and 2ème: no derivative rules', () => {
-    expect(visibleRules(THEMES, '1s', null)).toEqual([]);
-    expect(visibleRules(THEMES, '2s', 'sciences')).toEqual([]);
+  it('decision 8 (merged off): 1ère and 2ème see no derivative rules', () => {
+    expect(visibleRules(THEMES, '1s', null, false)).toEqual([]);
+    expect(visibleRules(THEMES, '2s', 'sciences', false)).toEqual([]);
+  });
+});
+
+describe('merged, for now (owner, 2026-11-19)', () => {
+  it('is on in the app', () => {
+    expect(MERGED).toBe(true);
+  });
+
+  it.each([
+    ['1s', null],
+    ['2s', 'sciences'],
+    ['3s', 'sciences-techniques'],
+    ['4s', 'sciences-informatique'],
+  ] as const)('%s %s: all 12 rules; only earlier years are reminders', (year, section) => {
+    const v = visibleRules(THEMES, year, section);
+    expect(ids(v).sort()).toEqual([...THIRD, ...BAC].sort());
+    expect(ids(v.filter(x => x.reminder)).sort()).toEqual(year === '4s' ? [...THIRD].sort() : []);
+  });
+
+  it('nothing is due at once for a student before the Bac (no year before has rules)', () => {
+    expect(dueRules(emptyFormulas(), visibleRules(THEMES, '1s', null), day(1))).toEqual([]);
   });
 });
 
 describe('the Vérif rapide', () => {
   const bac = visibleRules(THEMES, '4s', 'mathematiques');
   const pool = bac.map(v => v.rule);
-  const answer = (at: number, mode: FormulaAnswer['mode'], verdict: FormulaAnswer['verdict'] = 'right'): FormulaAnswer => ({
+  const answer = (at: number, mode: DrillAnswer['mode'], verdict: DrillAnswer['verdict'] = 'right'): DrillAnswer => ({
     at,
     mode,
     kind: 'complete',

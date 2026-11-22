@@ -8,7 +8,7 @@
 import { evaluateReal, parseExpression } from '../../engine/expression';
 import { lawLatex, ofLatex } from '../display';
 import { parseInX, parseLaw } from '../law';
-import { FORMULA_VARIABLES, type FormulaRule } from '../schema';
+import { FORMULA_VARIABLES, type DerivativeRule } from '../schema';
 import type { Part } from './parts';
 
 /** Simple functions with their exact derivatives, simplest first. */
@@ -28,7 +28,8 @@ const KS = [2, 3] as const;
 export interface Counterexample {
   /** The parts, drawn: ["u=x", "v=x"] (only those the law uses). */
   parts: string[];
-  x: number;
+  /** The x of a derivative's counter-example (null for an identity: its letters are the parts). */
+  x: number | null;
   /** The rule's value at x: "\left(\frac{u}{v}\right)'=0". */
   truth: string;
   /** The trap's value at x: "\frac{u'}{v'}=1". */
@@ -63,7 +64,7 @@ const lettersOf = (src: string): Set<string> => {
 
 /** The first simple case where the trap and the rule part, or null. */
 export function counterexample(
-  rule: FormulaRule,
+  rule: DerivativeRule,
   trapId: string,
 ): Counterexample | null {
   const trap = rule.traps.find(t => t.id === trapId);

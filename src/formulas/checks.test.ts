@@ -9,8 +9,8 @@ import {
   wordIssues,
   yearOfRule,
 } from './checks';
-import type { FormulaRule } from './schema';
-import { ruleById, THEMES } from './themes';
+import type { DerivativeRule } from './schema';
+import { derivativeById, ruleById, THEMES } from './themes';
 
 const ALL = THEMES.flatMap(t => t.rules.map(r => [r.id, r] as const));
 
@@ -45,8 +45,8 @@ describe('every rule of every theme passes every check', () => {
 });
 
 /** The quotient rule with one thing changed, to see each check catch it. */
-function broken(change: (r: FormulaRule) => void): FormulaRule {
-  const r = JSON.parse(JSON.stringify(ruleById('deriv.quotient'))) as FormulaRule;
+function broken(change: (r: DerivativeRule) => void): DerivativeRule {
+  const r = JSON.parse(JSON.stringify(derivativeById('deriv.quotient'))) as DerivativeRule;
   change(r);
   return r;
 }
@@ -98,13 +98,15 @@ describe('the checks catch planted mistakes', () => {
     );
   });
 
-  it('an unknown chapter, and chapters of two years', () => {
+  it('an unknown chapter, two chapters of one track; two years are fine', () => {
     expect(chapterIssues(broken(r => r.chapters.push('3s-m.nope')))).toEqual([
       'deriv.quotient chapter 3s-m.nope: not in the curriculum map',
     ]);
     expect(
-      chapterIssues(broken(r => r.chapters.push('4s-m.derivabilite'))),
-    ).toEqual(['deriv.quotient chapters: more than one school year (3s, 4s)']);
+      chapterIssues(broken(r => r.chapters.push('3s-m.nombre-derive'))),
+    ).toEqual(['deriv.quotient chapters: two chapters of 3s-m']);
+    // Sections that first meet a rule in different years: one rule, both years.
+    expect(chapterIssues(broken(r => r.chapters.push('4s-m.derivabilite')))).toEqual([]);
   });
 
   it('Arabic, a question, and full stops in the wrong place', () => {

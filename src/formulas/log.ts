@@ -28,14 +28,33 @@ export const ANSWERS_MAX = 30;
 
 export const ANSWER_VERDICTS = ['right', 'trap', 'wrong', 'dont_know'] as const;
 export type AnswerVerdict = (typeof ANSWER_VERDICTS)[number];
+export const CARD_VERDICTS = ['seen', 'knows'] as const;
+export type CardVerdict = (typeof CARD_VERDICTS)[number];
 
-const AnswerSchema = z.object({
+/** A drill or a check (Vérif rapide, the feed's review): a judged answer. */
+const DrillAnswerSchema = z.object({
   at: z.number(),
   mode: z.enum(['drill', 'check']),
   kind: z.enum(['complete', 'true_false', 'calc', 'recognise']),
   verdict: z.enum(ANSWER_VERDICTS),
   trapId: z.string().optional(),
 });
+export type DrillAnswer = z.infer<typeof DrillAnswerSchema>;
+
+/**
+ * A new card of the feed (docs/FORMULAS_FEED_PLAN.md, F4): «Je l’apprends»
+ * (`seen`) or «Je la connais» (`knows`). Not judged: it makes the rule En
+ * cours, due the next day, and never Retenue (only checks do).
+ */
+const CardAnswerSchema = z.object({
+  at: z.number(),
+  mode: z.literal('card'),
+  kind: z.literal('card'),
+  verdict: z.enum(CARD_VERDICTS),
+});
+export type CardAnswer = z.infer<typeof CardAnswerSchema>;
+
+const AnswerSchema = z.union([DrillAnswerSchema, CardAnswerSchema]);
 export type FormulaAnswer = z.infer<typeof AnswerSchema>;
 
 const EntrySchema = z.object({

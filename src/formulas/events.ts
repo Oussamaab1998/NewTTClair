@@ -11,15 +11,16 @@
  */
 import { z } from 'zod';
 
-import { ANSWER_VERDICTS } from './log';
+import { REVIEW_MAX } from './feed';
+import { ANSWER_VERDICTS, CARD_VERDICTS } from './log';
 
 const Id = z.string().min(1);
 const Kind = z.enum(['complete', 'true_false', 'calc', 'recognise']);
 
-/** He opened the list, the hide mode, or a rule card. */
+/** He opened the list, the hide mode, a rule card, or the feed. */
 export const FormulaViewFields = z.strictObject({
   t: z.literal('formula_view'),
-  what: z.enum(['list', 'hide_mode', 'card']),
+  what: z.enum(['list', 'hide_mode', 'card', 'feed']),
   ruleId: Id.optional(),
 });
 
@@ -32,11 +33,18 @@ export const FormulaDrillFields = z.strictObject({
   trapId: Id.optional(),
 });
 
-/** The Vérif rapide: its start (how many items), each answer, its end. */
+/** A new card of the feed: «Je l’apprends» (or swiped past) or «Je la connais». */
+export const FormulaCardFields = z.strictObject({
+  t: z.literal('formula_card'),
+  ruleId: Id,
+  verdict: z.enum(CARD_VERDICTS),
+});
+
+/** The Vérif rapide or a review of the feed: its start (how many items), each answer, its end. */
 export const FormulaCheckFields = z.strictObject({
   t: z.literal('formula_check'),
   action: z.enum(['start', 'answer', 'end']),
-  items: z.number().int().min(0).max(5).optional(),
+  items: z.number().int().min(0).max(REVIEW_MAX).optional(),
   ruleId: Id.optional(),
   kind: Kind.exclude(['calc']).optional(),
   verdict: z.enum(['right', 'trap', 'wrong']).optional(),
@@ -46,5 +54,6 @@ export const FormulaCheckFields = z.strictObject({
 export const FORMULA_EVENTS = [
   FormulaViewFields,
   FormulaDrillFields,
+  FormulaCardFields,
   FormulaCheckFields,
 ] as const;

@@ -12,12 +12,12 @@ import {
   THEME_SESSION,
   typable,
 } from './session';
-import { ruleById, THEMES } from './themes';
+import { DERIVATIVES, derivativeById, THEMES } from './themes';
 import { visibleRules } from './visible';
 
 const day = (n: number, hour = 10) => new Date(2026, 10, n, hour).getTime();
-const RULES = THEMES.flatMap(t => t.rules);
-const rule = (id: string) => ruleById(id)!;
+const RULES = DERIVATIVES;
+const rule = (id: string) => derivativeById(id);
 const bac = visibleRules(THEMES, '4s', 'mathematiques');
 
 describe('«Calcule» only where the keypad can write the answer', () => {
@@ -98,7 +98,12 @@ describe('the list', () => {
       chapter: 'Dérivabilité',
       reminder: false,
     });
-    expect(placeOf(rule('deriv.ln_u'), '3s', 'mathematiques')).toBeNull();
+    // Merged view: a Bac rule for a 3ème student sits in its Bac chapter, not as a reminder.
+    expect(placeOf(rule('deriv.ln_u'), '3s', 'mathematiques')).toMatchObject({
+      year: '4s',
+      chapterId: '4s-m.fonction-logarithme',
+      reminder: false,
+    });
   });
 });
 

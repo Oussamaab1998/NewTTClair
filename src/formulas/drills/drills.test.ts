@@ -5,8 +5,8 @@ import {
 } from '../../engine/expression';
 import { parseLatexSubset } from '../../lesson/math/latexSubset';
 import { parseLaw, sameInX, slope, valueIn } from '../law';
-import type { FormulaRule } from '../schema';
-import { ruleById, THEMES } from '../themes';
+import type { DerivativeRule } from '../schema';
+import { DERIVATIVES, derivativeById } from '../themes';
 import { counterexample } from './counterexample';
 import {
   calcItem,
@@ -26,14 +26,14 @@ import { DRILL_EQUIVALENCE, hasSpec, instantiate, tidy } from './parts';
 // whole suite runs in parallel, so the default 5 s limit would fail at random.
 jest.setTimeout(60_000);
 
-const RULES = THEMES.flatMap(t => t.rules);
+const RULES = DERIVATIVES;
 /**
  * Dense points in [−9.7, 9.9], shifted off simple values so none sits on a
  * pole like x = −1/2: functions like ln(3x − 5) live on half the line.
  */
 const DENSE = Array.from({ length: 50 }, (_, i) => -9.6863 + i * 0.4);
 const SEEDS = Array.from({ length: 500 }, (_, i) => i + 1);
-const rule = (id: string): FormulaRule => ruleById(id)!;
+const rule = (id: string): DerivativeRule => derivativeById(id);
 
 const drawable = (latex: string) => {
   expect(() => parseLatexSubset(latex)).not.toThrow();
@@ -160,14 +160,14 @@ describe('«Complète»', () => {
     for (const seed of SEEDS.slice(0, 20)) {
       const item = completeItem(r, seed);
       expect(item.tiles.filter(t => t.right)).toHaveLength(1);
-      [item.latex, item.answer, ...item.tiles.map(t => t.latex)].forEach(drawable);
+      [item.shown, item.answer, ...item.tiles.map(t => t.shown)].forEach(s => 'latex' in s && drawable(s.latex));
     }
   });
 
   it('the tiles are shuffled by the seed', () => {
     const orders = new Set(
       SEEDS.slice(0, 30).map(s =>
-        completeItem(rule('deriv.quotient'), s).tiles.map(t => t.latex).join('|'),
+        completeItem(rule('deriv.quotient'), s).tiles.map(t => JSON.stringify(t.shown)).join('|'),
       ),
     );
     expect(orders.size).toBeGreaterThan(5);

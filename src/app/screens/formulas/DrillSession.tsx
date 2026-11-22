@@ -8,21 +8,12 @@
  */
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import {
-  drillItem,
-  judgeCalc,
-  type CalcItem,
-  type CompleteItem,
-  type DrillItem,
-  type RecogniseItem,
-  type TrueFalseItem,
-} from '../../../formulas/drills/drills';
-import type { FormulaAnswer } from '../../../formulas/log';
+import { drillItem, judgeCalc, type CalcItem } from '../../../formulas/drills/drills';
+import type { DrillAnswer } from '../../../formulas/log';
 import type { FormulaRule } from '../../../formulas/schema';
 import { tapVerdict, type PlannedItem, type TapChoice } from '../../../formulas/session';
-import { MathBlock } from '../../../lesson/math/MathBlock';
 import { Worksheet } from '../../../lesson/worksheet/Worksheet';
 import {
   emptyPage,
@@ -34,13 +25,14 @@ import {
   type SheetStep,
 } from '../../../lesson/worksheet/model';
 import { theme } from '../../../theme';
+import { CheckMark, CompleteBody, RecogniseBody, TapFeedback, TrueFalseBody } from './drillBodies';
 import { Bar, Button, Formula, FormulasHeader, Note, styles } from './parts';
 
-export type Recorded = Pick<FormulaAnswer, 'kind' | 'verdict' | 'trapId'>;
+export type Recorded = Pick<DrillAnswer, 'kind' | 'verdict' | 'trapId'>;
 
 export interface SessionResult {
   ruleId: string;
-  verdict: FormulaAnswer['verdict'];
+  verdict: DrillAnswer['verdict'];
 }
 
 interface ItemState {
@@ -272,207 +264,6 @@ function Dots({
   );
 }
 
-function Option({
-  selected,
-  correct,
-  onPress,
-  testID,
-  children,
-}: {
-  selected: boolean;
-  /** After the answer: this is the right one (its mark shows). */
-  correct: boolean;
-  onPress: () => void;
-  testID: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Pressable
-      style={[local.option, selected && local.optionOn]}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      testID={testID}
-      onPress={onPress}
-    >
-      {children}
-      {correct && <Text style={local.optionMark}>{theme.feedback.success.icon}</Text>}
-    </Pressable>
-  );
-}
-
-function CompleteBody({
-  item,
-  tap,
-  onTap,
-}: {
-  item: CompleteItem;
-  tap: TapChoice | null;
-  onTap: (c: TapChoice) => void;
-}) {
-  const picked = tap?.kind === 'complete' ? tap.tile : null;
-  return (
-    <>
-      <Formula latex={item.latex} size="title" />
-      <View style={local.tiles}>
-        {item.tiles.map((tile, i) => (
-          <View key={i} style={local.tileCell}>
-            <Option
-              selected={picked === i}
-              correct={picked !== null && tile.right}
-              onPress={() => onTap({ kind: 'complete', tile: i })}
-              testID={`drill-tile-${i}`}
-            >
-              <MathBlock latex={tile.latex} fontSize={theme.font.size.reading} />
-            </Option>
-          </View>
-        ))}
-      </View>
-    </>
-  );
-}
-
-function TrueFalseBody({
-  item,
-  tap,
-  onTap,
-}: {
-  item: TrueFalseItem;
-  tap: TapChoice | null;
-  onTap: (c: TapChoice) => void;
-}) {
-  const { t } = useTranslation('formulas');
-  const said = tap?.kind === 'true_false' ? tap.saidTrue : null;
-  return (
-    <>
-      <Formula latex={item.latex} size="title" />
-      <View style={local.tiles}>
-        {([true, false] as const).map(v => (
-          <View key={String(v)} style={local.tileCell}>
-            <Option
-              selected={said === v}
-              correct={said !== null && v === item.isTrue}
-              onPress={() => onTap({ kind: 'true_false', saidTrue: v })}
-              testID={`drill-${v ? 'true' : 'false'}`}
-            >
-              <Text style={styles.name}>{v ? t('drill.true') : t('drill.false')}</Text>
-            </Option>
-          </View>
-        ))}
-      </View>
-    </>
-  );
-}
-
-function RecogniseBody({
-  item,
-  tap,
-  onTap,
-}: {
-  item: RecogniseItem;
-  tap: TapChoice | null;
-  onTap: (c: TapChoice) => void;
-}) {
-  const picked = tap?.kind === 'recognise' ? tap.ruleId : null;
-  return (
-    <>
-      <Formula latex={item.f} size="title" />
-      {item.options.map(o => (
-        <Option
-          key={o.ruleId}
-          selected={picked === o.ruleId}
-          correct={picked !== null && o.right}
-          onPress={() => onTap({ kind: 'recognise', ruleId: o.ruleId })}
-          testID={`drill-option-${o.ruleId}`}
-        >
-          <MathBlock latex={o.latex} fontSize={theme.font.size.body} />
-        </Option>
-      ))}
-    </>
-  );
-}
-
-function TapFeedback({
-  item,
-  rule,
-  tap,
-}: {
-  item: DrillItem;
-  rule: FormulaRule;
-  tap: TapChoice;
-}) {
-  const { t } = useTranslation('formulas');
-  const right = tapVerdict(item, tap).verdict === 'right';
-  if (item.kind === 'complete') {
-    return right ? (
-      <Note tone="ok" title={t('drill.right')} testID="drill-feedback">
-        <Text style={styles.text}>{rule.say}</Text>
-      </Note>
-    ) : (
-      <Note tone="err" title={t('drill.notQuite')} testID="drill-feedback">
-        <Formula latex={item.answer} size="reading" />
-      </Note>
-    );
-  }
-  if (item.kind === 'true_false') {
-    if (item.isTrue) {
-      return (
-        <Note
-          tone={right ? 'ok' : 'err'}
-          title={right ? t('drill.isRule') : t('drill.wasRule')}
-          testID="drill-feedback"
-        />
-      );
-    }
-    const c = item.counterexample;
-    const trap = rule.traps.find(x => x.id === item.trapId);
-    return (
-      <Note
-        tone={right ? 'ok' : 'err'}
-        title={t(right ? 'drill.counter' : 'drill.counterWrong', { x: c?.x ?? '' })}
-        testID="drill-feedback"
-      >
-        {c && (
-          <>
-            {c.parts.map(p => (
-              <Formula key={p} latex={p} />
-            ))}
-            <Formula latex={c.truth} />
-            <Formula latex={c.trap} />
-          </>
-        )}
-        {trap && <Text style={styles.text}>{trap.why}</Text>}
-        <Formula latex={item.answer} size="reading" />
-      </Note>
-    );
-  }
-  if (item.kind === 'recognise') {
-    const good = item.options.find(o => o.right);
-    return right ? (
-      <Note tone="ok" title={t('drill.recogniseRight')} testID="drill-feedback">
-        {item.parts.map(p => (
-          <Formula key={p} latex={p} />
-        ))}
-      </Note>
-    ) : (
-      <Note tone="err" title={t('drill.recogniseWrong')} testID="drill-feedback">
-        {good && <Formula latex={good.latex} />}
-      </Note>
-    );
-  }
-  return null;
-}
-
-function CheckMark({ correct }: { correct: boolean }) {
-  const { t } = useTranslation('formulas');
-  return (
-    <Note
-      tone={correct ? 'ok' : 'err'}
-      title={correct ? t('drill.right') : t('check.noted')}
-      testID="check-mark"
-    />
-  );
-}
-
 function CalcBody({
   item,
   rule,
@@ -575,29 +366,4 @@ const local = StyleSheet.create({
   dotWrong: { borderColor: theme.color.error.noteBorder, backgroundColor: theme.color.error.noteBg },
   dotNow: { borderColor: theme.color.ink, backgroundColor: theme.color.highlighter },
   dotText: { ...theme.font.small, fontFamily: theme.font.family.ui.bold, color: theme.color.textPrimary },
-  tiles: { flexDirection: theme.mathSide.row, flexWrap: 'wrap', gap: theme.space.sm },
-  tileCell: { flexBasis: '45%', flexGrow: 1 },
-  option: {
-    minHeight: theme.size.touch,
-    flexDirection: theme.mathSide.row,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.space.xs,
-    paddingHorizontal: theme.space.md,
-    paddingVertical: theme.space.xs,
-    borderRadius: theme.radius.button,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.borderControl,
-    backgroundColor: theme.color.card,
-  },
-  optionOn: {
-    backgroundColor: theme.color.highlighter,
-    borderColor: theme.color.ink,
-    borderWidth: theme.border.active,
-  },
-  optionMark: {
-    ...theme.font.body,
-    fontFamily: theme.font.family.ui.bold,
-    color: theme.color.correct.ink,
-  },
 });

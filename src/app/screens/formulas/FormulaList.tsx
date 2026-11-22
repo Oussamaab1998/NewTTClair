@@ -10,7 +10,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { ruleLatex } from '../../../formulas/display';
+import { shownRule } from '../../../formulas/display';
 import {
   dueWords,
   LIST_FILTERS,
@@ -23,8 +23,8 @@ import {
   Bar,
   Button,
   DueText,
-  Formula,
   FormulasHeader,
+  ShownView,
   StatusPill,
   styles,
 } from './parts';
@@ -63,7 +63,8 @@ export function FormulaList({
   onOpen: (ruleId: string) => void;
   onTrain: () => void;
   onHide: () => void;
-  onBack: () => void;
+  /** None when the list is a tab's first screen. */
+  onBack?: () => void;
 }) {
   const { t } = useTranslation('formulas');
   const placeLabel = usePlaceLabel();
@@ -73,7 +74,7 @@ export function FormulaList({
       <FormulasHeader
         title={t('list.title')}
         subtitle={t('list.subtitle', { theme: themeTitle, who })}
-        onBack={onBack}
+        {...(onBack ? { onBack } : {})}
       />
       <ScrollView contentContainerStyle={styles.content}>
         {dueCount > 0 && (
@@ -130,7 +131,7 @@ export function FormulaList({
                       <Text style={styles.name}>{rule.name}</Text>
                       <StatusPill status={state.status} />
                     </View>
-                    <Formula latex={ruleLatex(rule)} />
+                    <ShownView shown={shownRule(rule)} />
                     {state.status !== 'nouvelle' && <DueText words={dueWords(state, now)} />}
                   </Pressable>
                 ))}
@@ -177,7 +178,7 @@ export function HideMode({
             <Text style={styles.name}>{rule.name}</Text>
             {shown.has(rule.id) ? (
               <>
-                <Formula latex={ruleLatex(rule)} size="reading" />
+                <ShownView shown={shownRule(rule)} size="reading" />
                 <View style={local.said}>
                   {([true, false] as const).map(knew => (
                     <Pressable

@@ -16,10 +16,20 @@ import {
   type Node,
 } from '../../engine/expression';
 import { rng } from '../../engine/expression/equivalence';
-import { completeLatex, lawLatex, ruleLatex, trapLatex } from '../display';
+import {
+  identityLatex,
+  lawLatex,
+  ruleLatex,
+  shownComplete,
+  shownRule,
+  shownTiles,
+  shownTrap,
+  type Shown,
+} from '../display';
+import { niceCounterexample } from '../identity';
 import { parseLaw } from '../law';
-import type { FormulaRule } from '../schema';
-import { counterexample, type Counterexample } from './counterexample';
+import type { DerivativeRule, FormulaRule, IdentityRule } from '../schema';
+import { counterexample, nice, niceLatex, type Counterexample } from './counterexample';
 import {
   DRILL_EQUIVALENCE,
   hasSpec,
@@ -33,24 +43,25 @@ export type DrillKind = 'complete' | 'true_false' | 'calc' | 'recognise';
 export interface CompleteItem {
   kind: 'complete';
   ruleId: string;
-  /** The rule with "?" at the hole. */
-  latex: string;
+  /** The rule with "?" (a formula) or "…" (a theorem's hidden hypothesis). */
+  shown: Shown;
   /** Four tiles, shuffled. */
-  tiles: { latex: string; right: boolean }[];
+  tiles: { shown: Shown; right: boolean }[];
   /** The whole rule, shown after the answer. */
-  answer: string;
+  answer: Shown;
 }
 
 export interface TrueFalseItem {
   kind: 'true_false';
   ruleId: string;
-  latex: string;
+  shown: Shown;
   isTrue: boolean;
   /** The trap shown, when the statement is false. */
   trapId: string | null;
+  /** Simple numbers that show a trap is wrong (derivatives and identities). */
   counterexample: Counterexample | null;
   /** The true rule, shown after the answer. */
-  answer: string;
+  answer: Shown;
 }
 
 export interface CalcItem {
@@ -89,17 +100,53 @@ function shuffled<T>(xs: readonly T[], r: () => number): T[] {
 }
 
 export function completeItem(rule: FormulaRule, seed: number): CompleteItem {
-  const tiles = rule.complete.tiles.map((src, i) => ({
-    latex: lawLatex(src),
+  const tiles = shownTiles(rule).map((shown, i) => ({
+    shown,
     right: i === rule.complete.right,
   }));
   return {
     kind: 'complete',
     ruleId: rule.id,
-    latex: completeLatex(rule),
+    shown: shownComplete(rule),
     tiles: shuffled(tiles, rng(seed)),
-    answer: ruleLatex(rule),
+    answer: shownRule(rule),
   };
+}
+
+/** A value for a counter-example line: exact when simple, else ≈ two decimals. */
+function valueLatex(v: number): string {
+  const q = nice(v);
+  return q ? niceLatex(q) : `\\approx ${(Math.round(v * 100) / 100).toString().replace('.', '{,}')}`;
+}
+
+/** An identity's trap on simple values (or a sampler's draw): the law's value against the trap's. */
+function identityCounterexample(rule: IdentityRule, trapId: string): Counterexample | null {
+  const trap = rule.traps.find(t => t.id === trapId);
+  const c = trap ? niceCounterexample(rule, trap.rhs) : null;
+  if (!trap || !c) {
+    return null;
+  }
+  const value = (v: number) => (valueLatex(v).startsWith('\\approx') ? valueLatex(v) : `=${valueLatex(v)}`);
+  return {
+    parts: Object.entries(c.scope)
+      .filter(([name]) => name in rule.letters)
+      .map(([name, v]) => `${identityLatex(rule, name)}=${valueLatex(v)}`),
+    x: null,
+    truth: `${identityLatex(rule, rule.law.lhs)}${value(c.lhs)}`,
+    trap: `${identityLatex(rule, trap.rhs)}${value(c.trap)}`,
+  };
+}
+
+function counterexampleFor(rule: FormulaRule, trapId: string): Counterexample | null {
+  switch (rule.kind) {
+    case 'derivative':
+      return counterexample(rule, trapId);
+    case 'identity':
+      return identityCounterexample(rule, trapId);
+    default:
+      // A limit's or a theorem's trap is explained by its «why».
+      return null;
+  }
 }
 
 /** The rule itself or one of its traps, evenly (so «Faux» is not always right). */
@@ -110,17 +157,17 @@ export function trueFalseItem(rule: FormulaRule, seed: number): TrueFalseItem {
   return {
     kind: 'true_false',
     ruleId: rule.id,
-    latex: trap ? trapLatex(rule, trap.id) : ruleLatex(rule),
+    shown: trap ? shownTrap(rule, trap.id) : shownRule(rule),
     isTrue: trap === null,
     trapId: trap?.id ?? null,
-    counterexample: trap ? counterexample(rule, trap.id) : null,
-    answer: ruleLatex(rule),
+    counterexample: trap ? counterexampleFor(rule, trap.id) : null,
+    answer: shownRule(rule),
   };
 }
 
 const show = (node: Node): string => toLatex(tidy(node));
 
-function partsLatex(rule: FormulaRule, inst: Instance): string[] {
+function partsLatex(rule: DerivativeRule, inst: Instance): string[] {
   if (inst.scale !== undefined && inst.scale !== 1) {
     // (6√x)′ = 6 × (√x)′: the factor waits outside.
     return [
@@ -135,11 +182,11 @@ function partsLatex(rule: FormulaRule, inst: Instance): string[] {
   ];
 }
 
-export function canCalc(rule: FormulaRule): boolean {
-  return hasSpec(rule.id);
+export function canCalc(rule: FormulaRule): rule is DerivativeRule {
+  return rule.kind === 'derivative' && hasSpec(rule.id);
 }
 
-export function calcItem(rule: FormulaRule, seed: number): CalcItem {
+export function calcItem(rule: DerivativeRule, seed: number): CalcItem {
   const inst = instantiate(rule, seed);
   const parts = partsLatex(rule, inst);
   return {
@@ -227,13 +274,16 @@ export const RECOGNISABLE: readonly string[] = [
   'deriv.ln_u',
 ];
 
+const derivatives = (pool: readonly FormulaRule[]): DerivativeRule[] =>
+  pool.filter((r): r is DerivativeRule => r.kind === 'derivative');
+
 /** The other rules of the pool whose shape differs from this rule's. */
 export function distractorsFor(
-  rule: FormulaRule,
+  rule: DerivativeRule,
   pool: readonly FormulaRule[],
-): FormulaRule[] {
+): DerivativeRule[] {
   const shape = shapeOf(parseLaw(rule.law.of));
-  return pool.filter(
+  return derivatives(pool).filter(
     o =>
       o.id !== rule.id &&
       RECOGNISABLE.includes(o.id) &&
@@ -245,12 +295,16 @@ export function distractorsFor(
 export function canRecognise(
   rule: FormulaRule,
   pool: readonly FormulaRule[],
-): boolean {
-  return RECOGNISABLE.includes(rule.id) && distractorsFor(rule, pool).length >= 2;
+): rule is DerivativeRule {
+  return (
+    rule.kind === 'derivative' &&
+    RECOGNISABLE.includes(rule.id) &&
+    distractorsFor(rule, pool).length >= 2
+  );
 }
 
 export function recogniseItem(
-  rule: FormulaRule,
+  rule: DerivativeRule,
   pool: readonly FormulaRule[],
   seed: number,
 ): RecogniseItem {
@@ -304,8 +358,10 @@ export function drillItem(
     case 'true_false':
       return trueFalseItem(rule, seed);
     case 'calc':
-      return calcItem(rule, seed);
     case 'recognise':
-      return recogniseItem(rule, pool, seed);
+      if (rule.kind !== 'derivative') {
+        throw new Error(`${rule.id}: no «${kind}» for a ${rule.kind}`);
+      }
+      return kind === 'calc' ? calcItem(rule, seed) : recogniseItem(rule, pool, seed);
   }
 }

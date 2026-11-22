@@ -11,7 +11,7 @@
 import { checkEquivalence, precedence, type Node } from '../../engine/expression';
 import { rng } from '../../engine/expression/equivalence';
 import { parseInX, parseLaw } from '../law';
-import type { FormulaRule } from '../schema';
+import type { DerivativeRule } from '../schema';
 
 /** A function of x with its derivative, both as engine expressions. */
 export interface Part {
@@ -341,7 +341,7 @@ export function usable(inst: Instance): boolean {
 const DRAWS = 50;
 
 /** The rule's law with concrete functions, for this seed. Throws if the rule has no spec. */
-export function instantiate(rule: FormulaRule, seed: number): Instance {
+export function instantiate(rule: DerivativeRule, seed: number): Instance {
   const r = rng(seed);
   for (let i = 0; i < DRAWS; i++) {
     const inst = draw(rule, r);
@@ -352,7 +352,7 @@ export function instantiate(rule: FormulaRule, seed: number): Instance {
   throw new Error(`${rule.id} seed ${seed}: no usable function in ${DRAWS} draws`);
 }
 
-function draw(rule: FormulaRule, r: () => number): Instance {
+function draw(rule: DerivativeRule, r: () => number): Instance {
   const spec = SPECS[rule.id];
   if (!spec) {
     throw new Error(`${rule.id}: no drill spec`);

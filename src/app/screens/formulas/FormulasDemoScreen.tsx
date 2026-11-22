@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { SectionId, Year } from '../../../content/curriculum';
+import { FEED_KEY } from '../../../formulas/feed';
 import { FORMULAS_KEY } from '../../../formulas/log';
 import { appStore } from '../../../storage/appStore';
 import { theme } from '../../../theme';
@@ -19,6 +20,8 @@ const CLASSES: readonly { year: Year; section: SectionId | null }[] = [
   { year: '4s', section: 'mathematiques' },
   { year: '4s', section: 'sciences-experimentales' },
   { year: '3s', section: 'mathematiques' },
+  // Merged view (owner, 2026-11-19): 1ère sees every formula too.
+  { year: '1s', section: null },
 ];
 
 export function FormulasDemoScreen() {
@@ -52,6 +55,7 @@ export function FormulasDemoScreen() {
           testID="formulas-demo-reset"
           onPress={() => {
             store.remove(FORMULAS_KEY);
+            store.remove(FEED_KEY);
             setRun(r => r + 1);
           }}
         >

@@ -7,6 +7,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import type { Shown } from '../../../formulas/display';
 import type { FormulaStatus } from '../../../formulas/log';
 import type { DueWords } from '../../../formulas/session';
 import { MathBlock } from '../../../lesson/math/MathBlock';
@@ -28,21 +29,24 @@ export function FormulasHeader({
 }: {
   title: string;
   subtitle?: string;
-  onBack: () => void;
+  /** No button without it (a tab's first screen). */
+  onBack?: () => void;
   mark?: 'back' | 'close';
 }) {
   const { t } = useTranslation('formulas');
   return (
     <View style={styles.header}>
-      <Pressable
-        style={styles.headerButton}
-        accessibilityRole="button"
-        accessibilityLabel={mark === 'back' ? t('back') : t('close')}
-        testID="formulas-back"
-        onPress={onBack}
-      >
-        <Text style={styles.headerMark}>{mark === 'back' ? BACK_MARK : CLOSE_MARK}</Text>
-      </Pressable>
+      {onBack && (
+        <Pressable
+          style={styles.headerButton}
+          accessibilityRole="button"
+          accessibilityLabel={mark === 'back' ? t('back') : t('close')}
+          testID="formulas-back"
+          onPress={onBack}
+        >
+          <Text style={styles.headerMark}>{mark === 'back' ? BACK_MARK : CLOSE_MARK}</Text>
+        </Pressable>
+      )}
       <View style={styles.headerTitle}>
         <Text style={styles.headerText}>{title}</Text>
         {subtitle !== undefined && <Text style={styles.headerSub}>{subtitle}</Text>}
@@ -104,6 +108,26 @@ export function Note({
       </Text>
       {children}
     </View>
+  );
+}
+
+/** What a rule shows: a formula (its own LTR block) or a sentence (a theorem). */
+export function ShownView({
+  shown,
+  size = 'body',
+  testID,
+}: {
+  shown: Shown;
+  size?: 'body' | 'reading' | 'title';
+  testID?: string;
+}) {
+  if ('latex' in shown) {
+    return <Formula latex={shown.latex} size={size} {...(testID !== undefined ? { testID } : {})} />;
+  }
+  return (
+    <Text style={size === 'body' ? styles.text : styles.statement} testID={testID}>
+      {shown.text}
+    </Text>
   );
 }
 
@@ -225,6 +249,8 @@ export const styles = StyleSheet.create({
   text: { ...theme.font.body, color: theme.color.textPrimary },
   small: { ...theme.font.small, color: theme.color.textSecondary },
   paper: { ...theme.font.paper, color: theme.color.textPrimary },
+  /** A theorem's sentence, where a formula would be. */
+  statement: { ...theme.font.paper, color: theme.color.textPrimary },
   formula: { alignItems: 'flex-start' },
   bar: {
     flexDirection: theme.reading.row,

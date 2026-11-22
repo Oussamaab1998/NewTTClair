@@ -1,14 +1,14 @@
 /**
- * «Formules» (docs/FORMULAS_PLAN.md, stage 4): the list, the hide mode, the
- * rule card, «S’entraîner», the Vérif rapide and its result, over one record
- * (`formulas.v1`). The rules are those of his year and the year before
- * (decision 8). Every answer is saved at once.
+ * «Formules» (docs/FORMULAS_PLAN.md, stage 4; feed v2, FORMULAS_FEED_PLAN.md
+ * F5): the feed first (the tab's first screen), then behind «Toutes» the
+ * list, the hide mode, the rule card, «S’entraîner», the Vérif rapide and its
+ * result, over one record (`formulas.v1`). The rules are those of his year
+ * and the year before (decision 8). Every answer is saved at once.
  *
- * Not wired into the app yet (stage 5): it opens from the dev tab
- * «Formules» (FormulasDemoScreen). `onEvent` receives the «Formules» events
- * (src/formulas/events.ts) until they join the app's event log.
+ * `onEvent` receives the «Formules» events (src/formulas/events.ts) until
+ * they join the app's event log.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View } from 'react-native';
 import type { z } from 'zod';
@@ -16,6 +16,7 @@ import type { z } from 'zod';
 import { CURRICULUM, type SectionId, type Year } from '../../../content/curriculum';
 import { pickCheck, dueRules } from '../../../formulas/check';
 import type {
+  FormulaCardFields,
   FormulaCheckFields,
   FormulaDrillFields,
   FormulaViewFields,
@@ -39,8 +40,10 @@ import {
 import { THEMES } from '../../../formulas/themes';
 import { visibleRules } from '../../../formulas/visible';
 import type { KeyValueStore } from '../../../storage/kv';
+import type { TeacherAi } from '../hybrid/teacher';
 import { CheckResult, type ResultRow } from './CheckResult';
 import { DrillSession, type Recorded, type SessionResult } from './DrillSession';
+import { FeedScreen } from './feed/FeedScreen';
 import { FormulaList, HideMode, usePlaceLabel } from './FormulaList';
 import { Bar, Button, FormulasHeader, styles } from './parts';
 import { RuleCard } from './RuleCard';
@@ -48,9 +51,11 @@ import { RuleCard } from './RuleCard';
 export type FormulaEventDraft =
   | z.infer<typeof FormulaViewFields>
   | z.infer<typeof FormulaDrillFields>
+  | z.infer<typeof FormulaCardFields>
   | z.infer<typeof FormulaCheckFields>;
 
 type Screen =
+  | { kind: 'feed' }
   | { kind: 'list' }
   | { kind: 'hide' }
   | { kind: 'card'; ruleId: string }
@@ -75,8 +80,11 @@ export function FormulasFlow({
   themeId = 'derivees',
   now = Date.now,
   newSeed = () => Math.floor(Math.random() * 1_000_000),
+  start = 'feed',
+  teacher,
   onClose,
   onEvent,
+  onAtRoot,
 }: {
   store: KeyValueStore;
   year: Year;
@@ -84,8 +92,15 @@ export function FormulasFlow({
   themeId?: string;
   now?: () => number;
   newSeed?: () => number;
-  onClose: () => void;
+  /** The first screen: the feed (the tab), or the list (tests of the list). */
+  start?: 'feed' | 'list';
+  /** The feed's «TTeClair» (none: the rail has two buttons). */
+  teacher?: TeacherAi;
+  /** The list's back button when the list comes first (none: a tab's first screen). */
+  onClose?: () => void;
   onEvent?: (e: FormulaEventDraft) => void;
+  /** Whether the first screen shows, uncovered (the bottom tabs hide otherwise). */
+  onAtRoot?: (atRoot: boolean) => void;
 }) {
   const { t } = useTranslation('formulas');
   const placeLabel = usePlaceLabel();
@@ -93,14 +108,23 @@ export function FormulasFlow({
   const theme = THEMES.find(th => th.theme === themeId) ?? THEMES[0]!;
   const visible = useMemo(() => visibleRules([theme], year, section), [theme, year, section]);
   const pool = useMemo(() => visible.map(v => v.rule), [visible]);
-  const rules = useMemo(() => new Map(pool.map(r => [r.id, r])), [pool]);
+  // Every theme's rules: the feed's «Calcule» may train rules of any theme.
+  const rules = useMemo(
+    () => new Map(visibleRules(THEMES, year, section).map(v => [v.rule.id, v.rule])),
+    [year, section],
+  );
   const reminderOf = (id: string) => visible.find(v => v.rule.id === id)?.reminder ?? false;
 
   const [log, setLog] = useState<FormulaLog>(() => loadFormulas(store));
-  const [screen, setScreen] = useState<Screen>({ kind: 'list' });
+  const [screen, setScreen] = useState<Screen>({ kind: start });
+  const [covered, setCovered] = useState(false);
   const [filter, setFilter] = useState<ListFilter>('all');
   const [didnt, setDidnt] = useState<ReadonlySet<string>>(new Set());
   const emit = (e: FormulaEventDraft) => onEvent?.(e);
+  const atRoot = screen.kind === start && !covered;
+  useEffect(() => {
+    onAtRoot?.(atRoot);
+  }, [atRoot, onAtRoot]);
 
   const save = (ruleId: string, mode: 'drill' | 'check', answer: Recorded) => {
     setLog(prev => {
@@ -111,9 +135,38 @@ export function FormulasFlow({
   };
 
   const time = now();
-  const open = (s: Screen) => setScreen(s);
+  const open = (s: Screen) => {
+    if (screen.kind === 'feed') {
+      // The feed saved its answers to the store: read them back.
+      setLog(loadFormulas(store));
+      setCovered(false);
+    }
+    setScreen(s);
+  };
 
   switch (screen.kind) {
+    case 'feed':
+      return (
+        <FeedScreen
+          store={store}
+          year={year}
+          section={section}
+          now={now}
+          newSeed={newSeed}
+          {...(teacher && { teacher })}
+          onEvent={emit}
+          onList={() => open({ kind: 'list' })}
+          onCalc={ruleIds =>
+            open({
+              kind: 'train',
+              plan: ruleIds.map((ruleId, i) => ({ ruleId, kind: 'calc', seed: newSeed() + i })),
+              name: t('drill.tab.calc'),
+              back: { kind: 'feed' },
+            })
+          }
+          onCovered={setCovered}
+        />
+      );
     case 'list': {
       const due = dueRules(log, visible, time);
       return (
@@ -149,7 +202,11 @@ export function FormulasFlow({
             emit({ t: 'formula_view', what: 'hide_mode' });
             open({ kind: 'hide' });
           }}
-          onBack={onClose}
+          {...(start === 'feed'
+            ? { onBack: () => open({ kind: 'feed' }) }
+            : onClose
+              ? { onBack: onClose }
+              : {})}
         />
       );
     }
@@ -223,7 +280,7 @@ export function FormulasFlow({
           <Bar>
             <Button
               label={t('drill.endBack')}
-              onPress={() => open({ kind: 'list' })}
+              onPress={() => open(screen.back.kind === 'feed' ? screen.back : { kind: 'list' })}
               grow
               testID="train-end-back"
             />

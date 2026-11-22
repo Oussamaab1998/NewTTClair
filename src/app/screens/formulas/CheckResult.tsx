@@ -7,16 +7,16 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { ruleLatex } from '../../../formulas/display';
-import type { FormulaAnswer, FormulaState } from '../../../formulas/log';
+import { shownRule } from '../../../formulas/display';
+import type { DrillAnswer, FormulaState } from '../../../formulas/log';
 import type { FormulaRule } from '../../../formulas/schema';
 import { dueWords } from '../../../formulas/session';
 import { theme } from '../../../theme';
-import { Bar, Button, DueText, Formula, FormulasHeader, StatusPill, styles } from './parts';
+import { Bar, Button, DueText, FormulasHeader, ShownView, StatusPill, styles } from './parts';
 
 export interface ResultRow {
   rule: FormulaRule;
-  verdict: FormulaAnswer['verdict'];
+  verdict: DrillAnswer['verdict'];
   state: FormulaState;
 }
 
@@ -52,7 +52,7 @@ export function CheckResult({
                 </Text>
               </View>
               <View style={local.middle}>
-                <Formula latex={ruleLatex(r.rule)} />
+                <ShownView shown={shownRule(r.rule)} />
                 <View style={local.status}>
                   <StatusPill status={r.state.status} />
                   <DueText words={dueWords(r.state, now)} />

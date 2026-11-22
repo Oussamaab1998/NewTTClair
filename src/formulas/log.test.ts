@@ -10,6 +10,7 @@ import {
   noteAnswer,
   ruleState,
   saveFormulas,
+  type DrillAnswer,
   type FormulaAnswer,
   type FormulaLog,
 } from './log';
@@ -18,13 +19,13 @@ import {
 const day = (n: number, hour = 10) => new Date(2026, 10, n, hour).getTime();
 const midnight = (n: number) => dayStart(day(n));
 
-const drill = (at: number, verdict: FormulaAnswer['verdict'] = 'right'): FormulaAnswer => ({
+const drill = (at: number, verdict: DrillAnswer['verdict'] = 'right'): DrillAnswer => ({
   at,
   mode: 'drill',
   kind: 'complete',
   verdict,
 });
-const check = (at: number, verdict: FormulaAnswer['verdict'] = 'right'): FormulaAnswer => ({
+const check = (at: number, verdict: DrillAnswer['verdict'] = 'right'): DrillAnswer => ({
   at,
   mode: 'check',
   kind: 'true_false',
@@ -91,6 +92,24 @@ describe('the status and the day a rule comes back', () => {
     ).toEqual({ status: 'retenue', due: midnight(12) });
   });
 
+  it('a feed card (seen or claimed) is like training: En cours, back tomorrow, never Retenue', () => {
+    const card = (at: number, verdict: 'seen' | 'knows'): FormulaAnswer => ({
+      at,
+      mode: 'card',
+      kind: 'card',
+      verdict,
+    });
+    expect(stateAfter(day(2), card(day(2), 'knows'))).toEqual({ status: 'en_cours', due: midnight(3) });
+    expect(
+      stateAfter(day(9), card(day(2), 'knows'), card(day(5), 'knows'), card(day(9), 'seen')),
+    ).toEqual({ status: 'en_cours', due: midnight(10) });
+    // Then a right check: the 3-day step, as after training.
+    expect(stateAfter(day(2), card(day(2), 'knows'), check(day(2)))).toEqual({
+      status: 'en_cours',
+      due: midnight(5),
+    });
+  });
+
   it('a reminder answered right in its first Vérif follows the same days', () => {
     const log = noteAnswer(emptyFormulas(), 'deriv.product', check(day(3)));
     expect(ruleState(log.entries['deriv.product'], day(3), true)).toEqual({
@@ -121,7 +140,11 @@ describe('the record on the phone', () => {
 
   it('saves and loads; a broken record starts empty', () => {
     const store = memoryStore();
-    const log = play(drill(day(1)), check(day(2), 'trap'));
+    const log = play(
+      drill(day(1)),
+      check(day(2), 'trap'),
+      { at: day(3), mode: 'card', kind: 'card', verdict: 'knows' },
+    );
     saveFormulas(store, log);
     expect(loadFormulas(store)).toEqual(log);
     store.set(FORMULAS_KEY, '{"v":2}');

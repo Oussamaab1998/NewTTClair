@@ -39,6 +39,7 @@ async function open(year: '4s' | '3s' = '4s') {
   const onClose = jest.fn();
   await render(
     <FormulasFlow
+      start="list"
       store={store}
       year={year}
       section="mathematiques"
@@ -133,7 +134,7 @@ describe('the rule card and its training', () => {
     expect(screen.getByText('✓ Juste.')).toBeTruthy();
 
     const answers = loadFormulas(store).entries['deriv.quotient']!.answers;
-    expect(answers.map(a => [a.mode, a.kind, a.verdict, a.trapId])).toEqual([
+    expect(answers.map(a => [a.mode, a.kind, a.verdict, 'trapId' in a ? a.trapId : undefined])).toEqual([
       ['drill', 'complete', 'right', undefined],
       ['drill', 'true_false', 'right', undefined],
       ['drill', 'calc', 'trap', 'order_swapped'],
