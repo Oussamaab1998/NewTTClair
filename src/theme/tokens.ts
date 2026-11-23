@@ -755,3 +755,28 @@ export const katex = {
   /** Height guess (in font sizes) until the WebView reports its size. */
   initialHeightRatio: 2,
 } as const;
+
+/**
+ * The launch splash (D108): the curved-M logo drawing itself. Its drawing
+ * (paths, in a 100-unit box) and timeline live in src/app/splash/splashTimeline.ts.
+ */
+export const splash = {
+  /** The logo's side, in points. */
+  logo: 176,
+  /** Logo strokes, in the logo's 100-unit box. */
+  axisStroke: 3.5,
+  curveStroke: 10,
+  /** «MathClair» under the logo. */
+  wordmark: { fontFamily: family.ui.extraBold, fontSize: 44, lineHeight: 52 },
+  /** The tagline under the name. */
+  tagline: { fontFamily: family.ui.regular, fontSize: 17, lineHeight: 24 },
+  /** Space between the logo, the name and the tagline. */
+  gap: 18,
+  /** The column sits a little above the middle. */
+  lift: 40,
+  /** The name rises this far as it fades in. */
+  rise: 10,
+  /** The highlighter under «Clair»: from this fraction of the line's height, this tall. */
+  markTop: '55%',
+  markHeight: '35%',
+} as const;

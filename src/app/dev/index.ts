@@ -43,6 +43,7 @@ export {
   devWarmupAtLaunch,
   devWarmupActsAtLaunch,
   devOnboardingAtLaunch,
+  devSplashOffAtLaunch,
   slowMover,
   runDevBench,
 } from './launch';

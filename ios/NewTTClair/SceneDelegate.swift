@@ -38,6 +38,15 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
    
   }
 
+  // Paper (#F2F5FB) behind React's first frame, as on LaunchScreen.storyboard
+  // (D108): without it a white frame flashes between the launch screen and
+  // the animated splash.
+  override func customize(_ rootView: RCTRootView) {
+    super.customize(rootView)
+    rootView.backgroundColor = UIColor(
+      red: 242.0 / 255.0, green: 245.0 / 255.0, blue: 251.0 / 255.0, alpha: 1.0)
+  }
+
   func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
     RCTLinkingManager.scene(scene, openURLContexts: URLContexts)
   }

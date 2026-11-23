@@ -26,6 +26,7 @@ import {
   statusBar,
   isNight,
   space,
+  splash,
   tree,
 } from './tokens';
 import { frame, mathSide, reading } from './sides';
@@ -60,4 +61,5 @@ export const theme = {
   frame,
   statusBar,
   isNight,
+  splash,
 } as const;

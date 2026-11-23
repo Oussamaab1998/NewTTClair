@@ -130,6 +130,8 @@ export const devOnboardingAtLaunch = (): 'on' | 'off' | null => {
   const v = stringArg('devOnboarding');
   return v === 'on' || v === 'off' ? v : null;
 };
+/** `-devSplash off`: no launch splash (screenshot passes start on the app at once). */
+export const devSplashOffAtLaunch = () => stringArg('devSplash') === 'off';
 /** `-devLesson old`: the scripted lesson instead of the AI tutor (comparison, screenshots). */
 export const devOldLessonAtLaunch = () => String(arg('devLesson')) === 'old';
 /** `-devTutorMode hybrid|ai|old`: known names only; anything else is ignored. */

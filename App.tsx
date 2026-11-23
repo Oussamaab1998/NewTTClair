@@ -22,6 +22,7 @@ import {
 import { WorksheetDemoScreen } from './src/app/screens/WorksheetDemoScreen';
 import { FormulasDemoScreen } from './src/app/screens/formulas/FormulasDemoScreen';
 import { MainTabs } from './src/app/screens/tabs/MainTabs';
+import { AppSplash } from './src/app/splash/AppSplash';
 import { setDevTools, useDevTools } from './src/app/devFlags';
 import type * as DevOnly from './src/app/dev';
 import { appStore } from './src/storage/appStore';
@@ -160,6 +161,8 @@ function App() {
         <Accounts>
           <Root />
         </Accounts>
+        {/* Over the first screen until it has drawn itself and faded (D108). */}
+        <AppSplash />
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

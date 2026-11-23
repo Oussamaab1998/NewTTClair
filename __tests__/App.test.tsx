@@ -2,7 +2,10 @@ import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import App from '../App';
+import { defaultOpen } from '../src/account/state';
 import { setDevTools } from '../src/app/devFlags';
+import { CATALOG } from '../src/app/exercises';
+import { chaptersOfExercise } from '../src/content/curriculum';
 
 // The old lesson's screens are tested on the frozen ex4 0.1.0 (question A1):
 // ex4 1.0.0 moved Partie A to the hybrid board (docs/EX2_EX4_UPGRADE_PROGRESS.md).
@@ -26,23 +29,21 @@ test('hides the dev tools until a long press on the lesson title', async () => {
   await fireEvent.press(screen.getByTestId('onboarding-next'));
   expect(screen.getByTestId('onboarding-lines')).toBeOnTheScreen();
   await fireEvent.press(screen.getByTestId('onboarding-next'));
-  // The home; a domain opens the class's chapters (the onboarding's class),
-  // that domain's filter on; back returns home.
+  // The home; a chapter card opens that chapter straight on its exercises
+  // (the onboarding's class); back returns home. The exercise: one a guest
+  // of this class can open (the app's default open list), Exercice 2 when
+  // it is in it.
+  const open = defaultOpen({ year: '4s', section: 'mathematiques' }, CATALOG);
+  const exerciseId = open.find(id => id === 'bac2022c-ex2') ?? open[0]!;
+  const chapterId = chaptersOfExercise(exerciseId)[0]!.id;
   expect(screen.getByTestId('home-screen')).toBeOnTheScreen();
-  await fireEvent.press(screen.getByTestId('home-domain-probability'));
-  expect(screen.getByTestId('chapter-list')).toBeOnTheScreen();
-  expect(screen.getByTestId('chapters-group-probability')).toBeOnTheScreen();
-  expect(screen.queryByTestId('chapters-group-analysis')).toBeNull();
-  await fireEvent.press(screen.getByTestId('chapters-back'));
+  await fireEvent.press(screen.getByTestId(`home-chapter-${chapterId}`));
+  expect(screen.getByTestId(`chapter-${chapterId}`)).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId('chapter-back'));
   expect(screen.getByTestId('home-screen')).toBeOnTheScreen();
-  // The class is kept: straight to the chapters, then a part of a chapter.
-  await fireEvent.press(screen.getByTestId('home-domain-probability'));
-  await fireEvent.press(
-    screen.getByTestId('chapter-now-4s-m.probabilites'),
-  );
-  await fireEvent.press(
-    screen.getByTestId('chapter-part-bac2022c-ex2-2a'),
-  );
+  // Again, then an exercise of the chapter.
+  await fireEvent.press(screen.getByTestId(`home-chapter-${chapterId}`));
+  await fireEvent.press(screen.getByTestId(`chapter-go-${exerciseId}`));
   expect(screen.getByTestId('lesson-screen')).toBeOnTheScreen();
   expect(screen.queryByTestId('tab-demo')).toBeNull();
   expect(screen.queryByTestId('toggle-events')).toBeNull();

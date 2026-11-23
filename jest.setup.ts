@@ -1,6 +1,25 @@
 // Global test setup (runs after the test framework is installed).
-jest.mock('react-native-reanimated', () =>
-  require('react-native-reanimated/mock'),
+// Our own stand-in: the package's mock throws under the RN preset (see the file).
+jest.mock('react-native-reanimated', () => require('./jest.reanimatedMock'));
+// Gesture Handler uses Reanimated whenever it can load it; with the old mock it
+// never could, and its gestures are tested on that plain path. Keep it there.
+jest.mock(
+  'react-native-gesture-handler/src/handlers/gestures/reanimatedWrapper',
+  () => ({
+    ...jest.requireActual(
+      'react-native-gesture-handler/src/handlers/gestures/reanimatedWrapper',
+    ),
+    Reanimated: undefined,
+  }),
+);
+jest.mock(
+  'react-native-gesture-handler/lib/module/handlers/gestures/reanimatedWrapper',
+  () => ({
+    ...jest.requireActual(
+      'react-native-gesture-handler/lib/module/handlers/gestures/reanimatedWrapper',
+    ),
+    Reanimated: undefined,
+  }),
 );
 jest.mock('react-native-worklets', () =>
   require('react-native-worklets/lib/module/mock'),

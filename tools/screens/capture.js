@@ -138,7 +138,7 @@ function main() {
     } catch {
       // not running
     }
-    simctl('launch', udid, BUNDLE, '-devLlm', 'off', ...args);
+    simctl('launch', udid, BUNDLE, '-devLlm', 'off', '-devSplash', 'off', ...args);
   }
   /** Waits for the screen to stop changing, then writes the final frame. */
   function settle(file) {
