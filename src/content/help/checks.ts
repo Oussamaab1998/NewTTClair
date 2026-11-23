@@ -425,9 +425,6 @@ export function glossaryIssues(input: HelpInput): string[] {
  * written; any exercise not listed (every new one) needs them on every step.
  */
 export const QUESTIONS_PENDING: ReadonlySet<string> = new Set([
-  'bac2022c-ex2',
-  'bac2022c-sc-ex2',
-  'bac2022c-ex4',
   '3s-se-denombrement-ex1',
   '3s-se-denombrement-ex2',
   '3s-se-probabilites-ex2',

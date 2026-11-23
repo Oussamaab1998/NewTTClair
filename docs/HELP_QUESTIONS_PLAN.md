@@ -129,3 +129,9 @@ The tests (`help.test.ts`) and `npm run check:exercise` run the same rules:
   - French words inside a derja sentence («الـnumérateur») in the right order.
   - **Fixed on the way:** «Explique autrement», «Ça t'a aidé ?», «Oui» and «Non» on one row pushed «Non» out of the card on a 402-point phone. «Explique autrement» now has its own line, as in the AI answer card.
 - **Not seen:** a card step's questions on the device (the checks cover their texts), Android.
+- 2026-11-23, stage 2 started (the owner: "Yes, start them"): the three bac 2022 contrôle exercises, written here, checks green, off `QUESTIONS_PENDING`.
+  - `bac2022c-ex2` (urn −1, 0, 0, 1, 2): 24 steps, 72 questions, 27 linked to a known mistake.
+  - `bac2022c-sc-ex2` (red and black urn): 18 steps, 54 questions, 25 linked.
+  - `bac2022c-ex4` (study of a function): 16 steps, 48 questions, 14 linked. For analysis, the automatic check of "a value of the question" sees almost nothing (the method graphs hold 0 and 1/2), so these answers were kept by hand off the parity verdict, the limit, f(0), the sign and the table; their examples use other functions.
+  - `bac2022c-sc-ex2.test.ts` banned any question mark in its help file; it now allows only the one ending a prepared question, and checks the owner's banned words in the prepared questions and answers too.
+  - Done so far: 4 of 9 exercises, 73 of 312 steps, 219 questions. Left: the three 3ème exercises (129 steps), then the two 4ème Maths analysis exercises (110 steps).

@@ -786,5 +786,5 @@ The owner tested the tree exercise with a real student on Android, then approved
     - Claude Code writes them here, from the step's known mistakes and its help levels (owner, 2026-11-23: "why we not use our subscripton"; no API cost, no drafting tool).
     - The checks refuse a value of the question or of its similar questions, a false "=", a copy of a card step's right card and non-Tunisian words.
     - They are read before release (`reviewed: false`).
-  - **Size:** 312 steps, 936 questions, exercise by exercise. Done: the tree exercise (15 steps, 45 questions). The other 8 are listed in `QUESTIONS_PENDING` (`src/content/help/checks.ts`) until theirs are written; a new exercise needs them at stage 3.
+  - **Size:** 312 steps, 936 questions, exercise by exercise. Done: the tree exercise and the three bac 2022 contrôle exercises (73 steps, 219 questions). The other 5 are listed in `QUESTIONS_PENDING` (`src/content/help/checks.ts`) until theirs are written; a new exercise needs them at stage 3.
   - **Later:** AI-written follow-ups after an AI answer (board K).

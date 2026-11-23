@@ -593,7 +593,8 @@ describe(`${EXERCISE} help`, () => {
       `(^|[^${LETTER}])(?:و|ف|ب|ل|ال|وال|بال|فال|لل)?${w}(?![${LETTER}])`,
     );
 
-  test("the owner's words: none of the banned ones, no question mark anywhere", () => {
+  test("the owner's words: none of the banned ones, no question mark but a prepared question's own", () => {
+    const prepared = HELPED.flatMap(p => ladderOf(p).questions ?? []);
     const texts = [
       ...HELPED.flatMap(p =>
         [1, 2, 3].flatMap(n => levelText(ladderOf(p), n as 1 | 2 | 3)),
@@ -601,6 +602,13 @@ describe(`${EXERCISE} help`, () => {
       ...help.glossary.flatMap(e =>
         [...e.meaning, ...(e.use ?? [])].flatMap(textOf),
       ),
+      // «Des questions ?» (D111): his question and its prepared answer.
+      ...prepared.flatMap(x => [
+        ...textOf(x.ask),
+        ...x.answer.text.flatMap(textOf),
+        ...(x.answer.lines ?? []).flatMap(l => (l.say ? textOf(l.say) : [])),
+        ...(x.answer.after ? textOf(x.answer.after) : []),
+      ]),
     ];
     const bad = texts.flatMap(t =>
       OWNER_BANNED.filter(w => bannedWord(w).test(t)).map(w => `«${w}»: ${t}`),
@@ -608,7 +616,12 @@ describe(`${EXERCISE} help`, () => {
     expect(bad).toEqual([]);
     expect(bannedWord('بس').test('بسّط الكسر')).toBe(false);
     expect(bannedWord('بس').test('نضربو وبس')).toBe(true);
-    expect(JSON.stringify(helpJson)).not.toMatch(/[?؟]/);
+    // The only question marks: the one ending each prepared question (D111).
+    const withoutAsks = JSON.stringify(helpJson, (key, value: unknown) =>
+      key === 'ask' ? undefined : value,
+    );
+    expect(withoutAsks).not.toMatch(/[?؟]/);
+    expect(prepared.length).toBe(HELPED.length * 3);
   });
 
   describe('the glossary', () => {
