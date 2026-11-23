@@ -48,9 +48,9 @@ const QUESTION = /[?\u061F]/;
 /** A sentence ending with a question mark, at the end of a text. */
 const LAST_QUESTION = /[^.!\u061F?\n]*[?\u061F]\s*$/;
 const DIGIT = /[0-9\u0660-\u0669\u06F0-\u06F9]/;
-/** Whole French words: letters (accents, apostrophes, hyphens), two letters at least. */
+/** Whole French words: letters (accents, apostrophes, hyphens), two letters at least; an elided article first is fine (l'exponentielle, d'une, D107). */
 const FRENCH_WORDS =
-  /^(?:[A-Za-zÀ-ÿ]{2,}(?:['\u2019-][A-Za-zÀ-ÿ]+)*)(?:\s+[A-Za-zÀ-ÿ]{2,}(?:['\u2019-][A-Za-zÀ-ÿ]+)*)*$/;
+  /^(?:(?:[A-Za-zÀ-ÿ]['\u2019])?[A-Za-zÀ-ÿ]{2,}(?:['\u2019-][A-Za-zÀ-ÿ]+)*)(?:\s+(?:[A-Za-zÀ-ÿ]['\u2019])?[A-Za-zÀ-ÿ]{2,}(?:['\u2019-][A-Za-zÀ-ÿ]+)*)*$/;
 /** All characters of Arabic text, longest answer (a phone screen and a half). */
 export const TEACHER_AR_MAX = 1_400;
 

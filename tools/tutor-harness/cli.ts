@@ -8,6 +8,9 @@
  *   npm run tutor -- moves --exercise bac2022p-sc-ex2 --question t2 --script tree-t2 --cap 1 [--dry]
  *                        a script against the real one-move AI of the hybrid lesson, PAID unless
  *                        --dry (moves.ts; see README.md)
+ *   npm run tutor -- help [--cap 8] [--dry] [--levels 1,3] [--personas new,weak]
+ *                        «Demande au prof» presses against the real help call, PAID
+ *                        unless --dry (help.ts; D110 stage 6)
  *   npm run tutor -- run --question 1 --persona owner [--exercise bac2022c-sc-ex2]
  *                        [--model sonnet|haiku] [--effort low|medium] [--turns 30] [--cap 2]
  *   npm run tutor -- run --questions 1,2,3a,3b --persona owner [--turns 30] [--cap 8]
@@ -72,6 +75,7 @@ import {
   SimStudent,
 } from './simStudent';
 import { conductCommand } from './conduct';
+import { helpCommand } from './help';
 import { movesCommand } from './moves';
 
 const root = path.resolve(__dirname, '..', '..');
@@ -556,6 +560,14 @@ async function main(): Promise<void> {
     await runCommand(a);
   } else if (cmd === 'conduct') {
     conductCommand(a, load, root, outDir);
+  } else if (cmd === 'help') {
+    await helpCommand(a, load, outDir, () => {
+      const key = apiKey();
+      if (!key) {
+        throw new Error('no CLAUDE_API_KEY (shell or .env.llm.local)');
+      }
+      return createMessagesTransport({ apiKey: key });
+    });
   } else if (cmd === 'moves') {
     await movesCommand(a, load, root, outDir, () => {
       const key = apiKey();

@@ -21,6 +21,7 @@ import type { Rich } from '../../../../content/schema';
 import { RichView } from '../../../../lesson/feed/RichView';
 import { MathBlock } from '../../../../lesson/math/MathBlock';
 import { theme } from '../../../../theme';
+import { AiHelpPanel } from '../aihelp/AiHelpPanel';
 import { FigureView } from '../FigureView';
 import { FillLine } from './FillLine';
 
@@ -289,6 +290,8 @@ export function LadderView({
   disabled,
   busy,
   onLine,
+  frameId,
+  revealed = false,
 }: {
   ladder: Ladder;
   /** The levels opened so far (1 to 3); 0 shows nothing. */
@@ -298,6 +301,13 @@ export function LadderView({
   disabled: boolean;
   busy: boolean;
   onLine: (raw: string) => void;
+  /**
+   * The step: «Demande au prof» sits under the level just opened (D110);
+   * absent: no help buttons. Once the solution is shown they move under it
+   * (StepCard).
+   */
+  frameId?: string;
+  revealed?: boolean;
 }) {
   const [opened, setOpened] = useState<ReadonlySet<Level>>(new Set());
   if (level < 1) {
@@ -335,6 +345,9 @@ export function LadderView({
         </View>
       ))}
       {card(now)}
+      {frameId !== undefined && !revealed && (
+        <AiHelpPanel frameId={frameId} level={now} ladder={ladder} />
+      )}
     </View>
   );
 }

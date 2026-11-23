@@ -28,6 +28,7 @@
  * never sent deep; the light tier may hand it over (permitsHandover) under the
  * deep limits, in essential mode only for the reasons listed above.
  */
+import type { AiBudget } from '../ai/budget/monthly';
 import { MOVE_EXPECTED_CHARGE_USD } from '../ai/config';
 import type { SpendLedger } from '../planner/llm/costCap';
 import type { KeyValueStore } from '../storage/kv';
@@ -230,4 +231,29 @@ export function routeCall(out: ActOut, allowance: Allowance): AiTier | null {
   return out.tier === 'deep' && allowance.permits('light', out.reason)
     ? 'light'
     : null;
+}
+
+/**
+ * The board's allowance inside the student's monthly AI budget (D110,
+ * docs/AI_HELP_PLAN.md §7): every move is charged to the month too; the
+ * month spent (or the day's ceiling) leaves the prepared replies only;
+ * past 75% the days are paced (src/ai/budget/monthly.ts), the tiers stay.
+ * The per-question limits stay.
+ */
+export function budgetedAllowance(
+  a: Allowance,
+  b: AiBudget,
+  expected: Readonly<Record<AiTier, number>> = MOVE_EXPECTED_CHARGE_USD,
+): Allowance {
+  const open = (tier: AiTier): boolean =>
+    b.state().kind === 'ok' && b.permits(expected[tier]);
+  return {
+    mode: () => (b.state().kind === 'spent' ? 'prepared_only' : a.mode()),
+    permits: (tier, reason) => open(tier) && a.permits(tier, reason),
+    permitsHandover: reason => open('deep') && a.permitsHandover(reason),
+    add: (tier, usd) => {
+      a.add(tier, usd);
+      b.add(usd);
+    },
+  };
 }

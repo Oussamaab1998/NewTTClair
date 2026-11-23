@@ -28,7 +28,12 @@ import {
   type ToolResultBlock,
 } from '../transport/wire';
 import type { KeyValueStore } from '../../storage/kv';
-import { storeTeacherAllowance, type TeacherAllowance } from './allowance';
+import {
+  budgetTeacherAllowance,
+  storeTeacherAllowance,
+  type TeacherAllowance,
+} from './allowance';
+import type { AiBudget } from '../budget/monthly';
 import { cannedTeacher } from './canned';
 import { TEACHER_PROMPT, teacherUserText } from './prompt';
 import {
@@ -260,6 +265,11 @@ export function liveTeacher(o: {
   /** Tests inject a transport (never a real call). */
   transport?: MessagesTransport;
   dailyUsd?: number;
+  /**
+   * The student's monthly AI budget (D110): it replaces the teacher's own
+   * day's cap; past 75% of the month the days are paced (Sonnet stays).
+   */
+  budget?: AiBudget;
   onCall?: (log: TeacherCallLog) => void;
 }): TeacherAi {
   if (o.devTeacher === 'canned') {
@@ -267,6 +277,30 @@ export function liveTeacher(o: {
   }
   if (!o.transport && o.apiKey.length === 0) {
     return noTeacher;
+  }
+  if (o.budget) {
+    const budget = o.budget;
+    const transport =
+      o.transport ?? createMessagesTransport({ apiKey: o.apiKey });
+    const allowance = budgetTeacherAllowance(budget);
+    const on = o.onCall && { onCall: o.onCall };
+    const sonnet = createTeacher({ transport, allowance, ...on });
+    return async (req, signal) => {
+      const s = budget.state();
+      if (s.kind === 'spent') {
+        return { ok: false, reason: 'spent', until: s.until };
+      }
+      const r = await sonnet(req, signal);
+      if (!r.ok && r.reason === 'spent') {
+        const after = budget.state();
+        return {
+          ok: false,
+          reason: 'spent',
+          until: after.kind === 'spent' ? after.until : 'day',
+        };
+      }
+      return r;
+    };
   }
   return createTeacher({
     transport: o.transport ?? createMessagesTransport({ apiKey: o.apiKey }),

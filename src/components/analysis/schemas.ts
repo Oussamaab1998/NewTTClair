@@ -13,12 +13,22 @@ import {
   evalFn,
   fnEntry,
   FN_IDS,
+  isFnId,
   limitProbe,
   signChangeOf,
   type FnId,
 } from '../../engine/analysis';
 
-export const FnIdSchema = z.enum(FN_IDS);
+/** A registry function, or an example's own `expr:` function (D110), read by the safe parser. */
+export const FnIdSchema = z.union([
+  z.enum(FN_IDS),
+  z
+    .templateLiteral(['expr:', z.string()])
+    .refine(v => isFnId(v), { message: 'expr: needs an expression in x' })
+    // Only the help answers draw their own function (the planner's and the
+    // tutor's prompts keep the list: src/planner/llm/catalog.ts).
+    .meta({ helpOnly: true }),
+]);
 
 export const IntervalSchema = z
   .array(z.number())
@@ -65,6 +75,10 @@ export function checkDomain(
   ctx: Ctx,
   path: string = 'domain',
 ): boolean {
+  // An `expr:` that does not read is already an issue of the field.
+  if (!isFnId(fn)) {
+    return false;
+  }
   const safe = fnEntry(fn).safeAbsX;
   const [a, b] = ix(domain);
   if (safe !== undefined && (Math.abs(a) > safe || Math.abs(b) > safe)) {

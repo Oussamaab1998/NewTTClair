@@ -12,7 +12,13 @@ import type { QuestionNotes } from '../ai/packs/notes';
 import { createMessagesTransport } from '../ai/transport/messagesApi';
 import { storeLedger } from '../planner/llm/costCap';
 import type { KeyValueStore } from '../storage/kv';
-import { createAllowance, routeCall, storeQuestionLedger } from './allowance';
+import {
+  budgetedAllowance,
+  createAllowance,
+  routeCall,
+  storeQuestionLedger,
+} from './allowance';
+import type { AiBudget } from '../ai/budget/monthly';
 import type { Mover, Templates } from './mover';
 import { templates } from './replies/fill';
 
@@ -37,11 +43,16 @@ export function liveAi(o: {
    * live mover; no call, no allowance, nothing spent.
    */
   devMover?: Mover | null;
+  /**
+   * The student's monthly AI budget (D110): it replaces the board's own
+   * day's cap (the per-question limits stay); past 75% no deep call.
+   */
+  budget?: AiBudget;
 }): { mover: Mover; templates: Templates } {
   if (o.devMover) {
     return { mover: o.devMover, templates };
   }
-  const allowance = createAllowance({
+  const own = createAllowance({
     ledger: storeLedger(o.store, HYBRID_SPEND_KEY, today),
     question: storeQuestionLedger(
       o.store,
@@ -49,7 +60,9 @@ export function liveAi(o: {
       `${o.exerciseId}/${o.questionId}`,
       today,
     ),
+    ...(o.budget && { dailyUsd: Number.POSITIVE_INFINITY }),
   });
+  const allowance = o.budget ? budgetedAllowance(own, o.budget) : own;
   const inner = createMover({
     transport: o.transport ?? createMessagesTransport({ apiKey: o.apiKey }),
     allowance,

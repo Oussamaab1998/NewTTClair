@@ -74,6 +74,7 @@ import { TutorMessage } from '../tutor/TutorMessage';
 import { ladderFor } from '../../../content/help/help';
 import { CasePanel, type CaseBusy } from './CasePanel';
 import { LadderView } from './ladder/LadderView';
+import { AiHelpPanel } from './aihelp/AiHelpPanel';
 import { FigureView } from './FigureView';
 import { DockHidden } from '../../../lesson/worksheet/Dock';
 import { LineEntry } from './LineEntry';
@@ -556,6 +557,8 @@ export function StepCard(p: StepCardProps) {
           disabled={p.waiting}
           busy={busy('line')}
           onLine={raw => act('line', { kind: 'line', raw })}
+          frameId={frame.frameId}
+          revealed={revealed}
         />
       )}
       {p.exchanges.map(x => {
@@ -577,6 +580,15 @@ export function StepCard(p: StepCardProps) {
           />
         );
       })}
+      {/* «Demande au prof» under the full solution once shown (D110). */}
+      {ladder && revealed && (
+        <AiHelpPanel
+          key={`help-${frame.frameId}`}
+          frameId={frame.frameId}
+          level="solution"
+          ladder={ladder}
+        />
+      )}
       {p.readback && (
         <View style={styles.readback} testID="hybrid-readback">
           <Text style={styles.readbackAsk}>{t('method.readback.ask')}</Text>

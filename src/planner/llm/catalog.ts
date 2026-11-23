@@ -103,15 +103,25 @@ function typeOf(
 }
 
 /** Compact TypeScript-like props type of a component, as the model reads it. */
-export function propsOf(id: ComponentName): string {
+export function propsOf(
+  id: ComponentName,
+  /**
+   * Keep balls / draw / k (the help answers, D110: an example draws its own
+   * urn, never the exercise's).
+   */
+  o: { keepExperiment?: boolean } = {},
+): string {
   const meta = REGISTRY[id];
   if (!meta) {
     throw new Error(`${id} not in registry`);
   }
-  const s = zodToJsonSchema(meta.aiSchema ?? meta.schema);
+  // The help menu (keepExperiment) also keeps the help-only choices (expr:).
+  const s = zodToJsonSchema(meta.aiSchema ?? meta.schema, undefined, {
+    keepHelpOnly: o.keepExperiment === true,
+  });
   const drop = new Set([
     ...(LLM_PROPS_EXCLUDED[id] ?? []),
-    ...(meta.usesExperiment ? EXPERIMENT_FIELDS : []),
+    ...(meta.usesExperiment && !o.keepExperiment ? EXPERIMENT_FIELDS : []),
   ]);
   const properties = isObj(s.properties) ? s.properties : {};
   const slots: readonly string[] =
@@ -163,7 +173,9 @@ export function catalogText(): string {
       e =>
         `- ${e.id}: ${e.whenToUse} Student: ${e.studentAction} Teaches: ${
           e.teaches.join(', ') || '(what the inner component teaches)'
-        }. props: ${e.props}${e.propsNote ? ` Props rules: ${e.propsNote}` : ''}`,
+        }. props: ${e.props}${
+          e.propsNote ? ` Props rules: ${e.propsNote}` : ''
+        }`,
     )
     .join('\n');
 }

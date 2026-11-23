@@ -266,6 +266,13 @@ describe('TeacherScreen', () => {
       /الأستاذ يرجع غدوة/,
     );
     await screen.unmount();
+    // The month's AI budget spent (D110): back at the start of next month.
+    await open(fakeAi({ ok: false, reason: 'spent', until: 'month' }).ai);
+    await ask('x');
+    expect(screen.getByTestId('teacher-spent')).toHaveTextContent(
+      /أوّل الشهر الجاي/,
+    );
+    await screen.unmount();
     await open(fakeAi({ ok: false, reason: 'failed' }).ai);
     await ask('x');
     expect(screen.getByTestId('teacher-failed')).toHaveTextContent(

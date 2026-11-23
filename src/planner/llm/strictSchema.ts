@@ -68,18 +68,51 @@ export const LIMITS = { depth: 10, properties: 5000, enumValues: 1000 };
 const isObj = (v: unknown): v is JsonSchema =>
   v !== null && typeof v === 'object' && !Array.isArray(v);
 
-/** zod -> plain JSON Schema (input side: defaults make a field optional). */
+/**
+ * Drops the choices only the help answers may use (`helpOnly` in a schema's
+ * meta, D110: an example's own `expr:` function), so the planner's and the
+ * tutor's schemas and prompts read as before.
+ */
+export function dropHelpOnly(s: unknown): unknown {
+  if (Array.isArray(s)) {
+    return s.map(dropHelpOnly);
+  }
+  if (!isObj(s)) {
+    return s;
+  }
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(s)) {
+    if ((k === 'anyOf' || k === 'oneOf') && Array.isArray(v)) {
+      const kept = v.filter(x => !(isObj(x) && x.helpOnly === true));
+      if (kept.length === 1) {
+        Object.assign(out, dropHelpOnly(kept[0]));
+        continue;
+      }
+      out[k] = kept.map(dropHelpOnly);
+      continue;
+    }
+    out[k] = dropHelpOnly(v);
+  }
+  return out;
+}
+
+/**
+ * zod -> plain JSON Schema (input side: defaults make a field optional).
+ * Help-only choices are dropped unless `keepHelpOnly` (the help menu, D110).
+ */
 export function zodToJsonSchema(
   schema: z.ZodType,
   override?: (zodSchema: unknown, json: JsonSchema) => void,
+  o: { keepHelpOnly?: boolean } = {},
 ): JsonSchema {
-  return z.toJSONSchema(schema, {
+  const json = z.toJSONSchema(schema, {
     io: 'input',
     unrepresentable: 'throw',
     ...(override && {
       override: ctx => override(ctx.zodSchema, ctx.jsonSchema as JsonSchema),
     }),
   }) as JsonSchema;
+  return o.keepHelpOnly ? json : (dropHelpOnly(json) as JsonSchema);
 }
 
 function nullable(s: JsonSchema): JsonSchema {

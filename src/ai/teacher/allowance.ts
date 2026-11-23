@@ -7,6 +7,7 @@
  * lesson is never blocked). The real cost of each call is charged (the
  * context and his question are his own, never shared by other students).
  */
+import type { AiBudget } from '../budget/monthly';
 import { AI_MODELS, aiCostUsd } from '../config';
 import type { AiUsage } from '../transport/wire';
 import { storeLedger, type SpendLedger } from '../../planner/llm/costCap';
@@ -77,4 +78,20 @@ export function storeTeacherAllowance(
     ledger: storeLedger(store, TEACHER_SPEND_KEY, o.today ?? today),
     ...(o.dailyUsd !== undefined && { dailyUsd: o.dailyUsd }),
   });
+}
+
+/**
+ * The teacher's allowance inside the student's monthly AI budget (D110,
+ * docs/AI_HELP_PLAN.md §7), in place of its own day's cap: an answer is
+ * made while one more fits in the day's ceiling and the month.
+ */
+export function budgetTeacherAllowance(
+  b: AiBudget,
+  expectedUsd: number = TEACHER_EXPECTED_USD,
+): TeacherAllowance {
+  return {
+    permits: () => b.state().kind === 'ok' && b.permits(expectedUsd),
+    add: usd => b.add(usd),
+    spent: () => b.monthUsd(),
+  };
 }

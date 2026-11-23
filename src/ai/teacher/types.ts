@@ -70,7 +70,12 @@ export type TeacherResult =
    * glossary answers still work); 'failed': no answer passed the checks, or
    * the call failed (no key, offline, refused).
    */
-  | { ok: false; reason: 'spent' | 'failed' };
+  | {
+      ok: false;
+      reason: 'spent' | 'failed';
+      /** With 'spent' under the monthly budget (D110): back tomorrow or on the 1st. */
+      until?: 'day' | 'month';
+    };
 
 /** The AI teacher: never throws; a result for every request. */
 export type TeacherAi = (

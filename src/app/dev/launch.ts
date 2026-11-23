@@ -51,6 +51,10 @@
  *   -devTeacher canned  the teacher's screen answers every question with
  *                      its fixed, checked example after a moment (no model
  *                      call, nothing spent; src/ai/teacher/canned.ts)
+ *   -devHelp canned|slow|off  «Demande au prof» under the help levels
+ *                      (D110): a fixed, checked answer at once or after
+ *                      4 s (the wait), no model call; `off` hides the
+ *                      buttons (src/ai/help/canned.ts)
  *   -devHybridActs "start,dontKnow,dontKnow,line:(2/3)*(1/4)=1/6,back"
  *                      the lesson board plays these acts once it is open, one
  *                      per answer, through the path its buttons use: `start`
@@ -399,6 +403,16 @@ export const devMoverAtLaunch = (): Mover | null =>
 /** `-devTeacher canned`: the teacher's free stand-in (src/ai/teacher); anything else is ignored. */
 export const devTeacherAtLaunch = (): 'canned' | null =>
   stringArg('devTeacher') === 'canned' ? 'canned' : null;
+
+/**
+ * `-devHelp canned|slow|off` (D110): «Demande au prof» answers with a fixed
+ * answer at once (`canned`) or after a few seconds (`slow`, the wait),
+ * never calling; `off` hides the buttons.
+ */
+export const devHelpAtLaunch = (): 'canned' | 'slow' | 'off' | null => {
+  const v = stringArg('devHelp');
+  return v === 'canned' || v === 'slow' || v === 'off' ? v : null;
+};
 
 export function runDevBench() {
   if (arg('devBench') !== 'events') {

@@ -39,6 +39,7 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { nextMonthNumber } from '../../../../ai/budget/monthly';
 import { blocksText } from '../../../../ai/move/mover';
 import { arabiziNotes } from '../../../../ai/teacher/arabizi';
 import { teacherContext } from '../../../../ai/teacher/context';
@@ -94,7 +95,7 @@ type Answer =
       blocks: TeacherBlock[];
       source: 'glossary' | 'ai' | 'canned';
     }
-  | { kind: 'none'; reason: 'spent' | 'failed' };
+  | { kind: 'none'; reason: 'spent' | 'failed'; until?: 'day' | 'month' };
 
 interface Turn {
   id: string;
@@ -123,7 +124,8 @@ const answerChars = (blocks: readonly TeacherBlock[]): number =>
 /** Words he selected, between quotes as a quote. */
 const quoted = (s: string): string => ['«', s, '»'].join('');
 
-function AnswerBlocks({ blocks }: { blocks: readonly TeacherBlock[] }) {
+/** Also the help answers' blocks (aihelp/AiHelpPanel.tsx, D110). */
+export function AnswerBlocks({ blocks }: { blocks: readonly TeacherBlock[] }) {
   return (
     <View style={styles.blocks}>
       {blocks.map((b, i) =>
@@ -354,7 +356,11 @@ export function TeacherScreen({
             costUsd: r.answer.costUsd,
           });
         } else {
-          land(id, { kind: 'none', reason: r.reason });
+          land(id, {
+            kind: 'none',
+            reason: r.reason,
+            ...(r.until && { until: r.until }),
+          });
           onEvent?.({ t: 'teacher_no_answer', reason: r.reason });
         }
       } catch {
@@ -659,11 +665,19 @@ export function TeacherScreen({
                 {a?.kind === 'none' && (
                   <View style={styles.notice} testID={`teacher-${a.reason}`}>
                     <Text style={styles.noticeText}>
-                      {t(
-                        a.reason === 'spent'
-                          ? 'hybrid.teacher.spent'
-                          : 'hybrid.teacher.failed',
-                      )}
+                      {a.reason === 'spent' && a.until === 'month'
+                        ? t('hybrid.teacher.spentMonth', {
+                            month: t(
+                              `hybrid.aiHelp.months.${
+                                nextMonthNumber(Date.now()) as 1 | 12
+                              }` as 'hybrid.aiHelp.months.1',
+                            ),
+                          })
+                        : t(
+                            a.reason === 'spent'
+                              ? 'hybrid.teacher.spent'
+                              : 'hybrid.teacher.failed',
+                          )}
                     </Text>
                   </View>
                 )}

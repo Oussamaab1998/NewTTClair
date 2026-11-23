@@ -8,6 +8,7 @@ import {
   checkEquivalence,
   evaluateReal,
   parseExpression,
+  toLatex,
   type Node,
 } from './expression';
 import { EngineError, frac, type Fraction } from './rational';
@@ -76,8 +77,24 @@ export const FUNCTION_REGISTRY = [
   },
 ] as const satisfies readonly FnEntry[];
 
-export type FnId = (typeof FUNCTION_REGISTRY)[number]['id'];
-export const FN_IDS = FUNCTION_REGISTRY.map(e => e.id) as [FnId, ...FnId[]];
+/** A function of the registry, by its id. */
+export type RegistryFnId = (typeof FUNCTION_REGISTRY)[number]['id'];
+/**
+ * A function an example of the help AI draws (D110, docs/AI_HELP_PLAN.md
+ * §4c): `expr:` then an expression in x, read by the safe parser only (hard
+ * rule 2: never eval), e.g. `expr:(e^x+e^(-x))/2`.
+ */
+export type ExprFnId = `expr:${string}`;
+export type FnId = RegistryFnId | ExprFnId;
+/** The registry's ids (an expression id is valid too: see isFnId). */
+export const FN_IDS = FUNCTION_REGISTRY.map(e => e.id) as [
+  RegistryFnId,
+  ...RegistryFnId[],
+];
+
+export const EXPR_FN_PREFIX = 'expr:';
+/** The longest expression an example may draw. */
+export const EXPR_FN_MAX = 120;
 
 const AST = new Map<string, Node>(
   FUNCTION_REGISTRY.map(e => {
@@ -88,12 +105,47 @@ const AST = new Map<string, Node>(
     return [e.id, r.ast];
   }),
 );
+/** Expression functions read so far (each parsed once). */
+const EXPR_ENTRIES = new Map<string, FnEntry>();
+
+/** Reads an `expr:` id with the safe parser and keeps it (false: not an expression in x). */
+function readExprFn(id: string): boolean {
+  if (!id.startsWith(EXPR_FN_PREFIX)) {
+    return false;
+  }
+  if (EXPR_ENTRIES.has(id)) {
+    return true;
+  }
+  const expr = id.slice(EXPR_FN_PREFIX.length).trim();
+  if (expr === '' || expr.length > EXPR_FN_MAX) {
+    return false;
+  }
+  const r = parseExpression(expr, { maxLength: EXPR_FN_MAX });
+  if (!r.ok) {
+    return false;
+  }
+  AST.set(id, r.ast);
+  EXPR_ENTRIES.set(id, { id, expr, latex: `f(x)=${toLatex(r.ast)}` });
+  return true;
+}
+
+const fail = (id: string): never => {
+  throw new EngineError(`${id}: unknown function`);
+};
 
 export function isFnId(id: string): id is FnId {
-  return AST.has(id);
+  return AST.has(id) || readExprFn(id);
 }
 
 export function fnEntry(id: FnId): FnEntry {
+  if (id.startsWith(EXPR_FN_PREFIX)) {
+    readExprFn(id);
+    const e = EXPR_ENTRIES.get(id);
+    if (!e) {
+      throw new EngineError(`${id}: not an expression in x`);
+    }
+    return e;
+  }
   return FUNCTION_REGISTRY.find(e => e.id === id)!;
 }
 
@@ -116,7 +168,7 @@ export function evalFn(id: FnId, x: number): number {
   if (entry.exclude?.includes(x)) {
     return NaN;
   }
-  return evaluateReal(AST.get(id)!, { x });
+  return evaluateReal(AST.get(id) ?? fail(id), { x });
 }
 
 /** Central difference, for visuals (exact derivatives live in content). */
@@ -211,10 +263,7 @@ const close = (a: number, b: number) =>
  * inside the safe range; excluded points (NaN) are skipped. A check, not a
  * proof: the proof is the student's computation of f(-x).
  */
-export function parity(
-  id: FnId,
-  xs: readonly number[] = PARITY_XS,
-): Parity {
+export function parity(id: FnId, xs: readonly number[] = PARITY_XS): Parity {
   const limit = fnEntry(id).safeAbsX ?? Infinity;
   const pairs = xs
     .filter(x => x > 0 && x <= limit)

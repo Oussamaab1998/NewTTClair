@@ -72,6 +72,10 @@ import {
   type TeacherAi,
 } from './teacher';
 import { useHybridSession } from './useHybridSession';
+import { AiHelpContext, useAiHelp } from './aihelp/useAiHelp';
+import type { AiBudget } from '../../../ai/budget/monthly';
+import type { HelpAi, MenuEntry } from '../../../ai/help';
+import type { QuestionCtx } from '../../../hybrid/conductor/conductor';
 import { loadErrors } from '../../../mistakes/log';
 import { errorView, type ErrorView } from '../../../mistakes/view';
 import { appStore } from '../../../storage/appStore';
@@ -105,6 +109,12 @@ export interface HybridLessonScreenProps {
   templates?: Templates;
   /** The teacher's answers (default: none; the glossary still answers). */
   teacher?: TeacherAi;
+  /** «Demande au prof» under the help levels (D110; default: no buttons). */
+  help?: HelpAi;
+  /** The month's AI budget the help reads (default: no limit). */
+  helpBudget?: AiBudget;
+  /** The components a help answer may show (default: none, text only). */
+  helpMenu?: (ctx: QuestionCtx) => MenuEntry[];
   /** Tests: memory stores. */
   store?: KeyValueStore;
   doneRecord?: DoneRecord;
@@ -183,6 +193,17 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
   // «Mes erreurs» over the board (null: closed), on one error or its list.
   const [errorsAt, setErrorsAt] = useState<{ id: string | null } | null>(null);
   const [errorStore] = useState(() => p.store ?? appStore());
+  // «Demande au prof» under the help levels (D110): its answers, and its
+  // wait, which dims the board like a move's (B9).
+  const help = useAiHelp({
+    ai: p.help ?? null,
+    budget: p.helpBudget ?? null,
+    store: errorStore,
+    ctx: s.ctx,
+    state: s.state,
+    ...(p.helpMenu && { menu: p.helpMenu }),
+  });
+  const boardWaiting = s.waiting || help.pending;
   const { ended: questionDone, errorsHere } = s;
   const errorsMet = useMemo(() => {
     if (!questionDone || errorsHere.length === 0) {
@@ -417,6 +438,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
     >
       {/* A long press on a formula or on the paper's French asks the teacher. */}
       <AskProvider exerciseId={s.ctx.exerciseId} onAsk={askTeacher}>
+        <AiHelpContext.Provider value={help}>
         <DockProvider store={dock}>
           <View style={styles.header}>
             <Pressable
@@ -613,7 +635,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                     next={s.strip.next}
                     exchanges={s.card}
                     readback={s.readback}
-                    waiting={s.waiting}
+                    waiting={boardWaiting}
                     experiment={experiment}
                     live={s.live}
                     onAct={s.send}
@@ -636,9 +658,9 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                   {/* He can switch to writing the rest alone at any step. */}
                   {s.soloPossible && (
                     <Pressable
-                      style={[styles.switch, s.waiting && styles.off]}
+                      style={[styles.switch, boardWaiting && styles.off]}
                       accessibilityRole="button"
-                      disabled={s.waiting}
+                      disabled={boardWaiting}
                       testID="hybrid-switch-solo"
                       onPress={startSolo}
                     >
@@ -691,6 +713,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
             </AskProvider>
           </BoardSheet>
         </DockProvider>
+        </AiHelpContext.Provider>
       </AskProvider>
       {/* Last child of the root: it fills the board (not a Modal, see teacher/index.ts). */}
       <TeacherScreen

@@ -119,6 +119,18 @@ const samples: Record<EventType, Record<string, unknown>> = {
     misconceptionId: 'mut.adds_along_path',
     correct: true,
   },
+  ai_help: {
+    t: 'ai_help',
+    action: 'shown',
+    kind: 'example',
+    level: '2',
+    press: 1,
+    model: 'sonnet',
+    ms: 5400,
+    usd: 0.017,
+    component: 'ProbabilityTree',
+    refusals: 0,
+  },
   error_noted: {
     t: 'error_noted',
     misconceptionId: 'mut.adds_along_path',

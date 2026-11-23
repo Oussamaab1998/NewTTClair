@@ -15,6 +15,12 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useAccount } from '../../../account/AccountProvider';
+import {
+  AI_MONTHLY_USD,
+  GUEST_MONTHLY_USD,
+  storeBudget,
+} from '../../../ai/budget/monthly';
 import { localLlmConfig } from '../../../config/llm';
 import type { SectionId, Year } from '../../../content/curriculum';
 import { appStore } from '../../../storage/appStore';
@@ -57,6 +63,7 @@ export function MainTabs({
   teacher?: TeacherAi;
 }) {
   const kv = useMemo(() => store ?? appStore(), [store]);
+  const account = useAccount();
   const [liveTeacherAi] = useState(
     () =>
       teacher ??
@@ -64,6 +71,11 @@ export function MainTabs({
         store: kv,
         apiKey: localLlmConfig().anthropicApiKey,
         devTeacher: devOnly?.devTeacherAtLaunch() ?? null,
+        // The month's AI budget, shared with the lessons (D110).
+        budget: storeBudget(kv, {
+          monthlyUsd:
+            account.gate && !account.full ? GUEST_MONTHLY_USD : AI_MONTHLY_USD,
+        }),
       }),
   );
   const [tab, setTab] = useState<MainTab>(initialTab);

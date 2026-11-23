@@ -754,3 +754,29 @@ The owner tested the tree exercise with a real student on Android, then approved
   - **An engine addition:** toward ±∞, a numbers run that an overflow cut after fewer than 8 points is read again on a finer grid (16 points a decade): ex4's own similar question e^(2x)/(1 + e^(4x)) was «unknown» (5 points before e^(4x) overflows) and is now confirmed. Only runs that were unclear can change.
   - **The small additions of the two 4ème Mathématiques exercises** (owner's yes on `docs/exercises/BAC-M-LN-EX1.md` and `BAC-M-EXP-EX1.md`): `fn_derivative` takes `exclude` (its fixed check points skip a pole; the specs skip samples there); `fn_variation` and `fn_sketch` without `top` (no node, the cards are picks); `fn_rewrite` («Vérifier que f(x) = …», cards `idea`, `rewrite`, `conclude`, one `expr` node with the calculation first); `fn_tangent` (cards `slope`, `parallel`, `value`, `line`, `conclude`: the values f′(a) and f(a), exact, then `f′(a)(x − a) + f(a)` with the numbers down to the printed equation; «T : y =» stays on the paper skeleton, a line with y reads nothing). Value lines of an analysis question read e, ln and powers as reals (exact where `exactValue` reaches: ln 1 = 0, e⁰ = 1; else a float within rounding of a small fraction; e and ln 2 alone stay «not a number»), and their calculator gets e, □ⁿ, ln. On ex4 this makes lines such as `e^0/(1+e^0) = 1/2` readable (they were unreadable); nothing it accepted changes.
   - **Still not done:** the AI tutor's analysis prompt (`ma2`) and voice for limit lines; ex4 A2 itself on lim lines (on the owner's yes); the two exercises' content (another build).
+- **D110. «Demande au prof» on every help level: the AI back in the exercise (stages 0 to 5 built, uncommitted)** (owner, 2026-11-22: "we lost our AI assistance in the exercise direction"; the mockup canvas «MathClair · Aide du prof», https://claude.ai/artifact/PkQc4vJ5MXeMvWz7QtPYtP, then "Yes, write the plan", then "Yes, use defaults"; plan `docs/AI_HELP_PLAN.md`, what was built and the changes from the plan in its Progress section).
+  - **Why:** the cost plan, D87, D88 and D89 each took a piece. «Je ne sais pas» never calls the AI now, a solo line never does, and the board sends no free text. The student meets the AI only in «Le prof».
+  - **The owner's choices:**
+    - two buttons, «Un autre exemple» and «Explique autrement», under each help level and the full solution; a wrong line comes later;
+    - Haiku first, Sonnet when complex (the rule is in the app, plan §5). Changed on 2026-11-23 after the live measurement: Sonnet answers every press; then, owner: "Keep Sonnet past 75% of the month": no model switch anywhere (help, teacher, board moves), the days are paced instead (what is left of the month shared over the days left, at least $0.05 a day);
+    - $8 a month per student for now;
+    - the AI may use any component of any chapter the app teaches.
+  - **Kept:** hard rules 1, 4 and 6. The engine computes every number and checks every "=". An example declares its givens and is not the exercise. Components are validated and never fall back on the exercise's urn. No value of the question he has not found.
+  - **New inputs for the AI:** his «Mes erreurs» on the question's skills (`errorsDigest`), next to the warm-up the digest already carries.
+  - **A correction to the mockup:** the chip says «Mes erreurs» with no count (D8).
+  - **Defaults taken (plan §11):**
+    - one budget for all his AI;
+    - the calendar month in Tunisia time;
+    - $1 a day at most;
+    - 3 presses per level;
+    - $1 a month for a guest under the account lock;
+    - an analysis example draws its own `expr:` function (safe parser);
+    - no line to fill in v1.
+  - **Built:**
+    - the help call, the buttons and the answer card;
+    - the components of every chapter;
+    - one monthly budget charged by the board's moves, the teacher and the help.
+  - **Not done:**
+    - the live measurement (needs the owner's OK to spend);
+    - the teacher's review;
+    - the proxy that keeps the real budget.

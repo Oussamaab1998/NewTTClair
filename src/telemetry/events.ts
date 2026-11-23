@@ -389,6 +389,26 @@ export const EventSchema = z.discriminatedUnion('t', [
     correct: z.boolean().optional(),
     filter: z.enum(['all', 'nouvelle', 'en_cours', 'reussie']).optional(),
   }),
+  // «Demande au prof» under a help level (D110, docs/AI_HELP_PLAN.md §8):
+  // `stepId` is the step (frame id). No text: ids, the model, the time and
+  // the cost only. `asked` per press; then `shown` (an answer passed the
+  // checks), `failed` (with its reason) or `cancelled`; `feedback` is his
+  // «Ça t'a aidé ? Oui · Non».
+  z.strictObject({
+    ...base,
+    t: z.literal('ai_help'),
+    action: z.enum(['asked', 'shown', 'failed', 'cancelled', 'feedback']),
+    kind: z.enum(['example', 'explain']),
+    level: z.enum(['1', '2', '3', 'solution']),
+    press: z.number().int().min(1).max(10),
+    model: z.enum(['haiku', 'sonnet']).optional(),
+    ms: z.number().nonnegative().optional(),
+    usd: z.number().nonnegative().optional(),
+    component: Id.optional(),
+    refusals: z.number().int().nonnegative().optional(),
+    reason: z.enum(['refused', 'offline', 'spent', 'busy']).optional(),
+    helped: z.boolean().optional(),
+  }),
 ]);
 export type Event = z.infer<typeof EventSchema>;
 export type EventType = Event['t'];

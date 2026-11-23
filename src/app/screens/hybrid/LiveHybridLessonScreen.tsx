@@ -6,6 +6,13 @@
  */
 import React, { useState } from 'react';
 
+import {
+  AI_MONTHLY_USD,
+  GUEST_MONTHLY_USD,
+  storeBudget,
+} from '../../../ai/budget/monthly';
+import { useAccount } from '../../../account/AccountProvider';
+import { helpMenu, helpSchemaOf, liveHelp } from '../../../ai/help';
 import { exercisePack } from '../../../ai/tutor';
 import { localLlmConfig } from '../../../config/llm';
 import { liveAi } from '../../../hybrid/live';
@@ -33,6 +40,15 @@ const devLaunch: typeof DevLaunch | null = __DEV__
 export function LiveHybridLessonScreen(
   p: Omit<HybridLessonScreenProps, 'mover' | 'templates'>,
 ) {
+  // One AI budget a month for all his AI: the board's moves, the teacher and
+  // «Demande au prof» (D110); a guest under the account lock has less.
+  const account = useAccount();
+  const [helpBudget] = useState(() =>
+    storeBudget(p.store ?? appStore(), {
+      monthlyUsd:
+        account.gate && !account.full ? GUEST_MONTHLY_USD : AI_MONTHLY_USD,
+    }),
+  );
   const [ai] = useState(() =>
     liveAi({
       store: p.store ?? appStore(),
@@ -43,6 +59,7 @@ export function LiveHybridLessonScreen(
         exercisePack(p.loaded, p.raw as never).questions.get(p.questionId)
           ?.notes ?? null,
       devMover: devOnly?.devMoverAtLaunch() ?? null,
+      budget: helpBudget,
     }),
   );
   // The teacher's own calls and allowance (`-devTeacher canned`: a free stand-in).
@@ -51,8 +68,22 @@ export function LiveHybridLessonScreen(
       store: p.store ?? appStore(),
       apiKey: localLlmConfig().anthropicApiKey,
       devTeacher: devOnly?.devTeacherAtLaunch() ?? null,
+      budget: helpBudget,
     }),
   );
+  // «Demande au prof» (D110): the help call (`-devHelp canned|slow`: a free
+  // stand-in; `off`: no buttons).
+  const [help] = useState(() => {
+    const dev = devLaunch?.devHelpAtLaunch() ?? null;
+    return dev === 'off'
+      ? null
+      : liveHelp({
+          budget: helpBudget,
+          apiKey: localLlmConfig().anthropicApiKey,
+          devHelp: dev,
+          schemaOf: helpSchemaOf,
+        });
+  });
   const [devActs] = useState(() => devLaunch?.devHybridActsAtLaunch() ?? []);
   // «Dis ta ligne»: the phone's recognizer, on the device (docs/VOICE_PLAN.md).
   const [speech] = useState(() =>
@@ -69,6 +100,7 @@ export function LiveHybridLessonScreen(
         mover={ai.mover}
         templates={ai.templates}
         teacher={teacher}
+        {...(help && { help, helpBudget, helpMenu })}
         {...(devActs.length > 0 && { devActs })}
       />
     </SpeechProvider>
