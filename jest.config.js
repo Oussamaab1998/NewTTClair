@@ -9,5 +9,13 @@ module.exports = {
   moduleNameMapper: {
     'llmLocal\\.generated$': '<rootDir>/src/config/llmLocal.stub.ts',
   },
-  testPathIgnorePatterns: ['/node_modules/', '/ios/', '/android/', '/vendor/'],
+  // Worktrees under .claude/ are other checkouts: their own run tests them
+  // (inside one, <rootDir> is the worktree, so its tests still run).
+  testPathIgnorePatterns: [
+    '/node_modules/',
+    '/ios/',
+    '/android/',
+    '/vendor/',
+    '<rootDir>/.claude/',
+  ],
 };
