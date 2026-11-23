@@ -2,15 +2,15 @@
  * The home screen, all in French: a new student gets «Bienvenue» and one
  * suggested exercise (its warm-up first); a returning one gets «Reprends là
  * où tu en étais» at the question he was on. No effort counts and no
- * exam-session cards (owner, 2026-11-19). The domain cards open the chapters;
- * the sheet opens the exam paper.
+ * exam-session cards (owner, 2026-11-19). His class's chapters, two per line
+ * (owner, 2026-11-22): a chapter opens straight on its exercises; the sheet
+ * opens the exam paper.
  */
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import '../../../i18n';
 import i18n from '../../../i18n';
-import { CATALOG, summaryOf } from '../../exercises';
 import { partKey } from '../../../state/doneParts';
 import { memoryStore } from '../../../storage/kv';
 import { HomeScreen } from './HomeScreen';
@@ -89,9 +89,11 @@ describe('the home screen', () => {
     expect(
       screen.getByText('Contrôle 2022 · Maths · Exercice 2 · Question 1.b'),
     ).toBeOnTheScreen();
-    expect(
-      screen.getByLabelText('1 sur 6 questions terminées'),
-    ).toBeOnTheScreen();
+    // A thin bar, no row of numbered questions (owner, 2026-11-22).
+    expect(screen.getByTestId('home-hero-progress')).toHaveProp(
+      'accessibilityLabel',
+      '1 sur 6 questions terminées',
+    );
     expect(screen.getByText('Continuer')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('home-resume'));
     expect(h.onOpen).toHaveBeenCalledWith({
@@ -102,29 +104,26 @@ describe('the home screen', () => {
     expect(h.onPaper).toHaveBeenCalledWith('bac2022c-ex2');
   });
 
-  it('the domains open their chapters; the empty ones are «Bientôt»; no counts, no session cards', async () => {
+  it('his chapters, two per line: those with exercises open on them; the others are «Bientôt»; no tiles, no counts', async () => {
     const h = home();
     await render(h.el);
-    // Counted from the app's exercises (a new one changes the number, not the test).
-    const probability = CATALOG.filter(e => {
-      const s = summaryOf(e);
-      return s.ok && s.subject === 'probability';
-    }).length;
-    expect(screen.getByTestId('home-domain-probability')).toHaveTextContent(
-      new RegExp(`Probabilités${probability} exercicesDénombrement, lois`),
-    );
-    expect(screen.getByTestId('home-soon-sequences')).toHaveTextContent(
-      /SuitesBientôt/,
-    );
-    expect(screen.getByText('Chapitres')).toBeOnTheScreen();
+    expect(screen.getByText('Tes chapitres')).toBeOnTheScreen();
+    const ready = screen.getAllByTestId(/^home-chapter-/);
+    expect(ready.length).toBeGreaterThan(0);
+    expect(ready[0]).toHaveTextContent(/exercices?$/);
+    expect(screen.getByText('Bientôt')).toBeOnTheScreen();
+    expect(screen.getAllByTestId(/^home-soon-/).length).toBeGreaterThan(0);
+    // «Mes erreurs» and «Formules» are tabs, not tiles here.
+    expect(screen.queryByTestId('home-tile-errors')).toBeNull();
+    expect(screen.queryByTestId('home-tile-formulas')).toBeNull();
     expect(screen.queryByTestId('home-stats')).toBeNull();
     expect(screen.queryByTestId('home-session-bac2022p')).toBeNull();
-    expect(screen.queryByText('Sujets du bac')).toBeNull();
-    await fireEvent.press(screen.getByTestId('home-domain-analysis'));
-    expect(h.onList).toHaveBeenCalledWith({
-      kind: 'domain',
-      domain: 'analysis',
-    });
+    await fireEvent.press(ready[0]!);
+    const chapterId = String(ready[0]!.props.testID).replace(
+      'home-chapter-',
+      '',
+    );
+    expect(h.onList).toHaveBeenCalledWith({ kind: 'chapter', chapterId });
   });
 
   it('reads his class from the class picker: its line and its first suggestion', async () => {

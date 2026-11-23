@@ -212,9 +212,14 @@ describe('the domains', () => {
   });
 
   it('a domain card lists its exercises', () => {
-    expect(catalogOf(CATALOG, { domain: 'analysis' }).map(e => e.id)).toEqual([
-      'bac2022c-ex4',
-    ]);
+    // Counted from the app's exercises (a new one changes the list, not the test).
+    const analysis = CATALOG.filter(
+      e => e.result.ok && e.result.loaded.exercise.subject === 'analysis',
+    ).map(e => e.id);
+    expect(analysis[0]).toBe('bac2022c-ex4');
+    expect(catalogOf(CATALOG, { domain: 'analysis' }).map(e => e.id)).toEqual(
+      analysis,
+    );
   });
 });
 

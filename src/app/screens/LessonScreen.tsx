@@ -283,6 +283,8 @@ export function LessonScreen({
   );
   // The chapter open in the chapter picker (a lesson started there comes back to it).
   const [chapter, setChapter] = useState<string | null>(null);
+  // «Changer» on the home's class pill: the class picker as the page.
+  const [pickingClass, setPickingClass] = useState(false);
   // The onboarding, once per install, before the home (`-devOnboarding on|off`).
   const [onboarded, setOnboarded] = useState(() => {
     const dev = devOnly?.devOnboardingAtLaunch();
@@ -385,15 +387,58 @@ export function LessonScreen({
         />
       );
     }
+    if (props.home && list === null && pickingClass) {
+      const kv = appStore();
+      return (
+        <ClassPicker
+          initial={loadStudentClass(kv)}
+          onPick={next => {
+            saveStudentClass(kv, next);
+            account.classChanged(next);
+            setPickingClass(false);
+          }}
+          onBack={() => setPickingClass(false)}
+        />
+      );
+    }
     if (props.home && list === null) {
       // Mounted again after each lesson: what it shows is read fresh then.
       return (
         <HomeScreen
           onOpen={open}
           onPaper={setPaperFor}
-          onList={setList}
+          onList={l => {
+            setList(l);
+            if (l.kind === 'chapter') {
+              setChapter(l.chapterId);
+            }
+          }}
+          onClass={() => setPickingClass(true)}
           onProfile={() => setAccountPage({ route: 'profile' })}
           onCode={() => setAccountPage({ route: 'code' })}
+          eventStore={eventStore}
+          doneRecord={doneRecord}
+        />
+      );
+    }
+    if (props.home && list?.kind === 'chapter') {
+      // A home chapter card opens the chapter on its exercises (owner,
+      // 2026-11-22: no chapter list in between); back is the home.
+      return (
+        <ChaptersFlow
+          onOpen={open}
+          onPaper={setPaperFor}
+          onBack={() => {
+            setList(null);
+            setChapter(null);
+          }}
+          chapterId={chapter ?? list.chapterId}
+          onChapter={id => {
+            setChapter(id);
+            if (id === null) {
+              setList(null);
+            }
+          }}
           eventStore={eventStore}
           doneRecord={doneRecord}
         />

@@ -23,7 +23,6 @@ import type { ChapterExercise, ChapterRow } from './chapters';
 import { ChapterDomainIcon, ClockIcon } from './icons';
 
 const BACK_MARK = '→';
-const DONE_MARK = '✓';
 
 export interface ChapterScreenProps {
   row: ChapterRow;
@@ -113,6 +112,46 @@ export function ChapterScreen({
   );
 }
 
+/**
+ * Where he is in the exercise: a thin bar and one word (owner, 2026-11-22:
+ * no row of question chips; «Continuer» opens the question he is at).
+ */
+function ExerciseProgress({
+  item,
+  started,
+}: {
+  item: ChapterExercise;
+  started: boolean;
+}) {
+  const { t } = useTranslation();
+  const total = item.parts.length;
+  const done = item.done.length;
+  const frac = total > 0 ? done / total : 0;
+  const label =
+    item.state === 'done'
+      ? t('chapters.progressDone')
+      : started
+      ? t('chapters.progressAt', { q: partLabel(item.next) })
+      : t('chapters.progressNew');
+  return (
+    <View
+      style={styles.progress}
+      accessible
+      accessibilityLabel={`${label}, ${t('home.progressA11y', {
+        done,
+        total,
+      })}`}
+      testID={`chapter-progress-${item.entry.id}`}
+    >
+      <View style={styles.bar}>
+        <View style={[styles.barFill, { flex: frac }]} />
+        <View style={{ flex: 1 - frac }} />
+      </View>
+      <Text style={styles.progressText}>{label}</Text>
+    </View>
+  );
+}
+
 function ExerciseCard({
   item,
   onOpen,
@@ -146,8 +185,6 @@ function ExerciseCard({
     : '';
   const points = exercise.paper?.points;
   const open = (partId: string) => onOpen({ exerciseId: exercise.id, partId });
-  const doneSet = new Set(item.done);
-  const nextOpen = item.state === 'started' ? item.next : null;
   const started =
     item.state !== 'new' || exerciseStarted(store, exercise, new Set());
   const goLabel =
@@ -187,37 +224,7 @@ function ExerciseCard({
       {item.partial && (
         <Text style={styles.partial}>{t('chapters.partial')}</Text>
       )}
-      <View style={styles.chips}>
-        {item.parts.map(p => {
-          const done = doneSet.has(p);
-          const current = p === nextOpen;
-          const label = partLabel(p);
-          return (
-            <Pressable
-              key={p}
-              onPress={() => open(p)}
-              style={[
-                styles.chip,
-                done && styles.chipDone,
-                current && styles.chipCurrent,
-              ]}
-              accessibilityRole="button"
-              accessibilityLabel={`${t('lesson.part')} ${label}${
-                done
-                  ? `, ${t('picker.done')}`
-                  : current
-                  ? `, ${t('picker.current')}`
-                  : ''
-              }`}
-              testID={`chapter-part-${exercise.id}-${p}`}
-            >
-              <Text style={[styles.chipText, done && styles.chipTextDone]}>
-                {done ? `${DONE_MARK} ${label}` : label}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <ExerciseProgress item={item} started={started} />
       {onPaper && (
         <Pressable
           onPress={() => onPaper(exercise.id)}
@@ -326,38 +333,24 @@ const styles = StyleSheet.create({
     writingDirection: 'ltr',
   },
   partial: { ...theme.font.small, color: theme.color.inkMuted, ...ltrRight },
-  chips: {
-    flexDirection: theme.reading.row,
-    flexWrap: 'wrap',
-    gap: theme.space.xs,
-  },
-  chip: {
-    minWidth: theme.size.touch,
-    minHeight: theme.size.touch,
-    paddingHorizontal: theme.space.md,
-    borderRadius: theme.radius.chip,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.borderControl,
-    backgroundColor: theme.color.card,
+  progress: {
+    flexDirection: theme.frame.row,
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: theme.space.md,
   },
-  chipDone: {
-    backgroundColor: theme.color.correct.bg,
-    borderColor: theme.color.correct.ink,
+  bar: {
+    flex: 1,
+    flexDirection: theme.frame.row,
+    height: theme.size.roadLine * 2,
+    borderRadius: theme.size.roadLine,
+    backgroundColor: theme.color.track,
+    overflow: 'hidden',
   },
-  chipCurrent: {
-    backgroundColor: theme.color.highlighter,
-    borderColor: theme.color.inkEdge,
-  },
-  chipText: {
+  barFill: { backgroundColor: theme.color.correct.fill },
+  progressText: {
     ...theme.font.small,
-    color: theme.color.ink,
+    color: theme.color.inkMuted,
     writingDirection: 'ltr',
-  },
-  chipTextDone: {
-    fontFamily: theme.font.family.ui.bold,
-    color: theme.color.correct.text,
   },
   // «Voir l'énoncé»: quiet, the buttons under it stay the action.
   paperLink: {

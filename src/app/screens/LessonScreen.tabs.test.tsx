@@ -26,7 +26,7 @@ it('the onboarding first: not the home', async () => {
   expect(last(onAtHome)).toBe(false);
 });
 
-it('the home: yes; a domain’s chapter list: no; back home: yes', async () => {
+it('the home: yes; a chapter: no; back home: yes', async () => {
   markOnboarded(appStore(), NOW);
   const onAtHome = jest.fn();
   await render(
@@ -36,8 +36,13 @@ it('the home: yes; a domain’s chapter list: no; back home: yes', async () => {
   );
   expect(screen.getByTestId('home-screen')).toBeTruthy();
   expect(last(onAtHome)).toBe(true);
-  const domain = screen.getAllByTestId(/^home-domain-/)[0]!;
-  await fireEvent.press(domain);
+  // A chapter card opens the chapter straight on its exercises; back is the home.
+  const chapter = screen.getAllByTestId(/^home-chapter-/)[0]!;
+  await fireEvent.press(chapter);
   expect(screen.queryByTestId('home-screen')).toBeNull();
+  expect(screen.getByTestId('chapter-back')).toBeTruthy();
   expect(last(onAtHome)).toBe(false);
+  await fireEvent.press(screen.getByTestId('chapter-back'));
+  expect(screen.getByTestId('home-screen')).toBeTruthy();
+  expect(last(onAtHome)).toBe(true);
 });

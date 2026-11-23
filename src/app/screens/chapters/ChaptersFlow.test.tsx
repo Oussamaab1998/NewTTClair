@@ -82,16 +82,14 @@ describe('chapter picker', () => {
     await fireEvent.press(screen.getByTestId('chapter-now-4s-se.variables-aleatoires'));
     const card = screen.getByTestId('chapter-exercise-bac2022c-sc-ex2');
     expect(within(card).getByText('Seulement les questions de ce chapitre')).toBeOnTheScreen();
-    expect(within(card).queryByTestId('chapter-part-bac2022c-sc-ex2-1')).toBeNull();
-    expect(within(card).getByTestId('chapter-part-bac2022c-sc-ex2-3a')).toHaveTextContent(
-      /✓ 3\.a/,
+    // A bar and the question he is at, no question chips (owner, 2026-11-22).
+    expect(within(card).queryByTestId(/^chapter-part-/)).toBeNull();
+    expect(within(card).getByTestId('chapter-progress-bac2022c-sc-ex2')).toHaveTextContent(
+      'Question 3.b',
     );
     expect(within(card).getByText(/Session de contrôle/)).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('chapter-go-bac2022c-sc-ex2'));
     expect(onOpen).toHaveBeenLastCalledWith({ exerciseId: 'bac2022c-sc-ex2', partId: '3b' });
-    // Any part opens on tap.
-    await fireEvent.press(screen.getByTestId('chapter-part-bac2022c-sc-ex2-3a'));
-    expect(onOpen).toHaveBeenLastCalledWith({ exerciseId: 'bac2022c-sc-ex2', partId: '3a' });
     await fireEvent.press(screen.getByTestId('chapter-back'));
     expect(screen.getByTestId('chapter-list')).toBeOnTheScreen();
   });

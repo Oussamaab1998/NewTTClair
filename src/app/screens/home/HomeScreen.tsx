@@ -19,7 +19,6 @@ import { useTranslation } from 'react-i18next';
 import { formatDay, useAccount } from '../../../account/AccountProvider';
 import { loadProfile } from '../../../ai/profile/profile';
 import { loadRecord } from '../../../hybrid/records';
-import { errorState, loadErrors } from '../../../mistakes/log';
 import {
   doneParts,
   latestResets,
@@ -38,8 +37,14 @@ import {
   type Opened,
 } from '../../exercises';
 import { CURRICULUM, SECTION_IDS, trackFor } from '../../../content/curriculum';
-import type { StudentClass } from '../chapters/chapters';
-import { loadStudentClass } from '../chapters/studentClass';
+import {
+  chapterList,
+  type ChapterList,
+  type ChapterRow,
+  type StudentClass,
+} from '../chapters/chapters';
+import { ChapterDomainIcon } from '../chapters/icons';
+import { loadStudentClass, saveStudentClass } from '../chapters/studentClass';
 import {
   catalogOf,
   examSession,
@@ -47,19 +52,24 @@ import {
   type Activity,
   type HomeData,
   type HomeDomain,
-  type HomeDomainCard,
   type HomeHero,
 } from './home';
 import { BrandMark } from '../../brand/BrandMark';
 import { Marker } from '../../brand/Marker';
-import { useTabsNav, type TabName } from '../tabs/tabsNav';
-import { DomainIcon, SheetIcon } from './icons';
+import { SheetIcon } from './icons';
 
 const SEP = ' · ';
 const FORWARD = '→';
 
-/** What a home card opens: the exercise list, all of it or a domain's. */
-export type HomeList = { kind: 'all' } | { kind: 'domain'; domain: HomeDomain };
+/**
+ * What a home card opens: the exercise list (all of it, or a domain's), or a
+ * chapter straight on its exercises (owner, 2026-11-22: no chapter list in
+ * between).
+ */
+export type HomeList =
+  | { kind: 'all' }
+  | { kind: 'domain'; domain: HomeDomain }
+  | { kind: 'chapter'; chapterId: string };
 
 export interface HomeScreenProps {
   onOpen: (opened: Opened) => void;
@@ -75,6 +85,8 @@ export interface HomeScreenProps {
   onProfile?: () => void;
   /** «J'ai un code» on the access strip (shown with the lock on). */
   onCode?: () => void;
+  /** «Changer» on the class pill: the class picker. */
+  onClass?: () => void;
 }
 
 /** Everything the home reads, once. */
@@ -150,7 +162,6 @@ export function HomeScreen(p: HomeScreenProps) {
   const { t } = useTranslation();
   const catalog = p.catalog ?? CATALOG;
   const account = useAccount();
-  const goTab = useTabsNav();
   const [cls] = useState(() => readClass(p.store ?? appStore()));
   const [data] = useState(() =>
     readHome(
@@ -162,15 +173,21 @@ export function HomeScreen(p: HomeScreenProps) {
       account.isOpen,
     ),
   );
-  const [toReview] = useState(() => countToReview(p.store ?? appStore()));
+  // His class's chapters (owner, 2026-11-22: all of them on the home, two
+  // per line; «Mes erreurs» and «Formules» are tabs, not tiles here).
+  const [chapters] = useState(() =>
+    chapterList(
+      cls,
+      doneParts(p.eventStore?.load() ?? [], p.doneRecord),
+      catalog,
+    ),
+  );
   // As the chapter screens write it: «Bac · Mathématiques».
   const sectionName = CURRICULUM.sections.find(x => x.id === cls.section)?.fr;
   const classLine = [
     t(`chapters.yearShort.${cls.year}`),
     ...(sectionName ? [sectionName] : []),
   ].join(SEP);
-  const live = data.domains.filter(d => d.exercises > 0);
-  const soon = data.domains.filter(d => d.exercises === 0);
   return (
     <ScrollView
       style={styles.root}
@@ -199,105 +216,39 @@ export function HomeScreen(p: HomeScreenProps) {
         <Marker style={styles.hello}>
           {t(data.returning ? 'home.hello' : 'home.welcome')}
         </Marker>
-        <Text style={styles.bac} testID="home-class">
-          {classLine}
-        </Text>
+        <Pressable
+          style={styles.classRow}
+          accessibilityRole={p.onClass ? 'button' : 'text'}
+          {...(p.onClass && { accessibilityHint: t('chapters.changeA11y') })}
+          disabled={!p.onClass}
+          testID="home-class-change"
+          {...(p.onClass && { onPress: p.onClass })}
+        >
+          <Text style={styles.bac} testID="home-class">
+            {classLine}
+          </Text>
+          {p.onClass && (
+            <Text style={styles.classChange}>{t('chapters.change')}</Text>
+          )}
+        </Pressable>
         <Hero hero={data.hero} catalog={catalog} {...p} />
         {account.gate && <AccessStrip onCode={p.onCode} />}
-        {goTab && <Tiles toReview={toReview} onTab={goTab} />}
       </View>
-      <Text style={styles.section}>{t('home.domainsTitle')}</Text>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.domains}
-      >
-        {live.map(d => (
-          <DomainCard
-            key={d.domain}
-            card={d}
-            onPress={() => p.onList({ kind: 'domain', domain: d.domain })}
-          />
-        ))}
-        {soon.map(d => (
-          <View
-            key={d.domain}
-            style={styles.soon}
-            testID={`home-soon-${d.domain}`}
-          >
-            <View style={[styles.domainIcon, styles.soonIcon]}>
-              <DomainIcon domain={d.domain} color={theme.color.inkMuted} />
-            </View>
-            <Text style={styles.soonName}>
-              {t(`home.domain.${d.domain}.name`)}
-            </Text>
-            <Text style={styles.soonText}>{t('home.soon')}</Text>
-          </View>
-        ))}
-      </ScrollView>
+      {chapters && (
+        <ChapterGrid
+          list={chapters}
+          onOpen={chapterId => {
+            // The class these chapters are from becomes his (the chapter
+            // screen reads the saved one).
+            const kv = p.store ?? appStore();
+            if (!loadStudentClass(kv)) {
+              saveStudentClass(kv, cls);
+            }
+            p.onList({ kind: 'chapter', chapterId });
+          }}
+        />
+      )}
     </ScrollView>
-  );
-}
-
-/** «Mes erreurs» to review: the ones not «Réussie» yet (D94's statuses; never a score, D8). */
-function countToReview(store: KeyValueStore): number {
-  try {
-    return Object.values(loadErrors(store).entries).filter(
-      e => errorState(e).status !== 'reussie',
-    ).length;
-  } catch {
-    return 0;
-  }
-}
-
-/** Two tiles under the hero (mockup 1a): «Mes erreurs» and «Formules» open their tab. */
-function Tiles({
-  toReview,
-  onTab,
-}: {
-  toReview: number;
-  onTab: (tab: TabName) => void;
-}) {
-  const { t } = useTranslation();
-  const reviewLine =
-    toReview === 0
-      ? t('home.tiles.errorsNone')
-      : toReview === 1
-      ? t('home.tiles.errorsOne')
-      : t('home.tiles.errorsMany', { count: toReview });
-  return (
-    <View style={styles.tiles}>
-      <Pressable
-        style={({ pressed }) => [styles.tile, pressed && styles.pressed]}
-        accessibilityRole="button"
-        testID="home-tile-errors"
-        onPress={() => onTab('errors')}
-      >
-        <Text style={styles.tileTitle}>{t('home.tiles.errors')}</Text>
-        <Text style={styles.tileText}>{reviewLine}</Text>
-        <View style={styles.grow} />
-        <Text style={styles.tileAction}>
-          {t('home.tiles.errorsOpen')} {FORWARD}
-        </Text>
-      </Pressable>
-      <Pressable
-        style={({ pressed }) => [
-          styles.tile,
-          styles.tileFormulas,
-          pressed && styles.pressed,
-        ]}
-        accessibilityRole="button"
-        testID="home-tile-formulas"
-        onPress={() => onTab('formulas')}
-      >
-        <Text style={styles.tileTitle}>{t('home.tiles.formulas')}</Text>
-        <Text style={styles.tileText}>{t('home.tiles.formulasText')}</Text>
-        <View style={styles.grow} />
-        <Text style={styles.tileAction}>
-          {t('home.tiles.formulasOpen')} {FORWARD}
-        </Text>
-      </Pressable>
-    </View>
   );
 }
 
@@ -494,39 +445,22 @@ function HeroFigure({ subject }: { subject: 'analysis' | 'probability' }) {
   );
 }
 
-/** The questions as a road: done ✓, the current one ringed, the rest to come. */
-function Road({ done, total }: { done: number; total: number }) {
+/**
+ * How far he is in the exercise: a thin bar, no question numbers (owner,
+ * 2026-11-22: a row of numbered circles told the student nothing).
+ */
+function HeroProgress({ done, total }: { done: number; total: number }) {
   const { t } = useTranslation();
+  const frac = total > 0 ? Math.min(1, done / total) : 0;
   return (
     <View
-      style={styles.road}
+      style={styles.bar}
       accessible
       accessibilityLabel={t('home.progressA11y', { done, total })}
+      testID="home-hero-progress"
     >
-      {Array.from({ length: total }, (_, i) => (
-        <React.Fragment key={i}>
-          {i > 0 && (
-            <View style={[styles.roadLine, i <= done && styles.roadLineOn]} />
-          )}
-          <View
-            style={[
-              styles.node,
-              i < done && styles.nodeDone,
-              i === done && styles.nodeNow,
-            ]}
-          >
-            <Text
-              style={[
-                styles.nodeText,
-                i < done && styles.nodeTextDone,
-                i === done && styles.nodeTextNow,
-              ]}
-            >
-              {i < done ? theme.feedback.success.icon : String(i + 1)}
-            </Text>
-          </View>
-        </React.Fragment>
-      ))}
+      <View style={[styles.barFill, { flex: frac }]} />
+      <View style={{ flex: 1 - frac }} />
     </View>
   );
 }
@@ -585,14 +519,19 @@ function Hero({
     return null;
   }
   const session = examSession(exercise.id);
+  // An exercise with no exam session (a training one) starts at its section:
+  // no empty first part («· Sc. exp. · …»).
   const exam = [
-    t('home.examLine', {
-      session: session
-        ? t(`home.session.${session.kind}`, { year: session.year })
-        : '',
-      section: t(`home.section.${exercise.section ?? 'mathematiques'}`),
-      n: exercise.number,
-    }),
+    session
+      ? t('home.examLine', {
+          session: t(`home.session.${session.kind}`, { year: session.year }),
+          section: t(`home.section.${exercise.section ?? 'mathematiques'}`),
+          n: exercise.number,
+        })
+      : `${t(`home.section.${exercise.section ?? 'mathematiques'}`)}${SEP}${t(
+          'lesson.exerciseLabel',
+          { n: exercise.number },
+        )}`,
     ...(hero.kind === 'resume'
       ? [t('home.examQuestion', { q: partLabel(hero.partId) })]
       : []),
@@ -629,7 +568,9 @@ function Hero({
         </View>
         <HeroFigure subject={exercise.subject} />
       </View>
-      {hero.kind === 'resume' && <Road done={hero.done} total={hero.total} />}
+      {hero.kind === 'resume' && (
+        <HeroProgress done={hero.done} total={hero.total} />
+      )}
       {hero.kind === 'start' && hero.warmup && (
         <Text style={styles.heroNote}>{t('home.warmupNote')}</Text>
       )}
@@ -720,32 +661,44 @@ function Ring({
   );
 }
 
-/** A domain in the row (mockup 1a): its icon and ring, its name, how many exercises. */
-function DomainCard({
-  card,
+/** The subject colour a chapter's domain takes (others stay neutral). */
+function subjectOf(row: ChapterRow): 'analysis' | 'probability' | null {
+  switch (row.chapter.domain) {
+    case 'analysis':
+    case 'sequences':
+      return 'analysis';
+    case 'probability':
+    case 'counting':
+    case 'statistics':
+      return 'probability';
+    default:
+      return null;
+  }
+}
+
+/** A chapter with exercises (mockup «Home A»): its icon and ring, its name, how many exercises. */
+function ChapterCard({
+  row,
   onPress,
 }: {
-  card: HomeDomainCard;
+  row: ChapterRow;
   onPress: () => void;
 }) {
-  const { t } = useTranslation();
   const count = useCount();
-  const subject =
-    card.domain === 'analysis' || card.domain === 'probability'
-      ? card.domain
-      : null;
+  const subject = subjectOf(row);
   const color = subject ? theme.color.subject[subject] : theme.color.inkMuted;
   return (
     <Pressable
-      style={({ pressed }) => [styles.domain, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.chapter, pressed && styles.pressed]}
       accessibilityRole="button"
-      testID={`home-domain-${card.domain}`}
+      accessibilityLanguage="fr"
+      testID={`home-chapter-${row.chapter.id}`}
       onPress={onPress}
     >
-      <View style={styles.domainTop}>
+      <View style={styles.chapterTop}>
         <View
           style={[
-            styles.domainIcon,
+            styles.chapterIcon,
             {
               backgroundColor: subject
                 ? theme.color.subjectTint[subject]
@@ -753,18 +706,94 @@ function DomainCard({
             },
           ]}
         >
-          <DomainIcon domain={card.domain} color={color} />
+          <ChapterDomainIcon domain={row.chapter.domain} color={color} />
         </View>
-        <Ring done={card.done} total={card.total} color={color} />
+        <Ring done={row.doneParts} total={row.totalParts} color={color} />
       </View>
-      <Text style={styles.domainName} numberOfLines={1}>
-        {t(`home.domain.${card.domain}.name`)}
+      <Text style={styles.chapterName} numberOfLines={3}>
+        {row.chapter.title.fr}
       </Text>
-      <Text style={styles.domainCount}>{count(card.exercises)}</Text>
-      <Text style={styles.domainSub} numberOfLines={2}>
-        {t(`home.domain.${card.domain}.sub`)}
-      </Text>
+      <Text style={styles.chapterCount}>{count(row.exercises.length)}</Text>
     </Pressable>
+  );
+}
+
+/** Two per line; an odd last one keeps its half. */
+function pairs<T>(list: readonly T[]): [T, T | undefined][] {
+  const out: [T, T | undefined][] = [];
+  for (let i = 0; i < list.length; i += 2) {
+    out.push([list[i]!, list[i + 1]]);
+  }
+  return out;
+}
+
+/**
+ * His class's chapters: those with exercises first (full cards), then every
+ * other chapter of the programme, in its order, small and muted («Bientôt»).
+ */
+function ChapterGrid({
+  list,
+  onOpen,
+}: {
+  list: ChapterList;
+  onOpen: (chapterId: string) => void;
+}) {
+  const { t } = useTranslation();
+  const ready = list.available;
+  const soon = list.track.chapters.filter(
+    c => !ready.some(r => r.chapter.id === c.id),
+  );
+  return (
+    <View testID="home-chapters">
+      {ready.length > 0 && (
+        <>
+          <Text style={styles.section}>{t('home.chaptersTitle')}</Text>
+          <View style={styles.grid}>
+            {pairs(ready).map(([a, b]) => (
+              <View key={a.chapter.id} style={styles.gridRow}>
+                <ChapterCard row={a} onPress={() => onOpen(a.chapter.id)} />
+                {b ? (
+                  <ChapterCard row={b} onPress={() => onOpen(b.chapter.id)} />
+                ) : (
+                  <View style={styles.grow} />
+                )}
+              </View>
+            ))}
+          </View>
+        </>
+      )}
+      {soon.length > 0 && (
+        <>
+          <Text style={[styles.section, styles.soonSection]}>
+            {t('home.soon')}
+          </Text>
+          <View style={styles.grid}>
+            {pairs(soon).map(([a, b]) => (
+              <View key={a.id} style={styles.gridRow}>
+                {[a, b].map((c, k) =>
+                  c ? (
+                    <View
+                      key={c.id}
+                      style={styles.soon}
+                      accessible
+                      accessibilityLabel={`${c.title.fr}, ${t('home.soon')}`}
+                      accessibilityLanguage="fr"
+                      testID={`home-soon-${c.id}`}
+                    >
+                      <Text style={styles.soonName} numberOfLines={3}>
+                        {c.title.fr}
+                      </Text>
+                    </View>
+                  ) : (
+                    <View key={k} style={styles.grow} />
+                  ),
+                )}
+              </View>
+            ))}
+          </View>
+        </>
+      )}
+    </View>
   );
 }
 
@@ -773,7 +802,6 @@ const ltr = {
   textAlign: theme.frame.textAlign,
   writingDirection: 'ltr',
 } as const;
-const DOMAIN_WIDTH = theme.size.homeIcon * 4;
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: theme.color.paper },
@@ -813,8 +841,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bac: {
+  classRow: {
+    flexDirection: theme.frame.row,
+    alignItems: 'center',
     alignSelf: theme.frame.startAlign,
+    gap: theme.space.sm,
+    marginTop: -theme.space.xs,
+  },
+  classChange: {
+    ...theme.font.small,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.pen,
+    textDecorationLine: 'underline',
+    writingDirection: 'ltr',
+  },
+  bac: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
@@ -823,7 +864,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     paddingHorizontal: theme.space.lg,
     paddingVertical: theme.space.xxs,
-    marginTop: -theme.space.xs,
     writingDirection: 'ltr',
   },
   // The access strip: one quiet line, French words then the button.
@@ -921,37 +961,14 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
     writingDirection: 'ltr',
   },
-  road: { flexDirection: theme.frame.row, alignItems: 'center' },
-  roadLine: {
-    flex: 1,
-    height: theme.size.roadLine,
+  bar: {
+    flexDirection: theme.frame.row,
+    height: theme.size.roadLine * 2,
+    borderRadius: theme.size.roadLine,
     backgroundColor: theme.color.onInk.track,
+    overflow: 'hidden',
   },
-  roadLineOn: { backgroundColor: theme.color.highlighter },
-  node: {
-    width: theme.size.roadNode,
-    height: theme.size.roadNode,
-    borderRadius: theme.size.roadNode / 2,
-    backgroundColor: theme.color.onInk.track,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  nodeDone: { backgroundColor: theme.color.highlighter },
-  nodeNow: {
-    backgroundColor: theme.color.inkFill,
-    borderWidth: theme.border.focus,
-    borderColor: theme.color.highlighter,
-  },
-  nodeText: {
-    fontFamily: theme.font.family.ui.bold,
-    fontSize: theme.font.size.small,
-    color: theme.color.onInk.muted,
-  },
-  nodeTextDone: { color: theme.color.ink },
-  nodeTextNow: {
-    fontFamily: theme.font.family.ui.extraBold,
-    color: theme.color.textOnAccent,
-  },
+  barFill: { backgroundColor: theme.color.highlighter },
   heroActions: {
     flexDirection: theme.frame.row,
     gap: theme.space.md,
@@ -985,29 +1002,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pressed: { opacity: theme.opacity.pressed },
-  tiles: { flexDirection: theme.frame.row, gap: theme.space.lg },
-  tile: {
-    flex: 1,
-    minHeight: theme.size.homeIcon * 3,
-    backgroundColor: theme.color.card,
-    borderRadius: theme.radius.tile,
-    padding: theme.space.xl,
-    gap: theme.space.xxs,
-  },
-  tileFormulas: { backgroundColor: theme.color.highlighterSoft },
-  tileTitle: {
-    ...theme.font.body,
-    fontFamily: theme.font.family.ui.extraBold,
-    color: theme.color.ink,
-    ...ltr,
-  },
-  tileText: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
-  tileAction: {
-    ...theme.font.small,
-    fontFamily: theme.font.family.ui.bold,
-    color: theme.color.ink,
-    ...ltr,
-  },
   section: {
     ...theme.font.header,
     fontFamily: theme.font.family.ui.extraBold,
@@ -1017,39 +1011,35 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.layout.gutter,
     ...ltr,
   },
-  domains: {
-    flexDirection: theme.frame.row,
-    gap: theme.space.lg,
-    paddingHorizontal: theme.layout.gutter,
-  },
-  domain: {
-    width: DOMAIN_WIDTH,
+  grid: { paddingHorizontal: theme.layout.gutter, gap: theme.space.md },
+  gridRow: { flexDirection: theme.frame.row, gap: theme.space.md },
+  chapter: {
+    flex: 1,
     padding: theme.space.xl,
     gap: theme.space.xxs,
     backgroundColor: theme.color.card,
     borderRadius: theme.radius.tile,
   },
-  domainTop: {
+  chapterTop: {
     flexDirection: theme.frame.row,
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: theme.space.xs,
   },
-  domainIcon: {
+  chapterIcon: {
     width: theme.size.homeIcon,
     height: theme.size.homeIcon,
     borderRadius: theme.radius.xl,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  domainName: {
+  chapterName: {
     ...theme.font.body,
     fontFamily: theme.font.family.ui.extraBold,
     color: theme.color.ink,
     ...ltr,
   },
-  domainCount: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
-  domainSub: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
+  chapterCount: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
   ring: {
     width: theme.size.homeRing,
     height: theme.size.homeRing,
@@ -1063,33 +1053,32 @@ const styles = StyleSheet.create({
     color: theme.color.ink,
     writingDirection: 'ltr',
   },
+  soonSection: { ...theme.font.body, color: theme.color.inkMuted },
+  // A chapter to come: small, muted, dashed; not a button.
   soon: {
-    width: DOMAIN_WIDTH,
-    padding: theme.space.xl,
-    gap: theme.space.xxs,
+    flex: 1,
+    minHeight: theme.size.touch + theme.space.sm,
+    justifyContent: 'center',
+    paddingHorizontal: theme.space.md,
+    paddingVertical: theme.space.sm,
     borderWidth: theme.border.medium,
     borderStyle: 'dashed',
     borderColor: theme.color.borderControl,
-    borderRadius: theme.radius.tile,
-  },
-  soonIcon: {
-    backgroundColor: theme.color.sunken,
-    marginBottom: theme.space.xs,
+    borderRadius: theme.radius.button,
   },
   soonName: {
-    ...theme.font.body,
-    fontFamily: theme.font.family.ui.extraBold,
+    ...theme.font.small,
+    fontFamily: theme.font.family.ui.bold,
     color: theme.color.inkMuted,
     ...ltr,
   },
-  soonText: { ...theme.font.small, color: theme.color.inkMuted, ...ltr },
 });
 
 /** The exercise list behind a home card: its exercises and its subtitle. */
 export function useHomeListPicker(catalog: readonly CatalogEntry[] = CATALOG) {
   const { t } = useTranslation();
   return (list: HomeList): { catalog: CatalogEntry[]; subtitle?: string } => {
-    if (list.kind === 'all') {
+    if (list.kind !== 'domain') {
       return { catalog: [...catalog] };
     }
     return {
