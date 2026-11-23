@@ -131,6 +131,11 @@ const samples: Record<EventType, Record<string, unknown>> = {
     component: 'ProbabilityTree',
     refusals: 0,
   },
+  help_question: {
+    t: 'help_question',
+    action: 'tap',
+    helpQuestionId: 'q2',
+  },
   error_noted: {
     t: 'error_noted',
     misconceptionId: 'mut.adds_along_path',

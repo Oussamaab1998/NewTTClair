@@ -22,6 +22,7 @@ import { RichView } from '../../../../lesson/feed/RichView';
 import { MathBlock } from '../../../../lesson/math/MathBlock';
 import { theme } from '../../../../theme';
 import { AiHelpPanel } from '../aihelp/AiHelpPanel';
+import { QuestionsPanel } from '../aihelp/QuestionsPanel';
 import { FigureView } from '../FigureView';
 import { FillLine } from './FillLine';
 
@@ -347,6 +348,14 @@ export function LadderView({
       {card(now)}
       {frameId !== undefined && !revealed && (
         <AiHelpPanel frameId={frameId} level={now} ladder={ladder} />
+      )}
+      {/* «Des questions ?»: the step's prepared questions (D111). */}
+      {frameId !== undefined && (
+        <QuestionsPanel
+          frameId={frameId}
+          level={revealed ? 'solution' : now}
+          ladder={ladder}
+        />
       )}
     </View>
   );

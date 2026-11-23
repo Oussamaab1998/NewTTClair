@@ -37,6 +37,11 @@ export interface HelpRequest {
   tries: string;
   /** What earlier presses on this step answered (plain text), oldest first. */
   earlier: string[];
+  /**
+   * A prepared question he read and its answer (D111), when he pressed
+   * «Explique autrement» under it ('' otherwise).
+   */
+  about: string;
   /** The profile digest: his year, skills, the warm-up of this exercise. */
   profile: string;
   /** «Mes erreurs» on the question's skills ('' when none). */

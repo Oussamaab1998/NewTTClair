@@ -120,6 +120,8 @@ export function helpRequest(o: {
   profile: string;
   errors: { text: string; ids: readonly string[] };
   menu: MenuEntry[];
+  /** A prepared question and its answer he asks about (D111). */
+  about?: string;
 }): HelpRequest {
   return {
     kind: o.kind,
@@ -127,6 +129,7 @@ export function helpRequest(o: {
     press: o.press,
     context: teacherContext(o.ctx, o.state),
     levelText: ladderText(o.ladder, o.level, o.solution),
+    about: o.about ?? '',
     tries: triesText(o.state),
     earlier: o.earlier.map(answerText),
     profile: o.profile,

@@ -20,11 +20,17 @@ import { isTouring } from '../../hybrid/tour/tour';
 import { parseLatexSubset } from '../../lesson/math/latexSubset';
 import { evalChain } from '../../method/lineChain';
 import { latexToPlain } from '../../tutor/verify';
-import { sameRat } from '../../engine/rationalFormat';
+import { parseRat, sameRat } from '../../engine/rationalFormat';
 import type { Fraction } from '../../engine/rational';
 import { stepKey, type LoadedExercise, type ResolvedAnswer } from '../loader';
+import { findRunIssues } from '../../lesson/rich/runs';
 import type { Rich } from '../schema';
-import type { HelpFile, Ladder } from './schema';
+import {
+  QUESTIONS_PER_STEP,
+  type HelpFile,
+  type HelpQuestion,
+  type Ladder,
+} from './schema';
 
 /** What the checks read: the exercise as loaded, its JSON, its help file. */
 export interface HelpInput {
@@ -375,6 +381,15 @@ export function giveawayIssues(input: HelpInput): string[] {
     if (card !== '' && ladderTexts(l).some(t => squash(t).includes(card))) {
       out.push(`${q}/${id}: a level copies the right card`);
     }
+    // A prepared question or answer never names the right card either (D111).
+    if (
+      card !== '' &&
+      (l.questions ?? [])
+        .flatMap(questionTexts)
+        .some(t => squash(t).includes(card))
+    ) {
+      out.push(`${q}/${id}: a prepared question copies the right card`);
+    }
   }
   return out;
 }
@@ -400,6 +415,163 @@ export function glossaryIssues(input: HelpInput): string[] {
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (dup.length > 0) {
     out.push(`glossary: repeated ids ${[...new Set(dup)].join(', ')}`);
+  }
+  return out;
+}
+
+/**
+ * The exercises written before D111 (2026-11-23) whose steps do not all have
+ * their three prepared questions yet. Remove an id once its questions are
+ * written; any exercise not listed (every new one) needs them on every step.
+ */
+export const QUESTIONS_PENDING: ReadonlySet<string> = new Set([
+  'bac2022c-ex2',
+  'bac2022c-sc-ex2',
+  'bac2022c-ex4',
+  '3s-se-denombrement-ex1',
+  '3s-se-denombrement-ex2',
+  '3s-se-probabilites-ex2',
+  '4s-m-exp-ex1',
+  '4s-m-ln-ex1',
+]);
+
+/** Every text of a prepared question and its answer. */
+function questionTexts(x: HelpQuestion): string[] {
+  return [
+    ...richTexts(x.ask),
+    ...x.answer.text.flatMap(richTexts),
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? richTexts(l.say) : [])),
+    ...(x.answer.after ? richTexts(x.answer.after) : []),
+  ];
+}
+
+/** The Arabic runs of a prepared question and its answer (the RTL rules). */
+function questionRuns(x: HelpQuestion) {
+  return [
+    x.ask,
+    ...x.answer.text,
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? [l.say] : [])),
+    ...(x.answer.after ? [x.answer.after] : []),
+  ].flatMap(r => (r.ar ? [r.ar] : []));
+}
+
+/** Every formula of a prepared answer. */
+function answerMath(x: HelpQuestion): string[] {
+  return [
+    ...mathOf(x.ask),
+    ...x.answer.text.flatMap(mathOf),
+    ...(x.answer.lines ?? []).flatMap(l => [l.math, ...mathOf(l.say)]),
+    ...mathOf(x.answer.after),
+  ];
+}
+
+/** The values a prepared answer must never give: the question's own and its similar questions', not the printed ones. */
+function hiddenValues(input: HelpInput, q: string): Fraction[] {
+  const ctx = ctxOf(input, q);
+  const given = ctx.pack.given.flatMap(g => {
+    const v = parseRat(g);
+    return v ? [v] : [];
+  });
+  const values = startQuestion(ctx).route.flatMap(id => {
+    const answer = ctx.loaded.answers.get(stepKey.main(q, id)) as
+      | ResolvedAnswer
+      | undefined;
+    return answer?.kind === 'method' && 'graph' in answer
+      ? answer.graph.nodes.map(n => n.value)
+      : [];
+  });
+  return values.filter(v => !given.some(g => sameRat(g, v)));
+}
+
+/**
+ * «Des questions ?» (D111): three prepared questions on every step (unless
+ * the exercise is still pending); unique ids; a question is one sentence
+ * ending with «؟»; an answer gives and never asks; Tunisian words; no
+ * letter, digit or symbol inside Arabic; every formula drawn; every
+ * numeric "=" true; no value of the question nor of its similar questions
+ * (small numbers and a half give nothing away); a named mistake exists.
+ */
+export function questionIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const pending = QUESTIONS_PENDING.has(input.help.exerciseId);
+  const questions = questionsOf(input.raw);
+  const trivial = (v: Fraction) =>
+    (v[1] === 1 && Math.abs(v[0]) <= 10) || sameRat(v, [1, 2]);
+  const hidden = new Map<string, Fraction[]>();
+  for (const { q, id, l } of ladders(input)) {
+    const where = `${q}/${id}`;
+    const qs = l.questions;
+    if (!qs) {
+      if (!pending) {
+        out.push(
+          `${where}: no prepared questions (${QUESTIONS_PER_STEP} needed, D111)`,
+        );
+      }
+      continue;
+    }
+    const ids = qs.map(x => x.id);
+    if (new Set(ids).size !== ids.length) {
+      out.push(`${where}: question ids repeat`);
+    }
+    if (!hidden.has(q) && questions.includes(q)) {
+      hidden.set(q, hiddenValues(input, q));
+    }
+    for (const x of qs) {
+      const at = `${where} ${x.id}`;
+      const ask = richTexts(x.ask).join(' ').trim();
+      if (!/[؟?]$/.test(ask)) {
+        out.push(`${at}: the question does not end with «؟»: ${ask}`);
+      }
+      const answerTexts = [
+        ...x.answer.text.flatMap(richTexts),
+        ...(x.answer.lines ?? []).flatMap(l2 =>
+          l2.say ? richTexts(l2.say) : [],
+        ),
+        ...(x.answer.after ? richTexts(x.answer.after) : []),
+      ];
+      for (const t of answerTexts) {
+        if (/[?؟]/.test(t)) {
+          out.push(`${at}: the answer asks a question: ${t}`);
+        }
+      }
+      for (const t of questionTexts(x)) {
+        for (const b of bannedIn(t)) {
+          out.push(`${at}: banned «${b.phrase}» (say «${b.use}»): ${t}`);
+        }
+        for (const w of moreBannedIn(t)) {
+          out.push(`${at}: banned «${w}»: ${t}`);
+        }
+      }
+      for (const runs of questionRuns(x)) {
+        for (const issue of findRunIssues(runs)) {
+          out.push(
+            `${at}: ${issue.problem} in «${JSON.stringify(runs[issue.index])}»`,
+          );
+        }
+      }
+      for (const m of answerMath(x)) {
+        try {
+          parseLatexSubset(m);
+        } catch {
+          out.push(`${at}: the renderer cannot draw ${m}`);
+        }
+        const sides = numericSides(m);
+        if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
+          out.push(`${at}: false line: ${m}`);
+        }
+        for (const v of sides ?? []) {
+          if (!trivial(v) && (hidden.get(q) ?? []).some(h => sameRat(h, v))) {
+            out.push(`${at}: gives a value of the question: ${m}`);
+          }
+        }
+      }
+      if (
+        x.misconception !== undefined &&
+        !input.loaded.misconceptions.has(x.misconception)
+      ) {
+        out.push(`${at}: unknown misconception ${x.misconception}`);
+      }
+    }
   }
   return out;
 }
@@ -459,5 +631,10 @@ export const HELP_CHECKS: readonly {
     id: 'glossary',
     title: 'a glossary of 3+ entries, unique ids',
     run: glossaryIssues,
+  },
+  {
+    id: 'questions',
+    title: 'every step has its 3 prepared questions (D111), well written',
+    run: questionIssues,
   },
 ];

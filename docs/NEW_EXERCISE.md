@@ -62,9 +62,18 @@ File: `src/content/help/<id>.json` (D88). For every step where he writes a line 
 2. a small example with its own numbers, solved in front of him. Its lines are true, and no value is one of the exercise or of its similar questions;
 3. the method on our numbers. A line step has a line to fill: slots, value chips, and the line accepted by the engine. A card step has no line, and no level copies its right card.
 
+With the three levels, every step has its **three prepared questions** (`questions`, D111, «Des questions ?» under the help): what a medium student asks himself at this step, each with a prepared answer shown at once, free. Choose them well:
+
+- a question in his voice, one sentence in derja ending with «؟» (French words as their own `fr` runs);
+- the best ones name a known mistake of the step (`misconception`: an id of the exercise's misconceptions), for example «علاش نضربو وما نزيدوش؟»; the others ask about a word, a symbol, a calculation (a fraction to divide) or a check of his result;
+- the answer gives and never asks: 1 to 3 sentences, up to 4 solved lines with numbers of its own, one sentence after;
+- like the example: true lines, no value of the question or of its similar questions, and on a card step no copy of the right card.
+
+Write them here in Claude Code (no API cost, no drafting tool). Example: `bac2022p-sc-ex2.json`, 15 steps, 45 questions.
+
 Then a glossary of 3 or more entries (the symbols and the paper's French words he can long-press).
 
-The words: no question mark («؟» "?"), none of the refused words (the check names the word and what to say instead). Write one question's ladders, run the check, fix what it names, then the next question.
+The words: no question mark («؟» "?") in a level or an answer (only a prepared question ends with one), none of the refused words (the check names the word and what to say instead). Write one question's ladders and prepared questions, run the check, fix what it names, then the next question.
 
 What the general rules cannot see (for example a value of the exercise inside an example's story) goes in the exercise's own help test, `src/content/help/<id>.test.ts`. Copy `bac2022c-ex2.test.ts` or `bac2022p-sc-ex2.test.ts`.
 

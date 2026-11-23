@@ -780,3 +780,11 @@ The owner tested the tree exercise with a real student on Android, then approved
     - the live measurement (needs the owner's OK to spend);
     - the teacher's review;
     - the proxy that keeps the real budget.
+- **D111. «Des questions ?»: three prepared questions with prepared answers on every step (stage 1 built: the tree exercise)** (owner, 2026-11-23: "give like 3 suggestions of question that we think can come in mind of the medium student ... well chosen for each step", then "Yes, prepared answers"; mockup boards H to K on the canvas «MathClair · Aide du prof»; plan `docs/HELP_QUESTIONS_PLAN.md`).
+  - **What:** under the two AI buttons of the open help level, «Des questions ?» (folded) opens 3 questions in the student's derja. A tap shows the prepared answer at once, with «Explique autrement» under it for a personal AI version (D110).
+  - **Where they live:** both the questions and the answers are stored in each step's help ladder.
+    - Claude Code writes them here, from the step's known mistakes and its help levels (owner, 2026-11-23: "why we not use our subscripton"; no API cost, no drafting tool).
+    - The checks refuse a value of the question or of its similar questions, a false "=", a copy of a card step's right card and non-Tunisian words.
+    - They are read before release (`reviewed: false`).
+  - **Size:** 312 steps, 936 questions, exercise by exercise. Done: the tree exercise (15 steps, 45 questions). The other 8 are listed in `QUESTIONS_PENDING` (`src/content/help/checks.ts`) until theirs are written; a new exercise needs them at stage 3.
+  - **Later:** AI-written follow-ups after an AI answer (board K).

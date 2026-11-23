@@ -110,6 +110,13 @@ export function helpUserText(req: HelpRequest): string {
       ...req.earlier.map((e, i) => `${i + 1}. ${clip(e, 600)}`),
     );
   }
+  if (req.about !== '') {
+    out.push(
+      '# The prepared question he read, and its prepared answer',
+      clip(req.about, 1_200),
+      'Explain that same answer differently (another picture, simpler words); never repeat it.',
+    );
+  }
   out.push(
     '# Now',
     req.kind === 'example'

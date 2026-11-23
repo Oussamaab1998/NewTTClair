@@ -85,10 +85,43 @@ export const MethodSchema = z.strictObject({
   fill: FillSchema.optional(),
 });
 
+/**
+ * «Des questions ?» (D111, docs/HELP_QUESTIONS_PLAN.md): a question a medium
+ * student has on this step, in his derja, with its PREPARED answer, shown at
+ * once when he taps it. The answer gives and never asks, like the levels;
+ * an example in it has numbers of its own (never a value of the question).
+ */
+export const HelpQuestionSchema = z.strictObject({
+  /** Unique in its step (q1, q2, q3). */
+  id: Id,
+  /** The known mistake it answers (a misconception id of the exercise), when it answers one. */
+  misconception: Id.optional(),
+  /** His question: one sentence, ending with «؟». */
+  ask: RichSchema,
+  answer: z.strictObject({
+    /** One to three short paragraphs. */
+    text: z.array(RichSchema).min(1).max(3),
+    /** Solved lines (an example of its own), drawn like level 2's. */
+    lines: z.array(ExampleLineSchema).max(4).optional(),
+    /** The sentence that ties it back to his step. */
+    after: RichSchema.optional(),
+  }),
+});
+export type HelpQuestion = z.infer<typeof HelpQuestionSchema>;
+
+/** A step's questions: exactly three (D111). */
+export const QUESTIONS_PER_STEP = 3;
+
 export const LadderSchema = z.strictObject({
   idea: IdeaSchema,
   example: ExampleSchema,
   method: MethodSchema,
+  /**
+   * Three prepared questions with their answers (D111). Optional while the
+   * exercises written before D111 get theirs (`QUESTIONS_PENDING` in
+   * checks.ts); required on every step of any other exercise.
+   */
+  questions: z.array(HelpQuestionSchema).length(QUESTIONS_PER_STEP).optional(),
 });
 export type Ladder = z.infer<typeof LadderSchema>;
 export type LadderLevel = 1 | 2 | 3;

@@ -409,6 +409,18 @@ export const EventSchema = z.discriminatedUnion('t', [
     reason: z.enum(['refused', 'offline', 'spent', 'busy']).optional(),
     helped: z.boolean().optional(),
   }),
+  // «Des questions ?» (D111, docs/HELP_QUESTIONS_PLAN.md): `stepId` is the
+  // step. `open` the fold opened; `tap` a prepared question read; `explain`
+  // «Explique autrement» asked the AI about it; `feedback` his «Ça t'a
+  // aidé ?». Ids only: what students tap shows what confuses them.
+  z.strictObject({
+    ...base,
+    t: z.literal('help_question'),
+    action: z.enum(['open', 'tap', 'explain', 'feedback']),
+    /** The prepared question (q1, q2, q3) of the step. */
+    helpQuestionId: Id.optional(),
+    helped: z.boolean().optional(),
+  }),
 ]);
 export type Event = z.infer<typeof EventSchema>;
 export type EventType = Event['t'];

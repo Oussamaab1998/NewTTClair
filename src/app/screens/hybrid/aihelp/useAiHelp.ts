@@ -67,6 +67,8 @@ export interface AskHelp {
   ladder: Ladder;
   /** The step's solution as plain text once revealed (null: not yet). */
   solution: string | null;
+  /** A prepared question and its answer, as text, when he asks about it (D111). */
+  about?: string;
 }
 
 export interface AiHelpValue {
@@ -84,6 +86,12 @@ export interface AiHelpValue {
   feedback: (entryId: string, helped: boolean) => void;
   /** A component of an answer did something (logged in the help session). */
   componentEvent: (entry: HelpEntry, e: ComponentEvent) => void;
+  /** «Des questions ?» (D111): its events, in the help session. */
+  questionEvent: (
+    frameId: string,
+    action: 'open' | 'tap' | 'explain' | 'feedback',
+    extra?: { questionId?: string; helped?: boolean },
+  ) => void;
 }
 
 export const AiHelpContext = createContext<AiHelpValue | null>(null);
@@ -183,6 +191,25 @@ export function useAiHelp(o: {
     [append],
   );
 
+  const questionEvent = useCallback(
+    (
+      frameId: string,
+      action: 'open' | 'tap' | 'explain' | 'feedback',
+      extra: { questionId?: string; helped?: boolean } = {},
+    ) =>
+      append({
+        t: 'help_question',
+        questionId: latest.current.ctx.questionId,
+        stepId: frameId,
+        action,
+        ...(extra.questionId !== undefined && {
+          helpQuestionId: extra.questionId,
+        }),
+        ...(extra.helped !== undefined && { helped: extra.helped }),
+      } as EventDraft),
+    [append],
+  );
+
   const update = useCallback(
     (id: string, f: (e: HelpEntry) => HelpEntry) =>
       setList(l => l.map(e => (e.id === id ? f(e) : e))),
@@ -268,6 +295,7 @@ export function useAiHelp(o: {
         kind: a.kind,
         press,
         solution: a.solution,
+        ...(a.about !== undefined && { about: a.about }),
         earlier: all
           .filter(e => e.frameId === a.frameId && e.answer)
           .map(e => e.answer!.blocks as HelpBlock[]),
@@ -361,5 +389,6 @@ export function useAiHelp(o: {
     toggle,
     feedback,
     componentEvent,
+    questionEvent,
   };
 }
