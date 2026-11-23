@@ -6,14 +6,18 @@
  * readback, match by value and structure).
  */
 import type { PlanCardRef } from '../content/schema';
+import type { Fraction } from '../engine/rational';
 import { readback, type Readback } from './factorForm';
 import { exprSides, judgeExprLine } from './exprLine';
 import {
   chainOpts,
+  isLineNode,
   type Graph,
   type GraphNode,
   type PlanCardKey,
 } from './graph';
+import { judgeLimitLine, type LimitNoteCode } from './limitLine';
+import { judgeRelationLine } from './relationLine';
 import { evalChain, mismatchLine, type ChainFailure } from './lineChain';
 import {
   matchLine,
@@ -87,6 +91,11 @@ export type LineOutcome =
       nodeId: string;
       strength: 'confirmed' | 'asked';
       misconceptionId: string;
+      /**
+       * A relation false somewhere: where (an engine value, `x=2`), shown as
+       * its own math line with «جرّب بالعدد هذا».
+       */
+      at?: string;
     }
   | { kind: 'value_only'; misconceptionId: string }
   /**
@@ -103,7 +112,27 @@ export type LineOutcome =
    * A goal he knew before writing, reached with no calculation shown
    * (src/method/exprLine.ts `skipped`): right, not credited, not a mistake.
    */
-  | { kind: 'skipped'; node: GraphNode; what: 'start' | 'simplify' };
+  | { kind: 'skipped'; node: GraphNode; what: 'start' | 'simplify' }
+  /**
+   * A relation line that is neither right nor a mistake
+   * (src/method/relationLine.ts): an encadrement wider than asked, or < and
+   * > mixed in one statement. Nothing is credited or counted.
+   */
+  | { kind: 'relation_note'; node: GraphNode; code: 'rel_wide' | 'rel_mixed' }
+  /** A relation between numbers that is false (a sign read wrong, bounds reversed): wrong, no slip named. */
+  | { kind: 'relation_wrong'; node: GraphNode }
+  /**
+   * A right limit line on the way that names a forme indéterminée
+   * (src/method/limitLine.ts): a step on the way, and `form` as he wrote it
+   * («forme indéterminée» and the form, on their own lines).
+   */
+  | { kind: 'limit_form'; node: GraphNode; form: string }
+  /**
+   * A limit line that is neither right nor a mistake: a lim body that is
+   * another function with the same limit, a value given to a form, ∞ with no
+   * sign. Nothing is credited or counted.
+   */
+  | { kind: 'limit_note'; node: GraphNode; code: `lim_${LimitNoteCode}` };
 
 export interface LineEvaluation {
   readback: Readback | null;
@@ -121,19 +150,49 @@ export function evaluateLine(input: {
   worked?: ReadonlySet<string>;
   /** His accepted lines on this card, oldest first (a step written with a letter). */
   accepted?: readonly string[];
+  /**
+   * His accepted lines on the steps whose work counts for this one, oldest
+   * first (a limit's value after its rewriting: `LimitSpec.workFrom`).
+   */
+  earlier?: readonly string[];
 }): LineEvaluation {
-  const exprNode = input.graph.nodes.find(
-    n => n.planCard === input.card && n.main && n.expr,
+  const lineNode = input.graph.nodes.find(
+    n => n.planCard === input.card && n.main && isLineNode(n),
   );
-  if (exprNode?.expr) {
+  if (lineNode?.expr) {
     return {
       readback: null,
       outcome: exprOutcome(
-        exprNode,
+        lineNode,
         input.graph,
         input.credited,
         input.accepted ?? [],
         input.raw,
+      ),
+    };
+  }
+  if (lineNode?.relation) {
+    return {
+      readback: null,
+      outcome: relationOutcome(
+        lineNode,
+        input.graph,
+        input.credited,
+        input.accepted ?? [],
+        input.raw,
+      ),
+    };
+  }
+  if (lineNode?.limit) {
+    return {
+      readback: null,
+      outcome: limitOutcome(
+        lineNode,
+        input.graph,
+        input.credited,
+        input.accepted ?? [],
+        input.raw,
+        input.earlier ?? [],
       ),
     };
   }
@@ -197,6 +256,8 @@ export interface ReviewedLine {
   id?: string;
   /** A slip: `confirmed` when his calculation is the slip's own road, `asked` when only the value is («Mes erreurs» counts confirmed ones). */
   strength?: 'confirmed' | 'asked';
+  /** Other nodes the same line settles (a limit's rewriting and its value, in one line). */
+  also?: string[];
 }
 
 /**
@@ -234,6 +295,64 @@ export function reviewLine(
         nodeId: n.id,
         strength: 'confirmed',
       };
+    }
+  }
+  // A step written with relations: the same, with the relation judge.
+  for (const n of graph.nodes.filter(x => x.main && x.relation)) {
+    const before = onTheWay.get(n.id) ?? [];
+    const v = judgeRelationLine(n.relation!, before, raw);
+    if (v.kind === 'accepted' && v.final) {
+      return { outcome: 'credit', nodeId: n.id };
+    }
+    if (v.kind === 'accepted') {
+      onTheWay.set(n.id, [...before, raw]);
+    }
+    if (v.kind === 'wrong' && v.slip) {
+      return {
+        outcome: 'slip',
+        id: v.slip,
+        nodeId: n.id,
+        strength: 'confirmed',
+      };
+    }
+  }
+  // A limit step: its rewriting and its value may end on one line.
+  const limitNodes = graph.nodes.filter(x => x.main && x.limit);
+  if (limitNodes.length > 0) {
+    const finals: string[] = [];
+    let limitSlip: ReviewedLine | null = null;
+    for (const n of limitNodes) {
+      const before = onTheWay.get(n.id) ?? [];
+      const earlier = (n.limit!.workFrom ?? []).flatMap(
+        id => onTheWay.get(id) ?? [],
+      );
+      const v = judgeLimitLine(n.limit!, before, raw, earlier);
+      if (v.kind === 'accepted') {
+        // Every right line is work for the steps after it (the rewriting before the value).
+        onTheWay.set(n.id, [...before, raw]);
+        if (v.final && !credited.has(n.id)) {
+          finals.push(n.id);
+        }
+      }
+      if (v.kind === 'wrong' && v.slip && !limitSlip) {
+        limitSlip = {
+          outcome: 'slip',
+          id: v.slip,
+          nodeId: n.id,
+          strength: 'confirmed',
+        };
+      }
+    }
+    const last = finals.at(-1);
+    if (last !== undefined) {
+      return {
+        outcome: 'credit',
+        nodeId: last,
+        ...(finals.length > 1 && { also: finals.slice(0, -1) }),
+      };
+    }
+    if (limitSlip) {
+      return limitSlip;
     }
   }
   const line = evalChain(raw, chainOpts(graph));
@@ -321,5 +440,134 @@ function exprOutcome(
             ...(v.where && { where: v.where }),
             ...(v.parentheses && { parentheses: v.parentheses }),
           };
+  }
+}
+
+/** A counterexample x as the board shows it: exact when it is a rational, else a short decimal. */
+export function shownX(x: number, exact?: Fraction | null): string {
+  if (exact) {
+    return exact[1] === 1 ? String(exact[0]) : `${exact[0]}/${exact[1]}`;
+  }
+  const a = Math.abs(x);
+  if (a !== 0 && (a < 1e-3 || a >= 1e6)) {
+    const e = Math.floor(Math.log10(a));
+    const m = Number((x / 10 ** e).toPrecision(3));
+    return `${String(m).replace('.', ',')}*10^(${e})`;
+  }
+  return String(Number(x.toPrecision(4))).replace('.', ',');
+}
+
+/** The credit of a line node, as `exprOutcome` gives it. */
+function creditOf(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+): LineOutcome {
+  return credited.has(node.id)
+    ? { kind: 'repeat', node }
+    : {
+        kind: 'credit',
+        node,
+        derivation: 'exact',
+        unsimplified: false,
+        completes: graph.nodes.every(
+          x =>
+            x.id === node.id ||
+            !x.main ||
+            x.planCard !== node.planCard ||
+            credited.has(x.id),
+        ),
+      };
+}
+
+/** A line on a limit step, as an outcome of the board. */
+function limitOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  accepted: readonly string[],
+  raw: string,
+  earlier: readonly string[],
+): LineOutcome {
+  const v = judgeLimitLine(node.limit!, accepted, raw, earlier);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'undetermined':
+      return { kind: 'unreadable', reason: 'not_a_number' };
+    case 'unchanged':
+      return { kind: 'repeat', node };
+    case 'skipped':
+      // The value with no work: a copy of the statement when it prints it,
+      // else the value alone where a forme indéterminée needs the work.
+      return node.limit!.given === true
+        ? { kind: 'skipped', node, what: 'start' }
+        : { kind: 'unexplained', node };
+    case 'note':
+      return { kind: 'limit_note', node, code: `lim_${v.code}` };
+    case 'mismatch':
+      return { kind: 'mismatch', at: v.at, shown: v.shown };
+    case 'accepted':
+      return v.final
+        ? creditOf(node, graph, credited)
+        : v.form !== undefined
+        ? { kind: 'limit_form', node, form: v.form }
+        : { kind: 'support', node, derivation: 'exact' };
+    case 'wrong':
+      return v.slip
+        ? {
+            kind: 'mutation',
+            id: v.slip as MutationId,
+            nodeId: node.id,
+            strength: 'confirmed',
+            misconceptionId: `mut.${v.slip}`,
+          }
+        : { kind: 'expr_wrong', where: 'whole' };
+  }
+}
+
+/** A line on a step written with relations, as an outcome of the board. */
+function relationOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  accepted: readonly string[],
+  raw: string,
+): LineOutcome {
+  const v = judgeRelationLine(node.relation!, accepted, raw);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'undetermined':
+      return { kind: 'unreadable', reason: 'not_a_number' };
+    case 'unchanged':
+      return { kind: 'repeat', node };
+    case 'skipped':
+      return v.what === 'start'
+        ? { kind: 'skipped', node, what: 'start' }
+        : {
+            kind: 'relation_note',
+            node,
+            code: v.what === 'wide' ? 'rel_wide' : 'rel_mixed',
+          };
+    case 'mismatch':
+      return { kind: 'mismatch', at: v.at, shown: v.shown };
+    case 'false':
+      return { kind: 'relation_wrong', node };
+    case 'accepted':
+      return v.final
+        ? creditOf(node, graph, credited)
+        : { kind: 'support', node, derivation: 'exact' };
+    case 'wrong':
+      return v.slip
+        ? {
+            kind: 'mutation',
+            id: v.slip as MutationId,
+            nodeId: node.id,
+            strength: 'confirmed',
+            misconceptionId: `mut.${v.slip}`,
+            ...(v.x !== undefined && { at: `x=${shownX(v.x, v.exact)}` }),
+          }
+        : { kind: 'expr_wrong', where: 'whole' };
   }
 }

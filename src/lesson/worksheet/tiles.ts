@@ -16,6 +16,8 @@ export interface Tile {
   nodes: Node[];
   /** A number of the statement, a value he earned, or a piece of an expression (pieces.ts). */
   source: 'given' | 'earned' | 'piece';
+  /** A tap puts the cursor in its first empty slot (the name chip f(□)). */
+  into?: true;
 }
 
 /** At most this many tiles (one row on a phone); the newest earned values stay. */

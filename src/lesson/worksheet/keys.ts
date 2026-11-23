@@ -8,10 +8,38 @@
  * get three layers: « f(x) » (an expression in two rows), « 123 » (digits,
  * the comma and the arrows) and « Fonctions » (ln, √, |x|, sin, cos, tan).
  * ⌫ sits beside the layer chips, so it is on every layer.
+ *
+ * Relation and limit lines (docs/LIM_RELATION_LINES_PLAN.md 4, D109): a
+ * step whose node has a relation judge gets a third row on « f(x) »,
+ * < ≤ > ≥ ⇔ 0; an encadrement step keeps the calculator with < ≤ > ≥ α; a
+ * step whose node has a limit judge gets lim ∞ 0. Every other pad
+ * (parity, derivative, Formules, probability, counting) is unchanged.
+ *
+ * A value line of an analysis question (f(1), f′(1), the top of a table)
+ * keeps the calculator with e, □ⁿ and ln: those lines read e and ln as reals
+ * (`ln(1)-1+1`, lineChain.ts `realValue`; owner, 2026-11-23).
  */
+import type { Key } from '../lines/editor';
 import type { KeyId } from '../lines/MathEditor';
 
-export type PadKey = KeyId | 'back' | 'left' | 'right';
+/** The relation and limit keys, by their trace and i18n names. */
+export type NotationKey = 'lt' | 'le' | 'gt' | 'ge' | 'iff' | 'inf' | 'alpha';
+export type PadKey = KeyId | NotationKey | 'back' | 'left' | 'right';
+
+/** What a notation key writes in the line (the editor's symbol). */
+export const EDITOR_KEY: Readonly<Record<NotationKey, Key>> = {
+  lt: '<',
+  le: '\u2264',
+  gt: '>',
+  ge: '\u2265',
+  iff: '\u21D4',
+  inf: '\u221E',
+  alpha: '\u03B1',
+};
+
+/** The editor key a pad key presses. */
+export const editorKey = (k: PadKey): Key =>
+  (EDITOR_KEY as Partial<Record<PadKey, Key>>)[k] ?? (k as Key);
 export type LayerId = 'calc' | 'fx' | 'digits' | 'fn';
 export type PadRows = readonly (readonly PadKey[])[];
 export interface PadLayer {
@@ -31,6 +59,16 @@ export const NUMBER_COUNTING_ROW: readonly PadKey[] = ['!', 'choose'];
 /** A dénombrement count (3ème): factorials, C(n, k), A(n, k) and powers, numbers only. */
 export const FULL_COUNTING_ROW: readonly PadKey[] = ['!', 'choose', 'arrange', 'pow'];
 export const N_ROW: readonly PadKey[] = ['n', 'pow', 'choose'];
+/** The third row of « f(x) » on a relation step. */
+export const RELATION_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge', 'iff', '0'];
+/** The third row of « f(x) » on a limit step. */
+export const LIMIT_ROW: readonly PadKey[] = ['lim', 'inf', '0'];
+/** The calculator's extra row on an encadrement step (no x). */
+export const ENCADREMENT_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge', 'alpha'];
+/** A sign line on numbers (no α): the relations only. */
+export const NUMBER_RELATION_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge'];
+/** A value line of an analysis question (no x): e, powers and ln, read as reals (`ln(1)-1+1`). */
+export const REAL_ROW: readonly PadKey[] = ['e', 'pow', 'ln'];
 
 /** An expression with x: its structure keys first, six keys a row (a 280 pt card). */
 const FX_ROWS: PadRows = [
@@ -58,23 +96,53 @@ export interface PadOptions {
   counting?: boolean | 'numbers' | 'full';
   /** A line written with a letter: x (the layered pad) or n (powers and C). */
   letters?: 'x' | 'n';
+  /**
+   * The keys of the step's judge beyond its letters (graph.ts `notationOf`):
+   * relations (with ⇔ on a line with x), α, lim and ∞. Absent: none.
+   */
+  notation?: {
+    relations?: boolean;
+    alpha?: boolean;
+    limits?: boolean;
+    /** A value line of an analysis question: e, powers and ln on the calculator. */
+    reals?: boolean;
+  } | null;
 }
 
 /** The layers of a line's pad; the first one shows first. */
 export function padLayers({
   counting = false,
   letters,
+  notation,
 }: PadOptions): PadLayer[] {
   if (letters === 'x') {
+    const third = notation?.limits
+      ? LIMIT_ROW
+      : notation?.relations
+      ? RELATION_ROW
+      : null;
     return [
-      { id: 'fx', rows: FX_ROWS },
+      { id: 'fx', rows: third ? [...FX_ROWS, third] : FX_ROWS },
       { id: 'digits', rows: DIGIT_ROWS },
       { id: 'fn', rows: FN_ROWS },
+    ];
+  }
+  if (notation?.relations && !letters) {
+    return [
+      {
+        id: 'calc',
+        rows: [
+          ...CALC_ROWS,
+          notation.alpha ? ENCADREMENT_ROW : NUMBER_RELATION_ROW,
+        ],
+      },
     ];
   }
   const extra =
     letters === 'n'
       ? N_ROW
+      : notation?.reals && !letters
+      ? REAL_ROW
       : counting === 'full'
       ? FULL_COUNTING_ROW
       : counting === 'numbers'
@@ -111,7 +179,15 @@ export type A11yName =
   | 'abs'
   | 'sin'
   | 'cos'
-  | 'tan';
+  | 'tan'
+  | 'lim'
+  | 'lt'
+  | 'le'
+  | 'gt'
+  | 'ge'
+  | 'iff'
+  | 'inf'
+  | 'alpha';
 
 /** Spoken names of the keys that are not digits (i18n worksheet.key.*). */
 export const A11Y: Partial<Record<PadKey, A11yName>> = {
@@ -141,9 +217,17 @@ export const A11Y: Partial<Record<PadKey, A11yName>> = {
   sin: 'sin',
   cos: 'cos',
   tan: 'tan',
+  lim: 'lim',
+  lt: 'lt',
+  le: 'le',
+  gt: 'gt',
+  ge: 'ge',
+  iff: 'iff',
+  inf: 'inf',
+  alpha: 'alpha',
 };
 
 export const a11yName = (k: PadKey): A11yName | null => A11Y[k] ?? null;
 
-/** Keys with variants on a long press (pieces.ts eVariants). */
-export const VARIANT_KEYS: readonly PadKey[] = ['e'];
+/** Keys with variants on a long press (pieces.ts eVariants, limVariants, infVariants). */
+export const VARIANT_KEYS: readonly PadKey[] = ['e', 'lim', 'inf'];

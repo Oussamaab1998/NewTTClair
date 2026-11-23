@@ -89,8 +89,12 @@ export const CollapsedStep = memo(function CollapsedStepImpl({
         <View style={styles.work}>
           {last !== undefined && (
             <MathBlock
-              latex={lineLatex(last)}
-              fontSize={theme.font.size.small}
+              latex={foldedLatex(last)}
+              fontSize={
+                foldedLength(last) > LONG_LINE
+                  ? theme.font.size.caption
+                  : theme.font.size.small
+              }
             />
           )}
           {step.work.word !== null && (
@@ -131,6 +135,23 @@ export const CollapsedStep = memo(function CollapsedStepImpl({
 });
 
 const NONE: readonly Exchange[] = [];
+
+/**
+ * A step's work can be several lines (a chain written line by line, or the
+ * two sign lines of an encadrement, joined with "\n"): two are drawn side by
+ * side with a gap, never glued into one formula («f(0,47) < 0f(0,48) > 0»);
+ * longer ones show their last line, the step's end.
+ */
+const foldedParts = (work: string): string[] => {
+  const parts = work.split('\n').filter(p => p.trim() !== '');
+  return parts.length <= 2 ? parts : parts.slice(-1);
+};
+const foldedLatex = (work: string): string =>
+  foldedParts(work).map(lineLatex).join(' \\quad ');
+const foldedLength = (work: string): number =>
+  foldedParts(work).join('  ').length;
+/** Past this many characters the folded line is drawn smaller (a long lim chain). */
+const LONG_LINE = 34;
 
 const styles = StyleSheet.create({
   box: {

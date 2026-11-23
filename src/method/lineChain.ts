@@ -9,8 +9,11 @@
  * `10*9*8/(3*2*1)` (fix list B5). Nothing here grades a line: it only says
  * what the line is and whether its sides agree.
  */
+import { toRational } from '../engine/analysis';
+import { exactValue } from '../engine/exactValue';
 import {
   evaluateExact,
+  evaluateReal,
   parseExpression,
   toLatex,
   type Node,
@@ -20,6 +23,14 @@ import {
   rewriteCounting,
 } from '../engine/expression/counting';
 import { splitLabels } from './exprLine';
+import {
+  ALPHA,
+  INF,
+  SUP_MINUS,
+  SUP_PLUS,
+  hasNewNotation,
+  normalizeLine,
+} from './lineSides';
 import type { Fraction } from '../engine/rational';
 import { sameRat } from '../engine/rationalFormat';
 
@@ -88,7 +99,35 @@ export const isLiteralValue = (n: Node): boolean =>
 /** C(…), A(…) or a "!": the counting keys' notation. */
 const COUNTING = /[CA]\s*\(|!/;
 
-function parseSide(raw: string, index: number): Side | ChainResult {
+/**
+ * A side with ln or e read as a real (an analysis question's value line,
+ * `ln(1)-1+1`, `(1^2-ln(1))/1^2`): exact where the identities of
+ * src/engine/exactValue.ts reach (e⁰ = 1, ln 1 = 0, ln e = 1), else its
+ * float when it lies within rounding (10⁻¹¹, relative) of a fraction with a
+ * small denominator (`e^(ln(3))` is 3); anything else (e, ln 2) is not a
+ * number of the line, as before.
+ */
+function realValue(ast: Node): Fraction | null {
+  const exact = exactValue(ast);
+  if (exact) {
+    return exact;
+  }
+  let v: number;
+  try {
+    v = evaluateReal(ast);
+  } catch {
+    return null;
+  }
+  return Number.isFinite(v)
+    ? toRational(v, { maxDen: 1000, tol: 1e-11 * Math.max(1, Math.abs(v)) })
+    : null;
+}
+
+function parseSide(
+  raw: string,
+  index: number,
+  reals = false,
+): Side | ChainResult {
   let text = raw;
   if (COUNTING.test(raw)) {
     const n = expandCounting(raw);
@@ -100,14 +139,17 @@ function parseSide(raw: string, index: number): Side | ChainResult {
     }
     text = n.text;
   }
-  const p = parseExpression(text, { variables: [], constants: [] });
+  const p = parseExpression(text, {
+    variables: [],
+    constants: reals ? ['e'] : [],
+  });
   if (!p.ok) {
     return unreadable(
       p.error.code === 'too_long' ? 'too_long' : 'syntax',
       index,
     );
   }
-  const value = evaluateExact(p.ast);
+  const value = evaluateExact(p.ast) ?? (reals ? realValue(p.ast) : null);
   if (value === null) {
     return unreadable('not_a_number', index);
   }
@@ -116,11 +158,13 @@ function parseSide(raw: string, index: number): Side | ChainResult {
 
 /**
  * Parses and evaluates a whole line. Never throws. Powers are refused (the
- * pad has no such key) unless `allowPow` (a line typed as free text, AI tutor).
+ * pad has no such key) unless `allowPow` (a line typed as free text, AI tutor)
+ * or `reals` (an analysis question's value line: e, ln and powers, read as
+ * reals by `realValue`; owner, 2026-11-23).
  */
 export function evalChain(
   raw: string,
-  opts: { allowPow?: boolean } = {},
+  opts: { allowPow?: boolean; reals?: boolean } = {},
 ): ChainResult {
   if (raw.trim() === '') {
     return unreadable('empty');
@@ -128,7 +172,8 @@ export function evalChain(
   if (raw.length > LINE_MAX) {
     return unreadable('too_long');
   }
-  if (opts.allowPow !== true && raw.includes('^')) {
+  const reals = opts.reals === true;
+  if (opts.allowPow !== true && !reals && raw.includes('^')) {
     return unreadable('syntax');
   }
   const parts = raw.split('=');
@@ -138,7 +183,7 @@ export function evalChain(
     if (part.trim() === '') {
       return unreadable('syntax', i);
     }
-    const s = parseSide(part, i);
+    const s = parseSide(part, i, reals);
     if ('kind' in s) {
       return s;
     }
@@ -226,8 +271,132 @@ function sideLatex(part: string): string {
   return toLatex(p.ast).replace(/[A-Z]/g, c => held.get(c) ?? c);
 }
 
+/** The relations and links of a line, as LaTeX (≠ marks an "=" that does not hold). */
+const REL_TEX: Readonly<Record<string, string>> = {
+  '=': '=',
+  '<': '<',
+  '>': '>',
+  '\u2264': '\\leq',
+  '\u2265': '\\geq',
+  '\u2260': '\\neq',
+  '\u21D4': '\\Leftrightarrow',
+  '\u21D2': '\\Rightarrow',
+};
+/** A printed function's name before its parentheses (f(x), g(1,2)): never x, n, e, t. */
+const NAME = /^[fghuv\u03C6\u03C8]$/;
+const NAME_HELD = ['Q', 'U', 'V', 'Z', 'B', 'D', 'G', 'H', 'J', 'K'];
+
+/**
+ * The body after a lim head: his brackets around the whole body are kept
+ * (`lim(x→+∞)(ln(x)-x+1)` is « lim (ln x − x + 1) », as on paper; the
+ * parser alone would drop them).
+ */
+function limBodyLatex(body: string): string {
+  const b = body.trim();
+  if (b.startsWith('(')) {
+    let depth = 0;
+    for (let k = 0; k < b.length; k++) {
+      depth += b[k] === '(' ? 1 : b[k] === ')' ? -1 : 0;
+      if (depth === 0) {
+        if (k === b.length - 1) {
+          return `\\left(${relationSideLatex(b.slice(1, -1))}\\right)`;
+        }
+        break;
+      }
+    }
+  }
+  return relationSideLatex(b);
+}
+
+/** One side of a relation line as LaTeX: ∞, α and the printed names held aside for the parser. */
+function relationSideLatex(side: string): string {
+  const t = side.trim();
+  if (/^lim\s*\(/.test(t)) {
+    const open = t.indexOf('(');
+    let close = -1;
+    for (let k = open, depth = 0; k < t.length; k++) {
+      depth += t[k] === '(' ? 1 : t[k] === ')' ? -1 : 0;
+      if (depth === 0) {
+        close = k;
+        break;
+      }
+    }
+    const head = /^\s*([a-z])\s*\u2192(.*)$/.exec(t.slice(open + 1, Math.max(close, open)));
+    if (close > 0 && head) {
+      const point = head[2]!.trim();
+      const one = point.endsWith(SUP_PLUS) ? '^{+}' : point.endsWith(SUP_MINUS) ? '^{-}' : '';
+      const at = relationSideLatex(one ? point.slice(0, -1) : point);
+      return `\\lim_{${head[1]} \\to ${at}${one}} ${limBodyLatex(t.slice(close + 1))}`;
+    }
+  }
+  const held = new Map<string, string>();
+  let text = '';
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i]!;
+    const prev = i > 0 ? t[i - 1]! : '';
+    if (NAME.test(c) && t[i + 1] === '(' && !/[A-Za-z]/.test(prev)) {
+      let depth = 0;
+      let close = -1;
+      for (let k = i + 1; k < t.length; k++) {
+        depth += t[k] === '(' ? 1 : t[k] === ')' ? -1 : 0;
+        if (depth === 0) {
+          close = k;
+          break;
+        }
+      }
+      const name = NAME_HELD[held.size];
+      if (close < 0 || name === undefined) {
+        return t;
+      }
+      held.set(name, `${c}(${relationSideLatex(t.slice(i + 2, close))})`);
+      text += name;
+      i = close;
+    } else {
+      text += c;
+    }
+  }
+  text = text.split(INF).join('W').split(ALPHA).join('Y');
+  const p = parseExpression(text, {
+    variables: ['x', 'n', 'W', 'Y', ...held.keys()],
+  });
+  if (!p.ok) {
+    return t;
+  }
+  return toLatex(p.ast)
+    .replace(/W/g, '\\infty ')
+    .replace(/Y/g, '\\alpha ')
+    .replace(/[QUVZBDGHJK]/g, c => held.get(c) ?? c)
+    .trim();
+}
+
+/** A line with relations, ⇔, lim, ∞ or α (docs/LIM_RELATION_LINES_PLAN.md), side by side. */
+function relationLatex(raw: string): string {
+  const s = normalizeLine(raw);
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i]!;
+    depth += c === '(' ? 1 : c === ')' ? -1 : 0;
+    const tex = REL_TEX[c];
+    if (depth === 0 && tex !== undefined) {
+      out.push(relationSideLatex(s.slice(start, i)), tex);
+      start = i + 1;
+    }
+  }
+  out.push(relationSideLatex(s.slice(start)));
+  return out.join(' ');
+}
+
 /** LaTeX of what he typed, side by side with "=": his own writing, never recomputed. */
 export function lineLatex(raw: string): string {
+  if (hasNewNotation(raw)) {
+    try {
+      return relationLatex(raw);
+    } catch {
+      return raw.trim();
+    }
+  }
   // A leading label keeps its own "=" (`P(Y=1) = ...`).
   const { labels, body } = splitLabels(raw);
   return [...labels, ...body.split('=')]

@@ -22,6 +22,7 @@ import { parseExpression, toLatex } from '../../engine/expression';
 import { checkLine } from '../lines/check';
 import { THRESHOLDS } from '../../state/config';
 import { evaluateLine } from '../../method/frame';
+import { isLineNode } from '../../method/graph';
 import { recap } from '../../method/narration';
 import type { MethodNote } from '../../method/note';
 import {
@@ -1631,7 +1632,10 @@ function onMethodLine(
   const o = ev.outcome;
   // A right line on the way of a step written with a letter: the next line
   // starts from it (and a goal he knew is no copy after it).
-  if (o.kind === 'support' && o.node.expr) {
+  if (
+    (o.kind === 'support' && isLineNode(o.node)) ||
+    o.kind === 'limit_form'
+  ) {
     frame.exprLines = [...(frame.exprLines ?? []), raw];
   }
   if (readbackChoice) {

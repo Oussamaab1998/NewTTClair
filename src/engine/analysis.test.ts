@@ -253,6 +253,20 @@ describe('engine calls (content answers)', () => {
       value: [1, 2],
     });
   });
+  it("fnAt reads an exercise's own expr: function (ln 1 = 0), and refuses one that does not read", () => {
+    expect(
+      runEngineCall({ fn: 'fnAt', args: { fn: 'expr:ln(x)-x+1', x: 1 } }, {}),
+    ).toEqual({ ok: true, value: [0, 1] });
+    expect(
+      runEngineCall(
+        { fn: 'fnAt', args: { fn: 'expr:x-1+(1+ln(x))/x', x: 1 } },
+        {},
+      ),
+    ).toEqual({ ok: true, value: [1, 1] });
+    expect(
+      runEngineCall({ fn: 'fnAt', args: { fn: 'expr:ln(', x: 1 } }, {}).ok,
+    ).toBe(false);
+  });
   it('limitAt gives lim f = 0 at +infinity', () => {
     expect(
       runEngineCall(

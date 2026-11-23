@@ -385,6 +385,12 @@ export function urnLine(e: Experiment, style: 'exercise' | 'question'): string {
 
 /** A step written with a letter, for the model: where his lines start and end. */
 export function exprNodeLine(n: GraphNode): string {
+  if (n.relation) {
+    return relationNodeLine(n);
+  }
+  if (n.limit) {
+    return limitNodeLine(n);
+  }
   const e = n.expr!;
   return `- ${n.id}: lines in ${e.variable}, from ${
     e.ref
@@ -397,8 +403,64 @@ export function exprNodeLine(n: GraphNode): string {
   }. Plan card: ${n.planCard}. Each line must equal the one before it.`;
 }
 
+/** An interval as the exam writes it (]0, +∞[). */
+const intervalText = (I: {
+  from: number;
+  to: number;
+  fromOpen: boolean;
+  toOpen: boolean;
+}): string => {
+  const end = (v: number) =>
+    v === Infinity ? '+∞' : v === -Infinity ? '−∞' : String(v);
+  return `${I.fromOpen ? ']' : '['}${end(I.from)}, ${end(I.to)}${
+    I.toOpen ? '[' : ']'
+  }`;
+};
+
+/** A step written with relations, for the model: what his lines show (no value of the answer). */
+function relationNodeLine(n: GraphNode): string {
+  const r = n.relation!;
+  const what =
+    r.kind === 'claim'
+      ? `a claim for every x of ${intervalText(r.on)}: ${r.lhs} ${r.rel} ${
+          r.rhs
+        }; a chain of sides from the left side to the right side, each link checked on the interval`
+      : r.kind === 'equiv'
+      ? `a chain of ⇔ on ${intervalText(r.on)} from ${r.start} to ${r.goals.join(
+          ' or ',
+        )}; each ⇔ must keep the same solutions`
+      : r.kind === 'signs'
+      ? `the sign of the function at the bounds of the encadrement, relations on numbers`
+      : `the encadrement of α between two numbers, amplitude ${r.amplitude[0]}/${r.amplitude[1]}`;
+  return `- ${n.id}: relation lines, ${what}. Plan card: ${n.planCard}. The engine checks every relation.`;
+}
+
+/**
+ * A limit step, for the model: the point, the function, whether a forme
+ * indéterminée needs a rewriting first. The value only when the statement
+ * prints it (no value of the answer otherwise).
+ */
+function limitNodeLine(n: GraphNode): string {
+  const l = n.limit!;
+  const point =
+    l.point === '+inf'
+      ? '+∞'
+      : l.point === '-inf'
+      ? '−∞'
+      : `${l.point}${l.side === 'right' ? '⁺' : l.side === 'left' ? '⁻' : ''}`;
+  const what =
+    l.stage === 'rewrite'
+      ? 'rewrite it under lim until no forme indéterminée is left'
+      : `its value${l.given ? ` (printed: ${l.value})` : ''}, after the work${
+          l.needsWork || l.given ? '' : ' (no forme indéterminée: one line may do)'
+        }`;
+  return `- ${n.id}: limit lines, lim as x → ${point} of ${l.body}${
+    l.needsWork ? ' (a forme indéterminée there)' : ''
+  }: ${what}. Plan card: ${n.planCard}. The engine checks every rewriting, form and value.`;
+}
+
 function nodeLine(n: GraphNode, g: Graph): string {
-  if (n.expr) {
+  if (n.expr || n.relation || n.limit) {
     return exprNodeLine(n);
   }
   const meaning = nodeMeaning(g, n);

@@ -18,6 +18,8 @@ import './templatesTree';
 import './templatesDrawTree';
 import './templatesLaw';
 import './templatesFunction';
+import './templatesRelation';
+import './templatesLimit';
 import './templatesCount';
 import './templatesCountFormulas';
 

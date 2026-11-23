@@ -102,6 +102,12 @@ import {
   saveResume,
   type RecordExtras,
 } from '../../../hybrid/records';
+import {
+  isLineNode,
+  lettersOfNode,
+  stepNotationOf,
+  type StepNotation,
+} from '../../../method/graph';
 import type { ReplyPart } from '../../../method/replies';
 import type { StudentContent } from '../../../lesson/session/types';
 import { appDoneRecord } from '../../appDoneRecord';
@@ -182,6 +188,8 @@ export interface HybridView {
   target: Rich | null;
   /** The letter a plan card's lines are written with (x, n), or null. */
   lettersOf: (cardKey: string | null) => 'x' | 'n' | null;
+  /** The keys a plan card's lines need beyond their letters (relations, α, lim), or null. */
+  notationOf: (cardKey: string | null) => StepNotation | null;
   /** The question asks a count: every line step gets the dénombrement keys (!, C, A, powers). */
   countingKeys: boolean;
   steps: BoardStep[];
@@ -783,13 +791,21 @@ export function useHybridSession(o: {
     [ctx],
   );
 
-  const lettersOf = useCallback(
+  const lineNodeOf = useCallback(
     (cardKey: string | null) =>
       cardKey === null
-        ? null
+        ? undefined
         : ctx.pack.main?.graph.nodes.find(
-            n => n.planCard === cardKey && n.main && n.expr,
-          )?.expr?.variable ?? null,
+            n => n.planCard === cardKey && n.main && isLineNode(n),
+          ),
+    [ctx],
+  );
+  const lettersOf = useCallback(
+    (cardKey: string | null) => lettersOfNode(lineNodeOf(cardKey)),
+    [lineNodeOf],
+  );
+  const notationOf = useCallback(
+    (cardKey: string | null) => stepNotationOf(ctx.pack.main?.graph, cardKey),
     [ctx],
   );
   const countingKeys = ctx.pack.main?.graph.countingKeys === true;
@@ -847,6 +863,7 @@ export function useHybridSession(o: {
     printed: statementExprs,
     target,
     lettersOf,
+    notationOf,
     countingKeys,
     steps,
     strip,

@@ -9,6 +9,9 @@ import type { ResolvedAnswer } from '../content/loader';
 import type { MethodFrameStep, Rich, Step } from '../content/schema';
 import { parseExpression, toLatex } from '../engine/expression';
 import { fractionToLatex } from '../engine/format';
+import { limitReveal } from './limitLine';
+import { lineLatex } from './lineChain';
+import { relationReveal } from './relationLine';
 
 /** The frames of a method group in the student's own order once his plan is accepted (D47). */
 export function stepOrderFor(
@@ -94,6 +97,14 @@ export function methodRevealRich(
     answer.frame === 'lines'
   ) {
     const main = answer.graph.nodes.find(n => n.planCard === f.key && n.main);
+    // A step written with relations: what the engine shows for it.
+    if (main?.relation) {
+      return { math: lineLatex(relationReveal(main.relation)) };
+    }
+    // A limit step: its rewritten form (content) and the engine's value.
+    if (main?.limit) {
+      return { math: lineLatex(limitReveal(main.limit)) };
+    }
     // A step written with a letter: its goal's form.
     const goal = main?.expr?.goals[0] ?? main?.expr?.ref;
     if (goal !== undefined) {

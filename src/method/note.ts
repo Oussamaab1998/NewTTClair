@@ -28,7 +28,27 @@ export type NeutralCode =
   /** The goal he knew (f(x), the « Montrer que » form) written alone: the calculation comes first. */
   | 'expr_show_start'
   /** The start, then the goal's name: the simplified form is missing between them. */
-  | 'expr_show_simplify';
+  | 'expr_show_simplify'
+  /** An encadrement that holds but is wider than asked (not credited, not counted). */
+  | 'rel_wide'
+  /** < and > in one statement: it reads nothing. */
+  | 'rel_mixed'
+  /** A relation between numbers that is false (a sign read wrong, bounds reversed). */
+  | 'rel_false'
+  /** Before the engine's x where a relation fails («جرّب بالعدد هذا»), shown as its own line. */
+  | 'rel_try_x'
+  /**
+   * A right limit line naming a forme indéterminée: «سطر مليح:», then
+   * «forme indéterminée» (a French run), then «بدّل الكتيبة.»; `line` is the
+   * form as he wrote it, its own math line.
+   */
+  | 'lim_form'
+  /** A lim body that is another function with the same limit: not a rewriting. */
+  | 'lim_same_limit'
+  /** A value given to a forme indéterminée: a form has no value. */
+  | 'lim_fi_value'
+  /** ∞ with no sign: «+∞ ولا −∞؟». */
+  | 'lim_inf_unsigned';
 
 export type MethodNote =
   /** After the plan is ordered: "‹card› comes after ‹cards›, because it uses their results". */

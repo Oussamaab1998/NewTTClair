@@ -30,6 +30,7 @@ import { LineEntry } from '../LineEntry';
 import { PartView } from '../StepCard';
 import type { Exchange } from '../useHybridSession';
 import { CopyParts, SentenceSheet } from './CopyParts';
+import type { StepNotation } from '../../../../method/graph';
 
 export interface SoloSheetProps {
   paper: () => ExerciseSheet;
@@ -41,6 +42,8 @@ export interface SoloSheetProps {
   printed?: readonly string[];
   levelOf: (node: string | null) => SkillLevel;
   lettersOf: (cardKey: string | null) => 'x' | 'n' | null;
+  /** The keys a plan card's lines need beyond their letters (relations, α, lim), or null. */
+  notationOf?: (cardKey: string | null) => StepNotation | null;
   /** The question asks a count: the dénombrement keys (!, C, A, powers). */
   countingKeys?: boolean;
   /** His solo lines and their marks, oldest first. */
@@ -187,6 +190,7 @@ export function SoloSheet(p: SoloSheetProps) {
       givens={p.givens}
       {...(p.printed && { printed: p.printed })}
       letters={p.lettersOf(p.stepKey)}
+      notation={p.notationOf?.(p.stepKey) ?? null}
       {...(p.countingKeys && { countingKeys: true })}
     />
   );

@@ -5,7 +5,7 @@
  */
 import { z } from 'zod';
 
-import { FN_IDS, evalFn, limitProbe, toRational } from './analysis';
+import { FN_IDS, evalFn, isFnId, limitProbe, toRational } from './analysis';
 import {
   chooseInverse,
   MAX_ENUMERATION,
@@ -294,9 +294,23 @@ export const ENGINE_CALLS = {
     args: z.strictObject({ factors: z.array(z.number().int()).min(1) }),
     run: a => a.factors.reduce<Fraction>((p, f) => mul(p, frac(f)), [1, 1]),
   }),
-  /** f(x) of a registry function, only when it is a small exact fraction (f(0) = 1/2). */
+  /**
+   * f(x) of a registry function, or of an exercise's own `expr:` function
+   * (read by the safe parser; it stays out of the AI catalogue the registry
+   * prints), only when it is a small exact fraction (f(0) = 1/2).
+   */
   fnAt: def({
-    args: z.strictObject({ fn: z.enum(FN_IDS), x: z.number() }),
+    args: z.strictObject({
+      fn: z.union([
+        z.enum(FN_IDS),
+        z
+          .templateLiteral(['expr:', z.string()])
+          .refine(v => isFnId(v), {
+            message: 'expr: needs an expression in x',
+          }),
+      ]),
+      x: z.number(),
+    }),
     run: a => exactOrThrow(evalFn(a.fn, a.x), 1e-12, `${a.fn}(${a.x})`),
   }),
   /** Limit at ±infinity by probing, only when it converges to a small fraction. */

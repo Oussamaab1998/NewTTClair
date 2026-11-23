@@ -18,7 +18,7 @@ import { appPaperQuestions } from '../content/paper';
 import type { Rich } from '../content/schema';
 import { fractionToPlain } from '../engine/format';
 import { questionCtx, type QuestionCtx } from '../hybrid/conductor/conductor';
-import type { GraphNode } from '../method/graph';
+import { isLineNode, type GraphNode } from '../method/graph';
 import { evalChain } from '../method/lineChain';
 import {
   errorState,
@@ -87,7 +87,7 @@ export { exerciseName };
  * A step with no such sign (a mean, a limit, a card) gets no box.
  */
 function isProbability(n: GraphNode): boolean {
-  if (n.expr) {
+  if (isLineNode(n)) {
     return false;
   }
   if (n.label !== undefined) {

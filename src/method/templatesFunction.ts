@@ -15,6 +15,7 @@
  *
  * Domain code, like the urn, tree and numbered-ball templates.
  */
+import { exactValue } from '../engine/exactValue';
 import {
   evaluateExact,
   evaluateReal,
@@ -22,7 +23,7 @@ import {
   type Node,
 } from '../engine/expression';
 import { EngineError, frac, type Fraction } from '../engine/rational';
-import { sameRat } from '../engine/rationalFormat';
+import { ratToString, sameRat } from '../engine/rationalFormat';
 import { equalsRef, type ExprSpec } from './exprLine';
 import type { Graph, GraphNode, RawMutation } from './graph';
 import { registerTemplate, type Args, type Template } from './templates';
@@ -73,6 +74,40 @@ function slips(args: Args, key: string): { expr: string; id: string }[] {
   return v as { expr: string; id: string }[];
 }
 
+function numbers(args: Args, key: string): number[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (
+    !Array.isArray(v) ||
+    !v.every(x => typeof x === 'number' && Number.isFinite(x))
+  ) {
+    throw new EngineError(`template argument ${key} must be numbers`);
+  }
+  return v as number[];
+}
+
+/** `exclude` for an ExprSpec: the points near which samples are skipped. */
+const exclusions = (args: Args): { exclude?: number[] } => {
+  const e = numbers(args, 'exclude');
+  return e.length > 0 ? { exclude: e } : {};
+};
+
+/** The printed function's name (`f`), when the content gives one. */
+function nameArg(args: Args): string | undefined {
+  const name = args.name;
+  if (name === undefined) {
+    return undefined;
+  }
+  if (typeof name !== 'string' || !/^[fghuvk\u03C6\u03C8]$/.test(name)) {
+    throw new EngineError(
+      'template argument name must be one letter: f, g, h, k, u, v, \u03C6 or \u03C8',
+    );
+  }
+  return name;
+}
+
 function fractionArg(args: Args, key: string): Fraction {
   const a = args[key];
   if (
@@ -100,10 +135,17 @@ const at = (n: Node, x: number): number => evaluateReal(n, { x });
 export const negated = (expr: string): string =>
   expr.replace(/(?<![A-Za-z])x(?![A-Za-z])/g, '(-x)');
 
-/** A number line's exact value (its forms are number lines). */
+/**
+ * A number line's exact value (its forms are number lines); a form with e or
+ * ln is exact where src/engine/exactValue.ts reaches (ln 1 = 0, e⁰ = 1).
+ */
 function exactOf(expr: string): Fraction | null {
-  const p = parseExpression(expr, { variables: [], constants: [] });
-  return p.ok ? evaluateExact(p.ast) : null;
+  const plain = parseExpression(expr, { variables: [], constants: [] });
+  if (plain.ok) {
+    return evaluateExact(plain.ast) ?? exactValue(plain.ast);
+  }
+  const p = parseExpression(expr, { variables: [], constants: ['e'] });
+  return p.ok ? exactValue(p.ast) : null;
 }
 
 function checkForms(forms: readonly string[], value: Fraction, what: string) {
@@ -280,7 +322,12 @@ function buildDerivative(args: Args): Graph {
   const innerOf = str(args, 'innerOf');
   const f = ast(expr);
   const t = ast(target);
-  for (const x of [-2, -0.7, 0, 0.4, 1.3]) {
+  // `exclude`: the points (a pole of f) near which no check is made.
+  const skip = exclusions(args);
+  const points = [-2, -0.7, 0, 0.4, 1.3].filter(
+    x => !(skip.exclude ?? []).some(e => Math.abs(x - e) < 1e-3),
+  );
+  for (const x of points) {
     const d = derivativeAt(f, x);
     if (Math.abs(d - at(t, x)) > 1e-5 * Math.max(1, Math.abs(d))) {
       throw new EngineError(`fn_derivative: the target is not f' at ${x}`);
@@ -295,6 +342,7 @@ function buildDerivative(args: Args): Graph {
     ref: inner,
     goals: [inner, ...strs(args, 'innerGoals')],
     knownWrong: slips(args, 'innerWrong'),
+    ...skip,
   };
   const spec: ExprSpec = {
     variable: 'x',
@@ -305,6 +353,7 @@ function buildDerivative(args: Args): Graph {
     // The « Montrer que » form: the derivative's calculation comes first
     // (a « Calculer » similar question asks for it too, as on the copy).
     given: true,
+    ...skip,
   };
   return graphOf('fn_derivative', ['rule', 'inner', 'derive'], [
     exprNode('inner_d', 'inner', 'part', innerSpec, "v'(x)"),
@@ -316,7 +365,17 @@ function buildDerivative(args: Args): Graph {
 // fn_variation / fn_sketch: the value at the top point is the one line; the
 // sign of f′, the ends, the table, the symmetry and the asymptote are picks.
 
-function topNode(args: Args, card: string): { node: GraphNode; roads: RawMutation[] } {
+/**
+ * The top point's value line; none when the content gives no `top` (a
+ * monotone function: the cards sign, ends and table are picks).
+ */
+function topNode(
+  args: Args,
+  card: string,
+): { node: GraphNode | null; roads: RawMutation[] } {
+  if (args.top === undefined) {
+    return { node: null, roads: [] };
+  }
   const expr = str(args, 'expr');
   const x0 = typeof args.at === 'number' ? args.at : 0;
   const top = fractionArg(args, 'top');
@@ -328,7 +387,8 @@ function topNode(args: Args, card: string): { node: GraphNode; roads: RawMutatio
   return {
     node: valueNode('top', card, top, unique([...topForms]), {
       bareOk: true,
-      label: `f(${x0})`,
+      // Read back with the printed name (`g(0) = 0`); f when none is given.
+      label: `${nameArg(args) ?? 'f'}(${x0})`,
     }),
     roads: slips(args, 'topSlips').map(x => ({
       id: x.id,
@@ -343,7 +403,7 @@ function buildVariation(args: Args): Graph {
   return graphOf(
     'fn_variation',
     ['sign', 'top', 'ends', 'table'],
-    [node],
+    node ? [node] : [],
     roads,
   );
 }
@@ -353,7 +413,172 @@ function buildSketch(args: Args): Graph {
   return graphOf(
     'fn_sketch',
     ['symmetry', 'asymptote', 'top'],
-    [node],
+    node ? [node] : [],
+    roads,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// fn_rewrite: « Vérifier que f(x) = … »: the idea (a pick), f written down to
+// the printed form (lines, the calculation first: the form is known, D99),
+// the conclusion (a pick).
+
+export const REWRITE_CARDS = ['idea', 'rewrite', 'conclude'] as const;
+
+function buildRewrite(args: Args): Graph {
+  const ref = typeof args.ref === 'string' ? str(args, 'ref') : str(args, 'expr');
+  const target = str(args, 'target');
+  const name = nameArg(args);
+  const spec: ExprSpec = {
+    variable: 'x',
+    ref,
+    goals: unique([target, ...strs(args, 'goals')]),
+    knownWrong: slips(args, 'knownWrong'),
+    // The form is printed: written alone it is a copy of the question.
+    given: true,
+    ...exclusions(args),
+  };
+  for (const g of spec.goals) {
+    if (!equalsRef(spec, g)) {
+      throw new EngineError(`fn_rewrite: ${g} is not ${ref}`);
+    }
+  }
+  for (const w of spec.knownWrong) {
+    if (equalsRef(spec, w.expr)) {
+      throw new EngineError(`fn_rewrite: the known wrong ${w.expr} is not wrong`);
+    }
+  }
+  // Named by a formula, his line on the way is read back «f(x) = …».
+  const { label, ...node } = exprNode(
+    'rewrite_line',
+    'rewrite',
+    'result',
+    spec,
+    name ? `${name}(x)` : '',
+  );
+  const graph = graphOf('fn_rewrite', REWRITE_CARDS, [
+    {
+      ...node,
+      ...(name !== undefined && label !== undefined && { label }),
+      nameKey: 'relationNode.rewrite',
+    },
+  ]);
+  // « Vérifier que f(x) = … » prints both: piece chips of each.
+  return { ...graph, printed: unique([ref, target]) };
+}
+
+// ---------------------------------------------------------------------------
+// fn_tangent: the tangent at the point of abscissa a: f′(a) (a value line),
+// an optional pick (« T est parallèle à Δ »), f(a) (a value line), then
+// y = f′(a)(x − a) + f(a) written with the numbers down to the printed
+// equation (a line with x; « T : y = » stays on the paper skeleton, a line
+// with y reads nothing), an optional closing pick.
+
+export const TANGENT_CARDS = [
+  'slope',
+  'parallel',
+  'value',
+  'line',
+  'conclude',
+] as const;
+
+/** The exact value of an expression in x at the rational point a (ln 1 = 0, e⁰ = 1). */
+function exactAt(n: Node, a: number, what: string): Fraction {
+  const q = frac(Math.round(a * 1e6), 1e6);
+  const v = exactValue(n, { x: q });
+  if (!v) {
+    throw new EngineError(
+      `fn_tangent: ${what} at ${a} is not a rational the engine can confirm`,
+    );
+  }
+  return v;
+}
+
+function buildTangent(args: Args): Graph {
+  const expr = str(args, 'expr');
+  const deriv = str(args, 'deriv');
+  const target = str(args, 'target');
+  const name = nameArg(args) ?? 'f';
+  if (typeof args.at !== 'number' || !Number.isFinite(args.at)) {
+    throw new EngineError('template argument at must be a number');
+  }
+  const a = args.at;
+  const f = ast(expr);
+  const d = ast(deriv);
+  // `deriv` is f′: against the numeric derivative near a and at a few points.
+  const skip = exclusions(args).exclude ?? [];
+  for (const x of [a, a - 0.5, a + 0.5, a + 1.3, -0.7, 2]) {
+    if (skip.some(e => Math.abs(x - e) < 1e-3)) {
+      continue;
+    }
+    const want = derivativeAt(f, x);
+    const got = at(d, x);
+    if (!Number.isFinite(want) || !Number.isFinite(got)) {
+      continue;
+    }
+    if (Math.abs(want - got) > 1e-5 * Math.max(1, Math.abs(want))) {
+      throw new EngineError(`fn_tangent: ${deriv} is not f' at ${x}`);
+    }
+  }
+  const slope = exactAt(d, a, `${name}'`);
+  const value = exactAt(f, a, name);
+  const slopeForms = strs(args, 'slopeForms');
+  const valueForms = strs(args, 'valueForms');
+  checkForms(slopeForms, slope, 'fn_tangent slopeForms');
+  checkForms(valueForms, value, 'fn_tangent valueForms');
+  const num = (q: Fraction): string => `(${ratToString(q)})`;
+  const ref = `${num(slope)}*(x-(${a}))+${num(value)}`;
+  const spec: ExprSpec = {
+    variable: 'x',
+    ref,
+    goals: unique([target, ...strs(args, 'goals')]),
+    knownWrong: slips(args, 'knownWrong'),
+    // The equation is printed (« Montrer que T a pour équation y = x »), and
+    // a « Déterminer » asks for it too: the numbers put in come first.
+    given: true,
+    ...exclusions(args),
+  };
+  for (const g of spec.goals) {
+    if (!equalsRef(spec, g)) {
+      throw new EngineError(
+        `fn_tangent: ${g} is not ${ratToString(slope)}(x - ${a}) + ${ratToString(value)}`,
+      );
+    }
+  }
+  for (const w of spec.knownWrong) {
+    if (equalsRef(spec, w.expr)) {
+      throw new EngineError(`fn_tangent: the known wrong ${w.expr} is not wrong`);
+    }
+  }
+  const plainOf = (q: Fraction) => ratToString(q);
+  const roads: RawMutation[] = [
+    ...slips(args, 'slopeSlips').map(x => ({ id: x.id, nodeId: 'slope', expr: x.expr })),
+    ...slips(args, 'valueSlips').map(x => ({ id: x.id, nodeId: 'value', expr: x.expr })),
+  ];
+  const aText = String(a).replace('.', ',');
+  return graphOf(
+    'fn_tangent',
+    TANGENT_CARDS,
+    [
+      {
+        ...valueNode('slope', 'slope', slope, unique([...slopeForms, plainOf(slope)]), {
+          bareOk: true,
+          label: `${name}'(${aText})`,
+        }),
+        nameKey: 'tangentNode.slope',
+      },
+      {
+        ...valueNode('value', 'value', value, unique([...valueForms, plainOf(value)]), {
+          bareOk: true,
+          label: `${name}(${aText})`,
+        }),
+        nameKey: 'tangentNode.value',
+      },
+      {
+        ...exprNode('line', 'line', 'result', spec, 'y'),
+        nameKey: 'tangentNode.line',
+      },
+    ],
     roads,
   );
 }
@@ -377,9 +602,10 @@ const template = (
       const built = build(args);
       // The function's definition is printed in every statement of these
       // templates ("Soit f la fonction définie par…"); a target is not
-      // always printed ("Calculer f′(x)"), so it is never a chip.
+      // always printed ("Calculer f′(x)"), so it is never a chip, unless
+      // the template says what its statement prints (fn_rewrite).
       g =
-        typeof args.expr === 'string'
+        built.printed === undefined && typeof args.expr === 'string'
           ? { ...built, printed: [args.expr] }
           : built;
       CACHE.set(key, g);
@@ -394,6 +620,8 @@ export const FUNCTION_TEMPLATE_IDS = [
   'fn_derivative',
   'fn_variation',
   'fn_sketch',
+  'fn_rewrite',
+  'fn_tangent',
 ] as const;
 
 registerTemplate(
@@ -411,3 +639,5 @@ registerTemplate(
 registerTemplate(
   template('fn_sketch', ['symmetry', 'asymptote', 'top'], buildSketch),
 );
+registerTemplate(template('fn_rewrite', REWRITE_CARDS, buildRewrite));
+registerTemplate(template('fn_tangent', TANGENT_CARDS, buildTangent));

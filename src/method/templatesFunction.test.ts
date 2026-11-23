@@ -21,6 +21,8 @@ describe('the function templates', () => {
       'fn_derivative',
       'fn_variation',
       'fn_sketch',
+      'fn_rewrite',
+      'fn_tangent',
     ]);
   });
 

@@ -82,6 +82,7 @@ import { TypingBubble } from './TypingBubble';
 import type { Exchange, LiveComponent, Said } from './useHybridSession';
 import type { SkillLevel } from '../../../ai/profile/profile';
 import type { ConductorState } from '../../../hybrid/conductor/types';
+import type { StepNotation } from '../../../method/graph';
 
 /** Frames where «ما نعرفش» gives a hint (similar questions are without help). */
 const HELPED = new Set<FrameView['type']>(['plan', 'read', 'lines', 'cards']);
@@ -345,6 +346,8 @@ export interface StepCardProps {
   printed?: readonly string[];
   /** The letter a plan card's lines are written with (x, n), or null. */
   lettersOf?: (cardKey: string | null) => 'x' | 'n' | null;
+  /** The keys a plan card's lines need beyond their letters (relations, α, lim), or null. */
+  notationOf?: (cardKey: string | null) => StepNotation | null;
   /** The question asks a count: every line step gets the dénombrement keys (!, C, A, powers). */
   countingKeys?: boolean;
   /**
@@ -731,6 +734,7 @@ function FrameInput(p: InputProps) {
     ...(p.givens && { givens: p.givens }),
     ...(p.printed && { printed: p.printed }),
     letters: p.lettersOf?.(key) ?? null,
+    notation: p.notationOf?.(key) ?? null,
     ...(p.countingKeys && { countingKeys: true }),
   });
   // The inputs that are not the worksheet are dimmed as one (the worksheet dims its own controls).

@@ -439,5 +439,812 @@
    "source": "authored",
    "status": "ok"
   }
+ },
+ {
+  "id": "mut.ineq_direction",
+  "skillId": "inequalities",
+  "category": "math",
+  "description": "A ⇔ step that kept the direction of the inequality after multiplying by a negative number or applying a decreasing function: the two statements are true at opposite x.",
+  "signature": "ln(x) > −1 ⇔ x < e^{−1}",
+  "title": "Le sens de l’inégalité",
+  "why": "Multiplier par un nombre négatif, ou appliquer une fonction décroissante, change le sens.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "كي تضرب في عدد سالب، "
+    },
+    {
+     "fr": "le sens de l'inégalité"
+    },
+    {
+     "ar": " يقعد ولا يتبدّل؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الخطوة صحيحة، أما كي نضربو في عدد سالب ولا نطبّقو "
+    },
+    {
+     "fr": "une fonction décroissante"
+    },
+    {
+     "ar": "، "
+    },
+    {
+     "fr": "le sens"
+    },
+    {
+     "ar": " يتبدّل."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.2.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.ineq_strict",
+  "skillId": "inequalities",
+  "category": "math",
+  "description": "A ⇔ step between a strict and a large inequality: the two statements differ only at the point of equality.",
+  "signature": "x > 0 ⇔ e^{x} ≥ 1",
+  "title": "Stricte ou large",
+  "why": "Les deux écritures ne sont pas vraies aux mêmes points : il y a un cas d’égalité.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "ثبّت في النقطة متاع "
+    },
+    {
+     "fr": "l'égalité"
+    },
+    {
+     "ar": ": العلاقتين صحاح فيها الزوز؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الخطوة صحيحة، أما وحدة منهم "
+    },
+    {
+     "fr": "stricte"
+    },
+    {
+     "ar": " والأخرى "
+    },
+    {
+     "fr": "large"
+    },
+    {
+     "ar": ": يختلفو في النقطة متاع "
+    },
+    {
+     "fr": "l'égalité"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.2.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.ineq_false_somewhere",
+  "skillId": "inequalities",
+  "category": "math",
+  "description": "A relation claimed for every x of the interval (or a ⇔ step) that is false at some x the engine gives.",
+  "signature": "ln(x) ≥ x − 1 on ]0, +∞[ (false at x = 2)",
+  "title": "Vraie pour certains x seulement",
+  "why": "L’inégalité est fausse pour au moins un x de l’intervalle.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "العلاقة هذي صحيحة كيفما كان العدد؟ جرّب بعدد من "
+    },
+    {
+     "fr": "l'intervalle"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "العلاقة هذي غالطة في عدد على الأقل من "
+    },
+    {
+     "fr": "l'intervalle"
+    },
+    {
+     "ar": ": جرّب بالعدد اللي تحت."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.2.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.iff_only_implies",
+  "skillId": "inequalities",
+  "category": "math",
+  "description": "A ⇔ written where only one direction holds (squaring, multiplying by an expression that can be zero).",
+  "signature": "x > 2 ⇔ x² > 4",
+  "title": "Une implication, pas une équivalence",
+  "why": "Le retour n’est pas vrai : on ne peut pas écrire équivaut.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "من الثانية نرجعو للأولى؟ "
+    },
+    {
+     "fr": "l'équivalence"
+    },
+    {
+     "ar": " تحب الاتجاهين."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الأولى تعطي الثانية، أما الرجوع موش صحيح: هذي "
+    },
+    {
+     "fr": "une implication"
+    },
+    {
+     "ar": "، موش "
+    },
+    {
+     "fr": "une équivalence"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.2.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.strict_needed",
+  "skillId": "inequalities",
+  "category": "math",
+  "description": "A large inequality shown where the question asks a strict one: true, but too weak.",
+  "signature": "x² − ln x ≥ … ≥ 0 when > 0 is asked",
+  "title": "Une inégalité trop faible",
+  "why": "La question demande une inégalité stricte : il faut montrer qu’il n’y a pas d’égalité.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "السؤال يطلب "
+    },
+    {
+     "fr": "une inégalité stricte"
+    },
+    {
+     "ar": ": اللي كتبتو يمنع "
+    },
+    {
+     "fr": "l'égalité"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "اللي كتبتو صحيح، أما "
+    },
+    {
+     "fr": "large"
+    },
+    {
+     "ar": ". السؤال يطلب "
+    },
+    {
+     "fr": "stricte"
+    },
+    {
+     "ar": ": لازم تبيّن اللي "
+    },
+    {
+     "fr": "l'égalité"
+    },
+    {
+     "ar": " ما تصيرش."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.2.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.alpha_outside",
+  "skillId": "ivt-encadrement",
+  "category": "math",
+  "description": "An encadrement of α with a bound on the wrong side of α: the function has the same sign at both bounds.",
+  "signature": "0,46 < α < 0,47",
+  "title": "L’encadrement de α",
+  "why": "α n’est pas entre ces bornes : regarde le signe de la fonction à chaque borne.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شوف "
+    },
+    {
+     "fr": "le signe de la fonction"
+    },
+    {
+     "ar": " في كل طرف: يتبدّل بيناتهم؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "العددين اللي كتبتهم ما يحصروش الحل: "
+    },
+    {
+     "fr": "le signe de la fonction"
+    },
+    {
+     "ar": " في الطرفين كيف كيف."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.2.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.lim_dropped",
+  "skillId": "limit-at-infinity",
+  "category": "math",
+  "description": "A limit line that drops lim before the variable is replaced: lim A = B with B equal to A near the point, or an expression followed by its limit with no lim (ln x − x + 1 = −∞).",
+  "signature": "lim_{x→+∞} eˣ/(1+e²ˣ) = e⁻ˣ/(e⁻²ˣ+1)",
+  "title": "La limite oubliée",
+  "why": "Tant que x n’est pas remplacé, on écrit encore lim devant l’expression.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "وين مشات الـ "
+    },
+    {
+     "fr": "limite"
+    },
+    {
+     "ar": "؟ ما دام ما عوّضناش، تقعد مكتوبة قدّام العبارة."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "العبارة صحيحة، أما الـ "
+    },
+    {
+     "fr": "limite"
+    },
+    {
+     "ar": " طاحت. قبل ما نعوّضو، نكتبو "
+    },
+    {
+     "fr": "lim"
+    },
+    {
+     "ar": " قدّام كل عبارة في السطر."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.lim_wrong_point",
+  "skillId": "limit-at-infinity",
+  "category": "math",
+  "description": "A lim side whose point (or side) is not the one the question asks: x → 0⁻ written for x → 0⁺, x → +∞ for x → −∞.",
+  "signature": "lim_{x→0⁻} f(x) written for the limit at 0⁺",
+  "title": "Le mauvais point",
+  "why": "Sur toute la ligne, x tend vers le point de la question.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شوف وين يمشي "
+    },
+    {
+     "fr": "x"
+    },
+    {
+     "ar": " في السؤال: هو نفسو اللي كتبتو تحت "
+    },
+    {
+     "fr": "lim"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الحساب ماشي، أما النقطة تحت "
+    },
+    {
+     "fr": "lim"
+    },
+    {
+     "ar": " موش متاع السؤال: في كامل السطر نكتبو نفس النقطة ونفس الجيهة."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.inf_sign",
+  "skillId": "limit-at-infinity",
+  "category": "math",
+  "description": "An infinite limit written with the wrong sign (+∞ for −∞ or back), from a sign rule of a product, a quotient k/0 or a sum.",
+  "signature": "lim_{x→0⁺} (ln x − x + 1) = +∞",
+  "title": "Le signe de l’infini",
+  "why": "Une limite infinie a un signe : plus l’infini ou moins l’infini.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "اللانهاية صحيحة، أما الإشارة: العبارة تولّي كبيرة برشا موجبة ولا سالبة؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الإشارة مقلوبة. شوف إشارة كل جزء قريب من النقطة، ومن بعد قاعدة الإشارات في الضرب والقسمة."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.not_indeterminate",
+  "skillId": "forme-indeterminee",
+  "category": "math",
+  "description": "A forme indéterminée written where the operation rules already give the limit (+∞ + ∞, (−∞) × (+∞), k/0⁺).",
+  "signature": "lim_{x→0⁺} (x − 1 + (1 + ln x)/x) = ∞/∞",
+  "title": "Une forme déterminée",
+  "why": "Ce calcul donne déjà une limite : ce n’est pas une forme indéterminée.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شوف الأجزاء وحدة وحدة: القواعد تعطيك النتيجة دغري، ولا لازم نبدّلو الكتيبة؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "هذي موش "
+    },
+    {
+     "fr": "forme indéterminée"
+    },
+    {
+     "ar": ": قواعد الجمع والضرب والقسمة تعطي النتيجة دغري، اكتبها."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.x_not_replaced",
+  "skillId": "function-parity",
+  "category": "math",
+  "description": "Replaces x by −x in the fraction only, not in the term −x.",
+  "signature": "writes ... - x instead of ... + x in f(-x)",
+  "title": "Oublier de remplacer x partout",
+  "why": "Pour calculer f(−x), on remplace chaque x par −x, même le x seul à la fin.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "كل "
+    },
+    {
+     "fr": "x"
+    },
+    {
+     "ar": " يولّي "
+    },
+    {
+     "fr": "−x"
+    },
+    {
+     "ar": ". شوف الحدّ اللي برّا الكسر."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الحدّ اللي برّا الكسر ما تبدّلش: "
+    },
+    {
+     "fr": "−(−x)"
+    },
+    {
+     "ar": " تولّي "
+    },
+    {
+     "fr": "+x"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.remainder_wrong",
+  "skillId": "algebraic-fractions",
+  "category": "math",
+  "description": "Splits (e^x + 1)/(e^x − 1) with the remainder 1 instead of 2.",
+  "signature": "writes 1 - x + 1/(e^x - 1)",
+  "title": "Se tromper de reste en coupant une fraction",
+  "why": "Pour couper une fraction, on écrit le numérateur comme le dénominateur plus ce qui manque, et on garde ce qui manque.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "الفوق قدّاش يزيد على التحت؟ احسب الفرق بيناتهم."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الفرق بين الفوق والتحت هو اللي يقعد فوق الكسر الجديد."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.linear_term_dropped",
+  "skillId": "derivative-meaning",
+  "category": "math",
+  "description": "Forgets the derivative of the term −x outside the fraction.",
+  "signature": "writes -2e^x/(e^x-1)^2 for f'(x)",
+  "title": "Oublier la dérivée d'un terme",
+  "why": "La dérivée d'une somme est la somme des dérivées : chaque terme a la sienne.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "الكسر عندو "
+    },
+    {
+     "fr": "la dérivée"
+    },
+    {
+     "ar": "، والحدّ اللي برّاه زادة. شنوّة "
+    },
+    {
+     "fr": "la dérivée"
+    },
+    {
+     "ar": " متاعو؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "fr": "la dérivée"
+    },
+    {
+     "ar": " متاع "
+    },
+    {
+     "fr": "−x"
+    },
+    {
+     "ar": " هي "
+    },
+    {
+     "fr": "−1"
+    },
+    {
+     "ar": ": زيدها للكسر."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.linear_term_sign",
+  "skillId": "derivative-meaning",
+  "category": "math",
+  "description": "Adds +1 instead of −1 for the derivative of −x.",
+  "signature": "writes -2e^x/(e^x-1)^2 + 1 for f'(x)",
+  "title": "Perdre le signe d'une dérivée",
+  "why": "La dérivée de moins x est moins un : le signe reste devant.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شوف العلامة متاع "
+    },
+    {
+     "fr": "−x"
+    },
+    {
+     "ar": ": شنوّة "
+    },
+    {
+     "fr": "la dérivée"
+    },
+    {
+     "ar": " متاعو؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "fr": "la dérivée"
+    },
+    {
+     "ar": " متاع "
+    },
+    {
+     "fr": "−x"
+    },
+    {
+     "ar": " سالبة: "
+    },
+    {
+     "fr": "−1"
+    },
+    {
+     "ar": "، موش "
+    },
+    {
+     "fr": "+1"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.constant_derivative_kept",
+  "skillId": "derivative-meaning",
+  "category": "math",
+  "description": "The derivative of a constant kept (taken as the constant itself).",
+  "signature": "φ′(x) = 1/x (−1 + 1)",
+  "title": "Garder la dérivée d’une constante",
+  "why": "La dérivée d’un nombre seul est zéro.",
+  "feedback": {
+   "ar": [
+    {
+     "fr": "la dérivée"
+    },
+    {
+     "ar": " متاع عدد وحدو قدّاش؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "العدد وحدو ما يتبدّلش: "
+    },
+    {
+     "fr": "la dérivée"
+    },
+    {
+     "ar": " متاعو صفر. عاود الحساب."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.ln_derivative_wrong",
+  "skillId": "derivative-meaning",
+  "category": "math",
+  "description": "(ln x)′ written wrongly (1/x², ln x, x).",
+  "signature": "φ′(x) = 1/x² − 1",
+  "title": "Se tromper sur la dérivée de ln",
+  "why": "La dérivée de ln x est un sur x.",
+  "feedback": {
+   "ar": [
+    {
+     "fr": "la dérivée"
+    },
+    {
+     "ar": " متاع "
+    },
+    {
+     "fr": "le logarithme"
+    },
+    {
+     "ar": ": رجع للقاعدة."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "fr": "la dérivée"
+    },
+    {
+     "ar": " متاع "
+    },
+    {
+     "fr": "le logarithme"
+    },
+    {
+     "ar": " واحد على "
+    },
+    {
+     "fr": "la variable"
+    },
+    {
+     "ar": "، موش على المربّع."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.common_denominator_sign",
+  "skillId": "algebraic-fractions",
+  "category": "math",
+  "description": "The minus sign of −1 (or −x) lost when writing everything over the same denominator.",
+  "signature": "(x + 1 + ln x)/x",
+  "title": "Perdre un signe moins au même dénominateur",
+  "why": "Quand on écrit moins un avec le dénominateur x, on obtient moins x : le signe reste.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "ناقص واحد كي نكتبوه بنفس المقام: موجب ولا سالب؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "نفس المقام صحيح، أما الناقص يبقى قدّام "
+    },
+    {
+     "fr": "la variable"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.tangent_sign",
+  "skillId": "derivative-meaning",
+  "category": "math",
+  "description": "The tangent written y = f′(a)(x − a) − f(a).",
+  "signature": "y = 1(x − 1) − 1",
+  "title": "Soustraire la valeur dans l’équation de la tangente",
+  "why": "La tangente s’écrit avec un plus : la pente fois (x moins a), plus la valeur en a.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "المعادلة متاع "
+    },
+    {
+     "fr": "la tangente"
+    },
+    {
+     "ar": ": القيمة نزيدوها ولا ننقصوها؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الميل صحيح، أما القيمة في النقطة نزيدوها."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
  }
 ]

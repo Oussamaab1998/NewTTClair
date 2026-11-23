@@ -70,7 +70,11 @@ export function noteSpoken(t: TFunction, note: MethodNote): string {
         .map(plain)
         .join(` ${t('method.reason.and')} `)} ${t('method.plan.before')}`;
     case 'neutral':
-      return t(`method.neutral.${note.code}`);
+      return note.code === 'lim_form'
+        ? `${t('method.neutral.lim_form')} ${t(
+            'method.neutral.lim_form_term',
+          )}. ${t('method.neutral.lim_form_next')}`
+        : t(`method.neutral.${note.code}`);
     case 'claim_result':
       return note.rows
         .map(
@@ -231,7 +235,20 @@ export function MethodNoteView({ note }: { note: MethodNote }) {
     case 'neutral':
       return (
         <View style={styles.block} testID={`note-${note.code}`}>
-          <Text style={styles.text}>{t(`method.neutral.${note.code}`)}</Text>
+          {note.code === 'lim_form' ? (
+            // «forme indéterminée» is one French run, on its own (D107).
+            <>
+              <Text style={styles.text}>{t('method.neutral.lim_form')}</Text>
+              <Text style={styles.term}>
+                {t('method.neutral.lim_form_term')}
+              </Text>
+              <Text style={styles.text}>
+                {t('method.neutral.lim_form_next')}
+              </Text>
+            </>
+          ) : (
+            <Text style={styles.text}>{t(`method.neutral.${note.code}`)}</Text>
+          )}
           {note.line !== undefined && (
             <MathBlock
               latex={lineLatex(note.line)}
@@ -353,6 +370,14 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.body,
     textAlign: 'right',
     writingDirection: 'rtl',
+  },
+  /** A French term in a derja note: its own run, left to right. */
+  term: {
+    color: theme.color.ink,
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.body,
+    textAlign: 'right',
+    writingDirection: 'ltr',
   },
   heading: {
     color: theme.color.textSecondary,

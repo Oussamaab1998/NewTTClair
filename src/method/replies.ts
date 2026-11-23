@@ -202,6 +202,27 @@ export function replyForLine(
       parts,
     };
   }
+  if (o.kind === 'limit_form') {
+    // A right step on the way that names the forme indéterminée: the form on
+    // its own line, as he wrote it.
+    parts.push(
+      note('success', { kind: 'neutral', code: 'lim_form', line: o.form }),
+    );
+    return {
+      verdict: { kind: 'ungraded', outcome: 'support', node: o.node.id },
+      parts,
+    };
+  }
+  if (o.kind === 'relation_note' || o.kind === 'limit_note') {
+    // Right but not the step (wider than asked, another function with the
+    // same limit), or a writing that says nothing yet (< and > mixed, a value
+    // given to a form, ∞ with no sign): nothing credited, nothing counted.
+    parts.push(note('info', { kind: 'neutral', code: o.code }));
+    return {
+      verdict: { kind: 'ungraded', outcome: 'unexplained', node: o.node.id },
+      parts,
+    };
+  }
   if (o.kind === 'repeat' || o.kind === 'other_step') {
     parts.push(note('info', { kind: 'neutral', code: o.kind }));
     return {
@@ -255,6 +276,8 @@ export function replyForLine(
   if (fresh && text) {
     explained = misconceptionId;
     parts.push({ kind: 'feedback', tone: 'warning', rich: text });
+  } else if (o.kind === 'relation_wrong') {
+    parts.push(note('warning', { kind: 'neutral', code: 'rel_false' }));
   } else if (o.kind === 'expr_wrong') {
     // A line with a letter: where it stops being equal (never the right line).
     parts.push(
@@ -276,6 +299,10 @@ export function replyForLine(
         code: o.kind === 'ambiguous' ? 'ambiguous' : 'generic',
       }),
     );
+  }
+  // A relation false somewhere: the engine's x, as its own math line.
+  if (o.kind === 'mutation' && o.at !== undefined) {
+    parts.push(note('info', { kind: 'neutral', code: 'rel_try_x', line: o.at }));
   }
   // The statement gives the target: his result and the target, side by side.
   if (c.target) {
@@ -598,6 +625,10 @@ export function reviewSimilar(
     const r = reviewLine(graph, table, raw, credited, onTheWay);
     if (r.nodeId && r.outcome === 'credit') {
       credited.add(r.nodeId);
+    }
+    // One line may settle two steps (a limit's rewriting and its value).
+    for (const id of r.also ?? []) {
+      credited.add(id);
     }
     reviews.push({ raw, ...r });
     // The note shows the outcome; how sure the slip is stays out of it.

@@ -1,0 +1,1211 @@
+[
+  {
+    "id": "mut.fi_as_value",
+    "skillId": "forme-indeterminee",
+    "category": "math",
+    "description": "Takes the forme indéterminée +∞ − ∞ as the value 0.",
+    "signature": "writes 0 for the limit of e^x - x - 1 at +infinity",
+    "title": "Prendre une forme indéterminée pour une valeur",
+    "why": "Une forme indéterminée ne donne pas la limite : on change d'abord l'écriture.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحدود يكبرو الزوز: هذا عراك، موش نتيجة. شنوّة الكتيبة اللي تحلّو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "forme indéterminée"
+        },
+        {
+          "ar": " ماهيش صفر. نخرّجو "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " عامل مشترك قبل ما نكتبو النتيجة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.dominant_term_wrong",
+    "skillId": "exp-limits",
+    "category": "math",
+    "description": "Thinks −x wins against e^x at +infinity.",
+    "signature": "writes -infinity for the limit of e^x - x - 1 at +infinity",
+    "title": "Se tromper de terme qui l'emporte",
+    "why": "En plus l'infini, l'exponentielle l'emporte sur toute puissance de x.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون يكبر أسرع: "
+        },
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "؟ شوف "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " المعروفة."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " تكبر أسرع من "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": ": الحدّ اللي فيه "
+        },
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " هو اللي يربح."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.exp_over_x_zero",
+    "skillId": "exp-limits",
+    "category": "math",
+    "description": "Thinks e^x / x tends to 0 at +infinity.",
+    "signature": "writes 0 for the limit of e^x/x at +infinity",
+    "title": "Croire que l'exponentielle sur x tend vers zéro",
+    "why": "En plus l'infini, l'exponentielle grandit beaucoup plus vite que x : le quotient tend vers plus l'infini.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون يكبر أسرع، الفوق ولا التحت؟ جرّب بعدد كبير."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " المعروفة: "
+        },
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " تكبر بلا حدّ في "
+        },
+        {
+          "fr": "+∞"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.term_dropped",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Gives the limit of the fraction alone and forgets the term −x.",
+    "signature": "writes 1 for the limit of f at +infinity",
+    "title": "Oublier un terme dans une limite",
+    "why": "La limite d'une somme se lit sur tous ses termes : un terme qui grandit décide.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذي "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " متاع الكسر وحدو. والحدّ "
+        },
+        {
+          "fr": "−x"
+        },
+        {
+          "ar": "، وين يمشي؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما تنساش "
+        },
+        {
+          "fr": "−x"
+        },
+        {
+          "ar": ": يمشي للسالب بلا حدّ، وهو اللي يقرّر."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "exp_limit_minus_inf",
+    "skillId": "exp-limits",
+    "category": "math",
+    "description": "Thinks e^x grows (or that the whole expression tends to 0) as x tends to −infinity.",
+    "signature": "picks e^x -> +infinity at -infinity",
+    "title": "Se tromper sur l'exponentielle en moins l'infini",
+    "why": "Quand x tend vers moins l'infini, l'exponentielle de x tend vers zéro, mais les autres termes gardent leur limite.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وين تمشي "
+        },
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " كي "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يولّي سالب برشا؟ جرّب بعدد سالب."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "−∞"
+        },
+        {
+          "ar": " تقرب للصفر، والحدود الأخرى تقعد كيما هي."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "infinite_limit_asymptote",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Reads an infinite limit at infinity as a horizontal asymptote.",
+    "signature": "picks a horizontal asymptote for an infinite limit",
+    "title": "Voir une asymptote horizontale pour une limite infinie",
+    "why": "Une asymptote horizontale vient d'une limite finie en l'infini.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "النتيجة عدد ولا لا؟ الخطّ الأفقي يحتاج عدد."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "asymptote horizontale"
+        },
+        {
+          "ar": " تجي كي "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " عدد ثابت. هنا "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " لا نهائية."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "exp_minus_one_sign",
+    "skillId": "exp-rules",
+    "category": "math",
+    "description": "Thinks e^x − 1 is always positive, or swaps its sign around 0.",
+    "signature": "picks e^x - 1 > 0 for every x",
+    "title": "Se tromper sur le signe de exponentielle moins un",
+    "why": "L'exponentielle de x est plus petite que un pour x négatif et plus grande pour x positif.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " أكبر من واحد ولا أصغر؟ شوف علامة "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قبل الصفر "
+        },
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " أصغر من واحد: الفرق سالب. بعد الصفر موجب."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sign_arrow_reversed",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Draws the arrows against the sign of the derivative.",
+    "signature": "picks a table rising where the derivative is negative",
+    "title": "Inverser les flèches du tableau",
+    "why": "Une dérivée négative donne une flèche qui descend, une dérivée positive une flèche qui monte.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العلامة سالبة: السهم يطلع ولا يهبط؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "سالبة يعني يهبط، وموجبة يعني يطلع."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "claim_domain_shrunk",
+    "skillId": "writing-conclusion",
+    "category": "writing",
+    "description": "Restricts a result to positive numbers when it holds on the whole domain.",
+    "signature": "picks only x >= 0",
+    "title": "Réduire un résultat à certains x",
+    "why": "Un résultat vrai pour tout réel se conclut pour tout réel.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحساب استعمل علامة "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "؟ ولا يصحّ للكل؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما استعملنا حتى شرط على العلامة: الخلاصة لكل الأعداد."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rstar_not_symmetric",
+    "skillId": "domain-symmetric",
+    "category": "math",
+    "description": "Thinks ℝ* is not symmetric because 0 is missing, or forgets that 0 is excluded.",
+    "signature": "picks «not symmetric» for R*, or «for every real x»",
+    "title": "Se tromper sur l'ensemble privé de zéro",
+    "why": "Zéro est son propre opposé : sans lui, chaque nombre garde son opposé, et f n'est pas définie en zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نحيّو الصفر، كل عدد مازال عكسو موجود؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الصفر عكس روحو: المجموعة بلاه متناظرة، و"
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " موش معرّفة فيه."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "domain_check_forgotten",
+    "skillId": "writing-domain-check",
+    "category": "writing",
+    "description": "Skips the domain check before the parity calculation.",
+    "signature": "picks «no need for the set»",
+    "title": "Oublier de vérifier l'ensemble",
+    "why": "Avant de calculer f(−x), on vérifie que −x est dans l'ensemble de définition.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كان عكس عدد موش في المجموعة، نجمو نحسبو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الإثبات يبدا بالمجموعة المتناظرة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "odd_symmetry_axis",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Gives an odd function a symmetry about the y-axis.",
+    "signature": "picks the y-axis symmetry for an odd function",
+    "title": "Se tromper de symétrie pour une fonction impaire",
+    "why": "Une fonction impaire a une courbe symétrique par rapport à l'origine, une fonction paire par rapport à l'axe des ordonnées.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العكس متاع القيمة: التناظر بالنسبة لنقطة ولا لمحور؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la fonction impaire"
+        },
+        {
+          "ar": " تعطي تناظر بالنسبة لـ"
+        },
+        {
+          "fr": "O"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "odd_even_swapped",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Calls the function even (or without symmetry) after f(−x) = −f(x).",
+    "signature": "picks «paire» after f(-x) = -f(x)",
+    "title": "Confondre paire et impaire",
+    "why": "Si f(−x) = −f(x), la fonction est impaire ; si f(−x) = f(x), elle est paire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر الأخراني يعطي القيمة ولا عكسها؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العكس يعني "
+        },
+        {
+          "fr": "impaire"
+        },
+        {
+          "ar": "، ونفس القيمة يعني "
+        },
+        {
+          "fr": "paire"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "value_at_pole",
+    "skillId": "exp-limits",
+    "category": "math",
+    "description": "Treats 0 as a point of the domain of f (a value, a solution, a point of the curve).",
+    "signature": "computes f(0) or picks 0 as a solution",
+    "title": "Utiliser un point où la fonction n'est pas définie",
+    "why": "La fonction n'existe pas en zéro : on étudie sa limite à gauche et à droite, jamais sa valeur.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " معرّفة في الصفر؟ شوف التحت."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في الصفر التحت يولّي صفر: "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " موش معرّفة فيه."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "asymptote_axes_swapped",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Swaps vertical and horizontal (or oblique) asymptotes.",
+    "signature": "picks y = 0 for a limit at 0",
+    "title": "Confondre les sortes d'asymptotes",
+    "why": "Une limite infinie en un point donne une droite verticale ; une limite finie en l'infini une droite horizontale.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يقرب لعدد ولا يكبر برشا؟ هذا يقول نوع الخطّ."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يقرب لعدد والنتيجة لا نهائية: خطّ عمودي."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cancel_terms_in_sum",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Cancels a term of a sum between numerator and denominator.",
+    "signature": "cancels e^x in (e^x + 1)/(e^x - 1)",
+    "title": "Simplifier des termes dans une somme",
+    "why": "On ne simplifie une fraction que par un facteur commun à tout le numérateur et tout le dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحاجة اللي تحب تحذفها مضروبة في الكل ولا مزيودة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحذفو كان عامل مضروب، موش حدّ من مجموع."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "start_from_target",
+    "skillId": "writing-conclusion",
+    "category": "writing",
+    "description": "Starts from the form to verify, as if it were known.",
+    "signature": "picks «start from the given form»",
+    "title": "Partir du résultat à vérifier",
+    "why": "Pour vérifier une égalité, on part d'un côté et on arrive à l'autre, sans l'utiliser.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الكتيبة المكتوبة هي اللي نحبّو نورّيوها، ولا حاجة نعرفوها؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ننطلقو من "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " ونوصلو للكتيبة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "inverse_order_kept",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Keeps the order when taking inverses of positive numbers.",
+    "signature": "writes 1/(e^x-1) >= 1/x",
+    "title": "Garder l'ordre en passant aux inverses",
+    "why": "Pour deux nombres positifs, le plus grand a le plus petit inverse.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي التحت يكبر، الكسر يكبر ولا يصغر؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المقلوب يقلب الترتيب بين عددين موجبين."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "claim_domain_grown",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Extends a comparison of inverses to negative numbers.",
+    "signature": "picks «for every x ≠ 0»",
+    "title": "Étendre une inégalité au-delà de son domaine",
+    "why": "On passe aux inverses seulement pour deux nombres de même signe ; ici il faut x positif.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "للأعداد السالبة، العددين عندهم نفس العلامة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقلبو كان كي الزوز موجبين."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "conclusion_half_shown",
+    "skillId": "writing-conclusion",
+    "category": "writing",
+    "description": "Leaves the left part of a double inequality without proof.",
+    "signature": "picks «nothing to show for 0 <»",
+    "title": "Oublier un côté d'un encadrement",
+    "why": "Une double inégalité se prouve des deux côtés.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المتراجحة عندها قدّاش من ناحية؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الناحية اليسرى تتورّى زادة: هنا بالعلامة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "position_reversed",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Reads the position of the curve against the sign of f(x) − (ax + b).",
+    "signature": "picks «below» when the difference is positive",
+    "title": "Inverser la position de la courbe",
+    "why": "Si f(x) moins l'équation de la droite est positif, la courbe est au-dessus ; s'il est négatif, au-dessous.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الفرق موجب: "
+        },
+        {
+          "fr": "f(x)"
+        },
+        {
+          "ar": " أكبر ولا أصغر من الخطّ؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "موجب يعني فوق، سالب يعني تحت."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "asymptote_never_touches",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Thinks the curve cuts its asymptote here, although the difference never vanishes.",
+    "signature": "picks «(C) cuts Δ»",
+    "title": "Croire que la courbe coupe son asymptote",
+    "why": "La courbe coupe la droite seulement là où la différence est nulle ; ici elle ne l'est jamais.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الفرق يساوي صفر في نقطة؟ شوف الفوق متاعو."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الفرق ما يساويش صفر أبدًا: "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " ما تقصّش الخطّ."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "odd_limit_same",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Gives an odd function the same limit at −infinity as at +infinity.",
+    "signature": "picks lim at -infinity = lim at +infinity",
+    "title": "Garder la même limite pour une fonction impaire",
+    "why": "Pour une fonction impaire, la limite en moins l'infini est l'opposée de celle en plus l'infini.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la fonction impaire"
+        },
+        {
+          "ar": ": القيمة في العكس هي نفسها ولا عكسها؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la fonction impaire"
+        },
+        {
+          "ar": " تقلب العلامة بين الطرفين."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "quotient_rule_apart",
+    "skillId": "quotient-rule",
+    "category": "math",
+    "description": "Derives the numerator and the denominator apart.",
+    "signature": "picks u'/v'",
+    "title": "Dériver le haut et le bas séparément",
+    "why": "La dérivée d'un quotient suit sa règle : u prime fois v moins u fois v prime, sur v au carré.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع الكسر هي كسر "
+        },
+        {
+          "fr": "les dérivées"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قاعدة الكسر فيها الفوق والتحت مع بعضهم، والتحت مربّع."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sign_change_at_pole",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Thinks the derivative changes sign at a point where f is not defined.",
+    "signature": "picks a sign change at 0",
+    "title": "Voir un changement de signe qui n'existe pas",
+    "why": "Le signe se lit sur chaque morceau : un point exclu ne change pas le signe à lui seul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الفوق والتحت يتبدّلو علامتهم في الصفر؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الفوق موجب والتحت مربّع: العلامة نفسها في الناحيتين."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "minus_sign_dropped",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Forgets the minus sign in front of the fraction.",
+    "signature": "picks f' > 0",
+    "title": "Oublier le signe moins devant une fraction",
+    "why": "Le signe devant une fraction compte dans son signe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف قدّام الكسر: فما علامة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الكسر موجب وقدّامو ناقص: الكل سالب."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rstar_not_interval",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Treats ℝ* as an interval (decreasing on ℝ*, the theorem on ℝ*).",
+    "signature": "picks «decreasing on R*»",
+    "title": "Prendre l'ensemble privé de zéro pour un intervalle",
+    "why": "Sans zéro, l'ensemble a deux morceaux : on étudie chaque intervalle séparément.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "ℝ*"
+        },
+        {
+          "ar": " مجال ولا زوز مجالات؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "ℝ*"
+        },
+        {
+          "ar": " فيها زوز مجالات: كل واحد وحدو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "uniqueness_missing",
+    "skillId": "ivt-encadrement",
+    "category": "math",
+    "description": "Takes a sign change as a proof that the solution is unique.",
+    "signature": "picks «f changes sign, so the solution is unique»",
+    "title": "Oublier la stricte monotonie",
+    "why": "Un changement de signe donne une solution ; la stricte monotonie donne qu'il n'y en a qu'une.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "تبدّل العلامة يعطي حلّ. شكون يقول اللي هو وحيد؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الوحدانية تجي من اللي "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " تهبط ديما."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "odd_solution_missed",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Forgets the second solution −α given by the oddness of f.",
+    "signature": "picks only α",
+    "title": "Oublier la solution symétrique",
+    "why": "Pour une fonction impaire, si α annule f, alors −α l'annule aussi.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المعادلة على المجموعة الكل: والناحية السالبة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la fonction impaire"
+        },
+        {
+          "ar": ": عكس الحلّ حلّ زادة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.odd_for_even",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "A line equal to the other parity's form: −f(x) for an even f (or f(x) for an odd one).",
+    "signature": "f(−x) written as −eˣ/(1+e²ˣ)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يساوي "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " ولا عكسها؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الطريقة صحيحة لين بدّلت العلامة. "
+        },
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " موجبة ولا سالبة؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "title": "Confondre f(−x) = f(x) et f(−x) = −f(x)",
+    "why": "Il faut comparer f(−x) à f(x) et à −f(x) : l'un des deux est le bon."
+  },
+  {
+    "id": "mut.exp_negative_sign",
+    "skillId": "exp-rules",
+    "category": "math",
+    "description": "e^{-x} taken as −e^{x}: a negative exponent read as a negative number.",
+    "signature": "e^{-x}/(1 − e^{2x})",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " السالب يخلّي العدد سالب؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " السالب يعني مقلوب، موش عدد سالب: "
+        },
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " ديما موجبة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "title": "Lire e puissance moins x comme moins e puissance x",
+    "why": "e puissance moins x est l'inverse de e puissance x : c'est un nombre positif."
+  },
+  {
+    "id": "mut.multiplies_one_part",
+    "skillId": "exp-rules",
+    "category": "math",
+    "description": "Only the numerator (or only the denominator) multiplied: the fraction changed.",
+    "signature": "eˣ/(1 + e^{-2x})",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ضربت الفوق برك؟ الكسر يقعد كيف كيف كان نضربو الفوق والتحت."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الضرب في الفوق صحيح. أما باش الكسر يقعد نفسو، نضربو التحت بنفس العدد."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "title": "Multiplier un seul terme",
+    "why": "Pour changer une fraction, on multiplie tout le numérateur et tout le dénominateur par le même nombre."
+  },
+  {
+    "id": "mut.den_not_squared",
+    "skillId": "quotient-rule",
+    "category": "math",
+    "description": "The denominator of the quotient rule not squared.",
+    "signature": "(1 − e^{2x})eˣ/(1 + e^{2x})",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التحت في قاعدة القسمة: كيما هو ولا مربّع؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الفوق صحيح. أما التحت في قاعدة القسمة يتربّع."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-exp-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "title": "Oublier le carré du dénominateur",
+    "why": "Dans la dérivée d'un quotient, le dénominateur est au carré."
+  }
+]

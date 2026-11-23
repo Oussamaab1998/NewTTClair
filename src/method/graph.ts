@@ -24,6 +24,8 @@ import {
 import { sameRat } from '../engine/rationalFormat';
 import type { Rich } from '../content/schema';
 import type { ExprSpec } from './exprLine';
+import type { LimitSpec } from './limitLine';
+import type { RelationSpec } from './relationLine';
 
 export type Order = 'unordered' | 'ordered';
 /** A plan-card key of a template (the urn templates have total, fav, ratio). */
@@ -83,6 +85,114 @@ export interface GraphNode {
    * and every reader of values skips the node.
    */
   expr?: ExprSpec;
+  /**
+   * A step written with relations (docs/LIM_RELATION_LINES_PLAN.md 2.4): a
+   * claim for every x of I, a chain of ⇔, the signs at the bounds of an
+   * encadrement or the encadrement of α. Judged by `judgeRelationLine`
+   * (src/method/relationLine.ts), never by value: `value` is 0, as for `expr`.
+   */
+  relation?: RelationSpec;
+  /**
+   * A limit step (plan 2.3, `fn_limit_lines`): its lines are judged by
+   * `judgeLimitLine` (src/method/limitLine.ts), never by value: `value` is
+   * 0, as for `expr`. Its keys (lim, ∞) show only on a step whose node has
+   * it (`notationOf`).
+   */
+  limit?: LimitSpec;
+}
+
+/**
+ * A step written with a letter or a relation (expr, relation, limit): his
+ * lines are judged by a line judge, never by value, and every reader of
+ * values skips the node.
+ */
+export const isLineNode = (n: GraphNode): boolean =>
+  n.expr !== undefined || n.relation !== undefined || n.limit !== undefined;
+
+/** The keys a step's line needs beyond its letters (keys.ts `padLayers`). */
+export interface StepNotation {
+  /** < ≤ > ≥ (and ⇔ on a line with x): a relation step. */
+  relations?: boolean;
+  /** α: an encadrement step. */
+  alpha?: boolean;
+  /** lim and ∞: a limit step (its node has a limit judge). */
+  limits?: boolean;
+  /**
+   * The finite points of a limit step, as the statement writes them (`1`,
+   * `0`): the long press on lim offers x → a⁺, a⁻, a for each. The limit
+   * judge's node gives them.
+   */
+  limitPoints?: readonly string[];
+  /** The printed functions' names his lines may use (f(x), f(□) chips). */
+  names?: readonly string[];
+  /**
+   * e, ln and powers on a value line of an analysis question, read as
+   * reals (`ln(1)-1+1`, `chainOpts`): the calculator gets them.
+   */
+  reals?: boolean;
+}
+
+/** The notation a node's lines are written with, or null (no new keys). */
+export function notationOf(n: GraphNode | undefined): StepNotation | null {
+  if (!n) {
+    return null;
+  }
+  if (n.limit !== undefined) {
+    const l = n.limit;
+    const names = Object.keys(l.names ?? {});
+    return {
+      limits: true,
+      // The long press on lim offers the statement's finite point (x → a⁺, a⁻, a).
+      ...(typeof l.point === 'number' && {
+        limitPoints: [String(l.point).replace('.', ',')],
+      }),
+      ...(names.length > 0 && { names }),
+    };
+  }
+  const r = n.relation;
+  if (!r) {
+    return null;
+  }
+  const names = Object.keys(r.names ?? {});
+  return {
+    relations: true,
+    ...(r.kind === 'alpha' && { alpha: true }),
+    ...(names.length > 0 && { names }),
+  };
+}
+
+/**
+ * The notation of a card's step: its line node's (`notationOf`), else, for a
+ * value line of an analysis question, e, ln and powers read as reals.
+ */
+export function stepNotationOf(
+  g: Graph | undefined,
+  cardKey: string | null,
+): StepNotation | null {
+  if (!g || cardKey === null) {
+    return null;
+  }
+  const mains = g.nodes.filter(n => n.planCard === cardKey && n.main);
+  const line = mains.find(isLineNode);
+  if (line) {
+    return notationOf(line);
+  }
+  return g.domain === 'analysis' && mains.length > 0 ? { reals: true } : null;
+}
+
+/** The letter a node's lines are written with (x, n), or null (numbers only). */
+export function lettersOfNode(n: GraphNode | undefined): 'x' | 'n' | null {
+  if (!n) {
+    return null;
+  }
+  if (n.expr) {
+    return n.expr.variable;
+  }
+  if (n.limit !== undefined) {
+    return 'x';
+  }
+  const r = n.relation;
+  return r && (r.kind === 'claim' || r.kind === 'equiv') ? 'x' : null;
 }
 
 export interface UrnSpec {
@@ -145,9 +255,16 @@ export interface Graph {
   countingKeys?: boolean;
 }
 
-/** How the board reads a line of this graph's question (powers or not). */
-export const chainOpts = (g: Pick<Graph, 'powers'>): { allowPow: boolean } => ({
+/**
+ * How the board reads a line of this graph's question: powers or not, and on
+ * an analysis question e, ln and powers read as reals (`ln(1)-1+1`, owner
+ * 2026-11-23: «ln and e read as reals in value lines»).
+ */
+export const chainOpts = (
+  g: Pick<Graph, 'powers'> & Partial<Pick<Graph, 'domain'>>,
+): { allowPow: boolean; reals?: boolean } => ({
   allowPow: g.powers === true,
+  ...(g.domain === 'analysis' && { reals: true }),
 });
 
 export const nodeOf = (g: Graph, id: string): GraphNode => {

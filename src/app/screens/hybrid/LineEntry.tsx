@@ -29,8 +29,16 @@ import {
   scaffoldLevel,
   sourceFor,
 } from '../../../lesson/worksheet/scaffold';
-import { padLayers } from '../../../lesson/worksheet/keys';
-import { eVariants, pieceTiles } from '../../../lesson/worksheet/pieces';
+import { padLayers, type PadKey } from '../../../lesson/worksheet/keys';
+import {
+  eVariants,
+  infVariants,
+  limVariants,
+  nameTiles,
+  pieceTiles,
+  type Variant,
+} from '../../../lesson/worksheet/pieces';
+import type { StepNotation } from '../../../method/graph';
 import { buildTiles, MAX_TILES } from '../../../lesson/worksheet/tiles';
 import { Worksheet } from '../../../lesson/worksheet/Worksheet';
 
@@ -77,6 +85,11 @@ export interface LineEntryProps {
   printed?: readonly string[];
   /** The question asks a count: the dénombrement keys (!, C, A, powers) on every line step. */
   countingKeys?: boolean;
+  /**
+   * The keys of the step's judge beyond its letters (relations, α, lim and
+   * ∞) and the printed names his lines may use (graph.ts `notationOf`).
+   */
+  notation?: StepNotation | null;
   testID?: string;
 }
 
@@ -108,7 +121,10 @@ export function LineEntry(p: LineEntryProps) {
   const givens = p.givens;
   const printed = p.printed ?? NO_PRINTED;
   const withX = p.letters === 'x';
+  const notation = p.notation ?? null;
   const tiles = useMemo(() => {
+    // The printed names first (f(x), f(□)): only where the step's judge reads them.
+    const names = nameTiles(notation?.names ?? [], p.letters);
     const numbers = buildTiles(
       // Equal values are shown once (buildTiles), whichever list they are in.
       givens && givens.length > 0
@@ -120,14 +136,33 @@ export function LineEntry(p: LineEntryProps) {
     // number that is already a key of « f(x) » (1, 2) is not a tile twice.
     return withX
       ? [
+          ...names,
           ...pieceTiles(printed, session.lines),
           ...numbers.filter(n => !FX_KEYS.has(n.text)),
         ].slice(0, MAX_TILES)
-      : numbers;
-  }, [givens, printed, withX, session.given, session.lines]);
+      : [...names, ...numbers].slice(0, MAX_TILES);
+  }, [
+    givens,
+    printed,
+    withX,
+    session.given,
+    session.lines,
+    notation,
+    p.letters,
+  ]);
   const variants = useMemo(
     () => (withX ? eVariants(printed, session.lines) : undefined),
     [withX, printed, session.lines],
+  );
+  const keyVariants = useMemo(
+    (): Partial<Record<PadKey, readonly Variant[]>> | undefined =>
+      notation?.limits
+        ? {
+            lim: limVariants(notation.limitPoints ?? []),
+            inf: infVariants(),
+          }
+        : undefined,
+    [notation],
   );
   const dontKnows = p.state.progress.dontKnows;
   const scaffold = useMemo(() => {
@@ -155,6 +190,8 @@ export function LineEntry(p: LineEntryProps) {
       lines={marked.lines}
       tiles={tiles}
       {...(variants && { variants })}
+      {...(keyVariants && { keyVariants })}
+      {...(notation && { notation })}
       scaffold={scaffold}
       counting={p.countingKeys ? 'full' : countingFor(p.step.key)}
       {...(p.letters && { letters: p.letters })}

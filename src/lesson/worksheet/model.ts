@@ -149,10 +149,21 @@ export function newDraft(template: Node[] | null = null): Draft {
   };
 }
 
+/** The relation and limit symbols are logged by their key names (lt, le, inf…, DATA.md). */
+const TRACE_NAME: Readonly<Record<string, string>> = {
+  '<': 'lt',
+  '\u2264': 'le',
+  '>': 'gt',
+  '\u2265': 'ge',
+  '\u21D4': 'iff',
+  '\u221E': 'inf',
+  '\u03B1': 'alpha',
+};
+
 /** How a key is logged: its name, "tap", or what a tile, chip or variant put in. */
 const keyName = (key: Key): string =>
   typeof key === 'string'
-    ? key
+    ? TRACE_NAME[key] ?? key
     : 'focus' in key
     ? 'tap'
     : `${key.via ?? 'tile'}:${serialize(key.insert)}`;

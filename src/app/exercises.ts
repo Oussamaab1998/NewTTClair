@@ -118,6 +118,16 @@ export const CATALOG: readonly CatalogEntry[] = [
     () =>
       require('../content/exercises/3s-se-probabilites-ex2.misconceptions.json'),
   ),
+  entry(
+    '4s-m-exp-ex1',
+    () => require('../content/exercises/4s-m-exp-ex1.json'),
+    () => require('../content/exercises/4s-m-exp-ex1.misconceptions.json'),
+  ),
+  entry(
+    '4s-m-ln-ex1',
+    () => require('../content/exercises/4s-m-ln-ex1.json'),
+    () => require('../content/exercises/4s-m-ln-ex1.misconceptions.json'),
+  ),
   // new-exercise: entries (npm run new-exercise -- <id> --register writes above)
 ];
 

@@ -66,7 +66,15 @@ import { useSpeech } from '../../voice/SpeechContext';
 import type { VoiceStatus } from '../../voice/speech';
 import { MicIcon, VoicePanel, type VoiceState } from '../../voice/VoicePanel';
 import { useDock, useDockFolded, useDockHidden } from './Dock';
-import { a11yName, padLayers, TOOLS, VARIANT_KEYS, type PadKey } from './keys';
+import {
+  a11yName,
+  editorKey,
+  padLayers,
+  TOOLS,
+  VARIANT_KEYS,
+  type PadKey,
+  type PadOptions,
+} from './keys';
 import type { Variant } from './pieces';
 import type { Scaffold } from './scaffold';
 import type { Tile } from './tiles';
@@ -91,6 +99,16 @@ export interface WorksheetProps {
   tiles: readonly Tile[];
   /** The long press on e (pieces.ts eVariants), lines with x; keep it stable. */
   variants?: readonly Variant[];
+  /**
+   * The long press on the other keys that have variants (lim, ∞: pieces.ts
+   * limVariants, infVariants); keep it stable.
+   */
+  keyVariants?: Readonly<Partial<Record<PadKey, readonly Variant[]>>>;
+  /**
+   * The keys of the step's judge beyond its letters (relations, α, lim and
+   * ∞: keys.ts `padLayers`); absent: none, every pad as before.
+   */
+  notation?: PadOptions['notation'];
   /** Support from his own earlier line (scaffold.ts), or null; keep it stable (useMemo). */
   scaffold: Scaffold | null;
   /**
@@ -144,6 +162,8 @@ export function Worksheet({
   lines,
   tiles,
   variants = NO_VARIANTS,
+  keyVariants,
+  notation,
   scaffold,
   onSubmit,
   counting = false,
@@ -490,7 +510,9 @@ export function Worksheet({
           <Pad
             counting={counting}
             {...(letters && { letters })}
+            {...(notation && { notation })}
             variants={variants}
+            {...(keyVariants && { keyVariants })}
             onKey={onKey}
             onVariant={onVariant}
             disabled={disabled}
@@ -721,7 +743,11 @@ const Tiles = memo(function TilesImpl({
           <Pressable
             key={tile.text}
             onPress={() =>
-              onKey({ insert: tile.nodes, via: piece ? 'piece' : 'tile' })
+              onKey({
+                insert: tile.nodes,
+                via: piece ? 'piece' : 'tile',
+                ...(tile.into && { into: true as const }),
+              })
             }
             disabled={disabled}
             style={({ pressed }) => [
@@ -756,7 +782,9 @@ const HOLD_TO_TALK_MS = 400;
 const Pad = memo(function PadImpl({
   counting,
   letters,
+  notation,
   variants,
+  keyVariants,
   onKey,
   onVariant,
   disabled,
@@ -764,7 +792,9 @@ const Pad = memo(function PadImpl({
 }: {
   counting: boolean | 'numbers' | 'full';
   letters?: 'x' | 'n';
+  notation?: PadOptions['notation'];
   variants: readonly Variant[];
+  keyVariants?: Readonly<Partial<Record<PadKey, readonly Variant[]>>>;
   onKey: (k: Key) => void;
   onVariant: (v: Variant) => void;
   disabled: boolean;
@@ -772,25 +802,37 @@ const Pad = memo(function PadImpl({
 }) {
   const { t } = useTranslation();
   const layers = useMemo(
-    () => padLayers({ counting, ...(letters && { letters }) }),
-    [counting, letters],
+    () =>
+      padLayers({
+        counting,
+        ...(letters && { letters }),
+        ...(notation && { notation }),
+      }),
+    [counting, letters, notation],
   );
   const [at, setAt] = useState(0);
-  const [open, setOpen] = useState(false);
+  /** The key whose variants are open, or null. */
+  const [open, setOpenKey] = useState<PadKey | null>(null);
+  const setOpen = useCallback(
+    (v: PadKey | false) => setOpenKey(v === false ? null : v),
+    [],
+  );
+  const variantsOf = (k: PadKey): readonly Variant[] =>
+    k === 'e' ? variants : keyVariants?.[k] ?? NO_VARIANTS;
   const layer = layers[Math.min(at, layers.length - 1)]!;
   const layered = layers.length > 1;
   // Any key closes the variants (a tap elsewhere on the pad).
   const tap = useCallback(
     (k: PadKey) => {
       setOpen(false);
-      onKey(k);
+      onKey(editorKey(k));
     },
-    [onKey],
+    [onKey, setOpen],
   );
   const key = (k: PadKey, grow = true) => {
     const name = a11yName(k);
     const label = KEY_LABEL[k] ?? k;
-    const withVariants = VARIANT_KEYS.includes(k) && variants.length > 0;
+    const withVariants = VARIANT_KEYS.includes(k) && variantsOf(k).length > 0;
     return (
       <KeyButton<PadKey>
         key={k}
@@ -806,12 +848,19 @@ const Pad = memo(function PadImpl({
           k === 'choose' ||
           k === 'arrange' ||
           k === 'frac' ||
-          k === 'pow'
+          k === 'pow' ||
+          k === 'lim'
         }
         {...(k === 'frac' && { icon: <FracIcon /> })}
         {...(withVariants && {
-          onLongPress: () => setOpen(true),
-          hint: t('worksheet.variantsHint'),
+          onLongPress: () => setOpen(k),
+          hint: t(
+            k === 'lim'
+              ? 'worksheet.variantsLimHint'
+              : k === 'inf'
+              ? 'worksheet.variantsInfHint'
+              : 'worksheet.variantsHint',
+          ),
         })}
         disabled={disabled}
         testID={`${testID}-key-${k}`}
@@ -853,13 +902,28 @@ const Pad = memo(function PadImpl({
           {key('back', false)}
         </View>
       )}
-      {open && (
+      {open !== null && (
         <View
           style={styles.variants}
-          accessibilityLabel={t('worksheet.variants')}
+          accessibilityLabel={t(
+            open === 'lim'
+              ? 'worksheet.variantsLim'
+              : open === 'inf'
+              ? 'worksheet.variantsInf'
+              : 'worksheet.variants',
+          )}
           testID={`${testID}-variants`}
         >
-          {variants.map(v => (
+          {open !== 'e' && (
+            <Text style={styles.variantsTitle}>
+              {t(
+                open === 'lim'
+                  ? 'worksheet.variantsLim'
+                  : 'worksheet.variantsInf',
+              )}
+            </Text>
+          )}
+          {variantsOf(open).map(v => (
             <Pressable
               key={v.id}
               onPress={() => {
@@ -1048,6 +1112,14 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.button,
     backgroundColor: theme.color.inkFill,
     direction: 'ltr',
+  },
+  // The popup's title (« x tend vers… », « L'infini »), French on the light ink.
+  variantsTitle: {
+    width: '100%',
+    fontFamily: theme.font.family.ui.bold,
+    fontSize: theme.font.size.small,
+    color: theme.color.textOnAccent,
+    writingDirection: 'ltr',
   },
   variant: {
     minWidth: theme.size.touch,

@@ -329,4 +329,21 @@ describe('MethodNoteView: what a right line counts', () => {
       screen.getByText(new RegExp(i18n.t('method.node.result'))),
     ).toBeOnTheScreen();
   });
+
+  it('a right forme indéterminée line: «forme indéterminée» its own run, the form its own line', async () => {
+    await render(
+      <MethodNoteView
+        note={{ kind: 'neutral', code: 'lim_form', line: '∞/∞' }}
+      />,
+    );
+    expect(screen.getByTestId('note-lim_form')).toBeOnTheScreen();
+    expect(
+      screen.getByText(i18n.t('method.neutral.lim_form_term')),
+    ).toBeOnTheScreen();
+    expect(screen.getByText(i18n.t('method.neutral.lim_form'))).toBeOnTheScreen();
+    expect(
+      screen.getByText(i18n.t('method.neutral.lim_form_next')),
+    ).toBeOnTheScreen();
+    expect(i18n.t('method.neutral.lim_form_term')).toBe('forme indéterminée');
+  });
 });

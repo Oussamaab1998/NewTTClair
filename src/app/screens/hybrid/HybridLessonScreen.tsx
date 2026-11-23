@@ -516,6 +516,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
               printed={s.printed}
               levelOf={s.levelOf}
               lettersOf={s.lettersOf}
+              notationOf={s.notationOf}
               countingKeys={s.countingKeys}
               sheet={s.sheet}
               readback={s.readback}
@@ -627,6 +628,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                     givens={s.givens}
                     printed={s.printed}
                     lettersOf={s.lettersOf}
+                    notationOf={s.notationOf}
                     countingKeys={s.countingKeys}
                     onReveal={reveal}
                     onLayout={onCardLayout}

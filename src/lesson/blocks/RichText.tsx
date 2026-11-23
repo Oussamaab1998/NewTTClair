@@ -42,7 +42,14 @@ export function RichText({
     >
       {segments.map((segment, i) =>
         segment.ltr ? (
-          <Text key={i} style={styles.ltrRun}>
+          <Text
+            key={i}
+            style={
+              GREEK_NAME.test(segment.text)
+                ? [styles.ltrRun, styles.greekName]
+                : styles.ltrRun
+            }
+          >
             {segment.text}
           </Text>
         ) : (
@@ -52,6 +59,14 @@ export function RichText({
     </Text>
   );
 }
+
+/**
+ * A run that is only a Greek name (α, φ, φ′, with its isolates and spaces):
+ * drawn in the maths face, italic, as in the formulas. In the bold UI face
+ * «α» reads as an «a» (seen on the simulator, 4s-m-ln-ex1 B3).
+ */
+const GREEK_NAME =
+  /^[\u2066-\u2069\u200E\u200F\s]*[\u0370-\u03FF][\u2032\u0027]*[\u2066-\u2069\u200E\u200F\s]*$/;
 
 const styles = StyleSheet.create({
   paragraph: {
@@ -64,4 +79,8 @@ const styles = StyleSheet.create({
   },
   // iOS honors writingDirection on nested runs; Android ignores it (relies on LRI…PDI).
   ltrRun: { writingDirection: 'ltr' },
+  greekName: {
+    fontFamily: theme.font.family.math.family,
+    fontStyle: theme.font.style.italic,
+  },
 });

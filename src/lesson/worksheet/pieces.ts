@@ -19,6 +19,13 @@ import {
   type Node,
 } from '../lines/editor';
 import type { Tile } from './tiles';
+import {
+  IFF,
+  IMPLIES,
+  RELATIONS,
+  normalizeLine,
+  splitTop,
+} from '../../method/lineSides';
 
 /** At most this many piece chips (the number tiles share the row). */
 export const MAX_PIECES = 4;
@@ -40,6 +47,8 @@ const symbols = (nodes: readonly Node[]): number =>
         ? symbols(n.body)
         : n.k === 'choose'
         ? symbols(n.n) + symbols(n.r)
+        : n.k === 'lim'
+        ? 1 + symbols(n.at)
         : symbols(n.fill)),
     0,
   );
@@ -92,11 +101,28 @@ function collect(nodes: readonly Node[], out: Node[][]): void {
   });
 }
 
-/** Each side of a line (labels like f(−x) do not read: they are skipped). */
+/** The body after a lim head (`lim(x→+∞)e^(-x)` → `e^(-x)`). */
+function limBody(side: string): string {
+  const open = side.indexOf('(');
+  for (let k = open, depth = 0; k < side.length; k++) {
+    depth += side[k] === '(' ? 1 : side[k] === ')' ? -1 : 0;
+    if (depth === 0) {
+      return side.slice(k + 1).trim();
+    }
+  }
+  return '';
+}
+
+/**
+ * Each side of a line, split at its "=" and relations (labels like f(−x) do
+ * not read: they are skipped); a lim head is left out, its body is a side.
+ */
 const sidesOf = (raw: string, variables: readonly string[]): Node[][] =>
-  raw
-    .split('=')
-    .map(side => fromExpression(side.trim(), variables))
+  (splitTop(normalizeLine(raw), [...RELATIONS, IFF, IMPLIES])?.parts ?? [])
+    .map(side => {
+      const t = side.trim();
+      return fromExpression(/^lim\s*\(/.test(t) ? limBody(t) : t, variables);
+    })
     .filter((nodes): nodes is Node[] => nodes !== null);
 
 /** His lines the engine credited (the same rule as the earned number tiles). */
@@ -177,7 +203,9 @@ export function eVariants(
   }
   const powers = [
     [E, { k: 'pow', exp: [{ k: 'sym', v: 'x' }] }] as Node[],
-    ...found.filter(p => p.length === 2 && p[0]?.k === 'sym' && p[1]?.k === 'pow'),
+    ...found.filter(
+      p => p.length === 2 && p[0]?.k === 'sym' && p[1]?.k === 'pow',
+    ),
   ];
   const seen = new Set<string>();
   const out: Variant[] = [];
@@ -189,4 +217,77 @@ export function eVariants(
     }
   }
   return [...out, OPEN_POWER, OPEN_FRACTION_POWER];
+}
+
+// ---------------------------------------------------------------------------
+// Relation and limit lines (docs/LIM_RELATION_LINES_PLAN.md 1.4, 4.2).
+
+/**
+ * The chips of the printed functions' names (open question 1 of the plan):
+ * f(x) on a line with x, f(□) on a line of numbers (the cursor goes in).
+ * Only names the step's judge reads (graph.ts `notationOf`).
+ */
+export function nameTiles(
+  names: readonly string[],
+  letters: 'x' | 'n' | null | undefined,
+): Tile[] {
+  return names.map(name =>
+    letters === 'x'
+      ? {
+          text: `${name}(x)`,
+          nodes: [{ k: 'group', name, body: [{ k: 'sym', v: 'x' }] }],
+          source: 'piece',
+        }
+      : {
+          text: `${name}(\u25A1)`,
+          nodes: [{ k: 'group', name, body: [] }],
+          source: 'piece',
+          into: true,
+        },
+  );
+}
+
+const INF: Node = { k: 'sym', v: '\u221E' };
+const limAt = (at: Node[]): Node[] => [{ k: 'lim', at }];
+const digitsOf = (text: string): Node[] =>
+  fromExpression(text, [], { line: true }) ?? [];
+
+/**
+ * The long press on lim: x → +∞, x → −∞, then for each finite point of the
+ * step (the statement prints it) x → a⁺, x → a⁻, x → a, last x → □ (the
+ * cursor in the subscript). Each inserts what typing it would (D97).
+ */
+export function limVariants(points: readonly string[] = []): Variant[] {
+  const out: Variant[] = [
+    {
+      id: 'lim(x\u2192+\u221E)',
+      nodes: limAt([{ k: 'sym', v: '+' }, INF]),
+      insert: limAt([{ k: 'sym', v: '+' }, INF]),
+    },
+    {
+      id: 'lim(x\u2192-\u221E)',
+      nodes: limAt([{ k: 'sym', v: '-' }, INF]),
+      insert: limAt([{ k: 'sym', v: '-' }, INF]),
+    },
+  ];
+  for (const p of points) {
+    const a = digitsOf(p);
+    if (a.length === 0) {
+      continue;
+    }
+    for (const mark of ['\u207A', '\u207B', '']) {
+      const at = mark ? [...a, { k: 'sym' as const, v: mark }] : a;
+      const nodes = limAt(at);
+      out.push({ id: serialize(nodes), nodes, insert: nodes });
+    }
+  }
+  return [...out, { id: 'lim(x\u2192)', nodes: limAt([]), keys: ['lim'] }];
+}
+
+/** The long press on ∞: +∞ and −∞. */
+export function infVariants(): Variant[] {
+  return ['+', '-'].map(sign => {
+    const nodes: Node[] = [{ k: 'sym', v: sign }, INF];
+    return { id: `${sign}\u221E`, nodes, insert: nodes };
+  });
 }

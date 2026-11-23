@@ -134,7 +134,7 @@ export const caseLabel = (spec: CaseSpec): string =>
       }, exactly ${spec.j} red wanted`;
 
 function nodeLine(n: GraphNode, g: Graph): string {
-  if (n.expr) {
+  if (n.expr || n.relation || n.limit) {
     return exprNodeLine(n);
   }
   const meaning = hasOwnMeanings(g)

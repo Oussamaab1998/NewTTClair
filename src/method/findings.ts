@@ -9,9 +9,9 @@ import { parseExpression, toLatex } from '../engine/expression';
 import { fractionToLatex, fractionToPlain } from '../engine/format';
 import type { Fraction } from '../engine/rational';
 import type { Finding, Rich } from '../content/schema';
-import { chainOpts, type Graph, type GraphNode } from './graph';
+import { chainOpts, isLineNode, type Graph, type GraphNode } from './graph';
 import { exprSides } from './exprLine';
-import { evalChain } from './lineChain';
+import { evalChain, lineLatex } from './lineChain';
 
 export interface FindingLine {
   nodeId: string;
@@ -43,8 +43,8 @@ export function isExplained(g: Graph, nodeId: string, raw: string): boolean {
   if (!n) {
     return false;
   }
-  // A step written with a letter: the board accepted the whole road.
-  if (n.expr) {
+  // A step written with a letter or relations: the board accepted the whole road.
+  if (isLineNode(n)) {
     return true;
   }
   const c = evalChain(raw, chainOpts(g));
@@ -163,13 +163,21 @@ export function fillSkeleton(input: {
   const lastSide = (id: string): string | null => {
     const n = node(input.graph, id);
     const raw = input.lines[id];
-    if (!n?.expr || raw === undefined) {
+    if (!n || !isLineNode(n) || raw === undefined) {
       return null;
     }
     const lastLine = raw.split('\n').at(-1) ?? raw;
-    return exprSides(lastLine).at(-1) ?? null;
+    // A relation or limit step: his last line is the statement he showed.
+    return n.relation || n.limit
+      ? lastLine
+      : exprSides(lastLine).at(-1) ?? null;
   };
   const exprLatex = (id: string): string | null => {
+    const n = node(input.graph, id);
+    if (n?.relation || n?.limit) {
+      const line = lastSide(id);
+      return line === null ? null : lineLatex(line);
+    }
     const side = lastSide(id);
     if (side === null) {
       return null;

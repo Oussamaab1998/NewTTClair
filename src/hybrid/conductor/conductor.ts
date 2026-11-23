@@ -49,6 +49,7 @@ import {
   type LineEvaluation,
   type LineOutcome,
 } from '../../method/frame';
+import { isLineNode } from '../../method/graph';
 import { evalChain, isLiteralValue, lineLatex } from '../../method/lineChain';
 import { recap } from '../../method/narration';
 import {
@@ -790,6 +791,7 @@ function exprMatch(o: LineOutcome, node: string): GraphVerdict {
         completes: o.completes,
       };
     case 'support':
+    case 'limit_form':
       return { verdict: 'support', node, derivation: 'exact' };
     case 'repeat':
       return { verdict: 'repeat', node };
@@ -823,11 +825,15 @@ function onLine(
   let raw = a.raw.slice(0, LINE_MAX);
   const credited = new Set(s.session.credited.main ?? []);
   const worked = workedSet(s.session, 'main');
-  // A step written with a letter: his accepted lines on it, oldest first.
+  // A step written with a letter or relations: his accepted lines on it, oldest first.
   const exprMain = answer.graph.nodes.find(
-    n => n.planCard === f.key && n.main && n.expr,
+    n => n.planCard === f.key && n.main && isLineNode(n),
   );
   const accepted = exprMain ? exprLinesOf(s, exprMain.id) : [];
+  // A limit's value after its rewriting: the rewriting's lines are its work (D99).
+  const earlier = (exprMain?.limit?.workFrom ?? []).flatMap(id =>
+    exprLinesOf(s, id),
+  );
   let ev = evaluateLine({
     raw,
     graph: answer.graph,
@@ -837,6 +843,7 @@ function onLine(
     extra: answer.extra,
     worked,
     accepted,
+    earlier,
   });
   // An ambiguous division ("720/3*2*1"): he says how he meant it first.
   if (ev.readback && !a.readback) {
@@ -954,7 +961,7 @@ function onLine(
     named?.kind === 'note' &&
     named.note.kind === 'credit' &&
     named.note.label !== undefined &&
-    !raw.includes('=')
+    !/[=<>\u2264\u2265\u21D4\u21D2]/.test(raw)
       ? named.note.label
       : undefined;
   // A line written with a letter is shown as math (his own writing, drawn).
@@ -1268,6 +1275,14 @@ function soloAct(
       verdict === 'support' ||
       verdict === 'credit'
     ) {
+      // One line on paper may end a limit's rewriting and its value.
+      const both = credited ? limitValueToo(ctx, trial, id, a) : null;
+      if (both) {
+        if (!both.state.solo!.done.includes(id)) {
+          both.state.solo!.done.push(id);
+        }
+        return soloSettle(ctx, both.state, both.id, both.out, 'solo_credit');
+      }
       return soloSettle(
         ctx,
         trial,
@@ -1291,6 +1306,63 @@ function soloAct(
     o,
     o.reason === 'unreadable' ? 'unreadable' : 'solo_wrong',
   );
+}
+
+/**
+ * On the solo sheet, a line that ended a limit's rewriting step
+ * (`lim A = lim B = value`) is tried on the value step whose work it is
+ * (`LimitSpec.workFrom`): when it ends it too, both are his (one line on
+ * the copy). Null when there is no such step or the line does not end it.
+ */
+function limitValueToo(
+  ctx: QuestionCtx,
+  s: ConductorState,
+  id: string,
+  a: Extract<StudentAct, { kind: 'line' }>,
+): { state: ConductorState; id: string; out: ActOut } | null {
+  const step = ctx.frames.get(id);
+  const answer = step ? answerOf(ctx, step) : undefined;
+  if (
+    step?.frame.type !== 'lines' ||
+    answer?.kind !== 'method' ||
+    answer.frame !== 'lines'
+  ) {
+    return null;
+  }
+  const key = step.frame.key;
+  const rewrite = answer.graph.nodes.find(
+    n => n.planCard === key && n.main && n.limit?.stage === 'rewrite',
+  );
+  if (!rewrite) {
+    return null;
+  }
+  for (const next of soloLinesLeft(ctx, s, s.solo!)) {
+    const ns = ctx.frames.get(next);
+    if (next === id || !ns || ns.frame.type !== 'lines') {
+      continue;
+    }
+    const nextKey = ns.frame.key;
+    const value = answer.graph.nodes.find(
+      n =>
+        n.planCard === nextKey &&
+        n.main &&
+        n.limit?.workFrom?.includes(rewrite.id),
+    );
+    if (!value) {
+      continue;
+    }
+    const trial = JSON.parse(JSON.stringify(s)) as ConductorState;
+    trial.at = trial.route.indexOf(next);
+    trial.progress = emptyProgress();
+    trial.onCase = null;
+    const rt = restoreRuntime(trial.session, ctx.pack.main);
+    const before = (trial.session.credited.main ?? []).length;
+    const o = onLine(ctx, trial, rt, ns, a);
+    if ((trial.session.credited.main ?? []).length > before) {
+      return { state: trial, id: next, out: o };
+    }
+  }
+  return null;
 }
 
 /**

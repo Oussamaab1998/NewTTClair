@@ -31,6 +31,14 @@
  * counting formulas (C serialises as C((n),(r)), read by the engine's
  * counting notation).
  *
+ * Relations and limits (docs/LIM_RELATION_LINES_PLAN.md 1.1 to 1.3, D109):
+ * < ≤ > ≥ ⇔ (and ⇒) live at the top level like "=" and split the line into
+ * sides the same way; ∞ and α are symbols; a `lim` node is « lim » with its
+ * subscript slot (x → at) and covers the rest of its side, so it may only
+ * start a side (`lim_not_at_start`). In the subscript, + or − typed after a
+ * number or a ")" writes ⁺ or ⁻ (one side); at its start it is the sign of
+ * the point (+∞, −1); → leaves it. A named group f(…) is a printed function.
+ *
  * Scaffolds: a `hole` is a blank he fills; a node with `lock` is part of the
  * scaffold and cannot be edited or deleted. In a line with locks or holes
  * only the inside of a hole is writable: a key pressed elsewhere writes in the
@@ -51,19 +59,34 @@ export type Node =
   /** Superscript applied to the node before it. */
   | { k: 'pow'; exp: Node[]; lock?: true }
   /**
-   * A parenthesis group; with `fn`, a named one: ln(…), √…, |…|, sin(…).
+   * A parenthesis group; with `fn`, a named one: ln(…), √…, |…|, sin(…);
+   * with `name`, a printed function: f(x), f(1,2) (`name` is its letter).
    * It types, moves, selects and deletes exactly like ( ).
    */
-  | { k: 'group'; body: Node[]; fn?: Fn; lock?: true }
+  | { k: 'group'; body: Node[]; fn?: Fn; name?: string; lock?: true }
   /**
    * C(n, r): r chosen among n, drawn C with n below and r above (C_n^r).
    * With `f: 'A'` it is A(n, r), the arrangements, drawn and read the same way.
    */
   | { k: 'choose'; n: Node[]; r: Node[]; f?: 'A'; lock?: true }
   /** A blank of a scaffold: he writes in it; it is never locked. */
-  | { k: 'hole'; fill: Node[] };
+  | { k: 'hole'; fill: Node[] }
+  /**
+   * « lim » with « x → at » under it: a prefix that covers the rest of its
+   * side (`lim e⁻ˣ/(e⁻²ˣ+1)` is the limit of the whole side). `v` is the
+   * line's variable (x).
+   */
+  | { k: 'lim'; at: Node[]; v?: string; lock?: true };
 
-export type SlotName = 'num' | 'den' | 'exp' | 'body' | 'n' | 'r' | 'fill';
+export type SlotName =
+  | 'num'
+  | 'den'
+  | 'exp'
+  | 'body'
+  | 'n'
+  | 'r'
+  | 'fill'
+  | 'at';
 export type PathStep = { i: number; slot: SlotName };
 export interface Cursor {
   path: PathStep[];
@@ -96,9 +119,11 @@ export type Change =
   | 'fraction'
   | 'power'
   | 'group'
+  | 'limit'
   | 'remove_fraction'
   | 'remove_power'
-  | 'remove_group';
+  | 'remove_group'
+  | 'remove_limit';
 
 const removal = (n: Node): Change | undefined =>
   n.k === 'frac'
@@ -107,6 +132,8 @@ const removal = (n: Node): Change | undefined =>
     ? 'remove_power'
     : n.k === 'group'
     ? 'remove_group'
+    : n.k === 'lim'
+    ? 'remove_limit'
     : undefined;
 
 /** Symbols a key can insert (digits, variables, e, operators). */
@@ -133,6 +160,18 @@ export const SYMBOLS = [
   ',',
   '=',
   '!',
+  // Relation and limit lines (D109): relations, the infinity, alpha, and
+  // the one-side marks of a lim subscript.
+  '<',
+  '\u2264',
+  '>',
+  '\u2265',
+  '\u21D4',
+  '\u21D2',
+  '\u221E',
+  '\u03B1',
+  '\u207A',
+  '\u207B',
 ] as const;
 export type Sym = (typeof SYMBOLS)[number];
 
@@ -158,6 +197,8 @@ export type Key =
   | 'choose'
   /** An empty A(n, r) (arrangements), the cursor in n. */
   | 'arrange'
+  /** « lim » with an empty subscript, the cursor in it. */
+  | 'lim'
   | 'left'
   | 'right'
   /** Leaves the nearest parenthesis group (the cursor goes after it). */
@@ -173,7 +214,12 @@ export type Key =
    * A tile: these nodes go in at the cursor. `via` names what was tapped in
    * the key trace (a number tile by default, a piece chip, a key variant).
    */
-  | { insert: Node[]; via?: 'tile' | 'piece' | 'variant' | 'voice' };
+  | {
+      insert: Node[];
+      via?: 'tile' | 'piece' | 'variant' | 'voice';
+      /** The cursor goes into the first empty slot of what went in (f(□)). */
+      into?: true;
+    };
 
 export const emptyEditor = (): EditorState => ({
   root: [],
@@ -191,6 +237,8 @@ const slotsOf = (n: Node): SlotName[] =>
     ? ['n', 'r']
     : n.k === 'hole'
     ? ['fill']
+    : n.k === 'lim'
+    ? ['at']
     : [];
 
 /** The nodes of one slot of a composite (empty for a symbol). */
@@ -206,6 +254,8 @@ function slotOf(n: Node, slot: SlotName): Node[] {
       return slot === 'r' ? n.r : n.n;
     case 'hole':
       return n.fill;
+    case 'lim':
+      return n.at;
     default:
       return [];
   }
@@ -240,9 +290,11 @@ function setSlot(
 }
 
 const make = (
-  key: 'frac' | 'pow' | 'group' | 'choose' | 'arrange' | Fn,
+  key: 'frac' | 'pow' | 'group' | 'choose' | 'arrange' | 'lim' | Fn,
 ): Node =>
-  key === 'frac'
+  key === 'lim'
+    ? { k: 'lim', at: [] }
+    : key === 'frac'
     ? { k: 'frac', num: [], den: [] }
     : key === 'pow'
     ? { k: 'pow', exp: [] }
@@ -262,8 +314,25 @@ const isSym = (n: Node | undefined, ...vs: string[]) =>
 
 const isDigit = (n: Node | undefined) => n?.k === 'sym' && /^[0-9]$/.test(n.v);
 
-/** A term goes back to the last + or − of its slot, or to the "=" of its side. */
-const TERM_EDGE = ['+', '-', '='];
+/** The relations: top level only, like "=", and edges of a side (D109). */
+export const RELATION_SYMS = [
+  '<',
+  '\u2264',
+  '>',
+  '\u2265',
+  '\u21D4',
+  '\u21D2',
+] as const;
+/** "=" and the relations: what splits a written line into sides. */
+const EDGES: readonly string[] = ['=', ...RELATION_SYMS];
+const isEdgeKey = (key: unknown): boolean =>
+  typeof key === 'string' && EDGES.includes(key);
+
+/** A term goes back to the last + or − of its slot, or to the "=" (or relation) of its side. */
+const TERM_EDGE = ['+', '-', ...EDGES];
+
+/** A lim starts its side: a term or a wrap never reaches back past it. */
+const isLim = (n: Node | undefined) => n?.k === 'lim';
 
 /**
  * Keys that leave an exponent before acting: ×, → and the fraction key after
@@ -287,7 +356,11 @@ const leavesExponent = (
 function wrapTerm({ root, cursor: { path, at } }: EditorState) {
   const slot = getSlot(root, path);
   let start = at;
-  while (start > 0 && !isSym(slot[start - 1], ...TERM_EDGE)) {
+  while (
+    start > 0 &&
+    !isSym(slot[start - 1], ...TERM_EDGE) &&
+    !isLim(slot[start - 1])
+  ) {
     start -= 1;
   }
   // Right after a sign ("2×"): nothing to wrap, an empty fraction follows it.
@@ -319,10 +392,10 @@ function trimSigns(
 ): [number, number] {
   let f = from;
   let t = to;
-  while (f < t && isSym(slot[f], '+', '*', '=')) {
+  while (f < t && (isSym(slot[f], '+', '*', ...EDGES) || isLim(slot[f]))) {
     f += 1;
   }
-  while (t > f && isSym(slot[t - 1], '+', '-', '*', '=')) {
+  while (t > f && isSym(slot[t - 1], '+', '-', '*', ...EDGES)) {
     t -= 1;
   }
   return [f, t];
@@ -335,11 +408,15 @@ function sideOf(
   to: number,
 ): [number, number] {
   let start = from;
-  while (start > 0 && !isSym(slot[start - 1], '=')) {
+  while (
+    start > 0 &&
+    !isSym(slot[start - 1], ...EDGES) &&
+    !isLim(slot[start - 1])
+  ) {
     start -= 1;
   }
   let end = to;
-  while (end < slot.length && !isSym(slot[end], '=')) {
+  while (end < slot.length && !isSym(slot[end], ...EDGES)) {
     end += 1;
   }
   return [start, end];
@@ -410,7 +487,11 @@ function widen(s: EditorState): EditorState {
   }
   const slot = getSlot(root, sel.path);
   let start = sel.from;
-  while (start > 0 && !isSym(slot[start - 1], ...TERM_EDGE)) {
+  while (
+    start > 0 &&
+    !isSym(slot[start - 1], ...TERM_EDGE) &&
+    !isLim(slot[start - 1])
+  ) {
     start -= 1;
   }
   let end = sel.to;
@@ -532,6 +613,10 @@ function up(s: EditorState): EditorState {
   }
   for (let k = cursor.path.length - 1; k >= 0; k -= 1) {
     const step = cursor.path[k]!;
+    if (step.slot === 'at') {
+      // Up out of a lim's subscript: after the lim, where its body goes.
+      return { root, cursor: { path: cursor.path.slice(0, k), at: step.i + 1 } };
+    }
     if (step.slot === 'den') {
       return moveTo(s, [
         ...cursor.path.slice(0, k),
@@ -571,9 +656,18 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
   const parent = path.slice(0, -1);
   const last = path[path.length - 1];
 
-  // "=" lives at the top level: typed in a slot, it leaves every structure.
-  if (key === '=' && path.length > 0) {
+  // "=" and the relations live at the top level: typed in a slot, they leave every structure.
+  if (isEdgeKey(key) && path.length > 0) {
     return applyPlain({ root, cursor: { path: [], at: path[0]!.i + 1 } }, key);
+  }
+  // In a lim's subscript, + or − after a number or a ")" is the side: ⁺ or ⁻.
+  if (
+    last?.slot === 'at' &&
+    (key === '+' || key === '-') &&
+    at > 0 &&
+    (isDigit(slot[at - 1]) || slot[at - 1]?.k === 'group')
+  ) {
+    return applyPlain(s, key === '+' ? '\u207A' : '\u207B');
   }
   if (last?.slot === 'exp' && leavesExponent(key, slot, at)) {
     const out = { root, cursor: { path: parent, at: last.i + 1 } };
@@ -588,16 +682,29 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
   }
   if (typeof key === 'object') {
     if ('insert' in key) {
-      return writable(root, path)
-        ? {
-            root: setSlot(root, path, sl => [
-              ...sl.slice(0, at),
-              ...key.insert,
-              ...sl.slice(at),
-            ]),
-            cursor: { path, at: at + key.insert.length },
-          }
-        : s;
+      if (!writable(root, path)) {
+        return s;
+      }
+      const next = setSlot(root, path, sl => [
+        ...sl.slice(0, at),
+        ...key.insert,
+        ...sl.slice(at),
+      ]);
+      // f(□): the cursor in the first empty slot of what went in.
+      const k = key.into
+        ? key.insert.findIndex(n =>
+            slotsOf(n).some(name => slotOf(n, name).length === 0),
+          )
+        : -1;
+      if (k >= 0) {
+        const n = key.insert[k]!;
+        const name = slotsOf(n).find(x => slotOf(n, x).length === 0)!;
+        return {
+          root: next,
+          cursor: { path: [...path, { i: at + k, slot: name }], at: 0 },
+        };
+      }
+      return { root: next, cursor: { path, at: at + key.insert.length } };
     }
     const len = getSlot(root, key.focus).length;
     return {
@@ -627,6 +734,7 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
     case 'group':
     case 'choose':
     case 'arrange':
+    case 'lim':
     case 'ln':
     case 'sqrt':
     case 'abs':
@@ -656,6 +764,8 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
                 ? ('fraction' as const)
                 : key === 'pow'
                 ? ('power' as const)
+                : key === 'lim'
+                ? ('limit' as const)
                 : ('group' as const),
           }),
       };
@@ -891,7 +1001,7 @@ function toPreviousHole(s: EditorState): EditorState {
 }
 
 /** Signs and ÷ he may type over when the scaffold has them next. */
-const OVER: readonly string[] = ['+', '-', '*', '=', 'frac'];
+const OVER: readonly string[] = ['+', '-', '*', ...EDGES, 'frac'];
 const MOVES: readonly string[] = [
   'left',
   'right',
@@ -914,7 +1024,7 @@ function overScaffold(
   const { root } = s;
   const { cells, at, hole, afterFilled } = stream(root, s.cursor);
   const typed = typeof key === 'string' ? key : '';
-  if (hole !== null && key !== '=' && !(afterFilled && OVER.includes(typed))) {
+  if (hole !== null && !isEdgeKey(key) && !(afterFilled && OVER.includes(typed))) {
     return null; // in a blank: he writes there
   }
   const from = hole === null ? at : hole + 1;
@@ -925,10 +1035,10 @@ function overScaffold(
   if (same) {
     return intoHole(root, cells, from + 1) ?? s;
   }
-  if (key === '=') {
-    // "=" is the scaffold's: the blank after its next "=".
+  if (isEdgeKey(key)) {
+    // "=" (a relation) is the scaffold's: the blank after its next one.
     const eq = cells.findIndex(
-      (c, i) => i >= from && c.kind === 'sym' && c.v === '=',
+      (c, i) => i >= from && c.kind === 'sym' && c.v === typed,
     );
     return (eq >= 0 && intoHole(root, cells, eq + 1)) || s;
   }
@@ -989,11 +1099,13 @@ export function serialize(nodes: readonly Node[]): string {
         case 'pow':
           return `^(${serialize(n.exp)})`;
         case 'group':
-          return `${n.fn ?? ''}(${serialize(n.body)})`;
+          return `${n.fn ?? n.name ?? ''}(${serialize(n.body)})`;
         case 'choose':
           return `${chooseLetter(n)}((${serialize(n.n)}),(${serialize(n.r)}))`;
         case 'hole':
           return `(${serialize(n.fill)})`;
+        case 'lim':
+          return `lim(${n.v ?? 'x'}\u2192${serialize(n.at)})`;
       }
     })
     .join('');
@@ -1020,18 +1132,22 @@ export function toLine(nodes: readonly Node[]): string {
           const top = n.num.some(m => isSym(m, '+', '-')) ? `(${num})` : num;
           const bottom = oneAtom(n.den) ? den : `(${den})`;
           const alone =
-            (i === 0 || isSym(nodes[i - 1], '+', '-', '=')) &&
-            (i === nodes.length - 1 || isSym(nodes[i + 1], '+', '-', '='));
+            (i === 0 ||
+              isSym(nodes[i - 1], '+', '-', ...EDGES) ||
+              isLim(nodes[i - 1])) &&
+            (i === nodes.length - 1 || isSym(nodes[i + 1], '+', '-', ...EDGES));
           return alone ? `${top}/${bottom}` : `(${top}/${bottom})`;
         }
         case 'pow':
           return `^(${toLine(n.exp)})`;
         case 'group':
-          return `${n.fn ?? ''}(${toLine(n.body)})`;
+          return `${n.fn ?? n.name ?? ''}(${toLine(n.body)})`;
         case 'choose':
           return `${chooseLetter(n)}(${toLine(n.n)},${toLine(n.r)})`;
         case 'hole':
           return oneAtom(n.fill) ? toLine(n.fill) : `(${toLine(n.fill)})`;
+        case 'lim':
+          return `lim(${n.v ?? 'x'}\u2192${toLine(n.at)})`;
       }
     })
     .join('');
@@ -1079,6 +1195,23 @@ export function deserialize(raw: string): Node[] | null {
       if (fn) {
         i += fn.length;
         nodes.push({ k: 'group', body: slot(), fn });
+        continue;
+      }
+      // A lim head, before the symbols: "lim(" + its variable + "→".
+      const lim = /^lim\(([a-z])\u2192/.exec(raw.slice(i));
+      if (lim) {
+        i += lim[0].length;
+        const at = seq();
+        expect(')');
+        nodes.push(
+          lim[1] === 'x' ? { k: 'lim', at } : { k: 'lim', at, v: lim[1]! },
+        );
+        continue;
+      }
+      // A printed function's name: f(…).
+      if (NAME_LETTERS.includes(c) && raw[i + 1] === '(') {
+        i += 1;
+        nodes.push({ k: 'group', body: slot(), name: c });
         continue;
       }
       if (symbols.includes(c)) {
@@ -1144,7 +1277,13 @@ export type WrittenIssueKind =
   /** A comma not between two digits, or a second comma in one number. */
   | 'misplaced_comma'
   /** An "=" inside a fraction, a group or a blank (only the line has sides). */
-  | 'misplaced_equals';
+  | 'misplaced_equals'
+  /** A relation (<, ≤, >, ≥, ⇔) inside a fraction, a group or a blank. */
+  | 'misplaced_relation'
+  /** « lim » after something on its side (`2 lim f(x)`): it starts a side. */
+  | 'lim_not_at_start'
+  /** « lim » with nothing after it on its side. */
+  | 'lim_without_body';
 
 /** Why a line cannot be read, and where: a slot, or one node of it. */
 export interface LineIssue<K extends WrittenIssueKind = LineIssueKind> {
@@ -1154,8 +1293,18 @@ export interface LineIssue<K extends WrittenIssueKind = LineIssueKind> {
 }
 
 const OPERATORS = ['+', '-', '*'];
-/** Operators and the "=" between sides: a sign is never wrapped alone. */
-const SIGNS = [...OPERATORS, '='];
+/** Operators and the "=" (relations) between sides: a sign is never wrapped alone. */
+const SIGNS = [...OPERATORS, ...EDGES];
+/** The letters of a printed function's name group (f(x), φ(x)): never a key's symbol. */
+export const NAME_LETTERS: readonly string[] = [
+  'f',
+  'g',
+  'h',
+  'u',
+  'v',
+  '\u03C6',
+  '\u03C8',
+];
 
 /** A "," must sit inside one number: a digit on each side, once per number. */
 function badComma(nodes: readonly Node[], i: number): boolean {
@@ -1202,13 +1351,31 @@ function check(
   for (let i = 0; i < nodes.length; i += 1) {
     const n = nodes[i]!;
     const prev = nodes[i - 1];
+    // A lim's subscript may start with the sign of its point (+∞).
+    const inAt = path[path.length - 1]?.slot === 'at';
     const op = isSym(n, ...OPERATORS);
-    const eq = isSym(n, '=');
-    const sideStart = i === 0 || isSym(prev, '=');
+    const eq = isSym(n, ...EDGES);
+    const sideStart = i === 0 || isSym(prev, ...EDGES) || isLim(prev);
     if (written && eq && path.length > 0) {
-      return { kind: 'misplaced_equals', path, index: i };
+      return {
+        kind: isSym(n, '=') ? 'misplaced_equals' : 'misplaced_relation',
+        path,
+        index: i,
+      };
     }
-    if ((op && sideStart && !isSym(n, '-')) || (eq && i === 0)) {
+    if (written && n.k === 'lim') {
+      if (path.length > 0 || !(i === 0 || isSym(prev, ...EDGES))) {
+        return { kind: 'lim_not_at_start', path, index: i };
+      }
+      const next = nodes[i + 1];
+      if (next === undefined || isSym(next, ...EDGES)) {
+        return { kind: 'lim_without_body', path, index: i };
+      }
+    }
+    if (
+      (op && sideStart && !isSym(n, '-') && !(inAt && isSym(n, '+'))) ||
+      (eq && i === 0)
+    ) {
       return { kind: 'operator_at_start', path, index: i };
     }
     if ((op && isSym(prev, ...OPERATORS)) || (eq && isSym(prev, ...SIGNS))) {
@@ -1245,7 +1412,7 @@ function check(
     }
     if (
       ((op || eq) && i === nodes.length - 1) ||
-      (op && isSym(nodes[i + 1], '='))
+      (op && isSym(nodes[i + 1], ...EDGES))
     ) {
       return { kind: 'operator_at_end', path, index: i };
     }
@@ -1305,16 +1472,31 @@ function closing(s: string, open: number): number {
   return -1;
 }
 
-/** "a=b=c": each side read on its own, joined by "=" symbols. */
+/**
+ * "a=b<c⇔d": each side read on its own, joined by its "=" or relation
+ * symbol (split at depth 0, so a lim head is never cut).
+ */
 function fromLine(src: string, variables: readonly string[]): Node[] | null {
   const parts = new Map<string, Node[]>();
   const out: Node[] = [];
-  for (const [j, side] of src.split('=').entries()) {
-    const nodes = fromSide(side, variables, parts);
+  let depth = 0;
+  let start = 0;
+  const sides: { text: string; edge: string | null }[] = [];
+  for (let i = 0; i < src.length; i += 1) {
+    const c = src[i]!;
+    depth += c === '(' ? 1 : c === ')' ? -1 : 0;
+    if (depth === 0 && EDGES.includes(c)) {
+      sides.push({ text: src.slice(start, i), edge: c });
+      start = i + 1;
+    }
+  }
+  sides.push({ text: src.slice(start), edge: null });
+  for (const { text, edge } of sides) {
+    const nodes = fromSide(text, variables, parts);
     if (!nodes) {
       return null;
     }
-    out.push(...(j > 0 ? [{ k: 'sym' as const, v: '=' }] : []), ...nodes);
+    out.push(...nodes, ...(edge ? [{ k: 'sym' as const, v: edge }] : []));
   }
   return out;
 }
@@ -1343,9 +1525,49 @@ function fromSide(
   };
   let text = '';
   let i = 0;
+  // A lim head, held aside first: its subscript, then the body as a side.
+  const lim = /^\s*lim\(([a-z])\u2192/.exec(side);
+  if (lim) {
+    const open = side.indexOf('(');
+    const close = closing(side, open);
+    if (close < 0) {
+      return null;
+    }
+    const at = fromAt(side.slice(lim[0].length, close), variables, parts);
+    const body = side.slice(close + 1);
+    const rest = body.trim() === '' ? [] : fromSide(body, variables, parts);
+    if (!at || !rest) {
+      return null;
+    }
+    return [
+      lim[1] === 'x' ? { k: 'lim', at } : { k: 'lim', at, v: lim[1]! },
+      ...rest,
+    ];
+  }
   while (i < side.length) {
     const c = side[i]!;
-    if ((c === 'C' || c === 'A') && side[i + 1] === '(') {
+    if (c === '\u221E' || c === '\u03B1') {
+      const name = hold([{ k: 'sym', v: c }]);
+      if (!name) {
+        return null;
+      }
+      text += name;
+      i += 1;
+    } else if (
+      NAME_LETTERS.includes(c) &&
+      side[i + 1] === '(' &&
+      !/[A-Za-z]/.test(side[i - 1] ?? '')
+    ) {
+      // A printed function's name: f(…), its argument read as a side.
+      const close = closing(side, i + 1);
+      const body = close < 0 ? null : fromSide(side.slice(i + 2, close), variables, parts);
+      const name = body && hold([{ k: 'group', body, name: c }]);
+      if (!name) {
+        return null;
+      }
+      text += name;
+      i = close + 1;
+    } else if ((c === 'C' || c === 'A') && side[i + 1] === '(') {
       const close = closing(side, i + 1);
       const body = close < 0 ? '' : side.slice(i + 2, close);
       const args = body.split(body.includes(';') ? ';' : ',');
@@ -1393,6 +1615,33 @@ function fromSide(
     }
   }
   return read(text);
+}
+
+/** A lim's subscript (`+∞`, `−∞`, `1⁺`, `0⁻`, `1/2`): its sign and marks as symbols. */
+function fromAt(
+  text: string,
+  variables: readonly string[],
+  parts: Map<string, Node[]>,
+): Node[] | null {
+  let t = text.trim();
+  let mark: Node[] = [];
+  if (t.endsWith('\u207A') || t.endsWith('\u207B')) {
+    mark = [{ k: 'sym', v: t.slice(-1) }];
+    t = t.slice(0, -1);
+  }
+  if (t === '') {
+    return mark.length > 0 ? null : [];
+  }
+  const inf = /^([+-]?)\u221E$/.exec(t);
+  if (inf) {
+    return [
+      ...(inf[1] ? [{ k: 'sym' as const, v: inf[1] }] : []),
+      { k: 'sym', v: '\u221E' },
+    ];
+  }
+  const plus = t.startsWith('+') ? [{ k: 'sym' as const, v: '+' }] : [];
+  const nodes = fromSide(plus.length > 0 ? t.slice(1) : t, variables, parts);
+  return nodes && [...plus, ...nodes, ...mark];
 }
 
 function fromAst(n: Expr, ctx: AstCtx): Node[] | null {

@@ -32,7 +32,7 @@ import { frac, type Fraction } from '../../engine/rational';
 import { sameRat } from '../../engine/rationalFormat';
 import { parseLatexSubset } from '../../lesson/math/latexSubset';
 import { factorBag, leaves, sameBag } from '../../method/factorForm';
-import type { GraphNode } from '../../method/graph';
+import { isLineNode, type GraphNode } from '../../method/graph';
 import { isLiteralValue, lineLatex } from '../../method/lineChain';
 import { sumTerms } from '../../method/mutations';
 import { isolateLlmRuns, type ArRuns } from '../../lesson/rich/runs';
@@ -407,7 +407,7 @@ export function forbiddenValues(
   const { earned, written, attempts } = evidence(c);
   const given = givenSet(c);
   return main.graph.nodes
-    .filter(n => !n.expr && !earned.has(n.id))
+    .filter(n => !isLineNode(n) && !earned.has(n.id))
     .filter(n => !isSmall(n.value))
     .filter(n => !given.has(plain(n.value)))
     .filter(n => !written.some(w => sameRat(w, n.value)))
@@ -468,7 +468,7 @@ function hiddenRoads(
   }
   const { earned, attempts } = evidence(c);
   return main.graph.nodes
-    .filter(n => !n.expr && n.role !== 'support' && !earned.has(n.id))
+    .filter(n => !isLineNode(n) && n.role !== 'support' && !earned.has(n.id))
     .filter(n => attempts(n.id) < revealAfter)
     .map(node => ({ node, roads: node.forms.flatMap(roadsIn) }));
 }

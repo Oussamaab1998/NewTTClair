@@ -11,6 +11,8 @@ import tree from './bac2022p-sc-ex2.json';
 import ex3sSeDenombrementEx2 from './3s-se-denombrement-ex2.json';
 import ex3sSeDenombrementEx1 from './3s-se-denombrement-ex1.json';
 import ex3sSeProbabilitesEx2 from './3s-se-probabilites-ex2.json';
+import ex4sMExpEx1 from './4s-m-exp-ex1.json';
+import ex4sMLnEx1 from './4s-m-ln-ex1.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import {
   HelpFileSchema,
@@ -28,6 +30,8 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   '3s-se-denombrement-ex2': ex3sSeDenombrementEx2,
   '3s-se-denombrement-ex1': ex3sSeDenombrementEx1,
   '3s-se-probabilites-ex2': ex3sSeProbabilitesEx2,
+  '4s-m-exp-ex1': ex4sMExpEx1,
+  '4s-m-ln-ex1': ex4sMLnEx1,
   // new-exercise: sources
 };
 

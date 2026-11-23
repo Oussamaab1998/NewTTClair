@@ -39,7 +39,13 @@ describe('chapter list', () => {
     )!;
     const [finite, variables] = list.available;
     expect(
-      finite!.exercises.map(x => [x.entry.id, x.parts, x.partial, x.state, x.next]),
+      finite!.exercises.map(x => [
+        x.entry.id,
+        x.parts,
+        x.partial,
+        x.state,
+        x.next,
+      ]),
     ).toEqual([
       ['bac2022c-sc-ex2', ['1', '2'], true, 'started', '2'],
       ['bac2022p-sc-ex2', ['t1', 't2', 't3', 't4'], false, 'new', 't1'],
@@ -82,19 +88,35 @@ describe('chapter list', () => {
       new Set(),
       broken,
     )!;
-    expect(list.available.map(r => r.chapter.id)).toEqual([
+    // The chapters whose exercises load, in programme order: never the
+    // probabilités chapter, whose one exercise is the broken one.
+    const loading = new Set(broken.filter(e => e.result.ok).map(e => e.id));
+    expect(list.available.map(r => r.chapter.id)).toEqual(
+      list.track.chapters
+        .filter(c => c.exercises.some(x => loading.has(x.id)))
+        .map(c => c.id),
+    );
+    expect(list.available.map(r => r.chapter.id)).not.toContain(
+      '4s-m.probabilites',
+    );
+    expect(list.available.map(r => r.chapter.id)).toContain(
       '4s-m.fonction-exponentielle',
-    ]);
+    );
   });
 
   it('a pair that is not a class has no list; an unknown chapter has no row', () => {
-    expect(chapterList({ year: '1s', section: 'mathematiques' }, new Set())).toBeNull();
+    expect(
+      chapterList({ year: '1s', section: 'mathematiques' }, new Set()),
+    ).toBeNull();
     expect(chapterList({ year: '4s', section: null }, new Set())).toBeNull();
     expect(chapterRow('4s-m.nope', new Set())).toBeNull();
   });
 
   it('starts on the home card domain when the list has it', () => {
-    const bac = chapterList({ year: '4s', section: 'mathematiques' }, new Set())!;
+    const bac = chapterList(
+      { year: '4s', section: 'mathematiques' },
+      new Set(),
+    )!;
     const first = chapterList({ year: '1s', section: null }, new Set())!;
     expect(startFilter(bac, 'probability')).toBe('probability');
     expect(startFilter(first, 'probability')).toBe('all');
@@ -107,7 +129,10 @@ describe('student class store', () => {
     const kv = memoryStore();
     expect(loadStudentClass(kv)).toBeNull();
     saveStudentClass(kv, { year: '3s', section: 'sciences-techniques' });
-    expect(loadStudentClass(kv)).toEqual({ year: '3s', section: 'sciences-techniques' });
+    expect(loadStudentClass(kv)).toEqual({
+      year: '3s',
+      section: 'sciences-techniques',
+    });
     saveStudentClass(kv, { year: '1s', section: null });
     expect(loadStudentClass(kv)).toEqual({ year: '1s', section: null });
   });

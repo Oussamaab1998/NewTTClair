@@ -1,0 +1,273 @@
+[
+  {
+    "id": "mut.ln_domain_forgotten",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "ln 0 taken as 0 (or ln used outside ]0, +∞[): x replaced by 0 in a limit at 0⁺.",
+    "signature": "lim_{x→0⁺} (ln x − x + 1) = 1",
+    "title": "Remplacer x par zéro dans ln",
+    "why": "ln x n’existe pas en zéro : près de zéro, ln x descend vers moins l’infini.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le logarithme"
+        },
+        {
+          "ar": " معرّف في الصفر؟ جرّب بعدد صغير برشا."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le logarithme"
+        },
+        {
+          "ar": " موش معرّف في الصفر: قريب منو يهبط بلا حدّ. عاود اكتب السطر."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-ln-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.fi_as_value",
+    "skillId": "forme-indeterminee",
+    "category": "math",
+    "description": "A forme indéterminée «+∞ − ∞» given the value 0.",
+    "signature": "lim_{x→+∞} (ln x − x + 1) = 0",
+    "title": "Prendre une forme indéterminée pour une valeur",
+    "why": "Une forme indéterminée ne donne pas la limite : on change d'abord l'écriture.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "plus l'infini"
+        },
+        {
+          "ar": " ناقص "
+        },
+        {
+          "fr": "plus l'infini"
+        },
+        {
+          "ar": ": نجّمو نقولو صفر دغري؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هذي "
+        },
+        {
+          "fr": "forme indéterminée"
+        },
+        {
+          "ar": ": لازم نبدّلو الكتيبة قبل ما نقراو "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-ln-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.known_limit_misused",
+    "skillId": "forme-indeterminee",
+    "category": "math",
+    "description": "The known limit ln x/(x − 1) → 1 used for the whole quotient: the −1 forgotten.",
+    "signature": "lim_{x→1} (ln x/(x − 1) − 1) = 1",
+    "title": "Oublier un terme après la limite usuelle",
+    "why": "La limite usuelle donne un seul morceau : on ajoute ensuite la limite des autres termes.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " المعروفة تعطي قطعة وحدة: والقطعة الأخرى وين مشات؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " المعروفة صحيحة، أما ما تنساش القطعة الأخرى متاع الكتيبة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-ln-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ln_one_is_one",
+    "skillId": "exp-rules",
+    "category": "math",
+    "description": "ln 1 taken as 1 (it is 0).",
+    "signature": "φ(1) = 1 − 1 + 1",
+    "title": "Prendre ln de un égal à un",
+    "why": "Le logarithme de un vaut zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le logarithme"
+        },
+        {
+          "ar": " متاع واحد قدّاش؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le logarithme"
+        },
+        {
+          "ar": " متاع واحد صفر. عاود الحساب."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-ln-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.den_not_squared",
+    "skillId": "quotient-rule",
+    "category": "math",
+    "description": "The denominator of the quotient rule not squared.",
+    "signature": "(x − ln x)/x",
+    "title": "Oublier le carré du dénominateur",
+    "why": "Dans la dérivée d'un quotient, le dénominateur est au carré.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التحت في قاعدة القسمة: كيما هو ولا مربّع؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الفوق صحيح. أما التحت في قاعدة القسمة يتربّع."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-ln-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "interpretation_misplaced",
+    "skillId": "writing-interpretation",
+    "category": "writing",
+    "description": "The meaning of a limit misplaced on the curve: horizontal for vertical, the wrong neighbourhood.",
+    "signature": "y = 0 asymptote when x → 0⁺",
+    "title": "Se tromper de droite dans l’interprétation",
+    "why": "Une limite infinie en un nombre donne une droite verticale ; une limite finie en l’infini donne une droite horizontale.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la variable"
+        },
+        {
+          "ar": " وين تمشي، و"
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " وين تمشي؟ هذا يقول الخطّ عمودي ولا أفقي."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-ln-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sign_arrow_mismatch",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Arrow direction does not match the sign of the derivative in the same interval.",
+    "signature": "f′ negative with an increasing arrow",
+    "title": "Mettre une flèche qui ne suit pas le signe de f′",
+    "why": "Quand f′ est positive, f monte. Quand f′ est négative, f descend.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العلامة الموجبة تعطي سهم طالع، والعلامة السالبة تعطي سهم هابط. بدّل السهم وعاود ثبّت."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-ln-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "extremum_without_sign_change",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Marks a maximum or minimum (or a change) where the derivative does not change sign.",
+    "signature": "a maximum where the signs are + and +",
+    "title": "Mettre un extremum sans changement de signe",
+    "why": "Un maximum ou un minimum demande que f′ change de signe à cet endroit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فمّا "
+        },
+        {
+          "fr": "extremum"
+        },
+        {
+          "ar": " كان كي العلامة متاع "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " تتبدّل. ثبّت في العلامات وعاود اختار."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-m-ln-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

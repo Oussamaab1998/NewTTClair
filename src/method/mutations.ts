@@ -24,6 +24,7 @@ import type { Fraction } from '../engine/rational';
 import { sameRat } from '../engine/rationalFormat';
 import { factorBag, leaves, sameBag, type FactorBag } from './factorForm';
 import {
+  isLineNode,
   nodeOf,
   type Graph,
   type GraphNode,
@@ -212,7 +213,7 @@ export function distinctSlips(
 ): (node: GraphNode) => RawMutation[] {
   return node => {
     const rights = nodes
-      .filter(x => x.planCard === node.planCard && !x.expr)
+      .filter(x => x.planCard === node.planCard && !isLineNode(x))
       .map(x => x.value);
     const kept: { id: string; value: Fraction }[] = [];
     return mutate(node).filter(r => {
@@ -464,7 +465,9 @@ export function matchLine(inp: MatchInput): Match {
   const cur = order.indexOf(card);
   const idx = (n: GraphNode) => order.indexOf(n.planCard);
   // A step written with a letter has no value: a number never lands on it.
-  const equalNodes = graph.nodes.filter(n => !n.expr && sameRat(n.value, v));
+  const equalNodes = graph.nodes.filter(
+    n => !isLineNode(n) && sameRat(n.value, v),
+  );
 
   const bagMatches = (n: GraphNode): boolean =>
     n.forms.some(f => {

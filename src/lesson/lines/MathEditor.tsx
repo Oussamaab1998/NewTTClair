@@ -93,10 +93,10 @@ const sizeAt = (depth: number) =>
 
 /** How a symbol is drawn (typed '*' and '-' are shown as × and −). */
 const SHOW: Partial<Record<string, string>> = { '*': '×', '-': '−' };
-/** Letters are italic, as in the rendered formulas (x is never read as ×). */
-const LETTER = /^[a-z]$/;
-/** Binary signs and "=" get space around them (× never touches x). */
-const OPERATOR = /^[-+*=]$/;
+/** Letters are italic, as in the rendered formulas (x is never read as ×); α too. */
+const LETTER = /^[a-z\u03B1]$/;
+/** Binary signs, "=" and the relations get space around them (× never touches x). */
+const OPERATOR = /^[-+*=<>\u2264\u2265\u21D4\u21D2]$/;
 /** C(n, r) is drawn as the letter C with r above and n below (C_n^r). */
 const CHOOSE = 'C';
 /** The arrangements A(n, r), drawn like C(n, r) (A_n^r in the CNP books). */
@@ -313,16 +313,65 @@ function NodeView({
           </View>
         );
       }
-      // ln(…), sin(…): the name upright, as in the rendered formulas.
+      // ln(…), sin(…): the name upright, as in the rendered formulas; a
+      // printed function's name f(…) in italics, as a letter.
       return (
         <View
           style={styles.group}
           {...(node.fn && { testID: `editor-fn-${node.fn}` })}
+          {...(node.name !== undefined && { testID: 'editor-name' })}
         >
           {node.fn && glyph(node.fn)}
+          {node.name !== undefined && (
+            <Text
+              style={[
+                styles.sym,
+                styles.letter,
+                node.lock && styles.locked,
+                { fontSize: size },
+              ]}
+            >
+              {node.name}
+            </Text>
+          )}
           {glyph(PAREN.open)}
           {body}
           {glyph(PAREN.close)}
+        </View>
+      );
+    }
+    case 'lim': {
+      // « lim » upright, « x → » and the point under it (smaller), as on paper.
+      const small = sizeAt(depth + 1);
+      return (
+        <View style={styles.lim} testID="editor-lim">
+          <Text
+            style={[styles.sym, node.lock && styles.locked, { fontSize: size }]}
+          >
+            {LIM}
+          </Text>
+          <View style={styles.limUnder}>
+            <Text
+              style={[
+                styles.sym,
+                styles.letter,
+                node.lock && styles.locked,
+                { fontSize: small },
+              ]}
+            >
+              {node.v ?? 'x'}
+            </Text>
+            <Text
+              style={[
+                styles.sym,
+                node.lock && styles.locked,
+                { fontSize: small },
+              ]}
+            >
+              {ARROW}
+            </Text>
+            <Slot nodes={node.at} path={at('at')} depth={depth + 1} ctx={ctx} />
+          </View>
         </View>
       );
     }
@@ -361,6 +410,8 @@ function NodeView({
 
 const PAREN = { open: '(', close: ')' };
 const RADICAL = '\u221A';
+const LIM = 'lim';
+const ARROW = ' \u2192 ';
 
 /** The editor line (horizontal scroll for long lines); tap a slot or a symbol to move the cursor. */
 export function EditorLine({
@@ -536,6 +587,15 @@ const LABEL: Record<string, string> = {
   sin: 'sin',
   cos: 'cos',
   tan: 'tan',
+  lim: 'lim',
+  // The pad's relation keys (keys.ts) and the symbols the line draws.
+  lt: '<',
+  le: '\u2264',
+  gt: '>',
+  ge: '\u2265',
+  iff: '\u21D4',
+  inf: '\u221E',
+  alpha: '\u03B1',
 };
 
 export type KeyId =
@@ -547,6 +607,7 @@ export type KeyId =
   | 'group'
   | 'choose'
   | 'arrange'
+  | 'lim'
   | 'close';
 
 /** Default keys for A1-A3 lines; content can narrow them (contextual keys). */
@@ -830,6 +891,13 @@ const styles = StyleSheet.create({
     marginHorizontal: theme.space.xxxs,
   },
   chooseArgs: { alignItems: 'flex-start', gap: theme.space.xxxs },
+  // lim over « x → point », as on paper.
+  lim: {
+    alignItems: 'center',
+    marginHorizontal: theme.space.xxxs,
+    direction: 'ltr',
+  },
+  limUnder: { flexDirection: 'row', alignItems: 'center', direction: 'ltr' },
   keys: { gap: E.keyGap, direction: 'ltr' },
   row: { flexDirection: 'row', gap: E.keyGap },
   // « Cahier vivant » keys (docs/REDESIGN_PLAN.md stage 3, writing mockups 1a-1b):

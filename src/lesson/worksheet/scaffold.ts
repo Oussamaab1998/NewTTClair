@@ -136,8 +136,13 @@ export function blanks(nodes: readonly Node[]): Node[] {
           k: 'group',
           body: blanks(n.body),
           ...(n.fn && { fn: n.fn }),
+          ...(n.name !== undefined && { name: n.name }),
           lock: true,
         });
+        break;
+      case 'lim':
+        // The lim stays locked with its point (the point is no number to find).
+        out.push({ ...n, lock: true });
         break;
       case 'choose':
         out.push({
