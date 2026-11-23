@@ -420,17 +420,12 @@ export function glossaryIssues(input: HelpInput): string[] {
 }
 
 /**
- * The exercises written before D111 (2026-11-23) whose steps do not all have
- * their three prepared questions yet. Remove an id once its questions are
- * written; any exercise not listed (every new one) needs them on every step.
+ * Exercises allowed to miss some of their three prepared questions (D111).
+ * Empty since 2026-11-23: all nine exercises have them. Every exercise, the
+ * new ones included, needs them on every step; list one here only while its
+ * questions are being written.
  */
-export const QUESTIONS_PENDING: ReadonlySet<string> = new Set([
-  '3s-se-denombrement-ex1',
-  '3s-se-denombrement-ex2',
-  '3s-se-probabilites-ex2',
-  '4s-m-exp-ex1',
-  '4s-m-ln-ex1',
-]);
+export const QUESTIONS_PENDING: ReadonlySet<string> = new Set<string>();
 
 /** Every text of a prepared question and its answer. */
 function questionTexts(x: HelpQuestion): string[] {

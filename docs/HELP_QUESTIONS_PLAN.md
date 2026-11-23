@@ -135,3 +135,13 @@ The tests (`help.test.ts`) and `npm run check:exercise` run the same rules:
   - `bac2022c-ex4` (study of a function): 16 steps, 48 questions, 14 linked. For analysis, the automatic check of "a value of the question" sees almost nothing (the method graphs hold 0 and 1/2), so these answers were kept by hand off the parity verdict, the limit, f(0), the sign and the table; their examples use other functions.
   - `bac2022c-sc-ex2.test.ts` banned any question mark in its help file; it now allows only the one ending a prepared question, and checks the owner's banned words in the prepared questions and answers too.
   - Done so far: 4 of 9 exercises, 73 of 312 steps, 219 questions. Left: the three 3ème exercises (129 steps), then the two 4ème Maths analysis exercises (110 steps).
+- 2026-11-23, the three 3ème exercises (the owner: "the next now ?"), written here, checks green, off `QUESTIONS_PENDING`.
+  - `3s-se-denombrement-ex2` (reading club): 44 steps, 132 questions, 63 linked to a known mistake.
+  - `3s-se-denombrement-ex1` (sets, factorials, binomial): 43 steps, 129 questions, 40 linked. The binomial and (n+2)!/n! steps have no value to check; their answers stay off the expansions themselves.
+  - `3s-se-probabilites-ex2` (urn, three ways to draw): 42 steps, 126 questions, 58 linked. Examples use a 4 red / 5 white urn, which matches none of the exercise's values.
+  - Done so far: 7 of 9 exercises, 202 of 312 steps, 606 questions. Left: the two 4ème Maths analysis exercises (110 steps).
+- 2026-11-23, the two 4ème Maths analysis exercises (the owner: "whats next now ?"), written here, checks green. `QUESTIONS_PENDING` is now empty.
+  - `4s-m-exp-ex1` (exponential, oblique asymptotes): 57 steps, 171 questions, 64 linked to a known mistake.
+  - `4s-m-ln-ex1` (logarithm, asymptote, tangent): 53 steps, 159 questions, 32 linked.
+  - The value check sees nothing in these two (their graphs hold 0 and 1), so the answers were kept by hand off every limit, sign, value, table, parity verdict, position and solution of the exercise; examples use other functions.
+  - **Stage 2 done: all 9 exercises, 312 steps, 936 questions** (all `reviewed: false`). Next: stage 3, the reading by you or a Tunisian teacher, exercise by exercise.
