@@ -447,10 +447,26 @@ function writtenUnreduced(line: MatchInput['line']): boolean {
 }
 
 export function matchLine(inp: MatchInput): Match {
-  const { graph, table, card, credited, line } = inp;
-  if (line.kind === 'unfinished') {
-    return { kind: 'unfinished' };
+  if (inp.line.kind !== 'unfinished') {
+    return matchWritten(inp);
   }
+  // No "=" yet: the note asks for it and the result. On an analysis step a
+  // line that is a known slip's own calculation (1/(1+1) for a limit of 0:
+  // e^(−x) replaced by 1) gets the slip's message now, not a note on the
+  // format (UX test 2026-11-24, B3). Only the confirmed road: a value alone
+  // may be a step on the way (0 + 1, the denominator).
+  if (inp.graph.domain === 'analysis') {
+    const m = matchWritten(inp);
+    if (m.kind === 'mutation' && m.strength === 'confirmed') {
+      return m;
+    }
+  }
+  return { kind: 'unfinished' };
+}
+
+/** `matchLine` on a line whose value is read (unfinished lines included, see there). */
+function matchWritten(inp: MatchInput): Match {
+  const { graph, table, card, credited, line } = inp;
   if (line.kind === 'chain' && !line.equal) {
     return { kind: 'mismatch', at: line.mismatchAt ?? 0 };
   }

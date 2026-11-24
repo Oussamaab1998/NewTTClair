@@ -4,6 +4,8 @@
  * reach, a derivative that is not f', or a top value that is not f(x0) is a
  * build error, never a step a student meets.
  */
+import { evaluateLine } from './frame';
+import { mutationsFor } from './mutations';
 import { reviewSimilar } from './replies';
 import { buildGraphFor } from './templates';
 import './library';
@@ -113,5 +115,78 @@ describe('a goal he knows before writing needs its calculation', () => {
       outcomes(['g(-x)=e^(-2x)/(1+e^(-4x))', 'e^(2x)/(e^(4x)+1)=g(x)']),
     ).toEqual(['other', 'credit']);
     expect(outcomes(['g(-x)=e^(2x)/(1+e^(4x))'])).toEqual(['other']);
+  });
+
+  it('review a similar limit: a copied value that is not the one asked is wrong (UX test B1)', () => {
+    // h(x) = e^(2x)/(1 + e^(2x)) tends to 1; the question's f tends to 0.
+    const h = build('fn_limit', {
+      name: 'h',
+      expr: 'e^(2x)/(1+e^(2x))',
+      goals: ['1/(e^(-2x)+1)', '1/(1+e^(-2x))'],
+      limit: [1, 1],
+      limitForms: ['1/(0+1)', '1/(1+0)', '1/1'],
+    });
+    const table = { kept: [], dropped: [] } as never;
+    const review = (lines: string[]) => reviewSimilar(h, table, lines);
+    // The question's pattern copied: true arithmetic, wrong value.
+    const copied = review(['0/(0+1)=0']);
+    expect(copied.reviews.map(r => r.outcome)).toEqual(['wrong_value']);
+    expect(copied.parts[0]).toMatchObject({
+      tone: 'warning',
+      note: { outcome: 'wrong_value', label: '\\lim h' },
+    });
+    // Only his last line is his answer: an earlier step stays as it was.
+    expect(review(['1+1=2', '0/(0+1)=0']).reviews.map(r => r.outcome)).toEqual([
+      'other',
+      'wrong_value',
+    ]);
+    // A line with an unequal side is not «computed right»: not this outcome.
+    expect(review(['0/(0+1)=1']).reviews.map(r => r.outcome)).toEqual(['other']);
+    // The right value is credited, with h's name.
+    const right = review(['1/(0+1)=1']);
+    expect(right.reviews.map(r => r.outcome)).toEqual(['credit']);
+    expect(right.parts[0]).toMatchObject({ note: { label: '\\lim h' } });
+    // Once credited, a later line is not his answer to judge.
+    expect(review(['1/(0+1)=1', '0']).reviews.map(r => r.outcome)).toEqual([
+      'credit',
+      'other',
+    ]);
+  });
+});
+
+describe('a limit value line with no "=" yet (UX test B3)', () => {
+  // bac2022c-ex4 Q2: lim f = 0 at +∞; 1/(1+1) is f's value at 0.
+  const g = build('fn_limit', {
+    expr: F,
+    goals: ['e^(-x)/(e^(-2x)+1)', 'e^(-x)/(1+e^(-2x))'],
+    limit: [0, 1],
+    limitForms: ['0/(0+1)', '0/(1+0)', '0/1'],
+    limitSlips: [{ expr: '1/(1+1)', id: 'value_at_0_vs_limit' }],
+  });
+  const table = mutationsFor(g);
+  const run = (raw: string) =>
+    evaluateLine({
+      raw,
+      graph: g,
+      table,
+      card: 'limit',
+      credited: new Set(['limit_form']),
+    }).outcome;
+
+  it('a known slip written as its own calculation is named at once', () => {
+    expect(run('1/(1+1)')).toMatchObject({
+      kind: 'mutation',
+      id: 'value_at_0_vs_limit',
+      strength: 'confirmed',
+    });
+    // With the "=", as before.
+    expect(run('1/(1+1)=1/2')).toMatchObject({
+      kind: 'mutation',
+      id: 'value_at_0_vs_limit',
+    });
+  });
+  it('the right road, or a step on the way, still asks for the "=" and the result', () => {
+    expect(run('0/(0+1)')).toEqual({ kind: 'unfinished' });
+    expect(run('0+1')).toEqual({ kind: 'unfinished' });
   });
 });

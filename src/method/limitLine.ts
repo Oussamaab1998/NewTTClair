@@ -666,7 +666,35 @@ export function judgeLimitLine(
       state = s.state;
     }
   }
-  return stepLine(spec, state, raw).verdict;
+  const verdict = stepLine(spec, state, raw).verdict;
+  if (verdict.kind !== 'wrong' || verdict.slip !== 'lim_wrong_point') {
+    return verdict;
+  }
+  // The point under lim is not the question's. The wrong point's message
+  // says « the calculation works »: true only when the same line at the
+  // asked point is right. A slip there (lim_{x→0} φ(x) = 1: ln 0 taken as
+  // 0) is the error he needs first (UX test 2026-11-24, B2).
+  const fixed = atAskedPoint(raw, spec);
+  if (fixed === null) {
+    return verdict;
+  }
+  const again = stepLine(spec, state, fixed).verdict;
+  return again.kind === 'wrong' ||
+    again.kind === 'mismatch' ||
+    again.kind === 'note'
+    ? again
+    : verdict;
+}
+
+/** His line with every lim head at the question's point, or null when it has none. */
+function atAskedPoint(raw: string, spec: LimitSpec): string | null {
+  const head = new RegExp(`lim\\(([a-z])${TO}[^)]*\\)`, 'g');
+  const line = normalizeLine(raw);
+  if (!head.test(line)) {
+    return null;
+  }
+  const at = pointText(spec);
+  return line.replace(head, (_m, v: string) => `lim(${v}${TO}${at})`);
 }
 
 // ---------------------------------------------------------------------------

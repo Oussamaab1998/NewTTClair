@@ -95,11 +95,15 @@ export type MethodNote =
       clean: Rich[];
       card?: { type: Rich; steps: Rich[]; checks: Rich[] };
     }
-  /** One line of a similar question, after he is done: credited, a slip (by id) or other. */
+  /**
+   * One line of a similar question, after he is done: credited, a slip (by
+   * id), a wrong value (his last line computes right but ends on another
+   * value than the one asked, `label` naming it) or other.
+   */
   | {
       kind: 'review';
       raw: string;
-      outcome: 'credit' | 'slip' | 'other';
+      outcome: 'credit' | 'slip' | 'wrong_value' | 'other';
       nodeId?: string;
       id?: string;
       /** The credited node as the exam writes it (see the credit note). */

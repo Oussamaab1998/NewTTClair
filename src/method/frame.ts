@@ -250,7 +250,8 @@ export function evaluateLine(input: {
 }
 
 export interface ReviewedLine {
-  outcome: 'credit' | 'slip' | 'other';
+  /** `wrong_value`: set by `reviewSimilar` on his last line only (see there). */
+  outcome: 'credit' | 'slip' | 'wrong_value' | 'other';
   nodeId?: string;
   /** The mutation id of a slip. */
   id?: string;

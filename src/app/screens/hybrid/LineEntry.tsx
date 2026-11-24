@@ -90,6 +90,12 @@ export interface LineEntryProps {
    * ∞) and the printed names his lines may use (graph.ts `notationOf`).
    */
   notation?: StepNotation | null;
+  /**
+   * A similar question: nothing is judged while he writes (the review comes
+   * on «J'ai fini»), so no line borrows the mark of the same text written on
+   * the question (UX test 2026-11-24, B1).
+   */
+  unjudged?: boolean;
   testID?: string;
 }
 
@@ -176,13 +182,19 @@ export function LineEntry(p: LineEntryProps) {
       : null;
   }, [session.lines, session.cases, p.step.node, p.level, dontKnows]);
   // Each line of the page gets the mark of the session line with its text.
+  const unjudged = p.unjudged === true;
   const marked = useMemo(() => {
     const byRaw = new Map(session.lines.map(l => [l.raw, l]));
     return page.lines.reduce(
-      (pg, l) => markLine(pg, l.id, markOf(byRaw.get(l.raw), session.credited)),
+      (pg, l) =>
+        markLine(
+          pg,
+          l.id,
+          unjudged ? 'neutral' : markOf(byRaw.get(l.raw), session.credited),
+        ),
       page,
     );
-  }, [page, session.lines, session.credited]);
+  }, [page, session.lines, session.credited, unjudged]);
   return (
     <Worksheet
       step={{ id: p.step.id, label: p.step.label }}

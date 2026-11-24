@@ -1356,6 +1356,8 @@ function check(
     const op = isSym(n, ...OPERATORS);
     const eq = isSym(n, ...EDGES);
     const sideStart = i === 0 || isSym(prev, ...EDGES) || isLim(prev);
+    // « = +∞ »: the + is the sign of the infinity, as a − may be (UX test B4).
+    const infSign = isSym(n, '+') && isSym(nodes[i + 1], '∞');
     if (written && eq && path.length > 0) {
       return {
         kind: isSym(n, '=') ? 'misplaced_equals' : 'misplaced_relation',
@@ -1373,7 +1375,7 @@ function check(
       }
     }
     if (
-      (op && sideStart && !isSym(n, '-') && !(inAt && isSym(n, '+'))) ||
+      (op && sideStart && !isSym(n, '-') && !(inAt && isSym(n, '+')) && !infSign) ||
       (eq && i === 0)
     ) {
       return { kind: 'operator_at_start', path, index: i };

@@ -18,7 +18,9 @@ import {
   type LineOutcome,
   type PlanVerdict,
 } from './frame';
-import type { Graph } from './graph';
+import type { Fraction } from '../engine/rational';
+import { sameRat } from '../engine/rationalFormat';
+import { chainOpts, type Graph, type GraphNode } from './graph';
 import { evalChain } from './lineChain';
 import { reasonOrder } from './narration';
 import type { MutationTable } from './mutations';
@@ -648,5 +650,59 @@ export function reviewSimilar(
       }),
     );
   }
+  // His last line is his answer. When it computes right but ends on another
+  // value than the one asked (the question's pattern copied: 0/(0+1) = 0 for
+  // a limit of 1), it is wrong, not «I don't know what this line counts»
+  // (UX test 2026-11-24, B1). The value asked is never shown.
+  const asked = askedNode(graph);
+  const lastAt = reviews.length - 1;
+  const last = reviews[lastAt];
+  if (asked && last?.outcome === 'other' && !credited.has(asked.id)) {
+    const ends = endValue(last.raw, graph);
+    if (ends && !sameRat(ends, asked.value)) {
+      reviews[lastAt] = {
+        raw: last.raw,
+        outcome: 'wrong_value',
+        nodeId: asked.id,
+      };
+      parts[lastAt] = note('warning', {
+        kind: 'review',
+        raw: last.raw,
+        outcome: 'wrong_value',
+        nodeId: asked.id,
+        ...(asked.label !== undefined && { label: asked.label }),
+      });
+    }
+  }
   return { reviews, parts };
+}
+
+/**
+ * The one value a similar question asks (a limit, a top value, a
+ * probability), or null when it asks several or none. Steps written with a
+ * letter or a relation have no value (their `value` is 0).
+ */
+function askedNode(graph: Graph): GraphNode | null {
+  const values = graph.nodes.filter(
+    n => n.main && !n.expr && !n.relation && !n.limit,
+  );
+  if (values.length === 1) {
+    return values[0]!;
+  }
+  const results = values.filter(n => n.role === 'result');
+  return results.length === 1 ? results[0]! : null;
+}
+
+/** The value his line ends on, when it computes right (no side unequal), else null. */
+function endValue(raw: string, graph: Graph): Fraction | null {
+  const line = evalChain(raw, chainOpts(graph));
+  switch (line.kind) {
+    case 'bare':
+    case 'unfinished':
+      return line.value;
+    case 'chain':
+      return line.equal ? line.value : null;
+    default:
+      return null;
+  }
 }

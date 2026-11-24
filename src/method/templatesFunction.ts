@@ -267,6 +267,7 @@ function buildLimit(args: Args): Graph {
   const limit = fractionArg(args, 'limit');
   const goals = strs(args, 'goals');
   const limitForms = strs(args, 'limitForms');
+  const name = nameArg(args) ?? 'f';
   if (goals.length === 0 || limitForms.length === 0) {
     throw new EngineError('fn_limit needs goals and limitForms');
   }
@@ -296,10 +297,11 @@ function buildLimit(args: Args): Graph {
     'fn_limit',
     ['rewrite', 'limit', 'interpret'],
     [
-      exprNode('limit_form', 'rewrite', 'part', spec, 'f(x)'),
+      // Read back with the printed name (`lim g`); f when none is given.
+      exprNode('limit_form', 'rewrite', 'part', spec, `${name}(x)`),
       valueNode('limit', 'limit', limit, limitForms, {
         proof: true,
-        label: '\\lim f',
+        label: `\\lim ${name}`,
       }),
     ],
     roads,

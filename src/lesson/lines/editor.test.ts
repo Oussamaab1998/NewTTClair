@@ -859,6 +859,13 @@ describe('editor: written lines (worksheet keys)', () => {
     expect(at(['5', '=', '=', '5'])).toBe('double_operator');
     expect(at(['5', '=', '*', '5'])).toBe('operator_at_start');
     expect(at(['5', '=', '-', '5'])).toBeUndefined();
+    // « = +∞ » as « = −∞ »: the + is the sign of the infinity (UX test B4).
+    expect(at(['x', '=', '+', '\u221E'])).toBeUndefined();
+    expect(at(['x', '=', '-', '\u221E'])).toBeUndefined();
+    expect(at(['+', '\u221E', '=', 'x'])).toBeUndefined();
+    // Anything else after a + that starts a side stays refused.
+    expect(at(['x', '=', '+', '5'])).toBe('operator_at_start');
+    expect(at(['x', '=', '+', 'x'])).toBe('operator_at_start');
     // "=" inside a structure cannot be typed; a read line can still hold one.
     expect(
       diagnoseLine([{ k: 'group', body: [{ k: 'sym', v: '=' }] }])?.kind,

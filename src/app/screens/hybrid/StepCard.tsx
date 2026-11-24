@@ -80,7 +80,12 @@ import { DockHidden } from '../../../lesson/worksheet/Dock';
 import { LineEntry } from './LineEntry';
 import { TreeCasePanel } from './TreeCasePanel';
 import { TypingBubble } from './TypingBubble';
-import type { Exchange, LiveComponent, Said } from './useHybridSession';
+import type {
+  Exchange,
+  LiveComponent,
+  Said,
+  SimilarKeys,
+} from './useHybridSession';
 import type { SkillLevel } from '../../../ai/profile/profile';
 import type { ConductorState } from '../../../hybrid/conductor/types';
 import type { StepNotation } from '../../../method/graph';
@@ -325,6 +330,8 @@ export interface StepCardProps {
   stage: number;
   /** His lines on a similar question so far (reviewed when he says he is done). */
   similarLines: readonly string[];
+  /** A similar question's own letter and printed expressions (absent or null: the question's). */
+  similarKeys?: SimilarKeys | null;
   next: Strip['next'];
   exchanges: readonly Exchange[];
   readback: { literal: string; grouped: string } | null;
@@ -808,7 +815,16 @@ function FrameInput(p: InputProps) {
       const off = p.similarLines.length === 0 || p.waiting;
       return (
         <View style={styles.input}>
-          <LineEntry active onLine={line} {...sheet(null, null)} />
+          <LineEntry
+            active
+            onLine={line}
+            {...sheet(null, null)}
+            {...(p.similarKeys && {
+              letters: p.similarKeys.letters,
+              printed: p.similarKeys.printed,
+            })}
+            unjudged
+          />
           <Pressable
             onPress={() => p.onAct({ kind: 'continue' })}
             disabled={off}

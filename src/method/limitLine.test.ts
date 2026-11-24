@@ -584,6 +584,29 @@ describe('the typical wrong lines are named', () => {
       `${lim(`1${P}`)}(ln(x)-x+1)/(x-1)=0`,
       { kind: 'wrong', slip: 'lim_wrong_point' },
     ],
+    // The wrong point and a wrong value: the value's slip first, the point
+    // («the calculation works») only when the rest is right (UX test B2).
+    [
+      'ln 1.a1 written at 0 with ln 0 taken as 0',
+      LN.a1,
+      'limit',
+      `${lim('0')}φ(x)=1`,
+      { kind: 'wrong', slip: 'ln_domain_forgotten' },
+    ],
+    [
+      'ln 1.a1 written at 0, the value right',
+      LN.a1,
+      'limit',
+      `${lim('0')}φ(x)=-${INF}`,
+      { kind: 'wrong', slip: 'lim_wrong_point' },
+    ],
+    [
+      'ln 1.a1 written at 0, the sign of ∞ wrong',
+      LN.a1,
+      'limit',
+      `${lim('0')}φ(x)=+${INF}`,
+      { kind: 'wrong', slip: 'inf_sign', why: 'inf_sign' },
+    ],
     // A form where the rules give the limit.
     [
       'ln B.1.a «= ∞/∞»',

@@ -123,6 +123,8 @@ const reviewLabel = (
     ? `${t('method.review.slip')} ${t(`method.mut.${note.id ?? ''}`, {
         defaultValue: t('method.review.slipUnknown'),
       })}`
+    : note.outcome === 'wrong_value'
+    ? t('method.review.wrongValue')
     : t('method.review.other');
 
 export function MethodNoteView({ note }: { note: MethodNote }) {
@@ -337,9 +339,10 @@ export function MethodNoteView({ note }: { note: MethodNote }) {
           {note.outcome === 'credit' &&
             note.label === undefined &&
             note.name !== undefined && <RichView rich={note.name} />}
-          {note.outcome === 'credit' && note.label !== undefined && (
-            <MathBlock latex={note.label} fontSize={theme.font.size.body} />
-          )}
+          {(note.outcome === 'credit' || note.outcome === 'wrong_value') &&
+            note.label !== undefined && (
+              <MathBlock latex={note.label} fontSize={theme.font.size.body} />
+            )}
         </View>
       );
     case 'target':

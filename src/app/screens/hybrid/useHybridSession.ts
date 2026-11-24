@@ -37,7 +37,11 @@ import type {
   ComponentSpec,
   JsonObject,
 } from '../../../components/contract';
-import type { LoadedExercise } from '../../../content/loader';
+import {
+  stepKey,
+  type LoadedExercise,
+  type ResolvedAnswer,
+} from '../../../content/loader';
 import { fractionToPlain } from '../../../engine/format';
 import { appPaperQuestions } from '../../../content/paper';
 import {
@@ -167,6 +171,11 @@ export interface LiveComponent {
   handle: React.RefObject<ComponentHandle | null>;
 }
 
+export interface SimilarKeys {
+  letters: 'x' | 'n' | null;
+  printed: readonly string[];
+}
+
 export interface HybridView {
   ctx: QuestionCtx;
   state: ConductorState;
@@ -190,6 +199,12 @@ export interface HybridView {
   lettersOf: (cardKey: string | null) => 'x' | 'n' | null;
   /** The keys a plan card's lines need beyond their letters (relations, α, lim), or null. */
   notationOf: (cardKey: string | null) => StepNotation | null;
+  /**
+   * A similar question's own keys: the letter its lines are written with and
+   * the expressions its statement prints (g, not the question's f); null on
+   * any other frame (UX test 2026-11-24, B1).
+   */
+  similarKeys: SimilarKeys | null;
   /** The question asks a count: every line step gets the dénombrement keys (!, C, A, powers). */
   countingKeys: boolean;
   steps: BoardStep[];
@@ -808,6 +823,23 @@ export function useHybridSession(o: {
     (cardKey: string | null) => stepNotationOf(ctx.pack.main?.graph, cardKey),
     [ctx],
   );
+  const similarKeys = useMemo((): SimilarKeys | null => {
+    if (frame?.type !== 'similar') {
+      return null;
+    }
+    const answer = ctx.loaded.answers.get(
+      stepKey.main(ctx.questionId, frame.frameId),
+    ) as ResolvedAnswer | undefined;
+    if (answer?.kind !== 'method' || answer.frame !== 'similar') {
+      return null;
+    }
+    const letters =
+      answer.graph.nodes
+        .filter(n => n.main)
+        .map(lettersOfNode)
+        .find(l => l !== null) ?? null;
+    return { letters, printed: answer.graph.printed ?? [] };
+  }, [ctx, frame]);
   const countingKeys = ctx.pack.main?.graph.countingKeys === true;
 
   const sheets = useMemo(
@@ -864,6 +896,7 @@ export function useHybridSession(o: {
     target,
     lettersOf,
     notationOf,
+    similarKeys,
     countingKeys,
     steps,
     strip,
