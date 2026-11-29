@@ -18,7 +18,7 @@ import { parseNumeric } from '../engine/format';
 import type { LessonContent } from '../lesson/session/lesson';
 import { parseLatexSubset } from '../lesson/math/latexSubset';
 import { isolateLlmRuns, spaceRunBoundaries } from '../lesson/rich/runs';
-import { RichSchema, type Rich } from '../content/schema';
+import { RichPropsSchema, type Rich } from '../content/schema';
 import { numbersIn } from '../planner/llm/numbers';
 import { ballWordIn, englishIn } from '../planner/llm/guard';
 import { linePartIn, shownValues, valueKey } from '../planner/llm/shown';
@@ -178,7 +178,7 @@ export function verifyTutorBlocks(
         return;
       }
       const text: Rich = runs ? { ...b.text, ar: runs } : b.text;
-      if (!RichSchema.safeParse(text).success) {
+      if (!RichPropsSchema.safeParse(text).success) {
         drop(index, 'rtl_in_text');
         return;
       }

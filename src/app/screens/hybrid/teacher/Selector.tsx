@@ -236,6 +236,7 @@ function ToolButton({
 
 export function Selector({
   source,
+  french,
   frame,
   point,
   font,
@@ -243,6 +244,8 @@ export function Selector({
   onDismiss,
 }: {
   source: SelectSource;
+  /** The paragraph in simple French (D114): «En français» shows it here. */
+  french?: string;
   /** Where the block sits (window); null: not measured, the copy sits mid-screen. */
   frame: AskFrame | null;
   /** Where he pressed (window); null: the whole block is selected. */
@@ -258,6 +261,7 @@ export function Selector({
     [source],
   );
   const rtl = source.kind === 'ar';
+  const [showFrench, setShowFrench] = useState(false);
   const [sel, setSel] = useState<Selection | null>(
     point === null && words.length > 0
       ? { start: 0, end: words.length - 1 }
@@ -407,6 +411,20 @@ export function Selector({
     </View>
   );
 
+  // «En français»: the whole paragraph's twin, on the same side as the preview.
+  const frenchBox = showFrench && french !== undefined && (
+    <View
+      style={[
+        styles.preview,
+        below ? styles.previewBelow : styles.previewAbove,
+      ]}
+      testID="select-french-text"
+    >
+      <Text style={styles.toolLabel}>{t('hybrid.teacher.select.french')}</Text>
+      <Text style={[styles.previewText, styles.ltrWord]}>{french}</Text>
+    </View>
+  );
+
   return (
     <View style={StyleSheet.absoluteFill} testID="select-layer">
       <Pressable
@@ -528,7 +546,7 @@ export function Selector({
             </View>
           </View>
         )}
-        {!below && preview}
+        {!below && (frenchBox || preview)}
         <View style={styles.tools}>
           {isMath ? (
             <View style={styles.about}>
@@ -565,6 +583,13 @@ export function Selector({
               />
             </>
           )}
+          {french !== undefined && !isMath && (
+            <ToolButton
+              label={t('hybrid.teacher.select.french')}
+              onPress={() => setShowFrench(v => !v)}
+              testID="select-french"
+            />
+          )}
           <ToolButton
             label={t('hybrid.teacher.select.ask')}
             strong
@@ -573,7 +598,7 @@ export function Selector({
             testID="select-ask"
           />
         </View>
-        {below && preview}
+        {below && (frenchBox || preview)}
       </View>
     </View>
   );

@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import '../../../i18n';
 import { AccountProvider } from '../../../account/AccountProvider';
 import { fakeAccountService } from '../../../account/fakeService';
+import { explainLanguage, setExplainLanguage } from '../../../i18n/explain';
 import { memoryStore } from '../../../storage/kv';
 import { OnboardingScreen } from './OnboardingScreen';
 import { ONBOARDING_KEY, isOnboarded, markOnboarded } from './onboardingState';
@@ -47,9 +48,32 @@ describe('onboarding', () => {
     expect(screen.getByText('p(A) = 1/10')).toBeOnTheScreen();
     expect(screen.getByText('ama fama zouz kour fihom 0 ?')).toBeOnTheScreen();
     expect(screen.getByLabelText('p(A) = 2/10, سطر فيه غلطة')).toBeOnTheScreen();
+    expect(screen.getByTestId('onboarding-next')).toHaveTextContent('Continuer');
+    await next();
+    // The last page: the language of the explanations (D114).
+    expect(screen.getByText('Les explications du prof, tu les préfères en :')).toBeOnTheScreen();
     expect(screen.getByTestId('onboarding-next')).toHaveTextContent('Commencer');
     await next();
     expect(onDone).toHaveBeenCalledWith({ year: '4s', section: 'mathematiques' });
+  });
+
+  it('the language page: each choice shows its sentence; French applies at once', async () => {
+    await renderIt();
+    await fireEvent.press(screen.getByTestId('class-year-4s'));
+    await fireEvent.press(screen.getByTestId('class-section-mathematiques'));
+    await next();
+    await next();
+    await next();
+    expect(screen.getByText('Près de 0, où va chaque terme ?')).toBeOnTheScreen();
+    expect(
+      screen.getByTestId('onboarding-language-ar').props.accessibilityState,
+    ).toMatchObject({ selected: true });
+    await fireEvent.press(screen.getByTestId('onboarding-language-fr'));
+    expect(explainLanguage()).toBe('fr');
+    expect(
+      screen.getByTestId('onboarding-language-fr').props.accessibilityState,
+    ).toMatchObject({ selected: true });
+    setExplainLanguage('ar');
   });
 
   it('1ère has no section: its own examples (affine function, median)', async () => {

@@ -542,7 +542,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     color: theme.color.error.noteText,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   mono: {
     fontFamily: theme.font.family.mono,

@@ -3,6 +3,7 @@
  * (no WebView) math renderer. Unsupported input throws LatexSubsetError and the
  * caller falls back (never crash the feed). No eval, no dynamic code.
  */
+import { textArrows } from '../rich/runs';
 
 export type MathNode =
   | { t: 'text'; v: string; italic: boolean }
@@ -63,6 +64,9 @@ const SYMBOLS: Record<string, string> = {
   Rightarrow: '⇒',
   Leftrightarrow: '⟺',
   iff: '⟺',
+  // A variation's arrows, drawn as text (↗ ↘ turn into emoji boxes on iOS).
+  nearrow: '\u2B08',
+  searrow: '\u2B0A',
   pi: 'π',
   alpha: 'α',
   beta: 'β',
@@ -360,6 +364,16 @@ class Parser {
     if (!sup && !sub) {
       return base;
     }
+    // A one-side mark (x → 2⁺, 0⁻): the superscript sign, drawn as one glyph.
+    // As a script in a subscript it kept the subscript's size (MIN_SIZE) and
+    // read « x → 2+ » (3s-se-nombre-derive-ex2 2.b, 2026-11-29).
+    const mark = sup && !sub ? SIDE_MARKS[signOf(sup) ?? ''] : undefined;
+    if (mark !== undefined && base.t !== 'limits') {
+      return {
+        t: 'row',
+        children: [base, { t: 'text', v: mark, italic: false }],
+      };
+    }
     if (base.t === 'limits') {
       return {
         t: 'limits',
@@ -372,6 +386,22 @@ class Parser {
   }
 }
 
+/** A superscript that is only a sign: x → a⁺ / a⁻. */
+const SIDE_MARKS: Readonly<Record<string, string>> = {
+  '+': '\u207A',
+  '\u2212': '\u207B',
+};
+
+/** The sign a script is made of alone (`{+}`, `-`), else null. */
+function signOf(node: MathNode): string | null {
+  if (node.t === 'text') {
+    return node.v === '+' || node.v === '\u2212' ? node.v : null;
+  }
+  return node.t === 'row' && node.children.length === 1 && node.children[0]
+    ? signOf(node.children[0])
+    : null;
+}
+
 function charNode(c: string): MathNode {
   if (/[A-Za-z]/.test(c)) {
     return { t: 'text', v: c, italic: true };
@@ -382,7 +412,7 @@ function charNode(c: string): MathNode {
   if (c === "'") {
     return { t: 'text', v: '′', italic: false };
   }
-  return { t: 'text', v: c, italic: false };
+  return { t: 'text', v: textArrows(c), italic: false };
 }
 
 /** Adds spacing around relations and binary operators, and merges text runs. */

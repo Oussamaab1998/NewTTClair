@@ -107,6 +107,7 @@ import {
   type RecordExtras,
 } from '../../../hybrid/records';
 import {
+  graphNotationOf,
   isLineNode,
   lettersOfNode,
   stepNotationOf,
@@ -118,6 +119,7 @@ import { appDoneRecord } from '../../appDoneRecord';
 import { appEventStore } from '../../appEventStore';
 import {
   errorEvents,
+  proofEvents,
   errorsOfAct,
   withActErrors,
 } from '../../../mistakes/fromBoard';
@@ -174,6 +176,8 @@ export interface LiveComponent {
 export interface SimilarKeys {
   letters: 'x' | 'n' | null;
   printed: readonly string[];
+  /** Its own special keys (lim ∞, ≤ ≥ ⇔, α, g(x)…), as on the question's steps (K1). */
+  notation: StepNotation | null;
 }
 
 export interface HybridView {
@@ -327,7 +331,10 @@ function prepared(
 ): Said | null {
   let blocks: RenderBlock[] | null = null;
   try {
-    blocks = templates(ctx, state, out);
+    // A mistake's picture (F1) comes with the content's own words.
+    blocks = out.reply.some(p => p.kind === 'picture')
+      ? null
+      : templates(ctx, state, out);
   } catch {
     blocks = null;
   }
@@ -480,7 +487,12 @@ export function useHybridSession(o: {
       r: { state: ConductorState; out: ActOut },
     ) => {
       const found = errorsOfAct(ctx, before, a, r);
-      if (found.errors.length === 0 && found.fixes.length === 0) {
+      const proofDrafts = proofEvents(ctx, before, a, r);
+      if (
+        found.errors.length === 0 &&
+        found.fixes.length === 0 &&
+        proofDrafts.length === 0
+      ) {
         return;
       }
       const where = { exerciseId: ctx.exerciseId, questionId: ctx.questionId };
@@ -498,7 +510,7 @@ export function useHybridSession(o: {
             ),
           ]);
         }
-        const drafts = errorEvents(found, ctx.questionId);
+        const drafts = [...errorEvents(found, ctx.questionId), ...proofDrafts];
         if (drafts.length > 0) {
           errorEventLog.current ??= new EventLog(
             {
@@ -561,6 +573,42 @@ export function useHybridSession(o: {
     [],
   );
 
+  // A mistake's picture (F1) he could try: kept with what he did with it,
+  // like a picture of the content, when he acts again.
+  const pictured = useRef(new Set<string>());
+  const notePicture = useCallback((frameId: string) => {
+    const x = cardNow.current[cardNow.current.length - 1];
+    const pic =
+      x?.said?.kind === 'parts'
+        ? x.said.parts.find(p => p.kind === 'picture')
+        : undefined;
+    if (!x || pic?.kind !== 'picture' || pictured.current.has(x.id)) {
+      return;
+    }
+    pictured.current.add(x.id);
+    let snapshot: JsonObject | null = null;
+    try {
+      snapshot = handle.current?.getStateSnapshot() ?? null;
+    } catch {
+      snapshot = null;
+    }
+    const use: ComponentUse = {
+      id: nextId(),
+      frameId,
+      name: pic.component.component,
+      props: pic.component.props as Record<string, unknown>,
+      experiment: null,
+      caseId: null,
+      snapshot,
+      source: 'content',
+    };
+    const list = [...extras.current.components, use];
+    extras.current = { ...extras.current, components: list };
+    setComponents(list);
+    events.current = [];
+    result.current = null;
+  }, []);
+
   const send = useCallback(
     async (a: StudentAct) => {
       if (busy.current || stateRef.current.done) {
@@ -569,6 +617,7 @@ export function useHybridSession(o: {
       const before = stateRef.current;
       const frameId =
         view(ctx, before)?.frameId ?? (isTouring(ctx, before) ? 'trip' : '');
+      notePicture(frameId);
       const t0 = Date.now();
       const r = act(ctx, before, a);
       noteErrors(before, a, r);
@@ -688,7 +737,7 @@ export function useHybridSession(o: {
       busy.current = false;
       setWaiting(false);
     },
-    [ctx, mover, templates, show, persist, noteErrors],
+    [ctx, mover, templates, show, persist, noteErrors, notePicture],
   );
 
   const chooseReadback = useCallback(
@@ -838,7 +887,11 @@ export function useHybridSession(o: {
         .filter(n => n.main)
         .map(lettersOfNode)
         .find(l => l !== null) ?? null;
-    return { letters, printed: answer.graph.printed ?? [] };
+    return {
+      letters,
+      printed: answer.graph.printed ?? [],
+      notation: graphNotationOf(answer.graph),
+    };
   }, [ctx, frame]);
   const countingKeys = ctx.pack.main?.graph.countingKeys === true;
 

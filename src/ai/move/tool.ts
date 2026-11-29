@@ -69,7 +69,8 @@ export const ALLOWED_MOVES: Readonly<
   slip_again: ['repair', 'case', 'component', 'scaffold', 'probe', 'escalate'],
   pick_again: ['repair', 'case', 'component', 'say', 'escalate'],
   component_result: ['say', 'probe'],
-  similar_other: ['say', 'probe', 'readback', 'repair', 'escalate'],
+  // No readback: his similar-question lines have no id to show back.
+  similar_other: ['say', 'probe', 'repair', 'escalate'],
   undiagnosed: ['probe', 'readback', 'repair', 'case', 'scaffold', 'component'],
   stuck_again: ['scaffold', 'case', 'component', 'probe'],
   claim: ['case', 'probe', 'say', 'repair', 'component', 'readback'],
@@ -253,6 +254,11 @@ export interface MoveEnv {
   slip: string | null;
   /** The engine's facts about each prepared case, by id. */
   prepared: Readonly<Record<string, CaseFacts>>;
+  /**
+   * No line of his can be quoted (a similar question: its lines are not in
+   * the session, whose ids are the main question's lines).
+   */
+  noLines?: boolean;
 }
 
 export type MoveCheck =
@@ -326,6 +332,14 @@ export function checkMove(input: unknown, env: MoveEnv): MoveCheck {
   if (!tree && m.component && !WITH_COMPONENT.has(m.move)) {
     reasons.push(
       `a component goes with a component, case or repair move, not "${m.move}"`,
+    );
+  }
+  if (
+    env.noLines &&
+    m.message.some(b => b.type === 'student_line' || b.type === 'compare')
+  ) {
+    reasons.push(
+      'his lines here are on the similar question, not in the session: show no student_line or compare block; say «السطر متاعك» and write the formula in a math block if needed',
     );
   }
   if (

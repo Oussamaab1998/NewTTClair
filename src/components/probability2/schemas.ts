@@ -7,7 +7,7 @@
  */
 import { z } from 'zod';
 
-import { RichSchema } from '../../content/schema';
+import { RichPropsSchema } from '../../content/schema';
 import { MAX_ENUMERATION, choose } from '../../engine/combinatorics';
 import {
   assertNoCoincidence,
@@ -75,7 +75,7 @@ export const GroupBoxesPropsSchema = z
     mode: z.enum(['show_all', 'one_box_expanded']).optional(),
     /** The example must tell "divide by the orderings" from "divide by the balls" (k = k! for k = 2). */
     meantToDistinguish: z.boolean().default(true),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     if (
@@ -150,7 +150,7 @@ export const MAX_POOL = 10;
 const StageSchema = z
   .strictObject({
     /** Arabic name of the stage ("a red ball", «président»): content text, checked as any Rich. */
-    title: RichSchema.optional(),
+    title: RichPropsSchema.optional(),
     /** Its short LTR name in the strip of more than 4 stages (m1, L2). Default: its number. */
     tag: Label.optional(),
     balls: z.array(BallSchema).min(1).max(8).optional(),
@@ -249,7 +249,7 @@ export const ChoiceProductPropsSchema = z
     allowSwitch: z.boolean().default(true),
     /** The counts must tell a + b from a x b, a choice of k from its balls, a shrinking stage from a repeated one... */
     meantToDistinguish: z.boolean().default(true),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     if (p.pool) {
@@ -288,7 +288,7 @@ export const ChoiceProductAiPropsSchema = z.strictObject({
   stages: z
     .array(
       z.strictObject({
-        title: RichSchema.optional(),
+        title: RichPropsSchema.optional(),
         balls: z.array(BallSchema).min(1).max(8).optional(),
         labels: z.array(Label).min(1).max(8).optional(),
         size: z.number().int().min(1).max(3),
@@ -298,7 +298,7 @@ export const ChoiceProductAiPropsSchema = z.strictObject({
   mode: z.enum(['and', 'or']).default('and'),
   allowSwitch: z.boolean().default(true),
   meantToDistinguish: z.boolean().default(true),
-  insight: RichSchema.optional(),
+  insight: RichPropsSchema.optional(),
 });
 
 // ---------------------------------------------------------------------------
@@ -322,7 +322,7 @@ export const SlotsPatternPropsSchema = z
     listCap: z.number().int().min(4).max(MAX_LIST).default(MAX_LIST),
     /** The example must tell C(n,k) from n x k, n + k, ... (k = 2 often cannot). */
     meantToDistinguish: z.boolean().default(true),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     if (p.k > p.n) {
@@ -390,9 +390,9 @@ export const PartWholeBarPropsSchema = z
     /** fraction_of_quantity only: 1/6 of 36. */
     fraction: RatSchema.optional(),
     /** What the whole counts (draws, balls), shown beside it. */
-    unit: RichSchema.optional(),
+    unit: RichPropsSchema.optional(),
     ticks: z.number().int().min(MIN_TICKS).max(MAX_TICKS).default(6),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     const whole = parseRat(p.whole);
@@ -520,7 +520,7 @@ export const SpreadSliderPropsSchema = z
         }),
       ])
       .optional(),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     const bad = (path: (string | number)[], message: string) =>
@@ -651,7 +651,7 @@ export type SpreadSliderProps = z.output<typeof SpreadSliderPropsSchema>;
 export const MAX_SHADE_CELLS = 36;
 
 const RunStage = z.strictObject({
-  label: RichSchema.optional(),
+  label: RichPropsSchema.optional(),
   p: RatSchema,
 });
 
@@ -670,7 +670,7 @@ export const RepeatedRunsPropsSchema = z
     /** shade: the student taps the cells (fraction_of_total, N <= 36). watch: a button advances the picture. */
     interaction: z.enum(['shade', 'watch']).default('watch'),
     cols: z.number().int().min(4).max(10).default(6),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     const bad = (path: string, message: string) =>
@@ -772,7 +772,7 @@ export const BinomialExplorerPropsSchema = z
     formulaLockedUntilTaps: z.number().int().min(0).max(3).default(2),
     /** Show the patterns of a bar (SlotsPattern, read only): for at most 7 trials. */
     linkSlots: z.boolean().default(false),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     const bad = (path: (string | number)[], message: string) =>
@@ -850,7 +850,7 @@ export const VariableTablePropsSchema = z
      * used, sum, law, and symmetry when the true law is symmetric.
      */
     checks: z.array(TableCheck).min(1).max(4).optional(),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     const bad = (path: (string | number)[], message: string) =>
@@ -940,7 +940,7 @@ export const EventAreaModelPropsSchema = z
       .max(4),
     overlays: z.array(z.enum(OVERLAYS)).min(1).max(4).default(['complement']),
     labels: z.enum(['counts', 'probabilities']).default('counts'),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     const bad = (path: (string | number)[], message: string) =>
@@ -1011,7 +1011,7 @@ export const UrnTemplatePropsSchema = z
         wrong: z.array(RatSchema).max(12).optional(),
       })
       .optional(),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     const parentOf = () => ({

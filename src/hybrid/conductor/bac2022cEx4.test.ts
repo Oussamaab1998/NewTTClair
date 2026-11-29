@@ -333,3 +333,61 @@ describe('« Montrer que f est paire » step by step', () => {
     expect(view(ctx, done.state)?.frameId).toBe('mA1.c_conclude');
   });
 });
+
+describe('a known mistake brings its picture (docs/VISUALS_AUDIT.md F1)', () => {
+  /** Question 2: the trip passed, the picks taken, the rewrite written, at the limit line. */
+  function atLimit() {
+    const ctx = ctxFor(ID, 'A2');
+    let { state } = play(ctx, passTour(ctx), startQuestion(ctx));
+    for (let guard = 0; guard < 12; guard++) {
+      const id = view(ctx, state)!.frameId;
+      if (id === 'mA2.c_limit') {
+        return { ctx, state };
+      }
+      const f = ctx.frames.get(id)!.frame;
+      const a: StudentAct =
+        f.type === 'cards'
+          ? { kind: 'choice', optionId: f.cards.find(c => c.truth === 'true')!.id }
+          : f.type === 'lines'
+          ? line('f(x)=e^(-x)/(e^(-2x)+1)')
+          : (() => {
+              throw new Error(`no scripted act for a ${f.type} frame`);
+            })();
+      state = play(ctx, [a], state).state;
+    }
+    throw new Error('the limit line never came');
+  }
+
+  it('the value at 0 for the limit: the message, then (last) the slider of f from x = 0', () => {
+    const { ctx, state } = atLimit();
+    const wrong = play(ctx, [line('1/(1+1)')], state);
+    const kinds = wrong.out.reply
+      .filter(x => x.kind !== 'student')
+      .map(x => x.kind);
+    expect(kinds[0]).toBe('feedback');
+    expect(kinds.at(-1)).toBe('picture');
+    const pic = wrong.out.reply.find(x => x.kind === 'picture');
+    expect(pic).toMatchObject({
+      kind: 'picture',
+      on: 'value_at_0_vs_limit',
+      component: {
+        component: 'LimitExplorer',
+        props: { fn: 'f_ex4', startX: 0 },
+      },
+    });
+    expect(wrong.out.tier).toBe('instant');
+    expect(view(ctx, wrong.state)?.frameId).toBe('mA2.c_limit');
+  });
+
+  it('shown with its message: the same mistake again brings neither', () => {
+    const { ctx, state } = atLimit();
+    const again = play(ctx, [line('1/(1+1)'), line('1/(1+1)')], state);
+    expect(again.out.reply.some(x => x.kind === 'picture')).toBe(false);
+  });
+
+  it('another wrong line on the step brings no picture', () => {
+    const { ctx, state } = atLimit();
+    const other = play(ctx, [line('0/(0+0)')], state);
+    expect(other.out.reply.some(x => x.kind === 'picture')).toBe(false);
+  });
+});

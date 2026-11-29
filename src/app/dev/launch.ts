@@ -125,7 +125,8 @@ export const devVoiceFileAtLaunch = () => stringArg('devVoiceFile');
 /** `-devVoice server`: allow the recognizer's server (a simulator without on-device French). */
 export const devVoiceServerAtLaunch = () => stringArg('devVoice') === 'server';
 /** `-devVoiceHints off`: no exercise hints for the recognizer (measurements). */
-export const devVoiceNoHintsAtLaunch = () => stringArg('devVoiceHints') === 'off';
+export const devVoiceNoHintsAtLaunch = () =>
+  stringArg('devVoiceHints') === 'off';
 /**
  * `-devOnboarding on|off`: the onboarding even when it was done (on), or never
  * (off: screenshot passes of the other screens on a fresh install).
@@ -258,6 +259,15 @@ export function applyDevAccountAtLaunch(store: KeyValueStore): void {
     );
   }
 }
+/**
+ * `-devExplain fr|ar`: the explanations' language at launch, as if he chose
+ * it (D114). This shell cannot tap the board's «Derja | FR» chip, so it is
+ * needed to screenshot «Français simple».
+ */
+export const devExplainAtLaunch = (): 'fr' | 'ar' | null => {
+  const v = stringArg('devExplain');
+  return v === 'fr' || v === 'ar' ? v : null;
+};
 /** `-devWarmup off`: the exercise opens without its warm-up (screenshots of the board). */
 export const devWarmupAtLaunch = (): 'off' | null =>
   stringArg('devWarmup') === 'off' ? 'off' : null;

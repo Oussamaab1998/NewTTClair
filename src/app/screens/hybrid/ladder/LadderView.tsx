@@ -241,12 +241,15 @@ function MethodCard({
   disabled,
   busy,
   onLine,
+  revealed,
 }: {
   ladder: Ladder;
   lines: boolean;
   disabled: boolean;
   busy: boolean;
   onLine: (raw: string) => void;
+  /** The solution is shown: the line to fill moves under it, empty (StepCard). */
+  revealed: boolean;
 }) {
   const m = ladder.method;
   // Its sentences as numbered steps (help design A); the general formula,
@@ -272,7 +275,7 @@ function MethodCard({
           </React.Fragment>
         ))}
       </View>
-      {lines && m.fill && (
+      {lines && m.fill && !revealed && (
         <FillLine
           fill={m.fill}
           disabled={disabled}
@@ -335,6 +338,7 @@ export function LadderView({
         disabled={disabled}
         busy={busy}
         onLine={onLine}
+        revealed={revealed}
       />
     );
   return (
@@ -349,13 +353,10 @@ export function LadderView({
       {frameId !== undefined && !revealed && (
         <AiHelpPanel frameId={frameId} level={now} ladder={ladder} />
       )}
-      {/* «Des questions ?»: the step's prepared questions (D111). */}
-      {frameId !== undefined && (
-        <QuestionsPanel
-          frameId={frameId}
-          level={revealed ? 'solution' : now}
-          ladder={ladder}
-        />
+      {/* «Des questions ?»: the step's prepared questions (D111); under the
+          solution once it is shown (StepCard). */}
+      {frameId !== undefined && !revealed && (
+        <QuestionsPanel frameId={frameId} level={now} ladder={ladder} />
       )}
     </View>
   );

@@ -230,7 +230,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.body,
     textAlign: 'right',
-    writingDirection: 'rtl',
     color: theme.color.textPrimary,
     marginBottom: theme.space.sm,
   },
@@ -239,7 +238,6 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.footnote,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
     marginBottom: theme.space.sm,
   },
   option: {
@@ -253,7 +251,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.regular,
     fontSize: theme.font.size.reading,
     textAlign: 'right',
-    writingDirection: 'rtl',
     color: theme.color.actionPrimary,
   },
   muted: { color: theme.color.textSecondary },

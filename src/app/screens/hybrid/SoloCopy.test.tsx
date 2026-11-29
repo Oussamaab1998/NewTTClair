@@ -79,6 +79,12 @@ describe('« Ma copie » in its parts', () => {
     await tap('solo-option-k_axis');
     expect(screen.queryByTestId('solo-chooser')).toBeNull();
     expect(screen.getByTestId('solo-part-mA4.c_sym-done')).toBeOnTheScreen();
+    // Closed here: its chip plays the small flourish (closeFlourish.tsx).
+    expect(
+      within(screen.getByTestId('solo-part-mA4.c_sym-done')).getByTestId(
+        'solo-part-celebrate',
+      ),
+    ).toBeOnTheScreen();
     expect(
       screen.getByText(
         "f est paire, donc (ζ) est symétrique par rapport à l'axe des ordonnées.",

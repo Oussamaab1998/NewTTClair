@@ -206,7 +206,6 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.tag,
     overflow: 'hidden',
     paddingHorizontal: theme.space.md,
-    writingDirection: 'rtl',
   },
   // «Bientôt»: the app's French word (picker.soon), LTR.
   soonTag: {

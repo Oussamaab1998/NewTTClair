@@ -28,7 +28,8 @@ describe('padLayers: the pad of a line', () => {
     expect(ALL(layers[0]!.rows)).toEqual(
       expect.arrayContaining(['x', 'e', 'frac', 'pow', 'group', 'close']),
     );
-    expect(ALL(layers[2]!.rows)).toEqual([...FN_KEYS]);
+    // Every function key, then π (trigonometry lines: 2x − π/3).
+    expect(ALL(layers[2]!.rows)).toEqual([...FN_KEYS, '\u03C0']);
     // Every digit and the arrows are on « 123 ».
     expect(ALL(layers[1]!.rows)).toEqual(
       expect.arrayContaining([

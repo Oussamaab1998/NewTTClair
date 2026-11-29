@@ -20,7 +20,8 @@ afterEach(() => act(() => setDevTools(false)));
 
 test('hides the dev tools until a long press on the lesson title', async () => {
   await render(<App />);
-  // First launch: the onboarding (class, then two examples), then the home.
+  // First launch: the onboarding (class, two examples, the language of the
+  // explanations), then the home.
   expect(screen.getByTestId('onboarding')).toBeOnTheScreen();
   await fireEvent.press(screen.getByTestId('class-year-4s'));
   await fireEvent.press(screen.getByTestId('class-section-mathematiques'));
@@ -28,6 +29,8 @@ test('hides the dev tools until a long press on the lesson title', async () => {
   expect(screen.getByTestId('onboarding-map')).toBeOnTheScreen();
   await fireEvent.press(screen.getByTestId('onboarding-next'));
   expect(screen.getByTestId('onboarding-lines')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId('onboarding-next'));
+  expect(screen.getByTestId('onboarding-language-ar')).toBeOnTheScreen();
   await fireEvent.press(screen.getByTestId('onboarding-next'));
   // The home; a chapter card opens that chapter straight on its exercises
   // (the onboarding's class); back returns home. The exercise: one a guest

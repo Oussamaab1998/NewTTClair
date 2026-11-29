@@ -142,6 +142,13 @@ const samples: Record<EventType, Record<string, unknown>> = {
     node: 'a_and_f',
     source: 'line',
   },
+  proof_step: {
+    t: 'proof_step',
+    slot: 's3',
+    act: 'reasons',
+    result: 'not_enough',
+    refs: ['step:s1'],
+  },
   teacher_note: {
     t: 'teacher_note',
     noteId: 'note-12',

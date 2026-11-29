@@ -7,10 +7,11 @@
  */
 import { z } from 'zod';
 
-import { RichSchema } from '../../content/schema';
+import { RichPropsSchema } from '../../content/schema';
 import {
   derivative,
   evalFn,
+  fnAst,
   fnEntry,
   FN_IDS,
   isFnId,
@@ -18,6 +19,7 @@ import {
   signChangeOf,
   type FnId,
 } from '../../engine/analysis';
+import { limitOf } from '../../engine/limit';
 
 /** A registry function, or an example's own `expr:` function (D110), read by the safe parser. */
 export const FnIdSchema = z.union([
@@ -115,7 +117,17 @@ export function checkMarkers(
     if (m.type === 'asymptote') {
       const ok = (['+inf', '-inf'] as const).some(dir => {
         const p = limitProbe(fn, dir);
-        return p.converges && Math.abs(p.estimate - m.at) < 1e-6;
+        if (p.converges && Math.abs(p.estimate - m.at) < 1e-6) {
+          return true;
+        }
+        // A rational function nears its limit like 1/x: the probe (x <= 50)
+        // stops short (−1.491 for −3/2, 3s-se-asymptotes-ex1 1.b); the
+        // engine's limit (rules, or numbers with their error bar) decides.
+        const l = limitOf(fnAst(fn), { point: dir });
+        return (
+          l.kind === 'value' &&
+          Math.abs(l.value - m.at) <= Math.max(1e-6, l.err)
+        );
       });
       if (!ok) {
         ctx.addIssue({
@@ -128,9 +140,22 @@ export function checkMarkers(
   });
 }
 
+/**
+ * The function's name in a title: a letter, maybe with a one-digit index
+ * (h, g, k, f_3). Plain LaTeX, so it can be drawn as math.
+ */
+export const FnNameSchema = z
+  .string()
+  .regex(/^[A-Za-z](_[0-9])?$/, { message: 'a letter, maybe with _<digit>' });
+
 export const FunctionPlotPropsSchema = z
   .strictObject({
     fn: FnIdSchema,
+    /**
+     * The name in its title, «h(x) = …» (default: the engine's, «f(x) = …»
+     * for an `expr:` function). Content only (src/planner/llm/plannerFormat.ts).
+     */
+    name: FnNameSchema.optional(),
     domain: IntervalSchema.default([-4, 4]),
     /** y-range; computed from the curve when absent. */
     range: IntervalSchema.optional(),
@@ -259,6 +284,11 @@ export const LimitExplorerPropsSchema = z
     /** Start zoomed near the asymptote. */
     zoom: z.boolean().default(false),
     step: z.number().positive().default(0.5),
+    /**
+     * Where the slider starts (default ±1), on a step of the slider: 0 shows
+     * the value at 0 first, when that is the student's mistake (F1).
+     */
+    startX: z.number().optional(),
   })
   .superRefine((p, ctx) => {
     const domain = p.direction === '+inf' ? [0, p.xMax] : [-p.xMax, 0];
@@ -269,6 +299,20 @@ export const LimitExplorerPropsSchema = z
       return;
     }
     checkStep(p.step, domain, ctx);
+    if (p.startX !== undefined) {
+      const k = (p.startX - domain[0]!) / p.step;
+      if (
+        !inside(p.startX, domain) ||
+        Math.abs(k - Math.round(k)) > 1e-9 ||
+        !Number.isFinite(evalFn(p.fn, p.startX))
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['startX'],
+          message: 'startX must be a slider step where the function is defined',
+        });
+      }
+    }
     if ((p.numerator === undefined) !== (p.denominator === undefined)) {
       ctx.addIssue({
         code: 'custom',
@@ -369,7 +413,7 @@ export const VariationTableBuilderPropsSchema = z
       .strictObject({ left: End('-inf'), right: End('+inf') })
       .default({ left: '-inf', right: '+inf' }),
     mode: z.literal('student_fill').default('student_fill'),
-    prompt: RichSchema.optional(),
+    prompt: RichPropsSchema.optional(),
     maxAttempts: z.number().int().min(1).optional(),
   })
   .superRefine((p, ctx) => {

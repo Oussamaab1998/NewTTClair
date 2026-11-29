@@ -148,11 +148,9 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.inkMuted,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   reportText: {
     ...theme.font.small,
     color: theme.color.pen,
-    writingDirection: 'rtl',
   },
 });

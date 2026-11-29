@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { CATALOG } from '../app/exercises';
 import ex2 from './fixtures/ex2.v050.json';
 import ex2Misconceptions from './fixtures/ex2Misconceptions.v050.json';
 import ex4 from './fixtures/ex4.v010.json';
@@ -10,8 +11,10 @@ import {
   appPaperParts,
   appPaperQuestions,
   appPaperRows,
+  definesFunction,
   exerciseOpening,
   partIntro,
+  pinnedMath,
   statementIssues,
 } from './paper';
 import type { Exercise, Rich } from './schema';
@@ -175,6 +178,78 @@ describe('the statement is the opening; a part opens above its first question', 
     }
     expect(partIntro(ex, 'A1')).toEqual([]);
     expect(partIntro(ex, 'no-such-question')).toEqual([]);
+  });
+
+  it('definesFunction: a name (letter, φ, \\varphi, an index), then «(x) =»', () => {
+    for (const m of [
+      'h(x) = \\frac{2x^{2} + |x|}{x}',
+      'f(x)=e^{x}',
+      '\\varphi(x) = \\ln x',
+      'φ(x) = \\ln x - x + 1',
+      'f_1(x) = x',
+      'f_{2}(x) = x',
+    ]) {
+      expect(definesFunction(m)).toBe(true);
+    }
+    for (const m of [
+      '\\text{a) } \\lim_{x \\to 2} \\frac{x^{3} - 8}{x^{2} - 4}',
+      '\\lim_{x \\to 0^{+}} h(x)',
+      'I_{n} = \\int_{0}^{1} t^{n} dt',
+      "f'(x) = 2x",
+      '\\frac{x + 1}{x - 3}',
+    ]) {
+      expect(definesFunction(m)).toBe(false);
+    }
+  });
+
+  it('pinnedMath: the function the question works on (owner, 2026-11-29)', () => {
+    const exercise = (id: string): Exercise => {
+      const e = CATALOG.find(x => x.id === id)!;
+      if (!e.result.ok) {
+        throw new Error(e.result.errors.join('\n'));
+      }
+      return e.result.loaded.exercise;
+    };
+    // An opening that lists limits (a), b), c), d)): each question's own.
+    const lc = exercise('3s-se-limites-continuite-ex1');
+    expect(pinnedMath(lc, 'lc1A1c')).toBe(
+      '\\lim_{x \\to 3} \\sqrt{\\frac{x^{2} - 9}{x - 3}}',
+    );
+    expect(pinnedMath(lc, 'lc1A1d')).toBe(
+      '\\lim_{x \\to -1} \\frac{x^{2} + 3x + 2}{|x| - 1}',
+    );
+    // An opening that defines its function wins over the question's line.
+    expect(pinnedMath(lc, 'lc1A2r')).toBe('h(x) = \\frac{2x^{2} + |x|}{x}');
+    expect(pinnedMath(lc, 'lc1B2')).toBe(
+      'f(x) = \\frac{x^{2} - 3x + 2}{\\sqrt{x} - 1}',
+    );
+    // Else the statement's function; else nothing to pin.
+    expect(pinnedMath(exercise('3s-se-nombre-derive-ex2'), 'nd2q2b')).toBe(
+      exercise('3s-se-nombre-derive-ex2').statement?.math,
+    );
+    expect(pinnedMath(lc, 'no-such-question')).toBeUndefined();
+  });
+
+  it('pinnedMath: unchanged where every opening defines its function', () => {
+    const before = (e: Exercise, id: string) =>
+      partIntro(e, id).find(r => r.math !== undefined)?.math ??
+      e.statement?.math;
+    const cases: Record<string, string[]> = {
+      '4s-m-ln-ex1': ['ln1A1a1', 'ln1A1d', 'ln1B2a', 'ln1B4b'],
+      '4s-m-exp-ex1': ['exp1A1a2', 'exp1B2a', 'exp1B3a', 'exp1B4'],
+      'bac2022c-ex4': ['A1', 'A2', 'A3a', 'A4'],
+    };
+    for (const [id, questions] of Object.entries(cases)) {
+      const e = CATALOG.find(x => x.id === id)!;
+      if (!e.result.ok) {
+        throw new Error(e.result.errors.join('\n'));
+      }
+      const ex = e.result.loaded.exercise;
+      for (const q of questions) {
+        expect([id, q, pinnedMath(ex, q)]).toEqual([id, q, before(ex, q)]);
+        expect(pinnedMath(ex, q)).toBeDefined();
+      }
+    }
   });
 
   it("exerciseOpening: the statement, else the first part's opening, else question 1", () => {

@@ -11,9 +11,25 @@
  * ends when every part is written. At the end: the whole copy, and what
  * comes next.
  */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type ScrollViewInstance,
+} from 'react-native';
 
 import type { SkillLevel } from '../../../../ai/profile/profile';
 import type { ExerciseSheet } from '../../../../hybrid/board';
@@ -29,7 +45,7 @@ import { ExerciseTab } from '../board/ExerciseTab';
 import { LineEntry } from '../LineEntry';
 import { PartView } from '../StepCard';
 import type { Exchange } from '../useHybridSession';
-import { CopyParts, SentenceSheet } from './CopyParts';
+import { CopyParts, SentenceSheet, partKey } from './CopyParts';
 import type { StepNotation } from '../../../../method/graph';
 
 export interface SoloSheetProps {
@@ -71,6 +87,35 @@ const LINE_REASONS: ReadonlySet<string> = new Set([
   'unreadable',
 ]);
 const NO_PARTS: readonly SoloPart[] = [];
+/** What just appeared is measured after its layout is in (ms). */
+const SETTLE_MS = 80;
+
+/**
+ * Where the sheet scrolls to show `[top, bottom]` (content coordinates), or
+ * null when it is in view already. Below the view, its bottom sits at the
+ * bottom of the view (the dock is under the sheet), unless it is taller than
+ * the view: its top then. Above the view, its top at the top.
+ */
+export function revealOffset(
+  top: number,
+  bottom: number,
+  view: { height: number; offset: number },
+  margin: number,
+): number | null {
+  if (view.height <= 0) {
+    return null;
+  }
+  const from = top - margin;
+  const to = bottom + margin;
+  if (from >= view.offset && to <= view.offset + view.height) {
+    return null;
+  }
+  if (from < view.offset) {
+    // Above the view: its top at the top.
+    return Math.max(0, from);
+  }
+  return Math.max(0, Math.min(from, to - view.height));
+}
 
 /** What the board says about his last line (and the copy's sentences still to choose). */
 function LastWord({
@@ -80,7 +125,9 @@ function LastWord({
   x: Exchange;
   sentencesLeft: number;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Derja or French (D114): at the right, or read left to right.
+  const side = theme.textSide(i18n.dir() === 'rtl');
   const right = x.reason === 'solo_credit' || x.reason === 'solo_note';
   // The board's own notes and explanations of a line that does not count.
   const explained =
@@ -100,15 +147,20 @@ function LastWord({
       style={[styles.word, right ? styles.wordRight : styles.wordWrong]}
       testID={`solo-word-${x.reason}`}
     >
-      <View style={styles.wordRow}>
+      <View style={[styles.wordRow, { flexDirection: side.row }]}>
         <Text style={[styles.wordMark, right && styles.wordMarkRight]}>
           {right ? theme.feedback.success.icon : theme.feedback.warning.icon}
         </Text>
-        <Text style={styles.wordText}>{text}</Text>
+        <Text style={[styles.wordText, { textAlign: side.textAlign }]}>
+          {text}
+        </Text>
       </View>
       {!right && explained.map((p, i) => <PartView key={i} part={p} />)}
       {x.reason === 'solo_credit' && sentencesLeft > 0 && (
-        <Text style={styles.wordLeft} testID="solo-word-sentences-left">
+        <Text
+          style={[styles.wordLeft, { textAlign: side.textAlign }]}
+          testID="solo-word-sentences-left"
+        >
           {sentencesLeft === 1
             ? t('hybrid.solo.sentenceLeftOne')
             : t('hybrid.solo.sentenceLeftMore')}
@@ -134,7 +186,12 @@ function DoneCard({ ended }: { ended: React.ReactNode }) {
 }
 
 export function SoloSheet(p: SoloSheetProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Its notes are derja or French (D114): at the right, or at the left.
+  const sub = [
+    styles.sub,
+    { textAlign: theme.textSide(i18n.dir() === 'rtl').textAlign },
+  ];
   const [paperOpen, setPaperOpen] = useState(false);
   const paper = useMemo(
     () => (paperOpen ? p.paper() : null),
@@ -178,6 +235,78 @@ export function SoloSheet(p: SoloSheetProps) {
   ).length;
   const openParts = parts.filter(x => x.status === 'open').length;
   const anyDone = parts.some(x => x.status === 'done');
+  const doneParts = parts.filter(x => x.status === 'done').length;
+  // The parts closed when the sheet opened: no flourish for them.
+  const [doneAtOpen] = useState(
+    () => new Set(parts.filter(x => x.status === 'done').map(x => partKey(x))),
+  );
+  const closedHere = useMemo(
+    () =>
+      new Set(
+        parts
+          .filter(x => x.status === 'done' && !doneAtOpen.has(partKey(x)))
+          .map(x => partKey(x)),
+      ),
+    [parts, doneAtOpen],
+  );
+
+  // What he just did comes into view (UX test 2026-11-24, B6): the word on
+  // his line under the copy, else the next part to write once one is done.
+  // Both are below the view when they appear (the dock is under the sheet).
+  const scroll = useRef<ScrollViewInstance>(null);
+  const view = useRef({ height: 0, offset: 0 });
+  const dragging = useRef(false);
+  const copyY = useRef(0);
+  const partTops = useRef(new Map<string, number>());
+  const wordAt = useRef<{ top: number; bottom: number } | null>(null);
+  const seen = useRef({ last: last?.id, done: doneParts });
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (timer.current) {
+        clearTimeout(timer.current);
+      }
+    },
+    [],
+  );
+  const bring = useCallback((top: number, bottom: number) => {
+    if (dragging.current) {
+      return;
+    }
+    const y = revealOffset(top, bottom, view.current, theme.space.md);
+    if (y !== null) {
+      scroll.current?.scrollTo({ y, animated: true });
+    }
+  }, []);
+  const lastId = last?.id;
+  const lastIsLine = last !== undefined && LINE_REASONS.has(last.reason);
+  useEffect(() => {
+    const s = seen.current;
+    const newLine = lastId !== s.last && lastIsLine;
+    const partDone = doneParts > s.done;
+    s.last = lastId;
+    s.done = doneParts;
+    if (!newLine && !partDone) {
+      return;
+    }
+    const next = parts.find(x => x.status === 'open');
+    if (timer.current) {
+      clearTimeout(timer.current);
+    }
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      const word = wordAt.current;
+      const nextTop =
+        next !== undefined ? partTops.current.get(partKey(next)) : undefined;
+      if (newLine && word) {
+        bring(word.top, word.bottom);
+      } else if (partDone && nextTop !== undefined) {
+        // The next part's head, near the top of the view.
+        const top = copyY.current + nextTop;
+        bring(top, top + view.current.height / 3);
+      }
+    }, SETTLE_MS);
+  }, [lastId, lastIsLine, doneParts, parts, bring]);
   const entry = (
     <LineEntry
       active
@@ -196,9 +325,23 @@ export function SoloSheet(p: SoloSheetProps) {
   );
   return (
     <ScrollView
+      ref={scroll}
       style={styles.root}
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
+      onLayout={e => {
+        view.current.height = e.nativeEvent.layout.height;
+      }}
+      onScroll={(e: NativeSyntheticEvent<NativeScrollEvent>) => {
+        view.current.offset = e.nativeEvent.contentOffset.y;
+      }}
+      onScrollBeginDrag={() => {
+        dragging.current = true;
+      }}
+      onScrollEndDrag={() => {
+        dragging.current = false;
+      }}
+      scrollEventThrottle={100}
       testID="solo-sheet"
     >
       <Pressable
@@ -220,27 +363,35 @@ export function SoloSheet(p: SoloSheetProps) {
             ? t('hybrid.solo.doneTitle')
             : t('hybrid.solo.title')}
         </Text>
-        {!done && <Text style={styles.sub}>{t('hybrid.solo.sub')}</Text>}
+        {!done && <Text style={sub}>{t('hybrid.solo.sub')}</Text>}
       </View>
       {parts.length > 0 ? (
-        <CopyParts
-          parts={parts}
-          waiting={p.waiting}
-          calc={entry}
-          onChoose={id => {
-            setTried(null);
-            setChooser(id);
+        <View
+          onLayout={(e: LayoutChangeEvent) => {
+            copyY.current = e.nativeEvent.layout.y;
           }}
-        />
+        >
+          <CopyParts
+            parts={parts}
+            waiting={p.waiting}
+            calc={entry}
+            onChoose={id => {
+              setTried(null);
+              setChooser(id);
+            }}
+            onPartLayout={(key, y) => partTops.current.set(key, y)}
+            closedHere={closedHere}
+          />
+        </View>
       ) : (
         <View style={styles.page}>{entry}</View>
       )}
       {!done && openParts > 1 && !anyDone && (
-        <Text style={styles.sub}>{t('hybrid.solo.anyOrder')}</Text>
+        <Text style={sub}>{t('hybrid.solo.anyOrder')}</Text>
       )}
       {p.readback && (
         <View style={styles.readback} testID="solo-readback">
-          <Text style={styles.sub}>{t('method.readback.ask')}</Text>
+          <Text style={sub}>{t('method.readback.ask')}</Text>
           {(['grouped', 'literal'] as const).map(c => (
             <Pressable
               key={c}
@@ -249,7 +400,7 @@ export function SoloSheet(p: SoloSheetProps) {
               testID={`solo-readback-${c}`}
               onPress={() => p.onReadback(c)}
             >
-              <Text style={[styles.sub, styles.fr]}>
+              <Text style={[sub, styles.fr]}>
                 {t(`method.readback.${c}`)}
               </Text>
               <MathBlock
@@ -263,7 +414,15 @@ export function SoloSheet(p: SoloSheetProps) {
         </View>
       )}
       {last && !p.readback && LINE_REASONS.has(last.reason) && (
-        <LastWord x={last} sentencesLeft={sentencesLeft} />
+        <View
+          key={last.id}
+          onLayout={(e: LayoutChangeEvent) => {
+            const { y, height } = e.nativeEvent.layout;
+            wordAt.current = { top: y, bottom: y + height };
+          }}
+        >
+          <LastWord x={last} sentencesLeft={sentencesLeft} />
+        </View>
       )}
       {done ? (
         <DoneCard ended={p.ended} />
@@ -334,7 +493,7 @@ const styles = StyleSheet.create({
     color: theme.color.ink,
     ...frEnd,
   },
-  sub: { ...theme.font.small, color: theme.color.textSecondary, ...rtl },
+  sub: { ...theme.font.small, color: theme.color.textSecondary },
   page: {
     backgroundColor: theme.color.card,
     borderColor: theme.color.inkEdge,
@@ -364,7 +523,6 @@ const styles = StyleSheet.create({
     borderColor: theme.color.draft.border,
   },
   wordRow: {
-    flexDirection: theme.reading.row,
     alignItems: 'center',
     gap: theme.space.sm,
   },
@@ -374,12 +532,7 @@ const styles = StyleSheet.create({
     color: theme.color.draft.text,
   },
   wordMarkRight: { color: theme.color.correct.ink },
-  wordText: {
-    ...theme.font.body,
-    color: theme.color.textPrimary,
-    flex: 1,
-    ...rtl,
-  },
+  wordText: { ...theme.font.body, color: theme.color.textPrimary, flex: 1 },
   stuck: {
     minHeight: theme.size.touch,
     justifyContent: 'center',
@@ -392,7 +545,7 @@ const styles = StyleSheet.create({
   },
   stuckText: { ...theme.font.body, color: theme.color.textPrimary, ...frEnd },
   off: { opacity: theme.opacity.disabled },
-  wordLeft: { ...theme.font.body, color: theme.color.textPrimary, ...rtl },
+  wordLeft: { ...theme.font.body, color: theme.color.textPrimary },
   done: {
     backgroundColor: theme.color.correct.bg,
     borderRadius: theme.radius.card,

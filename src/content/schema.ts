@@ -15,17 +15,27 @@ import { EventSpecSchema } from '../engine/probability';
 import { PROCEDURE_IDS } from '../engine/procedures';
 import { parseExpression } from '../engine/expression';
 import { ArRunsSchema, findRunIssues } from '../lesson/rich/runs';
+import { ProofSpecSchema } from '../proof/schema';
 
 const Id = z.string().regex(/^[A-Za-z0-9_.-]+$/);
 const ARABIC = /[؀-ۿ]/;
 
-export const RichSchema = z
-  .strictObject({
-    ar: ArRunsSchema.optional(),
-    fr: z.string().min(1).optional(),
-    math: z.string().min(1).optional(),
-  })
-  .superRefine((rich, ctx) => {
+const richShape = {
+  ar: ArRunsSchema.optional(),
+  fr: z.string().min(1).optional(),
+  math: z.string().min(1).optional(),
+};
+
+/** The checks of every sentence, with or without its French twin. */
+function checkRich(
+  rich: {
+    ar?: z.infer<typeof ArRunsSchema> | undefined;
+    fr?: string | undefined;
+    math?: string | undefined;
+    simple?: string | undefined;
+  },
+  ctx: z.RefinementCtx,
+): void {
     if (
       rich.ar === undefined &&
       rich.fr === undefined &&
@@ -48,7 +58,43 @@ export const RichSchema = z
         message: 'arabic_in_math',
       });
     }
-  });
+    if (rich.simple !== undefined && rich.ar === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['simple'],
+        message: 'simple_without_ar',
+      });
+    }
+    if (rich.simple !== undefined && ARABIC.test(rich.simple)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['simple'],
+        message: 'arabic_in_simple',
+      });
+    }
+  }
+
+/**
+ * A sentence of the content: derja (`ar`), the exam's French (`fr`), a
+ * formula (`math`), and the derja's simple-French twin (`simple`).
+ */
+export const RichSchema = z
+  .strictObject({
+    ...richShape,
+    /**
+     * The derja sentence (`ar`) in simple French (D114): shown instead of it
+     * when he chose « Français simple » (src/i18n/explain.ts). The `math`
+     * stays as it is, on its own line. Never the exam's French (`fr`).
+     */
+    simple: z.string().min(1).optional(),
+  })
+  .superRefine(checkRich);
+/**
+ * A sentence of a component's props or of an AI answer: no French twin
+ * (D114). The AI never writes one, and its tool schemas and cached prompts
+ * keep their bytes.
+ */
+export const RichPropsSchema = z.strictObject(richShape).superRefine(checkRich);
 export type Rich = z.infer<typeof RichSchema>;
 
 /**
@@ -687,6 +733,39 @@ export const ExtraFrameSchema = z.strictObject({
 });
 export type ExtraFrame = z.infer<typeof ExtraFrameSchema>;
 
+/**
+ * A « Montrer que » answer built as a proof chain (C1, D115): steps with
+ * their reasons, shown after a plan card, a pick or an extra. Its line steps
+ * name plan cards of the block, written in their own lines frames first;
+ * the chain shows them done and he builds the reasoning around them.
+ */
+export const ProofFrameSchema = z.strictObject({
+  id: Id,
+  /** A plan card id, `plan`, `read`, or the id of a pick or an extra. */
+  after: Id,
+  short: RichSchema,
+  header: MethodHeaderSchema,
+  prompt: RichSchema,
+  hints: z.array(RichSchema).max(3).default([]),
+  spec: ProofSpecSchema,
+});
+export type ProofFrame = z.infer<typeof ProofFrameSchema>;
+
+/**
+ * A picture shown right under a known mistake's message on this method's
+ * steps (docs/VISUALS_AUDIT.md F1): the mistake the student just made, seen.
+ * `on` is the mistake's id: the exercise's own, or a `mut.` one of the board
+ * libraries, written with or without its `mut.` prefix. Shown with the
+ * message, so once per step and mistake; he goes on by acting on his step.
+ */
+export const MistakePictureSchema = z.strictObject({
+  on: Id,
+  /** What to do with it (one short sentence). */
+  prompt: RichSchema.optional(),
+  component: ComponentSpecSchema,
+});
+export type MistakePicture = z.infer<typeof MistakePictureSchema>;
+
 export const MethodStepSchema = z.strictObject({
   ...stepBase,
   kind: z.literal('method'),
@@ -725,6 +804,10 @@ export const MethodStepSchema = z.strictObject({
   picks: z.array(CardsFrameSchema).default([]),
   /** Script frames on the route (an after-answer picture, a short walk). */
   extras: z.array(ExtraFrameSchema).default([]),
+  /** Proof chains on the route (C1, D115). */
+  proofs: z.array(ProofFrameSchema).default([]),
+  /** Pictures under a known mistake's message (F1); copied to the method's frames. */
+  mistakePictures: z.array(MistakePictureSchema).max(12).default([]),
   recipe: RecipeSchema.optional(),
   methodCard: MethodCardSchema.optional(),
   /** Two similar questions without help: same structure, then a twist. */
@@ -777,6 +860,11 @@ const MethodFrameSchema = z.discriminatedUnion('type', [
     type: z.literal('repair'),
     stages: z.array(RepairStageSchema).min(1).max(6),
   }),
+  /** A proof chain (C1, D115): src/proof. */
+  z.strictObject({
+    type: z.literal('proof'),
+    spec: ProofSpecSchema,
+  }),
 ]);
 export type MethodFrame = z.infer<typeof MethodFrameSchema>;
 
@@ -793,6 +881,8 @@ export const MethodFrameStepSchema = z.strictObject({
   graph: MethodGraphSchema.optional(),
   /** The block's id: frames of one method block share it. */
   methodId: Id.optional(),
+  /** The block's pictures under a known mistake's message (F1). */
+  mistakePictures: z.array(MistakePictureSchema).optional(),
   /** Cross-question inputs of the block's graph. */
   inputs: z.record(Id, MethodInputSchema).optional(),
   /** What the statement gives: the last check of the result. */

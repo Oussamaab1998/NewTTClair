@@ -49,7 +49,13 @@ import {
   type LineEvaluation,
   type LineOutcome,
 } from '../../method/frame';
-import { isLineNode } from '../../method/graph';
+import { isLineNode, type Graph } from '../../method/graph';
+import { stepsOf, type ProofSpec } from '../../proof/schema';
+import {
+  EMPTY_PROOF,
+  applyProofAct,
+  proofComplete,
+} from '../../proof/state';
 import { evalChain, isLiteralValue, lineLatex } from '../../method/lineChain';
 import { recap } from '../../method/narration';
 import {
@@ -60,6 +66,7 @@ import {
   replyForRecipe,
   replyForRepairStage,
   reviewSimilar,
+  withMistakePicture,
   type ReplyPart,
 } from '../../method/replies';
 import {
@@ -84,6 +91,7 @@ import {
   type ConductorState,
   type FrameProgress,
   type FrameView,
+  type ProofRecord,
   type Reason,
   type SoloPart,
   type SoloProgress,
@@ -216,12 +224,62 @@ export function view(ctx: QuestionCtx, s: ConductorState): FrameView | null {
     header: 'header' in step ? (step.header as FrameView['header']) : null,
     hintsLeft: hintsLeft(step, s.progress),
     ladder: ladderOf(ctx, step) ? s.progress.ladder ?? 0 : null,
+    ...proofViewOf(ctx, s, step),
+  };
+}
+
+/**
+ * A proof frame's record, its line steps filled from his credited lines: a
+ * line step is done when its plan card's main node is credited (he wrote it
+ * in that card's lines frame before the proof).
+ */
+function proofRecordOf(
+  s: ConductorState,
+  frameId: string,
+  spec: ProofSpec,
+  graph: Graph,
+): ProofRecord {
+  const rec = s.proofs?.[frameId] ?? { state: EMPTY_PROOF, last: null };
+  const credited = new Set(s.session.credited.main ?? []);
+  const claims = { ...rec.state.claims };
+  for (const st of stepsOf(spec)) {
+    const claim = st.claim;
+    if (claim.kind !== 'line') {
+      continue;
+    }
+    const node = graph.nodes.find(n => n.planCard === claim.card && n.main);
+    if (node && credited.has(node.id)) {
+      claims[st.id] = { ok: true, value: s.nodeLines[node.id] ?? '' };
+    }
+  }
+  return { ...rec, state: { ...rec.state, claims } };
+}
+
+function proofViewOf(
+  ctx: QuestionCtx,
+  s: ConductorState,
+  step: MethodFrameStep,
+): Pick<FrameView, 'proof'> {
+  if (step.frame.type !== 'proof') {
+    return {};
+  }
+  const answer = answerOf(ctx, step);
+  if (answer?.kind !== 'method' || answer.frame !== 'proof') {
+    return {};
+  }
+  return {
+    proof: {
+      spec: step.frame.spec,
+      record: proofRecordOf(s, step.id, step.frame.spec, answer.graph),
+    },
   };
 }
 
 /** The help ladder of a step (src/content/help), or null: the old hints. */
 const ladderOf = (ctx: QuestionCtx, step: MethodFrameStep) =>
-  step.frame.type === 'lines' || step.frame.type === 'cards'
+  step.frame.type === 'lines' ||
+  step.frame.type === 'cards' ||
+  step.frame.type === 'proof'
     ? ladderFor(ctx.exerciseId, ctx.questionId, step.id)
     : null;
 
@@ -557,8 +615,38 @@ export function act(
       }
       return {
         state: s,
-        out: out(p.attempts === 1 ? 'pick_wrong' : 'pick_again', reply.parts),
+        out: out(
+          p.attempts === 1 ? 'pick_wrong' : 'pick_again',
+          withMistakePicture(step, reply.verdict.explained, reply.parts),
+        ),
       };
+    }
+    case 'proof': {
+      if (a.kind !== 'proof') {
+        break;
+      }
+      const answer = answerOf(ctx, step);
+      if (answer?.kind !== 'method' || answer.frame !== 'proof') {
+        break;
+      }
+      const before = proofRecordOf(s, step.id, f.spec, answer.graph);
+      const r = applyProofAct(f.spec, before.state, a.act, true);
+      s.proofs = { ...(s.proofs ?? {}), [step.id]: { state: r.state, last: r.outcome } };
+      switch (r.outcome.result) {
+        case 'ok':
+          if (proofComplete(f.spec, r.state)) {
+            advance(s);
+            return { state: s, out: out('proof_done', [], true) };
+          }
+          return { state: s, out: out('proof_ok', []) };
+        case 'wrong':
+          p.attempts += 1;
+          return { state: s, out: out('proof_wrong', []) };
+        case 'not_enough':
+          return { state: s, out: out('proof_not_enough', []) };
+        default:
+          return { state: s, out: out('not_now', []) };
+      }
     }
     case 'repair': {
       const answer = answerOf(ctx, step);
@@ -617,6 +705,9 @@ export function act(
       const reply = replyForRecipe(f, a.ids);
       if (!reply) {
         break;
+      }
+      if (reply.wrong) {
+        return { state: s, out: out('recipe_wrong', reply.parts) };
       }
       advance(s);
       return { state: s, out: out('recipe', reply.parts, true) };
@@ -1036,11 +1127,12 @@ function onLine(
         : 'slip_third';
   }
   // A prepared reply never ends with nothing new: when it explains nothing,
-  // the next hint goes with it.
+  // the next hint goes with it. A mistake explained now brings its picture.
   const explains = reply.parts.some(x => x.kind === 'feedback');
+  const parts = withMistakePicture(step, v.explained, reply.parts);
   return tierOf(reason) !== 'instant' && !explains
-    ? withHint(out(reason, reply.parts), nextHint(step, p, ctx))
-    : out(reason, reply.parts);
+    ? withHint(out(reason, parts), nextHint(step, p, ctx))
+    : out(reason, parts);
 }
 
 // ---------------------------------------------------------------------------

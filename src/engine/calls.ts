@@ -3,6 +3,7 @@
  * Content never carries answers: it names a function and JSON args, and the
  * engine computes the value. Every result is an exact fraction.
  */
+import { constantPoint } from './constantPoint';
 import { z } from 'zod';
 
 import { FN_IDS, evalFn, isFnId, limitProbe, toRational } from './analysis';
@@ -309,9 +310,18 @@ export const ENGINE_CALLS = {
             message: 'expr: needs an expression in x',
           }),
       ]),
-      x: z.number(),
+      // A number, or a constant with π (`"pi/6"`: a trigonometry exercise).
+      x: z.union([
+        z.number(),
+        z.string().refine(v => constantPoint(v) !== null, {
+          message: 'x must be a number or a constant like "pi/6"',
+        }),
+      ]),
     }),
-    run: a => exactOrThrow(evalFn(a.fn, a.x), 1e-12, `${a.fn}(${a.x})`),
+    run: a => {
+      const x = typeof a.x === 'number' ? a.x : constantPoint(a.x)!.value;
+      return exactOrThrow(evalFn(a.fn, x), 1e-12, `${a.fn}(${a.x})`);
+    },
   }),
   /** Limit at ±infinity by probing, only when it converges to a small fraction. */
   limitAt: def({

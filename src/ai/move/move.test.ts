@@ -261,6 +261,28 @@ describe('move mode: checks', () => {
     });
   });
 
+  it('quotes no line on a similar question: its lines are not session lines', () => {
+    const e = {
+      ...env(lightReq(), allowedMoves('similar_other', 'light')),
+      noLines: true,
+    };
+    expect(allowedMoves('similar_other', 'light')).not.toContain('readback');
+    expect(checkMove(GOOD.input, e)).toMatchObject({ ok: false });
+    const said = checkMove(
+      move({
+        move: 'repair',
+        message: [
+          {
+            type: 'ar',
+            text: 'السطر متاعك يعدّ حاجة أخرى. شنوّة يعدّ بالضبط؟',
+          },
+        ],
+      }).input,
+      e,
+    );
+    expect(said).toMatchObject({ ok: true, kind: 'repair' });
+  });
+
   it('refuses a leak, a line id, a non-Tunisian word and a move not allowed', () => {
     const e = env(lightReq());
     expect(checkMove(LEAK.input, e)).toMatchObject({ ok: false });

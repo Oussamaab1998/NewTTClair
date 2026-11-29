@@ -1,12 +1,11 @@
 import React, { useImperativeHandle, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { fnEntry } from '../../engine/analysis';
 import { MathBlock } from '../../lesson/math/MathBlock';
 import type { ViewProps } from '../host';
 import { Panel } from '../probability/ui';
 import { PlotCanvas, type Curve } from './PlotCanvas';
-import { autoRange, type Interval } from './plot';
+import { autoRange, fnTitle, type Interval } from './plot';
 import type { FunctionPlotProps } from './schemas';
 import { theme } from '../../theme';
 
@@ -19,7 +18,7 @@ export function useInterval(i: readonly number[]): Interval {
 /** The base plot every analysis component composes: curve, markers, shading. */
 export function FunctionPlot(p: ViewProps<FunctionPlotProps>) {
   const { t } = useTranslation();
-  const { fn, markers, shade, colorBySign } = p.props;
+  const { fn, name, markers, shade, colorBySign } = p.props;
   const domain = useInterval(p.props.domain);
   const given = p.props.range;
   const range = useMemo<Interval>(
@@ -45,7 +44,7 @@ export function FunctionPlot(p: ViewProps<FunctionPlotProps>) {
 
   return (
     <Panel testID={`plot-${p.instanceId}`}>
-      <MathBlock latex={fnEntry(fn).latex} fontSize={theme.font.size.body} />
+      <MathBlock latex={fnTitle(fn, name)} fontSize={theme.font.size.body} />
       <PlotCanvas
         domain={domain}
         range={range}

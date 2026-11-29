@@ -186,6 +186,5 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.medium,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
 });

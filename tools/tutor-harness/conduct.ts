@@ -103,6 +103,8 @@ export function partText(p: ReplyPart): string {
       return `- [${p.tone}] ${richText(p.rich)}`;
     case 'message':
       return `- [${p.tone}] (${p.message})`;
+    case 'picture':
+      return `- [picture] ${p.component.component}`;
   }
 }
 

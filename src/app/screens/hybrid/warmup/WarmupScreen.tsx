@@ -65,7 +65,12 @@ function TopicChip({ topic }: { topic: string }) {
 }
 
 export function WarmupScreen(p: WarmupScreenProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Its body in derja starts at the right; in French (D114) it reads left to
+  // right, its bullets and chips at the left.
+  const side = theme.textSide(i18n.dir() === 'rtl');
+  const align = { textAlign: side.textAlign };
+  const row = { flexDirection: side.row };
   const [started, setStarted] = useState(() => (p.acts?.length ?? 0) > 0);
   const [state, setState] = useState<WarmupState>(() => {
     let s = startWarmup(p.warmup);
@@ -145,28 +150,30 @@ export function WarmupScreen(p: WarmupScreenProps) {
             contentContainerStyle={styles.bodyContent}
             testID="warmup-intro"
           >
-            <View style={styles.badge}>
+            <View style={[styles.badge, { alignSelf: side.startAlign }]}>
               <TargetIcon
                 size={theme.size.warmupBadge / 2}
                 color={theme.color.pen}
               />
             </View>
-            <Text style={styles.title} accessibilityRole="header">
+            <Text style={[styles.title, align]} accessibilityRole="header">
               {t('warmup.introTitle')}
             </Text>
-            <Text style={styles.lead}>{t('warmup.introLead')}</Text>
+            <Text style={[styles.lead, align]}>{t('warmup.introLead')}</Text>
             <View style={styles.points}>
               {INTRO_LINES.map(k => (
-                <View key={k} style={styles.point}>
+                <View key={k} style={[styles.point, row]} testID="warmup-point">
                   <View style={styles.bullet} />
-                  <Text style={styles.pointText}>{t(k)}</Text>
+                  <Text style={[styles.pointText, align]}>{t(k)}</Text>
                 </View>
               ))}
             </View>
             {p.warmup.intro && <RichView rich={p.warmup.intro} />}
             <View style={styles.checks} testID="warmup-checks">
-              <Text style={styles.checksLabel}>{t('warmup.checks')}</Text>
-              <View style={styles.chips}>
+              <Text style={[styles.checksLabel, align]}>
+                {t('warmup.checks')}
+              </Text>
+              <View style={[styles.chips, row]}>
                 {warmupTopics(p.warmup).map(topic => (
                   <TopicChip key={topic} topic={topic} />
                 ))}
@@ -202,8 +209,8 @@ export function WarmupScreen(p: WarmupScreenProps) {
             style={styles.body}
             contentContainerStyle={styles.bodyContent}
           >
-            <Text style={styles.title} accessibilityRole="header">
-              {t('warmup.doneTitle')}
+            <Text style={[styles.title, align]} accessibilityRole="header">
+              {t(hadGaps(state) ? 'warmup.doneTitleGaps' : 'warmup.doneTitle')}
             </Text>
             <View testID="warmup-done-text">
               <RichView
@@ -231,15 +238,17 @@ export function WarmupScreen(p: WarmupScreenProps) {
           contentContainerStyle={styles.bodyContent}
           keyboardShouldPersistTaps="handled"
         >
-          <View style={styles.tag} testID={`warmup-topic-${q.id}`}>
-            <Text style={styles.tagLabel}>{t('warmup.checksThis')}</Text>
+          <View style={[styles.tag, row]} testID={`warmup-topic-${q.id}`}>
+            <Text style={[styles.tagLabel, align]}>
+              {t('warmup.checksThis')}
+            </Text>
             <TopicChip topic={q.topic} />
           </View>
           <View style={styles.prompt} testID={`warmup-q-${q.id}`}>
             <RichView rich={q.prompt} />
           </View>
           {unreadable && (
-            <Text style={styles.note} testID="warmup-unreadable">
+            <Text style={[styles.note, align]} testID="warmup-unreadable">
               {t('warmup.unreadable')}
             </Text>
           )}
@@ -292,7 +301,6 @@ export function WarmupScreen(p: WarmupScreenProps) {
   );
 }
 
-const rtl = { textAlign: 'right', writingDirection: 'rtl' } as const;
 // French lines (LTR) at the reading start of the right-to-left frame.
 const frEnd = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
@@ -373,17 +381,15 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
-    alignSelf: theme.reading.startAlign,
   },
   title: {
     ...theme.font.header,
     color: theme.color.ink,
     ...frEnd,
   },
-  lead: { ...theme.font.body, color: theme.color.ink, ...rtl },
+  lead: { ...theme.font.body, color: theme.color.ink },
   points: { gap: theme.space.sm },
   point: {
-    flexDirection: theme.reading.row,
     alignItems: 'center',
     gap: theme.space.md,
   },
@@ -393,7 +399,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.size.warmupBullet,
     backgroundColor: theme.color.penFill,
   },
-  pointText: { ...theme.font.body, color: theme.color.ink, flex: 1, ...rtl },
+  pointText: { ...theme.font.body, color: theme.color.ink, flex: 1 },
   checks: {
     backgroundColor: theme.color.card,
     borderColor: theme.color.border,
@@ -404,7 +410,6 @@ const styles = StyleSheet.create({
   },
   checksLabel: { ...theme.font.small, color: theme.color.inkMuted, ...frEnd },
   chips: {
-    flexDirection: theme.reading.row,
     flexWrap: 'wrap',
     gap: theme.space.xs,
   },
@@ -422,14 +427,13 @@ const styles = StyleSheet.create({
     writingDirection: 'ltr',
   },
   tag: {
-    flexDirection: theme.reading.row,
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: theme.space.xs,
   },
   tagLabel: { ...theme.font.small, color: theme.color.inkMuted, ...frEnd },
   prompt: { gap: theme.space.xs },
-  note: { ...theme.font.small, color: theme.color.textSecondary, ...rtl },
+  note: { ...theme.font.small, color: theme.color.textSecondary },
   actions: {
     flexDirection: theme.reading.row,
     alignItems: 'center',

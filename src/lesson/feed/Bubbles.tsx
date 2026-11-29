@@ -83,7 +83,7 @@ export const StudentBubble = memo(function StudentBubbleImpl({
               <MathBlock latex={content.math} fontSize={theme.font.size.body} />
             </View>
           )}
-          <Text style={styles.rtl}>{t(`lesson.askMode.${content.mode}`)}</Text>
+          <Text style={styles.app}>{t(`lesson.askMode.${content.mode}`)}</Text>
         </>
       );
       break;
@@ -131,7 +131,7 @@ export const ToneBlock = memo(function ToneBlockImpl({
         {label}
       </View>
       {message && (
-        <Text style={[styles.rtl, { color: c.text }]}>
+        <Text style={[styles.app, { color: c.text }]}>
           {t(`lesson.${message}`)}
         </Text>
       )}
@@ -181,7 +181,7 @@ export function LevelLabel({
       <Text style={[styles.ltrCount, muted && styles.muted]}>
         {levelText(level, total)}
       </Text>
-      <Text style={[styles.rtl, muted && styles.muted]}>{text}</Text>
+      <Text style={[styles.app, muted && styles.muted]}>{text}</Text>
     </View>
   );
 }
@@ -219,7 +219,7 @@ export function DeepDiveStart({ inSheet = false }: { inSheet?: boolean }) {
       style={[styles.diveStart, inSheet && styles.diveStartOnEdge]}
       testID="deep-dive-start"
     >
-      <Text style={[styles.rtl, styles.diveTitle]}>
+      <Text style={[styles.app, styles.diveTitle]}>
         {t('lesson.deepDiveTitle')}
       </Text>
     </View>
@@ -240,7 +240,7 @@ export function VariantStart({
       style={[styles.diveStart, inSheet && styles.diveStartOnEdge]}
       testID={`variant-start-${kind}`}
     >
-      <Text style={[styles.rtl, styles.diveTitle]}>
+      <Text style={[styles.app, styles.diveTitle]}>
         {t(`lesson.variantStart.${kind}`)}
       </Text>
     </View>
@@ -262,7 +262,7 @@ export function Writeup({ lines }: { lines: string[] }) {
   const { t } = useTranslation();
   return (
     <View style={styles.paper} testID="writeup">
-      <Text style={[styles.rtl, styles.paperTitle]}>
+      <Text style={[styles.app, styles.paperTitle]}>
         {t('lesson.writeupTitle')}
       </Text>
       {lines.map((line, i) => (
@@ -279,6 +279,13 @@ const styles = StyleSheet.create({
   fr: { writingDirection: 'ltr' },
   rtl: {
     writingDirection: 'rtl',
+    textAlign: 'right',
+    ...theme.font.body,
+    color: theme.color.ink,
+  },
+  // App text (derja or French, D114): no forced direction, each reads from
+  // its first letter.
+  app: {
     textAlign: 'right',
     ...theme.font.body,
     color: theme.color.ink,
@@ -351,7 +358,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.inkMuted,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   // The detour's start item is the tab on its sheet's top edge.
   diveStart: {
@@ -384,7 +390,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
   paper: {
     backgroundColor: theme.color.card,

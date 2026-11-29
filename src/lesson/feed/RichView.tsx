@@ -8,11 +8,12 @@ import {
 } from 'react-native';
 
 import type { Rich } from '../../content/schema';
+import { useExplainLanguage } from '../../i18n/explain';
 import { RichText } from '../blocks/RichText';
 import { MathBlock } from '../math/MathBlock';
 import { ScrollingMath } from '../math/ScrollingMath';
 import { spokenMath } from '../math/spoken';
-import { toPlainText, type ArRuns } from '../rich/runs';
+import { textArrows, toPlainText, type ArRuns } from '../rich/runs';
 import { theme } from '../../theme';
 
 /** Where a long-pressed text sits on the screen (window coordinates). */
@@ -40,6 +41,8 @@ export interface AskPress {
   text: string;
   /** An Arabic paragraph's runs (its French words stay isolated). */
   runs?: ArRuns;
+  /** The paragraph's simple-French twin (D114): «En français» in the selection. */
+  french?: string;
   /** Where the finger is (window); null: a screen reader's action, the whole text. */
   point: { x: number; y: number } | null;
   font: AskFont;
@@ -76,6 +79,7 @@ export function Askable({
   kind,
   text,
   runs,
+  french,
   font,
   target,
   children,
@@ -84,6 +88,7 @@ export function Askable({
   kind: AskPress['kind'];
   text: string;
   runs?: ArRuns;
+  french?: string;
   font: AskFont;
   target: AskTarget;
   children: React.ReactNode;
@@ -106,6 +111,7 @@ export function Askable({
       kind,
       text,
       ...(runs !== undefined && { runs }),
+      ...(french !== undefined && { french }),
       point,
       font,
       measure: done => {
@@ -198,17 +204,24 @@ export function RichView({
   const Formula = mathScroll ? ScrollingMath : MathBlock;
   // Inside the lesson board only: a long press on any of its text selects it to ask.
   const ask = useContext(AskTargetContext);
+  // « Français simple » (D114): the sentence's French twin replaces its derja.
+  const simple =
+    useExplainLanguage() === 'fr' && rich.simple !== undefined
+      ? rich.simple
+      : null;
   const askable = (
     kind: AskPress['kind'],
     text: string,
     node: React.ReactElement,
     runs?: ArRuns,
+    french?: string,
   ): React.ReactElement =>
     ask ? (
       <Askable
         kind={kind}
         text={text}
         {...(runs !== undefined && { runs })}
+        {...(french !== undefined && { french })}
         font={{
           fontSize:
             kind === 'fr' ? fontSize - theme.font.secondaryRunDelta : fontSize,
@@ -225,7 +238,29 @@ export function RichView({
     );
   return (
     <View testID={testID}>
-      {rich.ar &&
+      {simple !== null &&
+        askable(
+          'fr',
+          simple,
+          <Text
+            style={[
+              styles.simple,
+              {
+                color,
+                fontSize,
+                fontFamily,
+                lineHeight: fontSize * theme.font.readingLineRatio,
+              },
+            ]}
+            accessibilityLanguage="fr"
+            {...(numberOfLines !== undefined && { numberOfLines })}
+            testID={testID !== undefined ? `${testID}-simple` : 'rich-simple'}
+          >
+            {textArrows(simple)}
+          </Text>,
+        )}
+      {simple === null &&
+        rich.ar &&
         askable(
           'ar',
           toPlainText(rich.ar),
@@ -240,6 +275,7 @@ export function RichView({
             }}
           />,
           rich.ar,
+          rich.simple,
         )}
       {rich.fr !== undefined &&
         askable(
@@ -254,7 +290,7 @@ export function RichView({
             ]}
             accessibilityLanguage="fr"
           >
-            {rich.fr}
+            {textArrows(rich.fr)}
           </Text>,
         )}
       {rich.math !== undefined &&
@@ -304,6 +340,8 @@ export function richToPlain(rich: Rich): string {
 }
 
 const styles = StyleSheet.create({
+  // The derja sentence's French twin: the body size, read left to right.
+  simple: { writingDirection: 'ltr', textAlign: 'left' },
   fr: {
     fontFamily: theme.font.family.ui.regular,
     writingDirection: 'ltr',

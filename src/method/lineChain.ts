@@ -141,7 +141,8 @@ function parseSide(
   }
   const p = parseExpression(text, {
     variables: [],
-    constants: reals ? ['e'] : [],
+    // e and π read as reals on an analysis value line (f(π/6) = 2 cos 0).
+    constants: reals ? ['e', 'pi'] : [],
   });
   if (!p.ok) {
     return unreadable(

@@ -8,7 +8,7 @@
  * tap opens «الطريق» where the whole step is.
  */
 import React, { memo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { BoardStep } from '../../../hybrid/board';
@@ -18,6 +18,7 @@ import { RichView } from '../../../lesson/feed/RichView';
 import { MathBlock } from '../../../lesson/math/MathBlock';
 import { lineLatex } from '../../../method/lineChain';
 import { theme } from '../../../theme';
+import { Glyphs, Sweep, popStyle, useCloseFlourish } from './closeFlourish';
 
 const CHECK = '✓';
 const FOLDED = '◂';
@@ -32,6 +33,7 @@ export const CollapsedStep = memo(function CollapsedStepImpl({
   exchanges = NONE,
   open = false,
   onToggle,
+  celebrate = false,
 }: {
   step: BoardStep;
   /** The earlier question's label, for a step he reused from it. */
@@ -42,13 +44,17 @@ export const CollapsedStep = memo(function CollapsedStepImpl({
   exchanges?: readonly Exchange[];
   open?: boolean;
   onToggle?: (key: string) => void;
+  /** He just closed it here with his own right answer: the flourish plays once (closeFlourish.tsx). */
+  celebrate?: boolean;
 }) {
   const { t } = useTranslation();
+  const flourish = useCloseFlourish(celebrate);
   const last = step.work.lines[step.work.lines.length - 1];
   const foldable = exchanges.length > 0 && onToggle !== undefined;
   const shown = foldable && open;
   return (
     <View style={[styles.box, shown && styles.boxOpen]}>
+      {flourish && <Sweep t={flourish} />}
       <Pressable
         style={styles.row}
         accessibilityRole="button"
@@ -63,9 +69,13 @@ export const CollapsedStep = memo(function CollapsedStepImpl({
         testID={`collapsed-${step.key}`}
         onPress={foldable ? () => onToggle(step.key) : onPress}
       >
-        <View style={styles.mark}>
+        <Animated.View
+          style={[styles.mark, flourish && popStyle(flourish)]}
+          testID={flourish ? `collapsed-${step.key}-celebrate` : undefined}
+        >
           <Text style={styles.markText}>{CHECK}</Text>
-        </View>
+          {flourish && <Glyphs t={flourish} />}
+        </Animated.View>
         <View style={styles.title}>
           {step.short ? (
             <RichView

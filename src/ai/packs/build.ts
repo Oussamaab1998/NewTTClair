@@ -125,7 +125,16 @@ const WORD_NUMBERS: Readonly<Record<string, string>> = {
   dix: '10',
 };
 
-function numbersIn(text: string): string[] {
+/**
+ * A LaTeX decimal comma (`18{,}95`, `0{.}5`) as a plain one: a decimal of a
+ * formula is one number, never 18 and 95 (the tiles of 3s-se-asymptotes-ex2
+ * 5.a, 2026-11-29).
+ */
+const latexDecimals = (text: string): string =>
+  text.replace(/(\d)\{([.,])\}(?=\d)/g, '$1$2');
+
+function numbersIn(raw: string): string[] {
+  const text = latexDecimals(raw);
   const out = (text.match(NUMBER) ?? []).map(n =>
     n.replace(/\s+/g, '').replace(',', '.'),
   );
@@ -149,7 +158,8 @@ function numbersIn(text: string): string[] {
  * neither. Number words are left out for the same reason (« deux évènements »
  * is not a 2 to compute with).
  */
-function treeNumbersIn(text: string): string[] {
+function treeNumbersIn(raw: string): string[] {
+  const text = latexDecimals(raw);
   const out: string[] = [];
   const whole = (a: string, b: string): string => {
     if (Number(b) !== 0) {

@@ -608,7 +608,6 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.tag,
     overflow: 'hidden',
     paddingHorizontal: theme.space.md,
-    writingDirection: 'rtl',
   },
   footer: {
     flexDirection: theme.reading.row,
@@ -647,7 +646,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.medium,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
   // Help chips (2026-10-22): quiet secondary chips, never a primary.
   helpRow: {
@@ -669,7 +667,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.medium,
     color: theme.color.inkMuted,
-    writingDirection: 'rtl',
   },
   // Solid colours, not opacity: the label stays readable (4.59:1).
   buttonDisabled: { borderColor: theme.color.border },
@@ -677,7 +674,6 @@ const styles = StyleSheet.create({
     marginTop: theme.space.sm,
     ...theme.font.small,
     color: theme.color.inkMuted,
-    writingDirection: 'rtl',
     textAlign: 'right',
   },
 });

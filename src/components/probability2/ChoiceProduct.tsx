@@ -981,7 +981,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.regular,
     fontSize: theme.font.size.callout,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
   modeTextOn: { fontFamily: theme.font.family.ui.bold },
   matrix: { gap: theme.pv2.cellGap, alignSelf: 'center' },

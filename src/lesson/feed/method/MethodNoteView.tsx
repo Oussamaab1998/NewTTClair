@@ -69,6 +69,10 @@ export function noteSpoken(t: TFunction, note: MethodNote): string {
       return `${plain(note.card)} ${t('method.plan.needs')} ${note.needs
         .map(plain)
         .join(` ${t('method.reason.and')} `)} ${t('method.plan.before')}`;
+    case 'recipe_wrong':
+      return `${t('method.recipe.wrong')} ${note.cards
+        .map(plain)
+        .join(' ')} ${t('method.recipe.wrongNext')}`;
     case 'neutral':
       return note.code === 'lim_form'
         ? `${t('method.neutral.lim_form')} ${t(
@@ -234,6 +238,16 @@ export function MethodNoteView({ note }: { note: MethodNote }) {
           <Text style={styles.text}>{t('method.plan.before')}</Text>
         </View>
       );
+    case 'recipe_wrong':
+      return (
+        <View style={styles.block} testID="note-recipe-wrong">
+          <Text style={styles.text}>{t('method.recipe.wrong')}</Text>
+          {note.cards.map((r, i) => (
+            <RichView key={i} rich={r} fontFamily={theme.font.family.ui.bold} />
+          ))}
+          <Text style={styles.text}>{t('method.recipe.wrongNext')}</Text>
+        </View>
+      );
     case 'neutral':
       return (
         <View style={styles.block} testID={`note-${note.code}`}>
@@ -372,7 +386,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.regular,
     fontSize: theme.font.size.body,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   /** A French term in a derja note: its own run, left to right. */
   term: {

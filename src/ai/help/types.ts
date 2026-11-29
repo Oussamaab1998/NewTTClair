@@ -50,6 +50,8 @@ export interface HelpRequest {
   menu: MenuEntry[];
   /** Chosen by the route (src/ai/help/route.ts): Sonnet. */
   model: HelpModel;
+  /** His explanations' language (D114); absent: derja. */
+  language?: 'ar' | 'fr';
 }
 
 export interface HelpAnswer {

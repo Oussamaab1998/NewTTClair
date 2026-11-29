@@ -1262,7 +1262,7 @@ function appendParts(d: Draft, frame: Frame, parts: readonly ReplyPart[]) {
         tone: p.tone,
         rich: p.rich,
       });
-    } else {
+    } else if (p.kind === 'message') {
       append(d, {
         kind: 'feedback',
         depth: frame.depth,
@@ -1270,6 +1270,7 @@ function appendParts(d: Draft, frame: Frame, parts: readonly ReplyPart[]) {
         message: p.message,
       });
     }
+    // A mistake's picture is the board's (F1): this lesson has none.
   }
 }
 

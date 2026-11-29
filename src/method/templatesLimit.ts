@@ -20,6 +20,7 @@
  *
  * Domain code, like the function templates.
  */
+import { constantPoint } from '../engine/constantPoint';
 import { evaluateExtended } from '../engine/extendedReal';
 import { parseExpression, type Node } from '../engine/expression';
 import {
@@ -116,14 +117,22 @@ function pointOf(args: Args): LimitSpec['point'] {
     typeof v === 'number'
       ? v
       : typeof v === 'string'
-      ? Number(v.replace(',', '.'))
+      ? constantPoint(v)?.value ?? NaN
       : NaN;
   if (!Number.isFinite(n)) {
     throw new EngineError(
-      'template argument at must be "+inf", "-inf" or a number',
+      'template argument at must be "+inf", "-inf", a number or a constant ("pi/2")',
     );
   }
   return n;
+}
+
+/** The point as the board prints it when content writes it with π (`"pi/2"` → π/2). */
+function pointNameOf(args: Args): string | undefined {
+  const v = args.at;
+  return typeof v === 'string' && v.includes('pi')
+    ? constantPoint(v)?.text
+    : undefined;
 }
 
 function sideOf(args: Args, point: LimitSpec['point']): LimitSpec['side'] {
@@ -227,7 +236,7 @@ function limitNode(
 
 /** The node label, as the exam writes it: lim_{x→+∞} f(x) (a sum in brackets). */
 const labelOf = (
-  spec: Pick<LimitSpec, 'point' | 'side'>,
+  spec: Pick<LimitSpec, 'point' | 'side' | 'pointName'>,
   body: string,
 ): string => lineLatex(`${limHead(spec)}${wrapped(body)}`);
 
@@ -245,6 +254,7 @@ function buildLimitLines(args: Args): Graph {
   const refAst = readsIn(body, names, 'fn_limit_lines body');
   const ref = names ? substituteNames(body, names)! : body;
   const point = pointOf(args);
+  const pointName = pointNameOf(args);
   const side = sideOf(args, point);
   const at = limitAtOf({ point, side });
   const exclude = numbers(args, 'exclude');
@@ -359,6 +369,7 @@ function buildLimitLines(args: Args): Graph {
     ref,
     ...(names && { names }),
     point,
+    ...(pointName !== undefined && { pointName }),
     side,
     value,
     ...(args.given === true && { given: true }),

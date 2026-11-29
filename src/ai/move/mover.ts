@@ -588,6 +588,8 @@ export function createMover(o: MoverOptions): Mover {
             allowed,
             slip: diagnosis.slip,
             prepared,
+            // His similar-question lines are not session lines: no id to quote.
+            noLines: req.out.reason === 'similar_other',
           });
           if (chk.ok) {
             done();

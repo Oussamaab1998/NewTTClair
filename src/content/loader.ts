@@ -35,6 +35,9 @@ import { buildGraphFor, templateOf, type GraphCtx } from '../method/templates';
 import { mutationLibrary } from '../method/library';
 import { validateCards } from '../method/cards';
 import { ballsOf } from '../method/repair';
+import { kindOf as kindOfReason } from '../proof/judge';
+import { misconceptionsOf, stepsOf, type ProofSpec } from '../proof/schema';
+import { reasonById } from './reasons';
 import type { Graph } from '../method/graph';
 import {
   mutationsFor,
@@ -66,10 +69,10 @@ export type ResolvedAnswer =
   | { kind: 'lines'; spec: LinesSpec }
   /** Method lesson: the plan, the read tap and the recipe carry their data in the step. */
   | { kind: 'method'; frame: 'plan' | 'read' | 'recipe' }
-  /** A lines frame, a pick or a similar question: the expected graph and the slips of the block. */
+  /** A lines frame, a pick, a similar question or a proof chain: the expected graph and the slips of the block. */
   | {
       kind: 'method';
-      frame: 'lines' | 'cards' | 'similar';
+      frame: 'lines' | 'cards' | 'similar' | 'proof';
       graph: Graph;
       table: MutationTable;
       /** Authored wrong answers and procedure values, matched by value after the mutations. */
@@ -547,6 +550,11 @@ function resolveMethodFrame(
   if (f.type === 'cards') {
     for (const p of validateCards(f.evaluator, f.args, f.cards, graph)) {
       errors.push(`${where}: ${p}`);
+    }
+  }
+  if (f.type === 'proof') {
+    for (const p of proofIssues(f.spec, graph)) {
+      errors.push(`${where}: proof ${p}`);
     }
   }
   return {
@@ -1063,6 +1071,31 @@ function checkComponents(
     // A question's components are drawn on its own experiment.
     const check = checkOn(partContext(ex, q).experiment);
     const steps = q.groups.flatMap(g => g.steps);
+    // A method's pictures under a known mistake (F1), once per method.
+    const pictured = new Set<string>();
+    for (const s of steps) {
+      if (s.kind !== 'mframe' || !s.mistakePictures) {
+        continue;
+      }
+      const method = s.methodId ?? s.id;
+      if (pictured.has(method)) {
+        continue;
+      }
+      pictured.add(method);
+      for (const pic of s.mistakePictures) {
+        const where = `${q.id}/${method}: mistake picture ${pic.on}`;
+        const bare = pic.on.replace(/^mut\./, '');
+        if (
+          !misconceptionIds.has(bare) &&
+          !misconceptionIds.has(`mut.${bare}`)
+        ) {
+          errors.push(`${where}: unknown mistake`);
+        }
+        if (check(pic.component, where) === 'task') {
+          errors.push(`${where}: a picture, not a task component`);
+        }
+      }
+    }
     for (const s of steps) {
       if (s.kind === 'mframe' && s.frame.type === 'similar') {
         const figure = s.frame.slot.figure;
@@ -1415,6 +1448,10 @@ export function loadExercise(
           ? step.frame.stages.flatMap(st =>
               st.type === 'cards' ? st.cards : [],
             )
+          : step.frame.type === 'proof'
+          ? misconceptionsOf(step.frame.spec).map(misconceptionId => ({
+              misconceptionId,
+            }))
           : []
         : [...(step.wrongAnswers ?? []), ...(step.procedures ?? [])]),
     ]
@@ -1491,4 +1528,32 @@ export function loadExercise(
           values,
         },
       };
+}
+
+/**
+ * A proof chain's references (C1): each line step names a plan card with a
+ * main line node in the block's graph, and each reason card exists in the
+ * C22 library.
+ */
+function proofIssues(spec: ProofSpec, graph: Graph): string[] {
+  const issues: string[] = [];
+  for (const st of stepsOf(spec)) {
+    const claim = st.claim;
+    if (
+      claim.kind === 'line' &&
+      !graph.nodes.some(n => n.planCard === claim.card && n.main)
+    ) {
+      issues.push(`step ${st.id}: no main node on the card ${claim.card}`);
+    }
+    const refs = [
+      ...(st.reasons?.sets.flat() ?? []),
+      ...(st.reasons?.distractors.map(d => d.ref) ?? []),
+    ];
+    for (const r of refs) {
+      if (kindOfReason(r) === 'theorem' && !reasonById(r)) {
+        issues.push(`step ${st.id}: unknown reason ${r}`);
+      }
+    }
+  }
+  return issues;
 }

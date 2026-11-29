@@ -390,7 +390,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.regular,
     fontSize: theme.font.size.small,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   confirm: {
     minHeight: theme.size.touch,

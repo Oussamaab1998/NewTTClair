@@ -727,7 +727,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    writingDirection: 'rtl',
   },
   // Transparent: the paper (flat, grid or ruled) is the wrap's background.
   feed: { flex: 1 },
@@ -761,7 +760,6 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.footnote,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
     marginVertical: theme.space.xxxs,
   },
   thinking: {

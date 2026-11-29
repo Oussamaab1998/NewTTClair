@@ -10,7 +10,7 @@ import {
   JsonObjectSchema,
   type ComponentName,
 } from '../contract';
-import { RichSchema } from '../../content/schema';
+import { RichPropsSchema } from '../../content/schema';
 import { EXAMPLE_TEMPLATES } from '../../engine/examples';
 import { evaluateReal, parseExpression } from '../../engine/expression';
 import { parseLatexSubset } from '../../lesson/math/latexSubset';
@@ -52,14 +52,14 @@ export const MathLine = z
 
 export const PredictRevealPropsSchema = z
   .strictObject({
-    prompt: RichSchema,
+    prompt: RichPropsSchema,
     options: z
-      .array(z.strictObject({ id: Id, label: RichSchema }))
+      .array(z.strictObject({ id: Id, label: RichPropsSchema }))
       .min(2)
       .max(4),
     reveal: InnerSpecSchema,
     /** One insight sentence, shown after the reveal. */
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
   })
   .refine(p => new Set(p.options.map(o => o.id)).size === p.options.length, {
     message: 'duplicate option id',
@@ -70,9 +70,9 @@ export type PredictRevealProps = z.output<typeof PredictRevealPropsSchema>;
 export const CompareTwoPropsSchema = z.strictObject({
   left: InnerSpecSchema,
   right: InnerSpecSchema,
-  leftLabel: RichSchema.optional(),
-  rightLabel: RichSchema.optional(),
-  insight: RichSchema.optional(),
+  leftLabel: RichPropsSchema.optional(),
+  rightLabel: RichPropsSchema.optional(),
+  insight: RichPropsSchema.optional(),
 });
 export type CompareTwoProps = z.output<typeof CompareTwoPropsSchema>;
 
@@ -99,7 +99,7 @@ export const NumericTwinPropsSchema = z
     compare: z.string().min(1).max(120).optional(),
     /** Values the student can try. */
     values: z.array(z.number()).min(1).max(6),
-    label: RichSchema.optional(),
+    label: RichPropsSchema.optional(),
   })
   .superRefine((p, ctx) => {
     if (RESERVED.includes(p.symbol)) {
@@ -137,10 +137,10 @@ export const StepThroughPropsSchema = z.strictObject({
     .array(
       z
         .strictObject({
-          text: RichSchema.optional(),
+          text: RichPropsSchema.optional(),
           math: MathLine.optional(),
           /** The reason, behind a "why?" button. */
-          why: RichSchema.optional(),
+          why: RichPropsSchema.optional(),
         })
         .refine(s => s.text !== undefined || s.math !== undefined, {
           message: 'a step needs text or math',

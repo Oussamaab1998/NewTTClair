@@ -241,7 +241,6 @@ const styles = StyleSheet.create({
   title: {
     ...theme.font.header,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
   subtitle: {
     ...theme.font.small,
@@ -263,7 +262,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
   provenTags: {
     flexDirection: theme.reading.row,
@@ -282,6 +280,5 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textOnAccent,
-    writingDirection: 'rtl',
   },
 });

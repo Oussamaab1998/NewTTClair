@@ -284,7 +284,6 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.body,
     color: theme.color.ink,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   choice: {
     minHeight: theme.size.touch,

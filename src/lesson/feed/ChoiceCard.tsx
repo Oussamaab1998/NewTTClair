@@ -155,7 +155,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
     textAlign: 'right',
   },
   row: {
@@ -180,12 +179,10 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.medium,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
   closed: {
     ...theme.font.small,
     color: theme.color.inkMuted,
-    writingDirection: 'rtl',
     textAlign: 'right',
   },
 });

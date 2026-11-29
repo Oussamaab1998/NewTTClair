@@ -12,6 +12,7 @@ import { evalFn } from '../../engine/analysis';
 import { autoRange, readoutNumber } from './plot';
 import { snap } from './Slider';
 import { zoomRange } from './LimitExplorer';
+import { spokenMath } from '../../lesson/math/spoken';
 import { secantSlope } from './SecantToTangent';
 
 export async function host(
@@ -63,6 +64,25 @@ describe('FunctionPlot', () => {
     ]);
     expect(String(bad.errors[0]?.[2])).toMatch(/not a horizontal asymptote/);
   });
+  it('accepts the asymptote of a rational function (y = −3/2), still refuses a wrong one', async () => {
+    const fn = 'expr:(3x^2-x+4)/(1-2x^2)';
+    const ok = await host({
+      component: 'FunctionPlot',
+      props: {
+        fn,
+        domain: [1, 12],
+        markers: [{ type: 'asymptote', at: -1.5 }],
+      },
+    });
+    expect(ok.errors).toEqual([]);
+    for (const at of [-1.49, 1.5, -3]) {
+      const bad = await host({
+        component: 'FunctionPlot',
+        props: { fn, domain: [1, 12], markers: [{ type: 'asymptote', at }] },
+      });
+      expect(String(bad.errors[0]?.[2])).toMatch(/not a horizontal asymptote/);
+    }
+  });
   it('refuses a domain beyond the safe range and a point where f is undefined', async () => {
     const far = await host({
       component: 'FunctionPlot',
@@ -100,6 +120,23 @@ describe('FunctionPlot', () => {
     expect(
       screen.getByTestId('plot-marker-label-0').props.children.props.children,
     ).toBe('max (0 ; 1/2)');
+  });
+  it('titles the function with its own name (h, k), else f', async () => {
+    const h = await host({
+      component: 'FunctionPlot',
+      props: { fn: 'expr:x^2+1', name: 'h' },
+    });
+    expect(h.errors).toEqual([]);
+    expect(screen.getByLabelText(spokenMath('h(x)=x^{2}+1'))).toBeOnTheScreen();
+    await host({ component: 'FunctionPlot', props: { fn: 'expr:x^2+1' } });
+    expect(screen.getByLabelText(spokenMath('f(x)=x^{2}+1'))).toBeOnTheScreen();
+    for (const name of ['hh', '2', 'h(x)', '']) {
+      const bad = await host({
+        component: 'FunctionPlot',
+        props: { fn: 'expr:x^2+1', name },
+      });
+      expect(String(bad.errors[0]?.[2])).toMatch(/name/);
+    }
   });
   it("colorBySign draws f' as two parts (solid +, dashed -)", async () => {
     await host({
@@ -315,6 +352,23 @@ describe('LimitExplorer', () => {
       props: { fn: 'f_ex4', numerator: 'f_ex4_num', denominator: 'exp_neg' },
     });
     expect(String(h.errors[0]?.[2])).toMatch(/is not f_ex4/);
+  });
+  it("starts at startX: 0 shows the value at 0 first (a mistake's picture, F1)", async () => {
+    const h = await host({
+      ...spec,
+      props: { ...spec.props, startX: 0 },
+    });
+    expect(h.errors).toEqual([]);
+    expect(screen.getByTestId('limit-x')).toHaveTextContent('x = 0');
+    expect(screen.getByTestId('limit-fx')).toHaveTextContent(
+      `= ${readoutNumber(evalFn('f_ex4', 0))}`,
+    );
+  });
+  it('refuses a startX off the slider or outside its side', async () => {
+    for (const startX of [0.3, -1, 21]) {
+      const h = await host({ ...spec, props: { ...spec.props, startX } });
+      expect(String(h.errors[0]?.[2])).toMatch(/startX/);
+    }
   });
   it('works with only fn: e^-x -> 0, no numerator rows', async () => {
     const h = await host({

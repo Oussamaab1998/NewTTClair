@@ -614,3 +614,12 @@ describe('arabiziNotes', () => {
     expect(arabiziNotes('intervalle')).toEqual([]);
   });
 });
+
+describe('the language of the answer (D114)', () => {
+  it('in French mode the turn asks for French blocks', () => {
+    expect(teacherUserText(ask('pourquoi ?'))).not.toContain('Français simple');
+    expect(teacherUserText({ ...ask('pourquoi ?'), language: 'fr' })).toContain(
+      'He chose «Français simple»',
+    );
+  });
+});

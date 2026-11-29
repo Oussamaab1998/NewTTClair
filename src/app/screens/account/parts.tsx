@@ -304,7 +304,13 @@ export function PasswordField({
           accessibilityLabel={t('account.create.passwordLabel')}
           secureTextEntry={!shown}
           autoComplete={isNew ? 'new-password' : 'current-password'}
-          textContentType={isNew ? 'newPassword' : 'password'}
+          // Never `newPassword` on iOS, even for a new account: iOS then
+          // fills the field with its own «Strong Password», paints it yellow
+          // and hides it, and the student sees an empty box and «8
+          // caractères au moins» with no idea why (2026-11-28, simulator).
+          // An explicit textContentType wins over autoComplete on iOS, so
+          // Android keeps its `new-password` hint.
+          textContentType="password"
           autoCapitalize="none"
           autoCorrect={false}
           testID="account-password"

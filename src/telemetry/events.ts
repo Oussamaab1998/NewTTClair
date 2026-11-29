@@ -352,7 +352,18 @@ export const EventSchema = z.discriminatedUnion('t', [
     t: z.literal('error_noted'),
     misconceptionId: Id,
     node: Id.optional(),
-    source: z.enum(['line', 'pick', 'similar']),
+    source: z.enum(['line', 'pick', 'similar', 'proof']),
+  }),
+  // One act on a proof chain (C1, D115): which slot, what he did, what it
+  // gave. No text: the reasons as ids (C22 cards, «q:2.b», «step:s1»).
+  z.strictObject({
+    ...base,
+    t: z.literal('proof_step'),
+    slot: Id,
+    act: z.enum(['claim', 'reasons', 'link', 'negation', 'verdict']),
+    result: z.enum(['ok', 'wrong', 'not_enough', 'empty', 'locked']),
+    misconceptionId: Id.optional(),
+    refs: z.array(z.string().max(60)).max(8).optional(),
   }),
   // Accounts (D95, docs/ACCOUNTS_PLAN.md): its own session `account-…`,
   // exerciseId and questionId `account`, stepId the action. Never the code,

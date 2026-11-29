@@ -40,6 +40,7 @@ export {
   devLlmAtLaunch,
   devMoverAtLaunch,
   devTeacherAtLaunch,
+  devExplainAtLaunch,
   devWarmupAtLaunch,
   devWarmupActsAtLaunch,
   devOnboardingAtLaunch,

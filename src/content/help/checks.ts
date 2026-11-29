@@ -40,7 +40,7 @@ export interface HelpInput {
 }
 
 /** The kinds of step that need the three levels. */
-const HELPED = new Set(['lines', 'cards']);
+const HELPED = new Set(['lines', 'cards', 'proof']);
 
 export function questionsOf(raw: unknown): string[] {
   const parts = (raw as { parts?: { id: string }[] } | undefined)?.parts;
@@ -156,7 +156,7 @@ const ladders = (input: HelpInput) =>
     Object.entries(byFrame).map(([id, l]) => ({ q, id, l })),
   );
 
-/** Every line and card step has its ladder; a line step's has a line to fill, a card step's none. */
+/** Every line, card and proof step has its ladder; a line step's has a line to fill, the others none. */
 export function missingLadders(input: HelpInput): string[] {
   const out: string[] = [];
   for (const q of questionsOf(input.raw)) {

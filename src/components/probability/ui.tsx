@@ -267,7 +267,6 @@ export const styles = StyleSheet.create({
   readoutLabel: {
     fontFamily: theme.font.family.ui.regular,
     fontSize: theme.font.size.callout,
-    writingDirection: 'rtl',
   },
   readoutValue: {
     fontFamily: theme.font.family.math.family,
@@ -287,7 +286,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     fontFamily: theme.font.family.ui.regular,
     fontSize: theme.font.size.callout,
-    writingDirection: 'rtl',
     textAlign: 'right',
   },
   noteIcon: {
@@ -313,7 +311,6 @@ export const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.regular,
     fontSize: theme.font.size.callout,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
   primaryText: {
     color: theme.color.textOnAccent,

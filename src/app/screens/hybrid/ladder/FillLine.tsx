@@ -60,12 +60,15 @@ export function FillLine({
   disabled,
   busy,
   onLine,
+  titled = true,
 }: {
   fill: Fill;
   disabled: boolean;
   /** His filled line is the act being answered: «نثبّت» spins. */
   busy: boolean;
   onLine: (raw: string) => void;
+  /** «Complète la ligne» above it (false: the caller says what to do). */
+  titled?: boolean;
 }) {
   const { t } = useTranslation();
   const pieces = useMemo(() => fillPieces(fill.template), [fill.template]);
@@ -86,7 +89,7 @@ export function FillLine({
   };
   return (
     <View style={styles.wrap} testID="ladder-fill">
-      <Text style={styles.title}>{t('hybrid.ladder.fill')}</Text>
+      {titled && <Text style={styles.title}>{t('hybrid.ladder.fill')}</Text>}
       <View style={styles.line}>
         {fill.lead !== undefined && (
           <MathBlock latex={fill.lead} fontSize={theme.font.size.reading} />

@@ -1588,7 +1588,6 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.tag,
     overflow: 'hidden',
     paddingHorizontal: theme.space.xs,
-    writingDirection: 'rtl',
   },
   back: {
     width: theme.size.touch,
@@ -1618,7 +1617,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
   // The bar fills from the reading start (right).
   progressTrack: {

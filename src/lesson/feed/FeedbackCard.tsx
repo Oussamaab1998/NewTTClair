@@ -139,7 +139,6 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.callout,
     color: theme.color.textPrimary,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   faces: {
     flexDirection: theme.reading.row,
@@ -162,7 +161,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.regular,
     fontSize: theme.font.size.callout,
     color: theme.color.textPrimary,
-    writingDirection: 'rtl',
   },
   input: {
     borderWidth: theme.border.thin,

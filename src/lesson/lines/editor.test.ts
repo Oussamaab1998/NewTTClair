@@ -579,9 +579,13 @@ describe('editor: copy the previous line (fromExpression)', () => {
     expect(serialize(s.root)).toBe('((e^(-x))/(1+e^(-2x)))');
     expect(sameValue(serialize(s.root), START)).toBe('equivalent');
   });
-  it('what the keys cannot write gives null (decimals, π)', () => {
+  it('what the keys cannot write gives null (decimals); \u03C0 has its key', () => {
     expect(fromExpression('0.5x', ['x'])).toBeNull();
-    expect(fromExpression('pi*x', ['x'])).toBeNull();
+    expect(fromExpression('pi*x', ['x'])).toEqual([
+      { k: 'sym', v: '\u03C0' },
+      { k: 'sym', v: '*' },
+      { k: 'sym', v: 'x' },
+    ]);
   });
   it('line 1 from a copy of the start: 16 presses (24 typed from scratch)', () => {
     const keys: Key[] = [

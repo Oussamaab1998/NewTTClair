@@ -15,7 +15,7 @@
 import { z } from 'zod';
 
 import treeCases from '../../content/cases.bac2022p-sc-ex2.json';
-import { RichSchema, type Rich } from '../../content/schema';
+import { RichPropsSchema, type Rich } from '../../content/schema';
 import type { CaseSpec } from '../session/state';
 
 /** The ids a pack gives its prepared cases, in order. */
@@ -54,13 +54,13 @@ const AuthoredCaseSchema = z.strictObject({
   card: Id.optional(),
   spec: TreeCaseSchema,
   use: z.string().min(1),
-  story: RichSchema,
+  story: RichPropsSchema,
   legend: z
-    .array(z.strictObject({ latex: z.string().min(1), says: RichSchema }))
+    .array(z.strictObject({ latex: z.string().min(1), says: RichPropsSchema }))
     .max(4)
     .default([]),
-  ask: RichSchema,
-  hint: RichSchema.optional(),
+  ask: RichPropsSchema,
+  hint: RichPropsSchema.optional(),
 });
 
 /** One file per exercise: its questions' prepared cases, at most four each. */

@@ -76,7 +76,9 @@ export function LimitExplorer(p: ViewProps<LimitExplorerProps>) {
   const L = useMemo(() => engineLimit(fn, direction), [fn, direction]);
   const initial = useMemo(() => {
     const s = SnapshotSchema.safeParse(p.snapshot);
-    return s.success ? s.data : { x: sign, zoomed: p.props.zoom };
+    return s.success
+      ? s.data
+      : { x: p.props.startX ?? sign, zoomed: p.props.zoom };
     // Initial state only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

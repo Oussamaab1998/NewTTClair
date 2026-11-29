@@ -55,6 +55,15 @@ export const OnboardingContentSchema = z
     analysis: z.record(Id, AnalysisSchema),
     practice: z.record(Id, PracticeSchema),
     tracks: z.record(Id, z.strictObject({ analysis: Pick, practice: Pick })),
+    /**
+     * The language page (D114): the same sentence in derja and in simple
+     * French, with its formula, so he sees what he chooses.
+     */
+    language: z.strictObject({
+      derja: ArRunsSchema,
+      french: Text,
+      math: Text,
+    }),
   })
   .superRefine((c, ctx) => {
     const issue = (message: string) => ctx.addIssue({ code: 'custom', message });
@@ -79,6 +88,7 @@ export const OnboardingContentSchema = z
         [p.hint, p.reply].map(r => [id, r] as const),
       ),
     ];
+    runs.push(['language', c.language.derja]);
     for (const [id, r] of runs) {
       for (const problem of findRunIssues(r)) {
         issue(`${id}: ${problem.problem}`);

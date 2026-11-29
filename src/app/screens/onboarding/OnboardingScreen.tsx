@@ -30,9 +30,18 @@ import { examplesFor } from '../../../content/onboardingExamples';
 import { theme } from '../../../theme';
 import { pickedClass, sectionForYear } from '../chapters/ClassPicker';
 import type { StudentClass } from '../chapters/chapters';
+import {
+  explainLanguage,
+  setExplainLanguage,
+  type ExplainLanguage,
+} from '../../../i18n/explain';
+import { LanguageStep } from './LanguageStep';
 import { AT, ClassStep, LinesStep, MapStep, Wordmark } from './OnboardingSteps';
 
-const STEPS = 3;
+/** The class, two examples, then the language of the explanations (D114). */
+const STEPS = 4;
+/** The page whose «تسجّلت» shows below the fold. */
+const LINES_STEP = 2;
 /** A horizontal drag this long (pt) turns the page. */
 const SWIPE = theme.size.touch;
 
@@ -60,6 +69,7 @@ export function OnboardingScreen({
     initial?.section ?? null,
   );
   const [nudge, setNudge] = useState(false);
+  const [lang, setLang] = useState<ExplainLanguage>(explainLanguage);
   const still = useReduceMotion(stillProp);
   const picked = pickedClass(year, section);
   const examples = picked ? examplesFor(picked.year, picked.section) : null;
@@ -67,7 +77,7 @@ export function OnboardingScreen({
   // Screen 3 is taller than a phone: once «تسجّلت» shows, bring it into view.
   const scroll = useRef<ScrollViewInstance>(null);
   useEffect(() => {
-    if (step !== STEPS - 1) {
+    if (step !== LINES_STEP) {
       return undefined;
     }
     const timer = setTimeout(
@@ -161,6 +171,15 @@ export function OnboardingScreen({
             example={examples.practice}
             classLabel={classLabel}
             still={still}
+          />
+        )}
+        {step === 3 && (
+          <LanguageStep
+            value={lang}
+            onChange={l => {
+              setLang(l);
+              setExplainLanguage(l);
+            }}
           />
         )}
       </ScrollView>

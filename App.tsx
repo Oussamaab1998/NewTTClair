@@ -25,6 +25,7 @@ import { MainTabs } from './src/app/screens/tabs/MainTabs';
 import { AppSplash } from './src/app/splash/AppSplash';
 import { setDevTools, useDevTools } from './src/app/devFlags';
 import type * as DevOnly from './src/app/dev';
+import { initExplainLanguage, setExplainLanguage } from './src/i18n/explain';
 import { appStore } from './src/storage/appStore';
 import type { KeyValueStore } from './src/storage/kv';
 import { theme } from './src/theme';
@@ -154,6 +155,19 @@ function Accounts({ children }: { children: React.ReactNode }) {
 }
 
 function App() {
+  // His explanations' language, before the first screen draws (D114).
+  useState(() => {
+    try {
+      initExplainLanguage(appStore());
+    } catch {
+      // No store: derja, as before.
+    }
+    const devLang = devOnly?.devExplainAtLaunch();
+    if (devLang) {
+      setExplainLanguage(devLang);
+    }
+    return true;
+  });
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>

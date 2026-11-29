@@ -39,7 +39,9 @@ export function PaperFirst({
   onSolo: () => void;
   onSteps: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // The note is derja or French (D114): at the right, or at the left.
+  const side = theme.textSide(i18n.dir() === 'rtl');
   const scroll = useRef<ScrollViewInstance>(null);
   const tabY = useRef<number | null>(null);
   const nowY = useRef<number | null>(null);
@@ -109,7 +111,9 @@ export function PaperFirst({
           </View>
         </Pressable>
       )}
-      <Text style={styles.note}>{t('hybrid.paper.note')}</Text>
+      <Text style={[styles.note, { textAlign: side.textAlign }]}>
+        {t('hybrid.paper.note')}
+      </Text>
     </View>
   );
 
@@ -176,7 +180,6 @@ function Glyph({ d, color }: { d: string; color: string }) {
   );
 }
 
-const rtl = { writingDirection: 'rtl', textAlign: 'right' } as const;
 // French lines (LTR) at the reading start of the right-to-left frame.
 const frEnd = { textAlign: 'right', writingDirection: 'ltr' } as const;
 // A French button reads left to right: picture, words, arrow.
@@ -229,10 +232,11 @@ const styles = StyleSheet.create({
   arrow: { ...theme.font.header },
   onInk: { color: theme.color.textOnAccent },
   onInkMuted: { color: theme.color.onInk.muted },
+  // Derja or French (D114): no forced direction, each reads from its first
+  // letter, so a French full stop stays at its end; its side follows.
   note: {
     ...theme.font.small,
     color: theme.color.textSecondary,
-    ...rtl,
   },
   off: { opacity: theme.opacity.disabled },
   pressed: { opacity: theme.opacity.pressed },

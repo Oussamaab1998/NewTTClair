@@ -119,6 +119,19 @@ describe('the lim node', () => {
     const s = run(['lim', '1', '=']);
     expect(serialize(s.root)).toBe(`lim(x${TO}1)=`);
   });
+  it('a function, a printed φ(x), x or a lim tapped in the subscript goes after the lim', () => {
+    const phi: Key = {
+      insert: [{ k: 'group', name: 'φ', body: [{ k: 'sym', v: 'x' }] }],
+      via: 'piece',
+    };
+    const tile = run(['lim', '0', '+', phi, '=', '-', INF]);
+    expect(serialize(tile.root)).toBe(`lim(x${TO}0${PLUS_MARK})φ(x)=-${INF}`);
+    const fn = run(['lim', '+', INF, 'ln', 'x']);
+    expect(serialize(fn.root)).toBe(`lim(x${TO}+${INF})ln(x)`);
+    expect(serialize(run(['lim', '1', 'x']).root)).toBe(`lim(x${TO}1)x`);
+    // A number or ∞ still writes the point.
+    expect(serialize(run(['lim', '-', INF]).root)).toBe(`lim(x${TO}-${INF})`);
+  });
   it('⌫ removes a lim in one piece (its undo chip says so)', () => {
     const s = run(['lim', '+', INF, 'right', 'x', 'left', 'back']);
     expect(serialize(s.root)).toBe('x');

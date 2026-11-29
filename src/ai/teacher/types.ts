@@ -54,6 +54,8 @@ export interface TeacherRequest {
   general: boolean;
   /** The last turns of this thread, oldest first (at most TEACHER_HISTORY). */
   history: TeacherTurn[];
+  /** His explanations' language (D114); absent: derja. */
+  language?: 'ar' | 'fr';
 }
 
 export interface TeacherAnswer {

@@ -95,6 +95,37 @@ describe('parseLatexSubset', () => {
     }
   });
 
+  it('draws a one-side mark as its superscript sign (x → 2⁺, 0⁻)', () => {
+    const lim = parseLatexSubset('\\lim_{x \\to 2^{+}} f(x)');
+    const head = lim.t === 'row' ? lim.children[0] : undefined;
+    expect(head?.t === 'limits' && head.under).toEqual({
+      t: 'row',
+      children: [text('x', true), text(' \u2192 2\u207A')],
+    });
+    expect(parseLatexSubset('0^{-}')).toEqual(text('0\u207B'));
+    expect(parseLatexSubset('a^-')).toEqual({
+      t: 'row',
+      children: [text('a', true), text('\u207B')],
+    });
+    // A real exponent stays a script.
+    expect(parseLatexSubset('e^{-x}')).toMatchObject({ t: 'scripts' });
+    expect(parseLatexSubset('2^{+1}')).toMatchObject({ t: 'scripts' });
+  });
+
+  it('draws a variation’s arrows as text, never as emoji (iOS)', () => {
+    const NE = '\u2B08';
+    const SE = '\u2B0A';
+    // \nearrow, \searrow, the arrows typed as ↗ ↘, and the ⬈ ⬊ workaround.
+    expect(parseLatexSubset('\\nearrow')).toEqual(text(NE));
+    expect(parseLatexSubset('\\searrow')).toEqual(text(SE));
+    expect(parseLatexSubset('0 \u2197 1 \u2198 0')).toEqual(
+      text(`0${NE}1${SE}0`),
+    );
+    expect(parseLatexSubset(`0 ${NE} 1 ${SE} 0`)).toEqual(
+      text(`0${NE}1${SE}0`),
+    );
+  });
+
   it('rejects unsupported or malformed input with LatexSubsetError', () => {
     for (const bad of [
       '\\begin{matrix}',

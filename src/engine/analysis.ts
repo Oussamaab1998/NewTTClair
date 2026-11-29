@@ -171,6 +171,12 @@ export function evalFn(id: FnId, x: number): number {
   return evaluateReal(AST.get(id) ?? fail(id), { x });
 }
 
+/** A function's safe-parser expression (for `limitOf`, ./limit.ts). */
+export function fnAst(id: FnId): Node {
+  fnEntry(id);
+  return AST.get(id) ?? fail(id);
+}
+
 /** Central difference, for visuals (exact derivatives live in content). */
 export function derivative(id: FnId, x: number, h = 1e-5): number {
   return numericDerivative(t => evalFn(id, t), x, h);

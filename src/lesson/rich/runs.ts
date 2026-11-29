@@ -65,6 +65,24 @@ const NBSP = '\u00A0';
 const keepTogether = (fr: string): string =>
   fr.length <= KEEP_TOGETHER_MAX ? fr.replace(/ /g, NBSP) : fr;
 
+/**
+ * The diagonal arrows ↗ ↘ ↖ ↙ have an emoji form: iOS draws them as blue
+ * emoji boxes when the face has no glyph for them (Tajawal, STIX Two Text;
+ * 3ème simulator check, 2026-11-29). ⬈ ⬊ ⬉ ⬋ have none and always draw as
+ * text arrows (the exercises' own workaround, kept as is). One UTF-16 unit
+ * for one, so offsets into the text (a selection) still hold.
+ */
+const TEXT_ARROWS: Readonly<Record<string, string>> = {
+  '\u2197': '\u2B08',
+  '\u2198': '\u2B0A',
+  '\u2196': '\u2B09',
+  '\u2199': '\u2B0B',
+};
+
+/** A text with its diagonal arrows drawn as text, never as emoji. */
+export const textArrows = (text: string): string =>
+  text.replace(/[\u2196-\u2199]/g, c => TEXT_ARROWS[c] ?? c);
+
 /** Turns runs into renderable segments for a given strategy. */
 export function toSegments(
   runs: ArRuns,
@@ -88,9 +106,9 @@ export function toSegments(
   }
   for (const run of runs) {
     if ('ar' in run) {
-      push(run.ar, false);
+      push(textArrows(run.ar), false);
     } else {
-      const fr = keepTogether(run.fr);
+      const fr = keepTogether(textArrows(run.fr));
       const text = unicode
         ? `${BIDI.LRI}${BIDI.LRM}${fr}${BIDI.LRM}${BIDI.PDI}`
         : fr;

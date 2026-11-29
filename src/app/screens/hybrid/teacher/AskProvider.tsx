@@ -52,6 +52,8 @@ interface Pressed {
 /** A long press being turned into a selection (the frame is measured first). */
 interface Selecting {
   source: SelectSource;
+  /** The pressed paragraph's simple-French twin (D114). */
+  french?: string;
   point: { x: number; y: number };
   font: SelectFont;
   frame: AskFrame | null;
@@ -302,7 +304,12 @@ export function AskProvider({
             : p.kind === 'ar' && p.runs
             ? { kind: 'ar', runs: p.runs }
             : { kind: 'fr', text: p.text };
-        const at = { source, point: p.point, font: p.font };
+        const at = {
+          source,
+          point: p.point,
+          font: p.font,
+          ...(p.kind === 'ar' && p.french !== undefined && { french: p.french }),
+        };
         setSelecting({ ...at, frame: null, measured: false });
         // The lifted copy is drawn once the pressed text's place is known
         // (or, when measuring never answers, a moment later in mid-screen).
@@ -370,6 +377,9 @@ export function AskProvider({
         {selecting?.measured && (
           <Selector
             source={selecting.source}
+            {...(selecting.french !== undefined && {
+              french: selecting.french,
+            })}
             frame={selecting.frame}
             point={selecting.point}
             font={selecting.font}

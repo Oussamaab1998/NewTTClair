@@ -19,6 +19,7 @@ import { judgeLine } from '../tools/compute';
 import type { AskInput, Expect } from '../tools/schemas';
 import { checkFormula } from './formula';
 import { mathSegments } from './freeText';
+import type { ProofAct } from '../../proof/state';
 
 export type StudentAct =
   | { kind: 'free'; text: string }
@@ -36,6 +37,8 @@ export type StudentAct =
   | { kind: 'order'; ids: string[] }
   | { kind: 'tap_word'; token: string }
   | { kind: 'list'; groups: string[][] }
+  /** An act on a proof chain (C1, src/proof): a sentence, reasons, a link… */
+  | { kind: 'proof'; act: ProofAct }
   | {
       kind: 'component';
       events: { name: string; payload: unknown }[];
@@ -249,6 +252,11 @@ export function autoCheck(
         text: `Student tapped the word ${quote(act.token)}.`,
       };
     }
+    case 'proof':
+      return {
+        result: { reply: 'proof', act: act.act },
+        text: `Student acted on a proof chain: ${JSON.stringify(act.act)}`,
+      };
     case 'list': {
       const caseId = input?.kind === 'list' ? input.case_id : '';
       const size = input?.kind === 'list' ? input.size : 0;

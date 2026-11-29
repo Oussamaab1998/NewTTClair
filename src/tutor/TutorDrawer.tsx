@@ -168,7 +168,6 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.body,
     fontWeight: theme.font.weight.semibold,
     textAlign: 'right',
-    writingDirection: 'rtl',
     color: theme.color.textPrimary,
     marginBottom: theme.space.sm,
   },
@@ -177,20 +176,17 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.callout,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
     marginVertical: theme.space.sm,
   },
   note: {
     fontSize: theme.font.size.tiny,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   caution: {
     fontSize: theme.font.size.caption,
     color: theme.feedback.warning.text,
     textAlign: 'right',
-    writingDirection: 'rtl',
     marginBottom: theme.space.xxs,
   },
   choices: {
@@ -210,6 +206,5 @@ const styles = StyleSheet.create({
   choiceText: {
     fontSize: theme.font.size.callout,
     color: theme.color.actionPrimary,
-    writingDirection: 'rtl',
   },
 });

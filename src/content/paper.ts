@@ -89,6 +89,45 @@ export function partIntro(exercise: Exercise, questionId: string): Rich[] {
 }
 
 /**
+ * A math line that defines a function: its name (a letter, φ, or a command
+ * such as `\varphi`), maybe an index, then «(x) =» («h(x) = …», «f_1(x)=…»).
+ */
+const DEFINES =
+  /^\s*(?:[A-Za-zͰ-Ͽ]|\\[A-Za-z]+)\s*(?:_\s*(?:\{[^{}]*\}|[A-Za-z0-9]))?\s*\(\s*x\s*\)\s*=/;
+export const definesFunction = (math: string): boolean => DEFINES.test(math);
+
+/**
+ * The math line the board pins above a question's steps (owner, 2026-11-29):
+ * the function it works on. An opening may list several expressions
+ * («a) lim … b) lim …», 3s-se-limites-continuite-ex1 Partie A), so a line
+ * that defines a function comes first: the part opening's, else the
+ * statement's; then the question's own first math line; then the opening's
+ * first math line, else the statement's math.
+ */
+export function pinnedMath(
+  exercise: Exercise,
+  questionId: string,
+): string | undefined {
+  const opening = partIntro(exercise, questionId).flatMap(r => r.math ?? []);
+  const statement = exercise.statement?.math;
+  const question = appPaperParts(exercise)
+    .flatMap(p => p.questions)
+    .find(q => q.id === questionId);
+  const own = (question ? flatWording(question) ?? [] : []).flatMap(
+    r => r.math ?? [],
+  );
+  return (
+    opening.find(definesFunction) ??
+    (statement !== undefined && definesFunction(statement)
+      ? statement
+      : undefined) ??
+    own[0] ??
+    opening[0] ??
+    statement
+  );
+}
+
+/**
  * Where the exercise starts, for a one-line lead: its statement, else its
  * first part's opening, else its first question (a paper that starts with «1.»).
  */
@@ -103,6 +142,26 @@ export function exerciseOpening(exercise: Exercise): Rich | undefined {
 const evened = (t: string): string => t.replace(/\s+/g, ' ').trim();
 /** Shorter texts («Calculer», «Montrer que») may stand in an opening by chance. */
 const PROBE_MIN = 20;
+
+/**
+ * An analysis exercise's function, pinned on the board above every step
+ * (UX retest 2026-11-25, K2): each part's opening holds it as a `math` line
+ * («Soit f la fonction définie sur ℝ par» + «f(x) = …»), else the
+ * statement does. A part with neither pins nothing. One line each.
+ */
+export function pinnedFunctionIssues(exercise: Exercise): string[] {
+  if (exercise.subject !== 'analysis' || !exercise.paper) {
+    return [];
+  }
+  const shared = exercise.statement?.math !== undefined;
+  return exercise.paper.parts.flatMap((part, i) =>
+    (part.intro ?? []).some(r => r.math !== undefined) || shared
+      ? []
+      : [
+          `${part.heading?.fr ?? `part ${i + 1}`}: its opening has no math line (the function the board pins): write it «Soit f … par» with "math": "f(x) = …"`,
+        ],
+  );
+}
 
 /**
  * The statement holds only what all parts share (docs/NEW_EXERCISE.md):

@@ -293,7 +293,6 @@ function MathLine({
   );
 }
 
-const rtl = { textAlign: 'right', writingDirection: 'rtl' } as const;
 const ltrRight = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
 const styles = StyleSheet.create({
@@ -316,11 +315,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.space.xxxs,
   },
   wordmarkMarkBig: { borderRadius: theme.radius.xl, paddingHorizontal: theme.space.xs },
-  tagline: { ...theme.font.body, color: theme.color.inkMuted, ...rtl },
-  title: { ...theme.font.screenTitle, color: theme.color.ink, ...rtl },
+  tagline: { ...theme.font.body, color: theme.color.inkMuted, textAlign: 'right' },
+  title: { ...theme.font.screenTitle, color: theme.color.ink, textAlign: 'right' },
   // A French line (the class question): LTR, still at the reading start.
   ltr: { writingDirection: 'ltr' },
-  lead: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
+  lead: { ...theme.font.small, color: theme.color.inkMuted, textAlign: 'right' },
   nudge: {
     ...theme.font.small,
     color: theme.color.error.noteText,
@@ -330,7 +329,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.chip,
     paddingHorizontal: theme.space.md,
     paddingVertical: theme.space.xs,
-    ...rtl,
+    textAlign: 'right',
   },
   promise: { gap: theme.space.xxs },
   tutor: {
@@ -518,5 +517,5 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     writingDirection: 'ltr',
   },
-  rememberedText: { ...theme.font.small, color: theme.color.correct.text, ...rtl },
+  rememberedText: { ...theme.font.small, color: theme.color.correct.text, textAlign: 'right' },
 });

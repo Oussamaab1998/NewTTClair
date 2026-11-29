@@ -64,7 +64,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.inkMuted,
-    writingDirection: 'rtl',
   },
   line: {
     flexDirection: theme.reading.row,
@@ -91,6 +90,5 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     fontFamily: theme.font.family.ui.medium,
     color: theme.color.ink,
-    writingDirection: 'rtl',
   },
 });

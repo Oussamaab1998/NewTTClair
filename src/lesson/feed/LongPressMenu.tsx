@@ -131,7 +131,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     fontSize: theme.font.size.body,
     textAlign: 'right',
-    writingDirection: 'rtl',
     color: theme.color.textPrimary,
   },
   quote: {
@@ -151,7 +150,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.regular,
     fontSize: theme.font.size.reading,
     textAlign: 'right',
-    writingDirection: 'rtl',
     color: theme.color.actionPrimary,
   },
   cancel: { color: theme.color.textSecondary },
@@ -166,6 +164,5 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.inkMuted,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
 });

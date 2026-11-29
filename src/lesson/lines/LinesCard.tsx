@@ -601,7 +601,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.inkMuted,
-    writingDirection: 'rtl',
     textAlign: 'right',
   },
   page: {
@@ -689,7 +688,6 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.small,
     color: theme.color.actionPrimary,
     backgroundColor: theme.editor.color.activeSlotBackground,
-    writingDirection: 'rtl',
   },
   // Above the LTR field's end: no layout shift, the line and cursor stay visible.
   undoChip: {
@@ -710,7 +708,6 @@ const styles = StyleSheet.create({
   undoChipText: {
     fontSize: theme.font.size.small,
     color: theme.color.textPrimary,
-    writingDirection: 'rtl',
   },
   undoChipAction: {
     color: theme.color.actionPrimary,

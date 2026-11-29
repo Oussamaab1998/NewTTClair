@@ -1002,7 +1002,6 @@ const styles = StyleSheet.create({
     fontSize: theme.font.size.small,
     color: theme.color.ink,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   issue: {
     padding: theme.space.sm,

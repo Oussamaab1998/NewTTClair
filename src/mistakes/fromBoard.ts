@@ -20,7 +20,7 @@ import type { EventDraft } from '../telemetry/events';
 import { noteError, noteFix, type ErrorLog, type ErrorNote } from './log';
 
 export type FoundError = Omit<ErrorNote, 'at'> & {
-  source: 'line' | 'pick' | 'similar';
+  source: 'line' | 'pick' | 'similar' | 'proof';
 };
 
 export interface ActErrors {
@@ -118,6 +118,32 @@ export function errorsOfAct(
     }
   }
 
+  // A proof chain (C1): a wrong sentence or reason, or « vrai, mais pas assez ».
+  if (
+    a.kind === 'proof' &&
+    at &&
+    (r.out.reason === 'proof_wrong' || r.out.reason === 'proof_not_enough')
+  ) {
+    const last = r.state.proofs?.[at.frameId]?.last;
+    const id =
+      last?.result === 'wrong'
+        ? last.misconceptionId
+        : last?.result === 'not_enough'
+          ? 'proof.reason_not_enough'
+          : null;
+    if (id && last) {
+      out.errors.push({
+        ...where,
+        id,
+        frameId: at.frameId,
+        node: null,
+        kind: 'pick',
+        line: last.slot,
+        source: 'proof',
+      });
+    }
+  }
+
   // A similar question, reviewed when he submits it.
   if (
     a.kind === 'continue' &&
@@ -178,6 +204,41 @@ export function withActErrors(
 }
 
 /** The `error_noted` events of an act (no line text in them). */
+/** The `proof_step` event of an act on a proof chain (hard rule 5). */
+export function proofEvents(
+  ctx: QuestionCtx,
+  before: ConductorState,
+  a: StudentAct,
+  r: { state: ConductorState; out: ActOut },
+): EventDraft[] {
+  const at = view(ctx, before);
+  if (a.kind !== 'proof' || !at) {
+    return [];
+  }
+  const last = r.state.proofs?.[at.frameId]?.last;
+  if (!last) {
+    return [];
+  }
+  const p = a.act;
+  return [
+    {
+      t: 'proof_step' as const,
+      questionId: ctx.questionId,
+      stepId: at.frameId,
+      slot: last.slot,
+      act:
+        p.t === 'claim_line' || p.t === 'claim_pick'
+          ? 'claim'
+          : p.t === 'reasons'
+            ? 'reasons'
+            : p.t,
+      result: last.result,
+      ...(last.result === 'wrong' && { misconceptionId: last.misconceptionId }),
+      ...(p.t === 'reasons' && { refs: p.refs.slice(0, 8) }),
+    },
+  ];
+}
+
 export function errorEvents(
   found: ActErrors,
   questionId: string,

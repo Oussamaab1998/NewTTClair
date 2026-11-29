@@ -6,6 +6,7 @@
  * question's skills, the earlier presses, and the model from the route.
  * Pure: the board passes what it has.
  */
+import { explainLanguage } from '../../i18n/explain';
 import type { Ladder } from '../../content/help/schema';
 import type { Rich } from '../../content/schema';
 import type { QuestionCtx } from '../../hybrid/conductor/conductor';
@@ -136,5 +137,6 @@ export function helpRequest(o: {
     errors: o.errors.text,
     menu: o.menu,
     model: HELP_MODEL,
+    ...(explainLanguage() === 'fr' && { language: 'fr' as const }),
   };
 }

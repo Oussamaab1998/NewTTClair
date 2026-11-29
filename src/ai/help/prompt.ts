@@ -5,6 +5,7 @@
  * warm-up, earlier presses, the press itself). Apart from the lesson's move
  * prompts (src/ai/move), whose bytes are pinned by their golden tests.
  */
+import { FRENCH_ANSWER } from '../prompt/language';
 import { bannedSentence } from '../prompt/lexicon';
 import { TEACHER_BANNED } from '../teacher/prompt';
 import { HELP_BLOCKS_MAX, HELP_TOOL, SCHEMA_TOOL } from './tool';
@@ -116,6 +117,9 @@ export function helpUserText(req: HelpRequest): string {
       clip(req.about, 1_200),
       'Explain that same answer differently (another picture, simpler words); never repeat it.',
     );
+  }
+  if (req.language === 'fr') {
+    out.push(FRENCH_ANSWER);
   }
   out.push(
     '# Now',

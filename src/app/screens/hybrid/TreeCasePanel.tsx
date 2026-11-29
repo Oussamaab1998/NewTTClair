@@ -180,14 +180,12 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textPrimary,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   label: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   ltr: {
     ...theme.font.paper,

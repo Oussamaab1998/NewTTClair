@@ -180,6 +180,39 @@ export function stepNotationOf(
   return g.domain === 'analysis' && mains.length > 0 ? { reals: true } : null;
 }
 
+/**
+ * The notation of a whole question written on one sheet (a similar
+ * question, UX retest 2026-11-25, K1): the keys of all its line nodes
+ * together (lim and ∞, relations, α, the printed names, the lim points),
+ * else e, ln and powers on an analysis question's value lines.
+ */
+export function graphNotationOf(g: Graph | undefined): StepNotation | null {
+  if (!g) {
+    return null;
+  }
+  const all = g.nodes
+    .filter(isLineNode)
+    .map(notationOf)
+    .filter((n): n is StepNotation => n !== null);
+  if (all.length === 0) {
+    return g.domain === 'analysis' && g.nodes.some(n => n.main)
+      ? { reals: true }
+      : null;
+  }
+  const union = (k: 'limitPoints' | 'names') => [
+    ...new Set(all.flatMap(n => n[k] ?? [])),
+  ];
+  const limitPoints = union('limitPoints');
+  const names = union('names');
+  return {
+    ...(all.some(n => n.limits) && { limits: true }),
+    ...(all.some(n => n.relations) && { relations: true }),
+    ...(all.some(n => n.alpha) && { alpha: true }),
+    ...(limitPoints.length > 0 && { limitPoints }),
+    ...(names.length > 0 && { names }),
+  };
+}
+
 /** The letter a node's lines are written with (x, n), or null (numbers only). */
 export function lettersOfNode(n: GraphNode | undefined): 'x' | 'n' | null {
   if (!n) {

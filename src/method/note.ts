@@ -74,6 +74,8 @@ export type MethodNote =
     }
   /** A card placed before what it uses: the card and what it still needs. */
   | { kind: 'plan_violation'; card: Rich; needs: Rich[] }
+  /** His recipe holds sentences that do not belong in it (distractors): they are named, he takes them out. */
+  | { kind: 'recipe_wrong'; cards: Rich[] }
   /** One neutral sentence; `line` is the student's own line when it is shown; `check` is the product to compute (multiply back). */
   | { kind: 'neutral'; code: NeutralCode; line?: string; check?: string }
   /** What a claim predicts on the real numbers, against what the engine counts. */

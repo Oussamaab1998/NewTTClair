@@ -6,6 +6,7 @@
  * replies. Moved out of the reducer with no change of behaviour (plan v2 A1).
  */
 import type { ResolvedAnswer } from '../content/loader';
+import type { ComponentSpec } from '../components/contract';
 import type { Misconception, MethodFrameStep, Rich } from '../content/schema';
 import type { AnswerValue } from '../lesson/session/types';
 import { evaluatorOf } from './cards';
@@ -41,7 +42,9 @@ export type ReplyPart =
       kind: 'message';
       tone: ReplyTone;
       message: 'wrong' | 'correct' | 'invalidInput';
-    };
+    }
+  /** A known mistake, seen: a picture right under its message (F1). */
+  | { kind: 'picture'; on: string; component: ComponentSpec; prompt?: Rich };
 
 type Frame<T extends MethodFrameStep['frame']['type']> = Extract<
   MethodFrameStep['frame'],
@@ -63,6 +66,34 @@ const message = (
   tone: ReplyTone,
   m: 'wrong' | 'correct' | 'invalidInput',
 ): ReplyPart => ({ kind: 'message', tone, message: m });
+
+/**
+ * The step's picture for the mistake explained now (`explained`: its id, as
+ * the verdict gives it), after the mistake's message and notes: words
+ * first, then the picture he tries (docs/VISUALS_AUDIT.md F1). Nothing
+ * changes when the step has none.
+ */
+export function withMistakePicture(
+  step: Pick<MethodFrameStep, 'mistakePictures'>,
+  explained: string | undefined,
+  parts: readonly ReplyPart[],
+): ReplyPart[] {
+  const bare = (id: string) => id.replace(/^mut\./, '');
+  const pic =
+    explained === undefined
+      ? undefined
+      : step.mistakePictures?.find(x => bare(x.on) === bare(explained));
+  if (!pic) {
+    return [...parts];
+  }
+  const part: ReplyPart = {
+    kind: 'picture',
+    on: bare(pic.on),
+    component: pic.component,
+    ...(pic.prompt && { prompt: pic.prompt }),
+  };
+  return [...parts, part];
+}
 
 /** A known slip's message: the confirmed wording when the engine is sure. */
 function slipText(
@@ -564,11 +595,16 @@ export function replyForRepairStage(
 // ---------------------------------------------------------------------------
 // The recipe: 3 to 5 sentence cards in his order, next to the clean recipe.
 
-/** Null when the pick is not 3 to 5 distinct cards of the pool (the act is ignored). */
+/**
+ * Null when the pick is not 3 to 5 distinct cards of the pool (the act is
+ * ignored). A pick holding a distractor is not taken: `wrong` is set and the
+ * reply names those sentences, so he takes them out and confirms again (a
+ * false sentence never sits in a recipe marked done).
+ */
 export function replyForRecipe(
   f: Frame<'recipe'>,
   ids: readonly string[],
-): { picked: string[]; parts: ReplyPart[] } | null {
+): { picked: string[]; parts: ReplyPart[]; wrong: boolean } | null {
   const byId = new Map(f.pool.map(c => [c.id, c]));
   const picked = ids.slice(0, 5);
   if (
@@ -578,8 +614,24 @@ export function replyForRecipe(
   ) {
     return null;
   }
+  const distractors = picked
+    .map(id => byId.get(id)!)
+    .filter(c => c.kind === 'distractor');
+  if (distractors.length > 0) {
+    return {
+      picked,
+      wrong: true,
+      parts: [
+        note('warning', {
+          kind: 'recipe_wrong',
+          cards: distractors.map(c => c.text),
+        }),
+      ],
+    };
+  }
   return {
     picked,
+    wrong: false,
     parts: [
       note('info', {
         kind: 'recipe',

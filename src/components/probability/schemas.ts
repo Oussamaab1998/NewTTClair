@@ -8,7 +8,7 @@
  */
 import { z } from 'zod';
 
-import { RichSchema } from '../../content/schema';
+import { RichPropsSchema } from '../../content/schema';
 import {
   BallSchema,
   DrawSchema,
@@ -171,7 +171,7 @@ export const UrnPropsSchema = z
     markDuplicates: z.boolean().default(true),
     /** Shows the value of the selected draw (e.g. the product) once k balls are chosen. */
     valueFn: ValueFnSchema.optional(),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
     /** The board's gate: explored once he has drawn k balls (select mode only). */
     explore: exploreField,
   })
@@ -210,7 +210,7 @@ export const OutcomeSpacePropsSchema = z
     /** Outcome ids to emphasize. */
     highlight: z.array(z.string()).optional(),
     markDuplicates: z.boolean().default(true),
-    insight: RichSchema.optional(),
+    insight: RichPropsSchema.optional(),
     /** The board's gate: explored at his first tap on a draw (or a value of the legend). */
     explore: exploreField,
   })
@@ -239,7 +239,7 @@ export const EventPickerPropsSchema = z
     ...experimentFields,
     valueFn: ValueFnSchema.optional(),
     event: EventSpecSchema,
-    prompt: RichSchema.optional(),
+    prompt: RichPropsSchema.optional(),
     /** "live": the selected/total fraction updates on every tap; "on_submit": shown once correct. */
     reveal: z.enum(['live', 'on_submit']).default('on_submit'),
     showFraction: z.boolean().default(true),

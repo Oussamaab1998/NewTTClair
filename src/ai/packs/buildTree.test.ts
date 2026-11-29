@@ -79,6 +79,29 @@ describe('the given numbers of a tree question', () => {
     // A fraction's parts are numbers of their own there (\frac is not read).
     expect(givenNumbers(urn, ['\\frac{5}{12}'])).toEqual(['5', '12']);
   });
+
+  it('a formula’s decimal with a LaTeX comma is one number (18{,}95, not 18 and 95)', () => {
+    const wording = 'Montrer que $f(x) - HM < 0{,}1 \\iff x > 18{,}95$';
+    expect(givenNumbers(null, [wording])).toEqual(['0.1', '18.95']);
+    // After the figure's fractions; a set's comma is no decimal.
+    expect(
+      givenNumbers(tree, ['$p = 0{,}25$ et $\\{1, 2\\}$']).slice(-3),
+    ).toEqual(['0.25', '1', '2']);
+    // 3s-se-asymptotes-ex2, 5.a: its value tiles (simulator, 2026-11-29).
+    const entry = CATALOG.find(e => e.id === '3s-se-asymptotes-ex2')!;
+    if (!entry.result.ok) {
+      throw new Error(entry.result.errors.join('\n'));
+    }
+    const q = buildExercisePack(
+      entry.result.loaded,
+      entry.raw as never,
+    ).questions.get('la2_5a')!;
+    expect(q.given).toEqual(expect.arrayContaining(['0.1', '18.95']));
+    expect(q.given).not.toContain('95');
+    expect(buildTiles(q.given, []).map(t => t.text)).toEqual(
+      expect.arrayContaining(['0,1', '18,95']),
+    );
+  });
 });
 
 describe(`the notes of ${TREE}`, () => {

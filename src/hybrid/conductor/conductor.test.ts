@@ -290,6 +290,39 @@ describe('conductor: picks, similar questions and the end', () => {
     expect(view(ctx, twist.state)).toBeNull();
   });
 
+  it('names a sentence that does not belong in his recipe and keeps the step until he takes it out', () => {
+    const atRecipe = play(
+      [{ kind: 'choice', optionId: 'r_true' }, line('60/120=1/2')],
+      toPick(),
+    ).state;
+    expect(view(ctx, atRecipe)?.type).toBe('recipe');
+    const withDistractor = play(
+      [{ kind: 'order', ids: ['rc_read', 'rc_d1', 'rc_total', 'rc_divide'] }],
+      atRecipe,
+    );
+    expect(withDistractor.out).toMatchObject({
+      tier: 'instant',
+      reason: 'recipe_wrong',
+      advanced: false,
+    });
+    expect(withDistractor.out.reply).toEqual([
+      expect.objectContaining({
+        kind: 'note',
+        note: expect.objectContaining({
+          kind: 'recipe_wrong',
+          cards: [expect.anything()],
+        }),
+      }),
+    ]);
+    expect(view(ctx, withDistractor.state)?.type).toBe('recipe');
+    const clean = play(
+      [{ kind: 'order', ids: ['rc_read', 'rc_total', 'rc_fav', 'rc_divide'] }],
+      withDistractor.state,
+    );
+    expect(clean.out).toMatchObject({ reason: 'recipe', advanced: true });
+    expect(view(ctx, clean.state)?.type).toBe('similar');
+  });
+
   it('lets him simplify after an unsimplified result (only the conductor credits)', () => {
     const atRatio = play(
       [{ kind: 'choice', optionId: 'r_true' }],

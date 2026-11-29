@@ -1,876 +1,1364 @@
 {
- "exerciseId": "bac2022c-ex2",
- "contentVersion": "trips-ex2-0.1.0",
- "reviewed": false,
- "overview": {
-  "says": {
-   "ar": [
-    {
-     "ar": "عندنا صندوق فيه خمسة كور عليهم أرقام، ونجبدو زوز مع بعض. نحسبو احتمالين، ومن بعد نبنيو قانون الجداء، ونكمّلو بالمتوسّط والتبعثر متاعو."
-    }
-   ]
-  },
-  "questions": [
-   {
-    "id": "1a",
+  "exerciseId": "bac2022c-ex2",
+  "contentVersion": "trips-ex2-0.1.0",
+  "reviewed": false,
+  "overview": {
     "says": {
-     "ar": [
-      {
-       "ar": "نحسبو احتمال إنّو الكورتين عليهم نفس الرقم."
-      }
-     ]
-    },
-    "link": {
-     "ar": [
-      {
-       "ar": "التيراجات الكل اللي نعدّوهم هنا يخدمونا في الأسئلة الجايين."
-      }
-     ]
-    }
-   },
-   {
-    "id": "1b",
-    "says": {
-     "ar": [
-      {
-       "ar": "نورّيو احتمال إنّو على الأقل كورة وحدة عليها صفر."
-      }
-     ]
-    },
-    "link": {
-     "ar": [
-      {
-       "ar": "الحدث هذا يرجع كي يكون الجداء صفر."
-      }
-     ]
-    }
-   },
-   {
-    "id": "2a",
-    "says": {
-     "ar": [
-      {
-       "ar": "نلقاو القيم اللي ياخذها الجداء، والاحتمال متاع كل قيمة."
-      }
-     ]
-    },
-    "link": {
-     "ar": [
-      {
-       "ar": "الجدول هذا هو اللي نحسبو بيه المتوسّط والتبعثر."
-      }
-     ]
-    }
-   },
-   {
-    "id": "2b",
-    "says": {
-     "ar": [
-      {
-       "ar": "نحسبو المتوسّط والتبعثر متاع الجداء."
-      }
-     ]
-    }
-   },
-   {
-    "id": "c3a",
-    "says": {
-     "ar": [
-      {
-       "ar": "نعاودو التجربة برشا مرّات ونحسبو احتمال نجاح وحيد."
-      }
-     ]
-    },
-    "link": {
-     "ar": [
-      {
-       "ar": "احتمال النجاح هو الحدث متاع السؤال الأوّل."
-      }
-     ]
-    }
-   },
-   {
-    "id": "c3b",
-    "says": {
-     "ar": [
-      {
-       "ar": "نلقاو أصغر عدد مرّات باش المتوسّط يوصل للمطلوب."
-      }
-     ]
-    }
-   }
-  ]
- },
- "questions": {
-  "1a": {
-   "have": [
-    {
-     "says": {
       "ar": [
-       {
-        "ar": "صندوق فيه خمسة كور، عليهم الأرقام هاذي:"
-       }
+        {
+          "ar": "عندنا صندوق فيه خمسة كور عليهم أرقام، ونجبدو زوز مع بعض. نحسبو زوز "
+        },
+        {
+          "fr": "probabilités"
+        },
+        {
+          "ar": ". من بعد نكتبو "
+        },
+        {
+          "fr": "la loi de probabilité"
+        },
+        {
+          "ar": " متاع الجداء، ونكمّلو بـ"
+        },
+        {
+          "fr": "l'espérance"
+        },
+        {
+          "ar": " و"
+        },
+        {
+          "fr": "la variance"
+        },
+        {
+          "ar": " متاعو."
+        }
       ],
-      "math": "-1, \\; 0, \\; 0, \\; 1, \\; 2"
-     }
+      "simple": "On a une urne avec cinq boules numérotées, et on en tire deux ensemble. On calcule deux probabilités. Puis on écrit la loi de probabilité du produit, et on finit par son espérance et sa variance."
     },
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "نجبدو زوز كور مع بعض، والتيراجات الكل عندهم نفس الحظ."
-       }
-      ]
-     }
-    }
-   ],
-   "goal": {
-    "says": {
-     "ar": [
+    "questions": [
       {
-       "ar": "نحسبو احتمال إنّو الكورتين يكونو عليهم نفس الرقم."
-      }
-     ],
-     "math": "p(A)"
-    }
-   },
-   "steps": [
-    {
-     "card": "c_total",
-     "title": {
-      "ar": [
-       {
-        "ar": "التيراجات الكل"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نعدّو قدّاش من تيراج ممكن."
-       }
-      ]
-     }
-    },
-    {
-     "card": "c_fav",
-     "title": {
-      "ar": [
-       {
-        "ar": "نفس الرقم"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نلقاو التيراجات اللي فيها رقمين كيف كيف."
-       }
-      ]
-     }
-    },
-    {
-     "card": "c_ratio",
-     "title": {
-      "ar": [
-       {
-        "ar": "القسمة"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نقسمو اللي تعجب على الكل."
-       }
-      ]
-     }
-    }
-   ],
-   "finish": {
-    "says": {
-     "ar": [
+        "id": "1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو "
+            },
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " إنّو الكورتين عليهم نفس الرقم."
+            }
+          ],
+          "simple": "On calcule la probabilité que les deux boules aient le même numéro."
+        },
+        "link": {
+          "ar": [
+            {
+              "ar": "الـ "
+            },
+            {
+              "fr": "tirages"
+            },
+            {
+              "ar": " الكل اللي نعدّوهم هنا يخدمونا في الأسئلة الجايين."
+            }
+          ],
+          "simple": "Tous les tirages qu'on compte ici nous servent dans les questions suivantes."
+        }
+      },
       {
-       "ar": "النتيجة احتمال: بين الصفر والواحد، ومبسّطة."
+        "id": "1b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نورّيو "
+            },
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " إنّو تكون "
+            },
+            {
+              "fr": "au moins une"
+            },
+            {
+              "ar": " كورة عليها صفر."
+            }
+          ],
+          "simple": "On montre la probabilité d'avoir au moins une boule numérotée 0."
+        },
+        "link": {
+          "ar": [
+            {
+              "fr": "l'événement"
+            },
+            {
+              "ar": " هذا يرجع كي يكون الجداء صفر."
+            }
+          ],
+          "simple": "Cet événement revient quand le produit est nul."
+        }
+      },
+      {
+        "id": "2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو القيم اللي ياخذها الجداء، و"
+            },
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " متاع كل قيمة."
+            }
+          ],
+          "simple": "On trouve les valeurs que prend le produit, et la probabilité de chaque valeur."
+        },
+        "link": {
+          "ar": [
+            {
+              "ar": "الجدول هذا هو اللي نحسبو بيه "
+            },
+            {
+              "fr": "l'espérance"
+            },
+            {
+              "ar": " و"
+            },
+            {
+              "fr": "la variance"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Ce tableau sert à calculer l'espérance et la variance."
+        }
+      },
+      {
+        "id": "2b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو "
+            },
+            {
+              "fr": "l'espérance"
+            },
+            {
+              "ar": " و"
+            },
+            {
+              "fr": "la variance"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "X"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On calcule l'espérance et la variance de X."
+        }
+      },
+      {
+        "id": "c3a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نعاودو التجربة برشا مرّات ونحسبو "
+            },
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "un seul succès"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On répète l'épreuve plusieurs fois et on calcule la probabilité d'un seul succès."
+        },
+        "link": {
+          "ar": [
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "le succès"
+            },
+            {
+              "ar": " تجي من "
+            },
+            {
+              "fr": "l'événement"
+            },
+            {
+              "ar": " متاع السؤال الأوّل."
+            }
+          ],
+          "simple": "La probabilité du succès vient de l'événement de la première question."
+        }
+      },
+      {
+        "id": "c3b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو أصغر عدد مرّات باش "
+            },
+            {
+              "fr": "l'espérance"
+            },
+            {
+              "ar": " توصل للمطلوب."
+            }
+          ],
+          "simple": "On cherche le plus petit nombre de fois pour que l'espérance atteigne le nombre demandé."
+        }
       }
-     ]
-    }
-   },
-   "after": [
-    {
-     "kind": "recipe",
-     "says": {
-      "ar": [
-       {
-        "ar": "تكتب الوصفة متاعك."
-       }
-      ]
-     }
-    },
-    {
-     "kind": "similar",
-     "says": {
-      "ar": [
-       {
-        "ar": "تحلّ سؤال شبيه وحدك."
-       }
-      ]
-     }
-    }
-   ]
-  },
-  "1b": {
-   "changed": {
-    "ar": [
-     {
-      "ar": "نفس الصندوق ونفس التيراج. اللي تبدّل هو الحدث: على الأقل كورة وحدة عليها صفر."
-     }
     ]
-   },
-   "have": [
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "التيراجات الكل، من السؤال اللي قبل."
-       }
-      ]
-     },
-     "carried": {
-      "from": "1a",
-      "node": "total"
-     }
-    },
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "في الصندوق زوز كور عليهم صفر، وثلاثة كور بلاش صفر."
-       }
-      ]
-     }
-    }
-   ],
-   "goal": {
-    "says": {
-     "ar": [
-      {
-       "ar": "النتيجة مكتوبة في النص: المطلوب هو الحساب اللي يوصّل ليها."
-      }
-     ],
-     "math": "p(B) = \\frac{7}{10}"
-    }
-   },
-   "steps": [
-    {
-     "card": "c_total",
-     "title": {
-      "ar": [
-       {
-        "ar": "التيراجات الكل"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نفس العدد متاع السؤال اللي قبل."
-       }
-      ]
-     },
-     "reuse": {
-      "from": "1a",
-      "node": "total"
-     }
-    },
-    {
-     "card": "c_none",
-     "title": {
-      "ar": [
-       {
-        "ar": "العكس"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نحسبو احتمال إنّو حتى كورة ما عليها صفر."
-       }
-      ]
-     }
-    },
-    {
-     "card": "c_result",
-     "title": {
-      "ar": [
-       {
-        "ar": "النتيجة"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "من احتمال العكس نوصلو للنتيجة."
-       }
-      ]
-     }
-    }
-   ],
-   "finish": {
-    "says": {
-     "ar": [
-      {
-       "ar": "النتيجة لازم تطلع هي اللي مكتوبة في النص."
-      }
-     ]
-    }
-   },
-   "after": [
-    {
-     "kind": "recipe",
-     "says": {
-      "ar": [
-       {
-        "ar": "تكتب الوصفة متاعك."
-       }
-      ]
-     }
-    },
-    {
-     "kind": "similar",
-     "says": {
-      "ar": [
-       {
-        "ar": "تحلّ سؤال شبيه وحدك."
-       }
-      ]
-     }
-    }
-   ]
   },
-  "2a": {
-   "changed": {
-    "ar": [
-     {
-      "ar": "توّا نضربو الرقمين اللي على الكورتين، ونلقاو كل القيم الممكنة متاع الجداء."
-     }
-    ]
-   },
-   "have": [
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "التيراجات الكل."
-       }
-      ]
-     },
-     "carried": {
-      "from": "1a",
-      "node": "total"
-     }
-    },
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "احتمال إنّو على الأقل كورة وحدة عليها صفر، من السؤال اللي قبل."
-       }
-      ]
-     },
-     "carried": {
-      "from": "1b",
-      "node": "result"
-     }
-    }
-   ],
-   "goal": {
-    "says": {
-     "ar": [
-      {
-       "ar": "نكتبو قانون الجداء: كل قيمة والاحتمال متاعها."
-      }
-     ],
-     "math": "X"
-    }
-   },
-   "steps": [
-    {
-     "card": "c_values",
-     "title": {
-      "ar": [
-       {
-        "ar": "القيم"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نختارو القيم الكل اللي ينجّم ياخذها الجداء."
-       }
-      ]
-     }
-    },
-    {
-     "card": "c_reuse",
-     "title": {
-      "ar": [
-       {
-        "ar": "الجداء صفر"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نشوفو كان احتمال الجداء صفر نعرفوه ديجا."
-       }
-      ]
-     }
-    },
-    {
-     "card": "c_others",
-     "title": {
-      "ar": [
-       {
-        "ar": "القيم الأخرى"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "لكل قيمة أخرى نعدّو التيراجات اللي يعطيوها."
-       }
-      ]
-     }
-    },
-    {
-     "card": "c_check",
-     "title": {
-      "ar": [
-       {
-        "ar": "المجموع"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نتأكدو إنّ الاحتمالات الكل مع بعضهم يعطيو الواحد."
-       }
-      ]
-     }
-    }
-   ],
-   "finish": {
-    "says": {
-     "ar": [
-      {
-       "ar": "القانون يتكتب في جدول: القيم فوق، والاحتمالات تحت."
-      }
-     ]
-    }
-   },
-   "after": [
-    {
-     "kind": "recipe",
-     "says": {
-      "ar": [
-       {
-        "ar": "تكتب الوصفة متاعك."
-       }
-      ]
-     }
-    },
-    {
-     "kind": "similar",
-     "says": {
-      "ar": [
-       {
-        "ar": "تحلّ سؤال شبيه وحدك."
-       }
-      ]
-     }
-    }
-   ]
-  },
-  "2b": {
-   "changed": {
-    "ar": [
-     {
-      "ar": "عندنا القانون: توّا نحسبو منو عددين."
-     }
-    ]
-   },
-   "have": [
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "قانون الجداء، من السؤال اللي قبل."
-       }
-      ]
-     },
-     "fr": "x : −2, −1, 0, 2 ; p : 1/10, 1/10, 7/10, 1/10"
-    }
-   ],
-   "goal": {
-    "says": {
-     "ar": [
-      {
-       "ar": "نحسبو المتوسّط، ومن بعد التبعثر."
-      }
-     ],
-     "math": "E(X) \\text{ et } V(X)"
-    }
-   },
-   "steps": [
-    {
-     "card": "c_mean",
-     "title": {
-      "ar": [
-       {
-        "ar": "المتوسّط"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نحسبو المتوسّط من الجدول."
-       }
-      ]
-     }
-    },
-    {
-     "card": "c_square",
-     "title": {
-      "ar": [
-       {
-        "ar": "متوسّط المربّعات"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نعاودو نفس الحساب بالمربّعات."
-       }
-      ]
-     }
-    },
-    {
-     "card": "c_var",
-     "title": {
-      "ar": [
-       {
-        "ar": "التبعثر"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "من الحسابين اللي قبل نطلّعو التبعثر."
-       }
-      ]
-     }
-    }
-   ],
-   "finish": {
-    "says": {
-     "ar": [
-      {
-       "ar": "التبعثر ما يطلعش سالب."
-      }
-     ]
-    }
-   },
-   "after": [
-    {
-     "kind": "recipe",
-     "says": {
-      "ar": [
-       {
-        "ar": "تكتب الوصفة متاعك."
-       }
-      ]
-     }
-    },
-    {
-     "kind": "similar",
-     "says": {
-      "ar": [
-       {
-        "ar": "تحلّ سؤال شبيه وحدك."
-       }
-      ]
-     }
-    }
-   ]
-  },
-  "c3a": {
-   "changed": {
-    "ar": [
-     {
-      "ar": "توّا نعاودو التجربة كاملة برشا مرّات، والكور يرجعو للصندوق كل مرّة. نعدّو قدّاش من مرّة يطلع على الأقل صفر."
-     }
-    ]
-   },
-   "have": [
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "احتمال إنّو على الأقل كورة وحدة عليها صفر، في مرّة وحدة."
-       }
-      ]
-     },
-     "carried": {
-      "from": "1b",
-      "node": "result"
-     }
-    },
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "عدد المرّات حرف: نكتبو النتيجة بيه."
-       }
-      ]
-     }
-    }
-   ],
-   "goal": {
-    "says": {
-     "ar": [
-      {
-       "ar": "نحسبو احتمال إنّو الحدث يطلع مرّة وحدة برك."
-      }
-     ],
-     "math": "P(Y = 1)"
-    }
-   },
-   "steps": [
-    {
-     "card": "c_type",
-     "title": {
-      "ar": [
-       {
-        "ar": "نوع القانون"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نختارو القانون متاع العدد اللي نعدّوه."
-       }
-      ]
-     }
-    },
-    {
-     "card": "c_p",
-     "title": {
-      "ar": [
-       {
-        "ar": "احتمال النجاح"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "احتمال النجاح في المرّة الوحدة."
-       }
-      ]
-     },
-     "reuse": {
-      "from": "1b",
-      "node": "result"
-     }
-    },
-    {
-     "card": "c_law",
-     "title": {
-      "ar": [
-       {
-        "ar": "القاعدة"
-       }
-      ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نكتبو الاحتمال بالقاعدة، بعدد المرّات."
-       }
-      ]
-     }
-    }
-   ],
-   "finish": {
-    "says": {
-     "ar": [
-      {
-       "ar": "النتيجة قاعدة فيها عدد المرّات، ونجرّبوها بعدد صغير."
-      }
-     ]
-    }
-   },
-   "after": [
-    {
-     "kind": "recipe",
-     "says": {
-      "ar": [
-       {
-        "ar": "تكتب الوصفة متاعك."
-       }
-      ]
-     }
-    },
-    {
-     "kind": "similar",
-     "says": {
-      "ar": [
-       {
-        "ar": "تحلّ سؤال شبيه وحدك."
-       }
-      ]
-     }
-    }
-   ]
-  },
-  "c3b": {
-   "changed": {
-    "ar": [
-     {
-      "ar": "نفس التجربة المعاودة. توّا نحبّو أصغر عدد مرّات."
-     }
-    ]
-   },
-   "have": [
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "احتمال النجاح في المرّة الوحدة."
-       }
-      ]
-     },
-     "carried": {
-      "from": "1b",
-      "node": "result"
-     }
-    },
-    {
-     "says": {
-      "ar": [
-       {
-        "ar": "المتوسّط لازم يوصل للعدد هذا:"
-       }
+  "questions": {
+    "1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "صندوق فيه خمسة كور، عليهم الأرقام هذي:"
+              }
+            ],
+            "math": "-1, \\; 0, \\; 0, \\; 1, \\; 2",
+            "simple": "Une urne avec cinq boules, qui portent ces numéros :"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نجبدو زوز كور مع بعض، والـ "
+              },
+              {
+                "fr": "tirages"
+              },
+              {
+                "ar": " الكل عندهم نفس الحظ."
+              }
+            ],
+            "simple": "On tire deux boules ensemble, et tous les tirages ont la même chance."
+          }
+        }
       ],
-      "math": "5"
-     }
-    }
-   ],
-   "goal": {
-    "says": {
-     "ar": [
-      {
-       "ar": "أصغر عدد مرّات باش المتوسّط يوصل للمطلوب."
-      }
-     ],
-     "math": "n"
-    }
-   },
-   "steps": [
-    {
-     "card": "c_mean",
-     "title": {
-      "ar": [
-       {
-        "ar": "المتوسّط"
-       }
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو "
+            },
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " إنّو الكورتين يكونو عليهم نفس الرقم."
+            }
+          ],
+          "math": "p(A)",
+          "simple": "On calcule la probabilité que les deux boules portent le même numéro."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_total",
+          "title": {
+            "ar": [
+              {
+                "ar": "الـ "
+              },
+              {
+                "fr": "tirages"
+              },
+              {
+                "ar": " الكل"
+              }
+            ],
+            "simple": "Tous les tirages"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّو قدّاش من "
+              },
+              {
+                "fr": "tirage"
+              },
+              {
+                "ar": " ممكن."
+              }
+            ],
+            "simple": "On compte combien de tirages sont possibles."
+          }
+        },
+        {
+          "card": "c_fav",
+          "title": {
+            "ar": [
+              {
+                "ar": "نفس الرقم"
+              }
+            ],
+            "simple": "Même numéro"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو الـ "
+              },
+              {
+                "fr": "tirages"
+              },
+              {
+                "ar": " اللي فيها رقمين كيف كيف."
+              }
+            ],
+            "simple": "On trouve les tirages avec deux numéros pareils."
+          }
+        },
+        {
+          "card": "c_ratio",
+          "title": {
+            "ar": [
+              {
+                "ar": "القسمة"
+              }
+            ],
+            "simple": "La division"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقسمو الـ "
+              },
+              {
+                "fr": "tirages"
+              },
+              {
+                "ar": " اللي فيها "
+              },
+              {
+                "fr": "l'événement"
+              },
+              {
+                "ar": " على الـ "
+              },
+              {
+                "fr": "tirages"
+              },
+              {
+                "ar": " الكل."
+              }
+            ],
+            "simple": "On divise les tirages de l'événement par tous les tirages."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "النتيجة "
+            },
+            {
+              "fr": "probabilité"
+            },
+            {
+              "ar": ": بين الصفر والواحد، ومبسّطة."
+            }
+          ],
+          "simple": "Le résultat est une probabilité : entre zéro et un, et simplifiée."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب الوصفة متاعك."
+              }
+            ],
+            "simple": "Tu écris ta recette."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تحلّ سؤال شبيه وحدك."
+              }
+            ],
+            "simple": "Tu fais seul une question semblable."
+          }
+        }
       ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "نكتبو المتوسّط بعدد المرّات."
-       }
-      ]
-     }
     },
-    {
-     "card": "c_bound",
-     "title": {
-      "ar": [
-       {
-        "ar": "الحدّ"
-       }
+    "1b": {
+      "changed": {
+        "ar": [
+          {
+            "ar": "نفس الصندوق ونفس الـ"
+          },
+          {
+            "fr": "tirage"
+          },
+          {
+            "ar": ". اللي تبدّل هو "
+          },
+          {
+            "fr": "l'événement"
+          },
+          {
+            "ar": "، ولّى: "
+          },
+          {
+            "fr": "au moins une"
+          },
+          {
+            "ar": " كورة عليها صفر."
+          }
+        ],
+        "simple": "Même urne et même tirage. Ce qui change, c'est l'événement : au moins une boule numérotée 0."
+      },
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "fr": "les tirages"
+              },
+              {
+                "ar": " الكل، من السؤال اللي قبل."
+              }
+            ],
+            "simple": "Tous les tirages, de la question d'avant."
+          },
+          "carried": {
+            "from": "1a",
+            "node": "total"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "في الصندوق زوز كور عليهم صفر، وثلاثة كور بلاش صفر."
+              }
+            ],
+            "simple": "Dans l'urne, deux boules portent 0, et trois boules n'ont pas de 0."
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "النتيجة مكتوبة في النص: المطلوب هو الحساب اللي يوصّل ليها."
+            }
+          ],
+          "math": "p(B) = \\frac{7}{10}",
+          "simple": "Le résultat est écrit dans l'énoncé : on demande le calcul qui y mène."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_total",
+          "title": {
+            "ar": [
+              {
+                "ar": "الـ "
+              },
+              {
+                "fr": "tirages"
+              },
+              {
+                "ar": " الكل"
+              }
+            ],
+            "simple": "Tous les tirages"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفس العدد متاع السؤال اللي قبل."
+              }
+            ],
+            "simple": "Le même nombre qu'à la question d'avant."
+          },
+          "reuse": {
+            "from": "1a",
+            "node": "total"
+          }
+        },
+        {
+          "card": "c_none",
+          "title": {
+            "ar": [
+              {
+                "fr": "l'événement contraire"
+              }
+            ],
+            "simple": "L'événement contraire"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "la probabilité"
+              },
+              {
+                "ar": " إنّو حتى كورة ما عليها صفر."
+              }
+            ],
+            "simple": "On calcule la probabilité qu'aucune boule ne porte 0."
+          }
+        },
+        {
+          "card": "c_result",
+          "title": {
+            "ar": [
+              {
+                "ar": "النتيجة"
+              }
+            ],
+            "simple": "Le résultat"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "من "
+              },
+              {
+                "fr": "la probabilité"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "l'événement contraire"
+              },
+              {
+                "ar": " نوصلو للنتيجة."
+              }
+            ],
+            "simple": "De la probabilité de l'événement contraire, on arrive au résultat."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "النتيجة لازم تطلع هي اللي مكتوبة في النص."
+            }
+          ],
+          "simple": "Le résultat doit être celui écrit dans l'énoncé."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب الوصفة متاعك."
+              }
+            ],
+            "simple": "Tu écris ta recette."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تحلّ سؤال شبيه وحدك."
+              }
+            ],
+            "simple": "Tu fais seul une question semblable."
+          }
+        }
       ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "من الشرط نطلّعو الحدّ."
-       }
-      ]
-     }
     },
-    {
-     "card": "c_small",
-     "title": {
-      "ar": [
-       {
-        "ar": "أصغر عدد"
-       }
+    "2a": {
+      "changed": {
+        "ar": [
+          {
+            "ar": "توّا نضربو الرقمين اللي على الكورتين، ونلقاو كل القيم الممكنة متاع الجداء."
+          }
+        ],
+        "simple": "Maintenant on multiplie les numéros des deux boules, et on trouve toutes les valeurs possibles du produit."
+      },
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "fr": "les tirages"
+              },
+              {
+                "ar": " الكل."
+              }
+            ],
+            "simple": "Tous les tirages."
+          },
+          "carried": {
+            "from": "1a",
+            "node": "total"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "fr": "la probabilité"
+              },
+              {
+                "ar": " إنّو تكون "
+              },
+              {
+                "fr": "au moins une"
+              },
+              {
+                "ar": " كورة عليها صفر، من السؤال اللي قبل."
+              }
+            ],
+            "simple": "La probabilité d'avoir au moins une boule numérotée 0, de la question d'avant."
+          },
+          "carried": {
+            "from": "1b",
+            "node": "result"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نكتبو "
+            },
+            {
+              "fr": "la loi de probabilité"
+            },
+            {
+              "ar": " متاع الجداء: كل قيمة و"
+            },
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " متاعها."
+            }
+          ],
+          "math": "X",
+          "simple": "On écrit la loi de probabilité du produit : chaque valeur et sa probabilité."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_values",
+          "title": {
+            "ar": [
+              {
+                "ar": "القيم"
+              }
+            ],
+            "simple": "Les valeurs"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو القيم الكل اللي ينجّم ياخذها الجداء."
+              }
+            ],
+            "simple": "On choisit toutes les valeurs que le produit peut prendre."
+          }
+        },
+        {
+          "card": "c_reuse",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجداء صفر"
+              }
+            ],
+            "simple": "Produit nul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نشوفو كان نعرفو ديجا "
+              },
+              {
+                "fr": "la probabilité"
+              },
+              {
+                "ar": " إنّو الجداء يكون صفر."
+              }
+            ],
+            "simple": "On regarde si on connaît déjà la probabilité que le produit soit nul."
+          }
+        },
+        {
+          "card": "c_others",
+          "title": {
+            "ar": [
+              {
+                "ar": "القيم الأخرى"
+              }
+            ],
+            "simple": "Les autres valeurs"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "لكل قيمة أخرى نعدّو "
+              },
+              {
+                "fr": "les tirages"
+              },
+              {
+                "ar": " اللي يعطيوها."
+              }
+            ],
+            "simple": "Pour chaque autre valeur, on compte les tirages qui la donnent."
+          }
+        },
+        {
+          "card": "c_check",
+          "title": {
+            "ar": [
+              {
+                "ar": "المجموع"
+              }
+            ],
+            "simple": "La somme"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتأكدو إنّ "
+              },
+              {
+                "fr": "les probabilités"
+              },
+              {
+                "ar": " الكل مع بعضهم يعطيو الواحد."
+              }
+            ],
+            "simple": "On vérifie que toutes les probabilités ensemble donnent 1."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "fr": "la loi de probabilité"
+            },
+            {
+              "ar": " تتكتب في جدول: القيم فوق، و"
+            },
+            {
+              "fr": "les probabilités"
+            },
+            {
+              "ar": " تحت."
+            }
+          ],
+          "simple": "La loi s'écrit dans un tableau : les valeurs en haut, les probabilités en bas."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب الوصفة متاعك."
+              }
+            ],
+            "simple": "Tu écris ta recette."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تحلّ سؤال شبيه وحدك."
+              }
+            ],
+            "simple": "Tu fais seul une question semblable."
+          }
+        }
       ]
-     },
-     "says": {
-      "ar": [
-       {
-        "ar": "ناخذو أوّل عدد صحيح بعد الحدّ."
-       }
-      ]
-     }
-    }
-   ],
-   "finish": {
-    "says": {
-     "ar": [
-      {
-       "ar": "العدد اللي قبلو ما يحقّقش الشرط."
-      }
-     ]
-    }
-   },
-   "after": [
-    {
-     "kind": "recipe",
-     "says": {
-      "ar": [
-       {
-        "ar": "تكتب الوصفة متاعك."
-       }
-      ]
-     }
     },
-    {
-     "kind": "similar",
-     "says": {
-      "ar": [
-       {
-        "ar": "تحلّ سؤال شبيه وحدك."
-       }
+    "2b": {
+      "changed": {
+        "ar": [
+          {
+            "ar": "عندنا "
+          },
+          {
+            "fr": "la loi de X"
+          },
+          {
+            "ar": ": توّا نحسبو منها عددين."
+          }
+        ],
+        "simple": "On a la loi de X : maintenant on en tire deux nombres."
+      },
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "fr": "la loi de X"
+              },
+              {
+                "ar": "، من السؤال اللي قبل."
+              }
+            ],
+            "simple": "La loi de X, de la question d'avant."
+          },
+          "fr": "x : −2, −1, 0, 2 ; p : 1/10, 1/10, 7/10, 1/10"
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو "
+            },
+            {
+              "fr": "l'espérance"
+            },
+            {
+              "ar": "، ومن بعد "
+            },
+            {
+              "fr": "la variance"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "math": "E(X) \\text{ et } V(X)",
+          "simple": "On calcule l'espérance, puis la variance."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_mean",
+          "title": {
+            "ar": [
+              {
+                "fr": "l'espérance"
+              }
+            ],
+            "simple": "L'espérance"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "l'espérance"
+              },
+              {
+                "ar": " من الجدول."
+              }
+            ],
+            "simple": "On calcule l'espérance avec le tableau."
+          }
+        },
+        {
+          "card": "c_square",
+          "title": {
+            "ar": [
+              {
+                "fr": "l'espérance"
+              },
+              {
+                "ar": " متاع المربّعات"
+              }
+            ],
+            "simple": "L'espérance des carrés"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعاودو نفس الحساب بالمربّعات."
+              }
+            ],
+            "simple": "On refait le même calcul avec les carrés."
+          }
+        },
+        {
+          "card": "c_var",
+          "title": {
+            "ar": [
+              {
+                "fr": "la variance"
+              }
+            ],
+            "simple": "La variance"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحسابين اللي قبل نطلّعو "
+              },
+              {
+                "fr": "la variance"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Avec les deux calculs d'avant, on trouve la variance."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "fr": "la variance"
+            },
+            {
+              "ar": " ما تطلعش "
+            },
+            {
+              "fr": "négative"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "La variance n'est pas négative."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب الوصفة متاعك."
+              }
+            ],
+            "simple": "Tu écris ta recette."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تحلّ سؤال شبيه وحدك."
+              }
+            ],
+            "simple": "Tu fais seul une question semblable."
+          }
+        }
       ]
-     }
+    },
+    "c3a": {
+      "changed": {
+        "ar": [
+          {
+            "ar": "توّا نعاودو التجربة كاملة برشا مرّات، والكور يرجعو للصندوق كل مرّة. نعدّو قدّاش من مرّة تطلع "
+          },
+          {
+            "fr": "au moins une"
+          },
+          {
+            "ar": " كورة عليها صفر."
+          }
+        ],
+        "simple": "Maintenant on répète toute l'épreuve plusieurs fois, et les boules reviennent dans l'urne à chaque fois. On compte combien de fois on a au moins une boule numérotée zéro."
+      },
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "fr": "la probabilité"
+              },
+              {
+                "ar": " باش تطلع "
+              },
+              {
+                "fr": "au moins une"
+              },
+              {
+                "ar": " كورة عليها صفر، في مرّة وحدة."
+              }
+            ],
+            "simple": "La probabilité d'avoir au moins une boule numérotée zéro, en une seule fois."
+          },
+          "carried": {
+            "from": "1b",
+            "node": "result"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "عدد المرّات حرف: نكتبو النتيجة بيه."
+              }
+            ],
+            "simple": "Le nombre de fois est une lettre : on écrit le résultat avec elle."
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو "
+            },
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " باش "
+            },
+            {
+              "fr": "l'événement"
+            },
+            {
+              "ar": " يصير مرّة وحدة برك."
+            }
+          ],
+          "math": "P(Y = 1)",
+          "simple": "On calcule la probabilité que l'événement se produise une seule fois."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_type",
+          "title": {
+            "ar": [
+              {
+                "ar": "نوع "
+              },
+              {
+                "fr": "la loi de probabilité"
+              }
+            ],
+            "simple": "Le type de loi"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو "
+              },
+              {
+                "fr": "la loi de probabilité"
+              },
+              {
+                "ar": " متاع العدد اللي نعدّوه."
+              }
+            ],
+            "simple": "On choisit la loi du nombre qu'on compte."
+          }
+        },
+        {
+          "card": "c_p",
+          "title": {
+            "ar": [
+              {
+                "fr": "la probabilité"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "le succès"
+              }
+            ],
+            "simple": "La probabilité du succès"
+          },
+          "says": {
+            "ar": [
+              {
+                "fr": "la probabilité"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "le succès"
+              },
+              {
+                "ar": " في المرّة الوحدة."
+              }
+            ],
+            "simple": "La probabilité du succès en une seule fois."
+          },
+          "reuse": {
+            "from": "1b",
+            "node": "result"
+          }
+        },
+        {
+          "card": "c_law",
+          "title": {
+            "ar": [
+              {
+                "ar": "القاعدة"
+              }
+            ],
+            "simple": "La formule"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو "
+              },
+              {
+                "fr": "la probabilité"
+              },
+              {
+                "ar": " بالقاعدة، بعدد المرّات."
+              }
+            ],
+            "simple": "On écrit la probabilité avec la formule, avec le nombre de fois."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "النتيجة قاعدة فيها عدد المرّات، ونجرّبوها بعدد صغير."
+            }
+          ],
+          "simple": "Le résultat est une formule avec le nombre de fois, et on la teste avec un petit nombre."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب الوصفة متاعك."
+              }
+            ],
+            "simple": "Tu écris ta recette."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تحلّ سؤال شبيه وحدك."
+              }
+            ],
+            "simple": "Tu fais seul une question semblable."
+          }
+        }
+      ]
+    },
+    "c3b": {
+      "changed": {
+        "ar": [
+          {
+            "ar": "نفس التجربة اللي نعاودوها. توّا نحبّو أصغر عدد مرّات."
+          }
+        ],
+        "simple": "Même épreuve répétée. Maintenant, on veut le plus petit nombre de fois."
+      },
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "fr": "la probabilité"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "le succès"
+              },
+              {
+                "ar": " في المرّة الوحدة."
+              }
+            ],
+            "simple": "La probabilité du succès en une seule fois."
+          },
+          "carried": {
+            "from": "1b",
+            "node": "result"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "لازم "
+              },
+              {
+                "fr": "l'espérance"
+              },
+              {
+                "ar": " توصل للعدد هذا:"
+              }
+            ],
+            "math": "5",
+            "simple": "L'espérance doit atteindre ce nombre :"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "أصغر عدد مرّات باش "
+            },
+            {
+              "fr": "l'espérance"
+            },
+            {
+              "ar": " توصل للمطلوب."
+            }
+          ],
+          "math": "n",
+          "simple": "Le plus petit nombre de fois pour que l'espérance atteigne le nombre demandé."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_mean",
+          "title": {
+            "ar": [
+              {
+                "fr": "l'espérance"
+              }
+            ],
+            "simple": "L'espérance"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو "
+              },
+              {
+                "fr": "l'espérance"
+              },
+              {
+                "ar": " بعدد المرّات."
+              }
+            ],
+            "simple": "On écrit l'espérance avec le nombre de fois."
+          }
+        },
+        {
+          "card": "c_bound",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحدّ"
+              }
+            ],
+            "simple": "La borne"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "من الشرط نطلّعو الحدّ."
+              }
+            ],
+            "simple": "De la condition, on tire la borne."
+          }
+        },
+        {
+          "card": "c_small",
+          "title": {
+            "ar": [
+              {
+                "ar": "أصغر عدد"
+              }
+            ],
+            "simple": "Le plus petit nombre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "ناخذو أوّل عدد صحيح بعد الحدّ."
+              }
+            ],
+            "simple": "On prend le premier entier après la borne."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "العدد اللي قبلو ما يحقّقش الشرط."
+            }
+          ],
+          "simple": "Le nombre d'avant ne vérifie pas la condition."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب الوصفة متاعك."
+              }
+            ],
+            "simple": "Tu écris ta recette."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تحلّ سؤال شبيه وحدك."
+              }
+            ],
+            "simple": "Tu fais seul une question semblable."
+          }
+        }
+      ]
     }
-   ]
   }
- }
 }

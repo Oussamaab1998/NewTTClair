@@ -10,12 +10,14 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Animated,
   Modal,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
+  type LayoutChangeEvent,
 } from 'react-native';
 
 import type { SoloPart } from '../../../../hybrid/conductor/types';
@@ -26,6 +28,7 @@ import { lineLatex } from '../../../../method/lineChain';
 import { theme } from '../../../../theme';
 import { LockIcon } from '../../LockTag';
 import { PartView } from '../StepCard';
+import { Glyphs, Sweep, popStyle, useCloseFlourish } from '../closeFlourish';
 
 type Sentence = Extract<SoloPart, { kind: 'sentence' }>;
 
@@ -33,7 +36,14 @@ const CHECK = theme.feedback.success.icon;
 const CROSS = theme.feedback.danger.icon;
 
 /** The chip at the end of a part's head: what the part asks, or ✓ when it is done. */
-function Chip({ part }: { part: SoloPart }) {
+function Chip({
+  part,
+  flourish,
+}: {
+  part: SoloPart;
+  /** The part just closed here: the chip pops (closeFlourish.tsx). */
+  flourish: Animated.Value | null;
+}) {
   const { t } = useTranslation();
   const done = part.status === 'done';
   const text = done
@@ -44,7 +54,7 @@ function Chip({ part }: { part: SoloPart }) {
     ? t('hybrid.solo.chipLines')
     : t('hybrid.solo.chipSentence');
   return (
-    <View
+    <Animated.View
       style={[
         styles.chip,
         done
@@ -52,8 +62,11 @@ function Chip({ part }: { part: SoloPart }) {
           : part.status === 'locked'
           ? styles.chipLocked
           : styles.chipOpen,
+        flourish && popStyle(flourish),
       ]}
+      testID={flourish ? 'solo-part-celebrate' : undefined}
     >
+      {flourish && <Glyphs t={flourish} />}
       {done && (
         <Text style={[styles.chipText, styles.chipDoneText]}>{CHECK}</Text>
       )}
@@ -69,12 +82,22 @@ function Chip({ part }: { part: SoloPart }) {
       >
         {text}
       </Text>
-    </View>
+    </Animated.View>
   );
 }
 
-function PartHead({ n, part }: { n: number; part: SoloPart }) {
+function PartHead({
+  n,
+  part,
+  celebrate,
+}: {
+  n: number;
+  part: SoloPart;
+  /** He closed this part here, now (keyed by status: it plays when it closes). */
+  celebrate: boolean;
+}) {
   const { t } = useTranslation();
+  const flourish = useCloseFlourish(celebrate);
   const title = part.kind === 'calc' ? t('hybrid.solo.calc') : part.title;
   const locked = part.status === 'locked';
   return (
@@ -88,8 +111,9 @@ function PartHead({ n, part }: { n: number; part: SoloPart }) {
           {n}
         </Text>
       </View>
+      {flourish && <Sweep t={flourish} />}
       <Text style={[styles.title, locked && styles.titleLocked]}>{title}</Text>
-      <Chip part={part} />
+      <Chip part={part} flourish={flourish} />
     </View>
   );
 }
@@ -126,7 +150,15 @@ export interface CopyPartsProps {
   /** The calculation part's worksheet (the sheet's LineEntry) while it is open. */
   calc: React.ReactNode;
   onChoose: (frameId: string) => void;
+  /** Each part's place on the copy (its key: `calc` or its frame id), to bring it into view. */
+  onPartLayout?: (key: string, y: number) => void;
+  /** The parts he closed here, now (their keys): their head plays the small flourish. */
+  closedHere?: ReadonlySet<string>;
 }
+
+/** A part's key on the copy: `calc`, or the frame id of a sentence. */
+export const partKey = (part: SoloPart): string =>
+  part.kind === 'calc' ? 'calc' : part.frameId;
 
 /** The copy: its numbered parts, in the exam's order. */
 export function CopyParts(p: CopyPartsProps) {
@@ -135,7 +167,11 @@ export function CopyParts(p: CopyPartsProps) {
     <View style={styles.page} testID="solo-parts">
       {p.parts.map((part, i) => (
         <View
-          key={part.kind === 'calc' ? 'calc' : part.frameId}
+          key={partKey(part)}
+          {...(p.onPartLayout && {
+            onLayout: (e: LayoutChangeEvent) =>
+              p.onPartLayout?.(partKey(part), e.nativeEvent.layout.y),
+          })}
           style={[styles.part, i < p.parts.length - 1 && styles.partRule]}
           testID={
             part.kind === 'calc'
@@ -143,7 +179,12 @@ export function CopyParts(p: CopyPartsProps) {
               : `solo-part-${part.frameId}-${part.status}`
           }
         >
-          <PartHead n={i + 1} part={part} />
+          <PartHead
+            key={part.status}
+            n={i + 1}
+            part={part}
+            celebrate={p.closedHere?.has(partKey(part)) === true}
+          />
           {part.kind === 'calc' ? (
             part.status === 'open' ? (
               p.calc
@@ -302,7 +343,6 @@ export function SentenceSheet(p: SentenceSheetProps) {
   );
 }
 
-const rtl = { writingDirection: 'rtl', textAlign: 'right' } as const;
 // French labels (LTR) at the reading start of the right-to-left frame.
 const frEnd = { textAlign: 'right', writingDirection: 'ltr' } as const;
 // The copy's sentences: exam French, left to right, like its lines.
@@ -453,7 +493,7 @@ const styles = StyleSheet.create({
     flex: 1,
     ...frEnd,
   },
-  sub: { ...theme.font.small, color: theme.color.inkMuted, ...rtl },
+  sub: { ...theme.font.small, color: theme.color.inkMuted, textAlign: 'right' },
   options: { gap: theme.space.sm },
   option: {
     flexDirection: 'row',
@@ -507,9 +547,9 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.draft.text,
     flex: 1,
-    ...rtl,
+    textAlign: 'right',
   },
-  whyAgain: { ...theme.font.small, color: theme.color.ink, ...rtl },
+  whyAgain: { ...theme.font.small, color: theme.color.ink, textAlign: 'right' },
   close: {
     minHeight: theme.size.touch,
     borderRadius: theme.radius.button,

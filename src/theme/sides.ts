@@ -6,6 +6,12 @@
  * left/right. LTR math and data (tables, charts, the slider) and decorative
  * corners keep physical sides. If the app ever switches to native RTL, only
  * this file changes.
+ *
+ * Text direction (D114, 2026-11-28): an app text (`t(...)`) forces no
+ * `writingDirection`. It reads from its first letter, derja right to left and
+ * its French left to right (src/i18n/direction.test.ts). Only derja content
+ * that can start with a French run (the exercise's sentences, his own words,
+ * the AI's text) keeps `writingDirection: 'rtl'`.
  */
 import type { ViewStyle } from 'react-native';
 
@@ -18,6 +24,7 @@ export const reading = {
   /** alignSelf / alignItems at the reading start (right) / end (left). */
   startAlign: 'flex-end',
   endAlign: 'flex-start',
+  textAlign: 'right',
   startEdge: (v => ({ right: v })) as Edge,
   endEdge: (v => ({ left: v })) as Edge,
 } as const;
@@ -36,6 +43,16 @@ export const frame = {
   startEdge: (v => ({ left: v })) as Edge,
   endEdge: (v => ({ right: v })) as Edge,
 } as const;
+
+/**
+ * The side of a lesson view whose app texts switch language with the
+ * explanations (D114): derja starts at the right (`reading`), its French at
+ * the left, read left to right (`frame`). The text reads from its first
+ * letter; this sets where it is aligned and where a row starts (the warm-up's
+ * intro and its bullets, the start card's note). `rtl`: i18next's
+ * `i18n.dir() === 'rtl'`.
+ */
+export const textSide = (rtl: boolean) => (rtl ? reading : frame);
 
 /** Math and exam-paper lines: always LTR, they start at the left. */
 export const mathSide = {

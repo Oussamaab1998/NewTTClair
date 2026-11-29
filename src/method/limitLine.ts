@@ -93,6 +93,8 @@ export interface LimitSpec {
   names?: Readonly<Record<string, string>>;
   /** Where x goes: a number, +∞ or −∞; a finite point on both sides, or one. */
   point: number | '+inf' | '-inf';
+  /** The finite point as printed when content writes it with π (`π/2`); else the number. */
+  pointName?: string;
   side: 'both' | 'right' | 'left';
   /** The limit, confirmed by the engine when the graph is built. */
   value: ValueText;
@@ -701,14 +703,16 @@ function atAskedPoint(raw: string, spec: LimitSpec): string | null {
 // Content and the end of the help ladder.
 
 /** The point of a lim head, as the editor writes it (`+∞`, `1⁺`). */
-export function pointText(spec: Pick<LimitSpec, 'point' | 'side'>): string {
+export function pointText(
+  spec: Pick<LimitSpec, 'point' | 'side' | 'pointName'>,
+): string {
   if (spec.point === '+inf') {
     return `+${INF}`;
   }
   if (spec.point === '-inf') {
     return `-${INF}`;
   }
-  const a = String(spec.point).replace('.', ',');
+  const a = spec.pointName ?? String(spec.point).replace('.', ',');
   return spec.side === 'right'
     ? `${a}${SUP_PLUS}`
     : spec.side === 'left'
@@ -721,7 +725,9 @@ export const valueText = (v: ValueText): string =>
   v === '+inf' ? `+${INF}` : v === '-inf' ? `-${INF}` : v;
 
 /** The lim head of the step (`lim(x→+∞)`). */
-export const limHead = (spec: Pick<LimitSpec, 'point' | 'side'>): string =>
+export const limHead = (
+  spec: Pick<LimitSpec, 'point' | 'side' | 'pointName'>,
+): string =>
   `lim(x${TO}${pointText(spec)})`;
 
 /** A sign at depth 0: the body is a sum (or a negation) as written. */

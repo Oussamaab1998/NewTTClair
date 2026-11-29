@@ -106,7 +106,6 @@ export function Handoff({
   );
 }
 
-const rtl = { writingDirection: 'rtl', textAlign: 'right' } as const;
 // French lines (LTR) at the reading start of the right-to-left frame.
 const frEnd = { textAlign: 'right', writingDirection: 'ltr' } as const;
 
@@ -140,8 +139,16 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.chip,
     padding: theme.space.sm,
   },
-  small: { ...theme.font.small, color: theme.color.textSecondary, ...rtl },
-  lead: { ...theme.font.body, color: theme.color.textPrimary, ...rtl },
+  small: {
+    ...theme.font.small,
+    color: theme.color.textSecondary,
+    textAlign: 'right',
+  },
+  lead: {
+    ...theme.font.body,
+    color: theme.color.textPrimary,
+    textAlign: 'right',
+  },
   steps: { gap: theme.space.xs },
   step: {
     flexDirection: theme.reading.row,

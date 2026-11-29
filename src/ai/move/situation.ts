@@ -125,6 +125,8 @@ export function actText(a: StudentAct, step?: MethodFrameStep): string {
       return `ordered [${a.ids.join(', ')}]`;
     case 'tap_word':
       return `tapped the word «${a.token}»`;
+    case 'proof':
+      return `acted on the proof chain (${a.act.t})`;
     case 'list':
       return `listed ${a.groups.length} groups: ${a.groups
         .slice(0, 12)
@@ -181,6 +183,10 @@ function noteText(n: MethodNote): string {
       return `list help, level ${n.level}`;
     case 'recipe':
       return 'his recipe beside the clean one';
+    case 'recipe_wrong':
+      return `his recipe holds sentences that do not belong: ${n.cards
+        .map(x => `«${rt(x)}»`)
+        .join(', ')}`;
     case 'review':
       return `review «${n.raw}»: ${n.outcome}${n.nodeId ? ` ${n.nodeId}` : ''}${
         n.id ? ` ${n.id}` : ''
@@ -204,6 +210,8 @@ export function replyText(parts: readonly ReplyPart[]): string {
           return `«${rt(p.rich)}»`;
         case 'message':
           return `[app: ${p.message}]`;
+        case 'picture':
+          return `[app shows a ${p.component.component} for this mistake]`;
       }
     })
     .join(' ');
@@ -448,6 +456,8 @@ export function diagnose(ctx: QuestionCtx, req: MoveRequest): Diagnosis {
   if (out.reason === 'similar_other') {
     lines.push(
       'His lines on the similar question, as the engine reviewed them, are in the prepared reply below (other = not recognised).',
+      'They have no line id: quote none of them (no student_line or compare block); the lines listed under "His lines" are the main question\'s, not this one\'s.',
+      'The board has already moved on (to the next similar question, or the end): comment on this line briefly; do not send him back to this similar question.',
     );
   }
   return { lines, slip };

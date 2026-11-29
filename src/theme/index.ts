@@ -29,7 +29,7 @@ import {
   splash,
   tree,
 } from './tokens';
-import { frame, mathSide, reading } from './sides';
+import { frame, mathSide, reading, textSide } from './sides';
 
 export type { FeedbackTone, PaperStyle } from './tokens';
 export { fontFiles } from './tokens';
@@ -59,6 +59,7 @@ export const theme = {
   reading,
   mathSide,
   frame,
+  textSide,
   statusBar,
   isNight,
   splash,

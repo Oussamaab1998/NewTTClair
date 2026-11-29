@@ -9,6 +9,8 @@ import type { SessionState } from '../../ai/session/state';
 import type { Rich } from '../../content/schema';
 import type { ReplyPart } from '../../method/replies';
 import type { Carried, TourProgress } from '../tour/tour';
+import type { ProofSpec } from '../../proof/schema';
+import type { ProofOutcome, ProofState } from '../../proof/state';
 
 export type Tier = 'instant' | 'light' | 'deep';
 
@@ -29,6 +31,8 @@ export const INSTANT_REASONS = [
   'pick_wrong',
   'stage',
   'recipe',
+  // A recipe holding a sentence that does not belong: named, the step stays.
+  'recipe_wrong',
   'similar_line',
   'similar_review',
   'not_now',
@@ -57,6 +61,11 @@ export const INSTANT_REASONS = [
   'solo_pick_wrong',
   // «نكمّلو خطوة بخطوة» after «تعطّلت؟»: the steps go on from the first one not done.
   'handoff',
+  // A proof chain (C1): a slot right, wrong, «vrai, mais pas assez», or the whole proof done.
+  'proof_ok',
+  'proof_wrong',
+  'proof_not_enough',
+  'proof_done',
 ] as const;
 export const LIGHT_REASONS = [
   'free_text',
@@ -154,6 +163,14 @@ export interface ConductorState {
   carried: Carried;
   /** Written alone (absent or null: never; resumes older than 2026-11-18 have none). */
   solo?: SoloProgress | null;
+  /** Proof chains (C1) by frame id: his state and the last outcome; absent: none yet. */
+  proofs?: Record<string, ProofRecord>;
+}
+
+/** A proof chain's state on the board, and what his last act gave. */
+export interface ProofRecord {
+  state: ProofState;
+  last: ProofOutcome | null;
 }
 
 export interface ActOut {
@@ -197,10 +214,12 @@ export type SoloPart =
 /** What the screen shows for the frame he is on. */
 export interface FrameView {
   frameId: string;
-  type: 'plan' | 'read' | 'lines' | 'cards' | 'recipe' | 'similar' | 'repair';
+  type: 'plan' | 'read' | 'lines' | 'cards' | 'recipe' | 'similar' | 'repair' | 'proof';
   prompt: Rich | null;
   header: { now: Rich; why: Rich; next: Rich } | null;
   hintsLeft: number;
   /** The help ladder's level shown (0: none yet); null: the step has no ladder (old hints). */
   ladder: number | null;
+  /** On a proof frame: its spec, his state (line steps filled from his credited lines) and the last outcome. */
+  proof?: { spec: ProofSpec; record: ProofRecord };
 }

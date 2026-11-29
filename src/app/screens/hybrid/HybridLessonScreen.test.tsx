@@ -21,7 +21,7 @@ import { startQuestion } from '../../../hybrid/conductor/conductor';
 import { passTour } from '../../../hybrid/tour/passTour';
 import { theme } from '../../../theme';
 import { HybridLessonScreen } from './HybridLessonScreen';
-import { StepCard } from './StepCard';
+import { ExchangeView, StepCard } from './StepCard';
 import type { TeacherAi } from './teacher';
 import { hybridCtx, useHybridSession } from './useHybridSession';
 
@@ -267,6 +267,8 @@ describe('HybridLessonScreen: the instant path', () => {
     await tap('similar-done');
 
     expect(screen.getByTestId('hybrid-ended')).toBeOnTheScreen();
+    // Finished here, now: the end card's stamp pops once.
+    expect(screen.getByTestId('hybrid-ended-pop')).toBeOnTheScreen();
     await onRoad('trip-finish-done', 'trip-after-similar-done');
     expect(screen.queryByTestId('step-card')).toBeNull();
     expect(screen.queryByTestId('chat-drawer')).toBeNull();
@@ -308,9 +310,13 @@ describe('HybridLessonScreen: the instant path', () => {
     const { store, view } = await renderQ();
     await startTrip();
     await write('10×9×8÷(3×2×1)=120');
+    // Closed here with his right line: the small flourish plays on its row.
+    expect(screen.getByTestId('collapsed-c_total-celebrate')).toBeOnTheScreen();
     await view.unmount();
     await renderQ({ store });
     expect(screen.getByTestId('collapsed-c_total')).toBeOnTheScreen();
+    // Opened again: the closed step does not celebrate a second time.
+    expect(screen.queryByTestId('collapsed-c_total-celebrate')).toBeNull();
     await onRoad('trip-step-c_fav-now');
   });
 });
@@ -382,6 +388,42 @@ describe('HybridLessonScreen: the AI tiers', () => {
     // The first «ما نعرفش» still opens the first help level.
     await tap('hybrid-dont-know');
     expect(screen.getByTestId('ladder-1')).toBeOnTheScreen();
+  });
+
+  it('after the full solution: the line to fill, empty, under it with what to do; copied, the step goes on (UX test B8)', async () => {
+    await renderQ();
+    await startTrip();
+    for (let i = 0; i < 3; i++) {
+      await tap('hybrid-dont-know');
+    }
+    // The third level holds the line to fill.
+    const method = within(screen.getByTestId('ladder-3'));
+    expect(method.getByTestId('ladder-fill')).toBeOnTheScreen();
+    expect(screen.queryByTestId('hybrid-copy')).toBeNull();
+    // «Montre-moi la solution complète».
+    await tap('hybrid-dont-know');
+    expect(screen.queryByTestId('hybrid-dont-know')).toBeNull();
+    // The line to fill left the help: one line, under the solution, empty.
+    expect(
+      within(screen.getByTestId('ladder-3')).queryByTestId('ladder-fill'),
+    ).toBeNull();
+    expect(screen.getAllByTestId('ladder-fill')).toHaveLength(1);
+    const copy = within(screen.getByTestId('hybrid-copy'));
+    expect(
+      copy.getByText('Recopie-la dans les cases, puis Valider.'),
+    ).toBeOnTheScreen();
+    expect(copy.getByTestId('ladder-slot-0')).toHaveProp('value', '');
+    expect(copy.getByTestId('ladder-fill-confirm')).toBeDisabled();
+    // He copies it: the step counts and the road goes on.
+    await fireEvent.press(copy.getByTestId('ladder-chip-10'));
+    await fireEvent.press(copy.getByTestId('ladder-chip-3'));
+    await fireEvent.changeText(copy.getByTestId('ladder-slot-2'), '120');
+    await fireEvent.press(copy.getByTestId('ladder-fill-confirm'));
+    await flush();
+    await onRoad('trip-step-c_fav-now');
+    // Closed after the full solution was shown: no flourish.
+    expect(screen.getByTestId('collapsed-c_total')).toBeOnTheScreen();
+    expect(screen.queryByTestId('collapsed-c_total-celebrate')).toBeNull();
   });
 });
 
@@ -804,5 +846,112 @@ describe('HybridLessonScreen: the step card while he waits, on a case, and folde
     await new Promise(r => setTimeout(r, 120));
     expect(scrollToEnd).not.toHaveBeenCalled();
     expect(scrollTo).not.toHaveBeenCalled();
+  });
+});
+
+describe('a known mistake brings its picture (docs/VISUALS_AUDIT.md F1)', () => {
+  const ex4 = CATALOG.find(e => e.id === 'bac2022c-ex4')!;
+  const ex4Loaded = ex4.result.ok ? ex4.result.loaded : null;
+
+  it('the value at 0 for the limit: its slider under the message, kept in the record once he writes again', async () => {
+    const store = memoryStore();
+    const { result } = await renderHook(() =>
+      useHybridSession({
+        loaded: ex4Loaded!,
+        raw: ex4.raw,
+        questionId: 'A2',
+        store,
+        doneRecord: createDoneRecord(memoryStore()),
+      }),
+    );
+    const send = (a: Parameters<typeof result.current.send>[0]) =>
+      rtlAct(async () => {
+        result.current.send(a);
+      });
+    for (const a of passTour(result.current.ctx)) {
+      await send(a);
+    }
+    for (let guard = 0; guard < 12; guard++) {
+      const id = result.current.frame?.frameId;
+      if (id === 'mA2.c_limit' || id === undefined) {
+        break;
+      }
+      const f = result.current.ctx.frames.get(id)!.frame;
+      await send(
+        f.type === 'cards'
+          ? { kind: 'choice', optionId: f.cards.find(c => c.truth === 'true')!.id }
+          : { kind: 'line', raw: 'f(x)=e^(-x)/(e^(-2x)+1)' },
+      );
+    }
+    expect(result.current.frame?.frameId).toBe('mA2.c_limit');
+    await send({ kind: 'line', raw: '1/(1+1)' });
+    const said = result.current.card.at(-1)?.said;
+    expect(
+      said?.kind === 'parts' && said.parts.map(x => x.kind),
+    ).toEqual(['feedback', 'note', 'picture']);
+    expect(
+      loadRecord(store, 'bac2022c-ex4', 'A2')?.components ?? [],
+    ).toEqual([]);
+    await send({ kind: 'line', raw: '0/(0+1)' });
+    expect(loadRecord(store, 'bac2022c-ex4', 'A2')?.components).toEqual([
+      expect.objectContaining({
+        frameId: 'mA2.c_limit',
+        name: 'LimitExplorer',
+        source: 'content',
+      }),
+    ]);
+  });
+
+  it('live while it is the newest answer, a picture to look at after', async () => {
+    const x = {
+      id: 'h1',
+      his: [],
+      said: {
+        kind: 'parts' as const,
+        parts: [
+          {
+            kind: 'picture' as const,
+            on: 'value_at_0_vs_limit',
+            prompt: { ar: [{ ar: 'حرّك لليمين.' }] },
+            component: {
+              component: 'LimitExplorer' as const,
+              props: {
+                fn: 'f_ex4',
+                numerator: 'f_ex4_num',
+                denominator: 'f_ex4_den',
+                startX: 0,
+              },
+            },
+          },
+        ],
+      },
+      pending: false,
+      tier: 'instant' as const,
+      reason: 'slip_first' as const,
+    };
+    const events: unknown[] = [];
+    const live = {
+      onEvent: (e: unknown) => events.push(e),
+      onResult: () => {},
+      handle: React.createRef<never>(),
+    };
+    const { rerender } = await render(<ExchangeView x={x} live={live} />);
+    expect(
+      screen.getByTestId('mistake-picture-value_at_0_vs_limit'),
+    ).toBeOnTheScreen();
+    expect(screen.getByTestId('limit-x')).toHaveTextContent('x = 0');
+    const increment = () =>
+      fireEvent(screen.getByTestId('limit-slider-h1:0'), 'accessibilityAction', {
+        nativeEvent: { actionName: 'increment' },
+      });
+    await increment();
+    expect(screen.getByTestId('limit-x')).toHaveTextContent('x = 0,5');
+    expect(events).toEqual([
+      expect.objectContaining({ name: 'x_changed', payload: expect.objectContaining({ x: 0.5 }) }),
+    ]);
+    // His next act: the picture stays, to look at.
+    await rerender(<ExchangeView x={x} live={null} />);
+    await increment();
+    expect(events).toHaveLength(1);
   });
 });

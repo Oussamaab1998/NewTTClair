@@ -193,7 +193,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   fixed: {
     gap: theme.space.xxs,

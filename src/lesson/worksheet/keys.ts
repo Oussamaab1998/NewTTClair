@@ -6,7 +6,7 @@
  *
  * Probability lines keep the calculator they had (one layer). Lines with x
  * get three layers: « f(x) » (an expression in two rows), « 123 » (digits,
- * the comma and the arrows) and « Fonctions » (ln, √, |x|, sin, cos, tan).
+ * the comma and the arrows) and « Fonctions » (ln, √, |x|, sin, cos, tan, π).
  * ⌫ sits beside the layer chips, so it is on every layer.
  *
  * Relation and limit lines (docs/LIM_RELATION_LINES_PLAN.md 4, D109): a
@@ -82,7 +82,7 @@ const DIGIT_ROWS: PadRows = [
 ];
 const FN_ROWS: PadRows = [
   ['ln', 'sqrt', 'abs'],
-  ['sin', 'cos', 'tan'],
+  ['sin', 'cos', 'tan', '\u03C0'],
 ];
 
 export const TOOLS: readonly PadKey[] = ['back', 'left', 'right'];
@@ -180,6 +180,7 @@ export type A11yName =
   | 'sin'
   | 'cos'
   | 'tan'
+  | 'pi'
   | 'lim'
   | 'lt'
   | 'le'
@@ -217,6 +218,7 @@ export const A11Y: Partial<Record<PadKey, A11yName>> = {
   sin: 'sin',
   cos: 'cos',
   tan: 'tan',
+  '\u03C0': 'pi',
   lim: 'lim',
   lt: 'lt',
   le: 'le',

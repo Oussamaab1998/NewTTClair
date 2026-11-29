@@ -12,6 +12,7 @@
 import type {
   CardsFrame,
   ExtraFrame,
+  ProofFrame,
   Exercise,
   MethodFrameStep,
   MethodStep,
@@ -171,11 +172,19 @@ function expandOne(
     }
   }
   const pickIds = m.picks.map(p => p.id);
-  const routeIds = [...pickIds, ...m.extras.map(x => x.id)];
+  const routeIds = [
+    ...pickIds,
+    ...m.extras.map(x => x.id),
+    ...m.proofs.map(x => x.id),
+  ];
   if (new Set(routeIds).size !== routeIds.length) {
-    err('picks and extras need distinct ids');
+    err('picks, extras and proofs need distinct ids');
   }
-  for (const p of [...m.picks, ...m.extras]) {
+  const pictured = m.mistakePictures.map(x => x.on.replace(/^mut\./, ''));
+  if (new Set(pictured).size !== pictured.length) {
+    err('one picture per mistake (mistakePictures)');
+  }
+  for (const p of [...m.picks, ...m.extras, ...m.proofs]) {
     const places = [
       ...ids,
       'plan',
@@ -248,6 +257,7 @@ function expandOne(
     ...cards.map(c => [`${c.id} header`, c.header] as [string, Head]),
     ...m.picks.map(p => [`${p.id} header`, p.header] as [string, Head]),
     ...m.extras.map(x => [`${x.id} header`, x.header] as [string, Head]),
+    ...m.proofs.map(x => [`${x.id} header`, x.header] as [string, Head]),
     ...(m.recipe ? [['recipe header', m.recipe.header] as [string, Head]] : []),
   ];
   for (const [label, h] of heads) {
@@ -277,6 +287,11 @@ function expandOne(
       ...p.cards.map(
         (c, i) => [`${p.id} card ${i + 1}`, c.text] as [string, Rich],
       ),
+    ]),
+    ...m.proofs.flatMap(x => [
+      [`${x.id} prompt`, x.prompt] as [string, Rich],
+      [`${x.id} short`, x.short] as [string, Rich],
+      ...x.hints.map((h, i) => [`${x.id} hint ${i + 1}`, h] as [string, Rich]),
     ]),
     ...(m.recipe
       ? [
@@ -347,6 +362,9 @@ function expandOne(
     roadmap,
     graph: m.graph,
     methodId: m.id,
+    ...(m.mistakePictures.length > 0 && {
+      mistakePictures: m.mistakePictures,
+    }),
     ...(m.inputs && { inputs: m.inputs }),
     ...(m.target && { target: m.target }),
   };
@@ -417,6 +435,18 @@ function expandOne(
     group,
     frame: { type: 'repair', stages: x.stages },
   });
+  const proofFrame = (x: ProofFrame, group: string): MethodFrameStep => ({
+    ...base,
+    id: `${m.id}.${x.id}`,
+    blockId: `${m.blockId}.${x.id}`,
+    kind: 'mframe',
+    prompt: x.prompt,
+    hints: x.hints,
+    header: x.header,
+    short: x.short,
+    group,
+    frame: { type: 'proof', spec: x.spec },
+  });
   /** The picks and extras that follow `afterId`, and the ones that follow those. */
   const routeAfter = (afterId: string, group: string): MethodFrameStep[] => [
     ...m.picks
@@ -425,6 +455,9 @@ function expandOne(
     ...m.extras
       .filter(x => x.after === afterId && x.id !== afterId)
       .flatMap(x => [extraFrame(x, group), ...routeAfter(x.id, group)]),
+    ...m.proofs
+      .filter(x => x.after === afterId && x.id !== afterId)
+      .flatMap(x => [proofFrame(x, group), ...routeAfter(x.id, group)]),
   ];
   /** A card with no lines frame of its own (a recognise pick) is worked by the pick that has its id. */
   const ownPick = (cardId: string): MethodFrameStep[] =>

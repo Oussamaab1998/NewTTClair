@@ -39,7 +39,8 @@ import {
 } from 'react-native';
 
 import { partContext, type LoadedExercise } from '../../../content/loader';
-import { appPaperQuestions } from '../../../content/paper';
+import { HELP_SOURCES } from '../../../content/help/help';
+import { appPaperQuestions, pinnedMath } from '../../../content/paper';
 import type { Mover, Templates } from '../../../hybrid/mover';
 import type { DoneRecord } from '../../../state/doneParts';
 import type { KeyValueStore } from '../../../storage/kv';
@@ -63,6 +64,7 @@ import { DevOverlay } from './DevOverlay';
 import { Handoff } from './solo/Handoff';
 import { PaperFirst } from './solo/PaperFirst';
 import { SoloSheet } from './solo/SoloSheet';
+import { hasFrenchTwins } from './LanguageChip';
 import { ExchangeView, StepCard } from './StepCard';
 import {
   AskProvider,
@@ -130,12 +132,15 @@ function Ended({
   onNext,
   onBack,
   bare = false,
+  pop = false,
 }: {
   next: { id: string; label: string } | null;
   onNext: () => void;
   onBack: () => void;
   /** Only the actions: the solo sheet's end card says it is done (D100). */
   bare?: boolean;
+  /** He finished it here, now: the stamp pops once. */
+  pop?: boolean;
 }) {
   const { t } = useTranslation();
   const actions = (
@@ -171,6 +176,7 @@ function Ended({
       heading={t('hybrid.solo.doneHead')}
       line={t('hybrid.ended.title')}
       burst={false}
+      pop={pop}
       testID="hybrid-ended"
     >
       {actions}
@@ -384,6 +390,18 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
       ? { id: nextQ.id, label: nextQ.label }
       : null;
   const step = s.frame ? s.ctx.frames.get(s.frame.frameId) : undefined;
+  // A step he closes here with his own right answer gets the small flourish
+  // (closeFlourish.tsx); not the ones already closed when the question
+  // opened, a step reused from an earlier question, or one closed after the
+  // full solution was shown.
+  const [closedAtOpen] = useState(
+    () => new Set(s.steps.filter(x => x.status === 'done').map(x => x.key)),
+  );
+  const [endedAtOpen] = useState(() => s.ended);
+  const closedHere = (x: (typeof s.steps)[number]): boolean =>
+    !closedAtOpen.has(x.key) &&
+    x.fromQuestionId === null &&
+    !(s.kept[x.key] ?? []).some(e => e.reason === 'reveal');
   // The question's own experiment (a bureau, a comité), else the exercise's.
   const experiment = partContext(p.loaded.exercise, p.questionId).experiment;
   const labelOf = (id: string) => questionLabels[id] ?? id;
@@ -403,13 +421,28 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
     [],
   );
   // An analysis exercise's function (« f(x) = … »), pinned with the goal
-  // while he writes lines, to start from it (owner, 2026-11-22).
+  // while he writes lines, to start from it (owner, 2026-11-22): the one of
+  // the question's part (« φ(x) = … » in Partie A, « f(x) = … » in Partie
+  // B), else the exercise's (UX retest 2026-11-25, K2); in a part that opens
+  // on a list of limits, the question's own (pinnedMath, 2026-11-29).
   const definition = useMemo(() => {
     const e = p.loaded.exercise;
-    return e.subject === 'analysis' && e.statement?.math
-      ? { math: e.statement.math }
-      : null;
-  }, [p.loaded.exercise]);
+    if (e.subject !== 'analysis') {
+      return null;
+    }
+    const math = pinnedMath(e, p.questionId);
+    return math ? { math } : null;
+  }, [p.loaded.exercise, p.questionId]);
+  // «Derja | FR» only where the exercise or its help has French twins (D114).
+  const [frenchTwins] = useState(() =>
+    hasFrenchTwins(p.raw, HELP_SOURCES[p.loaded.exercise.id]),
+  );
+  // The function also on a pick about it (where its pieces go); the goal
+  // only while he writes.
+  const writing = solo || s.frame?.type === 'lines';
+  const pinnedDefinition =
+    writing || s.frame?.type === 'cards' ? definition : null;
+  const pinnedGoal = writing ? s.target : null;
   // The line step the solo sheet writes for (its keys: C(n,k), x...).
   const soloKey = useMemo(() => {
     const done = s.state.solo?.done ?? [];
@@ -485,21 +518,20 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
           {/* What the statement asks to show, pinned while he writes lines (D97). */}
           {!touring &&
             !(solo && handoff) &&
-            (solo || s.frame?.type === 'lines') &&
-            (s.target || definition) && (
+            (pinnedGoal || pinnedDefinition) && (
               <View style={styles.goalBox}>
-                {definition && (
+                {pinnedDefinition && (
                   <View
                     style={styles.goal}
                     accessibilityLabel={t('hybrid.goal.definitionA11y')}
                     testID="hybrid-definition"
                   >
                     <View style={styles.goalMath}>
-                      <RichView rich={definition} variant="paper" />
+                      <RichView rich={pinnedDefinition} variant="paper" />
                     </View>
                   </View>
                 )}
-                {s.target && (
+                {pinnedGoal && (
                   <View
                     style={styles.goal}
                     accessibilityLabel={t('hybrid.goal.a11y')}
@@ -507,7 +539,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                   >
                     <Text style={styles.goalTag}>{t('hybrid.goal.tag')}</Text>
                     <View style={styles.goalMath}>
-                      <RichView rich={s.target} variant="paper" />
+                      <RichView rich={pinnedGoal} variant="paper" />
                     </View>
                   </View>
                 )}
@@ -614,6 +646,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                   <CollapsedStep
                     key={x.key}
                     step={x}
+                    celebrate={closedHere(x)}
                     {...(s.kept[x.key] && { exchanges: s.kept[x.key] })}
                     open={openSteps.has(x.key)}
                     onToggle={toggleStep}
@@ -630,6 +663,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                   <StepCard
                     frame={s.frame}
                     step={step}
+                    languageChip={frenchTwins}
                     stage={s.state.progress.stage}
                     similarLines={s.state.progress.lines}
                     next={s.strip.next}
@@ -685,6 +719,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
                     next={next}
                     onNext={() => next && p.onNext?.(next.id)}
                     onBack={p.onBack}
+                    pop={!endedAtOpen}
                   />
                 </>
               )}

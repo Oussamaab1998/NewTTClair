@@ -5,6 +5,7 @@ import {
   lineAcross,
   foldOverlap,
   foldPath,
+  fnTitle,
   makeView,
   plainNumber,
   readoutNumber,
@@ -19,6 +20,16 @@ import {
 } from './plot';
 
 const view = makeView([-4, 4], [0, 1], 400, 200, 0);
+
+describe('fnTitle', () => {
+  it('names the function as the content does, else as the engine', () => {
+    expect(fnTitle('expr:x^2+1')).toBe('f(x)=x^{2}+1');
+    expect(fnTitle('expr:x^2+1', 'h')).toBe('h(x)=x^{2}+1');
+    expect(fnTitle('sigmoid_demo', 'k')).toBe('k(x)=\\frac{e^{x}}{1+e^{x}}');
+    expect(fnTitle('f_ex4_num', 'u')).toBe('u(x)=e^{x}');
+    expect(fnTitle('f_ex4_num')).toBe('e^{x}');
+  });
+});
 
 describe('makeView', () => {
   it('maps the domain and range to pixels (y grows downwards)', () => {

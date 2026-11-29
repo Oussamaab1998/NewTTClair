@@ -52,6 +52,7 @@ import type { FrameView } from '../../../hybrid/conductor/types';
 import type { LiveFigure } from '../../../hybrid/figure';
 import { StudentBubble, ToneBlock } from '../../../lesson/feed/Bubbles';
 import { CardsPick } from '../../../lesson/feed/method/CardsPick';
+import { ProofFrame } from './proof/ProofFrame';
 import { ListBuilder } from '../../../lesson/feed/method/ListBuilder';
 import {
   MethodNoteView,
@@ -74,9 +75,12 @@ import { TutorMessage } from '../tutor/TutorMessage';
 import { ladderFor } from '../../../content/help/help';
 import { CasePanel, type CaseBusy } from './CasePanel';
 import { LadderView } from './ladder/LadderView';
+import { FillLine } from './ladder/FillLine';
 import { AiHelpPanel } from './aihelp/AiHelpPanel';
+import { QuestionsPanel } from './aihelp/QuestionsPanel';
 import { FigureView } from './FigureView';
 import { DockHidden } from '../../../lesson/worksheet/Dock';
+import { LanguageChip } from './LanguageChip';
 import { LineEntry } from './LineEntry';
 import { TreeCasePanel } from './TreeCasePanel';
 import { TypingBubble } from './TypingBubble';
@@ -91,7 +95,7 @@ import type { ConductorState } from '../../../hybrid/conductor/types';
 import type { StepNotation } from '../../../method/graph';
 
 /** Frames where «ما نعرفش» gives a hint (similar questions are without help). */
-const HELPED = new Set<FrameView['type']>(['plan', 'read', 'lines', 'cards']);
+const HELPED = new Set<FrameView['type']>(['plan', 'read', 'lines', 'cards', 'proof']);
 /** A folded answer (pointing toward the reading direction), and an open one. */
 const FOLDED_MARK = '◂';
 const OPEN_MARK = '▾';
@@ -105,7 +109,50 @@ type Pressed =
   | 'case_back'
   | 'other';
 
-export function PartView({ part }: { part: ReplyPart }) {
+const noEvent = () => {};
+
+/**
+ * A known mistake, seen (docs/VISUALS_AUDIT.md F1): its picture under the
+ * message. He tries it while it is the newest answer (`live`); after his
+ * next act it stays as a picture.
+ */
+function MistakePictureView({
+  part,
+  live,
+  seed,
+}: {
+  part: Extract<ReplyPart, { kind: 'picture' }>;
+  live: LiveComponent | null;
+  seed: string;
+}) {
+  return (
+    <View style={styles.input} testID={`mistake-picture-${part.on}`}>
+      {part.prompt && (
+        <RichView rich={part.prompt} fontFamily={theme.font.family.ui.bold} />
+      )}
+      <ComponentHost
+        spec={part.component}
+        defaultInstanceId={seed}
+        mode={live ? 'interactive' : 'readonly'}
+        onEvent={live ? live.onEvent : noEvent}
+        {...(live && { onResult: live.onResult, handleRef: live.handle })}
+        onError={noEvent}
+      />
+    </View>
+  );
+}
+
+export function PartView({
+  part,
+  live = null,
+  seed = 'part',
+}: {
+  part: ReplyPart;
+  /** The callbacks of a picture while its answer is the newest (null: a picture to look at). */
+  live?: LiveComponent | null;
+  /** Its component's instance id. */
+  seed?: string;
+}) {
   switch (part.kind) {
     case 'note':
       return (
@@ -119,6 +166,8 @@ export function PartView({ part }: { part: ReplyPart }) {
       return <ToneBlock tone={part.tone} message={part.message} />;
     case 'student':
       return <StudentBubble content={part.content} />;
+    case 'picture':
+      return <MistakePictureView part={part} live={live} seed={seed} />;
   }
 }
 
@@ -268,7 +317,9 @@ export const ExchangeView = memo(function ExchangeViewImpl({
       )}
       {!shut &&
         said?.kind === 'parts' &&
-        said.parts.map((p, i) => <PartView key={i} part={p} />)}
+        said.parts.map((p, i) => (
+          <PartView key={i} part={p} live={live} seed={`${x.id}:${i}`} />
+        ))}
       {!shut && said?.kind === 'blocks' && (
         <>
           <TutorMessage
@@ -365,6 +416,8 @@ export interface StepCardProps {
   onReveal?: (at: () => number | undefined) => void;
   /** The card's own place (the screen adds it to `onReveal`'s tops). */
   onLayout?: (e: LayoutChangeEvent) => void;
+  /** «Derja | FR» on top (D114): the exercise has French twins. */
+  languageChip?: boolean;
 }
 
 /** What the input inside the card needs besides the card's props. */
@@ -483,20 +536,28 @@ export function StepCard(p: StepCardProps) {
     frameId: string | null;
     ids: Set<string>;
     caseId: string | null;
-  }>({ frameId: null, ids: new Set(), caseId: null });
+    level: number;
+  }>({ frameId: null, ids: new Set(), caseId: null, level: 0 });
   useEffect(() => {
     const s = seen.current;
     const newStep = s.frameId !== frame.frameId;
     if (newStep) {
       s.frameId = frame.frameId;
       s.ids = new Set();
+      s.level = level;
     }
     const fresh = p.exchanges.find(x => !s.ids.has(x.id));
     p.exchanges.forEach(x => s.ids.add(x.id));
     const opens = caseId !== null && caseId !== s.caseId;
     const closes = caseId === null && s.caseId !== null;
     s.caseId = caseId;
-    const key = fresh
+    // A help level he just asked for: it opens above his lines, out of view
+    // at the button he pressed (UX test 2026-11-24, B6).
+    const helped = !newStep && level > s.level;
+    s.level = level;
+    const key = helped
+      ? 'ladder'
+      : fresh
       ? `x:${fresh.id}`
       : opens
       ? 'case'
@@ -508,7 +569,7 @@ export function StepCard(p: StepCardProps) {
     if (key && onReveal) {
       onReveal(() => (key === 'card' ? 0 : tops.current.get(key)));
     }
-  }, [p.exchanges, caseId, frame.frameId, onReveal]);
+  }, [p.exchanges, caseId, frame.frameId, level, onReveal]);
 
   return (
     <View
@@ -517,6 +578,7 @@ export function StepCard(p: StepCardProps) {
       {...(p.onLayout && { onLayout: p.onLayout })}
     >
       <View style={styles.header} testID="step-header">
+        {p.languageChip && <LanguageChip />}
         {similar ? (
           <Text style={styles.similar}>{t('hybrid.step.similar')}</Text>
         ) : (
@@ -555,18 +617,20 @@ export function StepCard(p: StepCardProps) {
         />
       )}
       {ladder && level > 0 && (
-        <LadderView
-          // A new step starts its ladder folded the same way.
-          key={frame.frameId}
-          ladder={ladder}
-          level={level}
-          lines={frame.type === 'lines'}
-          disabled={p.waiting}
-          busy={busy('line')}
-          onLine={raw => act('line', { kind: 'line', raw })}
-          frameId={frame.frameId}
-          revealed={revealed}
-        />
+        <View onLayout={layoutOf('ladder')}>
+          <LadderView
+            // A new step starts its ladder folded the same way.
+            key={frame.frameId}
+            ladder={ladder}
+            level={level}
+            lines={frame.type === 'lines'}
+            disabled={p.waiting}
+            busy={busy('line')}
+            onLine={raw => act('line', { kind: 'line', raw })}
+            frameId={frame.frameId}
+            revealed={revealed}
+          />
+        </View>
       )}
       {p.exchanges.map(x => {
         const last = x.id === lastId;
@@ -587,10 +651,44 @@ export function StepCard(p: StepCardProps) {
           />
         );
       })}
+      {/* Under the full solution, what he does with it (UX test 2026-11-24,
+          B8): he copies it, in the line to fill, empty again, or in his line
+          at the bottom. The step goes on when the copied line counts. */}
+      {ladder && revealed && frame.type === 'lines' && (
+        <View
+          style={styles.copy}
+          onLayout={layoutOf('copy')}
+          testID="hybrid-copy"
+        >
+          <Text style={styles.copyText}>
+            {ladder.method.fill
+              ? t('hybrid.ladder.copyFill')
+              : t('hybrid.ladder.copyLine')}
+          </Text>
+          {ladder.method.fill && (
+            <FillLine
+              key={`copy-${frame.frameId}`}
+              fill={ladder.method.fill}
+              disabled={p.waiting}
+              busy={busy('line')}
+              onLine={raw => act('line', { kind: 'line', raw })}
+              titled={false}
+            />
+          )}
+        </View>
+      )}
       {/* «Demande au prof» under the full solution once shown (D110). */}
       {ladder && revealed && (
         <AiHelpPanel
           key={`help-${frame.frameId}`}
+          frameId={frame.frameId}
+          level="solution"
+          ladder={ladder}
+        />
+      )}
+      {ladder && revealed && (
+        <QuestionsPanel
+          key={`questions-${frame.frameId}`}
           frameId={frame.frameId}
           level="solution"
           ladder={ladder}
@@ -822,6 +920,7 @@ function FrameInput(p: InputProps) {
             {...(p.similarKeys && {
               letters: p.similarKeys.letters,
               printed: p.similarKeys.printed,
+              notation: p.similarKeys.notation,
             })}
             unjudged
           />
@@ -838,6 +937,16 @@ function FrameInput(p: InputProps) {
         </View>
       );
     }
+    case 'proof':
+      return p.frame.proof ? (
+        <View style={dim}>
+          <ProofFrame
+            spec={p.frame.proof.spec}
+            record={p.frame.proof.record}
+            onAct={p.onAct}
+          />
+        </View>
+      ) : null;
     case 'repair': {
       const st = f.stages[p.stage];
       return st ? (
@@ -1038,7 +1147,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   readback: {
     gap: theme.space.xs,
@@ -1053,7 +1161,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.font.family.ui.bold,
     color: theme.color.ink,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   choice: {
     minHeight: theme.size.touch,
@@ -1071,6 +1178,22 @@ const styles = StyleSheet.create({
     writingDirection: 'ltr',
   },
   input: { gap: theme.space.sm },
+  // The copy of the full solution: the instruction, then the line to fill.
+  copy: {
+    gap: theme.space.md,
+    padding: theme.space.md,
+    borderRadius: theme.radius.button,
+    borderWidth: theme.border.line,
+    borderColor: theme.color.penEdge,
+    backgroundColor: theme.color.card,
+  },
+  copyText: {
+    ...theme.font.body,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+    textAlign: 'right',
+    writingDirection: 'ltr',
+  },
   // The paper while a small box is open: kept, not shown (the bar says where it went).
   hidden: { display: 'none' },
   paperFolded: {
@@ -1087,7 +1210,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   // «Je ne sais pas» (owner, 2026-11-22: the old look, not the redesign's pill).
   chip: {

@@ -84,13 +84,29 @@ export type ExprVerdict =
       parentheses?: 'numerator' | 'denominator';
     };
 
-const LABEL = /^\s*[A-Za-z][A-Za-z']*\s*\((?:[^()]|\([^()]*\))*\)\s*=/;
+const LABEL = /^\s*([A-Za-z][A-Za-z']*)\s*\((?:[^()]|\([^()]*\))*\)\s*=/;
+
+/**
+ * Functions a side may start with: `sqrt(x² + 5) = …` is a calculation, not
+ * a name like `f(x) =` (batch report, 3s-se-asymptotes-ex2, 2026-11-29).
+ */
+const FUNCTIONS = new Set([
+  'sqrt',
+  'ln',
+  'log',
+  'exp',
+  'abs',
+  'sin',
+  'cos',
+  'tan',
+]);
 
 /** The leading labels of a line (`f(-x)`, `P(Y=1)`) and what follows them. */
 export function splitLabels(raw: string): { labels: string[]; body: string } {
   const labels: string[] = [];
   let body = raw;
   for (let m = LABEL.exec(body); m; m = LABEL.exec(body)) {
+    if (FUNCTIONS.has((m[1] ?? '').toLowerCase())) break;
     labels.push(m[0].replace(/[=]\s*$/, '').trim());
     body = body.slice(m[0].length);
   }

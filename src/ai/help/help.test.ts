@@ -627,3 +627,15 @@ describe('fixes from the live measurement (2026-11-23)', () => {
     expect(r.ok).toBe(true);
   });
 });
+
+describe('the language of the answer (D114)', () => {
+  it('in French mode the turn asks for French blocks; the rules never move', () => {
+    const r = request();
+    expect(helpUserText(r)).not.toContain('Français simple');
+    const fr = helpUserText({ ...r, language: 'fr' });
+    expect(fr).toContain('He chose «Français simple»');
+    expect(fr).toContain('no ar block');
+    expect(fr.indexOf('# His language')).toBeLessThan(fr.indexOf('# Now'));
+    expect(HELP_RULES).not.toContain('Français simple');
+  });
+});

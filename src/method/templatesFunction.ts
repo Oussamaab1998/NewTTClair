@@ -15,6 +15,8 @@
  *
  * Domain code, like the urn, tree and numbered-ball templates.
  */
+import { toRational } from '../engine/analysis';
+import { constantPoint } from '../engine/constantPoint';
 import { exactValue } from '../engine/exactValue';
 import {
   evaluateExact,
@@ -379,7 +381,14 @@ function topNode(
     return { node: null, roads: [] };
   }
   const expr = str(args, 'expr');
-  const x0 = typeof args.at === 'number' ? args.at : 0;
+  // `at`: a number, or a constant with π (`"pi/6"`), printed π/6.
+  const point =
+    typeof args.at === 'string' ? constantPoint(args.at) : null;
+  if (typeof args.at === 'string' && !point) {
+    throw new EngineError('template argument at must be a number or a constant ("pi/6")');
+  }
+  const x0 = point ? point.value : typeof args.at === 'number' ? args.at : 0;
+  const x0Text = point ? point.text : String(x0);
   const top = fractionArg(args, 'top');
   const topForms = strs(args, 'topForms');
   if (Math.abs(at(ast(expr), x0) - top[0] / top[1]) > 1e-9) {
@@ -390,7 +399,7 @@ function topNode(
     node: valueNode('top', card, top, unique([...topForms]), {
       bareOk: true,
       // Read back with the printed name (`g(0) = 0`); f when none is given.
-      label: `${nameArg(args) ?? 'f'}(${x0})`,
+      label: `${nameArg(args) ?? 'f'}(${x0Text})`,
     }),
     roads: slips(args, 'topSlips').map(x => ({
       id: x.id,
@@ -487,7 +496,14 @@ export const TANGENT_CARDS = [
 /** The exact value of an expression in x at the rational point a (ln 1 = 0, e⁰ = 1). */
 function exactAt(n: Node, a: number, what: string): Fraction {
   const q = frac(Math.round(a * 1e6), 1e6);
-  const v = exactValue(n, { x: q });
+  // Past the identities (√3 sin 0, cos(π/3)): the value read as a real, as
+  // a value line reads it (lineChain.ts realValue), a small fraction or none.
+  const r = at(n, a);
+  const v =
+    exactValue(n, { x: q }) ??
+    (Number.isFinite(r)
+      ? toRational(r, { maxDen: 1000, tol: 1e-11 * Math.max(1, Math.abs(r)) })
+      : null);
   if (!v) {
     throw new EngineError(
       `fn_tangent: ${what} at ${a} is not a rational the engine can confirm`,
@@ -522,14 +538,33 @@ function buildTangent(args: Args): Graph {
       throw new EngineError(`fn_tangent: ${deriv} is not f' at ${x}`);
     }
   }
-  const slope = exactAt(d, a, `${name}'`);
+  // `slopeExact`: f′(a) when it is not a fraction (2√3), as an exact
+  // expression with no x, checked against f′(a); the slope step is then a
+  // line read by samples, like the equation.
+  const slopeExact =
+    typeof args.slopeExact === 'string' ? str(args, 'slopeExact') : null;
+  if (slopeExact !== null) {
+    const want = at(d, a);
+    const got = at(ast(slopeExact), 0);
+    if (
+      !Number.isFinite(got) ||
+      Math.abs(want - got) > 1e-9 * Math.max(1, Math.abs(want))
+    ) {
+      throw new EngineError(`fn_tangent: ${slopeExact} is not ${name}'(${a})`);
+    }
+  }
+  const slope = slopeExact === null ? exactAt(d, a, `${name}'`) : null;
   const value = exactAt(f, a, name);
   const slopeForms = strs(args, 'slopeForms');
   const valueForms = strs(args, 'valueForms');
-  checkForms(slopeForms, slope, 'fn_tangent slopeForms');
+  if (slope) {
+    checkForms(slopeForms, slope, 'fn_tangent slopeForms');
+  }
   checkForms(valueForms, value, 'fn_tangent valueForms');
   const num = (q: Fraction): string => `(${ratToString(q)})`;
-  const ref = `${num(slope)}*(x-(${a}))+${num(value)}`;
+  const slopeRef = slope ? num(slope) : `(${slopeExact})`;
+  const slopeText = slope ? ratToString(slope) : String(slopeExact);
+  const ref = `${slopeRef}*(x-(${a}))+${num(value)}`;
   const spec: ExprSpec = {
     variable: 'x',
     ref,
@@ -543,7 +578,7 @@ function buildTangent(args: Args): Graph {
   for (const g of spec.goals) {
     if (!equalsRef(spec, g)) {
       throw new EngineError(
-        `fn_tangent: ${g} is not ${ratToString(slope)}(x - ${a}) + ${ratToString(value)}`,
+        `fn_tangent: ${g} is not ${slopeText}(x - ${a}) + ${ratToString(value)}`,
       );
     }
   }
@@ -562,13 +597,30 @@ function buildTangent(args: Args): Graph {
     'fn_tangent',
     TANGENT_CARDS,
     [
-      {
-        ...valueNode('slope', 'slope', slope, unique([...slopeForms, plainOf(slope)]), {
-          bareOk: true,
-          label: `${name}'(${aText})`,
-        }),
-        nameKey: 'tangentNode.slope',
-      },
+      slope
+        ? {
+            ...valueNode('slope', 'slope', slope, unique([...slopeForms, plainOf(slope)]), {
+              bareOk: true,
+              label: `${name}'(${aText})`,
+            }),
+            nameKey: 'tangentNode.slope',
+          }
+        : {
+            ...exprNode(
+              'slope',
+              'slope',
+              'result',
+              {
+                variable: 'x',
+                ref: String(slopeExact),
+                goals: unique([String(slopeExact), ...slopeForms]),
+                goalNames: [`${name}'(${aText})`],
+                knownWrong: [],
+              },
+              `${name}'(${aText})`,
+            ),
+            nameKey: 'tangentNode.slope',
+          },
       {
         ...valueNode('value', 'value', value, unique([...valueForms, plainOf(value)]), {
           bareOk: true,

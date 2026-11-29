@@ -212,6 +212,17 @@ export function fnName(fn: FnId): string {
   return /^([a-z]'?)\(x\)=/.exec(fnEntry(fn).latex)?.[1] ?? 'f';
 }
 
+/**
+ * A plot's title: the registry LaTeX, under the content's own name when it
+ * gives one (an `expr:` function reads «f(x)=…»; the exercise's is h).
+ */
+export function fnTitle(fn: FnId, name?: string): string {
+  const latex = fnEntry(fn).latex;
+  return name === undefined
+    ? latex
+    : `${name}(x)=${latex.replace(/^[a-z]'?\(x\)=/, '')}`;
+}
+
 /** Union of the auto ranges (one stable frame while toggling curves). */
 export function unionRange(fns: readonly FnId[], domain: Interval): Interval {
   const rs = fns.map(f => autoRange(f, domain));

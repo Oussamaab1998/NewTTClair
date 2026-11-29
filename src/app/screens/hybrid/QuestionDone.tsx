@@ -17,6 +17,7 @@ import {
 
 import { theme } from '../../../theme';
 import { Marker } from '../../brand/Marker';
+import { Glyphs, popStyle, useCloseFlourish } from './closeFlourish';
 
 const GLYPHS = [
   { g: 'π', top: '30%', turn: '-14deg', tone: 'pen' },
@@ -27,6 +28,9 @@ const GLYPHS = [
   { g: '×', top: '6%', turn: '20deg', tone: 'teal' },
   { g: '=', top: '44%', turn: '-20deg', tone: 'pen' },
 ] as const;
+
+/** The stamp is a little crooked, as stamped by hand. */
+const STAMP_TURN = '-10deg';
 
 const TONE = {
   pen: theme.color.pen,
@@ -97,6 +101,7 @@ export function QuestionDone({
   heading,
   line,
   burst,
+  pop = false,
   children,
   testID,
 }: {
@@ -104,19 +109,26 @@ export function QuestionDone({
   line: string | null;
   /** He wrote the question alone (« Ma copie »). */
   burst: boolean;
+  /** He finished it here, now (not a question opened again): the stamp pops once (closeFlourish.tsx). */
+  pop?: boolean;
   children?: React.ReactNode;
   testID: string;
 }) {
   // Mounted once per finished question: the burst plays then, never again.
   const [withBurst] = useState(burst);
+  const flourish = useCloseFlourish(pop);
   return (
     <View testID={testID}>
       {withBurst && <Burst />}
       <View style={styles.card}>
         <View style={styles.top}>
-          <View style={styles.stamp}>
+          <Animated.View
+            style={[styles.stamp, flourish && popStyle(flourish, STAMP_TURN)]}
+            testID={flourish ? `${testID}-pop` : undefined}
+          >
             <Text style={styles.tick}>{theme.feedback.success.icon}</Text>
-          </View>
+            {flourish && <Glyphs t={flourish} />}
+          </Animated.View>
           <View style={styles.words}>
             <Marker style={styles.heading} end>
               {heading}
@@ -164,7 +176,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.color.correct.bg,
     alignItems: 'center',
     justifyContent: 'center',
-    transform: [{ rotate: '-10deg' }],
+    transform: [{ rotate: STAMP_TURN }],
   },
   tick: {
     fontFamily: theme.font.family.ui.extraBold,
@@ -181,6 +193,5 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     color: theme.color.correct.text,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
 });

@@ -4,6 +4,7 @@
  * turns of his thread, his question). Apart from the lesson's move prompts
  * (src/ai/move), whose bytes are pinned by their golden tests.
  */
+import { FRENCH_ANSWER } from '../prompt/language';
 import { bannedSentence } from '../prompt/lexicon';
 import { TEACHER_TOOL } from './tool';
 import { TEACHER_HISTORY, type TeacherRequest } from './types';
@@ -113,6 +114,9 @@ export function teacherUserText(req: TeacherRequest): string {
         `- You: «${clip(t.answer, 600)}»`,
       ]),
     );
+  }
+  if (req.language === 'fr') {
+    out.push(FRENCH_ANSWER);
   }
   out.push('# Now');
   if (req.mode === 'simpler') {

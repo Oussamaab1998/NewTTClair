@@ -15,6 +15,7 @@
  *
  * Domain code, like the function templates.
  */
+import { constantPoint } from '../engine/constantPoint';
 import { parseExpression } from '../engine/expression';
 import { EngineError, frac, type Fraction } from '../engine/rational';
 import {
@@ -106,8 +107,8 @@ function end(v: unknown, key: string): number {
     return -Infinity;
   }
   if (typeof v === 'string') {
-    const n = Number(v.replace(',', '.'));
-    if (Number.isFinite(n)) {
+    const n = constantPoint(v)?.value;
+    if (n !== undefined) {
       return n;
     }
   }

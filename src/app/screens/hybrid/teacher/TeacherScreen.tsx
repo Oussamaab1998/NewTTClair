@@ -37,6 +37,7 @@ import {
   type ScrollViewInstance,
   type TextInputSelectionChangeEvent,
 } from 'react-native';
+import { explainLanguage } from '../../../../i18n/explain';
 import { useTranslation } from 'react-i18next';
 
 import { nextMonthNumber } from '../../../../ai/budget/monthly';
@@ -395,7 +396,10 @@ export function TeacherScreen({
       if (free) {
         onEvent?.({ t: 'teacher_answer', source: 'glossary', costUsd: 0 });
       } else {
-        callAi(id, build(h)).catch(() => {});
+        callAi(id, {
+          ...build(h),
+          ...(explainLanguage() === 'fr' && { language: 'fr' as const }),
+        }).catch(() => {});
       }
     },
     [callAi, history, onEvent, setTurns],
@@ -912,7 +916,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
     paddingTop: theme.space.lg,
   },
   turn: { gap: theme.space.sm },
@@ -947,7 +950,6 @@ const styles = StyleSheet.create({
     ...theme.font.body,
     color: theme.color.draft.text,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   answer: {
     backgroundColor: theme.color.surfaceCard,
@@ -961,7 +963,6 @@ const styles = StyleSheet.create({
     ...theme.font.small,
     color: theme.color.textSecondary,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   folded: {
     flexDirection: theme.reading.row,

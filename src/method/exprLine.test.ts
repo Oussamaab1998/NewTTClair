@@ -238,6 +238,18 @@ describe('labels', () => {
     expect(exprSides("f'(x) = a = b")).toEqual(['a', 'b']);
     expect(lineLatex('P(Y=1)=7n/10')).toMatch(/^P\(Y=1\) = /);
   });
+
+  it('a side that starts with a function is a calculation, not a label', () => {
+    expect(splitLabels('f(x)=sqrt(x^2+2x+1+4)=sqrt(x^2+2x+5)')).toEqual({
+      labels: ['f(x)'],
+      body: 'sqrt(x^2+2x+1+4)=sqrt(x^2+2x+5)',
+    });
+    expect(exprSides('ln(e^2)=2')).toEqual(['ln(e^2)', '2']);
+    expect(exprSides('g(x) = exp(x+1) = e*exp(x)')).toEqual([
+      'exp(x+1)',
+      'e*exp(x)',
+    ]);
+  });
 });
 
 describe('on the board: a card whose node is written with a letter', () => {

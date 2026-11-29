@@ -8,6 +8,7 @@ import {
   findRunIssues,
   toPlainText,
   spaceRunBoundaries,
+  textArrows,
   toSegments,
   type ArRuns,
 } from './runs';
@@ -63,6 +64,23 @@ describe('toSegments', () => {
     expect(segments[0]?.text).toBe(
       `${BIDI.RLM}${BIDI.LRI}${BIDI.LRM}au${BIDI.LRM}${BIDI.PDI}${BIDI.LRI}${BIDI.LRM}moins\u00A0un${BIDI.LRM}${BIDI.PDI}`,
     );
+  });
+});
+
+describe('diagonal arrows (emoji boxes on iOS)', () => {
+  it('draw as text arrows in Arabic and French runs, one unit for one', () => {
+    const runs: ArRuns = [
+      { ar: 'تطلع \u2197 ثم تهبط \u2198' },
+      { fr: 'f \u2197' },
+    ];
+    const text = toSegments(runs, 'none')
+      .map(s => s.text)
+      .join('');
+    expect(text).toBe('تطلع \u2B08 ثم تهبط \u2B0Af\u00A0\u2B08');
+    expect(textArrows('\u2196\u2197\u2198\u2199 \u2B08')).toBe(
+      '\u2B09\u2B08\u2B0A\u2B0B \u2B08',
+    );
+    expect(textArrows('x \u2192 2')).toBe('x \u2192 2');
   });
 });
 

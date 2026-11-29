@@ -151,6 +151,8 @@ export const SYMBOLS = [
   'x',
   't',
   'e',
+  // π, the constant of a trigonometry line (2x − π/3).
+  '\u03C0',
   '+',
   '-',
   '*',
@@ -630,6 +632,22 @@ function up(s: EditorState): EditorState {
   return s;
 }
 
+/** A key that cannot be (part of) the point of a lim's subscript. */
+function leavesLimPoint(key: Exclude<Key, 'div'>): boolean {
+  if (typeof key === 'object') {
+    return (
+      'insert' in key &&
+      key.insert.some(
+        n =>
+          (n.k === 'group' && (n.fn !== undefined || n.name !== undefined)) ||
+          (n.k === 'sym' && n.v === 'x') ||
+          n.k === 'lim',
+      )
+    );
+  }
+  return isFnKey(key) || key === 'x' || key === 'lim';
+}
+
 /** Numerator <-> denominator: the cursor goes to the end of the other slot. */
 function moveTo(s: EditorState, target: PathStep[]): EditorState {
   return {
@@ -668,6 +686,12 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
     (isDigit(slot[at - 1]) || slot[at - 1]?.k === 'group')
   ) {
     return applyPlain(s, key === '+' ? '\u207A' : '\u207B');
+  }
+  // In a lim's subscript, a function, a printed f(x), x or another lim is
+  // never the point x tends to: it goes after the lim, where its body is
+  // (students tap \u03C6(x) right after 0\u207A and found it under the lim).
+  if (last?.slot === 'at' && leavesLimPoint(key)) {
+    return applyPlain({ root, cursor: { path: parent, at: last.i + 1 } }, key);
   }
   if (last?.slot === 'exp' && leavesExponent(key, slot, at)) {
     const out = { root, cursor: { path: parent, at: last.i + 1 } };
@@ -1435,7 +1459,7 @@ export interface FromOptions {
  * A parsed expression as editor nodes (copy the previous line or the start
  * expression into the editor). Parentheses only where the reading needs
  * them, as in the rendered formula; null for what the keys cannot write
- * (decimals, π; decimals are fine in a written line). Functions become
+ * (decimals; decimals are fine in a written line; π has its key). Functions become
  * function groups, exp(u) becomes e^(u).
  */
 export function fromExpression(
@@ -1659,7 +1683,11 @@ function fromAst(n: Expr, ctx: AstCtx): Node[] | null {
         ? [...n.text.replace('.', ',')].map(v => ({ k: 'sym' as const, v }))
         : null;
     case 'const':
-      return n.name === 'e' ? [{ k: 'sym', v: 'e' }] : null;
+      return n.name === 'e'
+        ? [{ k: 'sym', v: 'e' }]
+        : n.name === 'pi'
+        ? [{ k: 'sym', v: '\u03C0' }]
+        : null;
     case 'var':
       return (
         ctx.parts.get(n.name) ??

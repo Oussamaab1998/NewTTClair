@@ -45,6 +45,8 @@ describe('component catalog (AI tutor v2)', () => {
       text.split('\n').find(l => l.startsWith(`- ${id}:`)) ?? '';
     expect(line('NumericTwin')).toMatch(/Props rules: .*never LaTeX/);
     expect(line('FunctionPlot')).not.toMatch(/markers\?:/);
+    // Its title's name is the content's (h, g, k): the AI never sets it.
+    expect(line('FunctionPlot')).not.toMatch(/name\?:/);
     expect(line('Urn')).toMatch(/Arabic script only/);
     expect(line('OutcomeSpace')).toMatch(/showCount false/);
   });

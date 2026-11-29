@@ -211,6 +211,15 @@ describe('«Crée ton compte»', () => {
     expect(service.current()?.kind).toBe('phone');
   });
 
+  it('the new password never asks iOS for its yellow «Strong Password»', async () => {
+    await toCreate();
+    const field = screen.getByTestId('account-password');
+    // `newPassword` made iOS fill and hide the field: an empty yellow box.
+    expect(field.props.textContentType).toBe('password');
+    // Android keeps the hint that this is a new password.
+    expect(field.props.autoComplete).toBe('new-password');
+  });
+
   it('a bad e-mail and a short password are refused before calling', async () => {
     const { service } = await toCreate();
     await fireEvent.changeText(screen.getByTestId('account-email'), 'sami@');

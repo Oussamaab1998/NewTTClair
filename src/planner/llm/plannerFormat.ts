@@ -50,7 +50,10 @@ export const LLM_PROPS_EXCLUDED: Partial<Record<ComponentName, string[]>> = {
   // A given law (tuples); the engine law from the experiment is used instead.
   LawChart: ['law'],
   // Simulation 2026-10-22: invented marker fields; the curve alone is enough.
-  FunctionPlot: ['markers'],
+  // Its title's name (h, g, k): the exercise's own function, content only.
+  FunctionPlot: ['markers', 'name'],
+  // Where the slider starts: a mistake's picture in the content (F1) only.
+  LimitExplorer: ['startX'],
   // The lesson board's gate (authored script frames only): the AI never holds a stage.
   Urn: ['explore'],
   OutcomeSpace: ['explore'],
