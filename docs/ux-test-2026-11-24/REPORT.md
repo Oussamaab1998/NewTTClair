@@ -228,3 +228,29 @@ Not changed (noted for later):
 - The folded step row «Questions semblables» still shows a ✓, as every finished step does. It means "done", not "right".
 - `0+1=1` written alone on h is credited as lim h, by the existing rule "without help the value alone counts".
 - Fast taps were still dropped once during the replay (B5).
+
+---
+
+## 10. Group 2: B6 and B8 fixed (same day, uncommitted)
+
+| # | Fix | Where | Seen on the simulator |
+|---|---|---|---|
+| B6 | **Board, «Je ne sais pas»:** the screen scrolls to the help level that opened above his lines. | `StepCard.tsx` (the ladder is measured and joins the reveal) | `B6b-…` |
+| B6 | **Solo sheet, «Valider»:** the word on his line comes into view above the keypad. | `SoloSheet.tsx` (`revealOffset`) | `B6a-…` |
+| B6 | **Solo sheet, a part finished:** the next part to write comes into view. | `SoloSheet.tsx`, `CopyParts.tsx` (`onPartLayout`) | `B6c-…` |
+
+`npm run check` passes: 379 suites / 6269 tests. `revealOffset` has its own unit test.
+
+**B8, after «Montre-moi la solution complète»** (built from the mockup the owner approved):
+- The line to fill leaves the help card and appears again, empty, under the solution, with «Recopie-la dans les cases, puis Valider.».
+- «Des questions ?» moves under it, after «Demande au prof».
+- A step with no line to fill shows «Recopie-la en bas, puis Valider.».
+- «Je ne sais pas» was already hidden after the solution. The «Je ne sais pas» seen in screen 20 was his own press, drawn as a bubble.
+- When the copied line counts, the step folds ✓ and the board moves on, as before.
+- Files: `LadderView.tsx` (`revealed`), `StepCard.tsx` (`hybrid-copy`), `FillLine.tsx` (`titled`).
+- Test: «after the full solution… (UX test B8)» in `HybridLessonScreen.test.tsx`.
+- Screens: `B8-copy-under-solution.png`, `B8-copied-line-counts-next-step.png`.
+
+**About "a tapped piece is added to a filled box":** I could not reproduce it. A piece replaces what is in the selected box, whether or not that box was tapped first. What happened in the test: once every box was full, the selected box stayed the last one (marked only by its border), so «ln(x)/x» went into the second box next to «ln(x)». The stored line confirms it: `x(ln(x)-1+1/x)`. Not changed. A clearer selected box would help; that belongs in group 3 (keypad).
+
+`npm run check` passes: 379 suites / 6270 tests.

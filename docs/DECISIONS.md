@@ -640,7 +640,7 @@ The owner tested the tree exercise with a real student on Android, then approved
 - **D92. The options after a selection depend on what was selected** (owner, 2026-11-18: "those options are not always valid"). A formula or a symbol: «شنوّة معناها؟» «كيفاش نقراها بالفرنسي؟» «علاش نستعملوها هنا؟» «نكتب سؤالي وحدي». The paper's French words: «شنوّة معناها بالدارجة؟» «شنوّة يطلبو منّي نعمل؟» «نكتب سؤالي وحدي». Arabic text (our help, the step, the teacher's answer): «ما فهمتش، فسّرهالي بطريقة أخرى» «عطيني مثال» «نكتب سؤالي وحدي». A chip picked in a French sentence sets the options by the chip. A glossary entry still answers for free where it can (meaning in darija, what is asked when the entry has its use); the rest goes to the AI. `ASK_OPTIONS` in `src/ai/teacher/glossary.ts`.
 - **D93. A new exercise is written in checked stages** (owner, 2026-11-19: "if we let Claude write for one hour and then refuse and ask him to restart, it is not a good idea"). `docs/NEW_EXERCISE.md` gives the stages: 0 the plan and the owner's yes, 1 the exercise, 2 the maps, 3 the help, 4 in the app (the play test, the tutor notes), 5 the full check and the simulator. `npm run new-exercise` creates the files with placeholders, outside the app, and `--register` puts the exercise in the app once stages 1 to 3 pass. `npm run check:exercise -- <id>` runs the same rules as the tests on one exercise in about a second, naming the step and the file of each problem. The rules live once, in `src/content/help/checks.ts` and `src/hybrid/tour/checks.ts`; `help.test.ts` and `src/app/exerciseCoverage.test.ts` run them over every exercise of the app. Two general help rules were added on the way: every formula is drawable, and no level copies a card step's right card. A third, back from before: no small example gives a value of the similar questions. That rule found the tree's t4 example giving 5/25, the twist question's answer 1/5, so the example class's numbers changed (Arabic unchanged).
 - **D94. «Mes erreurs»: his own errors, to review and to train** (owner, mockups 5a to 5e approved 2026-11-19; plan in `docs/MISTAKES_PLAN.md`). An error is one the engine named in his work: a slip his calculation shows (never a value alone), a known wrong value, a card that carries a misconception, a similar question's confirmed slip. Never an AI guess. Kept on the phone (`mistakes.v1`): where, his line, his corrected line, his training sessions. No score, no level, no count (D8): the status says what he did, Nouvelle, En cours, then Réussie when right on two different days; it comes back once after a week, and an error made again goes back to En cours. Words in simple French (the owner, same day: "use French words whenever you can"); each misconception has a `title` and a `why`. Built: stage 1 (the record and `error_noted`) and stage 2 (the 105 errors the 4 exercises can name, worded; checked for every exercise of the app and by `npm run check:exercise`). Stage 3 built: the list, «Revoir» (he taps the wrong part of his own line, found by the engine; the right line is only ever his own fix, rule 6), and the card at the end of a question. Next: the training on new numbers.
-- **D95. Accounts: start as a guest, a code opens everything** (owner, 2026-11-19; plan `docs/ACCOUNTS_PLAN.md`, mockups 6a to 6h). No account to start: 3 exercises open (the first 3 of his class, a list on the server). An activation code, checked on the server, comes with the account (e-mail or phone, and a password) and opens everything until 31 July. One phone at a time per account; progress stays on the phone (MMKV). Codes go to individuals through local bookshops, and the app never talks about buying. Server: Firebase (Authentication, Firestore, Cloud Functions on the Blaze plan, EU region); phone accounts use a hidden e-mail-like login, since Firebase has no phone + password sign-in. «Mes parents sont d'accord» until legal advice. Not built.
+- **D95. Accounts: start as a guest, a code opens everything** (owner, 2026-11-19; plan `docs/ACCOUNTS_PLAN.md`, mockups 6a to 6h). No account to start: 3 exercises open (the first 3 of his class, a list on the server). An activation code, checked on the server, comes with the account (e-mail or phone, and a password) and opens everything until 31 July. One phone at a time per account; progress stays on the phone (MMKV). Codes go to individuals through local bookshops, and the app never talks about buying. Server: Firebase (Authentication, Firestore, Cloud Functions on the Blaze plan, EU region); phone accounts use a hidden e-mail-like login, since Firebase has no phone + password sign-in. «Mes parents sont d'accord» until legal advice. Not built. The server became Supabase on 2026-11-23 (D112).
 - **D96. The app's frame is in French; exercises have French names** (owner, 2026-11-19: "remove the Arabic and derja names of exercises or chapters, make the menu and buttons French, and remove those sections"). The home has no effort counts and no «Sujets du bac» cards any more (D85 changed: the domains only; the day log `home.activeDays.v1` is still written). An exercise shows its French name everywhere (home card, list, chapter, lesson headers, lock tag, teacher chip): `exerciseName(title.fr)` in `src/app/exercises.ts`, «Exercice 2 : arbre de probabilité» → «Arbre de probabilité». Its Arabic `title.ar` is no longer shown; `npm run check:exercise` and `exerciseCoverage.test.ts` now check the French names differ. The class cards show French only. French words of the home, the exercise list, the chapters, the class picker, the reset dialog and the exam paper screen are in both `ar-TN.json` and `fr.json`; each French line is LTR, still at the reading start of the right-to-left frame. The same day the owner said yes to the lesson too: on the lesson board (steps, «Je ne sais pas» ladder, writing alone, the small box, the sheets, the question's map, the teacher, the warm-up, the writing sheet and its keys) and the onboarding's buttons, every button, tab, title, tag and short label is French (235 keys, the same words in `ar-TN.json` and `fr.json`). The rule: **buttons and labels in French, the tutor's sentences in derja** (feedback, explanations, intros, praise, the engine's notes and the misconception names stay as they were). A French label followed by its value («Question 1.b», «Trouvé à la question 2») sits in a left-to-right row at the reading start. The teacher is «Le prof» (the French of «الأستاذ»); his answers stay in derja (its prompt says so whatever language he asks in). Three derja sentences that named an old button were shortened so they name none (`hybrid.solo.doneKept`, `hybrid.trip.intro`, `warmup.introDontKnow`). Not changed: the AI tutor mode's screen (`ai.*`, a debug mode), the old lesson feed's titles, and the probability and analysis visual components' own labels.
 - **D97. Writing in analyse: a layered keypad, function keys, chips and a docked line** (owner, 2026-11-21: picked « Keypad and sheet » from the writing canvas, boards 1a and 1b; condition: "our inputs need to work with all our mathematic exercises, and analyse especially"; plan `docs/WRITING_KEYPAD_PLAN.md`).
   - **Keys:** one catalog (`src/lesson/worksheet/keys.ts`). Lines with x get three layers:
@@ -788,3 +788,121 @@ The owner tested the tree exercise with a real student on Android, then approved
     - They are read before release (`reviewed: false`).
   - **Size:** 312 steps, 936 questions, exercise by exercise. Done 2026-11-23: all 9 exercises (312 steps, 936 questions), `reviewed: false`; `QUESTIONS_PENDING` (`src/content/help/checks.ts`) is empty. A new exercise needs them at stage 3.
   - **Later:** AI-written follow-ups after an AI answer (board K).
+- **D112. The backend is Supabase: accounts, the AI server, exercises downloaded, progress backup (proposed plan, nothing built)** (owner, 2026-11-23: "only Firebase for now", then after a comparison "Supabase"; plan `docs/BACKEND_PLAN.md`, which replaces sections 6 and 7 of `docs/ACCOUNTS_PLAN.md`).
+  - **Server:** Supabase (Auth, Postgres, Edge Functions, Storage), EU region; free plan for building, Pro before real students. Replaces the Firebase choice of D95.
+  - **Outside Supabase:** an e-mail sender (Brevo or Resend) for password resets and codes; Sentry for crash reports; free static pages for privacy and account deletion; Google's FCM later for Android notifications.
+  - **Lost from Firebase:** App Check. In its place, a total daily AI cap for all guests together (default $20) and the anonymous sign-in limit per address; Apple App Attest / Play Integrity checks later if abuse shows.
+  - **Owner's choices:**
+    - code changes ship as store releases; an over-the-air tool (Hot Updater) is only tested first, on whether a crashing update rolls back;
+    - guests are invisible anonymous users; at a valid code he creates a login with an e-mail or a pseudo and his own password (no phone number); a forgotten pseudo password is reset by the team in v1;
+    - exercises are downloaded one by one when opened, the list of his class first; changing class resets nothing;
+    - progress is backed up to the account before launch, with the phone staying the master so the backup can never break a screen;
+    - AI limits per account and per phone survive a reinstall: counters on the server, a phone key from our own native module (Android `ANDROID_ID`, iOS Keychain).
+  - **Defaults taken:** codes last 6 months or 1 year from activation; guest AI $0.50 per phone per month.
+
+- **D113. Clear for a medium student: the rules every exercise follows, and a check for unclear words** (owner, 2026-11-25, after the retest of «Logarithme, asymptote et tangente» and the canvas «Question 1.a réécrite»: "yes this is better … I hope these clear visuals and enhancements will be for the other and future exercises, so please note this in our exercise builder"; he named القطع, يتعاركو, يربح and عامل مشترك as unclear).
+  - **The 14 rules** are in `docs/NEW_EXERCISE.md`, section «Clear for a medium student»:
+    - the function always pinned;
+    - the deciding fact at level 1, with its curve;
+    - limits read in a table;
+    - the indeterminate form written as math;
+    - one hard thing per step;
+    - examples that read their result;
+    - math on every card;
+    - short derja with the math on its own line, symbols shown, class words in French, no unclear words.
+  - **Checked:**
+    - `pinnedFunctionIssues` (stage 1);
+    - `src/content/clarity.ts` (stages 1 to 3): ✗ in a new exercise, so `--register` refuses it, and ⚠ in the nine already in the app.
+  - **Not decided yet:** a derja / simple French switch for the explanations. Proposed, waiting for the owner's choice.
+
+- **D114. The explanations in derja or in simple French: one choice per student (built 2026-11-27; content not translated yet)** (owner, 2026-11-27: «Switch + clearer derja», then "Yes, build it" on the canvas «Derja ou français simple», https://claude.ai/artifact/SMAuyJmdSYVvURMzXj4nNS).
+  - **The choice:** asked on the onboarding's last page (page 4, after the two examples; the canvas had it as page 3), kept in the app store (`explain.language.v1`), changed at any time with «Derja | FR» at the top of the lesson's step card. The chip shows only where the exercise or its help has French twins.
+  - **What switches:** each tutor sentence's simple-French twin (`"simple"` beside its `"ar"`, `RichSchema`), shown instead of the derja; the app's texts (i18next goes to `fr`). The math, the exam's French and the frame stay. A sentence with no twin stays in derja. «En français» in the long-press selection shows one paragraph's twin whatever the mode. «Demande au prof» and «Le prof» answer in French blocks when French is chosen (said in the turn's text, so the cached rules keep their bytes).
+  - **Kept apart from the AI:** components' props and AI answers use `RichPropsSchema` (no twin), so the AI tool schemas and prompts do not move (the golden tests stay).
+  - **ln done (2026-11-27):**
+    - every tutor sentence of 4s-m-ln-ex1 rewritten in clear derja with its French twin (`docs/DERJA_PASS.md`, tool `tools/exercise/twins.ts`), and its 1.a changes from the approved canvas;
+    - `check:exercise` «Ready»: clear words ✓ and twins 1,595 / 247 / 732 (maps counted with their step titles since 2026-11-28);
+    - checked on the simulator in both languages.
+  - **exp done (2026-11-28):**
+    - every tutor sentence of 4s-m-exp-ex1 rewritten the same way: 1,857 unique sentences in 6 chunks, then the 37 finding and map titles by hand;
+    - the word choices are now written down in `docs/DERJA_PASS.md`, so all exercises agree (x as its own one-letter French run, never «المجهول»);
+    - `check:exercise` «Ready»: clear words ✓ and twins 1,857 / 271 / 851;
+    - checked on the simulator in both languages (screens `docs/language-switch/exp-*`).
+  - **App texts take their direction from their first letter (2026-11-28):** a style forced `writingDirection: 'rtl'` on the app's texts, so in French their full stop went to the start of the line (« .sur un mot »). A run of every test in French found 306 such texts.
+    - The forced direction is gone from about 80 app-text styles in about 40 files. Each text now reads from its first letter: derja right to left, as before; French left to right.
+    - This is safe because every derja app string starts with an Arabic letter. `src/i18n/direction.test.ts` keeps it so.
+    - Derja content keeps its forced direction, because it can start with a French run: the exercise's sentences, his own words, quotes, the AI's text.
+    - Guard: `src/app/screens/hybrid/FrenchDirection.test.tsx` renders a question in French (start card, steps, «Ma copie») and fails on any French text laid out right to left.
+    - Left as they are: the old feed's lines card, whose message is a derja sentence built from app text, and the AI chat's buttons, already wrapped in left-to-right marks. Also fixed: «L'erreur est dans le le dénominateur».
+    - Screens: `docs/language-switch/rtl-sweep-*`.
+  - **ex4 done (2026-11-28):** every tutor sentence of bac2022c-ex4 rewritten the same way (762 unique sentences in 4 chunks). `check:exercise` «Ready» on the first apply: clear words ✓ (97 unclear before), twins 538 / 73 / 384. Checked on the simulator in both languages (`docs/language-switch/ex4-*`).
+  - **Next:** the six probability exercises. The builder counts the twins (✗ new, ⚠ in the app).
+  - **Still to read:** the derja by a Tunisian teacher, the French by the owner (both `reviewed: false`).
+
+
+- **D115. «Montrer que» as a proof chain (C1), every bac proof shape** (owner, 2026-11-29: "Yes, all defaults" on the canvas «MathClair · Proof chain (C1)», https://claude.ai/artifact/V5VPqch92q9GTPWLxnBuLU, boards 1 to 15). Approved as a design; nothing built yet. Plan: `docs/bac/maths/CAPABILITIES_PLAN.md` (C1), audit `docs/bac/maths/audit/REPORT.md`.
+  - **The chain:** each step is a sentence plus «car …». A sentence is a written line checked by an engine, or a pick. A reason is a card: a property, a theorem, an earlier question, an earlier step. A step may take several reasons. The finished chain becomes «Ma copie» in French.
+  - **The shapes:** straight chain, ⇔ chain, cases, induction, contradiction, analyse then synthèse (and double inclusion), true/false with a counter-example, several right routes.
+  - **The owner's nine choices, all defaults:**
+    1. Pas à pas shows how many steps the proof has.
+    2. The conclusion is shown at the bottom from the start.
+    3. Reasons are cards only, never typed text.
+    4. A true reason that is not enough: the feedback says what kind of reason is missing, without giving it.
+    5. «J'écris seul» is checked at the end only, and only the first weak step is marked.
+    6. In a ⇔ chain, he sets each link (⇔ or ⇒) himself; a ⇔ link is checked both ways.
+    7. Cases show their count from the start («0 sur 5 cas»).
+    8. In a proof by contradiction, picking the negation is its own step.
+    9. After a right proof, the other right route is shown as «un autre chemin juste».
+
+- **D116. The engine docs C22, C23, C24 approved with every default** (owner, 2026-11-29: "Yes, all defaults"). Nothing built yet.
+  - **C22, the reason library** (`docs/bac/maths/C22_REASON_LIBRARY.md`, data `C22_REASONS.json`, 229 cards, `reviewed: false`): the teacher reads it in parallel with the build, not before it; the link to «Formules» comes after launch.
+  - **C23, integer parameters in lines** (`docs/bac/maths/C23_INTEGER_PARAMETERS.md`): keypad keys «□ₙ» and «Σ», shown only on the steps that need them. A line that holds only from a later n is refused, and the feedback says from which n it holds.
+  - **C24, lines true through a relation** (`docs/bac/maths/C24_RELATIONS.md`): the «α» key is shown only in the parts after α is defined.
+
+- **D117. The «Bac» section: a 4th tab, by year or by chapter (C4)** (owner, 2026-11-29: "Yes, all defaults" on the canvas «MathClair · Bac des années précédentes (C4)», https://claude.ai/artifact/4CSqask6FoCLqpR7zBbtJx). Approved as a design; nothing built yet.
+  - **Entry:** a 4th tab «Bac» between Accueil and Formules (not a home card). It opens on his own section, with «Changer».
+  - **Two views:** «Par année» (the default: years newest first, the two sessions side by side, each with its 4 exercises, chapter, points and state) and «Par chapitre» (bac chapters by frequency, each opening on its bac exercises, same card as a chapter today, D108). Plain buttons, not segmented tabs (D106).
+  - **A session** is the whole paper: the real exam header, the 4 exercises, «Voir le sujet», «Annexe» when there is one.
+  - **Not built yet:** an exercise not built yet still opens on its wording, with «Bientôt dans MathClair» and «Me prévenir».
+  - **No official correction is ever shown**; a finished exercise keeps «Ma copie».
+  - **Later:** «Mode examen» (the whole paper timed) comes after launch.
+  - **Other sections:** they use the same screens, «Bientôt» until their papers are in.
+  - **Changed by the owner (2026-11-29, same day):** the «Bac» tab opens straight on one whole paper (the screen first drawn as «a session»). That is the paper he worked on last; the first time, the newest paper (Principale 2026). Its back button «← Tous les sujets» goes up to every paper, «Par année» or «Par chapitre». Canvas boards 1 and 2 were updated.
+
+- **D118. ComplexPlane: points that move, constructions, sets of points (C14)** (owner, 2026-11-29: "Yes, all defaults" on the canvas «MathClair · Nombres complexes (C14)», https://claude.ai/artifact/U6ifLXUyhaSR3grHUfkNdx). Approved as a design; nothing built yet.
+  - **The plane:** it sits on the board of every complex question, folded by default and opened with one tap. The slider (θ, m, r) is there from the start. Points follow their affixes; angles and lengths are shown live.
+  - **A map z ↦ z′:** shown live, with M dragged and M′ leaving a trace.
+  - **A construction:** pick how (a rotation, a homothety, an affix), then drag the point. It snaps to its curve and is accepted within a small tolerance of the engine's point.
+  - **A set of points:** answered with shape cards (une droite, deux droites, un cercle, une demi-droite) and their elements, plus «privé de …». The plane draws the answer over the true set, and the engine checks it by sampling.
+  - **Keys:** a complex row (i, z̄, |·|, arg, e^(i·), π, √), shown only on complex steps.
+
+- **D119. GeometryCanvas and the angle lines (C15 to C17, C25)** (owner, 2026-11-29: "Yes, all defaults" on the canvas «MathClair · Transformations (GeometryCanvas)», https://claude.ai/artifact/6BsDfKLZE81gWYTPW5hHFV). Approved as a design; nothing built yet.
+  - **The figure:** drawn from exact coordinates, never from the scan. It sits folded on the board of every transformation question, like the complex plane.
+  - **Maps on the figure:** a map plays when he taps «Lecture» (scrubber, half-way ghost). A composition plays one map at a time, right map first.
+  - **Constructions:** the tool bar shows only the tools the question needs (2 to 4), taken from the full kit: compass, line, symmetric, length, angle, bisector, midpoint, perpendicular, parallel, ratio.
+  - **Figure claims:** checked from coordinates by the figure engine. Green marks show only what he has proved. Measures (lengths, degrees) appear only in «Je ne sais pas» help, never on a claim he must prove.
+  - **Free points:** dragging one is allowed only on «pour toute position» questions; the claim is checked on many positions.
+  - **Angle lines (C25):** (u⃗, v⃗) ≡ θ [2π] with Chasles and the map's angle as reason cards. Keys (angle, ≡, [2π], [π], π, vector) appear only on angle steps.
+
+- **D120. Curves and areas on the board (C8)** (owner, 2026-11-29: "Yes, all defaults" on the canvas «MathClair · Aires et courbes (C8)», https://claude.ai/artifact/6uePpzzjFyEPnMzwwQREcd). Approved as a design; nothing built yet.
+  - **Curves used as rulers** on an annexe: guided moves (up to a curve, across to a line, down), each drawn by the app, with the end point checked against the engine's point.
+  - **A region for an area:** picked by tapping it. He chooses where to cut it when its boundary changes, and writes one integral per piece.
+  - **An area by symmetry:** «Refléter» lays a region on its mirror about y = x.
+  - **A curve sliding** to φ(x + n): a choice of n moves the curve, with an arrow between matching points.
+  - With D115 to D120, every mockup and doc on the prep list of `docs/bac/maths/CAPABILITIES_PLAN.md` is approved.
+
+- **D121. Exercises built in parallel batches, and what the board pins** (owner, 2026-11-29: launch with about 6 exercises per chapter in every section and year; "launch like 10 agents to build 10 exercises in the same time"; "yes for both, go ahead with the defaults"; "A, keypad folds").
+  - **Batch rules** (`docs/NEW_EXERCISE.md` «Building several exercises at once»): each session touches only its own exercise's files and has its own question-id prefix. Registering, the tutor notes, the full check and the simulator are done one exercise at a time, under a coordinator. Anything new for the whole app stops the session for the owner.
+  - **First batch:** 10 analysis exercises of 3ème Sc. exp. (généralités, continuité, limites et continuité, asymptotes ×2, nombre dérivé ×2, fonction dérivée, étude de fonctions, fonctions trigonométriques) plus `3s-se-probabilites-ex1`, on Opus 5.5 at medium effort, at about $45 per exercise (API-equivalent). All are `reviewed: false`.
+  - **`check:exercise`** without `--fast` also runs the app-wide content tests (read steps, «Mes erreurs» words, letter-line slips, non-Tunisian words, derja words, theme hygiene). A `knownWrong` slip's words may live in the exercise's own misconceptions file as `mut.<id>`.
+  - **Simulator passes** run scripted on one shared device: `-devExplain fr|ar` (new) sets the explanation language at launch, and `-devWarmup off` skips the warm-up.
+  - **The pinned line** (`pinnedMath`, `src/content/paper.ts`): the part opening's line that defines a function, else the statement's, else the question's own first math line, else the opening's first math line. Before, a part whose opening lists several «Calculer» items pinned the first item for every question.
+  - **Shared fixes from the passes:**
+    - French app text follows the language's side (the warm-up intro, the start card's note, the solo sheet);
+    - ↗ ↘ show as text arrows;
+    - FunctionPlot takes an optional `name` (hidden from the AI);
+    - decimal number tiles keep their comma;
+    - the asymptote marker asks the engine's limit when the probe cannot confirm it;
+    - a one-sided limit's + or − is drawn as ⁺ ⁻;
+    - a line starting with sqrt(, ln(, exp( is no longer read as a label.
+  - **Next (approved, not built):** when a help level opens on a line step, the keypad folds into a «J'écris ma ligne» bar (mockup option A).

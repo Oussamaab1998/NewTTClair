@@ -2,6 +2,8 @@
 
 Asked by the owner on 2026-11-19. He answered the first draft's questions the same day; his decisions are below. Mockups: row 6 of the canvas «TTeClair lesson mockups». **Nothing is built.**
 
+**Changed on 2026-11-23 (D112, `docs/BACKEND_PLAN.md`):** the server is **Supabase**, not Firebase, so sections 6 and 7 are replaced by BACKEND_PLAN.md. The login at the code is an e-mail **or a pseudo** (no phone number). Codes last 6 months or 1 year from activation (not until 31 July), sent by e-mail after a transfer (see the launch plan). The rest of this design stands.
+
 ## The owner's decisions (2026-11-19)
 
 1. **Sign in** with an e-mail **or** a phone number, and a password.
@@ -73,7 +75,9 @@ No price, no «acheter», «payer», «prix», «abonnement», «librairie», «
 
 **Not legal advice:** Apple's rule (App Store Review Guidelines 3.1.1) is about the way content is unlocked, not only about the words. An app that opens its own exercises with codes sold outside the stores can still be refused at review. Keeping the app silent about buying is necessary, but it may not be enough. The risk is lower on Google Play and on the APK.
 
-## 6. Firebase or Supabase: Firebase
+## 6. Firebase or Supabase: Firebase (replaced: Supabase, D112)
+
+**Replaced on 2026-11-23:** the owner chose Supabase after a second comparison; the server is now described in `docs/BACKEND_PLAN.md`. Sections 6 and 7 below are kept as the history of the Firebase choice.
 
 Both could do the job. Supabase had phone + password, the code check and «one phone at a time» built in. The owner chose **Firebase** (2026-11-19): it is well known, its free quotas for accounts and the database are large, and push notifications, crash reports and analytics can come later in the same place. The three things Supabase had built in are done as below.
 
