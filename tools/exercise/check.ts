@@ -28,7 +28,8 @@ import {
 import { HELP_SOURCES } from '../../src/content/help/help';
 import { HelpFileSchema } from '../../src/content/help/schema';
 import type { LoadedExercise } from '../../src/content/loader';
-import { statementIssues } from '../../src/content/paper';
+import { derjaRuns, frenchTwins, unclearIn } from '../../src/content/clarity';
+import { pinnedFunctionIssues, statementIssues } from '../../src/content/paper';
 import { questionCtx } from '../../src/hybrid/conductor/conductor';
 import { tripIssues, zodLines } from '../../src/hybrid/tour/checks';
 import { planStep, tourFor } from '../../src/hybrid/tour/tour';
@@ -86,6 +87,60 @@ function readFile(file: string): { raw: unknown } | { error: string } {
   } catch (e) {
     return { error: `${rel(file)} is not JSON: ${(e as Error).message}` };
   }
+}
+
+// ---------------------------------------------------------------------------
+// Clear words (owner, 2026-11-25): refused in a new exercise, shown for one
+// already in the app until its texts are rewritten (src/content/clarity.ts).
+
+function clearWordsRow(
+  id: string,
+  what: string,
+  raws: readonly unknown[],
+  fix: string,
+): Row {
+  const runs = raws.map(derjaRuns);
+  const subject = readJson(filesOf(id).exercise) as { subject?: string };
+  const found = unclearIn(
+    { ar: runs.flatMap(r => r.ar), fr: runs.flatMap(r => r.fr) },
+    subject.subject,
+  );
+  const r = row(
+    `clear words in ${what} (no unclear word a student stops on)`,
+    found.map(w => `«${w.word}» ×${w.count}: write ${w.use}`),
+    fix,
+  );
+  return CATALOG.some(e => e.id === id) ? warn(r) : r;
+}
+
+/**
+ * Every derja sentence has its simple-French twin (D114): refused in a new
+ * exercise, shown for one already in the app until its twins are written.
+ */
+function twinsRow(
+  id: string,
+  what: string,
+  raws: readonly unknown[],
+  fix: string,
+): Row {
+  const n = raws
+    .map(frenchTwins)
+    .reduce(
+      (a, b) => ({ derja: a.derja + b.derja, twins: a.twins + b.twins }),
+      {
+        derja: 0,
+        twins: 0,
+      },
+    );
+  const missing = n.derja - n.twins;
+  const r = row(
+    `French twins in ${what} («Français simple», ${n.twins} of ${n.derja})`,
+    missing > 0
+      ? [`${missing} derja sentence${missing > 1 ? 's' : ''} without "simple"`]
+      : [],
+    fix,
+  );
+  return CATALOG.some(e => e.id === id) ? warn(r) : r;
 }
 
 // ---------------------------------------------------------------------------
@@ -248,6 +303,21 @@ function notesIssues(id: string, raw: unknown): string[] {
   });
 }
 
+/**
+ * App-wide content rules that read every exercise. In the batch of
+ * 2026-11-29, ten exercises said «Ready» here and still broke them in
+ * `npm run check`. A failure may belong to another exercise: each line names
+ * its exercise, file or slip.
+ */
+const APP_RULES = [
+  'src/content/readSteps.test.ts',
+  'src/mistakes/words.test.ts',
+  'src/method/exprSlips.test.ts',
+  'src/ai/prompt/lexicon.test.ts',
+  '__tests__/derjaWords.test.js',
+  '__tests__/themeHygiene.test.js',
+];
+
 function runJest(files: readonly string[]): string[] {
   try {
     execFileSync('npx', ['jest', '--silent', ...files.map(f => rel(f))], {
@@ -347,6 +417,13 @@ function check(id: string, fast: boolean): Stage[] {
     );
     s1.push(
       row(
+        'analysis: each part pins its function (a math line in its opening)',
+        pinnedFunctionIssues(loaded.exercise),
+        `${rel(files.exercise)}: the paper part's "intro"`,
+      ),
+    );
+    s1.push(
+      row(
         'every question is led on the board (a plan, steps to write or pick)',
         boardRows(loaded, raw),
         rel(files.exercise),
@@ -371,6 +448,24 @@ function check(id: string, fast: boolean): Stage[] {
     s1.push(wait('its warm-up', needs1));
   }
   if (raw !== undefined) {
+    s1.push(
+      clearWordsRow(
+        id,
+        'the exercise and its errors',
+        ['raw' in mis ? [raw, mis.raw] : [raw]].flat(),
+        `${rel(files.exercise)}, ${rel(files.misconceptions)}`,
+      ),
+    );
+    s1.push(
+      twinsRow(
+        id,
+        'the exercise and its errors',
+        ['raw' in mis ? [raw, mis.raw] : [raw]].flat(),
+        `${rel(files.exercise)}, ${rel(
+          files.misconceptions,
+        )}: "simple" beside each "ar"`,
+      ),
+    );
     s1.push(
       row(
         'nothing left from the skeleton',
@@ -403,6 +498,24 @@ function check(id: string, fast: boolean): Stage[] {
             tripsFile ? rel(tripsFile) : undefined,
           )
         : wait('one map per question, its steps the plan cards', needs1),
+    );
+    s2.push(
+      clearWordsRow(
+        id,
+        'the maps',
+        [trips.raw],
+        tripsFile ? rel(tripsFile) : rel(files.trips),
+      ),
+    );
+    s2.push(
+      twinsRow(
+        id,
+        'the maps',
+        [trips.raw],
+        `${
+          tripsFile ? rel(tripsFile) : rel(files.trips)
+        }: "simple" beside each "ar"`,
+      ),
     );
     s2.push(
       row(
@@ -443,6 +556,22 @@ function check(id: string, fast: boolean): Stage[] {
           : wait(c.title, needs1),
       );
     }
+    s3.push(
+      clearWordsRow(
+        id,
+        'the help',
+        'raw' in helpRaw ? [helpRaw.raw] : [],
+        rel(files.help),
+      ),
+    );
+    s3.push(
+      twinsRow(
+        id,
+        'the help',
+        'raw' in helpRaw ? [helpRaw.raw] : [],
+        `${rel(files.help)}: "simple" beside each "ar"`,
+      ),
+    );
     s3.push(
       row(
         'nothing left from the skeleton',
@@ -538,6 +667,15 @@ function check(id: string, fast: boolean): Stage[] {
           tests.length > 1 ? 's' : ''
         })`,
         runJest(tests),
+      ),
+    );
+  }
+  if (!fast) {
+    const rules = APP_RULES.filter(f => fs.existsSync(`${ROOT}/${f}`));
+    s4.push(
+      row(
+        'the app-wide content rules pass (they read every exercise: fix the lines that name yours)',
+        runJest(rules.map(f => `${ROOT}/${f}`)),
       ),
     );
   }

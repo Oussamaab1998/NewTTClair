@@ -189,6 +189,9 @@ function create(id: string, args: string[]): void {
  * Helpers: src/hybrid/conductor/playKit.ts. Examples:
  * src/hybrid/conductor/bac2022pScEx2.test.ts, src/method/ex2Content.test.ts.
  */
+// A module, not a script: with several skeletons at once, a global ID would clash.
+export {};
+
 const ID = '${id}';
 
 describe(\`\${ID} on the board, no AI\`, () => {

@@ -186,7 +186,9 @@ describe('curriculum map', () => {
     it('a duplicate or misplaced chapter', () => {
       const dup = clone(raw);
       const t = track(dup, '4s-m');
-      t.chapters.push(clone(t.chapters[0]!));
+      // The JSON's inferred chapter types differ per track, so push through a plain array.
+      const chapters: unknown[] = t.chapters;
+      chapters.push(clone(t.chapters[0]!));
       expect(errorsOf(dup)).toEqual([
         'duplicate chapter 4s-m.continuite-et-limites',
       ]);
