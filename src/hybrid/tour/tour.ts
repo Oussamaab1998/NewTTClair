@@ -21,6 +21,17 @@ import ex3sSeDenombrementEx1 from '../../content/trips.3s-se-denombrement-ex1.js
 import ex3sSeProbabilitesEx2 from '../../content/trips.3s-se-probabilites-ex2.json';
 import ex4sMExpEx1 from '../../content/trips.4s-m-exp-ex1.json';
 import ex4sMLnEx1 from '../../content/trips.4s-m-ln-ex1.json';
+import ex3sSeProbabilitesEx1 from '../../content/trips.3s-se-probabilites-ex1.json';
+import ex3sSeGeneralitesEx1 from '../../content/trips.3s-se-generalites-ex1.json';
+import ex3sSeContinuiteEx1 from '../../content/trips.3s-se-continuite-ex1.json';
+import ex3sSeLimitesContinuiteEx1 from '../../content/trips.3s-se-limites-continuite-ex1.json';
+import ex3sSeAsymptotesEx1 from '../../content/trips.3s-se-asymptotes-ex1.json';
+import ex3sSeAsymptotesEx2 from '../../content/trips.3s-se-asymptotes-ex2.json';
+import ex3sSeNombreDeriveEx1 from '../../content/trips.3s-se-nombre-derive-ex1.json';
+import ex3sSeNombreDeriveEx2 from '../../content/trips.3s-se-nombre-derive-ex2.json';
+import ex3sSeFonctionDeriveeEx1 from '../../content/trips.3s-se-fonction-derivee-ex1.json';
+import ex3sSeEtudeFonctionsEx1 from '../../content/trips.3s-se-etude-fonctions-ex1.json';
+import ex3sSeFonctionsTrigoEx1 from '../../content/trips.3s-se-fonctions-trigo-ex1.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import type { QuestionCtx } from '../conductor/conductor';
 import type { ActOut, ConductorState, Reason } from '../conductor/types';
@@ -44,6 +55,17 @@ const SOURCES: readonly unknown[] = [
   ex3sSeProbabilitesEx2,
   ex4sMExpEx1,
   ex4sMLnEx1,
+  ex3sSeProbabilitesEx1,
+  ex3sSeGeneralitesEx1,
+  ex3sSeContinuiteEx1,
+  ex3sSeLimitesContinuiteEx1,
+  ex3sSeAsymptotesEx1,
+  ex3sSeAsymptotesEx2,
+  ex3sSeNombreDeriveEx1,
+  ex3sSeNombreDeriveEx2,
+  ex3sSeFonctionDeriveeEx1,
+  ex3sSeEtudeFonctionsEx1,
+  ex3sSeFonctionsTrigoEx1,
   // new-exercise: sources
 ];
 export const TRIP_FILE_ISSUES: string[] = [];

@@ -13,6 +13,17 @@ import ex3sSeDenombrementEx1 from './3s-se-denombrement-ex1.json';
 import ex3sSeProbabilitesEx2 from './3s-se-probabilites-ex2.json';
 import ex4sMExpEx1 from './4s-m-exp-ex1.json';
 import ex4sMLnEx1 from './4s-m-ln-ex1.json';
+import ex3sSeProbabilitesEx1 from './3s-se-probabilites-ex1.json';
+import ex3sSeGeneralitesEx1 from './3s-se-generalites-ex1.json';
+import ex3sSeContinuiteEx1 from './3s-se-continuite-ex1.json';
+import ex3sSeLimitesContinuiteEx1 from './3s-se-limites-continuite-ex1.json';
+import ex3sSeAsymptotesEx1 from './3s-se-asymptotes-ex1.json';
+import ex3sSeAsymptotesEx2 from './3s-se-asymptotes-ex2.json';
+import ex3sSeNombreDeriveEx1 from './3s-se-nombre-derive-ex1.json';
+import ex3sSeNombreDeriveEx2 from './3s-se-nombre-derive-ex2.json';
+import ex3sSeFonctionDeriveeEx1 from './3s-se-fonction-derivee-ex1.json';
+import ex3sSeEtudeFonctionsEx1 from './3s-se-etude-fonctions-ex1.json';
+import ex3sSeFonctionsTrigoEx1 from './3s-se-fonctions-trigo-ex1.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import {
   HelpFileSchema,
@@ -32,6 +43,17 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   '3s-se-probabilites-ex2': ex3sSeProbabilitesEx2,
   '4s-m-exp-ex1': ex4sMExpEx1,
   '4s-m-ln-ex1': ex4sMLnEx1,
+  '3s-se-probabilites-ex1': ex3sSeProbabilitesEx1,
+  '3s-se-generalites-ex1': ex3sSeGeneralitesEx1,
+  '3s-se-continuite-ex1': ex3sSeContinuiteEx1,
+  '3s-se-limites-continuite-ex1': ex3sSeLimitesContinuiteEx1,
+  '3s-se-asymptotes-ex1': ex3sSeAsymptotesEx1,
+  '3s-se-asymptotes-ex2': ex3sSeAsymptotesEx2,
+  '3s-se-nombre-derive-ex1': ex3sSeNombreDeriveEx1,
+  '3s-se-nombre-derive-ex2': ex3sSeNombreDeriveEx2,
+  '3s-se-fonction-derivee-ex1': ex3sSeFonctionDeriveeEx1,
+  '3s-se-etude-fonctions-ex1': ex3sSeEtudeFonctionsEx1,
+  '3s-se-fonctions-trigo-ex1': ex3sSeFonctionsTrigoEx1,
   // new-exercise: sources
 };
 

@@ -11,6 +11,7 @@ import lawLibrary from '../content/methodMutations.law.misconceptions.json';
 import analysisLibrary from '../content/methodMutations.analysis.misconceptions.json';
 import countLibrary from '../content/methodMutations.count.misconceptions.json';
 import drawsLibrary from '../content/methodMutations.draws.misconceptions.json';
+import proofLibrary from '../content/methodMutations.proof.misconceptions.json';
 // Registers the domain templates (Question 2, 3) the moment the library is loaded.
 import './templatesUrn';
 import './templatesBinomial';
@@ -22,6 +23,7 @@ import './templatesRelation';
 import './templatesLimit';
 import './templatesCount';
 import './templatesCountFormulas';
+import './templatesEvents';
 
 export const MUTATION_LIBRARIES: readonly unknown[][] = [
   baseLibrary,
@@ -32,6 +34,7 @@ export const MUTATION_LIBRARIES: readonly unknown[][] = [
   analysisLibrary,
   countLibrary,
   drawsLibrary,
+  proofLibrary,
 ];
 
 export const mutationLibrary = (): unknown[] => MUTATION_LIBRARIES.flat();

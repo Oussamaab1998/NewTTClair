@@ -1,0 +1,7000 @@
+{
+  "exerciseId": "3s-se-nombre-derive-ex2",
+  "contentVersion": "3s-se-nombre-derive-ex2-0.1.0",
+  "reviewed": false,
+  "ladders": {
+    "nd2q1": {
+      "mnd2q1.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كل عبارة عندها الشرط متاعها: نقراو الشرط قبل ما نختارو."
+                }
+              ],
+              "simple": "Chaque expression a sa condition : on lit la condition avant de choisir."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من اليمين، "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " أكبر من النقطة: العبارة اللي شرطها أكبر هي اللي نستعملوها."
+                }
+              ],
+              "simple": "À droite, x est plus grand que le point : on utilise l'expression dont la condition est « plus grand »."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "عبارة فيها كان "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " وأعداد، نعوّضو فيها دغري."
+                }
+              ],
+              "simple": "Une expression avec seulement x et des nombres, on y remplace directement."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي:"
+                }
+              ],
+              "math": "g(x) = 2x + 1 \\text{ si } x \\leq 5 \\qquad g(x) = x^{2} - 14 \\text{ si } x > 5",
+              "simple": "Prends cette fonction :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "من اليمين متاع خمسة:"
+                  }
+                ],
+                "simple": "À droite de 5 :"
+              },
+              "math": "g(x) = x^{2} - 14"
+            },
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو دغري، ما فماش كسر:"
+                  }
+                ],
+                "simple": "On remplace directement, il n'y a pas de fraction :"
+              },
+              "math": "25 - 14 = 11"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الشرط يقول أما عبارة، والتعويض يقول إذا فمّا مشكل ولا لا."
+              }
+            ],
+            "simple": "La condition dit quelle expression, et le remplacement dit s'il y a un problème ou non."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، الشرط متاع العبارة الثانية هو اللي يخصّ اليمين:"
+                }
+              ],
+              "math": "2 < x \\leq 4",
+              "simple": "Chez nous, c'est la condition de la deuxième expression qui concerne la droite :"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "وهي عبارة بلا كسر: التعويض ما يعطيش "
+                },
+                {
+                  "fr": "forme indéterminée"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Et c'est une expression sans fraction : le remplacement ne donne pas de forme indéterminée."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "which_side",
+            "misconception": "nd2_wrong_piece",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نعرف أما عبارة صالحة من اليمين؟"
+                }
+              ],
+              "simple": "Comment savoir quelle expression vaut à droite ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقراو الشرط اللي بحذاها: من اليمين، "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " أكبر من النقطة."
+                    }
+                  ],
+                  "simple": "On lit la condition à côté : à droite, x est plus grand que le point."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "x > 5 \\Rightarrow g(x) = x^{2} - 14"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fi",
+            "misconception": "mut.not_indeterminate",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما فماش "
+                },
+                {
+                  "fr": "forme indéterminée"
+                },
+                {
+                  "ar": " هنا؟"
+                }
+              ],
+              "simple": "Pourquoi n'y a-t-il pas de forme indéterminée ici ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العبارة ما فيهاش كسر وما فيهاش "
+                    },
+                    {
+                      "fr": "l'infini"
+                    },
+                    {
+                      "ar": ": التعويض يعطي عدد عادي."
+                    }
+                  ],
+                  "simple": "L'expression n'a pas de fraction et pas d'infini : le remplacement donne un nombre normal."
+                }
+              ]
+            }
+          },
+          {
+            "id": "equal_sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كي "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " يساوي النقطة، أما عبارة نستعملو؟"
+                }
+              ],
+              "simple": "Quand x est égal au point, quelle expression utilise-t-on ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اللي شرطها فيه «أصغر ولا يساوي»: هي اللي تعطي القيمة في النقطة."
+                    }
+                  ],
+                  "simple": "Celle dont la condition contient « inférieur ou égal » : c'est elle qui donne la valeur au point."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "g(5) = 2 \\times 5 + 1 = 11"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q1.c_limit": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من اليمين نستعملو العبارة الثانية، وهي بلا كسر."
+                }
+              ],
+              "simple": "À droite, on utilise la deuxième expression, et elle n'a pas de fraction."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "la limite"
+                },
+                {
+                  "ar": " هنا هي القيمة متاع العبارة كي نعوّضو "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بالنقطة."
+                }
+              ],
+              "simple": "La limite ici est la valeur de l'expression quand on remplace x par le point."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "math": "g(x) = 2x + 1 \\text{ si } x \\leq 5 \\qquad g(x) = x^{2} - 14 \\text{ si } x > 5",
+              "simple": "La même fonction :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\lim_{x \\to 5^{+}} g(x) = \\lim_{x \\to 5^{+}} (x^{2} - 14) = 25 - 14 = 11"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نكتبو "
+              },
+              {
+                "fr": "lim"
+              },
+              {
+                "ar": " بالعبارة، ونعوّضو في نفس السطر."
+              }
+            ],
+            "simple": "On écrit lim avec l'expression, et on remplace dans la même ligne."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، نعوّضو "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بالنقطة في العبارة الثانية، ونحسبو المربّع قبل ما نضربو."
+                }
+              ],
+              "simple": "Chez nous, on remplace x par le point dans la deuxième expression, et on calcule le carré avant de multiplier."
+            }
+          ],
+          "fill": {
+            "lead": "\\lim_{x \\to 2^{+}} f(x) =",
+            "template": "lim(x→2⁺)f(x)={}",
+            "chips": [
+              "4/3",
+              "-2/3",
+              "4"
+            ],
+            "answer": [
+              "4/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "order",
+            "misconception": "mut.nd2_square_forgotten",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نحسب المربّع قبل ولا الضرب قبل؟"
+                }
+              ],
+              "simple": "Je calcule le carré avant ou la multiplication avant ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "القوس الأوّل، من بعد المربّع، وفي الآخر الضرب."
+                    }
+                  ],
+                  "simple": "La parenthèse d'abord, puis le carré, et à la fin la multiplication."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{1}{5}(7 - 2)^{2} = \\frac{1}{5} \\times 25 = 5"
+                }
+              ]
+            }
+          },
+          {
+            "id": "lim_word",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نكتبو "
+                },
+                {
+                  "fr": "lim"
+                },
+                {
+                  "ar": " وما نعوّضوش برك؟"
+                }
+              ],
+              "simple": "Pourquoi écrire lim et pas seulement remplacer ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "السؤال على "
+                    },
+                    {
+                      "fr": "la limite"
+                    },
+                    {
+                      "ar": " من اليمين: "
+                    },
+                    {
+                      "fr": "lim"
+                    },
+                    {
+                      "ar": " يقول وين نقربو ومن أما جهة."
+                    }
+                  ],
+                  "simple": "La question porte sur la limite à droite : lim dit où l'on s'approche et de quel côté."
+                }
+              ]
+            }
+          },
+          {
+            "id": "sign_square",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "المربّع متاع عدد سالب يعطي سالب؟"
+                }
+              ],
+              "simple": "Le carré d'un nombre négatif donne-t-il un négatif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: مربّع ديما "
+                    },
+                    {
+                      "fr": "positif"
+                    },
+                    {
+                      "ar": " ولا "
+                    },
+                    {
+                      "fr": "nul"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : un carré est toujours positif ou nul."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(-5)^{2} = 25"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q1.c_interpret": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " هي "
+                },
+                {
+                  "fr": "continue"
+                },
+                {
+                  "ar": " في النقطة كي "
+                },
+                {
+                  "fr": "la limite"
+                },
+                {
+                  "ar": " فيها تساوي القيمة متاعها."
+                }
+              ],
+              "simple": "f est continue en un point quand sa limite en ce point est égale à sa valeur."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من اليسار ما فماش مشكل: الخطّ المستقيم "
+                },
+                {
+                  "fr": "continue"
+                },
+                {
+                  "ar": ". نقارنو كان من اليمين."
+                }
+              ],
+              "simple": "À gauche, pas de problème : la droite est continue. On compare seulement à droite."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": ": لقينا "
+                },
+                {
+                  "fr": "la limite"
+                },
+                {
+                  "ar": " من اليمين، ونحسبو القيمة:"
+                }
+              ],
+              "math": "g(5) = 2 \\times 5 + 1 = 11",
+              "simple": "La même fonction : on a trouvé la limite à droite, et on calcule la valeur :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نقارنو:"
+                  }
+                ],
+                "simple": "On compare :"
+              },
+              "math": "\\lim_{x \\to 5^{+}} g(x) = 11 = g(5)"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نفس العدد: "
+              },
+              {
+                "fr": "continue"
+              },
+              {
+                "ar": ". عدد آخر: موش "
+              },
+              {
+                "fr": "continue"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Même nombre : continue. Un autre nombre : pas continue."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، احسب القيمة بالعبارة الأولى، وقارنها بـ "
+                },
+                {
+                  "fr": "la limite"
+                },
+                {
+                  "ar": " اللي كتبتها."
+                }
+              ],
+              "simple": "Chez nous, calcule la valeur avec la première expression, et compare-la à la limite que tu as écrite."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "value_enough",
+            "misconception": "nd2_value_only",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " عندها قيمة في النقطة، علاش ما يكفيش؟"
+                }
+              ],
+              "simple": "f a une valeur au point, pourquoi ça ne suffit pas ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "القيمة تقول وين النقطة، و"
+                    },
+                    {
+                      "fr": "la limite"
+                    },
+                    {
+                      "ar": " تقول وين يمشي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": ". يلزم الزوز يتلاقاو."
+                    }
+                  ],
+                  "simple": "La valeur dit où est le point, et la limite dit où va la courbe. Les deux doivent se rejoindre."
+                }
+              ]
+            }
+          },
+          {
+            "id": "two_expr",
+            "misconception": "nd2_two_formulas",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "زوز عبارات معناها "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": " مقطوعة؟"
+                }
+              ],
+              "simple": "Deux expressions, ça veut dire que la courbe est coupée ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: زوز عبارات نجّمو يتلاقاو في نفس النقطة. المقارنة هي اللي تقول."
+                    }
+                  ],
+                  "simple": "Non : deux expressions peuvent se rejoindre au même point. C'est la comparaison qui le dit."
+                }
+              ]
+            }
+          },
+          {
+            "id": "not_cont",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش تبان "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": " كي موش "
+                },
+                {
+                  "fr": "continue"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "À quoi ressemble la courbe quand elle n'est pas continue ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "فمّا قفزة: الخطّ يوقف في عدد، والقوس يبدا من عدد آخر."
+                    }
+                  ],
+                  "simple": "Il y a un saut : la droite s'arrête à un nombre, et l'arc part d'un autre nombre."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "\\lim_{x \\to 5^{+}} h(x) = 9 \\neq h(5) = 11"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nd2q2a": {
+      "mnd2q2a.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "taux de variation"
+                },
+                {
+                  "ar": " في النقطة: الفرق في القيم على الفرق في "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le taux de variation au point : la différence des valeurs sur la différence des x."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "في النقطة، الفوق والتحت يوليو صفر: هذي "
+                },
+                {
+                  "fr": "forme indéterminée"
+                },
+                {
+                  "ar": ". نبسّطو قبل ما نعوّضو."
+                }
+              ],
+              "simple": "Au point, le numérateur et le dénominateur valent 0 : c'est une forme indéterminée. On simplifie avant de remplacer."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي، قريب من ستّة من اليسار:"
+                }
+              ],
+              "math": "g(x) = 5x - 7",
+              "simple": "Prends cette fonction, près de 6 à gauche :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الفوق:"
+                  }
+                ],
+                "simple": "Le numérateur :"
+              },
+              "math": "g(x) - g(6) = 5x - 7 - 23 = 5x - 30 = 5(x - 6)"
+            },
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نبسّطو:"
+                  }
+                ],
+                "simple": "On simplifie :"
+              },
+              "math": "\\frac{g(x) - g(6)}{x - 6} = \\frac{5(x - 6)}{x - 6} = 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "في خطّ مستقيم، الفوق ديما فيه التحت، والكسر يولّي عدد ثابت."
+              }
+            ],
+            "simple": "Pour une droite, le numérateur contient toujours le dénominateur, et la fraction devient un nombre constant."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا من اليسار، "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " خطّ مستقيم: احسب الفوق وخرّج منو التحت."
+                }
+              ],
+              "math": "f(x) - f(2) = -\\frac{4}{3}x + \\frac{8}{3}",
+              "simple": "Chez nous, à gauche, f est une droite : calcule le numérateur et fais-y apparaître le dénominateur."
+            }
+          ],
+          "fill": {
+            "template": "lim(x→2⁻)(f(x)-f(2))/(x-2)=lim(x→2⁻){}",
+            "chips": [
+              "-4/3",
+              "4/3",
+              "-4/3x"
+            ],
+            "answer": [
+              "-4/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "why_fi",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما نعوّضوش دغري في الكسر؟"
+                }
+              ],
+              "simple": "Pourquoi ne pas remplacer directement dans la fraction ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "التعويض يعطي صفر على صفر، وهذا ما يعطي حتى عدد."
+                    }
+                  ],
+                  "simple": "Le remplacement donne 0 sur 0, et ça ne donne aucun nombre."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{0}{0}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "factor_out",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نخرّج التحت من الفوق؟"
+                }
+              ],
+              "simple": "Comment faire apparaître le dénominateur dans le numérateur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نخرّجو العدد اللي قدّام "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": "، والباقي يولّي التحت."
+                    }
+                  ],
+                  "simple": "On met en facteur le nombre devant x, et le reste devient le dénominateur."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "7x - 21 = 7(x - 3)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "which_expr",
+            "misconception": "nd2_wrong_piece",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "من اليسار، أما عبارة نستعملو في الفوق؟"
+                }
+              ],
+              "simple": "À gauche, quelle expression utilise-t-on au numérateur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العبارة الأولى، اللي شرطها «أصغر ولا يساوي»."
+                    }
+                  ],
+                  "simple": "La première expression, celle dont la condition est « inférieur ou égal »."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q2a.c_limit": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "بعد التبسيط، ما بقى كان عدد ثابت."
+                }
+              ],
+              "simple": "Après la simplification, il ne reste qu'un nombre constant."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "la limite"
+                },
+                {
+                  "ar": " متاع عدد ثابت هي نفس العدد، من أي جهة."
+                }
+              ],
+              "simple": "La limite d'un nombre constant est ce même nombre, de n'importe quel côté."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "\\frac{g(x) - g(6)}{x - 6} = 5",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\lim_{x \\to 6^{-}} \\frac{g(x) - g(6)}{x - 6} = \\lim_{x \\to 6^{-}} 5 = 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "la limite"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "taux de variation"
+              },
+              {
+                "ar": " هي "
+              },
+              {
+                "fr": "le nombre dérivé"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La limite du taux de variation est le nombre dérivé."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، بعد التبسيط بقى "
+                },
+                {
+                  "fr": "le coefficient directeur"
+                },
+                {
+                  "ar": " متاع الخطّ: هو "
+                },
+                {
+                  "fr": "la limite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Chez nous, après la simplification, il reste le coefficient directeur de la droite : c'est la limite."
+            }
+          ],
+          "fill": {
+            "template": "lim(x→2⁻)(-4/3)={}",
+            "chips": [
+              "-4/3",
+              "4/3",
+              "0"
+            ],
+            "answer": [
+              "-4/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "const_lim",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "la limite"
+                },
+                {
+                  "ar": " متاع عدد ثابت تتبدّل كي نقربو؟"
+                }
+              ],
+              "simple": "La limite d'un nombre constant change-t-elle quand on s'approche ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: عدد ثابت ما يتبدّلش، "
+                    },
+                    {
+                      "fr": "la limite"
+                    },
+                    {
+                      "ar": " متاعو هو بيدو."
+                    }
+                  ],
+                  "simple": "Non : un nombre constant ne change pas, sa limite est lui-même."
+                }
+              ]
+            }
+          },
+          {
+            "id": "value_vs_rate",
+            "misconception": "mut.nd2_rate_is_value",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " هو القيمة متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " في النقطة؟"
+                }
+              ],
+              "simple": "Le nombre dérivé, est-ce la valeur de f au point ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: القيمة تقول قدّاش العلوّ، و"
+                    },
+                    {
+                      "fr": "le nombre dérivé"
+                    },
+                    {
+                      "ar": " يقول قدّاش الميل."
+                    }
+                  ],
+                  "simple": "Non : la valeur dit la hauteur, et le nombre dérivé dit la pente."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "g(6) = 23 \\qquad g'_g(6) = 5"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " هنا سالب؟"
+                }
+              ],
+              "simple": "Pourquoi le nombre dérivé est-il négatif ici ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخطّ يهبط من اليسار لليمين: "
+                    },
+                    {
+                      "fr": "le coefficient directeur"
+                    },
+                    {
+                      "ar": " متاعو سالب."
+                    }
+                  ],
+                  "simple": "La droite descend de gauche à droite : son coefficient directeur est négatif."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q2a.c_interpret": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي "
+                },
+                {
+                  "fr": "la limite"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "taux de variation"
+                },
+                {
+                  "ar": " عدد حقيقي، "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " هي "
+                },
+                {
+                  "fr": "dérivable"
+                },
+                {
+                  "ar": " من الجهة هذي."
+                }
+              ],
+              "simple": "Quand la limite du taux de variation est un nombre réel, f est dérivable de ce côté."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الجهة وحدها ما تقولش إذا "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " هي "
+                },
+                {
+                  "fr": "dérivable"
+                },
+                {
+                  "ar": " في النقطة."
+                }
+              ],
+              "simple": "Un seul côté ne dit pas si f est dérivable au point."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال: لقينا عدد حقيقي من اليسار."
+                }
+              ],
+              "math": "\\lim_{x \\to 6^{-}} \\frac{g(x) - g(6)}{x - 6} = 5",
+              "simple": "Le même exemple : on a trouvé un nombre réel à gauche."
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذن:"
+                  }
+                ],
+                "simple": "Donc :"
+              },
+              "math": "g'_g(6) = 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نكتبو: "
+              },
+              {
+                "fr": "dérivable à gauche"
+              },
+              {
+                "ar": "، ونعطيو العدد."
+              }
+            ],
+            "simple": "On écrit : dérivable à gauche, et on donne le nombre."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، "
+                },
+                {
+                  "fr": "la limite"
+                },
+                {
+                  "ar": " اللي لقيتها عدد حقيقي، والسؤال يطلب كان اليسار."
+                }
+              ],
+              "simple": "Chez nous, la limite trouvée est un nombre réel, et la question demande seulement la gauche."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "one_side",
+            "misconception": "mut.nd2_one_side_enough",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كي تكون "
+                },
+                {
+                  "fr": "dérivable à gauche"
+                },
+                {
+                  "ar": "، تكون "
+                },
+                {
+                  "fr": "dérivable"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Si elle est dérivable à gauche, est-elle dérivable ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "موش ديما: يلزم اليمين يعطي نفس العدد."
+                    }
+                  ],
+                  "simple": "Pas toujours : il faut que la droite donne le même nombre."
+                }
+              ]
+            }
+          },
+          {
+            "id": "notation",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة معناها الحرف الصغير تحت "
+                },
+                {
+                  "fr": "f′"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Que veut dire la petite lettre sous f′ ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هي الجهة: "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": " لليسار، "
+                    },
+                    {
+                      "fr": "d"
+                    },
+                    {
+                      "ar": " لليمين."
+                    }
+                  ],
+                  "simple": "C'est le côté : g pour gauche, d pour droite."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "f'_g(a) \\qquad f'_d(a)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "meaning",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " من اليسار شنوّة يعني على "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Le nombre dérivé à gauche, qu'est-ce que ça veut dire sur la courbe ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هو الميل متاع "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " كي نجيو للنقطة من اليسار."
+                    }
+                  ],
+                  "simple": "C'est la pente de la courbe quand on arrive au point par la gauche."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nd2q2b": {
+      "mnd2q2b.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من اليمين نستعملو العبارة الثانية. في النقطة، الكسر يعطي صفر على صفر."
+                }
+              ],
+              "simple": "À droite, on utilise la deuxième expression. Au point, la fraction donne 0 sur 0."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الفوق يتصفّر في النقطة، إذن يتفكّك وفيه التحت. نحلّو، نفكّكو، ونبسّطو."
+                }
+              ],
+              "simple": "Le numérateur s'annule au point, donc il se factorise avec le dénominateur. On développe, on factorise, et on simplifie."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي، قريب من خمسة من اليمين:"
+                }
+              ],
+              "math": "g(x) = x^{2}",
+              "simple": "Prends cette fonction, près de 5 à droite :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الفوق:"
+                  }
+                ],
+                "simple": "Le numérateur :"
+              },
+              "math": "g(x) - g(5) = x^{2} - 25 = (x - 5)(x + 5)"
+            },
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نبسّطو:"
+                  }
+                ],
+                "simple": "On simplifie :"
+              },
+              "math": "\\frac{g(x) - g(5)}{x - 5} = x + 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الفوق اللي يتصفّر في النقطة يتفكّك، والتحت يطيح."
+              }
+            ],
+            "simple": "Le numérateur qui s'annule au point se factorise, et le dénominateur disparaît."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا: حلّ المربّع، نقّص القيمة، وفكّك الفوق."
+                }
+              ],
+              "math": "\\frac{1}{3}(x - 4)^{2} - \\frac{4}{3} = \\frac{1}{3}(x^{2} - 8x + 12)",
+              "simple": "Chez nous : développe le carré, soustrais la valeur, et factorise le numérateur."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الفوق فيه التحت:"
+                }
+              ],
+              "math": "x^{2} - 8x + 12 = (x - 2)(\\ldots)",
+              "simple": "Le numérateur contient le dénominateur :"
+            }
+          ],
+          "fill": {
+            "template": "lim(x→2⁺)(f(x)-f(2))/(x-2)=lim(x→2⁺)(x-{})/3",
+            "chips": [
+              "6",
+              "2",
+              "4"
+            ],
+            "answer": [
+              "6"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "how_factor",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نفكّك الفوق؟"
+                }
+              ],
+              "simple": "Comment factoriser le numérateur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "النقطة هي جذر: نكتبو التحت، ونلوّجو على العدد الثاني اللي جداؤهم يعطي العدد الثابت."
+                    }
+                  ],
+                  "simple": "Le point est une racine : on écrit le dénominateur, et on cherche le deuxième nombre dont le produit donne le nombre constant."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "x^{2} - 9x + 14 = (x - 2)(x - 7)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep_third",
+            "misconception": "mut.nd2_factor_dropped",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الثلث اللي قدّام، وين يمشي؟"
+                }
+              ],
+              "simple": "Le tiers devant, où va-t-il ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "يبقى قدّام طول الحساب: ما يطيحش كي نبسّطو."
+                    }
+                  ],
+                  "simple": "Il reste devant pendant tout le calcul : il ne disparaît pas quand on simplifie."
+                }
+              ]
+            }
+          },
+          {
+            "id": "expand",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نحلّ القوس المربّع؟"
+                }
+              ],
+              "simple": "Comment développer la parenthèse au carré ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بالقاعدة متاع الفرق المربّع."
+                    }
+                  ],
+                  "simple": "Avec l'identité du carré d'une différence."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(x - 7)^{2} = x^{2} - 14x + 49"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q2b.c_limit": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "بعد التبسيط ما بقاش صفر على صفر: نعوّضو دغري."
+                }
+              ],
+              "simple": "Après la simplification, il n'y a plus 0 sur 0 : on remplace directement."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "\\frac{g(x) - g(5)}{x - 5} = x + 5",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\lim_{x \\to 5^{+}} (x + 5) = 10"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الكسر البسيط نعوّضو فيه، ونكتبو النتيجة."
+              }
+            ],
+            "simple": "Dans la fraction simplifiée, on remplace, et on écrit le résultat."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، عوّض "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بالنقطة في الكسر البسيط، والثلث يبقى."
+                }
+              ],
+              "simple": "Chez nous, remplace x par le point dans la fraction simplifiée, et le tiers reste."
+            }
+          ],
+          "fill": {
+            "template": "lim(x→2⁺)(x-6)/3={}",
+            "chips": [
+              "-4/3",
+              "-4",
+              "4/3"
+            ],
+            "answer": [
+              "-4/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "why_now",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش توّا نجّمو نعوّضو؟"
+                }
+              ],
+              "simple": "Pourquoi peut-on remplacer maintenant ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "التحت طاح مع التبسيط: ما عادش يتصفّر."
+                    }
+                  ],
+                  "simple": "Le dénominateur a disparu avec la simplification : il ne s'annule plus."
+                }
+              ]
+            }
+          },
+          {
+            "id": "negative",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "النتيجة سالبة، هذا عادي؟"
+                }
+              ],
+              "simple": "Le résultat est négatif, c'est normal ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: "
+                    },
+                    {
+                      "fr": "le toboggan"
+                    },
+                    {
+                      "ar": " يهبط، والميل متاعو سالب."
+                    }
+                  ],
+                  "simple": "Oui : le toboggan descend, et sa pente est négative."
+                }
+              ]
+            }
+          },
+          {
+            "id": "check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكّد من النتيجة؟"
+                }
+              ],
+              "simple": "Comment vérifier le résultat ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " بعدد قريب برشا من النقطة في الكسر الأصلي، ونقارنو."
+                    }
+                  ],
+                  "simple": "On remplace x par un nombre très proche du point dans la fraction de départ, et on compare."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{(5{,}01)^{2} - 25}{0{,}01} = 10{,}01"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q2b.c_interpret": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " هي "
+                },
+                {
+                  "fr": "dérivable"
+                },
+                {
+                  "ar": " في النقطة كي "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " من اليسار ومن اليمين موجودين ومتساويين."
+                }
+              ],
+              "simple": "f est dérivable en un point quand les nombres dérivés à gauche et à droite existent et sont égaux."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "كي يتساواو، "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": " ما فيهاش كسرة في النقطة."
+                }
+              ],
+              "simple": "Quand ils sont égaux, la courbe n'a pas de cassure au point."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي، اللي تتبدّل في خمسة:"
+                }
+              ],
+              "math": "g(x) = 10x - 25 \\text{ si } x \\leq 5 \\qquad g(x) = x^{2} \\text{ si } x > 5",
+              "simple": "Prends cette fonction, qui change en 5 :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "من اليسار ومن اليمين:"
+                  }
+                ],
+                "simple": "À gauche et à droite :"
+              },
+              "math": "g'_g(5) = 10 \\qquad g'_d(5) = 10"
+            },
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نفس العدد، إذن:"
+                  }
+                ],
+                "simple": "Même nombre, donc :"
+              },
+              "math": "g'(5) = 10"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نقارنو العددين: كي يتساواو، "
+              },
+              {
+                "fr": "dérivable"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On compare les deux nombres : s'ils sont égaux, dérivable."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، حطّ "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " من اليسار اللي لقيناه قبل بحذا اللي لقيتو توّا."
+                }
+              ],
+              "simple": "Chez nous, mets le nombre dérivé à gauche trouvé avant à côté de celui que tu viens de trouver."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "cont_deriv",
+            "misconception": "mut.nd2_cont_enough",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كي تكون "
+                },
+                {
+                  "fr": "continue"
+                },
+                {
+                  "ar": "، تكون "
+                },
+                {
+                  "fr": "dérivable"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Si elle est continue, est-elle dérivable ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "continue"
+                    },
+                    {
+                      "ar": " تقول ما فماش قفزة، و"
+                    },
+                    {
+                      "fr": "dérivable"
+                    },
+                    {
+                      "ar": " تقول ما فماش كسرة زادة."
+                    }
+                  ],
+                  "simple": "Non : continue dit qu'il n'y a pas de saut, et dérivable dit qu'il n'y a pas non plus de cassure."
+                }
+              ]
+            }
+          },
+          {
+            "id": "diff",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وكان العددين مختلفين؟"
+                }
+              ],
+              "simple": "Et si les deux nombres sont différents ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": " موش "
+                    },
+                    {
+                      "fr": "dérivable"
+                    },
+                    {
+                      "ar": " في النقطة: "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عندها كسرة، وفمّا زوز "
+                    },
+                    {
+                      "fr": "demi-tangentes"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "f n'est pas dérivable au point : la courbe a une cassure, et il y a deux demi-tangentes."
+                }
+              ]
+            }
+          },
+          {
+            "id": "child",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة يعني هذا للطفل اللي يزلق؟"
+                }
+              ],
+              "simple": "Qu'est-ce que ça veut dire pour l'enfant qui glisse ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ما يحسّش بضربة كي يفوت من الخطّ المستقيم للقوس."
+                    }
+                  ],
+                  "simple": "Il ne sent pas de choc quand il passe de la droite à l'arc."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nd2q3a": {
+      "mnd2q3a.c_slope": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الميل متاع "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " في نقطة هو "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " فيها."
+                }
+              ],
+              "simple": "La pente de la tangente en un point est le nombre dérivé en ce point."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "كي "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " تكون "
+                },
+                {
+                  "fr": "dérivable"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " هو نفس العدد من الجهتين."
+                }
+              ],
+              "simple": "Quand f est dérivable, le nombre dérivé est le même nombre des deux côtés."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي، اللي تتبدّل في خمسة:"
+                }
+              ],
+              "math": "g(x) = 7x - 9 \\text{ si } x \\leq 5",
+              "simple": "Prends cette fonction, qui change en 5 :"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "وقلنا الجهتين يعطيو نفس العدد."
+                }
+              ],
+              "simple": "Et on a dit que les deux côtés donnent le même nombre."
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذن:"
+                  }
+                ],
+                "simple": "Donc :"
+              },
+              "math": "g'(5) = 7"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "le nombre dérivé"
+              },
+              {
+                "ar": " ناخذوه من الحساب متاع الجهتين."
+              }
+            ],
+            "simple": "Le nombre dérivé, on le prend du calcul des deux côtés."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، حسبناه من اليسار ومن اليمين قبل: نفس العدد."
+                }
+              ],
+              "simple": "Chez nous, on l'a calculé à gauche et à droite avant : le même nombre."
+            }
+          ],
+          "fill": {
+            "lead": "f'(2) =",
+            "template": "(4/3-4)/(2-0)={}",
+            "chips": [
+              "-4/3",
+              "4/3",
+              "-8/3"
+            ],
+            "answer": [
+              "-4/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "where_from",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "منين نجيبو "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " في النقطة؟"
+                }
+              ],
+              "simple": "D'où vient le nombre dérivé au point ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "la limite"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "taux de variation"
+                    },
+                    {
+                      "ar": " اللي حسبناها من الجهتين."
+                    }
+                  ],
+                  "simple": "De la limite du taux de variation calculée des deux côtés."
+                }
+              ]
+            }
+          },
+          {
+            "id": "slope_word",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "le coefficient directeur"
+                },
+                {
+                  "ar": " و"
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " نفس الحاجة؟"
+                }
+              ],
+              "simple": "Le coefficient directeur et le nombre dérivé, c'est la même chose ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le nombre dérivé"
+                    },
+                    {
+                      "ar": " في النقطة هو "
+                    },
+                    {
+                      "fr": "le coefficient directeur"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": " فيها."
+                    }
+                  ],
+                  "simple": "Le nombre dérivé au point est le coefficient directeur de la tangente en ce point."
+                }
+              ]
+            }
+          },
+          {
+            "id": "value_slope",
+            "misconception": "mut.nd2_rate_is_value",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " هو القيمة متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Le nombre dérivé, est-ce la valeur de f ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: القيمة هي العلوّ، و"
+                    },
+                    {
+                      "fr": "le nombre dérivé"
+                    },
+                    {
+                      "ar": " هو الميل."
+                    }
+                  ],
+                  "simple": "Non : la valeur est la hauteur, et le nombre dérivé est la pente."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q3a.c_value": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " تعدّي بالنقطة متاع "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": ": يلزمنا العلوّ متاعها."
+                }
+              ],
+              "simple": "La tangente passe par le point de la courbe : il nous faut sa hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "في النقطة، نستعملو العبارة اللي شرطها فيه «يساوي»."
+                }
+              ],
+              "simple": "Au point, on utilise l'expression dont la condition contient « égal »."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "g(x) = 7x - 9 \\text{ si } x \\leq 5",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(5) = 7 \\times 5 - 9 = 26"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "القيمة نحسبوها بالعبارة الصحيحة، ونكتبو الحساب."
+              }
+            ],
+            "simple": "On calcule la valeur avec la bonne expression, et on écrit le calcul."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، العبارة الأولى هي اللي صالحة في النقطة."
+                }
+              ],
+              "simple": "Chez nous, c'est la première expression qui vaut au point."
+            }
+          ],
+          "fill": {
+            "lead": "f(2) =",
+            "template": "4-(4/3)*2={}",
+            "chips": [
+              "4/3",
+              "-4/3",
+              "2"
+            ],
+            "answer": [
+              "4/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "which",
+            "misconception": "nd2_wrong_piece",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "أما عبارة نستعمل في النقطة؟"
+                }
+              ],
+              "simple": "Quelle expression j'utilise au point ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اللي شرطها «أصغر ولا يساوي». وكي "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "continue"
+                    },
+                    {
+                      "ar": "، الزوز يعطيو نفس العدد."
+                    }
+                  ],
+                  "simple": "Celle dont la condition est « inférieur ou égal ». Et comme f est continue, les deux donnent le même nombre."
+                }
+              ]
+            }
+          },
+          {
+            "id": "point",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش يلزمنا القيمة في المعادلة؟"
+                }
+              ],
+              "simple": "Pourquoi faut-il la valeur dans l'équation ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": " تعدّي بالنقطة: القيمة تقول وين."
+                    }
+                  ],
+                  "simple": "La tangente passe par le point : la valeur dit où."
+                }
+              ]
+            }
+          },
+          {
+            "id": "frac",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نحسب عدد كسري مضروب في عدد؟"
+                }
+              ],
+              "simple": "Comment calculer une fraction multipliée par un nombre ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو الفوق في العدد، والتحت يبقى."
+                    }
+                  ],
+                  "simple": "On multiplie le numérateur par le nombre, et le dénominateur reste."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{2}{7} \\times 5 = \\frac{10}{7}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q3a.c_line": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "القاعدة متاع "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " تحتاج زوز أعداد: "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " والقيمة."
+                }
+              ],
+              "simple": "La règle de la tangente a besoin de deux nombres : le nombre dérivé et la valeur."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال: الميل والقيمة:"
+                }
+              ],
+              "math": "g'(5) = 7 \\qquad g(5) = 26",
+              "simple": "Le même exemple : la pente et la valeur :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "y = 7(x - 5) + 26 = 7x - 9"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نعوّضو في القاعدة، ونحلّو القوس."
+              }
+            ],
+            "simple": "On remplace dans la règle, et on développe la parenthèse."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، عوّض العددين اللي لقيتهم في القاعدة."
+                }
+              ],
+              "simple": "Chez nous, remplace les deux nombres trouvés dans la règle."
+            }
+          ],
+          "formula": "y = f'(a)(x - a) + f(a)",
+          "fill": {
+            "lead": "y =",
+            "template": "{}(x-2)+{}=-4/3x+4",
+            "chips": [
+              "-4/3",
+              "4/3",
+              "2"
+            ],
+            "answer": [
+              "-4/3",
+              "4/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "swap",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وين نحطّ "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " ووين القيمة؟"
+                }
+              ],
+              "simple": "Où mettre le nombre dérivé et où la valeur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le nombre dérivé"
+                    },
+                    {
+                      "ar": " قدّام القوس، والقيمة نزيدوها في الآخر."
+                    }
+                  ],
+                  "simple": "Le nombre dérivé devant la parenthèse, et la valeur, on l'ajoute à la fin."
+                }
+              ]
+            }
+          },
+          {
+            "id": "minus",
+            "misconception": "mut.tangent_sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نزيد القيمة ولا ننقّصها؟"
+                }
+              ],
+              "simple": "J'ajoute la valeur ou je la soustrais ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نزيدوها: "
+                    },
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": " تعدّي بالنقطة، وفي النقطة القوس صفر."
+                    }
+                  ],
+                  "simple": "On l'ajoute : la tangente passe par le point, et au point la parenthèse vaut 0."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "y = 7(5 - 5) + 26 = 26"
+                }
+              ]
+            }
+          },
+          {
+            "id": "expand",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "لازم نحلّو القوس؟"
+                }
+              ],
+              "simple": "Faut-il développer la parenthèse ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الزوز صحاح، أما نحلّوه باش نقارنو المعادلة بالخطّ المستقيم."
+                    }
+                  ],
+                  "simple": "Les deux sont justes, mais on développe pour comparer l'équation à la droite."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q3a.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نقارنو المعادلة متاع "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " بالعبارة الأولى متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On compare l'équation de la tangente avec la première expression de f."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "كي يكونو نفس المعادلة، الخطّ المستقيم هو بيدو "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Quand c'est la même équation, la droite est elle-même la tangente."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "y = 7x - 9",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "والعبارة الأولى:"
+                  }
+                ],
+                "simple": "Et la première expression :"
+              },
+              "math": "g(x) = 7x - 9"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نفس المعادلة: الخطّ المستقيم و"
+              },
+              {
+                "fr": "la tangente"
+              },
+              {
+                "ar": " واحد، والقوس يكمّلو بلا كسرة."
+              }
+            ],
+            "simple": "Même équation : la droite et la tangente ne font qu'une, et l'arc la prolonge sans cassure."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، حطّ المعادلة اللي لقيتها بحذا العبارة الأولى، وقارن الميل والعدد الثابت."
+                }
+              ],
+              "simple": "Chez nous, mets l'équation trouvée à côté de la première expression, et compare la pente et le nombre constant."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "same_line",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نعرف اللي زوز خطوط هوما نفس الخطّ؟"
+                }
+              ],
+              "simple": "Comment savoir que deux droites sont la même droite ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نفس "
+                    },
+                    {
+                      "fr": "le coefficient directeur"
+                    },
+                    {
+                      "ar": " ونفس العدد الثابت."
+                    }
+                  ],
+                  "simple": "Même coefficient directeur et même nombre constant."
+                }
+              ]
+            }
+          },
+          {
+            "id": "parallel",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "ونفس الميل برك، أما عدد ثابت آخر؟"
+                }
+              ],
+              "simple": "Et même pente seulement, avec un autre nombre constant ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هوما متوازيين، موش نفس الخطّ."
+                    }
+                  ],
+                  "simple": "Elles sont parallèles, pas la même droite."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "y = 7x - 9 \\qquad y = 7x + 2"
+                }
+              ]
+            }
+          },
+          {
+            "id": "break",
+            "misconception": "mut.nd2_one_side_enough",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وقتاش تكون فمّا كسرة؟"
+                }
+              ],
+              "simple": "Quand y a-t-il une cassure ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي "
+                    },
+                    {
+                      "fr": "les nombres dérivés"
+                    },
+                    {
+                      "ar": " من الجهتين مختلفين."
+                    }
+                  ],
+                  "simple": "Quand les nombres dérivés des deux côtés sont différents."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nd2q3b": {
+      "mnd2q3b.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "في آخر المجال، نجّمو نقربو كان من جهة وحدة: من اليسار."
+                }
+              ],
+              "simple": "Au bout de l'intervalle, on ne peut s'approcher que d'un côté : par la gauche."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "taux de variation"
+                },
+                {
+                  "ar": " يعطي صفر على صفر. القوس المربّع فيه التحت، نبسّطو بيه."
+                }
+              ],
+              "simple": "Le taux de variation donne 0 sur 0. La parenthèse au carré contient le dénominateur, on simplifie avec."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي على مجال يوفى في سبعة:"
+                }
+              ],
+              "math": "g(x) = 2(x - 7)^{2} + 5(x - 7)",
+              "simple": "Prends cette fonction sur un intervalle qui finit en 7 :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "في سبعة القيمة صفر، والكسر:"
+                  }
+                ],
+                "simple": "En 7, la valeur est 0, et la fraction :"
+              },
+              "math": "\\frac{g(x) - g(7)}{x - 7} = \\frac{2(x - 7)^{2} + 5(x - 7)}{x - 7}"
+            },
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نبسّطو:"
+                  }
+                ],
+                "simple": "On simplifie :"
+              },
+              "math": "= 2(x - 7) + 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "المربّع يعطي التحت مرّتين: نبسّطو مرّة، ويبقى قوس واحد."
+              }
+            ],
+            "simple": "Le carré donne deux fois le dénominateur : on simplifie une fois, et il reste une parenthèse."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " تساوي صفر في النقطة، والفوق هو المربّع وحدو مضروب في الثلث."
+                }
+              ],
+              "simple": "Chez nous, f vaut 0 au point, et le numérateur est le carré seul, fois un tiers."
+            }
+          ],
+          "fill": {
+            "template": "lim(x→4⁻)(f(x)-f(4))/(x-4)=lim(x→4⁻)(x-{})/3",
+            "chips": [
+              "4",
+              "2",
+              "0"
+            ],
+            "answer": [
+              "4"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "one_side",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش من اليسار برك؟"
+                }
+              ],
+              "simple": "Pourquoi seulement à gauche ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": " معرّفة حتى للنقطة هذي وبرك: ما فماش أعداد أكبر منها في المجال."
+                    }
+                  ],
+                  "simple": "f est définie seulement jusqu'à ce point : il n'y a pas de nombres plus grands dans l'intervalle."
+                }
+              ]
+            }
+          },
+          {
+            "id": "square",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نبسّط مربّع على قوس؟"
+                }
+              ],
+              "simple": "Comment simplifier un carré par une parenthèse ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "المربّع هو القوس مضروب في روحو: نشطبو واحد مع التحت."
+                    }
+                  ],
+                  "simple": "Le carré, c'est la parenthèse multipliée par elle-même : on en barre une avec le dénominateur."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{(x - 9)^{2}}{x - 9} = x - 9"
+                }
+              ]
+            }
+          },
+          {
+            "id": "zero_value",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش الفوق هو "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " وحدها؟"
+                }
+              ],
+              "simple": "Pourquoi le numérateur est-il f seule ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "القيمة في النقطة صفر، وننقّصو صفر: ما يتبدّل شي."
+                    }
+                  ],
+                  "simple": "La valeur au point est 0, et on soustrait 0 : rien ne change."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q3b.c_limit": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "بعد التبسيط ما بقاش صفر على صفر: نعوّضو "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بالنقطة."
+                }
+              ],
+              "simple": "Après la simplification, il n'y a plus 0 sur 0 : on remplace x par le point."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "2(x - 7) + 5",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\lim_{x \\to 7^{-}} (2(x - 7) + 5) = 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الكسر البسيط نعوّضو فيه دغري."
+              }
+            ],
+            "simple": "Dans la fraction simplifiée, on remplace directement."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، عوّض في الكسر البسيط: القوس يتصفّر."
+                }
+              ],
+              "simple": "Chez nous, remplace dans la fraction simplifiée : la parenthèse s'annule."
+            }
+          ],
+          "fill": {
+            "template": "lim(x→4⁻)(x-4)/3={}",
+            "chips": [
+              "0",
+              "1/3",
+              "+∞"
+            ],
+            "answer": [
+              "0"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "zero_ok",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " نجّم يكون صفر؟"
+                }
+              ],
+              "simple": "Le nombre dérivé peut-il être nul ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: معناها الميل صفر، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " أفقية في النقطة."
+                    }
+                  ],
+                  "simple": "Oui : ça veut dire une pente nulle, la courbe est horizontale au point."
+                }
+              ]
+            }
+          },
+          {
+            "id": "vs_value",
+            "misconception": "mut.nd2_rate_is_value",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "القيمة صفر و"
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " صفر: نفس الحاجة؟"
+                }
+              ],
+              "simple": "La valeur est 0 et le nombre dérivé est 0 : c'est la même chose ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا، صدفة. القيمة هي العلوّ، و"
+                    },
+                    {
+                      "fr": "le nombre dérivé"
+                    },
+                    {
+                      "ar": " هو الميل."
+                    }
+                  ],
+                  "simple": "Non, c'est un hasard. La valeur est la hauteur, et le nombre dérivé est la pente."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "g(7) = 0 \\qquad g'_g(7) = 5"
+                }
+              ]
+            }
+          },
+          {
+            "id": "finite",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نقولو "
+                },
+                {
+                  "fr": "dérivable à gauche"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi dire dérivable à gauche ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la limite"
+                    },
+                    {
+                      "ar": " من اليسار عدد حقيقي: هذا معناها."
+                    }
+                  ],
+                  "simple": "La limite à gauche est un nombre réel : c'est ce que ça veut dire."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q3b.c_interpret": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " هو الميل متاع "
+                },
+                {
+                  "fr": "demi-tangente"
+                },
+                {
+                  "ar": " في النقطة."
+                }
+              ],
+              "simple": "Le nombre dérivé est la pente de la demi-tangente au point."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ميل صفر: نصّ خطّ أفقي. ميل يمشي لـ "
+                },
+                {
+                  "fr": "l'infini"
+                },
+                {
+                  "ar": ": نصّ خطّ عمودي."
+                }
+              ],
+              "simple": "Pente nulle : demi-droite horizontale. Pente qui va vers l'infini : demi-droite verticale."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال: الميل خمسة من اليسار."
+                }
+              ],
+              "math": "g'_g(7) = 5",
+              "simple": "Le même exemple : la pente vaut 5 à gauche."
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "fr": "demi-tangente"
+                  },
+                  {
+                    "ar": " تطلع:"
+                  }
+                ],
+                "simple": "La demi-tangente monte :"
+              },
+              "math": "y = 5(x - 7), \\quad x \\leq 7"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الميل يقول كيفاش يوصل "
+              },
+              {
+                "fr": "la courbe"
+              },
+              {
+                "ar": " للنقطة: يطلع، يهبط، ولا أفقي."
+              }
+            ],
+            "simple": "La pente dit comment la courbe arrive au point : en montant, en descendant, ou à l'horizontale."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، شوف الميل اللي لقيتو: قدّاش، ومن بعد اختار المعنى للطفل."
+                }
+              ],
+              "simple": "Chez nous, regarde la pente trouvée : sa valeur, puis choisis le sens pour l'enfant."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "vertical",
+            "misconception": "mut.nd2_zero_vertical",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "ميل صفر معناه خطّ عمودي؟"
+                }
+              ],
+              "simple": "Une pente nulle, c'est une droite verticale ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: ميل صفر هو خطّ أفقي، كيف الأرض."
+                    }
+                  ],
+                  "simple": "Non : une pente nulle, c'est une droite horizontale, comme le sol."
+                }
+              ]
+            }
+          },
+          {
+            "id": "choc",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش الطفل ما يتضربش؟"
+                }
+              ],
+              "simple": "Pourquoi l'enfant ne se cogne-t-il pas ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "يوصل وهو يزلق موازي للأرض: ما فماش زاوية."
+                    }
+                  ],
+                  "simple": "Il arrive en glissant parallèlement au sol : il n'y a pas d'angle."
+                }
+              ]
+            }
+          },
+          {
+            "id": "demi",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "demi-tangente"
+                },
+                {
+                  "ar": " وموش "
+                },
+                {
+                  "fr": "tangente"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi demi-tangente et pas tangente ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " توقف في النقطة: الخطّ موجود كان من جهة وحدة."
+                    }
+                  ],
+                  "simple": "La courbe s'arrête au point : la droite n'existe que d'un côté."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nd2q4a": {
+      "mnd2q4a.c_rule": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " هنا عدد ثابت قدّام قوس مربّع."
+                }
+              ],
+              "simple": "Ici, f est un nombre constant devant une parenthèse au carré."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "العدد الثابت اللي قدّام يبقى، ونشتقّو اللي وراه."
+                }
+              ],
+              "simple": "Le nombre constant devant reste, et on dérive ce qui est derrière."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي:"
+                }
+              ],
+              "math": "g(x) = 5(x + 7)^{2}",
+              "simple": "Prends cette fonction :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "العدد يبقى:"
+                  }
+                ],
+                "simple": "Le nombre reste :"
+              },
+              "math": "g'(x) = 5 \\times \\left((x + 7)^{2}\\right)'"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "العدد اللي قدّام ما يتبدّلش كي نشتقّو."
+              }
+            ],
+            "simple": "Le nombre devant ne change pas quand on dérive."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، العدد اللي قدّام هو الثلث، واللي وراه هو القوس المربّع."
+                }
+              ],
+              "simple": "Chez nous, le nombre devant est le tiers, et ce qui est derrière, c'est la parenthèse au carré."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "drop",
+            "misconception": "mut.nd2_factor_dropped",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "العدد اللي قدّام يطيح كي نشتقّو؟"
+                }
+              ],
+              "simple": "Le nombre devant disparaît-il quand on dérive ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: اللي يطيح هو العدد الثابت المزيود. المضروب يبقى."
+                    }
+                  ],
+                  "simple": "Non : celui qui disparaît, c'est le nombre constant ajouté. Celui qui multiplie reste."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(5x + 3)' = 5"
+                }
+              ]
+            }
+          },
+          {
+            "id": "expand",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجّم نحلّ القوس قبل ما نشتقّ؟"
+                }
+              ],
+              "simple": "Puis-je développer la parenthèse avant de dériver ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه، وتلقى نفس النتيجة، أما الطريق أطول."
+                    }
+                  ],
+                  "simple": "Oui, et tu trouves le même résultat, mais le chemin est plus long."
+                }
+              ]
+            }
+          },
+          {
+            "id": "interval",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش المجال مفتوح؟"
+                }
+              ],
+              "simple": "Pourquoi l'intervalle est-il ouvert ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في الطرفين، "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": " تتبدّل ولا توقف: نحسبو "
+                    },
+                    {
+                      "fr": "la dérivée"
+                    },
+                    {
+                      "ar": " بالقاعدة كان داخل المجال."
+                    }
+                  ],
+                  "simple": "Aux bornes, f change ou s'arrête : on calcule la dérivée avec la règle seulement à l'intérieur."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q4a.c_inner": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " متاع قوس مربّع هي زوز مضروب في القوس."
+                }
+              ],
+              "simple": "La dérivée d'une parenthèse au carré est deux fois la parenthèse."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "العدد اللي في القوس يبقى في بلاصتو."
+                }
+              ],
+              "simple": "Le nombre dans la parenthèse reste à sa place."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "(x + 7)^{2}",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\left((x + 7)^{2}\\right)' = 2(x + 7)"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "زوز قدّام، والقوس كيف ما هو."
+              }
+            ],
+            "simple": "Deux devant, et la parenthèse telle quelle."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، القوس المربّع فيه "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " ناقص عدد: نفس القاعدة."
+                }
+              ],
+              "simple": "Chez nous, la parenthèse au carré contient x moins un nombre : même règle."
+            }
+          ],
+          "fill": {
+            "lead": "\\left((x - 4)^{2}\\right)' =",
+            "template": "2({})",
+            "chips": [
+              "x-4",
+              "x",
+              "x+4"
+            ],
+            "answer": [
+              "x-4"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "forget_number",
+            "misconception": "mut.nd2_square_inner",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " متاع القوس المربّع هي زوز "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "La dérivée de la parenthèse au carré, c'est deux x ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: العدد اللي في القوس يبقى معاه."
+                    }
+                  ],
+                  "simple": "Non : le nombre dans la parenthèse reste avec x."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\left((x - 9)^{2}\\right)' = 2(x - 9)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "check_expand",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكّد؟"
+                }
+              ],
+              "simple": "Comment vérifier ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نحلّو المربّع ونشتقّو كل "
+                    },
+                    {
+                      "fr": "terme"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On développe le carré et on dérive chaque terme."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(x + 7)^{2} = x^{2} + 14x + 49 \\qquad (\\ldots)' = 2x + 14"
+                }
+              ]
+            }
+          },
+          {
+            "id": "why_two",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "منين جات الزوز؟"
+                }
+              ],
+              "simple": "D'où vient le deux ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "l'exposant"
+                    },
+                    {
+                      "ar": ": المربّع معناه "
+                    },
+                    {
+                      "fr": "l'exposant"
+                    },
+                    {
+                      "ar": " يساوي زوز، وينزل قدّام."
+                    }
+                  ],
+                  "simple": "De l'exposant : au carré veut dire exposant deux, qui descend devant."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q4a.c_derive": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نضربو العدد اللي قدّام في "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " متاع القوس المربّع، ونبسّطو العدد."
+                }
+              ],
+              "simple": "On multiplie le nombre devant par la dérivée de la parenthèse au carré, et on simplifie le nombre."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "g(x) = 5(x + 7)^{2}",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g'(x) = 5 \\times 2(x + 7) = 10(x + 7)"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "العدد قدّام مضروب في زوز، والقوس يبقى."
+              }
+            ],
+            "simple": "Le nombre devant multiplié par deux, et la parenthèse reste."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، الثلث مضروب في زوز، والقوس يبقى كيف ما هو."
+                }
+              ],
+              "simple": "Chez nous, le tiers multiplié par deux, et la parenthèse reste telle quelle."
+            }
+          ],
+          "fill": {
+            "lead": "f'(x) =",
+            "template": "(1/3)*2(x-4)={}(x-4)",
+            "chips": [
+              "2/3",
+              "2",
+              "1/3"
+            ],
+            "answer": [
+              "2/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "frac_times",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نضرب ثلث في زوز؟"
+                }
+              ],
+              "simple": "Comment multiplier un tiers par deux ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو الفوق، والتحت يبقى."
+                    }
+                  ],
+                  "simple": "On multiplie le numérateur, et le dénominateur reste."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{1}{7} \\times 2 = \\frac{2}{7}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sign",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " سالبة على المجال، علاش؟"
+                }
+              ],
+              "simple": "La dérivée est négative sur l'intervalle, pourquoi ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "القوس سالب كي "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " أصغر من العدد اللي فيه: "
+                    },
+                    {
+                      "fr": "le toboggan"
+                    },
+                    {
+                      "ar": " يهبط."
+                    }
+                  ],
+                  "simple": "La parenthèse est négative quand x est plus petit que son nombre : le toboggan descend."
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نخلّي القوس ولا نحلّو؟"
+                }
+              ],
+              "simple": "Je garde la parenthèse ou je développe ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نخلّيوه: الشكل هذا يعاون في الأسئلة الجاية."
+                    }
+                  ],
+                  "simple": "On la garde : cette forme aide dans les questions suivantes."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nd2q4b1": {
+      "mnd2q4b1.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "زوز خطوط متوازيين كي يكون عندهم نفس "
+                },
+                {
+                  "fr": "le coefficient directeur"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Deux droites sont parallèles quand elles ont le même coefficient directeur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "le coefficient directeur"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " هو "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": ": نكتبوه يساوي الميل متاع الخطّ المعطى."
+                }
+              ],
+              "simple": "Le coefficient directeur de la tangente est le nombre dérivé : on l'écrit égal à la pente de la droite donnée."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ الخطّ هذا:"
+                }
+              ],
+              "math": "y = 5x + 1",
+              "simple": "Prends cette droite :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "fr": "la tangente"
+                  },
+                  {
+                    "ar": " موازية ليه كي:"
+                  }
+                ],
+                "simple": "La tangente lui est parallèle quand :"
+              },
+              "math": "g'(x) = 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الميل متاع الخطّ هو العدد اللي قدّام "
+              },
+              {
+                "fr": "x"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La pente de la droite est le nombre devant x."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، الخطّ المعطى العدد اللي قدّام "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " فيه سالب واحد."
+                }
+              ],
+              "simple": "Chez nous, dans la droite donnée, le nombre devant x est moins un."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "perp",
+            "misconception": "mut.nd2_parallel_perp",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "موازية معناها الجداء متاع الميلين يعطي سالب واحد؟"
+                }
+              ],
+              "simple": "Parallèle veut dire que le produit des pentes donne moins un ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: هذاك للخطوط المتعامدة. موازية: نفس الميل."
+                    }
+                  ],
+                  "simple": "Non : ça, c'est pour les droites perpendiculaires. Parallèle : même pente."
+                }
+              ]
+            }
+          },
+          {
+            "id": "read_slope",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نقرا الميل متاع خطّ؟"
+                }
+              ],
+              "simple": "Comment lire la pente d'une droite ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في المعادلة، هو العدد اللي مضروب في "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Dans l'équation, c'est le nombre qui multiplie x."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "y = -7x + 2 \\Rightarrow -7"
+                }
+              ]
+            }
+          },
+          {
+            "id": "cut",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما نحلّوش "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " تساوي الخطّ؟"
+                }
+              ],
+              "simple": "Pourquoi ne pas résoudre f égale à la droite ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذا يعطي وين يتقاطعو، موش وين "
+                    },
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": " موازية."
+                    }
+                  ],
+                  "simple": "Ça donne où elles se coupent, pas où la tangente est parallèle."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q4b1.c_solve": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نحلّو المعادلة سطر بسطر: كل سطر يكافئ اللي قبلو."
+                }
+              ],
+              "simple": "On résout l'équation ligne par ligne : chaque ligne est équivalente à la précédente."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نبداو نحيّو الكسر، ومن بعد نخلّيو "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " وحدو."
+                }
+              ],
+              "simple": "On commence par enlever la fraction, puis on isole x."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ المعادلة هذي:"
+                }
+              ],
+              "math": "2x - 7 = 5",
+              "simple": "Prends cette équation :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "2x - 7 = 5 \\Leftrightarrow 2x = 12 \\Leftrightarrow x = 6"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نفس العملية على الجهتين، ومن بعد "
+              },
+              {
+                "fr": "x"
+              },
+              {
+                "ar": " وحدو."
+              }
+            ],
+            "simple": "La même opération des deux côtés, puis x seul."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، اضرب الجهتين في مقلوب الكسر، ومن بعد زيد العدد."
+                }
+              ],
+              "math": "\\frac{2}{3}(x - 4) = -1",
+              "simple": "Chez nous, multiplie les deux côtés par l'inverse de la fraction, puis ajoute le nombre."
+            }
+          ],
+          "formula": "a(x - b) = c \\Leftrightarrow x - b = \\frac{c}{a}",
+          "fill": {
+            "template": "(2/3)(x-4)=-1⇔x-4={}⇔x={}",
+            "chips": [
+              "-3/2",
+              "-2/3",
+              "5/2",
+              "11/2"
+            ],
+            "answer": [
+              "-3/2",
+              "5/2"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "inverse",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة هو مقلوب الكسر؟"
+                }
+              ],
+              "simple": "Qu'est-ce que l'inverse d'une fraction ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نبدّلو الفوق والتحت."
+                    }
+                  ],
+                  "simple": "On échange le numérateur et le dénominateur."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{5}{7} \\times \\frac{7}{5} = 1"
+                }
+              ]
+            }
+          },
+          {
+            "id": "both",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نعملو نفس الحاجة على الجهتين؟"
+                }
+              ],
+              "simple": "Pourquoi faire la même chose des deux côtés ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "باش المعادلة تبقى صحيحة."
+                    }
+                  ],
+                  "simple": "Pour que l'équation reste vraie."
+                }
+              ]
+            }
+          },
+          {
+            "id": "equiv_sign",
+            "misconception": "mut.iff_only_implies",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نكتبو علامة التكافؤ بين السطور؟"
+                }
+              ],
+              "simple": "Pourquoi écrire le signe d'équivalence entre les lignes ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "تقول اللي كل سطر صحيح كي اللي قبلو صحيح، والعكس."
+                    }
+                  ],
+                  "simple": "Il dit que chaque ligne est vraie quand la précédente l'est, et inversement."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q4b1.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "العبارة اللي استعملناها صالحة كان على المجال متاعها: نثبتو اللي الحلّ فيه."
+                }
+              ],
+              "simple": "L'expression utilisée vaut seulement sur son intervalle : on vérifie que la solution y est."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ونشوفو العبارة الأخرى وحدها: الميل فيها عدد ثابت."
+                }
+              ],
+              "simple": "Et on regarde l'autre expression à part : la pente y est un nombre constant."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال: المجال من صفر لتسعة، ولقينا:"
+                }
+              ],
+              "math": "x = 6",
+              "simple": "Le même exemple : l'intervalle va de 0 à 9, et on a trouvé :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "ستّة في المجال:"
+                  }
+                ],
+                "simple": "6 est dans l'intervalle :"
+              },
+              "math": "6 \\in ]0 \\,;\\, 9["
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الحلّ في المجال: النقطة تجاوب. نكمّلو بالترتيبة."
+              }
+            ],
+            "simple": "La solution est dans l'intervalle : le point convient. On termine avec l'ordonnée."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، قارن الحلّ بطرفين المجال، وتذكّر "
+                },
+                {
+                  "fr": "le coefficient directeur"
+                },
+                {
+                  "ar": " متاع الخطّ المستقيم."
+                }
+              ],
+              "simple": "Chez nous, compare la solution aux bornes de l'intervalle, et souviens-toi du coefficient directeur de la droite."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "check_int",
+            "misconception": "mut.nd2_outside_interval",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نثبتو في المجال؟"
+                }
+              ],
+              "simple": "Pourquoi vérifier dans l'intervalle ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العبارة الثانية ما تحكيش على "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": " برّا المجال متاعها."
+                    }
+                  ],
+                  "simple": "La deuxième expression ne dit rien de f hors de son intervalle."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ordinate",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نلقى الترتيبة متاع النقطة؟"
+                }
+              ],
+              "simple": "Comment trouver l'ordonnée du point ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو الفاصلة في "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": "، موش في "
+                    },
+                    {
+                      "fr": "la dérivée"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On remplace l'abscisse dans f, pas dans la dérivée."
+                }
+              ]
+            }
+          },
+          {
+            "id": "straight",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش الخطّ المستقيم ما فيهوش نقطة تجاوب؟"
+                }
+              ],
+              "simple": "Pourquoi la droite n'a-t-elle pas de point qui convient ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الميل متاعو عدد واحد على طول، وموش هو المطلوب."
+                    }
+                  ],
+                  "simple": "Sa pente est un seul nombre tout du long, et ce n'est pas celui demandé."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nd2q4b2": {
+      "mnd2q4b2.c_slope": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الميل متاع "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " هو "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " في النقطة."
+                }
+              ],
+              "simple": "La pente de la tangente est le nombre dérivé au point."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "عندنا "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " على المجال: نعوّضو فيها "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بالنقطة."
+                }
+              ],
+              "simple": "On a la dérivée sur l'intervalle : on y remplace x par le point."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي:"
+                }
+              ],
+              "math": "g(x) = x^{2} - 7x \\qquad g'(x) = 2x - 7",
+              "simple": "Prends cette fonction :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g'(6) = 2 \\times 6 - 7 = 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نعوّضو في "
+              },
+              {
+                "fr": "la dérivée"
+              },
+              {
+                "ar": "، موش في "
+              },
+              {
+                "fr": "f"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On remplace dans la dérivée, pas dans f."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، عوّض الفاصلة متاع "
+                },
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": ": لازم تلقى الميل متاع الخطّ المعطى."
+                }
+              ],
+              "simple": "Chez nous, remplace l'abscisse de F dans la dérivée : tu dois retrouver la pente de la droite donnée."
+            }
+          ],
+          "fill": {
+            "lead": "f'\\left(\\frac{5}{2}\\right) =",
+            "template": "(2/3)(5/2-4)={}",
+            "chips": [
+              "-1",
+              "1",
+              "-3/2"
+            ],
+            "answer": [
+              "-1"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "deriv_not_f",
+            "misconception": "mut.nd2_rate_is_value",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نعوّض في "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " ولا في "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Je remplace dans f ou dans la dérivée ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في "
+                    },
+                    {
+                      "fr": "la dérivée"
+                    },
+                    {
+                      "ar": ": هي اللي تعطي الميل."
+                    }
+                  ],
+                  "simple": "Dans la dérivée : c'est elle qui donne la pente."
+                }
+              ]
+            }
+          },
+          {
+            "id": "neg",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الميل سالب، شنوّة يعني؟"
+                }
+              ],
+              "simple": "La pente est négative, qu'est-ce que ça veut dire ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": " تهبط من اليسار لليمين."
+                    }
+                  ],
+                  "simple": "La tangente descend de gauche à droite."
+                }
+              ]
+            }
+          },
+          {
+            "id": "frac",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نحسب الكسر مضروب في قوس؟"
+                }
+              ],
+              "simple": "Comment calculer la fraction fois la parenthèse ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نحسبو القوس الأوّل، ومن بعد نضربو."
+                    }
+                  ],
+                  "simple": "On calcule la parenthèse d'abord, puis on multiplie."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{3}{7}(9 - 2) = \\frac{3}{7} \\times 7 = 3"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q4b2.c_value": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " تعدّي بالنقطة متاع "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": ": نحسبو القيمة متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " فيها."
+                }
+              ],
+              "simple": "La tangente passe par le point de la courbe : on calcule la valeur de f en ce point."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "هنا نعوّضو في "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "، موش في "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Ici, on remplace dans f, pas dans la dérivée."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "g(x) = x^{2} - 7x \\qquad g'(x) = 2x - 7",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(6) = 36 - 42 = -6"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "القيمة من "
+              },
+              {
+                "fr": "f"
+              },
+              {
+                "ar": "، والميل من "
+              },
+              {
+                "fr": "la dérivée"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La valeur vient de f, et la pente de la dérivée."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، عوّض الفاصلة متاع "
+                },
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": " في العبارة الثانية."
+                }
+              ],
+              "simple": "Chez nous, remplace l'abscisse de F dans la deuxième expression."
+            }
+          ],
+          "fill": {
+            "lead": "f\\left(\\frac{5}{2}\\right) =",
+            "template": "(1/3)(5/2-4)^2={}",
+            "chips": [
+              "3/4",
+              "9/4",
+              "-1/2"
+            ],
+            "answer": [
+              "3/4"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "which_fn",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "القيمة نجيبها من "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " ولا من "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "La valeur, je la prends de f ou de la dérivée ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": ": هي العلوّ متاع النقطة."
+                    }
+                  ],
+                  "simple": "De f : c'est la hauteur du point."
+                }
+              ]
+            }
+          },
+          {
+            "id": "square",
+            "misconception": "mut.nd2_square_forgotten",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "المربّع متاع عدد سالب؟"
+                }
+              ],
+              "simple": "Le carré d'un nombre négatif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ديما "
+                    },
+                    {
+                      "fr": "positif"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Toujours positif."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\left(-\\frac{5}{7}\\right)^{2} = \\frac{25}{49}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "point",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش يلزمنا القيمة؟"
+                }
+              ],
+              "simple": "Pourquoi faut-il la valeur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بلاش القيمة، نعرفو الميل أما ما نعرفوش وين يعدّي الخطّ."
+                    }
+                  ],
+                  "simple": "Sans la valeur, on connaît la pente mais pas par où passe la droite."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q4b2.c_line": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعوّضو "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " والقيمة في القاعدة، ونحلّو القوس."
+                }
+              ],
+              "simple": "On remplace le nombre dérivé et la valeur dans la règle, et on développe."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "g'(6) = 5 \\qquad g(6) = -6",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "y = 5(x - 6) - 6 = 5x - 36"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "le nombre dérivé"
+              },
+              {
+                "ar": " قدّام القوس، والقيمة في الآخر."
+              }
+            ],
+            "simple": "Le nombre dérivé devant la parenthèse, et la valeur à la fin."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، حطّ العددين اللي لقيتهم في القاعدة وكمّل الحساب."
+                }
+              ],
+              "simple": "Chez nous, mets les deux nombres trouvés dans la règle et termine le calcul."
+            }
+          ],
+          "formula": "y = f'(a)(x - a) + f(a)",
+          "fill": {
+            "lead": "y =",
+            "template": "{}(x-5/2)+{}=-x+13/4",
+            "chips": [
+              "-1",
+              "3/4",
+              "5/2"
+            ],
+            "answer": [
+              "-1",
+              "3/4"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "minus",
+            "misconception": "mut.tangent_sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نزيد القيمة ولا ننقّصها؟"
+                }
+              ],
+              "simple": "J'ajoute la valeur ou je la soustrais ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نزيدوها: في النقطة القوس صفر، ويبقى العلوّ."
+                    }
+                  ],
+                  "simple": "On l'ajoute : au point, la parenthèse vaut 0, et il reste la hauteur."
+                }
+              ]
+            }
+          },
+          {
+            "id": "check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكّد من المعادلة؟"
+                }
+              ],
+              "simple": "Comment vérifier l'équation ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " بالنقطة: يلزم نلقاو القيمة."
+                    }
+                  ],
+                  "simple": "On remplace x par le point : on doit retrouver la valeur."
+                }
+              ]
+            }
+          },
+          {
+            "id": "frac_sum",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نزيد زوز كسور؟"
+                }
+              ],
+              "simple": "Comment additionner deux fractions ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نحطّوهم على نفس التحت، ومن بعد نزيدو الفوق."
+                    }
+                  ],
+                  "simple": "On les met sur le même dénominateur, puis on additionne les numérateurs."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{1}{2} + \\frac{1}{7} = \\frac{7}{14} + \\frac{2}{14} = \\frac{9}{14}"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nd2q5a": {
+      "mnd2q5a.c_slope": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الميل متاع "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " هو "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " في النقطة."
+                }
+              ],
+              "simple": "La pente de la tangente est le nombre dérivé au point."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "عندنا "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " على المجال: نعوّضو فيها "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بالنقطة."
+                }
+              ],
+              "simple": "On a la dérivée sur l'intervalle : on y remplace x par le point."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي:"
+                }
+              ],
+              "math": "g(x) = x^{2} \\qquad g'(x) = 2x",
+              "simple": "Prends cette fonction :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g'(7) = 2 \\times 7 = 14"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نعوّضو في "
+              },
+              {
+                "fr": "la dérivée"
+              },
+              {
+                "ar": "، موش في "
+              },
+              {
+                "fr": "f"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On remplace dans la dérivée, pas dans f."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، عوّض "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بالنقطة في "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " اللي لقيناها."
+                }
+              ],
+              "simple": "Chez nous, remplace x par le point dans la dérivée trouvée."
+            }
+          ],
+          "fill": {
+            "lead": "f'(3) =",
+            "template": "(2/3)(3-4)={}",
+            "chips": [
+              "-2/3",
+              "2/3",
+              "1/3"
+            ],
+            "answer": [
+              "-2/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "deriv_not_f",
+            "misconception": "mut.nd2_rate_is_value",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نعوّض في "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " ولا في "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Je remplace dans f ou dans la dérivée ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في "
+                    },
+                    {
+                      "fr": "la dérivée"
+                    },
+                    {
+                      "ar": ": هي اللي تعطي الميل."
+                    }
+                  ],
+                  "simple": "Dans la dérivée : c'est elle qui donne la pente."
+                }
+              ]
+            }
+          },
+          {
+            "id": "neg",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الميل سالب، شنوّة يعني؟"
+                }
+              ],
+              "simple": "La pente est négative, qu'est-ce que ça veut dire ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": " تهبط من اليسار لليمين."
+                    }
+                  ],
+                  "simple": "La tangente descend de gauche à droite."
+                }
+              ]
+            }
+          },
+          {
+            "id": "frac",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نحسب الكسر مضروب في قوس؟"
+                }
+              ],
+              "simple": "Comment calculer la fraction fois la parenthèse ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نحسبو القوس الأوّل، ومن بعد نضربو."
+                    }
+                  ],
+                  "simple": "On calcule la parenthèse d'abord, puis on multiplie."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{3}{7}(9 - 2) = \\frac{3}{7} \\times 7 = 3"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q5a.c_value": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " تعدّي بالنقطة متاع "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": ": نحسبو القيمة متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " فيها."
+                }
+              ],
+              "simple": "La tangente passe par le point de la courbe : on calcule la valeur de f en ce point."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "هنا نعوّضو في "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "، موش في "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Ici, on remplace dans f, pas dans la dérivée."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "g(x) = x^{2} \\qquad g'(x) = 2x",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(7) = 7^{2} = 49"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "القيمة من "
+              },
+              {
+                "fr": "f"
+              },
+              {
+                "ar": "، والميل من "
+              },
+              {
+                "fr": "la dérivée"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La valeur vient de f, et la pente de la dérivée."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، عوّض "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بالنقطة في العبارة الثانية."
+                }
+              ],
+              "simple": "Chez nous, remplace x par le point dans la deuxième expression."
+            }
+          ],
+          "fill": {
+            "lead": "f(3) =",
+            "template": "(1/3)(3-4)^2={}",
+            "chips": [
+              "1/3",
+              "-1/3",
+              "1"
+            ],
+            "answer": [
+              "1/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "which_fn",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "القيمة نجيبها من "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " ولا من "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "La valeur, je la prends de f ou de la dérivée ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": ": هي العلوّ متاع النقطة."
+                    }
+                  ],
+                  "simple": "De f : c'est la hauteur du point."
+                }
+              ]
+            }
+          },
+          {
+            "id": "square",
+            "misconception": "mut.nd2_square_forgotten",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "المربّع متاع عدد سالب؟"
+                }
+              ],
+              "simple": "Le carré d'un nombre négatif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ديما "
+                    },
+                    {
+                      "fr": "positif"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Toujours positif."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\left(-\\frac{5}{7}\\right)^{2} = \\frac{25}{49}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "point",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش يلزمنا القيمة؟"
+                }
+              ],
+              "simple": "Pourquoi faut-il la valeur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بلاش القيمة، نعرفو الميل أما ما نعرفوش وين يعدّي الخطّ."
+                    }
+                  ],
+                  "simple": "Sans la valeur, on connaît la pente mais pas par où passe la droite."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q5a.c_line": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعوّضو "
+                },
+                {
+                  "fr": "le nombre dérivé"
+                },
+                {
+                  "ar": " والقيمة في القاعدة، ونحلّو القوس."
+                }
+              ],
+              "simple": "On remplace le nombre dérivé et la valeur dans la règle, et on développe."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "g'(7) = 14 \\qquad g(7) = 49",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "y = 14(x - 7) + 49 = 14x - 49"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "le nombre dérivé"
+              },
+              {
+                "ar": " قدّام القوس، والقيمة في الآخر."
+              }
+            ],
+            "simple": "Le nombre dérivé devant la parenthèse, et la valeur à la fin."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، حطّ العددين اللي لقيتهم في القاعدة وكمّل الحساب."
+                }
+              ],
+              "simple": "Chez nous, mets les deux nombres trouvés dans la règle et termine le calcul."
+            }
+          ],
+          "formula": "y = f'(a)(x - a) + f(a)",
+          "fill": {
+            "lead": "y =",
+            "template": "{}(x-3)+{}=-2/3x+7/3",
+            "chips": [
+              "-2/3",
+              "1/3",
+              "3"
+            ],
+            "answer": [
+              "-2/3",
+              "1/3"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "minus",
+            "misconception": "mut.tangent_sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نزيد القيمة ولا ننقّصها؟"
+                }
+              ],
+              "simple": "J'ajoute la valeur ou je la soustrais ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نزيدوها: في النقطة القوس صفر، ويبقى العلوّ."
+                    }
+                  ],
+                  "simple": "On l'ajoute : au point, la parenthèse vaut 0, et il reste la hauteur."
+                }
+              ]
+            }
+          },
+          {
+            "id": "check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكّد من المعادلة؟"
+                }
+              ],
+              "simple": "Comment vérifier l'équation ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " بالنقطة: يلزم نلقاو القيمة."
+                    }
+                  ],
+                  "simple": "On remplace x par le point : on doit retrouver la valeur."
+                }
+              ]
+            }
+          },
+          {
+            "id": "frac_sum",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نزيد زوز كسور؟"
+                }
+              ],
+              "simple": "Comment additionner deux fractions ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نحطّوهم على نفس التحت، ومن بعد نزيدو الفوق."
+                    }
+                  ],
+                  "simple": "On les met sur le même dénominateur, puis on additionne les numérateurs."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{1}{2} + \\frac{1}{7} = \\frac{7}{14} + \\frac{2}{14} = \\frac{9}{14}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q5a.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حذا نقطة، "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": " و"
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " قريبين برشا: نجّمو نحسبو بالخطّ عوض "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Près d'un point, la courbe et la tangente sont très proches : on peut calculer avec la droite au lieu de f."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "هذا اسمو "
+                },
+                {
+                  "fr": "l'approximation affine"
+                },
+                {
+                  "ar": ": صالح حذا النقطة برك."
+                }
+              ],
+              "simple": "Ça s'appelle l'approximation affine : valable seulement près du point."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي و"
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " متاعها في سبعة:"
+                }
+              ],
+              "math": "g(x) = x^{2} \\qquad y = 14x - 49",
+              "simple": "Prends cette fonction et sa tangente en 7 :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "حذا سبعة:"
+                  }
+                ],
+                "simple": "Près de 7 :"
+              },
+              "math": "g(7{,}01) \\approx 14 \\times 7{,}01 - 49 = 49{,}14"
+            },
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "والقيمة الحقيقية:"
+                  }
+                ],
+                "simple": "Et la vraie valeur :"
+              },
+              "math": "g(7{,}01) = 49{,}1401"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الخطّ يعطي قيمة قريبة برشا، أما موش بالضبط."
+              }
+            ],
+            "simple": "La droite donne une valeur très proche, mais pas exacte."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " اللي لقيتها هي اللي تقرّب "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " حذا النقطة."
+                }
+              ],
+              "simple": "Chez nous, la tangente trouvée est celle qui approche f près du point."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "exact",
+            "misconception": "mut.nd2_approx_exact",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "القيمة متاع الخطّ هي القيمة متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " بالضبط؟"
+                }
+              ],
+              "simple": "La valeur de la droite est-elle exactement celle de f ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: قريبة برشا، وفمّا غلطة صغيرة."
+                    }
+                  ],
+                  "simple": "Non : très proche, avec une petite erreur."
+                }
+              ]
+            }
+          },
+          {
+            "id": "far",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجّم نستعمل التقريب بعيد على النقطة؟"
+                }
+              ],
+              "simple": "Puis-je utiliser l'approximation loin du point ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: كل ما نبعدو، الغلطة تكبر."
+                    }
+                  ],
+                  "simple": "Non : plus on s'éloigne, plus l'erreur grandit."
+                }
+              ]
+            }
+          },
+          {
+            "id": "why_useful",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نقرّبو وعندنا "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi approcher alors qu'on a f ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخطّ أسهل برشا في الحساب، والغلطة صغيرة حذا النقطة."
+                    }
+                  ],
+                  "simple": "La droite est beaucoup plus simple à calculer, et l'erreur est petite près du point."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "nd2q5b": {
+      "mnd2q5b.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la position"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": " و"
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " تجي من العلامة متاع الفرق."
+                }
+              ],
+              "simple": "La position de la courbe et de la tangente vient du signe de la différence."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نحلّو، ونرتّبو، والفرق يولّي مربّع."
+                }
+              ],
+              "simple": "On développe, on range, et la différence devient un carré."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " هذي و"
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": " متاعها:"
+                }
+              ],
+              "math": "g(x) = x^{2} \\qquad y = 14x - 49",
+              "simple": "Prends cette fonction et sa tangente :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(x) - (14x - 49) = x^{2} - 14x + 49 = (x - 7)^{2}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الفرق بين "
+              },
+              {
+                "fr": "f"
+              },
+              {
+                "ar": " و"
+              },
+              {
+                "fr": "la tangente"
+              },
+              {
+                "ar": " متاعها يعطي مربّع في النقطة متاع "
+              },
+              {
+                "fr": "la tangente"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La différence entre f et sa tangente donne un carré autour du point de la tangente."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا: حلّ المربّع، زيد عكس "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": "، ورتّب."
+                }
+              ],
+              "math": "\\frac{1}{3}(x^{2} - 8x + 16) + \\frac{2}{3}x - \\frac{7}{3}",
+              "simple": "Chez nous : développe le carré, ajoute l'opposé de la tangente, et range."
+            }
+          ],
+          "fill": {
+            "template": "(1/3)(x-4)^2-(-(2/3)x+7/3)=(1/3)(x^2-8x+16)+(2/3)x-7/3=(1/3)(x^2-{}x+9)=(1/3)(x-3)^2",
+            "chips": [
+              "6",
+              "8",
+              "2"
+            ],
+            "answer": [
+              "6"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "minus_bracket",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش ننقّص قوس؟"
+                }
+              ],
+              "simple": "Comment soustraire une parenthèse ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نبدّلو العلامة متاع كل "
+                    },
+                    {
+                      "fr": "terme"
+                    },
+                    {
+                      "ar": " اللي فيه."
+                    }
+                  ],
+                  "simple": "On change le signe de chaque terme à l'intérieur."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "-(-5x + 2) = 5x - 2"
+                }
+              ]
+            }
+          },
+          {
+            "id": "third",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نرتّب مع الثلث؟"
+                }
+              ],
+              "simple": "Comment ranger avec le tiers ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نكتبو كل "
+                    },
+                    {
+                      "fr": "terme"
+                    },
+                    {
+                      "ar": " على ثلاثة، ونخرّجو الثلث."
+                    }
+                  ],
+                  "simple": "On écrit chaque terme sur trois, et on met le tiers en facteur."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{5}{3}x = \\frac{1}{3} \\times 5x"
+                }
+              ]
+            }
+          },
+          {
+            "id": "recognize",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نعرف اللي هو مربّع؟"
+                }
+              ],
+              "simple": "Comment reconnaître que c'est un carré ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد الثابت مربّع، و"
+                    },
+                    {
+                      "fr": "terme"
+                    },
+                    {
+                      "ar": " الوسط هو زوز مرّات الجداء."
+                    }
+                  ],
+                  "simple": "Le nombre constant est un carré, et le terme du milieu est deux fois le produit."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "x^{2} - 10x + 25 = (x - 5)^{2}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q5b.c_compare": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "مربّع ديما "
+                },
+                {
+                  "fr": "positif"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "nul"
+                },
+                {
+                  "ar": "، ومضروب في عدد "
+                },
+                {
+                  "fr": "positif"
+                },
+                {
+                  "ar": " يبقى "
+                },
+                {
+                  "fr": "positif"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Un carré est toujours positif ou nul, et multiplié par un nombre positif il reste positif."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال:"
+                }
+              ],
+              "math": "(x - 7)^{2}",
+              "simple": "Le même exemple :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "(x - 7)^{2} \\geq 0"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الفرق "
+              },
+              {
+                "fr": "positif"
+              },
+              {
+                "ar": ": "
+              },
+              {
+                "fr": "f"
+              },
+              {
+                "ar": " أكبر ولا تساوي "
+              },
+              {
+                "fr": "la tangente"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La différence est positive : f est plus grande que la tangente ou égale."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، الفرق هو ثلث مضروب في مربّع."
+                }
+              ],
+              "simple": "Chez nous, la différence est un tiers fois un carré."
+            }
+          ],
+          "fill": {
+            "template": "(1/3)(x-3)^2{}0",
+            "chips": [
+              "≥",
+              "≤",
+              "<"
+            ],
+            "answer": [
+              "≥"
+            ]
+          }
+        },
+        "questions": [
+          {
+            "id": "zero_when",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وقتاش الفرق يساوي صفر؟"
+                }
+              ],
+              "simple": "Quand la différence vaut-elle 0 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي القوس صفر: في النقطة متاع "
+                    },
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": " برك."
+                    }
+                  ],
+                  "simple": "Quand la parenthèse vaut 0 : seulement au point de la tangente."
+                }
+              ]
+            }
+          },
+          {
+            "id": "strict",
+            "misconception": "mut.ineq_strict",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب أكبر ولا أكبر ولا يساوي؟"
+                }
+              ],
+              "simple": "J'écris plus grand, ou plus grand ou égal ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "أكبر ولا يساوي: في النقطة الفرق صفر."
+                    }
+                  ],
+                  "simple": "Plus grand ou égal : au point, la différence vaut 0."
+                }
+              ]
+            }
+          },
+          {
+            "id": "square_sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "مربّع عدد سالب يعطي سالب؟"
+                }
+              ],
+              "simple": "Le carré d'un nombre négatif donne un négatif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: ديما "
+                    },
+                    {
+                      "fr": "positif"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : toujours positif."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(-7)^{2} = 49"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mnd2q5b.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الفرق "
+                },
+                {
+                  "fr": "positif"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "la tangente"
+                },
+                {
+                  "ar": ". القيمة متاع الخطّ أصغر شوية من "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La différence est positive : la courbe est au-dessus de la tangente. La valeur de la droite est un peu plus petite que f."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الغلطة هي الفرق في النقطة اللي نحسبو فيها."
+                }
+              ],
+              "simple": "L'erreur est la différence au point où l'on calcule."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "نفس المثال، حذا سبعة:"
+                }
+              ],
+              "math": "g(7{,}01) \\approx 49{,}14",
+              "simple": "Le même exemple, près de 7 :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الغلطة هي الفرق:"
+                  }
+                ],
+                "simple": "L'erreur est la différence :"
+              },
+              "math": "(7{,}01 - 7)^{2} = 0{,}0001"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "la courbe"
+              },
+              {
+                "ar": " فوق: التقريب أصغر. والغلطة نقراوها في الفرق."
+              }
+            ],
+            "simple": "La courbe au-dessus : l'approximation est plus petite. Et l'erreur se lit dans la différence."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي على "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، عوّض النقطة اللي نحسبو فيها في الفرق اللي لقيناه."
+                }
+              ],
+              "simple": "Chez nous, remplace le point où l'on calcule dans la différence trouvée."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "above",
+            "misconception": "mut.nd2_position_swap",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الفرق "
+                },
+                {
+                  "fr": "positif"
+                },
+                {
+                  "ar": " معناه "
+                },
+                {
+                  "fr": "la courbe"
+                },
+                {
+                  "ar": " فوق ولا تحت؟"
+                }
+              ],
+              "simple": "Une différence positive veut dire la courbe au-dessus ou au-dessous ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "فوق: "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": " أكبر من الخطّ."
+                    }
+                  ],
+                  "simple": "Au-dessus : f est plus grande que la droite."
+                }
+              ]
+            }
+          },
+          {
+            "id": "error_what",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة هي الغلطة بالضبط؟"
+                }
+              ],
+              "simple": "Qu'est-ce que l'erreur exactement ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الفرق بين القيمة الحقيقية والقيمة متاع الخطّ."
+                    }
+                  ],
+                  "simple": "La différence entre la vraie valeur et la valeur de la droite."
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الغلطة صغيرة برشا، كيفاش نكتبها؟"
+                }
+              ],
+              "simple": "L'erreur est très petite, comment l'écrire ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نبدّلو الوحدة: متر يساوي ألف مليمتر."
+                    }
+                  ],
+                  "simple": "On change d'unité : un mètre vaut mille millimètres."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "0{,}0005 \\text{ m} = 0{,}5 \\text{ mm}"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "glossary": [
+    {
+      "id": "nombre_derive",
+      "match": [
+        "nombre dérivé"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "le nombre dérivé"
+            },
+            {
+              "ar": ": "
+            },
+            {
+              "fr": "la limite"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "taux de variation"
+            },
+            {
+              "ar": " في نقطة. هو الميل متاع "
+            },
+            {
+              "fr": "la tangente"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le nombre dérivé : la limite du taux de variation en un point. C'est la pente de la tangente."
+        }
+      ],
+      "reading": "nombre dérivé"
+    },
+    {
+      "id": "taux",
+      "match": [
+        "taux de variation"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "taux de variation"
+            },
+            {
+              "ar": ": الفرق في القيم على الفرق في "
+            },
+            {
+              "fr": "x"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le taux de variation : la différence des valeurs sur la différence des x."
+        }
+      ],
+      "reading": "taux de variation"
+    },
+    {
+      "id": "fpg",
+      "match": [
+        "f'_g",
+        "f′_g",
+        "à gauche"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "من اليسار: نقربو للنقطة بأعداد أصغر منها."
+            }
+          ],
+          "simple": "À gauche : on s'approche du point avec des nombres plus petits."
+        }
+      ],
+      "reading": "f prime g"
+    },
+    {
+      "id": "fpd",
+      "match": [
+        "f'_d",
+        "f′_d",
+        "à droite"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "من اليمين: نقربو للنقطة بأعداد أكبر منها."
+            }
+          ],
+          "simple": "À droite : on s'approche du point avec des nombres plus grands."
+        }
+      ],
+      "reading": "f prime d"
+    },
+    {
+      "id": "demi_tangente",
+      "match": [
+        "demi-tangente"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "demi-tangente"
+            },
+            {
+              "ar": ": نصّ خطّ يمسّ "
+            },
+            {
+              "fr": "la courbe"
+            },
+            {
+              "ar": " من جهة وحدة."
+            }
+          ],
+          "simple": "Une demi-tangente : une demi-droite qui touche la courbe d'un seul côté."
+        }
+      ],
+      "reading": "demi-tangente"
+    },
+    {
+      "id": "approx",
+      "match": [
+        "approximation affine"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "l'approximation affine"
+            },
+            {
+              "ar": ": حذا النقطة، نحسبو بـ "
+            },
+            {
+              "fr": "la tangente"
+            },
+            {
+              "ar": " عوض "
+            },
+            {
+              "fr": "f"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "L'approximation affine : près du point, on calcule avec la tangente au lieu de f."
+        }
+      ],
+      "reading": "approximation affine"
+    },
+    {
+      "id": "continue",
+      "match": [
+        "continue"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "continue"
+            },
+            {
+              "ar": " في نقطة: "
+            },
+            {
+              "fr": "la limite"
+            },
+            {
+              "ar": " فيها تساوي القيمة."
+            }
+          ],
+          "simple": "Continue en un point : la limite en ce point est égale à la valeur."
+        }
+      ],
+      "reading": "continue"
+    }
+  ]
+}

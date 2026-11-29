@@ -1,0 +1,2133 @@
+[
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.power_keeps_exponent",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Brings the exponent down but keeps it unchanged.",
+    "signature": "writes 4x^4 for (x^4)'",
+    "title": "Garder le même exposant en dérivant",
+    "why": "En dérivant xⁿ, l'exposant descend devant et le nouvel exposant est n − 1.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " نزل قدّام، أما ما نقصش بواحد."
+        }
+      ],
+      "math": "(x^{n})' = n\\,x^{n-1}",
+      "simple": "L'exposant est descendu devant, mais il n'a pas baissé de un."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بعد ما ينزل، "
+        },
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " الجديد أصغر بواحد."
+        }
+      ],
+      "math": "(x^{n})' = n\\,x^{n-1}",
+      "simple": "Après être descendu, le nouvel exposant est plus petit de un."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.linear_term_kept_x",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Keeps x in the derivative of a·x.",
+    "signature": "writes 5x for (5x)'",
+    "title": "Garder x dans la dérivée de ax",
+    "why": "La dérivée de ax est le nombre a : x disparaît.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " اللي فيه "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " وحدو يعطي العدد اللي قدّامو برك."
+        }
+      ],
+      "math": "(ax)' = a",
+      "simple": "Le terme avec x seul donne seulement le nombre devant lui."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يطيح، ويقعد العدد اللي قدّامو."
+        }
+      ],
+      "math": "(ax)' = a",
+      "simple": "x disparaît, et il reste le nombre devant lui."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.chain_factor_forgotten",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Forgets to multiply by u' when deriving a function of u.",
+    "signature": "writes 4(3x-1)^3 for ((3x-1)^4)'",
+    "title": "Oublier la dérivée de ce qui est à l'intérieur",
+    "why": "Quand ce qui est dedans n'est pas x tout seul, on multiplie par sa dérivée u′.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نسيت "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع اللي داخل."
+        }
+      ],
+      "math": "u'",
+      "simple": "Tu as oublié la dérivée de ce qui est à l'intérieur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اللي داخل موش "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " وحدو: نضربو في "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاعو."
+        }
+      ],
+      "math": "u'",
+      "simple": "Ce qui est dedans n'est pas x tout seul : on multiplie par sa dérivée."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.power_of_derivative",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Takes (uⁿ)' as (u')ⁿ.",
+    "signature": "writes 3^4 for ((3x-1)^4)'",
+    "title": "Prendre la puissance de la dérivée",
+    "why": "La dérivée de uⁿ est n u′ uⁿ⁻¹ : l'exposant descend devant.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع قوة موش قوة "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "(u^{n})' = n\\,u'\\,u^{n-1}",
+      "simple": "La dérivée d'une puissance n'est pas la puissance de la dérivée."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " ينزل قدّام، والقوس يقعد."
+        }
+      ],
+      "math": "(u^{n})' = n\\,u'\\,u^{n-1}",
+      "simple": "L'exposant descend devant, et la parenthèse reste."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.quotient_apart",
+    "skillId": "quotient-rule",
+    "category": "math",
+    "description": "Derives numerator and denominator separately.",
+    "signature": "writes u'/v' for (u/v)'",
+    "title": "Dériver le haut et le bas séparément",
+    "why": "La dérivée d'une fraction utilise le numérateur et le dénominateur ensemble, avec le dénominateur au carré.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع الكسر موش كسر "
+        },
+        {
+          "fr": "les dérivées"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^{2}}",
+      "simple": "La dérivée d'une fraction n'est pas la fraction des dérivées."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "القاعدة فيها الفوق والتحت مع بعضهم."
+        }
+      ],
+      "math": "\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^{2}}",
+      "simple": "La règle utilise le numérateur et le dénominateur ensemble."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.sqrt_two_forgotten",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Forgets the 2 in the derivative of a square root.",
+    "signature": "writes u'/sqrt(u) for (sqrt u)'",
+    "title": "Oublier le facteur deux sous la racine",
+    "why": "La dérivée de √u a deux fois la racine au dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نسيت الزوز اللي في التحت."
+        }
+      ],
+      "math": "(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}",
+      "simple": "Tu as oublié le 2 du dénominateur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في التحت زوز ضرب الجذر."
+        }
+      ],
+      "math": "(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}",
+      "simple": "Au dénominateur, deux fois la racine."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.sqrt_of_derivative",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Takes (√u)' as √(u').",
+    "signature": "writes sqrt(2x-2) for (sqrt(x^2-2x+5))'",
+    "title": "Mettre la racine sur la dérivée",
+    "why": "La dérivée de √u est u′ sur deux fois √u, pas la racine de u′.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع الجذر موش جذر "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}",
+      "simple": "La dérivée de la racine n'est pas la racine de la dérivée."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الجذر يمشي للتحت، و"
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "u"
+        },
+        {
+          "ar": " للفوق."
+        }
+      ],
+      "math": "(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}",
+      "simple": "La racine va au dénominateur, et la dérivée de u au numérateur."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.sqrt_derivative_inverted",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Writes 2√x for the derivative of √x.",
+    "signature": "writes 2sqrt(x) for (sqrt x)'",
+    "title": "Renverser la dérivée de la racine",
+    "why": "La dérivée de √x est un sur deux fois √x : la racine est au dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الجذر لازم يكون في التحت."
+        }
+      ],
+      "math": "(\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}",
+      "simple": "La racine doit être au dénominateur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع الجذر: واحد على زوز ضرب الجذر."
+        }
+      ],
+      "math": "(\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}",
+      "simple": "La dérivée de la racine : 1 sur deux fois la racine."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.product_rule_as_product",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Takes (uv)' as u'v'.",
+    "signature": "writes 1/(2sqrt(x)) for (x sqrt x)'",
+    "title": "Prendre le produit des dérivées",
+    "why": "La dérivée d'un produit a deux termes : u′v + uv′.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع ضرب موش ضرب "
+        },
+        {
+          "fr": "les dérivées"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "(uv)' = u'v + uv'",
+      "simple": "La dérivée d'un produit n'est pas le produit des dérivées."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "القاعدة فيها زوز "
+        },
+        {
+          "fr": "termes"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "(uv)' = u'v + uv'",
+      "simple": "La règle a deux termes."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.product_term_dropped",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Keeps only one of the two terms of the product rule.",
+    "signature": "writes sqrt(x) for (x sqrt x)'",
+    "title": "Oublier un terme de la dérivée d'un produit",
+    "why": "La dérivée d'un produit a deux termes : u′v + uv′.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نسيت "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " من الزوز."
+        }
+      ],
+      "math": "(uv)' = u'v + uv'",
+      "simple": "Tu as oublié un des deux termes."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الأوّل يتشتق مرّة، والثاني يتشتق مرّة."
+        }
+      ],
+      "math": "(uv)' = u'v + uv'",
+      "simple": "Le premier est dérivé une fois, le second une fois."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.inverse_sign_dropped",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Drops the minus sign in (1/uⁿ)'.",
+    "signature": "writes 4x/(x^2+1)^3 for (1/(x^2+1)^2)'",
+    "title": "Oublier le signe moins de 1 sur u",
+    "why": "La dérivée de 1/uⁿ est −n u′/uⁿ⁺¹ : elle commence par un signe moins.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نسيت الناقص."
+        }
+      ],
+      "math": "\\left(\\frac{1}{u^{n}}\\right)' = -\\frac{n\\,u'}{u^{n+1}}",
+      "simple": "Tu as oublié le signe moins."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع واحد على حاجة تبدا بناقص."
+        }
+      ],
+      "math": "\\left(\\frac{1}{u^{n}}\\right)' = -\\frac{n\\,u'}{u^{n+1}}",
+      "simple": "La dérivée de 1 sur quelque chose commence par un signe moins."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.inverse_power_wrong",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Writes u^(n+2) or keeps uⁿ in the denominator of (1/uⁿ)'.",
+    "signature": "writes -4x/(x^2+1)^4",
+    "title": "Se tromper d'exposant au dénominateur",
+    "why": "Dans la dérivée de 1/uⁿ, l'exposant du dénominateur est n + 1.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " في التحت يكبر بواحد برك."
+        }
+      ],
+      "math": "u^{n+1}",
+      "simple": "L'exposant du dénominateur augmente seulement de un."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " الجديد في التحت هو القديم زايد واحد."
+        }
+      ],
+      "math": "u^{n+1}",
+      "simple": "Le nouvel exposant du dénominateur est l'ancien plus un."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "sum_rule_as_product",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Multiplies the derivatives of the terms of a sum.",
+    "signature": "picks (u + v)' = u' × v'",
+    "title": "Multiplier les dérivées d'une somme",
+    "why": "La dérivée d'une somme est la somme des dérivées.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع مجموع هي مجموع "
+        },
+        {
+          "fr": "les dérivées"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "(u + v)' = u' + v'",
+      "simple": "La dérivée d'une somme est la somme des dérivées."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " بـ"
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاعو، ومن بعد نزيدو."
+        }
+      ],
+      "math": "(u + v)' = u' + v'",
+      "simple": "Chaque terme avec sa dérivée, puis on additionne."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "polynomial_not_derivable",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Thinks a polynomial is not derivable at some point.",
+    "signature": "picks «f₁ n'est pas dérivable en 0»",
+    "title": "Croire qu'un polynôme n'est pas dérivable partout",
+    "why": "Une fonction polynôme est dérivable en tout réel.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "fonction polynôme"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "dérivable"
+        },
+        {
+          "ar": " لكل عدد حقيقي."
+        }
+      ],
+      "simple": "Une fonction polynôme est dérivable en tout réel."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما فماش حتى نقطة وين "
+        },
+        {
+          "fr": "fonction polynôme"
+        },
+        {
+          "ar": " موش "
+        },
+        {
+          "fr": "dérivable"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Il n'y a aucun point où une fonction polynôme n'est pas dérivable."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "sqrt_sign_not_checked",
+    "skillId": "writing-domain-check",
+    "category": "writing",
+    "description": "Applies the square-root rule without checking u > 0.",
+    "signature": "picks the rule with no sign check",
+    "title": "Oublier de vérifier que u est strictement positif",
+    "why": "√u n'est dérivable que là où u est strictement positif : on le montre avant la règle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الجذر "
+        },
+        {
+          "fr": "dérivable"
+        },
+        {
+          "ar": " كي اللي تحتو "
+        },
+        {
+          "fr": "strictement positif"
+        },
+        {
+          "ar": " برك."
+        }
+      ],
+      "simple": "La racine n'est dérivable que si ce qui est dessous est strictement positif."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قبل القاعدة، نورّيو اللي اللي تحت الجذر "
+        },
+        {
+          "fr": "strictement positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Avant la règle, on montre que ce qui est sous la racine est strictement positif."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "sqrt_derivable_at_zero",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Thinks √x is derivable at 0.",
+    "signature": "picks «dérivable sur [0, +∞[»",
+    "title": "Croire que la racine est dérivable en zéro",
+    "why": "√x n'est pas dérivable en zéro : sa dérivée a √x au dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الجذر موش "
+        },
+        {
+          "fr": "dérivable"
+        },
+        {
+          "ar": " في الصفر."
+        }
+      ],
+      "math": "(\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}",
+      "simple": "La racine n'est pas dérivable en 0."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع الجذر فيها الجذر في التحت، وفي الصفر التحت صفر."
+        }
+      ],
+      "simple": "La dérivée de la racine a la racine au dénominateur, qui vaut 0 en 0."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "square_means_positive",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Thinks a fraction with a squared denominator is positive.",
+    "signature": "picks f3' > 0 because (x − 3)² > 0",
+    "title": "Croire qu'un carré au dénominateur rend tout positif",
+    "why": "Le signe d'une fraction dépend aussi du numérateur : ici il est négatif.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التحت "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "، أما الفوق "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le dénominateur est positif, mais le numérateur est négatif."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "علامة الكسر هي علامة الفوق كي التحت "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le signe de la fraction est celui du numérateur quand le dénominateur est positif."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "sign_change_outside",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Sees a sign change at a point outside the interval.",
+    "signature": "picks «f3' change de signe en 3»",
+    "title": "Voir un changement de signe hors de l'intervalle",
+    "why": "Le point exclu n'est pas dans l'intervalle, et ici le signe ne change pas.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ثلاثة موش في المجال."
+        }
+      ],
+      "simple": "3 n'est pas dans l'intervalle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "على المجال، العلامة نفسها."
+        }
+      ],
+      "simple": "Sur l'intervalle, le signe est le même."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "pole_side_sign",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Gets the sign of an infinite limit at a pole wrong.",
+    "signature": "picks −∞ at 3 from the right",
+    "title": "Se tromper de signe près d'une valeur interdite",
+    "why": "Près de la valeur interdite, le signe du numérateur et celui du dénominateur donnent le signe de l'infini.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف علامة الفوق وعلامة التحت من اليمين."
+        }
+      ],
+      "simple": "Regarde le signe du numérateur et du dénominateur à droite."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الزوز "
+        },
+        {
+          "fr": "positifs"
+        },
+        {
+          "ar": ": الكسر يمشي لـ"
+        },
+        {
+          "fr": "plus l'infini"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Les deux sont positifs : la fraction va vers plus l'infini."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.fi_as_value",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Takes a forme indéterminée as the value 0.",
+    "signature": "writes 0 for a limit with a forme indéterminée",
+    "title": "Prendre une forme indéterminée pour une valeur",
+    "why": "Une forme indéterminée ne donne pas la limite : on change d'abord l'écriture.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذي "
+        },
+        {
+          "fr": "forme indéterminée"
+        },
+        {
+          "ar": "، موش نتيجة."
+        }
+      ],
+      "simple": "C'est une forme indéterminée, pas un résultat."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "forme indéterminée"
+        },
+        {
+          "ar": " ماهيش صفر: نكتبوها بطريقة أخرى قبل."
+        }
+      ],
+      "simple": "Une forme indéterminée, ce n'est pas 0 : on l'écrit d'abord autrement."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.dominant_term_wrong",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Picks the wrong dominant term at infinity.",
+    "signature": "writes −∞ for the limit of x³ − 3x² + 1 at +∞",
+    "title": "Se tromper de terme qui l'emporte",
+    "why": "Dans une fonction polynôme, c'est le terme de plus haut degré qui décide à l'infini.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون عندو أكبر "
+        },
+        {
+          "fr": "exposant"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "math": "x^{3} \\qquad -3x^{2}",
+      "simple": "Qui a la plus grande puissance ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " اللي عندو أكبر "
+        },
+        {
+          "fr": "exposant"
+        },
+        {
+          "ar": " هو اللي يقرّر."
+        }
+      ],
+      "math": "x^{3}",
+      "simple": "C'est le terme de plus grande puissance qui décide."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "derivative_sign_reversed",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Links a negative derivative to an increasing function.",
+    "signature": "picks «croissante» for f' < 0",
+    "title": "Inverser le lien entre signe et sens",
+    "why": "Dérivée positive : fonction croissante. Dérivée négative : fonction décroissante.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "négative"
+        },
+        {
+          "ar": " تعطي "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "décroissante"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une dérivée négative donne une fonction décroissante."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي تكون "
+        },
+        {
+          "fr": "positive"
+        },
+        {
+          "ar": " تطلع، وكي تكون "
+        },
+        {
+          "fr": "négative"
+        },
+        {
+          "ar": " تهبط."
+        }
+      ],
+      "simple": "Quand elle est positive elle monte, quand elle est négative elle descend."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "turn_without_sign_change",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Invents a change of direction where f' keeps its sign.",
+    "signature": "picks «décroît puis croît» for f3",
+    "title": "Inventer un changement de sens",
+    "why": "La fonction ne change de sens que là où la dérivée change de signe.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " ما تبدّلش علامتها."
+        }
+      ],
+      "simple": "La dérivée ne change pas de signe."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الاتجاه يتبدّل كي العلامة تتبدّل برك."
+        }
+      ],
+      "simple": "Le sens ne change que quand le signe change."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "root_means_positive",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Thinks a derivative with a square root is always positive.",
+    "signature": "picks f4' > 0 on ℝ",
+    "title": "Croire qu'une racine rend la dérivée positive",
+    "why": "La racine au dénominateur est positive, mais le numérateur peut changer de signe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الفوق يبدّل علامتو."
+        }
+      ],
+      "simple": "Le numérateur change de signe."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الجذر "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "، والعلامة هي علامة الفوق."
+        }
+      ],
+      "simple": "La racine est positive, et le signe est celui du numérateur."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "affine_sign_reversed",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Reverses the sign of x − a on each side of a.",
+    "signature": "picks x − 1 > 0 for x < 1",
+    "title": "Inverser le signe de x − a",
+    "why": "x − a est négatif avant a et positif après a.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب بعدد قبل النقطة."
+        }
+      ],
+      "simple": "Essaie avec un nombre avant le point."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قبل النقطة "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "، وبعدها "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Avant le point c'est négatif, après c'est positif."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "extremum_not_seen",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Does not see the minimum where f goes down then up.",
+    "signature": "picks «pas de minimum»",
+    "title": "Ne pas voir le minimum",
+    "why": "Si la fonction décroît puis croît, la valeur au point de changement est son minimum.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "تهبط ومن بعد تطلع: القيمة في الوسط هي الأصغر."
+        }
+      ],
+      "simple": "Elle descend puis monte : la valeur au milieu est la plus petite."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هذي هي "
+        },
+        {
+          "fr": "minimum"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "C'est le minimum."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "sign_from_samples",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Concludes a sign from a few values.",
+    "signature": "picks «on calcule f' en deux nombres»",
+    "title": "Conclure un signe avec quelques valeurs",
+    "why": "Quelques valeurs ne donnent pas le signe partout : on factorise et on fait un tableau de signes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوية أعداد ما يكفيوش."
+        }
+      ],
+      "simple": "Quelques nombres ne suffisent pas."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "on factorise"
+        },
+        {
+          "ar": "، ومن بعد جدول العلامات."
+        }
+      ],
+      "simple": "On factorise, puis le tableau de signes."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "square_term_decides",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Thinks the squared term alone decides the sign.",
+    "signature": "picks f'(x) ≥ 0 because 3x² ≥ 0",
+    "title": "Croire que le terme au carré décide seul",
+    "why": "Les autres termes comptent aussi : on factorise pour lire le signe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فما "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " آخر بناقص."
+        }
+      ],
+      "simple": "Il y a un autre terme avec un moins."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقراو العلامة بعد ما "
+        },
+        {
+          "fr": "on factorise"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On lit le signe après avoir factorisé."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "trinome_sign_reversed",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Reverses the signs of a trinomial around its roots.",
+    "signature": "picks − 0 + 0 − for 3x(x − 2)",
+    "title": "Inverser le signe autour des racines",
+    "why": "Avec un coefficient positif devant x au carré, le trinôme est positif en dehors des racines.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب بعدد كبير."
+        }
+      ],
+      "simple": "Essaie avec un grand nombre."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "برّا الجذرين، العلامة هي علامة العدد اللي قدّام "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " مربّع."
+        }
+      ],
+      "simple": "En dehors des racines, le signe est celui du nombre devant x²."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "factor_root_forgotten",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Forgets the root of one factor.",
+    "signature": "forgets the root 0 of 3x",
+    "title": "Oublier une racine",
+    "why": "Chaque facteur s'annule : chacun donne une racine dans le tableau de signes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "facteur"
+        },
+        {
+          "ar": " يولّي صفر في نقطة."
+        }
+      ],
+      "simple": "Chaque facteur s'annule en un point."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "فما جذر لكل "
+        },
+        {
+          "fr": "facteur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Il y a une racine pour chaque facteur."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "odd_power_sign",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Thinks x³ tends to +∞ at −∞.",
+    "signature": "writes x³ → +∞ at −∞",
+    "title": "Se tromper sur x au cube en moins l'infini",
+    "why": "Un nombre négatif au cube reste négatif : en moins l'infini, x au cube tend vers moins l'infini.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": " بقوة ثلاثة يقعد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un nombre négatif à la puissance trois reste négatif."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "moins l'infini"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " بقوة فردية يمشي لـ"
+        },
+        {
+          "fr": "moins l'infini"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "En moins l'infini, x à une puissance impaire va vers moins l'infini."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "arrow_reversed",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Draws the arrows against the sign of f'.",
+    "signature": "picks reversed arrows",
+    "title": "Inverser les flèches du tableau",
+    "why": "Dérivée positive : la flèche monte ; dérivée négative : elle descend.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "positive"
+        },
+        {
+          "ar": " يعني السهم يطلع."
+        }
+      ],
+      "simple": "Une dérivée positive veut dire que la flèche monte."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل سهم يتبع العلامة اللي فوقو."
+        }
+      ],
+      "simple": "Chaque flèche suit le signe au-dessus d'elle."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "turn_not_seen",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Misses a change of direction.",
+    "signature": "picks «f croissante sur ℝ»",
+    "title": "Oublier un changement de sens",
+    "why": "Là où la dérivée devient négative, la fonction descend.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بين الجذرين، "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "négative"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Entre les racines, la dérivée est négative."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل خانة في جدول العلامات تعطي سهم."
+        }
+      ],
+      "simple": "Chaque case du tableau de signes donne une flèche."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "infinite_limit_asymptote",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Sees a horizontal asymptote for an infinite limit.",
+    "signature": "picks an asymptote for a limit ±∞",
+    "title": "Voir une asymptote horizontale pour une limite infinie",
+    "why": "Une asymptote horizontale vient d'une limite qui est un nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " موش عدد."
+        }
+      ],
+      "simple": "La limite n'est pas un nombre."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "asymptote horizontale"
+        },
+        {
+          "ar": " تجي كي "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " عدد."
+        }
+      ],
+      "simple": "Une asymptote horizontale vient quand la limite est un nombre."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.factor_not_divided",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Factorises without dividing the other term.",
+    "signature": "writes 3x(x − 6)",
+    "title": "Mal factoriser",
+    "why": "En factorisant, chaque terme est divisé par ce qu'on sort devant.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " نقسموه على اللي خرّجناه."
+        }
+      ],
+      "simple": "Chaque terme est divisé par ce qu'on a sorti."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نثبّتو: نحلّو القوس ونرجعو للبداية."
+        }
+      ],
+      "simple": "On vérifie : on développe et on retrouve le départ."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.factor_x_lost",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Loses the x when factorising.",
+    "signature": "writes 3(x − 2)",
+    "title": "Perdre x en factorisant",
+    "why": "Les deux termes contiennent x : on factorise aussi par x.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزوز "
+        },
+        {
+          "fr": "termes"
+        },
+        {
+          "ar": " فيهم "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Les deux termes contiennent x."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نخرّجو العدد و"
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " مع بعضهم."
+        }
+      ],
+      "simple": "On sort le nombre et x ensemble."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.square_as_double",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Computes 2² as 2 × 2 in the wrong place, or a² as 2a.",
+    "signature": "writes 8 − 6 + 1 for f(2)",
+    "title": "Confondre carré et double",
+    "why": "Le carré d’un nombre, c’est ce nombre multiplié par lui-même, pas son double.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المربّع موش الضعف."
+        }
+      ],
+      "math": "2^{2} = 4",
+      "simple": "Le carré n'est pas le double."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نضربو العدد في روحو."
+        }
+      ],
+      "math": "2^{2} = 2 \\times 2",
+      "simple": "On multiplie le nombre par lui-même."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.cube_of_negative",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Takes (−a)³ as positive.",
+    "signature": "writes 1 − 3 + 1 for f(−1)",
+    "title": "Rendre positif un cube négatif",
+    "why": "Un nombre négatif à une puissance impaire reste négatif.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": " بقوة ثلاثة يقعد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un nombre négatif puissance trois reste négatif."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "القوة الفردية تخلّي العلامة."
+        }
+      ],
+      "simple": "Une puissance impaire garde le signe."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.square_of_negative",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Takes (−a)² as negative.",
+    "signature": "writes −1 + 3 + 1 for f(−1)",
+    "title": "Laisser négatif un carré",
+    "why": "Le carré d'un nombre négatif est positif.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المربّع ديما "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un carré est toujours positif."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "القوس حول العدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": " قبل ما نربّعو."
+        }
+      ],
+      "simple": "Des parenthèses autour du nombre négatif avant le carré."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.coefficient_dropped",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Forgets the coefficient in front of x².",
+    "signature": "writes 1 − 1 + 1 for f(1)",
+    "title": "Oublier le coefficient devant x au carré",
+    "why": "Le nombre devant x au carré multiplie le carré : on ne l'oublie pas.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نسيت العدد اللي قدّام "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " مربّع."
+        }
+      ],
+      "simple": "Tu as oublié le nombre devant x au carré."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "القوة، ومن بعد الضرب في العدد اللي قدّامها."
+        }
+      ],
+      "simple": "La puissance, puis le produit par le nombre devant."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.cube_as_square",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Computes a cube as a square.",
+    "signature": "writes 9 − 27 + 1 for f(3)",
+    "title": "Confondre cube et carré",
+    "why": "Le cube d'un nombre, c'est ce nombre multiplié trois fois par lui-même.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا مربّع، موش قوة ثلاثة."
+        }
+      ],
+      "simple": "C'est un carré, pas une puissance trois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قوة ثلاثة: نضربو العدد في روحو ثلاثة مرّات."
+        }
+      ],
+      "simple": "Puissance trois : on multiplie le nombre trois fois par lui-même."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "value_in_derivative",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Computes a value of f in f′.",
+    "signature": "picks «on remplace dans f′»",
+    "title": "Calculer une valeur de f dans la dérivée",
+    "why": "La valeur de f se calcule dans f ; la dérivée donne le sens de variation.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السؤال يطلب قيمة "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La question demande la valeur de f."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نعوّضو في "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": "، موش في "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On remplace dans f, pas dans la dérivée."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "value_read_from_table",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Reads a value in the table that is not there.",
+    "signature": "picks «on lit la valeur dans le tableau»",
+    "title": "Lire une valeur absente du tableau",
+    "why": "Le tableau ne donne que les valeurs aux points où la dérivée s'annule et les limites.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "النقطة هذي موش في الجدول."
+        }
+      ],
+      "simple": "Ce point n'est pas dans le tableau."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحسبوها بالتعويض في "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On la calcule en remplaçant dans f."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "sign_of_value_misread",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Misreads the sign of a computed value.",
+    "signature": "picks the wrong sign",
+    "title": "Mal lire le signe d'une valeur",
+    "why": "Le signe de la valeur se lit sur le résultat du calcul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ارجع للنتيجة."
+        }
+      ],
+      "simple": "Reviens au résultat."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العلامة هي علامة النتيجة."
+        }
+      ],
+      "simple": "Le signe est celui du résultat."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "value_taken_as_root",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Takes a point where f is not zero for a solution.",
+    "signature": "picks «c'est une solution»",
+    "title": "Prendre un nombre pour une solution",
+    "why": "Un nombre est solution de l’équation seulement si f y vaut zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "النتيجة موش صفر."
+        }
+      ],
+      "simple": "Le résultat n'est pas zéro."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "حلّ يعني "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " تعطي صفر."
+        }
+      ],
+      "simple": "Une solution veut dire que f donne zéro."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "uniqueness_missing",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Forgets strict monotonicity for uniqueness.",
+    "signature": "picks «le signe change, donc unique»",
+    "title": "Oublier la stricte monotonie",
+    "why": "Un changement de signe donne au moins une solution ; la stricte monotonie la rend unique.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم "
+        },
+        {
+          "fr": "strictement monotone"
+        },
+        {
+          "ar": " باش يكون وحدو."
+        }
+      ],
+      "simple": "Il faut strictement monotone pour qu'elle soit seule."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العلامة تتبدّل تعطي حلّ، و"
+        },
+        {
+          "fr": "strictement monotone"
+        },
+        {
+          "ar": " تعطي اللي هو وحدو."
+        }
+      ],
+      "simple": "Le signe qui change donne une solution, strictement monotone donne qu'elle est seule."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "monotone_on_whole_line",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Works on ℝ where f changes direction.",
+    "signature": "picks «continue sur ℝ, donc une seule solution»",
+    "title": "Travailler sur tout ℝ",
+    "why": "Il faut un intervalle où la fonction ne change pas de sens.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " تبدّل اتجاهها على "
+        },
+        {
+          "fr": "ℝ"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Sur ℝ la fonction change de sens."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو على المجالات متاع الجدول."
+        }
+      ],
+      "simple": "On découpe selon les intervalles du tableau."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "sign_change_ignored",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Does not use a sign change to get a solution.",
+    "signature": "picks «on ne peut pas conclure»",
+    "title": "Ne pas utiliser le changement de signe",
+    "why": "Une fonction continue qui change de signe s'annule entre les deux nombres.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العلامة تبدّلت."
+        }
+      ],
+      "simple": "Le signe a changé."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": " وتبدّل علامتها: تقصّ المحور."
+        }
+      ],
+      "simple": "Continue et elle change de signe : elle coupe l'axe."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "start_from_target",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Starts from the result to show.",
+    "signature": "picks «on écrit le résultat et on dit qu'il est vrai»",
+    "title": "Partir du résultat à vérifier",
+    "why": "On part du côté connu et on arrive au résultat, pas l'inverse.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ما نبداوش من النتيجة."
+        }
+      ],
+      "simple": "On ne part pas du résultat."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نبداو من "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " ونوصلو للنتيجة."
+        }
+      ],
+      "simple": "On part de f et on arrive au résultat."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "identity_from_one_value",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Checks an identity on one value only.",
+    "signature": "picks «vrai pour x = 0, donc pour tout x»",
+    "title": "Vérifier une égalité sur une seule valeur",
+    "why": "Une égalité pour tout réel se montre par le calcul avec x, pas avec un exemple.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدد واحد ما يكفيش."
+        }
+      ],
+      "simple": "Un seul nombre ne suffit pas."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحسبو بـ"
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On calcule avec x."
+    }
+  },
+  {
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-fonction-derivee-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    },
+    "id": "mut.factor_sign_swapped",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Gets the sign inside a factor wrong.",
+    "signature": "writes (x − 2)²(x − 1)",
+    "title": "Se tromper de signe dans un facteur",
+    "why": "On vérifie en développant : on doit retrouver l'expression de départ.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حلّ الضرب وقارن."
+        }
+      ],
+      "simple": "Développe le produit et compare."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي نحلّو الضرب، نرجعو لنفس العبارة."
+        }
+      ],
+      "simple": "En développant, on retrouve la même expression."
+    }
+  }
+]

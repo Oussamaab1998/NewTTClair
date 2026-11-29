@@ -1,0 +1,942 @@
+[
+  {
+    "id": "mut.law_ignores_weight",
+    "skillId": "law-sum-one",
+    "category": "math",
+    "description": "Gives every face the same probability on a loaded die (1/6 instead of q).",
+    "signature": "1/6 for q",
+    "title": "Donner la même probabilité à des faces qui ne pèsent pas pareil",
+    "why": "Sur un dé truqué, chaque face a sa propre probabilité. On l'écrit avec q, puis la somme vaut 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعطي لكل وجه نفس "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": ". النص يقول الوجه السادس شنوّة؟"
+        }
+      ],
+      "simple": "Cette ligne donne la même probabilité à chaque face. Que dit l'énoncé de la face 6 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الدّي "
+        },
+        {
+          "fr": "truqué"
+        },
+        {
+          "ar": ": الوجه السادس عندو "
+        },
+        {
+          "fr": "le triple"
+        },
+        {
+          "ar": ". اكتب كل وجه بـ"
+        },
+        {
+          "fr": "q"
+        },
+        {
+          "ar": " وزيدهم."
+        }
+      ],
+      "simple": "Le dé est truqué : la face 6 a le triple. Écris chaque face avec q et additionne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.law_weight_added_once",
+    "skillId": "law-sum-one",
+    "category": "math",
+    "description": "Writes the triple as +3 instead of 3q (5q + 3 = 1).",
+    "signature": "q + q + q + q + q + 3 = 1",
+    "title": "Écrire le triple comme un nombre seul, sans q",
+    "why": "Le triple de q est un multiple de q : on garde la lettre q.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le triple"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "q"
+        },
+        {
+          "ar": " هو ثلاثة ضرب "
+        },
+        {
+          "fr": "q"
+        },
+        {
+          "ar": ". ثبّت المعادلة متاعك."
+        }
+      ],
+      "simple": "Le triple de q, c'est trois fois q. Vérifie ton équation."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في المعادلة، كل وجه لازم يكون بـ"
+        },
+        {
+          "fr": "q"
+        },
+        {
+          "ar": "، حتى السادس."
+        }
+      ],
+      "simple": "Dans l'équation, chaque face s'écrit avec q, même la sixième."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.law_one_face_only",
+    "skillId": "law-sum-one",
+    "category": "math",
+    "description": "Keeps only two faces in the sum (q + 3q = 1).",
+    "signature": "q + 3q = 1",
+    "title": "Oublier des faces dans la somme des probabilités",
+    "why": "La somme se fait sur toutes les issues, sans en oublier.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المجموع لازم فيه الوجوه الستة الكل."
+        }
+      ],
+      "simple": "La somme doit contenir les six faces."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّ الوجوه في المعادلة متاعك: لازم ستة."
+        }
+      ],
+      "simple": "Compte les faces dans ton équation : il en faut six."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.big_as_q",
+    "skillId": "law-sum-one",
+    "category": "math",
+    "description": "Gives the heavy face the same probability q.",
+    "signature": "p(6) = 1/8",
+    "title": "Donner q à la face qui pèse plus",
+    "why": "La face qui pèse plus a sa propre probabilité, plus grande que q.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الوجه السادس موش كيف الأخرين. النص يقول شنوّة عليه؟"
+        }
+      ],
+      "simple": "La face 6 n'est pas comme les autres. Que dit l'énoncé ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " متاع الوجه السادس هي "
+        },
+        {
+          "fr": "le triple"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "q"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La probabilité de la face 6 est le triple de q."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.counts_outcomes_not_weights",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "Counts the faces of the event over 6 on a loaded die.",
+    "signature": "3/6 for p(A)",
+    "title": "Compter les faces au lieu d'additionner leurs probabilités",
+    "why": "Sur un dé truqué, on additionne les probabilités des faces de l'événement.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يعدّ الوجوه. الدّي "
+        },
+        {
+          "fr": "truqué"
+        },
+        {
+          "ar": ": كل وجه عندو "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " متاعو."
+        }
+      ],
+      "simple": "Cette ligne compte les faces. Le dé est truqué : chaque face a sa probabilité."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "زيد "
+        },
+        {
+          "fr": "les probabilités"
+        },
+        {
+          "ar": " متاع الوجوه اللي في "
+        },
+        {
+          "fr": "l'événement"
+        },
+        {
+          "ar": "، من "
+        },
+        {
+          "fr": "le tableau"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Additionne les probabilités des faces de l'événement, lues dans le tableau."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.divides_by_group",
+    "skillId": "equiprobability",
+    "category": "math",
+    "description": "Divides by the sportsmen (22 + 15) instead of all 40 students.",
+    "signature": "22/37 for p(F)",
+    "title": "Diviser par un groupe au lieu du total",
+    "why": "Le dénominateur est toujours le nombre de toutes les issues : ici tous les élèves.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التحت لازم يكون التلامذة الكل. ثبّت التحت متاعك."
+        }
+      ],
+      "simple": "Le dénominateur doit être tous les élèves. Vérifie ton dénominateur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " هي عدد "
+        },
+        {
+          "fr": "l'événement"
+        },
+        {
+          "ar": " على الكل، موش على جماعة."
+        }
+      ],
+      "simple": "La probabilité, c'est le nombre de l'événement sur le total, pas sur un groupe."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.intersection_as_product",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "Multiplies p(A) by p(B) to get p(A ∩ B).",
+    "signature": "p(A) × p(B)",
+    "title": "Multiplier p(A) et p(B) pour avoir l'intersection",
+    "why": "p(A ∩ B) se lit sur les issues qui sont dans A et dans B.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الضرب موش الطريقة هوني. شنوّة الـ "
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " اللي في الزوز؟"
+        }
+      ],
+      "simple": "Le produit n'est pas la méthode ici. Quelles issues sont dans les deux ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ناخذو الـ "
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " اللي في "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " وفي "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " ونزيدو "
+        },
+        {
+          "fr": "les probabilités"
+        },
+        {
+          "ar": " متاعهم."
+        }
+      ],
+      "simple": "On prend les issues de A et de B à la fois, et on additionne leurs probabilités."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.union_forgets_intersection",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "Adds p(A) and p(B) without removing p(A ∩ B).",
+    "signature": "p(A) + p(B)",
+    "title": "Oublier d'enlever l'intersection dans la réunion",
+    "why": "Dans p(A) + p(B), les issues des deux sont comptées deux fois : on enlève p(A ∩ B).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر هذا يحسب "
+        },
+        {
+          "fr": "l'intersection"
+        },
+        {
+          "ar": " مرّتين. شنوّة ننقصو؟"
+        }
+      ],
+      "simple": "Cette ligne compte l'intersection deux fois. Qu'est-ce qu'on enlève ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بعد ما تزيد الزوز، انقص "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "l'intersection"
+        },
+        {
+          "ar": " مرّة."
+        }
+      ],
+      "simple": "Après avoir additionné les deux, enlève une fois la probabilité de l'intersection."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.union_as_intersection",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "Gives p(A ∩ B) for p(A ∪ B).",
+    "signature": "p(A ∩ B) for the union",
+    "title": "Confondre la réunion et l'intersection",
+    "why": "La réunion, c'est A ou B ; l'intersection, c'est A et B.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذي "
+        },
+        {
+          "fr": "l'intersection"
+        },
+        {
+          "ar": ". "
+        },
+        {
+          "fr": "la réunion"
+        },
+        {
+          "ar": " أكبر منها."
+        }
+      ],
+      "simple": "Ça, c'est l'intersection. La réunion est plus grande."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la réunion"
+        },
+        {
+          "ar": " فيها "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": ": استعمل القاعدة."
+        }
+      ],
+      "simple": "La réunion contient A ou B : utilise la règle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.complement_as_other",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "Takes 1 − p(B) for p(Ā).",
+    "signature": "1 − p(B) for p(Ā)",
+    "title": "Prendre le contraire d'un autre événement",
+    "why": "Ā est le contraire de A : p(Ā) = 1 − p(A).",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'événement contraire"
+        },
+        {
+          "ar": " متاع شكون؟ ثبّت."
+        }
+      ],
+      "simple": "Le contraire de quel événement ? Vérifie."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "Ā"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "le contraire"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": "، نطرحو "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Ā est le contraire de A, on retire p(A)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.forgot_one_minus",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "Gives the probability of the event instead of its contrary.",
+    "signature": "p(E) for p(Ē)",
+    "title": "Oublier le « 1 − » de l'événement contraire",
+    "why": "La probabilité du contraire, c'est 1 moins la probabilité de l'événement.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذي "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "l'événement"
+        },
+        {
+          "ar": " روحو، موش "
+        },
+        {
+          "fr": "le contraire"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "C'est la probabilité de l'événement lui-même, pas du contraire."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le contraire"
+        },
+        {
+          "ar": ": نطرحو من واحد."
+        }
+      ],
+      "simple": "Le contraire : on retire de un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.neither_one_event_only",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "Takes the contrary of one event only for « ni … ni ».",
+    "signature": "1 − p(A) for ni A ni B",
+    "title": "Prendre le contraire d'un seul événement pour « ni … ni »",
+    "why": "« Ni A ni B » est le contraire de A ∪ B, pas de A seul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هكّا تنحّي "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " برك. و "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Comme ça, tu enlèves seulement A. Et B ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "«لا هذا لا هذا» هو "
+        },
+        {
+          "fr": "le contraire"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la réunion"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "« Ni l'un ni l'autre » est le contraire de la réunion."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.neither_subtracts_each",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "Computes 1 − p(A) − p(B) for « ni … ni » (removes the intersection twice).",
+    "signature": "1 − p(A) − p(B)",
+    "title": "Retirer p(A) et p(B) de 1 sans corriger l'intersection",
+    "why": "On retire p(A ∪ B), qui compte l'intersection une seule fois.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هكّا "
+        },
+        {
+          "fr": "l'intersection"
+        },
+        {
+          "ar": " تتنحّى مرّتين."
+        }
+      ],
+      "simple": "Comme ça, l'intersection est retirée deux fois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "انقص "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la réunion"
+        },
+        {
+          "ar": " من واحد."
+        }
+      ],
+      "simple": "Retire la probabilité de la réunion de un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.neither_as_not_both",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "Takes the contrary of A ∩ B for « ni … ni ».",
+    "signature": "contrary of A ∩ B",
+    "title": "Confondre « ni l'un ni l'autre » et « pas les deux »",
+    "why": "« Ni A ni B » est le contraire de A ∪ B.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le contraire"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "l'intersection"
+        },
+        {
+          "ar": " فيه برشا "
+        },
+        {
+          "fr": "issues"
+        },
+        {
+          "ar": " من "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le contraire de l'intersection contient beaucoup d'issues de A ou de B."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "«لا هذا لا هذا» هو "
+        },
+        {
+          "fr": "le contraire"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la réunion"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "« Ni l'un ni l'autre » est le contraire de la réunion."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.fair_keeps_weights",
+    "skillId": "probability-by-counting",
+    "category": "math",
+    "description": "Uses the loaded die's probability for the fair die.",
+    "signature": "same value for both dice",
+    "title": "Garder les poids du dé truqué pour un dé équilibré",
+    "why": "Sur un dé équilibré, toutes les faces ont la même probabilité.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا الدّي "
+        },
+        {
+          "fr": "truqué"
+        },
+        {
+          "ar": ". في "
+        },
+        {
+          "fr": "dé équilibré"
+        },
+        {
+          "ar": " الوجوه كيف كيف."
+        }
+      ],
+      "simple": "C'est le dé truqué. Avec un dé équilibré, les faces sont pareilles."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "dé équilibré"
+        },
+        {
+          "ar": ": عدد الوجوه متاع "
+        },
+        {
+          "fr": "l'événement"
+        },
+        {
+          "ar": " على ستة."
+        }
+      ],
+      "simple": "Avec un dé équilibré : le nombre de faces de l'événement sur six."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.compares_fractions_badly",
+    "skillId": "probability-by-counting",
+    "category": "math",
+    "description": "Compares two fractions with different denominators by eye.",
+    "signature": "5/8 < 1/2",
+    "title": "Comparer des fractions sans les mettre au même dénominateur",
+    "why": "Pour comparer deux fractions, on les met au même dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ردّ الزوز بنفس التحت قبل ما تقارن."
+        }
+      ],
+      "simple": "Mets les deux au même dénominateur avant de comparer."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بنفس التحت، نقارنو الفوق."
+        }
+      ],
+      "simple": "Avec le même dénominateur, on compare les numérateurs."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.only_keeps_both",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "Counts everyone of a sport, including those who do both, for « seulement ».",
+    "signature": "22 for football only",
+    "title": "Garder ceux qui font les deux dans « seulement »",
+    "why": "« Seulement le football » : on enlève ceux qui font aussi la natation.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في الجماعة هذي فما اللي يعملو الزوز. نحّيهم."
+        }
+      ],
+      "simple": "Dans ce groupe, il y a ceux qui font les deux. Enlève-les."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "football"
+        },
+        {
+          "ar": " برك: اللي يلعبو "
+        },
+        {
+          "fr": "football"
+        },
+        {
+          "ar": " ناقص اللي يعملو الزوز."
+        }
+      ],
+      "simple": "Seulement le football : les footballeurs moins ceux qui font les deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.only_one_keeps_both",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "Adds the two sports as they are for « un seul » (22 + 15).",
+    "signature": "37/40",
+    "title": "Compter ceux qui font les deux dans « un seul »",
+    "why": "« Un seul » ne contient pas ceux qui font les deux.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هكّا اللي يعملو الزوز تحسبو مرّتين، وهوما ما يعملوش رياضة وحدة."
+        }
+      ],
+      "simple": "Comme ça, ceux qui font les deux comptent deux fois, et ils ne font pas un seul sport."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّ اللي يعملو كل رياضة وحدها، وبعد زيدهم."
+        }
+      ],
+      "simple": "Compte ceux qui font chaque sport seul, puis additionne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.only_one_as_union",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "Gives p(F ∪ N) for « un seul des deux ».",
+    "signature": "29/40",
+    "title": "Confondre « un seul » et la réunion",
+    "why": "La réunion contient aussi ceux qui font les deux : « un seul » les enlève.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذي "
+        },
+        {
+          "fr": "la réunion"
+        },
+        {
+          "ar": ": فيها زادة اللي يعملو الزوز."
+        }
+      ],
+      "simple": "C'est la réunion : elle contient aussi ceux qui font les deux."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "رياضة وحدة: "
+        },
+        {
+          "fr": "la réunion"
+        },
+        {
+          "ar": " ناقص اللي يعملو الزوز."
+        }
+      ],
+      "simple": "Un seul sport : la réunion moins ceux qui font les deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

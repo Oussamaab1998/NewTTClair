@@ -128,6 +128,72 @@ export const CATALOG: readonly CatalogEntry[] = [
     () => require('../content/exercises/4s-m-ln-ex1.json'),
     () => require('../content/exercises/4s-m-ln-ex1.misconceptions.json'),
   ),
+  entry(
+    '3s-se-probabilites-ex1',
+    () => require('../content/exercises/3s-se-probabilites-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-probabilites-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-generalites-ex1',
+    () => require('../content/exercises/3s-se-generalites-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-generalites-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-continuite-ex1',
+    () => require('../content/exercises/3s-se-continuite-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-continuite-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-limites-continuite-ex1',
+    () => require('../content/exercises/3s-se-limites-continuite-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-limites-continuite-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-asymptotes-ex1',
+    () => require('../content/exercises/3s-se-asymptotes-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-asymptotes-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-asymptotes-ex2',
+    () => require('../content/exercises/3s-se-asymptotes-ex2.json'),
+    () =>
+      require('../content/exercises/3s-se-asymptotes-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-nombre-derive-ex1',
+    () => require('../content/exercises/3s-se-nombre-derive-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-nombre-derive-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-nombre-derive-ex2',
+    () => require('../content/exercises/3s-se-nombre-derive-ex2.json'),
+    () =>
+      require('../content/exercises/3s-se-nombre-derive-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-fonction-derivee-ex1',
+    () => require('../content/exercises/3s-se-fonction-derivee-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-fonction-derivee-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-etude-fonctions-ex1',
+    () => require('../content/exercises/3s-se-etude-fonctions-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-etude-fonctions-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-se-fonctions-trigo-ex1',
+    () => require('../content/exercises/3s-se-fonctions-trigo-ex1.json'),
+    () =>
+      require('../content/exercises/3s-se-fonctions-trigo-ex1.misconceptions.json'),
+  ),
   // new-exercise: entries (npm run new-exercise -- <id> --register writes above)
 ];
 

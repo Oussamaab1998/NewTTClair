@@ -1,0 +1,1534 @@
+[
+  {
+    "id": "mut.odd_for_even",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Reaches f(x) where −f(x) is expected (calls an odd function even).",
+    "signature": "writes f(-x) = 2x/(x^2+1)",
+    "title": "Confondre paire et impaire",
+    "why": "Quand la valeur en −x est l'opposé de la valeur en x, la fonction est impaire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السطر الأخير متاعك يساوي "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " نفسها؟ شوف الإشارة متاع الفوق."
+        }
+      ],
+      "simple": "Ta dernière ligne est-elle égale à la fonction elle-même ? Regarde le signe du numérateur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الفوق ولّى عكسو: القيمة ولّات عكسها، موش هي بيدها."
+        }
+      ],
+      "simple": "Le numérateur est devenu son opposé : la valeur est devenue son opposé, pas la même."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "square_plus_one_zero",
+    "skillId": "domain-symmetric",
+    "category": "math",
+    "description": "Thinks x² + 1 can be 0.",
+    "signature": "picks «the denominator is 0 for a number»",
+    "title": "Croire que x² + 1 peut s'annuler",
+    "why": "Un carré est positif ou nul, donc x² + 1 est toujours au moins 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "مربّع ديما "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "nul"
+        },
+        {
+          "ar": ". كي نزيدو واحد؟"
+        }
+      ],
+      "simple": "Un carré est toujours positif ou nul. Et si on ajoute 1 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "مربّع زائد واحد ديما أكبر من الصفر: التحت عمرو ما يولّي صفر."
+        }
+      ],
+      "math": "x^{2} + 1 \\geq 1",
+      "simple": "Un carré plus un est toujours plus grand que 0 : le dénominateur ne s’annule jamais."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "domain_check_forgotten",
+    "skillId": "domain-symmetric",
+    "category": "math",
+    "description": "Skips the symmetric domain before computing f(−x).",
+    "signature": "picks «no need to check the domain»",
+    "title": "Oublier l'ensemble de définition",
+    "why": "La parité commence par l'ensemble : l'opposé de chaque nombre doit y être.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قبل الحساب، عكس كل عدد موجود في المجموعة؟"
+        }
+      ],
+      "simple": "Avant le calcul, l'opposé de chaque nombre est-il dans l'ensemble ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الإثبات يبدا بالمجموعة المتناظرة، ومن بعد الحساب."
+        }
+      ],
+      "simple": "La preuve commence par l'ensemble symétrique, puis le calcul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "odd_symmetry_axis",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Gives an odd function the symmetry about the y-axis.",
+    "signature": "picks «symmetric about the y-axis» for an odd f",
+    "title": "Se tromper de symétrie",
+    "why": "Une fonction impaire a une courbe symétrique par rapport à l'origine O ; l'axe des ordonnées, c'est pour une fonction paire.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "impaire"
+        },
+        {
+          "ar": ": التناظر بالنسبة لنقطة ولا لمحور؟"
+        }
+      ],
+      "simple": "Impaire : symétrie par rapport à un point ou à un axe ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "fonction impaire"
+        },
+        {
+          "ar": " معناها "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " متناظرة بالنسبة للنقطة "
+        },
+        {
+          "fr": "O"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Fonction impaire : la courbe est symétrique par rapport au point O."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "odd_even_swapped",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Calls f even when f(−x) = −f(x).",
+    "signature": "picks «f est paire» after finding −f(x)",
+    "title": "Confondre paire et impaire",
+    "why": "Paire : la valeur ne change pas. Impaire : elle devient son opposé.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "القيمة في عكس "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " هي نفسها ولا عكسها؟"
+        }
+      ],
+      "simple": "La valeur en −x est-elle la même ou son opposé ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "القيمة ولّات عكسها: "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "impaire"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La valeur est devenue son opposé : f est impaire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.square_sign_wrong",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Writes x² − 2x + 1 as (x + 1)².",
+    "signature": "writes (x+1)^2/(x^2+1)",
+    "title": "Se tromper de signe dans le carré",
+    "why": "Un moins au milieu donne le carré d'une différence, pas celui d'une somme.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حلّ المربّع متاعك: الوسط فيه زائد ولا ناقص؟"
+        }
+      ],
+      "math": "(x + 1)^{2}",
+      "simple": "Développe ton carré : le terme du milieu a-t-il un plus ou un moins ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الوسط فيه ناقص: هذا مربّع متاع فرق."
+        }
+      ],
+      "math": "x^{2} - 2x + 1 = (x - 1)^{2}",
+      "simple": "Le milieu a un moins : c'est le carré d'une différence."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "one_not_rewritten",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Subtracts 1 from the numerator only.",
+    "signature": "writes (2x-1)/(x^2+1)",
+    "title": "Soustraire sans même dénominateur",
+    "why": "Un nombre et une fraction ne se soustraient qu'avec le même dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الواحد عندو نفس التحت متاع الكسر؟"
+        }
+      ],
+      "simple": "1 a-t-il le même dénominateur que la fraction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نكتبو الواحد بنفس التحت قبل ما نطرحو."
+        }
+      ],
+      "math": "1 = \\frac{x^{2}+1}{x^{2}+1}",
+      "simple": "On écrit 1 avec le même dénominateur avant de soustraire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.one_not_rewritten",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Subtracts 1 from the numerator only.",
+    "signature": "writes (2x-1)/(x^2+1)",
+    "title": "Soustraire sans même dénominateur",
+    "why": "Un nombre et une fraction ne se soustraient qu'avec le même dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الواحد عندو نفس التحت متاع الكسر؟"
+        }
+      ],
+      "simple": "1 a-t-il le même dénominateur que la fraction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نكتبو الواحد بنفس التحت قبل ما نطرحو."
+        }
+      ],
+      "math": "1 = \\frac{x^{2}+1}{x^{2}+1}",
+      "simple": "On écrit 1 avec le même dénominateur avant de soustraire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "one_value_proof",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Checks a claim «for all x» at one value only.",
+    "signature": "picks «test with one number, it is enough»",
+    "title": "Vérifier en un seul point",
+    "why": "Un exemple ne prouve pas une égalité pour tout x : il faut un calcul général.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدد واحد يكفي باش نقولو صحيحة لكل "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Un seul nombre suffit-il pour dire « pour tout x » ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "يلزم حساب بـ"
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "، موش بعدد واحد."
+        }
+      ],
+      "simple": "Il faut un calcul avec x, pas avec un seul nombre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "claim_domain_shrunk",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Restricts a result true on ℝ to part of it.",
+    "signature": "picks «true only for x positive»",
+    "title": "Réduire l'ensemble sans raison",
+    "why": "Le calcul n'utilise aucune condition sur x : le résultat est vrai pour tout réel.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحساب متاعك استعمل شرط على "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Ton calcul a-t-il utilisé une condition sur x ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "حتى شرط: صحيحة للأعداد الحقيقية الكل."
+        }
+      ],
+      "simple": "Aucune condition : vrai pour tous les réels."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "conclusion_too_far",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Concludes a sign the question did not ask, and a wrong one.",
+    "signature": "picks «so f is positive»",
+    "title": "Conclure plus que la question",
+    "why": "La question demande l'égalité ; le signe trouvé ensuite est celui de 1 − f(x), pas de f.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السؤال يطلب شنوّة بالضبط؟"
+        }
+      ],
+      "simple": "Que demande exactement la question ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المساواة برك. والعلامة اللي تجي بعد متاع الفرق، موش متاع "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Seulement l'égalité. Et le signe qui vient après est celui de la différence, pas de f."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "fraction_less_than_numerator",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Thinks a fraction is always smaller than its numerator.",
+    "signature": "picks «f(x) ≤ 2x»",
+    "title": "Croire qu'une fraction est plus petite que son numérateur",
+    "why": "Pour un numérateur négatif, diviser par un nombre plus grand que 1 donne une fraction plus grande.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب بعدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": ": الكسر أصغر من الفوق؟"
+        }
+      ],
+      "simple": "Essaie avec un nombre négatif : la fraction est-elle plus petite que le numérateur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي الفوق "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "، الكسر أكبر منو. نستعملو الفرق اللي لقيناه."
+        }
+      ],
+      "simple": "Quand le numérateur est négatif, la fraction est plus grande que lui. On utilise la différence trouvée."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "strict_bound_claimed",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Claims a strict bound where the bound is reached.",
+    "signature": "picks «f(x) < 1 for every x»",
+    "title": "Mettre une inégalité stricte",
+    "why": "La borne est atteinte en un point : l'inégalité est large.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فما نقطة وين "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " تساوي الحدّ؟"
+        }
+      ],
+      "simple": "Y a-t-il un point où f est égale à la borne ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الحدّ يتوصلّو في نقطة: نكتبو أصغر ولا يساوي."
+        }
+      ],
+      "simple": "La borne est atteinte en un point : on écrit plus petit ou égal."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "bound_direction_swapped",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Swaps majorée and minorée.",
+    "signature": "picks «f est minorée par 1» from 1 − f(x) ≥ 0",
+    "title": "Inverser majorée et minorée",
+    "why": "Quand la borne moins f est positive, f est plus petite que la borne : elle est majorée.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الواحد ناقص "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " يعطي عدد "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": ": شكون الأكبر؟"
+        }
+      ],
+      "simple": "1 moins f est positif : qui est le plus grand ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الواحد هو الأكبر: "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " تكون "
+        },
+        {
+          "fr": "majorée"
+        },
+        {
+          "ar": " بالواحد."
+        }
+      ],
+      "simple": "C'est 1 le plus grand : f est majorée par 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "bound_is_extremum",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Takes a bound for a maximum or minimum without checking it is reached.",
+    "signature": "picks «majorée is enough for a maximum»",
+    "title": "Confondre majorant et maximum",
+    "why": "Un maximum est un majorant atteint : il faut un nombre où la fonction vaut cette borne.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " توصل للحدّ هذا في عدد؟"
+        }
+      ],
+      "simple": "La fonction atteint-elle cette borne en un nombre ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "maximum"
+        },
+        {
+          "ar": " حدّ تتوصلّو "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": ": نلقاو العدد اللي توصل فيه."
+        }
+      ],
+      "simple": "Le maximum est une borne atteinte : on trouve le nombre où elle est atteinte."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "bound_negated_wrong",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Replaces the bound by its opposite without reason.",
+    "signature": "picks «f(x) ≤ −1»",
+    "title": "Changer la borne sans raison",
+    "why": "L'opposé d'une borne n'est pas une borne de la même fonction : on applique la borne connue en −x.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " أصغر من عكس الواحد ديما؟ جرّب في الواحد."
+        }
+      ],
+      "simple": "f est-elle toujours plus petite que −1 ? Essaie en 1."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نطبّقو الحدّ اللي نعرفوه في عكس "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "، ومن بعد نستعملو "
+        },
+        {
+          "fr": "la parité"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On applique la borne connue en −x, puis on utilise la parité."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "order_kept_when_negating",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Keeps the sense of an inequality when multiplying by −1.",
+    "signature": "picks «−f(−x) ≤ −1»",
+    "title": "Garder le sens en multipliant par −1",
+    "why": "Multiplier par un nombre négatif change le sens de l'inégalité.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نضربو في عدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "، الترتيب يبقى ولا يتقلب؟"
+        }
+      ],
+      "simple": "Quand on multiplie par un nombre négatif, le sens reste-t-il ou change-t-il ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الترتيب يتقلب: أصغر يولّي أكبر."
+        }
+      ],
+      "math": "u \\leq 1 \\Rightarrow -u \\geq -1",
+      "simple": "Le sens change : plus petit devient plus grand."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "min_at_zero",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Takes f(0) = 0 for the minimum.",
+    "signature": "picks «the minimum is 0»",
+    "title": "Croire que le minimum est en zéro",
+    "why": "Une fonction impaire prend des valeurs négatives : son minimum est plus petit que sa valeur en zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " تاخذ قيم أصغر من الصفر؟ جرّب في عكس الواحد."
+        }
+      ],
+      "simple": "f prend-elle des valeurs plus petites que 0 ? Essaie en −1."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " تاخذ قيم "
+        },
+        {
+          "fr": "négatives"
+        },
+        {
+          "ar": ": الـ"
+        },
+        {
+          "fr": "minimum"
+        },
+        {
+          "ar": " موش في الصفر."
+        }
+      ],
+      "simple": "f prend des valeurs négatives : le minimum n'est pas en 0."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "fraction_subtract_parts",
+    "skillId": "fractions-operations",
+    "category": "math",
+    "description": "Subtracts numerators and denominators separately.",
+    "signature": "picks (2a − 2b)/(a² − b²)",
+    "title": "Soustraire les fractions terme à terme",
+    "why": "On ne soustrait pas les dénominateurs : on réduit d'abord au même dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب بكسور صغيرة: النصف ناقص الثلث يعطي الصفر على واحد؟"
+        }
+      ],
+      "simple": "Essaie avec de petites fractions : un demi moins un tiers donne-t-il zéro sur un ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نفس التحت قبل: نضربو كل فوق في التحت متاع الآخر."
+        }
+      ],
+      "simple": "D'abord le même dénominateur : on multiplie chaque numérateur par le dénominateur de l'autre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "denominator_kept_wrong",
+    "skillId": "fractions-operations",
+    "category": "math",
+    "description": "Keeps one denominator when the two differ.",
+    "signature": "picks (2a − 2b)/(a² + 1)",
+    "title": "Garder un seul dénominateur",
+    "why": "Deux dénominateurs différents : on prend leur produit, et chaque numérateur est multiplié par l'autre dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التحتين كيف كيف؟"
+        }
+      ],
+      "simple": "Les deux dénominateurs sont-ils égaux ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "التحتين مختلفين: التحت المشترك هو الجداء متاعهم."
+        }
+      ],
+      "simple": "Les deux dénominateurs sont différents : le dénominateur commun est leur produit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "factor_sign_wrong",
+    "skillId": "distributivity",
+    "category": "math",
+    "description": "Gets the sign of the second factor wrong.",
+    "signature": "picks 2(a − b)(1 + ab)",
+    "title": "Se tromper de signe en factorisant",
+    "why": "On vérifie une factorisation en la développant : elle doit redonner le numérateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حلّ الجداء: تلقى نفس الفوق؟"
+        }
+      ],
+      "simple": "Développe le produit : retrouves-tu le même numérateur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " اللي فيه الجداء يجي بالناقص."
+        }
+      ],
+      "simple": "Le terme avec le produit vient avec un moins."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "factor_order_swapped",
+    "skillId": "distributivity",
+    "category": "math",
+    "description": "Writes (b − a) where (a − b) comes out.",
+    "signature": "picks 2(b − a)(1 − ab)",
+    "title": "Inverser la différence",
+    "why": "b − a est l'opposé de a − b : inverser la différence change le signe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الفرق مقلوب يعطي نفس العدد ولا عكسو؟"
+        }
+      ],
+      "simple": "La différence inversée donne-t-elle le même nombre ou son opposé ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الفرق المقلوب هو العكس."
+        }
+      ],
+      "math": "b - a = -(a - b)",
+      "simple": "La différence inversée est l'opposé."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "product_bound_wrong",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Gets the position of ab against 1 wrong on an interval.",
+    "signature": "picks «1 − ab < 0» on [0, 1] or «1 − ab > 0» on [1, +∞[",
+    "title": "Se tromper sur le produit ab",
+    "why": "Deux nombres plus petits que un ont un produit plus petit que un ; deux nombres plus grands que un, un produit plus grand.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب بزوز أعداد من المجال: الجداء أصغر من الواحد ولا أكبر؟"
+        }
+      ],
+      "simple": "Essaie avec deux nombres de l'intervalle : le produit est-il plus petit ou plus grand que 1 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "أصغر من الواحد في أصغر من الواحد يعطي أصغر من الواحد."
+        }
+      ],
+      "simple": "Plus petit que 1 fois plus petit que 1 donne plus petit que 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sign_from_denominator",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Reads the sign of a fraction from its positive denominator.",
+    "signature": "picks «the denominator decides the sign»",
+    "title": "Lire le signe sur le dénominateur",
+    "why": "Quand le dénominateur est positif, le signe de la fraction est celui du numérateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التحت "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": " ديما: شكون يقرّر العلامة؟"
+        }
+      ],
+      "simple": "Le dénominateur est toujours positif : qui décide du signe ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العلامة هي علامة الفوق."
+        }
+      ],
+      "simple": "Le signe est celui du numérateur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sign_copied_across",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Keeps the sign of one interval on the next one.",
+    "signature": "picks «the same sign as on [0, 1]»",
+    "title": "Garder le même signe partout",
+    "why": "Un facteur peut changer de signe d'un intervalle à l'autre : on relit chaque facteur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "facteur"
+        },
+        {
+          "ar": " الثاني عندو نفس العلامة على الزوز مجالات؟"
+        }
+      ],
+      "simple": "Le second facteur a-t-il le même signe sur les deux intervalles ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الـ"
+        },
+        {
+          "fr": "facteur"
+        },
+        {
+          "ar": " الثاني يبدّل علامتو كي نفوتو الواحد."
+        }
+      ],
+      "simple": "Le second facteur change de signe quand on dépasse 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sign_arrow_reversed",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Swaps croissante and décroissante.",
+    "signature": "picks the reversed sens de variation",
+    "title": "Inverser croissante et décroissante",
+    "why": "Si a < b donne f(a) < f(b), la fonction est croissante.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "القيمة الأولى أصغر: "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " تطلع ولا تهبط؟"
+        }
+      ],
+      "simple": "La première valeur est plus petite : la fonction monte-t-elle ou descend-elle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الأصغر يعطي الأصغر: "
+        },
+        {
+          "fr": "croissante"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le plus petit donne le plus petit : croissante."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "odd_reverses_variation",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Thinks an odd function has the opposite sens on the symmetric interval.",
+    "signature": "picks «impaire inverse le sens»",
+    "title": "Inverser le sens avec la parité",
+    "why": "Une fonction impaire garde le même sens de variation sur un intervalle et sur son symétrique ; c'est une fonction paire qui l'inverse.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التناظر بالنسبة لنقطة: السهم اللي يطلع يولّي يهبط؟"
+        }
+      ],
+      "simple": "Symétrie par rapport à un point : la flèche qui monte se met-elle à descendre ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "impaire"
+        },
+        {
+          "ar": ": نفس الاتجاه على المتناظر."
+        }
+      ],
+      "simple": "Impaire : le même sens sur le symétrique."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "parity_not_used",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Does not use the parity to get the negative side.",
+    "signature": "picks «nothing can be said without a new calculation»",
+    "title": "Oublier la parité",
+    "why": "La parité donne la courbe à gauche à partir de la courbe à droite.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة تعطينا "
+        },
+        {
+          "fr": "la parité"
+        },
+        {
+          "ar": " على اليسار؟"
+        }
+      ],
+      "simple": "Que nous donne la parité à gauche ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la parité"
+        },
+        {
+          "ar": " تعطينا اليسار من اليمين، بلا حساب."
+        }
+      ],
+      "simple": "La parité donne la gauche à partir de la droite, sans calcul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "odd_value_same",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "Gives an odd function the same value at −a as at a.",
+    "signature": "picks f(−1) = f(1)",
+    "title": "Garder la même valeur avec impaire",
+    "why": "Impaire : la valeur en −a est l'opposé de la valeur en a.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "impaire"
+        },
+        {
+          "ar": ": القيمة في عكس عدد هي نفسها ولا عكسها؟"
+        }
+      ],
+      "simple": "Impaire : la valeur en l'opposé d'un nombre est-elle la même ou l'opposée ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "impaire"
+        },
+        {
+          "ar": ": القيمة في عكس عدد هي عكس القيمة."
+        }
+      ],
+      "simple": "Impaire : la valeur en l'opposé d'un nombre est l'opposé de la valeur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "value_at_zero_wrong",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Gets the value at zero wrong.",
+    "signature": "picks f(0) = 1",
+    "title": "Se tromper sur la valeur en zéro",
+    "why": "En zéro, le numérateur vaut zéro, donc la fraction aussi.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عوّض "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " بالصفر: شنوّة يولّي الفوق؟"
+        }
+      ],
+      "simple": "Remplace x par 0 : que devient le numérateur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الفوق يولّي صفر: القيمة صفر."
+        }
+      ],
+      "simple": "Le numérateur devient 0 : la valeur est 0."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.plus_one_forgotten",
+    "skillId": "fractions-operations",
+    "category": "math",
+    "description": "Forgets the + 1 in the denominator.",
+    "signature": "writes f(1) = 2/1",
+    "title": "Oublier le plus un",
+    "why": "Le dénominateur est x² + 1 : en un, il vaut un plus un.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التحت: واحد مربّع، وزيد عليه شنوّة؟"
+        }
+      ],
+      "simple": "Le dénominateur : un au carré, plus quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "التحت هو مربّع زائد واحد."
+        }
+      ],
+      "math": "1^{2} + 1",
+      "simple": "Le dénominateur est un carré plus un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sqrt_zero_excluded",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Excludes zero from the domain of a square root.",
+    "signature": "picks «strictly positive» or ]0, +∞[",
+    "title": "Enlever zéro sous la racine",
+    "why": "La racine carrée de zéro existe et vaut zéro : la condition est « positif ou nul ».",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " متاع الصفر موجودة؟"
+        }
+      ],
+      "simple": "La racine carrée de zéro existe-t-elle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " متاع الصفر هي الصفر: الشرط أكبر ولا يساوي."
+        }
+      ],
+      "simple": "La racine carrée de zéro est zéro : la condition est plus grand ou égal."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sqrt_condition_forgotten",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Forgets the condition of the square root.",
+    "signature": "picks «the denominator is not zero» or ℝ",
+    "title": "Oublier la condition de la racine",
+    "why": "Sous une racine carrée, le nombre doit être positif ou nul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": " عندو "
+        },
+        {
+          "fr": "racine carrée"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Un nombre négatif a-t-il une racine carrée ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اللي تحت "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " لازم يكون "
+        },
+        {
+          "fr": "positif ou nul"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Ce qui est sous la racine carrée doit être positif ou nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sqrt_of_negative",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Lets negative values under the square root.",
+    "signature": "picks «−1 ≤ f(x) ≤ 1, the root accepts them all»",
+    "title": "Mettre un négatif sous la racine",
+    "why": "Sur l'ensemble de définition, ce qui est sous la racine est positif ou nul.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " تقبل عدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La racine carrée accepte-t-elle un nombre négatif ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في المجموعة متاع "
+        },
+        {
+          "fr": "h"
+        },
+        {
+          "ar": "، القيم متاع "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " يكونو "
+        },
+        {
+          "fr": "positives ou nulles"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Sur Dₕ, f est positive ou nulle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "bounded_needs_both",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Takes one bound for «bornée».",
+    "signature": "picks «majorée means bornée»",
+    "title": "Croire qu'une seule borne suffit",
+    "why": "Bornée veut dire minorée et majorée à la fois.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "bornée"
+        },
+        {
+          "ar": " تحب قدّاش من حدّ؟"
+        }
+      ],
+      "simple": "Bornée demande combien de bornes ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "زوز حدود: من التحت ومن الفوق."
+        }
+      ],
+      "simple": "Deux bornes : en bas et en haut."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sign_on_interval_wrong",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Gets the sign of f wrong on [0, 1].",
+    "signature": "picks «f is negative on [0, 1]»",
+    "title": "Se tromper de signe sur l'intervalle",
+    "why": "Pour x positif, le numérateur et le dénominateur sont positifs : la fraction est positive.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يكون "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "، شنوّة علامة الفوق؟"
+        }
+      ],
+      "simple": "Quand x est positif, quel est le signe du numérateur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الفوق والتحت "
+        },
+        {
+          "fr": "positifs"
+        },
+        {
+          "ar": ": الكسر "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le numérateur et le dénominateur sont positifs : la fraction est positive."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sqrt_reverses_order",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Thinks the square root reverses the order.",
+    "signature": "picks «the square root inverts the order»",
+    "title": "Croire que la racine inverse l'ordre",
+    "why": "La racine carrée est strictement croissante sur les nombres positifs : elle garde l'ordre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب بزوز مربّعات: الأصغر عندو "
+        },
+        {
+          "fr": "racine carrée"
+        },
+        {
+          "ar": " أصغر ولا أكبر؟"
+        }
+      ],
+      "simple": "Essaie avec deux carrés : le plus petit a-t-il une racine plus petite ou plus grande ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " تحافظ على الترتيب."
+        }
+      ],
+      "math": "0 \\leq u < v \\Rightarrow \\sqrt{u} < \\sqrt{v}",
+      "simple": "La racine carrée garde l'ordre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "derivative_only_way",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Thinks a sens de variation needs a derivative.",
+    "signature": "picks «not without the derivative»",
+    "title": "Croire que la dérivée est obligatoire",
+    "why": "On peut trouver le sens par l'ordre des valeurs, sans dérivée.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الترتيب متاع القيم يكفي باش نعرفو الاتجاه؟"
+        }
+      ],
+      "simple": "L'ordre des valeurs suffit-il pour connaître le sens ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي الأصغر يعطي الأصغر، "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " تكون "
+        },
+        {
+          "fr": "croissante"
+        },
+        {
+          "ar": "، بلا "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Quand le plus petit donne le plus petit, la fonction est croissante, sans la dérivée."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-se-generalites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]
