@@ -5,11 +5,7 @@
  */
 import { z } from 'zod';
 
-import {
-  SECTION_IDS,
-  YEARS,
-  trackFor,
-} from '../../../content/curriculum';
+import { SECTION_IDS, YEARS, trackFor } from '../../../content/curriculum';
 import type { KeyValueStore } from '../../../storage/kv';
 import type { StudentClass } from './chapters';
 
@@ -36,6 +32,21 @@ export function loadStudentClass(kv: KeyValueStore): StudentClass | null {
   }
 }
 
+const classListeners = new Set<() => void>();
+
+/**
+ * Called after each saved class change (the bottom tabs show «Bac» only for
+ * a bac class, and the class can change from the home, the onboarding or an
+ * account). Returns the unsubscribe.
+ */
+export function onStudentClassChange(listener: () => void): () => void {
+  classListeners.add(listener);
+  return () => {
+    classListeners.delete(listener);
+  };
+}
+
 export function saveStudentClass(kv: KeyValueStore, cls: StudentClass): void {
   kv.set(STUDENT_CLASS_KEY, JSON.stringify(cls));
+  classListeners.forEach(listener => listener());
 }

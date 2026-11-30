@@ -1,6 +1,7 @@
 /**
  * The bottom tabs (owner, 2026-11-19, option A): «Accueil», «Bac» (C4,
- * D117: between Accueil and Formules), «Formules», «Mes erreurs». The bar shows only on each tab's first screen (the home
+ * D117: between Accueil and Formules; only for a bac class, owner
+ * 2026-11-30, D124), «Formules», «Mes erreurs». The bar shows only on each tab's first screen (the home
  * itself, the formula feed, the error list) and never during onboarding, a
  * lesson, a drill or the Vérif rapide, so a task keeps the whole screen.
  * Order: «Accueil» first, at the left: the French frame reads left to right
@@ -11,7 +12,7 @@
  * is where he left it. «Formules» and «Mes erreurs» mount when chosen, so
  * they read their record fresh each time.
  */
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -27,7 +28,10 @@ import { appStore } from '../../../storage/appStore';
 import { BacFlow } from '../bac/BacFlow';
 import type { KeyValueStore } from '../../../storage/kv';
 import { theme } from '../../../theme';
-import { loadStudentClass } from '../chapters/studentClass';
+import {
+  loadStudentClass,
+  onStudentClassChange,
+} from '../chapters/studentClass';
 import { FormulasFlow } from '../formulas/FormulasFlow';
 import { liveTeacher, type TeacherAi } from '../hybrid/teacher';
 import { LessonScreen } from '../LessonScreen';
@@ -49,6 +53,11 @@ const DEFAULT_CLASS: { year: Year; section: SectionId | null } = {
   year: '4s',
   section: 'mathematiques',
 };
+
+/** «Bac» is for the bac year only (owner, 2026-11-30, D124): not 1ère, 2ème or 3ème. */
+export const BAC_YEAR: Year = '4s';
+export const tabsFor = (year: Year): readonly MainTab[] =>
+  year === BAC_YEAR ? MAIN_TABS : MAIN_TABS.filter(t => t !== 'bac');
 
 export function MainTabs({
   store,
@@ -79,7 +88,22 @@ export function MainTabs({
         }),
       }),
   );
-  const [tab, setTab] = useState<MainTab>(initialTab);
+  // His class, read again each time it is saved (home, onboarding, account).
+  const [studentClass, setStudentClass] = useState(
+    () => loadStudentClass(kv) ?? DEFAULT_CLASS,
+  );
+  useEffect(
+    () =>
+      onStudentClassChange(() =>
+        setStudentClass(loadStudentClass(kv) ?? DEFAULT_CLASS),
+      ),
+    [kv],
+  );
+  const tabs = tabsFor(studentClass.year);
+  const hasBac = tabs.includes('bac');
+  const [chosen, setTab] = useState<MainTab>(initialTab);
+  // A class that is not a bac class has no «Bac»: «Accueil» instead.
+  const tab: MainTab = chosen === 'bac' && !hasBac ? 'home' : chosen;
   // «Accueil» reports itself (the onboarding comes first); the others start on their list.
   const [atRoot, setAtRoot] = useState<Record<MainTab, boolean>>({
     home: false,
@@ -110,17 +134,20 @@ export function MainTabs({
   const onFormulas = useMemo(() => report('formulas'), [report]);
   const onBac = useMemo(() => report('bac'), [report]);
   const toHome = useCallback(() => setTab('home'), []);
-  const goTab = useCallback((t: MainTab) => {
-    setTab(t);
-    if (t !== 'home') {
-      setAtRoot(r => ({ ...r, [t]: true }));
-    }
-  }, []);
+  const goTab = useCallback(
+    (t: MainTab) => {
+      if (t === 'bac' && !hasBac) {
+        return;
+      }
+      setTab(t);
+      if (t !== 'home') {
+        setAtRoot(r => ({ ...r, [t]: true }));
+      }
+    },
+    [hasBac],
+  );
 
-  const cls =
-    tab === 'formulas' || tab === 'bac'
-      ? loadStudentClass(kv) ?? DEFAULT_CLASS
-      : null;
+  const cls = tab === 'formulas' || tab === 'bac' ? studentClass : null;
 
   return (
     <TabsNav.Provider value={goTab}>
@@ -163,13 +190,21 @@ export function MainTabs({
             <MistakesFlow store={kv} onClose={toHome} />
           </View>
         )}
-        {atRoot[tab] && <TabBar tab={tab} onTab={goTab} />}
+        {atRoot[tab] && <TabBar tabs={tabs} tab={tab} onTab={goTab} />}
       </View>
     </TabsNav.Provider>
   );
 }
 
-function TabBar({ tab, onTab }: { tab: MainTab; onTab: (t: MainTab) => void }) {
+function TabBar({
+  tabs,
+  tab,
+  onTab,
+}: {
+  tabs: readonly MainTab[];
+  tab: MainTab;
+  onTab: (t: MainTab) => void;
+}) {
   const { t } = useTranslation('nav');
   return (
     <View style={styles.barWrap}>
@@ -178,7 +213,7 @@ function TabBar({ tab, onTab }: { tab: MainTab; onTab: (t: MainTab) => void }) {
         accessibilityRole="tablist"
         accessibilityLabel={t('tabs.a11y')}
       >
-        {MAIN_TABS.map(name => {
+        {tabs.map(name => {
           const on = name === tab;
           const color = on ? theme.color.ink : theme.color.onInk.muted;
           return (
