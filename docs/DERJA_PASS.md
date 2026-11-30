@@ -18,6 +18,7 @@ For every item of the chunk, one object:
   - `{"ar": "…"}` holds Arabic only;
   - `{"fr": "…"}` holds one French class word or phrase;
   - two `fr` runs never touch: an Arabic run with letters goes between them.
+  - «و» alone before a French run keeps a space after it: `{"ar": "، و "}`, not `"، و"` (glued, it reads like a «g»: «on factoriseg»; D123).
 - `simple`: the same sentence in simple French.
 - `math`: leave it out to keep the item's formula as it is. Add it only when the item has none, to show a symbol you took out of the words (`x \to 0^{+}`, `\ln x`). Never put a value or a result in it that the item does not already state.
 
@@ -148,7 +149,7 @@ All of it stays `reviewed: false` until a Tunisian maths teacher reads it.
 | «اختار الجملة اللي تقول القطع وين يمشيو.» | «اختار الجملة اللي تقول كل » + `terme` + « وين يمشي.» | «Choisis la phrase qui dit où va chaque terme.» |
 | `le logarithme` + « يهبط بلا حدّ، والباقي يقرب لعدد: هذا موش » + `forme indéterminée` + «.» (math: ln x → −∞, −x + 1 → 1) | «الـ » + `terme` + « الأول يمشي لـ » + `moins l'infini` + «، والثاني يقرب لعدد: هذي موش » + `forme indéterminée` + «.» | «Le premier terme va vers moins l'infini, le second vers un nombre : ce n'est pas une forme indéterminée.» |
 | «كي » + `la variable` + « تكبر برشا، قطعة تكبر وقطعة تهبط: نبدّلو الكتيبة قبل ما نقراو » + `la limite` + «.» | «في » + `plus l'infini` + «، » + `terme` + « يكبر والآخر يهبط: هذي » + `forme indéterminée` + «. نكتبوها بطريقة أخرى قبل ما نقراو » + `la limite` + «.» | «En plus l'infini, un terme grandit et l'autre descend : c'est une forme indéterminée. On l'écrit autrement avant de lire la limite.» |
-| «اكتب » + `la limite` + « وبدّل الكتيبة: خرّج » + `la variable` + « عامل مشترك.» | «اكتب » + `la limite` + « و» + `on factorise par x` + «.» | «Écris la limite et factorise par x.» |
+| «اكتب » + `la limite` + « وبدّل الكتيبة: خرّج » + `la variable` + « عامل مشترك.» | «اكتب » + `la limite` + « و » + `on factorise par x` + «.» | «Écris la limite et factorise par x.» |
 | «زوز قطع يتعاركو: ما نعرفوش شكون يربح.» | «زوز » + `termes` + « يمشيو في اتجاه عكس بعضهم: هذي » + `forme indéterminée` + «.» | «Deux termes vont dans des sens opposés : c'est une forme indéterminée.» |
 
 ## What the checks after `apply` caught on ln (2026-11-27)

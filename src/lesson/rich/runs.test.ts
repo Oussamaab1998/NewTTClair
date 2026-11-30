@@ -149,6 +149,34 @@ describe('findRunIssues', () => {
       ]),
     ).toEqual([]);
   });
+
+  it('flags «و» alone touching a French run (it reads like a «g», D123)', () => {
+    expect(
+      findRunIssues([
+        { ar: 'اكتب ' },
+        { fr: 'la limite' },
+        { ar: '\u060C و' },
+        { fr: 'on factorise' },
+      ]),
+    ).toEqual([{ index: 2, problem: 'waw_glued_to_fr' }]);
+    expect(findRunIssues([{ fr: 'A' }, { ar: ' و' }, { fr: 'F' }])).toEqual([
+      { index: 1, problem: 'waw_glued_to_fr' },
+    ]);
+    expect(findRunIssues([{ ar: 'و' }, { fr: 'F' }])).toEqual([
+      { index: 0, problem: 'waw_glued_to_fr' },
+    ]);
+    // With its space, or as the last letter of a word, or before Arabic: fine.
+    expect(
+      findRunIssues([
+        { fr: 'A' },
+        { ar: ' و ' },
+        { fr: 'F' },
+        { ar: ' نحسبو' },
+        { fr: 'la limite' },
+        { ar: ' و' },
+      ]),
+    ).toEqual([]);
+  });
 });
 
 describe('ArRunsSchema', () => {

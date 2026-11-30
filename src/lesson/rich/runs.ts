@@ -136,8 +136,15 @@ export interface RunIssue {
     | 'bidi_control_in_text'
     /** Two French runs with only a space between: in a right-to-left line
      * they swap («paire la fonction»); one run keeps them in order. */
-    | 'fr_runs_apart';
+    | 'fr_runs_apart'
+    /** «و» alone at the end of an Arabic run, touching the next French run:
+     * drawn against the Latin letters it reads like a «g» («on factoriseg»,
+     * «Fg A»). A space after it keeps it a word (D123). */
+    | 'waw_glued_to_fr';
 }
+
+/** «و» alone (start of the run, or after a space or punctuation) at the run's end. */
+const LONE_WAW_AT_END = /(?:^|[\s\u060C\u061B\u061F:.,;!?(«»"'-])\u0648$/;
 
 const LATIN = /[A-Za-z]/;
 const DIGIT = /[0-9\u0660-\u0669\u06F0-\u06F9]/;
@@ -197,6 +204,15 @@ export function findRunIssues(runs: ArRuns): RunIssue[] {
           'fr' in before))
     ) {
       issues.push({ index, problem: 'fr_runs_apart' });
+    }
+    const next = runs[index + 1];
+    if (
+      'ar' in run &&
+      next !== undefined &&
+      'fr' in next &&
+      LONE_WAW_AT_END.test(run.ar)
+    ) {
+      issues.push({ index, problem: 'waw_glued_to_fr' });
     }
   });
   return issues;
