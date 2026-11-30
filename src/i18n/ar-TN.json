@@ -50,7 +50,11 @@
     },
     "subject": {
       "analysis": "Analyse",
-      "probability": "Probabilités"
+      "probability": "Probabilités",
+      "arithmetic": "Arithmétique",
+      "complex": "Complexes",
+      "geometry": "Géométrie",
+      "space": "Espace"
     },
     "done": "faite",
     "current": "suivante",
@@ -242,9 +246,9 @@
   },
   "proba": {
     "ball": {
-      "red": "كورة حمراء {{n}}",
+      "red": "كورة حمرة {{n}}",
       "black": "كورة كحلة {{n}}",
-      "white": "كورة بيضاء {{n}}"
+      "white": "كورة بيضة {{n}}"
     },
     "urn": {
       "pick": "اختار الكور اللي تجبدهم.",
@@ -688,7 +692,8 @@
       }
     },
     "intoExponent": "↑ Mettre dans l'exposant",
-    "unfold": "Clavier ▴",
+    "unfold": "J'écris ma ligne",
+    "unfoldHint": "Rouvre ta ligne et le clavier, comme tu les as laissés",
     "variants": "Puissances de e",
     "variantsHint": "Appui long : les puissances de e de l'exercice",
     "variantsLim": "x tend vers…",
@@ -964,8 +969,8 @@
       "clean": "La recette propre",
       "steps": "Les étapes",
       "checks": "À vérifier",
-      "wrong": "هالجملة ما عندهاش بلاصة في الوصفة:",
-      "wrongNext": "نحّيها من الوصفة، ومن بعد اضغط مرّة أخرى على الزر."
+      "wrong": "هالجملة ما عندهاش بلاصة في الطريقة:",
+      "wrongNext": "نحّيها من الطريقة، ومن بعد اضغط مرّة أخرى على الزر."
     },
     "similar": {
       "done": "J'ai fini"
@@ -1009,7 +1014,7 @@
       "first_minus_total": "طرح العددين المكتوبين",
       "complement_of_total": "عكس الحدث موش المطلوب",
       "complement_of_path": "طرح الطريق من الواحد",
-      "lower_branch_like_upper": "فرع الفوق في طريق التحت",
+      "lower_branch_like_upper": "فرع البسط في طريق المقام",
       "complement_forgotten": "نسيان الطرح من الواحد",
       "inverts_instead_of_complement": "قلب الكسر بلاصة الطرح",
       "complement_of_other_branch": "طرح فرع من عقدة أخرى",
@@ -1183,7 +1188,8 @@
       "anyOrder": "ابدا بالجزء اللي تحب.",
       "sentenceLeftOne": "باقي جملة وحدة، وتكمل الورقة.",
       "sentenceLeftMore": "باقي جمل، وتكمل الورقة.",
-      "doneAll": "كتبت الورقة الكل وحدك، كيما في الامتحان."
+      "doneAll": "كتبت الورقة الكل وحدك، كيما في الامتحان.",
+      "chipProof": "une preuve"
     },
     "back": "Retour",
     "goal": {
@@ -1467,6 +1473,18 @@
       "complex": {
         "name": "Complexes",
         "sub": "Nombres complexes"
+      },
+      "arithmetic": {
+        "name": "Arithmétique",
+        "sub": "Divisibilité, congruences"
+      },
+      "geometry": {
+        "name": "Géométrie",
+        "sub": "Plan, transformations"
+      },
+      "space": {
+        "name": "Espace",
+        "sub": "Droites, plans, sphères"
       }
     }
   },
@@ -1792,6 +1810,65 @@
     "refQuestion": "question {{q}}",
     "refStatement": "l’énoncé",
     "refHypothesis": "HR",
-    "refCalc": "calcul"
+    "refCalc": "calcul",
+    "checkProof": "Vérifier ma preuve",
+    "emptySlot": "Cette étape est encore vide."
+  },
+  "bac": {
+    "backA11y": "Retour à tous les sujets",
+    "session": {
+      "principale": "Session principale",
+      "controle": "Session de contrôle"
+    },
+    "sessionShort": {
+      "principale": "Principale",
+      "controle": "Contrôle"
+    },
+    "exam": "Examen du baccalauréat",
+    "sectionLine": "Section : {{section}}",
+    "subjectLine": "Épreuve : Mathématiques",
+    "durationLine": "Durée : {{hours}} h · Coefficient : {{coefficient}}",
+    "annexe": "Avec une annexe à rendre avec la copie",
+    "seeWording": "Voir le sujet",
+    "state": {
+      "start": "Commencer",
+      "resume": "Continuer · {{done}} sur {{total}}",
+      "done": "Fini",
+      "soon": "Bientôt"
+    },
+    "all": {
+      "title": "Tous les sujets",
+      "byYear": "Par année",
+      "byChapter": "Par chapitre",
+      "papers": "{{count}} sujets",
+      "exercisesCount": "{{count}} exercices au bac"
+    },
+    "sectionChip": "Bac {{section}}",
+    "change": "Changer",
+    "changeTitle": "Ta section",
+    "close": "Fermer",
+    "soonSection": "Bientôt",
+    "otherSection": {
+      "title": "Les sujets de ta section arrivent bientôt",
+      "body": "Pour l'instant, MathClair a les sujets de la section Mathématiques.",
+      "see": "Voir les sujets de Mathématiques"
+    },
+    "soon": {
+      "title": "Bientôt dans MathClair",
+      "body": "Cet exercice n'est pas encore guidé dans l'app. Tu peux déjà lire le sujet.",
+      "notify": "Me prévenir",
+      "notified": "C'est noté : on te prévient dès qu'il est prêt.",
+      "others": "Aussi : {{list}}"
+    },
+    "wording": {
+      "title": "Le sujet",
+      "exercise": "Exercice {{n}} · {{points}} points"
+    },
+    "backLabel": "{{mark}} Tous les sujets",
+    "paperTitle": "{{session}} {{year}}",
+    "numbered": "{{n}}. {{chapter}}",
+    "yearSession": "{{year}} · {{session}}",
+    "marked": "{{mark}} {{text}}",
+    "backPlain": "{{mark}} Retour"
   }
 }

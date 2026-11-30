@@ -345,7 +345,8 @@ export function applyProofAct(
   }
 }
 
-function keyOf(act: ProofAct): string {
+/** The slot an act is on. */
+export function keyOf(act: ProofAct): string {
   switch (act.t) {
     case 'claim_line':
     case 'claim_pick':

@@ -4,9 +4,14 @@
  * routes may be accepted (choice 9): the route he followed is the one that
  * works, and another right one is offered after the ✓.
  */
-import { SLIP } from './judge';
+import { judgeReasons, SLIP } from './judge';
 import type { ProofSpec, StepSpec } from './schema';
-import { slotDone, slotsOf, type ProofState } from './state';
+import {
+  slotDone,
+  slotsOf,
+  type ProofOutcome,
+  type ProofState,
+} from './state';
 
 export type WeakWhy =
   | 'missing'
@@ -114,4 +119,68 @@ export function otherRoute(p: ProofSpec, used: number): number | null {
     }
   }
   return null;
+}
+
+/**
+ * What « Vérifier ma preuve » says on the first weak slot, as the Pas à pas
+ * outcome of that slot: an empty step, « Vrai, mais pas assez » with what is
+ * missing, or the error a wrong claim or reason names.
+ */
+export function weakOutcome(
+  p: ProofSpec,
+  s: ProofState,
+  check: Extract<SoloCheck, { ok: false }>,
+): ProofOutcome {
+  const slot = slotsOf(routeSpec(p, check.route)).find(
+    x => x.key === check.slot,
+  );
+  const wrong = (misconceptionId: string): ProofOutcome => ({
+    result: 'wrong',
+    slot: check.slot,
+    misconceptionId,
+  });
+  switch (check.why) {
+    case 'missing':
+      return { result: 'empty', slot: check.slot };
+    case 'claim': {
+      const claim = slot?.kind === 'step' ? slot.step.claim : undefined;
+      const picked = s.claims[check.slot]?.value;
+      const card =
+        claim?.kind === 'pick'
+          ? claim.cards.find(c => c.id === picked)
+          : undefined;
+      return wrong(card?.misconceptionId ?? SLIP.claimWrong);
+    }
+    case 'reasons':
+    case 'contradicts': {
+      const spec =
+        slot?.kind === 'step'
+          ? slot.step.reasons
+          : slot?.kind === 'contradicts'
+            ? slot.reasons
+            : undefined;
+      const v = spec ? judgeReasons(spec, s.reasons[check.slot] ?? []) : null;
+      if (v?.kind === 'not_enough') {
+        return { result: 'not_enough', slot: check.slot, missing: v.missing };
+      }
+      if (v?.kind === 'wrong') {
+        return wrong(v.misconceptionId);
+      }
+      return { result: 'empty', slot: check.slot };
+    }
+    case 'link':
+      return s.links[check.slot] === undefined
+        ? { result: 'empty', slot: check.slot }
+        : wrong(SLIP.linkOneWay);
+    case 'negation':
+      return s.negation === undefined
+        ? { result: 'empty', slot: check.slot }
+        : wrong(SLIP.negationWrong);
+    case 'verdict':
+      return s.verdict === undefined
+        ? { result: 'empty', slot: check.slot }
+        : wrong(SLIP.verdictWrong);
+    case 'hr_unused':
+      return wrong(check.misconceptionId ?? SLIP.hrUnused);
+  }
 }

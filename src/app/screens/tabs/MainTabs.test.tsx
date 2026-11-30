@@ -33,9 +33,9 @@ async function open() {
 const bar = () => screen.queryByTestId('main-tab-home');
 
 describe('the bottom tabs', () => {
-  it('on the home: «Accueil», «Formules», «Mes erreurs», the home chosen', async () => {
+  it('on the home: «Accueil», «Bac», «Formules», «Mes erreurs», the home chosen', async () => {
     await open();
-    for (const label of ['Accueil', 'Formules', 'Mes erreurs']) {
+    for (const label of ['Accueil', 'Bac', 'Formules', 'Mes erreurs']) {
       expect(screen.getByText(label)).toBeTruthy();
     }
     expect(screen.getByTestId('main-tab-home')).toHaveProp('accessibilityState', { selected: true });
@@ -77,6 +77,16 @@ describe('the bottom tabs', () => {
     await fireEvent.press(screen.getByTestId('errors-back'));
     expect(screen.getByTestId('fake-open')).toBeTruthy();
     expect(screen.getByTestId('main-tab-home')).toHaveProp('accessibilityState', { selected: true });
+  });
+
+  it('«Bac»: the newest paper with the bar; « Tous les sujets » keeps it', async () => {
+    await open();
+    await fireEvent.press(screen.getByTestId('main-tab-bac'));
+    expect(screen.getByTestId('bac-paper-2026-principale')).toBeTruthy();
+    expect(bar()).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('bac-all'));
+    expect(screen.getByTestId('bac-all-screen')).toBeTruthy();
+    expect(bar()).toBeTruthy();
   });
 
   it('the home keeps its place while another tab is open', async () => {

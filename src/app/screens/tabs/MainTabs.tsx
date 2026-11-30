@@ -1,6 +1,6 @@
 /**
- * The bottom tabs (owner, 2026-11-19, option A): «Accueil», «Formules»,
- * «Mes erreurs». The bar shows only on each tab's first screen (the home
+ * The bottom tabs (owner, 2026-11-19, option A): «Accueil», «Bac» (C4,
+ * D117: between Accueil and Formules), «Formules», «Mes erreurs». The bar shows only on each tab's first screen (the home
  * itself, the formula feed, the error list) and never during onboarding, a
  * lesson, a drill or the Vérif rapide, so a task keeps the whole screen.
  * Order: «Accueil» first, at the left: the French frame reads left to right
@@ -24,6 +24,7 @@ import {
 import { localLlmConfig } from '../../../config/llm';
 import type { SectionId, Year } from '../../../content/curriculum';
 import { appStore } from '../../../storage/appStore';
+import { BacFlow } from '../bac/BacFlow';
 import type { KeyValueStore } from '../../../storage/kv';
 import { theme } from '../../../theme';
 import { loadStudentClass } from '../chapters/studentClass';
@@ -40,7 +41,7 @@ const devOnly: typeof DevOnly | null = __DEV__
   ? (require('../../dev') as typeof DevOnly)
   : null;
 
-export const MAIN_TABS = ['home', 'formulas', 'errors'] as const;
+export const MAIN_TABS = ['home', 'bac', 'formulas', 'errors'] as const;
 export type MainTab = (typeof MAIN_TABS)[number];
 
 /** Without a saved class (the onboarding writes one): Bac Mathématiques. */
@@ -82,9 +83,24 @@ export function MainTabs({
   // «Accueil» reports itself (the onboarding comes first); the others start on their list.
   const [atRoot, setAtRoot] = useState<Record<MainTab, boolean>>({
     home: false,
+    bac: true,
     formulas: true,
     errors: true,
   });
+  // A bac exercise opened from the «Bac» tab: the lesson (under «Accueil»)
+  // opens it, and its back button returns to «Bac».
+  const [openRequest, setOpenRequest] = useState<{
+    exerciseId: string;
+    key: number;
+  } | null>(null);
+  const openFromBac = useCallback((exerciseId: string) => {
+    setOpenRequest({ exerciseId, key: Date.now() });
+    setTab('home');
+  }, []);
+  const backToBac = useCallback(() => {
+    setOpenRequest(null);
+    setTab('bac');
+  }, []);
   const report = useCallback(
     (t: MainTab) => (at: boolean) =>
       setAtRoot(r => (r[t] === at ? r : { ...r, [t]: at })),
@@ -92,6 +108,7 @@ export function MainTabs({
   );
   const onHome = useMemo(() => report('home'), [report]);
   const onFormulas = useMemo(() => report('formulas'), [report]);
+  const onBac = useMemo(() => report('bac'), [report]);
   const toHome = useCallback(() => setTab('home'), []);
   const goTab = useCallback((t: MainTab) => {
     setTab(t);
@@ -100,14 +117,36 @@ export function MainTabs({
     }
   }, []);
 
-  const cls = tab === 'formulas' ? loadStudentClass(kv) ?? DEFAULT_CLASS : null;
+  const cls =
+    tab === 'formulas' || tab === 'bac'
+      ? loadStudentClass(kv) ?? DEFAULT_CLASS
+      : null;
 
   return (
     <TabsNav.Provider value={goTab}>
       <View style={styles.root} testID="main-tabs">
         <View style={[styles.fill, tab !== 'home' && styles.hidden]}>
-          {home ? home(onHome) : <LessonScreen home onAtHome={onHome} />}
+          {home ? (
+            home(onHome)
+          ) : (
+            <LessonScreen
+              home
+              onAtHome={onHome}
+              openRequest={openRequest}
+              onRequestClosed={backToBac}
+            />
+          )}
         </View>
+        {tab === 'bac' && cls && (
+          <View style={styles.fill}>
+            <BacFlow
+              store={kv}
+              section={cls.section}
+              onOpenExercise={openFromBac}
+              onAtRoot={onBac}
+            />
+          </View>
+        )}
         {tab === 'formulas' && cls && (
           <View style={styles.fill}>
             <FormulasFlow

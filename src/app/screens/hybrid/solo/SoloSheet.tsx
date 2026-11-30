@@ -45,6 +45,7 @@ import { ExerciseTab } from '../board/ExerciseTab';
 import { LineEntry } from '../LineEntry';
 import { PartView } from '../StepCard';
 import type { Exchange } from '../useHybridSession';
+import type { ProofAct } from '../../../../proof/state';
 import { CopyParts, SentenceSheet, partKey } from './CopyParts';
 import type { StepNotation } from '../../../../method/graph';
 
@@ -73,6 +74,9 @@ export interface SoloSheetProps {
   parts?: readonly SoloPart[];
   /** A sentence chosen for a part of the copy. */
   onPick?: (frameId: string, optionId: string) => void;
+  /** An act on a proof part of the copy (C1), and « Vérifier ma preuve ». */
+  onProof?: (frameId: string, act: ProofAct) => void;
+  onProofCheck?: (frameId: string) => void;
   /** The question is written to its end. */
   done?: boolean;
   /** What comes after the end (the errors met, the next question). */
@@ -375,6 +379,8 @@ export function SoloSheet(p: SoloSheetProps) {
             parts={parts}
             waiting={p.waiting}
             calc={entry}
+            {...(p.onProof && { onProof: p.onProof })}
+            {...(p.onProofCheck && { onProofCheck: p.onProofCheck })}
             onChoose={id => {
               setTried(null);
               setChooser(id);

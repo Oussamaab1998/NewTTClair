@@ -67,12 +67,17 @@ function nameOf(
   }
 }
 
-/** « Théorème de Gauss » → « le théorème de Gauss »; a name stays as is. */
+/**
+ * « Théorème de Gauss » → « le théorème de Gauss »; other titles are only
+ * lowered (« Dérivable implique continue » → « dérivable implique
+ * continue »): no card title starts with a name. An acronym (« TVI ») stays.
+ */
 function lowerFirst(short: string): string {
   const first = short.split(' ')[0] ?? '';
   const common = /^(Théorème|Propriété|Définition|Opérations|Corollaire|Relation|Limite|Dérivée|Somme|Produit|Composée|Image|Signe|Positivité|Linéarité|Croissance|Encadrement|Calcul|Forme|Formule)$/;
   if (!common.test(first)) {
-    return short;
+    const acronym = /^\p{Lu}{2}/u.test(short);
+    return acronym ? short : short.charAt(0).toLowerCase() + short.slice(1);
   }
   const lower = short.charAt(0).toLowerCase() + short.slice(1);
   const art = /^[aeiouhéè]/i.test(lower) ? 'l’' : /s$/.test(first) ? 'les ' : 'la ';

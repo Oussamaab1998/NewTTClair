@@ -37,6 +37,7 @@ import {
   type Opened,
 } from '../../exercises';
 import { CURRICULUM, SECTION_IDS, trackFor } from '../../../content/curriculum';
+import type { ExerciseSubject } from '../../../content/schema';
 import {
   chapterList,
   type ChapterList,
@@ -352,7 +353,8 @@ function useCount() {
 }
 
 /** A small picture of the exercise's kind on the hero (decorative): a tree, or a curve. */
-function HeroFigure({ subject }: { subject: 'analysis' | 'probability' }) {
+/** The hero's figure: a tree for probability, a curve for the other subjects. */
+function HeroFigure({ subject }: { subject: ExerciseSubject }) {
   const muted = theme.color.onInk.track;
   const mark = theme.color.highlighter;
   return (
@@ -662,7 +664,7 @@ function Ring({
 }
 
 /** The subject colour a chapter's domain takes (others stay neutral). */
-function subjectOf(row: ChapterRow): 'analysis' | 'probability' | null {
+function subjectOf(row: ChapterRow): ExerciseSubject | null {
   switch (row.chapter.domain) {
     case 'analysis':
     case 'sequences':
@@ -671,6 +673,14 @@ function subjectOf(row: ChapterRow): 'analysis' | 'probability' | null {
     case 'counting':
     case 'statistics':
       return 'probability';
+    case 'arithmetic':
+      return 'arithmetic';
+    case 'complex':
+      return 'complex';
+    case 'geometry':
+      return 'geometry';
+    case 'space':
+      return 'space';
     default:
       return null;
   }

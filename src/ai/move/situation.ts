@@ -127,6 +127,8 @@ export function actText(a: StudentAct, step?: MethodFrameStep): string {
       return `tapped the word «${a.token}»`;
     case 'proof':
       return `acted on the proof chain (${a.act.t})`;
+    case 'proof_check':
+      return 'checked his whole proof';
     case 'list':
       return `listed ${a.groups.length} groups: ${a.groups
         .slice(0, 12)

@@ -129,3 +129,35 @@ A1 → A2 → A3 (now) · wait for the batch · B1 → B2 (pilot) → B3 → B4 
   - Lint and type check are clean on these files, and the repo-wide guards (`__tests__`, 82 tests) pass.
   - The French labels live in `labels.test-fr.ts` until stage B moves them to i18n.
 - **Stage B** waits for the exercise batch to be finished, because it edits shared files.
+- **2026-11-29, stage B built (owner: "Yes, start stage B"; nothing committed).**
+  - B1, the wiring:
+    - schema: `proofs[]` on a method block (`ProofFrameSchema`, with `copy.title`) and a `proof` frame;
+    - `expand.ts`: a proof is placed in his route by `after`. It is validated like a pick (unique id, a known place, its wording scanned);
+    - the loader checks every reason id against C22, every line claim against a main node of its plan-card key, and every error id;
+    - the conductor: Pas à pas (`proof_ok`, `proof_wrong`, `proof_not_enough`, `proof_done`). Line claims fill from his credited lines;
+    - the screen: `ProofFrame` in `StepCard`; i18n keys under `proof.*`;
+    - help: a proof frame needs its 3 levels like a cards step (`checks.ts` `HELPED`).
+  - B1, « J'écris seul »: a proof is its own part of the solo sheet. All slots are open, his acts are kept (`solo_proof`), and « Vérifier ma preuve » marks only the first weak slot (`weakOutcome`: empty, wrong with its error, or « vrai, mais pas assez » with what is missing). A right proof writes its numbered sentences and the conclusion into « Ma copie ».
+  - Events (DATA.md): `proof_step` for every act. On the sheet an act is `kept`, and the check is `act: "check"`. Errors go to « Mes erreurs » with `source: "proof"`.
+  - The question map: a proof whose id is a plan card's works that card (`tour.ts` `worksCard`).
+  - B2, the pilot `4s-m-ln-ex1` B.3: the `c_tvi` pick became the proof `c_tvi`, after `c_frame`. Its 5 steps:
+    1. f continue (2 accepted reason sets);
+    2. f strictement croissante (B.2.b, or f′ with A.2 and the sign theorem);
+    3. the bijection onto ℝ (s1, s2, the theorem, B.1; the TVI is the named trap);
+    4. the signs line;
+    5. the encadrement (s4, s2 and the order of a monotone function, or s4, s3 and the TVI).
+
+    `check:exercise` says « Ready ». The play test plays it, and `proofSolo.test.ts` covers the sheet.
+  - B3, C2: `EXERCISE_SUBJECTS` (analysis, probability, arithmetic, complex, geometry, space) with picker and home labels, colours (day and night) and the home chapter colours. `new-exercise` names the phase that builds each new subject's engine, and `subjects.test.ts` fails when a subject has no label or colour.
+  - B4, C4: the « Bac » tab between Accueil and Formules.
+    - Data: `src/content/bac/papers.json` is made by `docs/bac/maths/papers.py` (`--check`) from the 18 notes: 73 exercises, each paper 20 points, all 2,605 formulas drawn by KaTeX.
+    - Screens (`src/app/screens/bac/`):
+      - the paper, which opens on the last one worked, else 2026 principale;
+      - « ← Tous les sujets », by year or by chapter;
+      - a chapter;
+      - an unbuilt exercise: its wording, « Bientôt dans MathClair », « Me prévenir »;
+      - « Voir le sujet »;
+      - « Changer », where other sections say « Bientôt ».
+    - A built exercise opens in the lesson on its first question not done, and closing it returns to « Bac » (`LessonScreen.openRequest`).
+    - Every act is a `bac` event.
+  - Not done yet: the simulator pass (B5), and the ⇔-direction and cases-coverage rules of `check.ts`, which need the arithmetic and complex engines (phases 2 and 3).

@@ -25,8 +25,10 @@ import { RichView } from '../../../../lesson/feed/RichView';
 import { MathBlock } from '../../../../lesson/math/MathBlock';
 import type { ReplyPart } from '../../../../method/replies';
 import { lineLatex } from '../../../../method/lineChain';
+import type { ProofAct } from '../../../../proof/state';
 import { theme } from '../../../../theme';
 import { LockIcon } from '../../LockTag';
+import { ProofFrame } from '../proof/ProofFrame';
 import { PartView } from '../StepCard';
 import { Glyphs, Sweep, popStyle, useCloseFlourish } from '../closeFlourish';
 
@@ -52,6 +54,8 @@ function Chip({
       : t('hybrid.solo.chipRight')
     : part.kind === 'calc'
     ? t('hybrid.solo.chipLines')
+    : part.kind === 'proof'
+    ? t('hybrid.solo.chipProof')
     : t('hybrid.solo.chipSentence');
   return (
     <Animated.View
@@ -149,6 +153,9 @@ export interface CopyPartsProps {
   waiting: boolean;
   /** The calculation part's worksheet (the sheet's LineEntry) while it is open. */
   calc: React.ReactNode;
+  /** An act on an open proof part (its chain, every slot open), and « Vérifier ma preuve ». */
+  onProof?: (frameId: string, act: ProofAct) => void;
+  onProofCheck?: (frameId: string) => void;
   onChoose: (frameId: string) => void;
   /** Each part's place on the copy (its key: `calc` or its frame id), to bring it into view. */
   onPartLayout?: (key: string, y: number) => void;
@@ -193,13 +200,27 @@ export function CopyParts(p: CopyPartsProps) {
             )
           ) : part.status === 'done' ? (
             <Text style={styles.written} accessibilityLanguage="fr">
-              {part.written}
+              {part.kind === 'proof'
+                ? (part.written ?? []).join('\n')
+                : part.written}
             </Text>
           ) : part.status === 'locked' ? (
             <View style={styles.locked}>
               <LockIcon color={theme.color.inkMuted} />
               <Text style={styles.lockedText}>{t('hybrid.solo.locked')}</Text>
             </View>
+          ) : part.kind === 'proof' ? (
+            <ProofFrame
+              spec={part.spec}
+              record={part.record}
+              waiting={p.waiting}
+              onAct={a => {
+                if (a.kind === 'proof') {
+                  p.onProof?.(part.frameId, a.act);
+                }
+              }}
+              onCheck={() => p.onProofCheck?.(part.frameId)}
+            />
           ) : (
             <Pressable
               style={[styles.choose, p.waiting && styles.off]}

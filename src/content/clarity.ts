@@ -10,6 +10,7 @@
  * prompts do not move. reviewed: false (the owner and a Tunisian teacher
  * extend it).
  */
+import type { ExerciseSubject } from './schema';
 
 export interface UnclearWord {
   /** What the check names. */
@@ -23,7 +24,7 @@ export interface UnclearWord {
    * Only in these subjects: in probability « يربح » is the player who wins
    * a game, « القطع » can be coins, « la variable » the random variable.
    */
-  only?: 'analysis';
+  only?: ExerciseSubject;
 }
 
 /** و ف ب ل ك ال glued in front of a derja word. */
@@ -31,6 +32,35 @@ const PREFIX = '(?:ال|بال|وال|فال|لل|و|ف|ب|ل|ك)?';
 const LETTER = 'ء-ي';
 const arWord = (stem: string) =>
   new RegExp(`(^|[^${LETTER}])${PREFIX}${stem}(?![${LETTER}])`);
+
+/** Only the noun with its article («المعادلة», «في المعادلة»), not «معادلة» alone. */
+const definite = (stem: string) =>
+  new RegExp(
+    `(^|[^${LETTER}])(?:ال|بال|وال|فال|كال|لل|ولل|وبال)${stem}(?![${LETTER}])`,
+  );
+
+/**
+ * Math nouns said in French (owner, D122): Arabic stem, its name, the French
+ * run. «الخط», «العلامة», «الحدث», «الفرع», «العقدة» are left out: they have
+ * other meanings (a fraction bar, a tick, a branch of something).
+ */
+const FRENCH_NOUNS: readonly (readonly [string, string, string])[] = [
+  ['معادل[ةه]', 'المعادلة', "l'équation"],
+  ['متراجح[ةه]', 'المتراجحة', "l'inéquation"],
+  ['قيم[ةه]?', 'القيمة / القيم', 'la valeur / les valeurs'],
+  ['جدول', 'الجدول', 'le tableau'],
+  ['جداء', 'الجداء', 'le produit'],
+  ['مجال', 'المجال', "l'intervalle"],
+  ['ميل', 'الميل', 'le coefficient directeur'],
+  ['مربع(?:ات)?', 'المربّع', 'le carré'],
+  ['منحنى', 'المنحنى', 'la courbe'],
+  ['نقط[ةه]', 'النقطة', 'le point'],
+  ['جذر', 'الجذر', 'la racine'],
+  ['قوس', 'القوس', 'la parenthèse'],
+  ['احتمال', 'الاحتمال', 'la probabilité'],
+  ['شجر[ةه]', 'الشجرة', "l'arbre"],
+  ['تيراج(?:ات)?', 'التيراج', 'le tirage / les tirages'],
+];
 
 export const UNCLEAR_WORDS: readonly UnclearWord[] = [
   {
@@ -104,6 +134,43 @@ export const UNCLEAR_WORDS: readonly UnclearWord[] = [
     in: 'ar',
     re: arWord('متغير(?:ة|ات|ين)?'),
   },
+  // The owner's word review (D122, 2026-11-30, docs/DERJA_PASS.md).
+  {
+    word: 'الفوق والتحت (a fraction)',
+    use: '« البسط والمقام » (« الفوق / التحت » only for above / below)',
+    in: 'ar',
+    re: /(?<!يقلب\s)الفوق\s+والتحت|التحت\s+والفوق/,
+  },
+  {
+    word: 'اللوطة (a fraction)',
+    use: '« المقام »',
+    in: 'ar',
+    re: definite('لوط[ةه]'),
+  },
+  {
+    word: 'الوصفة',
+    use: '« الطريقة » / « طريقتك »',
+    in: 'ar',
+    re: arWord('وصف(?:ة|ه|تك|تنا|تو|تها)'),
+  },
+  {
+    word: 'حمراء / بيضاء (one ball)',
+    use: '« حمرة » / « بيضة »',
+    in: 'ar',
+    re: arWord('(?:حمراء|بيضاء)'),
+  },
+  {
+    word: 'كي درسنا',
+    use: '« كي قرينا »',
+    in: 'ar',
+    re: arWord('درسنا'),
+  },
+  ...FRENCH_NOUNS.map(([stem, word, fr]) => ({
+    word,
+    use: `« ${fr} » (fr run; the Arabic around it agrees with the French gender)`,
+    in: 'ar' as const,
+    re: definite(stem),
+  })),
   {
     word: '« la variable » (for x)',
     use: 'x itself, as math on its own line (« la variable aléatoire » is fine)',
@@ -210,4 +277,3 @@ export function frenchTwins(v: unknown): { derja: number; twins: number } {
   walk(v, true);
   return { derja, twins };
 }
-

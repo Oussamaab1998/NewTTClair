@@ -16,6 +16,7 @@ import type { QuestionCtx } from '../hybrid/conductor/conductor';
 import { view } from '../hybrid/conductor/conductor';
 import type { ActOut, ConductorState } from '../hybrid/conductor/types';
 import { reviewSimilar } from '../method/replies';
+import { keyOf } from '../proof/state';
 import type { EventDraft } from '../telemetry/events';
 import { noteError, noteFix, type ErrorLog, type ErrorNote } from './log';
 
@@ -144,6 +145,28 @@ export function errorsOfAct(
     }
   }
 
+  // « Vérifier ma preuve » on the solo sheet: the first weak slot's error.
+  if (a.kind === 'proof_check' && r.out.reason === 'solo_proof_weak') {
+    const last = r.state.proofs?.[a.frame]?.last;
+    const id =
+      last?.result === 'wrong'
+        ? last.misconceptionId
+        : last?.result === 'not_enough'
+          ? 'proof.reason_not_enough'
+          : null;
+    if (id && last) {
+      out.errors.push({
+        ...where,
+        id,
+        frameId: a.frame,
+        node: null,
+        kind: 'pick',
+        line: last.slot,
+        source: 'proof',
+      });
+    }
+  }
+
   // A similar question, reviewed when he submits it.
   if (
     a.kind === 'continue' &&
@@ -211,27 +234,65 @@ export function proofEvents(
   a: StudentAct,
   r: { state: ConductorState; out: ActOut },
 ): EventDraft[] {
+  // « Vérifier ma preuve » (solo sheet): right, or its first weak slot.
+  if (a.kind === 'proof_check') {
+    const ok = r.out.reason === 'solo_proof_ok';
+    const last = r.state.proofs?.[a.frame]?.last;
+    if (!ok && r.out.reason !== 'solo_proof_weak') {
+      return [];
+    }
+    return [
+      {
+        t: 'proof_step' as const,
+        questionId: ctx.questionId,
+        stepId: a.frame,
+        slot: ok || !last ? 'proof' : last.slot,
+        act: 'check',
+        result: ok || !last ? 'ok' : last.result,
+        ...(!ok &&
+          last?.result === 'wrong' && { misconceptionId: last.misconceptionId }),
+      },
+    ];
+  }
+  if (a.kind !== 'proof') {
+    return [];
+  }
+  const p = a.act;
+  const actOf =
+    p.t === 'claim_line' || p.t === 'claim_pick'
+      ? ('claim' as const)
+      : p.t === 'reasons'
+        ? ('reasons' as const)
+        : p.t;
+  // An act on the solo sheet: kept, judged later by « Vérifier ma preuve ».
+  if (a.frame !== undefined && r.out.reason === 'solo_proof') {
+    return [
+      {
+        t: 'proof_step' as const,
+        questionId: ctx.questionId,
+        stepId: a.frame,
+        slot: keyOf(p),
+        act: actOf,
+        result: 'kept',
+        ...(p.t === 'reasons' && { refs: p.refs.slice(0, 8) }),
+      },
+    ];
+  }
   const at = view(ctx, before);
-  if (a.kind !== 'proof' || !at) {
+  if (!at) {
     return [];
   }
   const last = r.state.proofs?.[at.frameId]?.last;
   if (!last) {
     return [];
   }
-  const p = a.act;
   return [
     {
       t: 'proof_step' as const,
       questionId: ctx.questionId,
       stepId: at.frameId,
       slot: last.slot,
-      act:
-        p.t === 'claim_line' || p.t === 'claim_pick'
-          ? 'claim'
-          : p.t === 'reasons'
-            ? 'reasons'
-            : p.t,
+      act: actOf,
       result: last.result,
       ...(last.result === 'wrong' && { misconceptionId: last.misconceptionId }),
       ...(p.t === 'reasons' && { refs: p.refs.slice(0, 8) }),

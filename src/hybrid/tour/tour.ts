@@ -290,6 +290,10 @@ export function roadView(ctx: QuestionCtx, s: ConductorState): RoadView {
     const r = trip?.question.steps.find(x => x.card === id)?.reuse;
     return r ? carriedOf(s, `${r.from}/${r.node}`)?.line ?? null : null;
   };
+  // A frame works a card when it is in the card's group, or when it has the
+  // card's id (a proof placed after the lines it gathers: `m.c_tvi`).
+  const worksCard = (frameId: string, card: string): boolean =>
+    ctx.frames.get(frameId)?.group === card || frameId.endsWith(`.${card}`);
   const cardDone = (id: string): boolean => {
     if (reusedLine(id) !== null) {
       return true;
@@ -298,15 +302,20 @@ export function roadView(ctx: QuestionCtx, s: ConductorState): RoadView {
     if (node) {
       return credited.has(node);
     }
-    // A card with no line of its own (a pick): done once its frames are behind him.
-    const at = s.route.findIndex(r => ctx.frames.get(r)?.group === id);
-    return s.done || (at >= 0 && at < s.at && frameNow?.group !== id);
+    // A card with no line of its own (a pick, a proof): done once its frames are behind him.
+    const at = s.route.findIndex(r => worksCard(r, id));
+    return (
+      s.done ||
+      (at >= 0 && at < s.at && !(frameNow && worksCard(frameNow.id, id)))
+    );
   };
   const cards = trip?.question.steps.map(x => x.card) ?? [];
   // The step he is on; while the trip is shown, the first one not settled.
   const nowCard = touring
     ? cards.find(id => !cardDone(id)) ?? null
-    : frameNow?.group ?? null;
+    : frameNow
+    ? cards.find(id => frameNow.id.endsWith(`.${id}`)) ?? frameNow.group
+    : null;
   const steps = (trip?.question.steps ?? []).map(x => {
     const node = nodeOfCard(ctx, x.card);
     const status: RoadStatus =

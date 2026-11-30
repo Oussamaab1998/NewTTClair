@@ -26,6 +26,30 @@ describe('unclear words', () => {
     expect(words(['نبدّلو الكتيبة'])).toEqual(['كتيبة']);
   });
 
+  it('finds the words of the owner’s review (D122), with their article only', () => {
+    expect(words(['نضربو الفوق والتحت'])).toEqual([
+      'الفوق والتحت (a fraction)',
+    ]);
+    expect(words(['تكتب الوصفة متاعك'])).toEqual(['الوصفة']);
+    expect(words(['نجبدو كورة حمراء'])).toEqual(['حمراء / بيضاء (one ball)']);
+    expect(words(['نحلّو المعادلة', 'في النقطة هذي'])).toEqual([
+      'المعادلة',
+      'النقطة',
+    ]);
+  });
+
+  it('leaves above / below, and a noun without its article', () => {
+    expect(
+      words([
+        'نقولو شكون الفوق وشكون التحت',
+        'يقلب الفوق والتحت مع بعضهم',
+        'نلقاو معادلة',
+        'تطلع من لوطة لفوق',
+        'البسط والمقام',
+      ]),
+    ).toEqual([]);
+  });
+
   it('leaves words that only look alike', () => {
     expect(
       words(['نقطعو الورقة', 'ربحنا الوقت', 'كتب السطر', 'حدّها واحد']),
@@ -61,9 +85,7 @@ describe('unclear words', () => {
   it('counts them', () => {
     expect(
       unclearIn({ ar: ['القطع', 'كل قطعة', 'عادي'], fr: [] }, 'analysis'),
-    ).toEqual([
-      { word: 'القطع / قطعة', use: expect.any(String), count: 2 },
-    ]);
+    ).toEqual([{ word: 'القطع / قطعة', use: expect.any(String), count: 2 }]);
   });
 });
 
@@ -75,10 +97,13 @@ describe('French twins (D114)', () => {
         steps: [
           { text: { ar: [{ ar: 'نشوفو' }], simple: 'On regarde' } },
           { hints: [{ ar: [{ ar: 'عوّض' }] }] },
-          { findings: [{ title: { ar: [{ ar: 'النتيجة' }], simple: 'Le résultat' } }] },
+          {
+            findings: [
+              { title: { ar: [{ ar: 'النتيجة' }], simple: 'Le résultat' } },
+            ],
+          },
         ],
       }),
     ).toEqual({ derja: 3, twins: 2 });
   });
 });
-

@@ -31,6 +31,7 @@ import {
   View,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Svg, { Path } from 'react-native-svg';
 
 import type { Rich } from '../../content/schema';
 import { RichView } from '../feed/RichView';
@@ -209,11 +210,12 @@ export function Worksheet({
   const folded = useDockFolded(dock);
   const hiddenHere = useDockHidden();
   const owner = useId();
-  // A tap on the line brings folded keys back.
+  // A tap on the line brings folded keys back (the line shows while folded
+  // only under the voice panel).
   const onLineKey = useCallback(
     (k: Key) => {
       if (typeof k === 'object' && 'focus' in k) {
-        dock?.fold(false);
+        dock?.fold(false, 'tap');
       }
       onKey(k);
     },
@@ -380,7 +382,25 @@ export function Worksheet({
   const submitLabel = `${CHECK_MARK} ${t('worksheet.submit')}`;
 
   // The line, its chips and its keys: in the screen's dock when it has one.
-  const writing = readonly ? null : (
+  // Folded (D121, mockup option A): one bar, «J'écris ma ligne»; a tap
+  // brings them back, his line as he left it (the draft stays here).
+  const writing = readonly ? null : folded && !voice ? (
+    <View style={styles.writing} testID={`${testID}-writing`}>
+      <Pressable
+        onPress={() => dock?.fold(false, 'tap')}
+        style={({ pressed }) => [styles.unfold, pressed && styles.pressed]}
+        accessibilityRole="button"
+        accessibilityLabel={t('worksheet.unfold')}
+        accessibilityHint={t('worksheet.unfoldHint')}
+        accessibilityState={{ expanded: false }}
+        testID={`${testID}-unfold`}
+      >
+        <KeyboardIcon color={theme.color.ink} />
+        <Text style={styles.unfoldLabel}>{t('worksheet.unfold')}</Text>
+        <ChevronUpIcon color={theme.color.ink} />
+      </Pressable>
+    </View>
+  ) : (
     <View style={styles.writing} testID={`${testID}-writing`}>
       {draft.fixing !== null && (
         <View style={styles.banner} testID={`${testID}-fixing`}>
@@ -490,15 +510,6 @@ export function Worksheet({
           onDownload={downloadFrench}
           testID={`${testID}-voice`}
         />
-      ) : folded ? (
-        <Pressable
-          onPress={() => dock?.fold(false)}
-          style={styles.unfold}
-          accessibilityRole="button"
-          testID={`${testID}-unfold`}
-        >
-          <Text style={styles.unfoldLabel}>{t('worksheet.unfold')}</Text>
-        </Pressable>
       ) : (
         <>
           <Tiles
@@ -777,6 +788,54 @@ const Tiles = memo(function TilesImpl({
 const NO_VARIANTS: readonly Variant[] = [];
 /** Held longer than this, letting go of the mic ends the listening. */
 const HOLD_TO_TALK_MS = 400;
+
+/** The folded dock's bar (D121): a keyboard (decorative, the bar has its words). */
+function KeyboardIcon({ color }: { color: string }) {
+  return (
+    <Svg
+      width={theme.size.toneIcon}
+      height={theme.size.toneIcon}
+      viewBox="0 0 24 24"
+      fill="none"
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+    >
+      <Path
+        d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"
+        stroke={color}
+        strokeWidth={theme.border.thick}
+      />
+      <Path
+        d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"
+        stroke={color}
+        strokeWidth={theme.border.thick}
+        strokeLinecap="round"
+      />
+    </Svg>
+  );
+}
+
+/** The folded dock's bar: a chevron up, the dock opens upwards. */
+function ChevronUpIcon({ color }: { color: string }) {
+  return (
+    <Svg
+      width={theme.size.toneIcon}
+      height={theme.size.toneIcon}
+      viewBox="0 0 24 24"
+      fill="none"
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+    >
+      <Path
+        d="M6 15l6-6 6 6"
+        stroke={color}
+        strokeWidth={theme.border.thick}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
 
 /** The keys of a line: one calculator, or layers (« f(x) », « 123 », « Fonctions »). */
 const Pad = memo(function PadImpl({
@@ -1179,18 +1238,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   micOn: { backgroundColor: theme.color.penFill },
+  // The folded dock (D121, mockup option A): one bar, a keyboard, «J'écris
+  // ma ligne», a chevron up; French, read left to right in both languages.
   unfold: {
     minHeight: theme.size.touch,
-    borderRadius: theme.radius.button,
-    backgroundColor: theme.color.surfaceMuted,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: theme.space.sm,
+    paddingHorizontal: theme.space.md,
+    borderRadius: theme.radius.button,
+    borderWidth: theme.border.line,
+    borderColor: theme.color.penEdge,
+    backgroundColor: theme.color.surfaceMuted,
   },
   unfoldLabel: {
     fontFamily: theme.font.family.ui.bold,
-    fontSize: theme.font.size.small,
+    fontSize: theme.font.size.body,
     color: theme.color.ink,
-    writingDirection: 'ltr',
   },
   submitDisabled: { backgroundColor: theme.color.inkDisabledFill },
   submitRow: {

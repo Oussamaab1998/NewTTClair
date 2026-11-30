@@ -748,6 +748,8 @@ export const ProofFrameSchema = z.strictObject({
   prompt: RichSchema,
   hints: z.array(RichSchema).max(3).default([]),
   spec: ProofSpecSchema,
+  /** Its part on the copy (« J'écris seul », « Ma copie »): its French name. */
+  copy: PickCopySchema,
 });
 export type ProofFrame = z.infer<typeof ProofFrameSchema>;
 
@@ -864,6 +866,7 @@ const MethodFrameSchema = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('proof'),
     spec: ProofSpecSchema,
+    copy: PickCopySchema,
   }),
 ]);
 export type MethodFrame = z.infer<typeof MethodFrameSchema>;
@@ -1344,6 +1347,21 @@ export const WarmupSchema = z.strictObject({
 });
 export type Warmup = z.infer<typeof WarmupSchema>;
 
+/**
+ * An exercise's subject (picker tag, colour, home). The bac Maths ones
+ * (arithmetic, complex, geometry, space) wait for their engines (C2,
+ * docs/bac/maths/CAPABILITIES_PLAN.md).
+ */
+export const EXERCISE_SUBJECTS = [
+  'analysis',
+  'probability',
+  'arithmetic',
+  'complex',
+  'geometry',
+  'space',
+] as const;
+export type ExerciseSubject = (typeof EXERCISE_SUBJECTS)[number];
+
 export const ExerciseSchema = z
   .strictObject({
     id: Id,
@@ -1352,7 +1370,7 @@ export const ExerciseSchema = z
     /** The exam's exercise number (Exercice 4). */
     number: z.number().int().min(1),
     /** Picker subject tag. */
-    subject: z.enum(['analysis', 'probability']),
+    subject: z.enum(EXERCISE_SUBJECTS),
     /**
      * The bac section of the exam paper: two papers of the same session both
      * have an «Exercice 2» (picker tag, lesson and sheet subtitles).

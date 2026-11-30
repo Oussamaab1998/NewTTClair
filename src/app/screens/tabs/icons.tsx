@@ -32,7 +32,7 @@ function Frame({ size, children }: { size: number; children: React.ReactNode }) 
   );
 }
 
-export type TabIconName = 'home' | 'formulas' | 'errors';
+export type TabIconName = 'home' | 'bac' | 'formulas' | 'errors';
 
 export function TabIcon({
   name,
@@ -49,6 +49,14 @@ export function TabIcon({
       return (
         <Frame size={size}>
           <Path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" {...line(color)} />
+        </Frame>
+      );
+    case 'bac':
+      // An exam paper: a sheet with its folded corner and a tick.
+      return (
+        <Frame size={size}>
+          <Path d="M6 3h8l4 4v14H6z" {...line(color)} />
+          <Path d="M14 3v4h4M9 14l2 2 4-4" {...line(color)} />
         </Frame>
       );
     case 'formulas':

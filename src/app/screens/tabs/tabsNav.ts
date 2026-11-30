@@ -5,7 +5,7 @@
  */
 import { createContext, useContext } from 'react';
 
-export type TabName = 'home' | 'formulas' | 'errors';
+export type TabName = 'home' | 'bac' | 'formulas' | 'errors';
 
 export const TabsNav = createContext<((tab: TabName) => void) | null>(null);
 

@@ -172,7 +172,7 @@ describe('coloured balls: the Urn', () => {
     expect(screen.getByText('N₂')).toBeOnTheScreen();
     expect(screen.getByTestId('urn-ball-r1')).toHaveProp(
       'accessibilityLabel',
-      'كورة حمراء 1',
+      'كورة حمرة 1',
     );
     expect(screen.getByTestId('urn-ball-n2')).toHaveProp(
       'accessibilityLabel',

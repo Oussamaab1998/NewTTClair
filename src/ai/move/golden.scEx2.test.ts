@@ -38,10 +38,10 @@ describe('bac2022c-sc-ex2: the AI bytes do not move', () => {
   // question 2's event props the event `at_position`. Nothing else moved:
   // without those two additions the old hashes come back exactly.
   it.each([
-    ['1', 'a2ac277df4e5d182'],
-    ['2', 'f6b36d161e8cb67a'],
-    ['3a', '358d14a6e2107f04'],
-    ['3b', '3b113525d1cf4cae'],
+    ['1', '659387a5c4490f24'],
+    ['2', '58f8e6d26867f507'],
+    ['3a', 'bcff43983fe5c644'],
+    ['3b', '91b4262c51a68a81'],
   ])('the pack of question %s', (q, hash) => {
     expect(sha(packText(q))).toBe(hash);
   });
@@ -49,6 +49,6 @@ describe('bac2022c-sc-ex2: the AI bytes do not move', () => {
   // 2026-11-22: the same two additions (white balls, `at_position`) in the
   // catalogue the core prompt prints.
   it("the old tutor's core prompt", () => {
-    expect(sha(buildCorePrompt())).toBe('74eed5b31db456a8');
+    expect(sha(buildCorePrompt())).toBe('2c76b8b33b1bf53d');
   });
 });

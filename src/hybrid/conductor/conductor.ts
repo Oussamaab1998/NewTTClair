@@ -50,11 +50,15 @@ import {
   type LineOutcome,
 } from '../../method/frame';
 import { isLineNode, type Graph } from '../../method/graph';
+import { copyOf } from '../../proof/copy';
 import { stepsOf, type ProofSpec } from '../../proof/schema';
+import { soloCheck, weakOutcome } from '../../proof/solo';
 import {
   EMPTY_PROOF,
   applyProofAct,
   proofComplete,
+  type ProofAct,
+  type ProofState,
 } from '../../proof/state';
 import { evalChain, isLiteralValue, lineLatex } from '../../method/lineChain';
 import { recap } from '../../method/narration';
@@ -1141,6 +1145,9 @@ function onLine(
 /** A pick that is a part of the exam copy (D100): its French name, or null. */
 function copyTitle(step: MethodFrameStep | undefined): string | null {
   const f = step?.frame;
+  if (f?.type === 'proof') {
+    return f.copy.title;
+  }
   return f?.type === 'cards' && f.copy ? f.copy.title : null;
 }
 
@@ -1278,6 +1285,24 @@ export function soloParts(ctx: QuestionCtx, s: ConductorState): SoloPart[] {
       }
       continue;
     }
+    if (f.type === 'proof') {
+      const answer = answerOf(ctx, step);
+      if (answer?.kind !== 'method' || answer.frame !== 'proof') {
+        continue;
+      }
+      const done = doneAt(id, i);
+      const record = proofRecordOf(s, id, f.spec, answer.graph);
+      parts.push({
+        kind: 'proof',
+        frameId: id,
+        title: f.copy.title,
+        status: done ? 'done' : linesLeft ? 'locked' : 'open',
+        spec: f.spec,
+        record,
+        written: done ? proofCopyText(f.spec, record.state) : null,
+      });
+      continue;
+    }
     const title = copyTitle(step);
     if (f.type !== 'cards' || title === null) {
       continue;
@@ -1337,6 +1362,12 @@ function soloAct(
   }
   if (a.kind === 'choice' && a.frame !== undefined) {
     return soloPick(ctx, s, a.frame, a.optionId);
+  }
+  if (a.kind === 'proof' && a.frame !== undefined) {
+    return soloProof(ctx, s, a.frame, a.act);
+  }
+  if (a.kind === 'proof_check') {
+    return soloProofCheck(ctx, s, a.frame);
   }
   if (a.kind !== 'line') {
     return { state: s, out: out('not_now', []) };
@@ -1513,6 +1544,79 @@ function soloPick(
   );
 }
 
+/** His proof as « Ma copie » writes it: its numbered sentences, then the conclusion. */
+export function proofCopyText(spec: ProofSpec, state: ProofState): string[] {
+  const c = copyOf(spec, state);
+  return [
+    ...c.lines.map(l => (l.n > 0 ? `${l.n}. ${l.text}` : l.text)),
+    ...(c.conclusion !== null ? [c.conclusion] : []),
+  ];
+}
+
+/** The open proof part of the solo sheet, with its spec and record (null: none, or not open). */
+function openProofPart(
+  ctx: QuestionCtx,
+  s: ConductorState,
+  frameId: string,
+): Extract<SoloPart, { kind: 'proof' }> | null {
+  const part = soloParts(ctx, s).find(
+    x => x.kind === 'proof' && x.frameId === frameId && x.status === 'open',
+  );
+  return part?.kind === 'proof' ? part : null;
+}
+
+/**
+ * An act on a proof of the solo sheet (D115 choice 5): every slot is open,
+ * the act is kept and nothing is said until « Vérifier ma preuve ».
+ */
+function soloProof(
+  ctx: QuestionCtx,
+  s: ConductorState,
+  frameId: string,
+  pa: ProofAct,
+): { state: ConductorState; out: ActOut } {
+  const part = openProofPart(ctx, s, frameId);
+  if (!part) {
+    return { state: s, out: out('not_now', []) };
+  }
+  const r = applyProofAct(part.spec, part.record.state, pa, false);
+  s.proofs = { ...(s.proofs ?? {}), [frameId]: { state: r.state, last: null } };
+  return { state: s, out: out('solo_proof', []) };
+}
+
+/** « Vérifier ma preuve »: right, the part is written; else only its first weak slot is marked. */
+function soloProofCheck(
+  ctx: QuestionCtx,
+  s: ConductorState,
+  frameId: string,
+): { state: ConductorState; out: ActOut } {
+  const part = openProofPart(ctx, s, frameId);
+  if (!part) {
+    return { state: s, out: out('not_now', []) };
+  }
+  const state = part.record.state;
+  const check = soloCheck(part.spec, state);
+  if (check.ok) {
+    s.proofs = { ...(s.proofs ?? {}), [frameId]: { state, last: null } };
+    return soloSettle(
+      ctx,
+      s,
+      frameId,
+      out('solo_proof_ok', []),
+      'solo_proof_ok',
+    );
+  }
+  const last = weakOutcome(part.spec, state, check);
+  s.proofs = { ...(s.proofs ?? {}), [frameId]: { state, last } };
+  return soloSettle(
+    ctx,
+    s,
+    null,
+    out('solo_proof_weak', []),
+    'solo_proof_weak',
+  );
+}
+
 /** The sheet after a solo act: the step it finished, where a hand-over would go, the end. */
 function soloSettle(
   ctx: QuestionCtx,
@@ -1525,10 +1629,13 @@ function soloSettle(
   const right =
     reason === 'solo_credit' ||
     reason === 'solo_note' ||
-    reason === 'solo_pick';
+    reason === 'solo_pick' ||
+    reason === 'solo_proof_ok';
   if (
     finished &&
-    (reason === 'solo_credit' || reason === 'solo_pick') &&
+    (reason === 'solo_credit' ||
+      reason === 'solo_pick' ||
+      reason === 'solo_proof_ok') &&
     !solo.done.includes(finished)
   ) {
     solo.done.push(finished);

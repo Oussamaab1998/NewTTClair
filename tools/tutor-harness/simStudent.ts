@@ -246,6 +246,8 @@ export function actText(act: StudentAct): string {
       return `tap: ${act.token}`;
     case 'proof':
       return `proof: ${act.act.t}`;
+    case 'proof_check':
+      return 'proof: check';
     case 'list':
       return `list: ${act.groups.map(g => g.join('')).join(', ')}`;
     case 'component': {

@@ -183,6 +183,13 @@ interface LessonScreenProps {
    * page, the paper or a lesson): the bottom tabs show only then (MainTabs).
    */
   onAtHome?: (atHome: boolean) => void;
+  /**
+   * Another tab asks to open an exercise (the « Bac » tab, C4): it opens on
+   * its first question not done; `key` changes for each request. When that
+   * lesson closes, `onRequestClosed` sends him back to the asking tab.
+   */
+  openRequest?: { exerciseId: string; key: number } | null;
+  onRequestClosed?: () => void;
 }
 
 /** An account screen shown as the page (D95), and the locked exercise that opened it. */
@@ -230,6 +237,35 @@ export function LessonScreen({
   };
   const eventStore = props.eventStore ?? appEventStore();
   const doneRecord = props.doneRecord ?? appDoneRecord();
+  // A lesson another tab opened goes back to that tab when it closes.
+  const fromRequest = useRef(false);
+  const { onRequestClosed } = props;
+  const close = useCallback(() => {
+    setOpened(null);
+    if (fromRequest.current) {
+      fromRequest.current = false;
+      onRequestClosed?.();
+    }
+  }, [onRequestClosed]);
+  const requestKey = props.openRequest?.key;
+  useEffect(() => {
+    const req = props.openRequest;
+    const entry = req ? CATALOG.find(e => e.id === req.exerciseId)?.result : undefined;
+    if (!req || !entry?.ok) {
+      return;
+    }
+    const done = doneParts(eventStore.load(), doneRecord);
+    if (
+      open({
+        exerciseId: req.exerciseId,
+        partId: resumeTarget(entry.loaded.exercise, done).partId,
+      })
+    ) {
+      fromRequest.current = true;
+    }
+    // One opening per request.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requestKey]);
   // `-devReset <exerciseId>` (debug builds): the real reset, once, before the
   // picker reads its done parts (screenshots).
   useState(() => {
@@ -507,7 +543,7 @@ export function LessonScreen({
         exerciseId={opened.exerciseId}
         warmup={result.loaded.exercise.warmup}
         title={result.loaded.exercise.title as Rich}
-        onBack={() => setOpened(null)}
+        onBack={close}
         skip={devOnly?.devWarmupAtLaunch() === 'off'}
         {...(warmActs && { acts: warmActs })}
       >
@@ -516,7 +552,7 @@ export function LessonScreen({
           loaded={result.loaded}
           raw={entry.raw}
           questionId={opened.partId}
-          onBack={() => setOpened(null)}
+          onBack={close}
           onNext={partId =>
             setOpened({ exerciseId: opened.exerciseId, partId })
           }
@@ -536,7 +572,7 @@ export function LessonScreen({
         loaded={result.loaded}
         raw={entry.raw}
         questionId={opened.partId}
-        onBack={() => setOpened(null)}
+        onBack={close}
         onNext={partId => setOpened({ exerciseId: opened.exerciseId, partId })}
         {...(props.aiTransport && { transport: props.aiTransport })}
       />
@@ -548,7 +584,7 @@ export function LessonScreen({
       loaded={result.loaded}
       part={opened.partId}
       onPart={setOpened}
-      onBack={() => setOpened(null)}
+      onBack={close}
       {...props}
     />
   );

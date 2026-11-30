@@ -76,6 +76,7 @@ import {
 import { useHybridSession } from './useHybridSession';
 import { AiHelpContext, useAiHelp } from './aihelp/useAiHelp';
 import type { AiBudget } from '../../../ai/budget/monthly';
+import type { Event } from '../../../telemetry/events';
 import type { HelpAi, MenuEntry } from '../../../ai/help';
 import type { QuestionCtx } from '../../../hybrid/conductor/conductor';
 import { loadErrors } from '../../../mistakes/log';
@@ -120,6 +121,8 @@ export interface HybridLessonScreenProps {
   /** Tests: memory stores. */
   store?: KeyValueStore;
   doneRecord?: DoneRecord;
+  /** Tests: where the board's events go (default: the app's event log). */
+  eventSink?: { append(events: readonly Event[]): void };
   /**
    * Debug builds only (`-devHybridActs`, src/app/dev/launch.ts): acts played
    * once after the board opens, through the path its buttons use.
@@ -194,6 +197,7 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
     ...(p.templates && { templates: p.templates }),
     ...(p.store && { store: p.store }),
     ...(p.doneRecord && { doneRecord: p.doneRecord }),
+    ...(p.eventSink && { eventSink: p.eventSink }),
   });
   const [tab, setTab] = useState<BoardTab | null>(null);
   // «Mes erreurs» over the board (null: closed), on one error or its list.
@@ -357,14 +361,34 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
       });
     }, SETTLE_MS);
   }, []);
-  // The dock (D97): the line and its keys at the bottom of the board.
-  const [dock] = useState(() => new DockStore());
+  // The dock (D97): the line and its keys at the bottom of the board. Each
+  // fold to its «J'écris ma ligne» bar and each opening is logged (D121):
+  // `stepId` the step he writes for, or `solo` on the solo sheet.
+  const foldedAt = useRef({ note: s.note, stepId: 'solo', questionId: '' });
+  foldedAt.current = {
+    note: s.note,
+    stepId: s.solo ? 'solo' : s.frame?.frameId ?? 'solo',
+    questionId: s.ctx.questionId,
+  };
+  const [dock] = useState(
+    () =>
+      new DockStore((folded, via) => {
+        const f = foldedAt.current;
+        f.note({
+          t: 'dock',
+          questionId: f.questionId,
+          stepId: f.stepId,
+          action: folded ? 'fold' : 'unfold',
+          via,
+        });
+      }),
+  );
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
       const y = e.nativeEvent.contentOffset.y;
       // His finger takes the board up to read earlier lines: fold the keys.
       if (touching.current && y < port.current.offset - FOLD_SCROLL_PT) {
-        dock.fold(true);
+        dock.fold(true, 'scroll');
       }
       port.current.offset = y;
     },
@@ -582,6 +606,8 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
               onPick={(frame, optionId) =>
                 send({ kind: 'choice', optionId, frame })
               }
+              onProof={(frame, act) => send({ kind: 'proof', act, frame })}
+              onProofCheck={frame => send({ kind: 'proof_check', frame })}
               done={s.ended}
               ended={
                 <>

@@ -136,11 +136,18 @@ const samples: Record<EventType, Record<string, unknown>> = {
     action: 'tap',
     helpQuestionId: 'q2',
   },
+  dock: { t: 'dock', action: 'fold', via: 'help' },
   error_noted: {
     t: 'error_noted',
     misconceptionId: 'mut.adds_along_path',
     node: 'a_and_f',
     source: 'line',
+  },
+  bac: {
+    t: 'bac',
+    action: 'exercise',
+    n: 2,
+    appId: 'bac2022c-ex2',
   },
   proof_step: {
     t: 'proof_step',
@@ -269,6 +276,25 @@ describe('EventSchema', () => {
     expect(
       EventSchema.safeParse({ ...check, result: 'not_a_result' }).success,
     ).toBe(false);
+  });
+
+  it('a dock event says fold or unfold, and why: a help level, his scroll or his tap (D121)', () => {
+    const dock = { ...base, ...samples.dock };
+    for (const via of ['help', 'scroll', 'tap']) {
+      for (const action of ['fold', 'unfold']) {
+        expect(EventSchema.safeParse({ ...dock, action, via }).success).toBe(
+          true,
+        );
+      }
+    }
+    expect(EventSchema.safeParse({ ...dock, via: 'auto' }).success).toBe(false);
+    expect(EventSchema.safeParse({ ...dock, action: 'open' }).success).toBe(
+      false,
+    );
+    // No line text rides along with it.
+    expect(EventSchema.safeParse({ ...dock, line: 'f(x)=' }).success).toBe(
+      false,
+    );
   });
 
   it('a teacher note carries ids only (no free text field)', () => {

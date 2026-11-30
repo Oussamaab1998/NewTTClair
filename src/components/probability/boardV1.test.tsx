@@ -83,7 +83,7 @@ describe('white balls', () => {
     const { errors } = await mount({ component: 'Urn', props: {} }, WITH);
     expect(errors).toEqual([]);
     expect(screen.getByText('B₂')).toBeOnTheScreen();
-    expect(screen.getByTestId('urn-ball-b1')).toHaveProp('accessibilityLabel', 'كورة بيضاء 1');
+    expect(screen.getByTestId('urn-ball-b1')).toHaveProp('accessibilityLabel', 'كورة بيضة 1');
     expect(screen.getByTestId('urn-ball-b1')).toHaveStyle({
       backgroundColor: theme.color.ball.white.fill,
       borderColor: theme.color.ball.white.edge,

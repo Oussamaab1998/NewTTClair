@@ -71,6 +71,18 @@ export const palette = {
   teal700: '#1e7a7a',
   /** The probability subject's tint (home icon square; teal700 on it 4.9:1). */
   teal50: '#e3f1f1',
+  /**
+   * The bac Maths subjects (C2, docs/bac/maths/PHASE0_PLAN.md B3): tag fill
+   * (white on it ≥ 5.9:1) and the icon square's tint (the fill on it ≥ 5:1).
+   */
+  violet700: '#6b4ba3',
+  violet50: '#efe9f8',
+  plum700: '#a3366f',
+  plum50: '#f9e8f1',
+  olive700: '#5c6a17',
+  olive50: '#eef1dc',
+  sea700: '#1d6a96',
+  sea50: '#e2eff7',
 
   series1: '#1f5fbf',
   series2: '#b35900',

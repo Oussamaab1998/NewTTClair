@@ -190,11 +190,39 @@ describe('Worksheet in a screen with a dock (D97)', () => {
     expect(screen.queryByTestId('dock')).toBeNull();
     expect(screen.getByTestId('worksheet-key-7')).toBeTruthy();
   });
-  it('folded, the chips and keys go; « Clavier » brings them back', async () => {
+  it('folded, the dock is one bar « J’écris ma ligne »; a tap brings back his line as he left it (D121)', async () => {
     const store = await inDock('x');
-    await act(() => store.fold(true));
+    await fireEvent.press(screen.getByTestId('worksheet-key-x'));
+    await act(() => {
+      store.fold(true, 'scroll');
+    });
     expect(screen.queryByTestId('worksheet-key-x')).toBeNull();
+    expect(screen.queryByTestId('worksheet-draft')).toBeNull();
+    expect(screen.queryByTestId('worksheet-submit')).toBeNull();
+    expect(screen.getByTestId('worksheet-unfold')).toHaveTextContent(
+      "J'écris ma ligne",
+    );
     await fireEvent.press(screen.getByTestId('worksheet-unfold'));
     expect(screen.getByTestId('worksheet-key-x')).toBeTruthy();
+    expect(screen.getByTestId('worksheet-submit')).toBeEnabled();
+  });
+  it('the store tells each fold and unfold once, with why (D121)', async () => {
+    const told: [boolean, string][] = [];
+    const store = new DockStore((folded, via) => told.push([folded, via]));
+    // No line in the dock: nothing to fold, nothing told.
+    expect(store.fold(true, 'help')).toBe(false);
+    store.put('a', null);
+    expect(store.fold(true, 'help')).toBe(true);
+    expect(store.fold(true, 'scroll')).toBe(false);
+    expect(store.fold(false, 'tap')).toBe(true);
+    // Another line starts unfolded, without a note.
+    store.fold(true, 'scroll');
+    store.put('b', null);
+    expect(store.get().folded).toBe(false);
+    expect(told).toEqual([
+      [true, 'help'],
+      [false, 'tap'],
+      [true, 'scroll'],
+    ]);
   });
 });

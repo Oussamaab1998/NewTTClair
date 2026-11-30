@@ -38,7 +38,9 @@ export type StudentAct =
   | { kind: 'tap_word'; token: string }
   | { kind: 'list'; groups: string[][] }
   /** An act on a proof chain (C1, src/proof): a sentence, reasons, a link… */
-  | { kind: 'proof'; act: ProofAct }
+  | { kind: 'proof'; act: ProofAct; frame?: string }
+  /** « Vérifier ma preuve » on the solo sheet (D115 choice 5). */
+  | { kind: 'proof_check'; frame: string }
   | {
       kind: 'component';
       events: { name: string; payload: unknown }[];
@@ -256,6 +258,11 @@ export function autoCheck(
       return {
         result: { reply: 'proof', act: act.act },
         text: `Student acted on a proof chain: ${JSON.stringify(act.act)}`,
+      };
+    case 'proof_check':
+      return {
+        result: { reply: 'proof_check' },
+        text: 'Student asked to check his whole proof.',
       };
     case 'list': {
       const caseId = input?.kind === 'list' ? input.case_id : '';

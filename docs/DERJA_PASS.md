@@ -70,11 +70,11 @@ Decided on 2026-11-28, after the ln helpers chose differently:
 | strictly | «strictement positif» (`fr` run) | strictement |
 | largest / smallest value | «maximum», «minimum» (`fr` run) | maximum, minimum |
 | the curve | «la courbe» (`fr` run) | la courbe |
-| numerator, denominator | «الفوق», «التحت» (Tunisian, as in class) | numérateur, dénominateur |
+| numerator, denominator | «البسط», «المقام» (owner, 2026-11-30; «الفوق / التحت» only for above / below: which curve is above, a bound from above) | numérateur, dénominateur |
 | increasing, decreasing | «croissante», «décroissante» (`fr` run) | croissante, décroissante |
 | the exponential | «l'exponentielle» (`fr` run), the formula `e^{x}` in `math` | l'exponentielle |
 | the logarithm | «اللوغاريتم» only where no formula fits, else `\ln x` in `math` | le logarithme |
-| an earlier question | «كي درسنا» + the function's letter (`fr` run, e.g. `g`) | « quand on a étudié g » |
+| an earlier question | «كي قرينا» + the function's letter (`fr` run, e.g. `g`) (owner, 2026-11-30, was «كي درسنا») | « quand on a étudié g » |
 | the variable | `x` (`fr` run, one letter) | x |
 | the side of a point | «من اليمين», «من اليسار» | à droite, à gauche |
 | the position of a curve | «la position» (`fr` run) | la position |
@@ -93,6 +93,7 @@ The exam's words, as in class, each as its own `fr` run; everyday things stay in
 | outcome | «issue» / «issues» (`fr` run) | issue |
 | a draw | «tirage» (`fr` run), not «تيراج»; «tirage simultané», «avec remise», «sans remise» | tirage |
 | ball, box | «كورة» / «كور», «صندوق» (Tunisian, clear) | boule, urne |
+| colour of ONE ball | «كورة حمرة», «كورة بيضة», «كورة كحلة» (owner, 2026-11-30); many balls keep «حمر», «كحل» | rouge, blanche, noire |
 | tree, branch, node | «l'arbre», «la branche», «le nœud» (`fr` run), not «الشجرة» / «الفرع» / «العقدة» | arbre, branche, nœud |
 | expectation of X | «l'espérance» (`fr` run), never «المتوسّط» | l'espérance |
 | variance, standard deviation | «la variance», «l'écart-type» (`fr` run), never «التبعثر» | la variance, l'écart-type |
@@ -105,6 +106,33 @@ The exam's words, as in class, each as its own `fr` run; everyday things stay in
 | multiply, add | «نضربو», «نزيدو» (never «نجمعو») | multiplier, additionner |
 
 «parties» (the subsets of a set) is a class word, but it is also a refused word in method text: there, say «les sous-ensembles».
+
+## Owner's word review (2026-11-30)
+
+From the doc «Mots en derja à vérifier» and a reviewer's report, decided by the owner:
+
+- **Numerator, denominator:** «البسط», «المقام», never «الفوق / التحت» or «اللوطة» for them.
+- **The student's method:** «الطريقة» («طريقتك»), not «الوصفة».
+- **A simple French math word goes in French**, as its own `fr` run, with the Arabic around it agreeing with the French gender («la courbe تطلع», «le point هذا»):
+
+| Arabic (do not write) | French run |
+|---|---|
+| المعادلة, المتراجحة | l'équation, l'inéquation |
+| القيمة, القيم, القيمة المطلقة | la valeur, les valeurs, la valeur absolue |
+| الجدول, الجداء, المربّع | le tableau, le produit, le carré |
+| المجال, الميل | l'intervalle, le coefficient directeur |
+| المنحنى, الخطّ (a line on a graph) | la courbe, la droite |
+| النقطة, الجذر, القوس | le point, la racine, la parenthèse |
+| العلامة (the sign + / −) | le signe |
+| موجب, سالب | positif / positive, négatif / négative |
+| الحدث, التيراج, الاحتمال | l'événement, le tirage, la probabilité |
+| الشجرة, الفرع, العقدة | l'arbre, la branche, le nœud |
+
+- **These stay in Arabic** (natural, every student knows them): الكسر, الصفر, البسط, المقام, العدد, النتيجة.
+- **Not banned everywhere:** «قطعة», «جزء», «الحدث», «الفرع», «العقدة» can be right in another meaning (a coin, a part of something). Prefer the French for the math idea; the method-text ban on «جزء» stays (it hands out the decomposition).
+- **Avoid** (unchanged): لماذا، هل، لكن، واش، مزيان، دوك، اثنين، الدالة، المتغيّر، الأُس، عامل مشترك (say «facteur commun»)، ما لا نهاية، بلا حدّ، غامض، يتعاركو، المجهول، الحرف هذا، تجميع.
+
+All of it stays `reviewed: false` until a Tunisian maths teacher reads it.
 
 ## The simple French (`simple`)
 

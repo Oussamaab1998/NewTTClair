@@ -124,7 +124,7 @@ import {
   withActErrors,
 } from '../../../mistakes/fromBoard';
 import { loadErrors, saveErrors } from '../../../mistakes/log';
-import type { Event } from '../../../telemetry/events';
+import type { Event, EventDraft } from '../../../telemetry/events';
 import { defaultClock, EventLog } from '../../../telemetry/log';
 import { partKey, type DoneRecord } from '../../../state/doneParts';
 import { appStore } from '../../../storage/appStore';
@@ -242,6 +242,8 @@ export interface HybridView {
   levelOf: (node: string | null) => SkillLevel;
   /** The errors the engine named in this question, since it opened (ids, first first; «Mes erreurs»). */
   errorsHere: readonly string[];
+  /** Logs an event of the board's screen (the dock's fold, D121) in the board's session. */
+  note: (draft: EventDraft) => void;
   live: LiveComponent;
   /** «كمّلت» under a live component: a move's (by exchange id) or the step's own picture. */
   finishComponent: (
@@ -268,6 +270,8 @@ const SOLO_REASONS: ReadonlySet<Reason> = new Set([
   'solo_wrong',
   'solo_pick',
   'solo_pick_wrong',
+  'solo_proof_ok',
+  'solo_proof_weak',
 ]);
 
 const ctxCache = new WeakMap<LoadedExercise, Map<string, QuestionCtx | null>>();
@@ -479,6 +483,34 @@ export function useHybridSession(o: {
   // (docs/MISTAKES_PLAN.md), with an `error_noted` event each.
   const eventSink = o.eventSink;
   const errorEventLog = useRef<EventLog | null>(null);
+  /** The board's own session (`board-…`), made on its first event. */
+  const boardLog = useCallback(
+    (): EventLog =>
+      (errorEventLog.current ??= new EventLog(
+        {
+          sessionId: `board-${ctx.exerciseId}-${
+            ctx.questionId
+          }-${Date.now().toString(36)}`,
+          studentId: 'local-anon',
+          exerciseId: ctx.exerciseId,
+          contentVersion: ctx.loaded.exercise.contentVersion,
+        },
+        defaultClock,
+        eventSink ?? appEventStore(),
+      )),
+    [ctx, eventSink],
+  );
+  /** An event of the board's screen (the dock's fold, D121), in the same session. */
+  const note = useCallback(
+    (draft: EventDraft) => {
+      try {
+        boardLog().append([draft]);
+      } catch {
+        // The board never stops for its notes.
+      }
+    },
+    [boardLog],
+  );
   const [errorsHere, setErrorsHere] = useState<readonly string[]>([]);
   const noteErrors = useCallback(
     (
@@ -512,25 +544,13 @@ export function useHybridSession(o: {
         }
         const drafts = [...errorEvents(found, ctx.questionId), ...proofDrafts];
         if (drafts.length > 0) {
-          errorEventLog.current ??= new EventLog(
-            {
-              sessionId: `board-${ctx.exerciseId}-${
-                ctx.questionId
-              }-${Date.now().toString(36)}`,
-              studentId: 'local-anon',
-              exerciseId: ctx.exerciseId,
-              contentVersion: ctx.loaded.exercise.contentVersion,
-            },
-            defaultClock,
-            eventSink ?? appEventStore(),
-          );
-          errorEventLog.current.append(drafts);
+          boardLog().append(drafts);
         }
       } catch {
         // The board never stops for its notes.
       }
     },
-    [ctx, store, eventSink],
+    [ctx, store, boardLog],
   );
 
   /**
@@ -626,6 +646,13 @@ export function useHybridSession(o: {
       // The solo sheet keeps every line he writes there, with its mark.
       if (r.out.reason === 'solo_start') {
         setSheet([]);
+      }
+      // A proof act on the sheet is kept, unjudged (D115 choice 5): no line under the copy.
+      if (r.out.reason === 'solo_proof') {
+        stateRef.current = r.state;
+        setState(r.state);
+        persist(before, r.state);
+        return;
       }
       if (
         SOLO_REASONS.has(r.out.reason) ||
@@ -968,6 +995,7 @@ export function useHybridSession(o: {
     chooseReadback,
     levelOf,
     errorsHere,
+    note,
     live: {
       onEvent: e => {
         events.current.push({ name: e.name, payload: e.payload });

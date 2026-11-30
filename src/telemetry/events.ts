@@ -360,8 +360,9 @@ export const EventSchema = z.discriminatedUnion('t', [
     ...base,
     t: z.literal('proof_step'),
     slot: Id,
-    act: z.enum(['claim', 'reasons', 'link', 'negation', 'verdict']),
-    result: z.enum(['ok', 'wrong', 'not_enough', 'empty', 'locked']),
+    act: z.enum(['claim', 'reasons', 'link', 'negation', 'verdict', 'check']),
+    // `kept`: an act on the solo sheet, judged only by « Vérifier ma preuve ».
+    result: z.enum(['ok', 'wrong', 'not_enough', 'empty', 'locked', 'kept']),
     misconceptionId: Id.optional(),
     refs: z.array(z.string().max(60)).max(8).optional(),
   }),
@@ -400,6 +401,26 @@ export const EventSchema = z.discriminatedUnion('t', [
     correct: z.boolean().optional(),
     filter: z.enum(['all', 'nouvelle', 'en_cours', 'reussie']).optional(),
   }),
+  // The « Bac » tab (C4, D117): its own session `bac-…`, exerciseId `bac`,
+  // questionId the section, `stepId` the paper id (or `all`). Ids only.
+  z.strictObject({
+    ...base,
+    t: z.literal('bac'),
+    action: z.enum([
+      'paper',
+      'all',
+      'view',
+      'chapter',
+      'exercise',
+      'soon',
+      'notify',
+      'wording',
+    ]),
+    view: z.enum(['year', 'chapter']).optional(),
+    chapter: Id.optional(),
+    n: z.number().int().min(1).max(6).optional(),
+    appId: Id.optional(),
+  }),
   // «Demande au prof» under a help level (D110, docs/AI_HELP_PLAN.md §8):
   // `stepId` is the step (frame id). No text: ids, the model, the time and
   // the cost only. `asked` per press; then `shown` (an answer passed the
@@ -431,6 +452,16 @@ export const EventSchema = z.discriminatedUnion('t', [
     /** The prepared question (q1, q2, q3) of the step. */
     helpQuestionId: Id.optional(),
     helped: z.boolean().optional(),
+  }),
+  // The board's writing dock (D97) folded to its «J'écris ma ligne» bar or
+  // opened again (D121), in the `board-…` session; `stepId` is the step, or
+  // `solo`. `via`: `help` a help level opened (automatic), `scroll` his
+  // finger took the board up, `tap` his tap on the bar.
+  z.strictObject({
+    ...base,
+    t: z.literal('dock'),
+    action: z.enum(['fold', 'unfold']),
+    via: z.enum(['help', 'scroll', 'tap']),
   }),
 ]);
 export type Event = z.infer<typeof EventSchema>;

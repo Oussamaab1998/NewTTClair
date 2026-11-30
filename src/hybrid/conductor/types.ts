@@ -66,6 +66,10 @@ export const INSTANT_REASONS = [
   'proof_wrong',
   'proof_not_enough',
   'proof_done',
+  // A proof on the solo sheet: an act kept unjudged, then « Vérifier ma preuve » right or a weak slot.
+  'solo_proof',
+  'solo_proof_ok',
+  'solo_proof_weak',
 ] as const;
 export const LIGHT_REASONS = [
   'free_text',
@@ -202,6 +206,17 @@ export type SoloPart =
       options: { id: string; copy: string }[];
       /** The sentence he chose right, as written on the copy (null: not yet). */
       written: string | null;
+    }
+  | {
+      kind: 'proof';
+      frameId: string;
+      title: string;
+      status: 'open' | 'locked' | 'done';
+      spec: ProofSpec;
+      /** His proof so far; `last` is set by « Vérifier ma preuve » only. */
+      record: ProofRecord;
+      /** His proof as the copy writes it, once it is right (null: not yet). */
+      written: string[] | null;
     }
   | {
       kind: 'calc';

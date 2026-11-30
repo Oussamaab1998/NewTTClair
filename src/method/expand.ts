@@ -445,7 +445,7 @@ function expandOne(
     header: x.header,
     short: x.short,
     group,
-    frame: { type: 'proof', spec: x.spec },
+    frame: { type: 'proof', spec: x.spec, copy: x.copy },
   });
   /** The picks and extras that follow `afterId`, and the ones that follow those. */
   const routeAfter = (afterId: string, group: string): MethodFrameStep[] => [
@@ -457,6 +457,8 @@ function expandOne(
       .flatMap(x => [extraFrame(x, group), ...routeAfter(x.id, group)]),
     ...m.proofs
       .filter(x => x.after === afterId && x.id !== afterId)
+      // Its group places it in his route (after the lines it gathers); a
+      // proof with a plan card's id works that card (the map reads its id).
       .flatMap(x => [proofFrame(x, group), ...routeAfter(x.id, group)]),
   ];
   /** A card with no lines frame of its own (a recognise pick) is worked by the pick that has its id. */

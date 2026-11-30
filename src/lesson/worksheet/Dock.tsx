@@ -7,8 +7,9 @@
  * inline, as before (the Formules drills, the warm-up).
  *
  * On a key only the slot redraws (useSyncExternalStore), not the scroll
- * above it. The keys fold away while he scrolls up to read his lines; a tap
- * on the line or the « Clavier » button brings them back.
+ * above it. The dock folds to one bar, «J'écris ma ligne» (D121, mockup
+ * option A), while he scrolls up to read his lines and when a help level
+ * opens; a tap on the bar brings it back, his line as he left it.
  */
 import React, {
   createContext,
@@ -24,15 +25,27 @@ export interface DockState {
   /** The Worksheet whose writing part is shown (one at a time). */
   owner: string | null;
   el: ReactNode;
-  /** The chips and keys are folded away (the line stays). */
+  /** Folded to one bar: the line, its chips and its keys are put away (kept). */
   folded: boolean;
 }
+
+/**
+ * Why the dock folded or unfolded (the `dock` event, docs/DATA.md): `help` a
+ * help level opened (automatic), `scroll` his finger took the board up,
+ * `tap` his tap on the bar.
+ */
+export type DockVia = 'help' | 'scroll' | 'tap';
 
 const EMPTY: DockState = { owner: null, el: null, folded: false };
 
 export class DockStore {
   private state: DockState = EMPTY;
   private listeners = new Set<() => void>();
+
+  /** `onFold`: told each time the dock folds or unfolds (not when a line comes or goes). */
+  constructor(
+    private readonly onFold?: (folded: boolean, via: DockVia) => void,
+  ) {}
 
   subscribe = (listener: () => void) => {
     this.listeners.add(listener);
@@ -63,10 +76,18 @@ export class DockStore {
     }
   }
 
-  fold(folded: boolean) {
-    if (this.state.folded !== folded && this.state.owner !== null) {
-      this.emit({ ...this.state, folded });
+  /** Folds or unfolds the line shown; false when nothing changed (no line, or already so). */
+  fold(folded: boolean, via: DockVia): boolean {
+    if (this.state.folded === folded || this.state.owner === null) {
+      return false;
     }
+    this.emit({ ...this.state, folded });
+    try {
+      this.onFold?.(folded, via);
+    } catch {
+      // The board never stops for its notes.
+    }
+    return true;
   }
 }
 

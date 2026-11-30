@@ -22,6 +22,7 @@ import { stepKey, type ResolvedAnswer } from '../../content/loader';
 import { fractionToPlain } from '../../engine/format';
 import type { Fraction } from '../../engine/rational';
 import type { Graph, GraphNode } from '../../method/graph';
+import type { ProofAct } from '../../proof/state';
 import { roadView } from '../tour/tour';
 import { ctxFor, dontKnow, line, order, pick, playOn } from './playKit';
 import type { QuestionCtx } from './conductor';
@@ -47,6 +48,26 @@ const val = (id: string): string => fractionToPlain(loaded().values.get(id)!);
 const w = (f: Fraction): string => fractionToPlain(f);
 
 const methodOf = (q: string): string => `m${q}`;
+/** An act on the proof chain of a frame (C1). */
+const proof = (act: ProofAct): StudentAct => ({ kind: 'proof', act });
+/** ln B.3's proof, right: each step's sentence then its reasons (s4 is his signs line). */
+const B3_PROOF: StudentAct[] = [
+  proof({ t: 'claim_pick', step: 's1', card: 's1_ok' }),
+  proof({ t: 'reasons', step: 's1', refs: ['an.continuite-usuelles'] }),
+  proof({ t: 'claim_pick', step: 's2', card: 's2_ok' }),
+  proof({ t: 'reasons', step: 's2', refs: ['q:B.2.b'] }),
+  proof({ t: 'claim_pick', step: 's3', card: 's3_ok' }),
+  proof({
+    t: 'reasons',
+    step: 's3',
+    refs: ['step:s1', 'step:s2', 'an.bijection', 'q:B.1'],
+  }),
+  proof({
+    t: 'reasons',
+    step: 's5',
+    refs: ['step:s4', 'step:s2', 'an.monotone-ordre'],
+  }),
+];
 
 function graphOf(ctx: QuestionCtx, frameId: string): Graph {
   const a = ctx.loaded.answers.get(stepKey.main(ctx.questionId, frameId)) as
@@ -222,10 +243,10 @@ const STEPS: Record<string, () => StudentAct[]> = {
     }
     const [lo, hi] = s.bounds;
     return [
-      pick('k_bij'),
       line(`f(${lo})<0`),
       line(`f(${hi})>0`),
       line(`${lo}<${ALPHA}<${hi}`),
+      ...B3_PROOF,
     ];
   },
   ln1B4a: () => {
@@ -266,7 +287,13 @@ const REASONS: Record<string, string[]> = {
   ln1B1c: ['pick_ok', 'credit', 'pick_ok'],
   ln1B2a: ['pick_ok', 'credit', 'credit'],
   ln1B2b: ['pick_ok', 'pick_ok', 'pick_ok'],
-  ln1B3: ['pick_ok', 'line_note', 'credit', 'credit'],
+  ln1B3: [
+    'line_note',
+    'credit',
+    'credit',
+    ...Array<'proof_ok'>(6).fill('proof_ok'),
+    'proof_done',
+  ],
   ln1B4a: ['credit', 'pick_ok', 'credit', 'credit'],
   ln1B4b: ['credit', 'credit', 'pick_ok'],
   ln1B5: ['pick_ok', 'pick_ok', 'pick_ok', 'component_result'],
@@ -356,6 +383,9 @@ const INSTANT = new Set([
   'recipe',
   'similar_line',
   'similar_review',
+  // The proof chain of B.3 (C1): the engine judges each act, no AI call.
+  'proof_ok',
+  'proof_done',
 ]);
 
 const QUESTIONS = Object.keys(STEPS);
@@ -582,7 +612,7 @@ describe(`${ID}: the plan's wrong lines are named at once`, () => {
     if (s.kind !== 'signs' || !s.bounds) {
       throw new Error('no printed bounds');
     }
-    expect(slipAt('ln1B3', 3, `0,46<${ALPHA}<${s.bounds[0]}`)).toEqual(
+    expect(slipAt('ln1B3', 2, `0,46<${ALPHA}<${s.bounds[0]}`)).toEqual(
       named('alpha_outside'),
     );
     const slope = w(nodeOf('ln1B4a', 'c_slope', 'slope').value);
@@ -609,9 +639,39 @@ describe(`${ID}: the plan's wrong lines are named at once`, () => {
     ]);
     expect(r.reasons.slice(-2)).toEqual(['pick_wrong', 'pick_ok']);
     expect(r.at).toBe('mln1A1b.recipe');
-    const tvi = playOn(ID, 'ln1B3', [pick('k_exist'), pick('k_bij')]);
-    expect(tvi.reasons.slice(-2)).toEqual(['pick_wrong', 'pick_ok']);
-    expect(tvi.at).toBe('mln1B3.c_signs');
+  });
+
+  it('B.3 proof: a wrong sentence, the TVI for uniqueness, « vrai, mais pas assez », then right', () => {
+    const lines = STEPS.ln1B3!().slice(0, 3);
+    const r = playOn(ID, 'ln1B3', [
+      ...lines,
+      proof({ t: 'claim_pick', step: 's1', card: 's1_r' }),
+      proof({ t: 'claim_pick', step: 's1', card: 's1_ok' }),
+      proof({ t: 'reasons', step: 's1', refs: ['an.continuite-usuelles'] }),
+      proof({ t: 'claim_pick', step: 's2', card: 's2_ok' }),
+      // f' and its sign, without question A.2 (x² − ln x > 0): true, not enough.
+      proof({ t: 'reasons', step: 's2', refs: ['q:B.2.a', 'an.signe-derivee'] }),
+      proof({ t: 'reasons', step: 's2', refs: ['q:B.2.b'] }),
+      proof({ t: 'claim_pick', step: 's3', card: 's3_ok' }),
+      proof({ t: 'reasons', step: 's3', refs: ['an.tvi'] }),
+    ]);
+    expect(r.at).toBe('mln1B3.c_tvi');
+    expect(r.reasons.slice(4)).toEqual([
+      'proof_wrong',
+      'proof_ok',
+      'proof_ok',
+      'proof_ok',
+      'proof_not_enough',
+      'proof_ok',
+      'proof_ok',
+      'proof_wrong',
+    ]);
+    const last = r.state.proofs?.['mln1B3.c_tvi']?.last;
+    expect(last).toEqual({
+      result: 'wrong',
+      slot: 's3',
+      misconceptionId: 'proof.tvi_for_unique',
+    });
   });
 });
 

@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { CURRICULUM } from '../../src/content/curriculum';
+import type { ExerciseSubject } from '../../src/content/schema';
 import {
   AR_TODO,
   filesOf,
@@ -31,6 +32,7 @@ import {
   ROOT,
 } from './files';
 
+/** The subjects an exercise can be built in today (their engines exist). */
 const SUBJECTS = ['probability', 'analysis'] as const;
 /** An exercise of the app to copy the shape from, by subject. */
 const MODEL: Record<(typeof SUBJECTS)[number], string> = {
@@ -38,6 +40,14 @@ const MODEL: Record<(typeof SUBJECTS)[number], string> = {
     'bac2022p-sc-ex2 (a probability tree) or bac2022c-ex2 (counting, a law, the binomial law)',
   analysis: 'bac2022c-ex4 (a function: parity, limits, derivative, variations)',
 };
+/**
+ * Subjects the app knows (C2: tag, colour, labels) whose engine is not built
+ * yet: the phase of docs/bac/maths/CAPABILITIES_PLAN.md that builds it.
+ */
+const WAITING: Record<
+  Exclude<ExerciseSubject, (typeof SUBJECTS)[number]>,
+  number
+> = { arithmetic: 2, complex: 3, geometry: 4, space: 5 };
 
 function fail(message: string): never {
   console.error(`\n${message}\n`);
@@ -99,6 +109,13 @@ function create(id: string, args: string[]): void {
   if (!chapterId || !subject) {
     fail(
       'usage: npm run new-exercise -- <id> --chapter <chapter-id> --subject probability|analysis [--section <section>] [--number <n>]',
+    );
+  }
+  if (subject in WAITING) {
+    fail(
+      `The subject ${subject} is known to the app, but its engine is not built yet: phase ${
+        WAITING[subject as keyof typeof WAITING]
+      } of docs/bac/maths/CAPABILITIES_PLAN.md. Ask the owner.`,
     );
   }
   if (!(SUBJECTS as readonly string[]).includes(subject)) {

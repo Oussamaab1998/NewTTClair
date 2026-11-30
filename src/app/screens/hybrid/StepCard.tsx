@@ -79,7 +79,7 @@ import { FillLine } from './ladder/FillLine';
 import { AiHelpPanel } from './aihelp/AiHelpPanel';
 import { QuestionsPanel } from './aihelp/QuestionsPanel';
 import { FigureView } from './FigureView';
-import { DockHidden } from '../../../lesson/worksheet/Dock';
+import { DockHidden, useDock } from '../../../lesson/worksheet/Dock';
 import { LanguageChip } from './LanguageChip';
 import { LineEntry } from './LineEntry';
 import { TreeCasePanel } from './TreeCasePanel';
@@ -538,6 +538,8 @@ export function StepCard(p: StepCardProps) {
     caseId: string | null;
     level: number;
   }>({ frameId: null, ids: new Set(), caseId: null, level: 0 });
+  // The board's dock (D97): a help level that opens folds it (D121).
+  const dock = useDock();
   useEffect(() => {
     const s = seen.current;
     const newStep = s.frameId !== frame.frameId;
@@ -555,6 +557,12 @@ export function StepCard(p: StepCardProps) {
     // at the button he pressed (UX test 2026-11-24, B6).
     const helped = !newStep && level > s.level;
     s.level = level;
+    // ... and the line he writes folds to its «J'écris ma ligne» bar, so the
+    // help gets the screen (D121, mockup option A). Only a line in the dock
+    // folds (nothing to fold on a pick); a tap on the bar brings it back.
+    if (helped) {
+      dock?.fold(true, 'help');
+    }
     const key = helped
       ? 'ladder'
       : fresh
@@ -569,7 +577,7 @@ export function StepCard(p: StepCardProps) {
     if (key && onReveal) {
       onReveal(() => (key === 'card' ? 0 : tops.current.get(key)));
     }
-  }, [p.exchanges, caseId, frame.frameId, level, onReveal]);
+  }, [p.exchanges, caseId, frame.frameId, level, onReveal, dock]);
 
   return (
     <View

@@ -150,11 +150,19 @@ export const color = {
   subject: {
     analysis: v(p.pen, n.penFill),
     probability: v(p.teal700, n.tealFill),
+    arithmetic: v(p.violet700, n.violetFill),
+    complex: v(p.plum700, n.plumFill),
+    geometry: v(p.olive700, n.oliveFill),
+    space: v(p.sea700, n.seaFill),
   },
   /** Behind a subject's icon (home domain cards). */
   subjectTint: {
     analysis: v(p.penTint, n.penTint),
     probability: v(p.teal50, n.tealTint),
+    arithmetic: v(p.violet50, n.violetTint),
+    complex: v(p.plum50, n.plumTint),
+    geometry: v(p.olive50, n.oliveTint),
+    space: v(p.sea50, n.seaTint),
   },
   /** Behind the sheet and menus. */
   scrim: v(p.inkScrim, n.scrim),
@@ -754,6 +762,11 @@ export const katex = {
   paddingY: 2,
   /** Height guess (in font sizes) until the WebView reports its size. */
   initialHeightRatio: 2,
+  /** A bac paper's wording (C4): its line height and a sub-question's indent (em). */
+  wordingLineHeight: 1.5,
+  wordingIndentEm: 1.4,
+  /** The gap a blank line leaves between paragraphs (em). */
+  wordingGapEm: 0.6,
 } as const;
 
 /**

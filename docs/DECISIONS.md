@@ -905,4 +905,19 @@ The owner tested the tree exercise with a real student on Android, then approved
     - the asymptote marker asks the engine's limit when the probe cannot confirm it;
     - a one-sided limit's + or − is drawn as ⁺ ⁻;
     - a line starting with sqrt(, ln(, exp( is no longer read as a label.
-  - **Next (approved, not built):** when a help level opens on a line step, the keypad folds into a «J'écris ma ligne» bar (mockup option A).
+  - **The keypad folds when help opens (approved as mockup option A; built 2026-11-29, uncommitted):** when a help level opens on a line step, the keypad folds into a «J'écris ma ligne» bar.
+    - **What he sees:** the dock (his line, «Valider», the chips, the keys) folds to one bar: a keyboard icon, «J'écris ma ligne», a chevron up. The help gets the screen. One tap on the bar opens the dock again with his line exactly as he left it. The help stays where it is (the screen does not move).
+    - **One fold, not two:** this is the D97 fold. The fold when he scrolls up to read is now the same bar. Before, his line stayed visible above a «Clavier ▴» button. A pick has no dock, so nothing folds there. The solo sheet has no help levels («Bloqué ?» opens the hand-over instead), so it is unchanged.
+    - **Logged:** a new `dock` event `{ action: "fold" | "unfold", via: "help" | "scroll" | "tap" }` in the board's `board-…` session (docs/DATA.md). `help` is the automatic fold.
+    - **Files:**
+      - `src/lesson/worksheet/Dock.tsx`: `fold(folded, via)` reports each change;
+      - `src/lesson/worksheet/Worksheet.tsx`: the folded bar;
+      - `src/app/screens/hybrid/StepCard.tsx`: a help level that opens folds the dock;
+      - `src/app/screens/hybrid/HybridLessonScreen.tsx`: logs the event, scroll fold, `eventSink` prop for tests;
+      - `src/app/screens/hybrid/useHybridSession.ts`: `note`, one board log shared with `error_noted`;
+      - `src/telemetry/events.ts` (+ test);
+      - `src/i18n/fr.json` and `ar-TN.json`: `worksheet.unfold`, `unfoldHint`;
+      - tests in `src/app/screens/hybrid/DockFold.test.tsx` and `src/lesson/worksheet/WorksheetPad.test.tsx`;
+      - screens in `docs/screens/keypad-fold/`.
+    - No change to grading, the conductor or the AI prompts.
+- **D122. The owner's derja word review** (owner, 2026-11-30, from the doc «Mots en derja à vérifier» and a reviewer's report). Numerator / denominator are «البسط» / «المقام» («الفوق / التحت» stay only for above / below: which curve is above, a bound from above or below); the student's method is «الطريقة» (was «الوصفة»); one ball is «كورة حمرة / بيضة / كحلة»; an earlier question is «كي قرينا». Every math word whose French is simple goes in French as its own `fr` run, the Arabic around it agreeing with the French gender (list in `docs/DERJA_PASS.md`, «Owner's word review»); «الكسر», «الصفر», «البسط», «المقام», «العدد», «النتيجة» stay Arabic. Applied to all content and the Arabic UI texts, the AI prompts (`promptAnalysis.ts`, `help/prompt.ts`, `workedExample.ts`) and their pinned hashes; old-version fixtures left as they were. A sentence where the French word would sit right next to another French run, or would leave no Arabic at all, keeps its Arabic word. Still `reviewed: false` until a Tunisian maths teacher reads it.
