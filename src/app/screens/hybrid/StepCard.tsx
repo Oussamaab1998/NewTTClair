@@ -95,7 +95,13 @@ import type { ConductorState } from '../../../hybrid/conductor/types';
 import type { StepNotation } from '../../../method/graph';
 
 /** Frames where «ما نعرفش» gives a hint (similar questions are without help). */
-const HELPED = new Set<FrameView['type']>(['plan', 'read', 'lines', 'cards', 'proof']);
+const HELPED = new Set<FrameView['type']>([
+  'plan',
+  'read',
+  'lines',
+  'cards',
+  'proof',
+]);
 /** A folded answer (pointing toward the reading direction), and an open one. */
 const FOLDED_MARK = '◂';
 const OPEN_MARK = '▾';
@@ -491,6 +497,8 @@ export function StepCard(p: StepCardProps) {
       ? t('hybrid.step.dontKnow')
       : level >= 3
       ? t('hybrid.ladder.reveal')
+      : level === 1 && ladder.kinds !== undefined
+      ? t('hybrid.ladder.next1Kinds') // level 2 comes in three kinds (D125)
       : t(`hybrid.ladder.next${level as 0 | 1 | 2}`);
   const caseBusy: CaseBusy = busy('case_list')
     ? 'list'
@@ -1072,7 +1080,10 @@ const styles = StyleSheet.create({
     borderColor: theme.color.border,
     borderWidth: theme.border.thin,
     borderRadius: theme.radius.card,
-    padding: theme.space.xxl,
+    // Narrow sides: the help cards nest inside it, so every point counts
+    // on a phone (owner, 2026-12-03).
+    paddingVertical: theme.space.xxl,
+    paddingHorizontal: theme.space.md,
     gap: theme.space.md,
   },
   header: {

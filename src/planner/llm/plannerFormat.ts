@@ -52,6 +52,8 @@ export const LLM_PROPS_EXCLUDED: Partial<Record<ComponentName, string[]>> = {
   // Simulation 2026-10-22: invented marker fields; the curve alone is enough.
   // Its title's name (h, g, k): the exercise's own function, content only.
   FunctionPlot: ['markers', 'name'],
+  // Its slope reading's name (g): a help picture's model, content only.
+  TangentSlope: ['name'],
   // Where the slider starts: a mistake's picture in the content (F1) only.
   LimitExplorer: ['startX'],
   // The lesson board's gate (authored script frames only): the AI never holds a stage.

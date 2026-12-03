@@ -137,6 +137,14 @@ const samples: Record<EventType, Record<string, unknown>> = {
     helpQuestionId: 'q2',
   },
   dock: { t: 'dock', action: 'fold', via: 'help' },
+  help_kind: {
+    t: 'help_kind',
+    action: 'switched',
+    level: 2,
+    kind: 'rule',
+    from: 'picture',
+  },
+  explain_pref: { t: 'explain_pref', source: 'warmup', choice: 'picture' },
   error_noted: {
     t: 'error_noted',
     misconceptionId: 'mut.adds_along_path',

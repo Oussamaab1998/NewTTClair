@@ -112,10 +112,60 @@ export type HelpQuestion = z.infer<typeof HelpQuestionSchema>;
 /** A step's questions: exactly three (D111). */
 export const QUESTIONS_PER_STEP = 3;
 
+/**
+ * D125 (docs/HELP_KINDS_PLAN.md): levels 1 and 2 come in three kinds,
+ * «Dessin», «Exemple», «Règle», and the one that helps HIM opens first.
+ * Two of the six slots already exist: level 1's «Règle» is `idea` (the idea
+ * in words with its legend) and level 2's «Exemple» is `example`. `kinds`
+ * holds the four others.
+ */
+export const EXPLANATION_KINDS = ['picture', 'example', 'rule'] as const;
+export type ExplanationKind = (typeof EXPLANATION_KINDS)[number];
+
+/** «Dessin»: a picture drawn read-only and what to look at in it. */
+const pictureSchema = (maxSay: number) =>
+  z.strictObject({
+    say: z.array(RichSchema).min(1).max(maxSay),
+    figure: ComponentSpecSchema,
+    legend: z.array(LegendRowSchema).max(3).optional(),
+  });
+
+/** Level 1's «Exemple»: one or two number lines (ln 0,001 ≈ −6,91), then what they show. */
+export const IdeaExampleSchema = z.strictObject({
+  lines: z.array(ExampleLineSchema).min(1).max(2),
+  after: RichSchema.optional(),
+});
+
+/** Level 2's «Règle»: the rule in one to three clean lines. */
+export const RuleKindSchema = z.strictObject({
+  lines: z.array(ExampleLineSchema).min(1).max(3),
+  note: RichSchema.optional(),
+});
+
+export const KindsSchema = z.strictObject({
+  /** Level 1: short (one sentence, a small picture, one or two lines). */
+  idea: z.strictObject({
+    picture: pictureSchema(1),
+    example: IdeaExampleSchema,
+  }),
+  /** Level 2: full. */
+  example: z.strictObject({
+    picture: pictureSchema(2),
+    rule: RuleKindSchema,
+  }),
+});
+export type Kinds = z.infer<typeof KindsSchema>;
+
 export const LadderSchema = z.strictObject({
   idea: IdeaSchema,
   example: ExampleSchema,
   method: MethodSchema,
+  /**
+   * The four kind pieces of D125. Optional while the exercises built
+   * before it are migrated (`KINDS_PENDING` in checks.ts); required on
+   * every step of any other exercise.
+   */
+  kinds: KindsSchema.optional(),
   /**
    * Three prepared questions with their answers (D111). Optional while the
    * exercises written before D111 get theirs (`QUESTIONS_PENDING` in

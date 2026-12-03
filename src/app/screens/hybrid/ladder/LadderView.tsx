@@ -10,21 +10,38 @@
  *    fill (FillLine).
  * The levels already read fold to one line each (he can open one again);
  * the one just opened is shown whole. Content: src/content/help.
+ *
+ * D125 (docs/HELP_KINDS_PLAN.md): when the step has its `kinds`, levels 1
+ * and 2 come in three kinds, «Dessin», «Exemple», «Règle», as tabs; the
+ * kind of `kindOrder` opens first (his profile's, stage 3) and he can switch
+ * with one tap. Each level logs the kind it opened with and every switch
+ * (`help_kind`). Level 3 is the same for everyone.
  */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import type { Ladder } from '../../../../content/help/schema';
+import type {
+  ExplanationKind,
+  Kinds,
+  Ladder,
+} from '../../../../content/help/schema';
+import {
+  DEFAULT_KIND_ORDER,
+  type KindOrder,
+  type KindWhy,
+} from '../../../../ai/profile/kinds';
 import type { Rich } from '../../../../content/schema';
 import { RichView } from '../../../../lesson/feed/RichView';
 import { MathBlock } from '../../../../lesson/math/MathBlock';
 import { theme } from '../../../../theme';
 import { AiHelpPanel } from '../aihelp/AiHelpPanel';
 import { QuestionsPanel } from '../aihelp/QuestionsPanel';
+import { useAiHelpContext } from '../aihelp/useAiHelp';
 import { FigureView } from '../FigureView';
 import { FillLine } from './FillLine';
+import { KIND_ICON } from './kindIcons';
 
 const FOLDED_MARK = '◂';
 const OPEN_MARK = '▾';
@@ -111,18 +128,219 @@ function Tile({ level, small = false }: { level: Level; small?: boolean }) {
   );
 }
 
-function Title({ level }: { level: Level }) {
+function Title({ level, kinds = false }: { level: Level; kinds?: boolean }) {
   const { t } = useTranslation();
+  // Level 2 in three kinds is not only «un exemple résolu» (D125).
+  const name = kinds && level === 2 ? 'explain' : KIND[level];
   return (
     <View style={styles.titleRow}>
       <Tile level={level} />
       <View style={styles.titleWords}>
         <Text style={styles.title} accessibilityRole="header">
-          {t(`hybrid.ladder.${KIND[level]}`)}
+          {t(`hybrid.ladder.${name}`)}
         </Text>
-        <Text style={styles.subtitle}>
-          {t(`hybrid.ladder.${KIND[level]}Sub`)}
-        </Text>
+        <Text style={styles.subtitle}>{t(`hybrid.ladder.${name}Sub`)}</Text>
+      </View>
+    </View>
+  );
+}
+
+/** Why a kind opens first (D125): his profile, his warm-up answer, his choice. */
+export { DEFAULT_KIND_ORDER };
+export type { KindOrder, KindWhy };
+type KindLevel = 1 | 2;
+
+/** The three tabs; the one he reads is filled. */
+function KindTabs({
+  level,
+  order,
+  selected,
+  onSelect,
+}: {
+  level: KindLevel;
+  order: readonly ExplanationKind[];
+  selected: ExplanationKind;
+  onSelect: (k: ExplanationKind) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <View
+      style={styles.tabs}
+      accessibilityRole="tablist"
+      accessibilityLabel={t('hybrid.ladder.kinds.label')}
+    >
+      {order.map(k => {
+        const on = k === selected;
+        const color = on ? theme.color.textOnAccent : theme.color.ink;
+        return (
+          <Pressable
+            key={k}
+            style={[styles.tab, on && styles.tabOn]}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            testID={`ladder-kind-${level}-${k}`}
+            onPress={() => onSelect(k)}
+          >
+            <Svg
+              width={theme.size.ladderMark}
+              height={theme.size.ladderMark}
+              viewBox="0 0 24 24"
+              accessible={false}
+              importantForAccessibility="no-hide-descendants"
+            >
+              <Path
+                d={KIND_ICON[k]}
+                fill="none"
+                stroke={color}
+                strokeWidth={theme.border.thick}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </Svg>
+            <Text style={[styles.tabLabel, on && styles.tabLabelOn]}>
+              {t(`hybrid.ladder.kinds.${k}`)}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** One line under the tabs: why this kind came first (none by default). */
+function WhyLine({ why, kind }: { why: KindWhy; kind: ExplanationKind }) {
+  const { t } = useTranslation();
+  if (why === 'default') {
+    return null;
+  }
+  return (
+    <View style={styles.why} testID="ladder-kind-why">
+      <View style={styles.whyDot} />
+      <Text style={styles.whyText}>
+        {t(`hybrid.ladder.why.${why}`, {
+          kind: t(`hybrid.ladder.kindWith.${kind}`),
+        })}
+      </Text>
+    </View>
+  );
+}
+
+/** Solved or rule lines: a short sentence, then the line, left to right. */
+function Lines({
+  lines,
+  testID,
+}: {
+  lines: readonly { say?: Rich | undefined; math: string }[];
+  testID: string;
+}) {
+  return (
+    <>
+      {lines.map((l, i) => (
+        <View key={i} style={styles.solved} testID={`${testID}-${i}`}>
+          {l.say && (
+            <RichView rich={l.say} fontSize={theme.font.size.callout} />
+          )}
+          <View style={styles.math}>
+            <MathBlock latex={l.math} fontSize={theme.font.size.reading} />
+          </View>
+        </View>
+      ))}
+    </>
+  );
+}
+
+/** «Dessin»: what to look at, then the picture. */
+function PictureBody({
+  picture,
+  level,
+}: {
+  picture: Kinds['idea']['picture'] | Kinds['example']['picture'];
+  level: KindLevel;
+}) {
+  return (
+    <>
+      <Paragraphs list={picture.say} />
+      <FigureView
+        spec={picture.figure}
+        signature={`ladder-kind-${level}-picture`}
+        testID={`ladder-kind-${level}-figure`}
+      />
+      {picture.legend && (
+        <Legend rows={picture.legend} testID={`ladder-kind-${level}-legend`} />
+      )}
+    </>
+  );
+}
+
+/** Level 1 or 2 of a step with its kinds: the tabs, then the kind he reads. */
+function KindCard({
+  level,
+  ladder,
+  kinds,
+  kind,
+  first,
+  why,
+  order,
+  onSelect,
+}: {
+  level: KindLevel;
+  ladder: Ladder;
+  kinds: Kinds;
+  kind: ExplanationKind;
+  first: ExplanationKind;
+  why: KindWhy;
+  order: readonly ExplanationKind[];
+  onSelect: (k: ExplanationKind) => void;
+}) {
+  const body =
+    level === 1 ? (
+      kind === 'picture' ? (
+        <PictureBody picture={kinds.idea.picture} level={1} />
+      ) : kind === 'example' ? (
+        <>
+          <Lines lines={kinds.idea.example.lines} testID="ladder-kind-1-line" />
+          {kinds.idea.example.after && (
+            <RichView
+              rich={kinds.idea.example.after}
+              fontSize={theme.font.size.callout}
+            />
+          )}
+        </>
+      ) : (
+        <IdeaBody ladder={ladder} />
+      )
+    ) : kind === 'picture' ? (
+      <PictureBody picture={kinds.example.picture} level={2} />
+    ) : kind === 'example' ? (
+      <ExampleBody ladder={ladder} />
+    ) : (
+      <>
+        <Rule testID="ladder-kind-2-rule-box">
+          <Lines lines={kinds.example.rule.lines} testID="ladder-kind-2-line" />
+        </Rule>
+        {kinds.example.rule.note && (
+          <RichView
+            rich={kinds.example.rule.note}
+            fontSize={theme.font.size.callout}
+          />
+        )}
+      </>
+    );
+  return (
+    <View style={styles.card} testID={`ladder-level-${level}`}>
+      <Title level={level} kinds />
+      <KindTabs
+        level={level}
+        order={order}
+        selected={kind}
+        onSelect={onSelect}
+      />
+      {kind === first && <WhyLine why={why} kind={kind} />}
+      <View
+        style={styles.kindBody}
+        testID={`ladder-kind-${level}-body-${kind}`}
+      >
+        {body}
       </View>
     </View>
   );
@@ -187,23 +405,32 @@ function Folded({
   );
 }
 
-function IdeaCard({ ladder }: { ladder: Ladder }) {
+/** Level 1's words and legend (level 1's «Règle» in three kinds). */
+function IdeaBody({ ladder }: { ladder: Ladder }) {
   return (
-    <View style={styles.card} testID="ladder-level-1">
-      <Title level={1} />
+    <>
       <Paragraphs list={ladder.idea.text} />
       {ladder.idea.legend && (
         <Legend rows={ladder.idea.legend} testID="ladder-idea-legend" />
       )}
+    </>
+  );
+}
+
+function IdeaCard({ ladder }: { ladder: Ladder }) {
+  return (
+    <View style={styles.card} testID="ladder-level-1">
+      <Title level={1} />
+      <IdeaBody ladder={ladder} />
     </View>
   );
 }
 
-function ExampleCard({ ladder }: { ladder: Ladder }) {
+/** Level 2's solved example (level 2's «Exemple» in three kinds). */
+function ExampleBody({ ladder }: { ladder: Ladder }) {
   const ex = ladder.example;
   return (
-    <View style={styles.card} testID="ladder-level-2">
-      <Title level={2} />
+    <>
       <Paragraphs list={ex.story} />
       {ex.legend && <Legend rows={ex.legend} testID="ladder-example-legend" />}
       {ex.figure && (
@@ -231,6 +458,15 @@ function ExampleCard({ ladder }: { ladder: Ladder }) {
         />
       </Rule>
       <RichView rich={ex.bridge} fontSize={theme.font.size.callout} />
+    </>
+  );
+}
+
+function ExampleCard({ ladder }: { ladder: Ladder }) {
+  return (
+    <View style={styles.card} testID="ladder-level-2">
+      <Title level={2} />
+      <ExampleBody ladder={ladder} />
     </View>
   );
 }
@@ -296,6 +532,7 @@ export function LadderView({
   onLine,
   frameId,
   revealed = false,
+  kindOrder: orderGiven,
 }: {
   ladder: Ladder;
   /** The levels opened so far (1 to 3); 0 shows nothing. */
@@ -312,12 +549,56 @@ export function LadderView({
    */
   frameId?: string;
   revealed?: boolean;
+  /** Which kind opens first, and why (D125); absent: his profile's (the board's help). */
+  kindOrder?: KindOrder;
 }) {
   const [opened, setOpened] = useState<ReadonlySet<Level>>(new Set());
-  if (level < 1) {
+  const [chosen, setChosen] = useState<
+    Partial<Record<KindLevel, ExplanationKind>>
+  >({});
+  const help = useAiHelpContext();
+  // Taken once when the step's ladder opens: a reading that ends on level 1
+  // may change his profile, never the kind level 1 already opened on.
+  const [kindOrder] = useState<KindOrder>(
+    () => orderGiven ?? help?.kindOrder() ?? DEFAULT_KIND_ORDER,
+  );
+  const shown = useRef(new Set<KindLevel>());
+  const first = kindOrder.order[0] ?? 'picture';
+  const now = Math.min(Math.max(level, 0), 3) as Level | 0;
+  const kinds = ladder.kinds;
+  // A level in three kinds says once which kind it opened with.
+  useEffect(() => {
+    if (
+      kinds === undefined ||
+      frameId === undefined ||
+      (now !== 1 && now !== 2) ||
+      shown.current.has(now)
+    ) {
+      return;
+    }
+    shown.current.add(now);
+    help?.kindEvent({
+      frameId,
+      level: now,
+      action: 'shown',
+      kind: first,
+      why: kindOrder.why,
+    });
+  }, [now, kinds, frameId, help, first, kindOrder.why]);
+  if (now < 1) {
     return null;
   }
-  const now = Math.min(level, 3) as Level;
+  const kindOf = (l: KindLevel) => chosen[l] ?? first;
+  const select = (l: KindLevel, k: ExplanationKind) => {
+    const from = kindOf(l);
+    if (k === from) {
+      return;
+    }
+    setChosen(c => ({ ...c, [l]: k }));
+    if (frameId !== undefined) {
+      help?.kindEvent({ frameId, level: l, action: 'switched', kind: k, from });
+    }
+  };
   const toggle = (l: Level) =>
     setOpened(o => {
       const next = new Set(o);
@@ -327,7 +608,18 @@ export function LadderView({
       return next;
     });
   const card = (l: Level) =>
-    l === 1 ? (
+    kinds !== undefined && (l === 1 || l === 2) ? (
+      <KindCard
+        level={l}
+        ladder={ladder}
+        kinds={kinds}
+        kind={kindOf(l)}
+        first={first}
+        why={kindOrder.why}
+        order={kindOrder.order}
+        onSelect={k => select(l, k)}
+      />
+    ) : l === 1 ? (
       <IdeaCard ladder={ladder} />
     ) : l === 2 ? (
       <ExampleCard ladder={ladder} />
@@ -349,14 +641,18 @@ export function LadderView({
           {opened.has(l) && card(l)}
         </View>
       ))}
-      {card(now)}
+      {card(now as Level)}
       {frameId !== undefined && !revealed && (
-        <AiHelpPanel frameId={frameId} level={now} ladder={ladder} />
+        <AiHelpPanel frameId={frameId} level={now as Level} ladder={ladder} />
       )}
       {/* «Des questions ?»: the step's prepared questions (D111); under the
           solution once it is shown (StepCard). */}
       {frameId !== undefined && !revealed && (
-        <QuestionsPanel frameId={frameId} level={now} ladder={ladder} />
+        <QuestionsPanel
+          frameId={frameId}
+          level={now as Level}
+          ladder={ladder}
+        />
       )}
     </View>
   );
@@ -364,13 +660,65 @@ export function LadderView({
 
 const styles = StyleSheet.create({
   wrap: { gap: theme.space.sm },
+  // D125: the three kinds as one segmented row, always left to right
+  // («Dessin» first on the left, in derja too: owner, 2026-12-03).
+  tabs: {
+    flexDirection: 'row',
+    gap: theme.space.xxs,
+    backgroundColor: theme.color.wash,
+    borderRadius: theme.radius.button,
+    padding: theme.space.xxs,
+  },
+  tab: {
+    flex: 1,
+    minHeight: theme.size.touch,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.space.xs,
+    borderRadius: theme.radius.chip,
+  },
+  tabOn: { backgroundColor: theme.color.inkFill },
+  tabLabel: {
+    ...theme.font.body,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.ink,
+    writingDirection: 'ltr',
+  },
+  tabLabelOn: {
+    fontFamily: theme.font.family.ui.extraBold,
+    color: theme.color.textOnAccent,
+  },
+  // Left to right like the tabs above it (owner, 2026-12-03).
+  why: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.space.xs,
+  },
+  whyDot: {
+    width: theme.space.sm,
+    height: theme.space.sm,
+    borderRadius: theme.space.sm / 2,
+    backgroundColor: theme.color.correct.fill,
+  },
+  whyText: {
+    flex: 1,
+    ...theme.font.small,
+    fontFamily: theme.font.family.ui.bold,
+    color: theme.color.correct.ink,
+    writingDirection: 'ltr',
+    textAlign: 'left',
+  },
+  kindBody: { gap: theme.space.md },
   // Help design A (owner, 2026-11-22): a white card, not a tinted box.
   card: {
     backgroundColor: theme.color.card,
     borderWidth: theme.border.line,
     borderColor: theme.color.border,
     borderRadius: theme.radius.card,
-    padding: theme.space.lg,
+    // It sits inside the step card: narrow sides (owner, 2026-12-03).
+    paddingVertical: theme.space.lg,
+    paddingHorizontal: theme.space.sm,
     gap: theme.space.md,
   },
   method: { gap: theme.space.md },

@@ -377,6 +377,11 @@ export type SecantToTangentProps = z.output<typeof SecantToTangentPropsSchema>;
 export const TangentSlopePropsSchema = z
   .strictObject({
     fn: FnIdSchema,
+    /**
+     * The name in its slope reading, «g'(x)» (default «f'(x)»): a help
+     * picture's own model must not read as the exercise's f. Content only.
+     */
+    name: FnNameSchema.optional(),
     x0: z.number().default(-1),
     domain: IntervalSchema.default([-3, 3]),
     range: IntervalSchema.optional(),

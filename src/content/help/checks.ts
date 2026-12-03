@@ -21,6 +21,8 @@ import { parseLatexSubset } from '../../lesson/math/latexSubset';
 import { evalChain } from '../../method/lineChain';
 import { latexToPlain } from '../../tutor/verify';
 import { parseRat, sameRat } from '../../engine/rationalFormat';
+import { evaluateReal } from '../../engine/expression/evaluate';
+import { parseExpression } from '../../engine/expression/parse';
 import type { Fraction } from '../../engine/rational';
 import { stepKey, type LoadedExercise, type ResolvedAnswer } from '../loader';
 import { findRunIssues } from '../../lesson/rich/runs';
@@ -29,6 +31,7 @@ import {
   QUESTIONS_PER_STEP,
   type HelpFile,
   type HelpQuestion,
+  type Kinds,
   type Ladder,
 } from './schema';
 
@@ -62,8 +65,31 @@ const richTexts = (r: Rich): string[] => [
   ...(r.fr !== undefined ? [r.fr] : []),
 ];
 
+/** The texts of the four kind pieces (D125), when the step has them. */
+function kindRich(k: Kinds | undefined): Rich[] {
+  if (!k) {
+    return [];
+  }
+  const { idea, example } = k;
+  return [
+    ...idea.picture.say,
+    ...(idea.picture.legend ?? []).map(x => x.text),
+    ...idea.example.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(idea.example.after ? [idea.example.after] : []),
+    ...example.picture.say,
+    ...(example.picture.legend ?? []).map(x => x.text),
+    ...example.rule.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(example.rule.note ? [example.rule.note] : []),
+  ];
+}
+
+/** The number and rule lines of the kind pieces. */
+const kindLines = (k: Kinds | undefined) =>
+  k ? [...k.idea.example.lines, ...k.example.rule.lines] : [];
+
 function ladderTexts(l: Ladder): string[] {
   const rich: Rich[] = [
+    ...kindRich(l.kinds),
     ...l.idea.text,
     ...(l.idea.legend ?? []).map(x => x.text),
     ...l.example.story,
@@ -219,11 +245,93 @@ export function textIssues(input: HelpInput): string[] {
   return out;
 }
 
-/** Every numeric line of a small example is true. */
+const APPROX = /\\approx|≈/;
+
+/**
+ * The real value of a LaTeX expression with numbers only (ln, exp, sqrt
+ * and e allowed): \ln 0{,}001 -> -6.907... ; null when it has a letter
+ * the engine cannot compute.
+ */
+export function latexToReal(latex: string): number | null {
+  let s = latex
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\[,;!: ]/g, '')
+    .replace(/\{,\}/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\\times|\\cdot/g, '*')
+    .replace(/\\ln/g, 'ln')
+    .replace(/\\exp/g, 'exp')
+    .replace(/\\sqrt/g, 'sqrt')
+    .replace(/\\mathrm\{e\}/g, 'e');
+  for (let i = 0; i < 8 && /\\[dt]?frac/.test(s); i += 1) {
+    s = s.replace(
+      /\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,
+      (_m, a: string, b: string) => `((${a})/(${b}))`,
+    );
+  }
+  s = s
+    .replace(/[{}]/g, m => (m === '{' ? '(' : ')'))
+    .replace(/,/g, '.')
+    .replace(/(ln|exp|sqrt)\s*(\d+(?:\.\d+)?)/g, '$1($2)')
+    .trim();
+  if (s === '' || /\\/.test(s)) {
+    return null;
+  }
+  const r = parseExpression(s, { variables: [] });
+  if (!r.ok) {
+    return null;
+  }
+  const v = evaluateReal(r.ast);
+  return Number.isFinite(v) ? v : null;
+}
+
+/**
+ * A «≈» line is right to the decimals it shows: its first side, computed by
+ * the engine, rounds to its last side (\\ln 0{,}1 \\approx -2{,}30;
+ * \\frac{1}{1{,}02} \\approx 1 - 0{,}02 = 0{,}98). null when right. A line
+ * it cannot check (an approximation with letters, k(x) ≈ 3 + x, or a
+ * value the engine cannot name, g(7{,}01)) passes, unless `strict`: the
+ * number lines of the kind pieces (D125) must be ones the engine checks.
+ */
+export function approxIssue(latex: string, strict = false): string | null {
+  const parts = latex.split(APPROX);
+  const first = (parts[0] ?? '').split('=').pop() ?? '';
+  const last = ((parts[parts.length - 1] ?? '').split('=').pop() ?? '')
+    .replace(/\{,\}/g, '.')
+    .replace(/,/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\s/g, '');
+  if (!/^-?\d+(\.\d+)?$/.test(last)) {
+    return strict
+      ? `the value after ≈ is not a decimal number: ${latex}`
+      : null;
+  }
+  const value = latexToReal(first);
+  if (value === null) {
+    return strict
+      ? `the engine cannot compute the side before ≈: ${latex}`
+      : null;
+  }
+  const decimals = last.split('.')[1]?.length ?? 0;
+  const tolerance = 0.5 * 10 ** -decimals + 1e-9;
+  return Math.abs(value - Number(last)) <= tolerance
+    ? null
+    : `false line (${value.toFixed(decimals + 2)}): ${latex}`;
+}
+
+/** Every numeric line of a small example and of the kind pieces is true. */
 export function exampleSumIssues(input: HelpInput): string[] {
   const out: string[] = [];
   for (const { q, id, l } of ladders(input)) {
-    for (const line of l.example.lines) {
+    const strict = new Set(kindLines(l.kinds));
+    for (const line of [...l.example.lines, ...strict]) {
+      if (APPROX.test(line.math)) {
+        const issue = approxIssue(line.math, strict.has(line));
+        if (issue) {
+          out.push(`${q}/${id}: ${issue}`);
+        }
+        continue;
+      }
       const sides = numericSides(line.math);
       if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
         out.push(`${q}/${id}: false line: ${line.math}`);
@@ -231,6 +339,46 @@ export function exampleSumIssues(input: HelpInput): string[] {
     }
   }
   return out;
+}
+
+/**
+ * The exercises built before D125, whose steps get their four kind pieces
+ * one exercise at a time (docs/HELP_KINDS_PLAN.md, stages 4 and 5). Remove
+ * an id once its check is green; any other exercise needs them on every step.
+ */
+export const KINDS_PENDING: ReadonlySet<string> = new Set<string>([
+  '3s-se-asymptotes-ex1',
+  '3s-se-asymptotes-ex2',
+  '3s-se-continuite-ex1',
+  '3s-se-denombrement-ex1',
+  '3s-se-denombrement-ex2',
+  '3s-se-etude-fonctions-ex1',
+  '3s-se-fonction-derivee-ex1',
+  '3s-se-fonctions-trigo-ex1',
+  '3s-se-generalites-ex1',
+  '3s-se-limites-continuite-ex1',
+  '3s-se-nombre-derive-ex1',
+  '3s-se-nombre-derive-ex2',
+  '3s-se-probabilites-ex1',
+  '3s-se-probabilites-ex2',
+  '4s-m-exp-ex1',
+  'bac2022c-ex2',
+  'bac2022c-ex4',
+  'bac2022c-sc-ex2',
+  'bac2022p-sc-ex2',
+]);
+
+/** Levels 1 and 2 come in three kinds (D125): every step has the four kind pieces. */
+export function kindIssues(input: HelpInput): string[] {
+  if (KINDS_PENDING.has(input.help.exerciseId)) {
+    return [];
+  }
+  return ladders(input)
+    .filter(({ l }) => l.kinds === undefined)
+    .map(
+      ({ q, id }) =>
+        `${q}/${id}: no kinds (Dessin and Exemple for level 1, Dessin and Règle for level 2)`,
+    );
 }
 
 /** No small example gives a value of the similar questions after the steps. */
@@ -333,6 +481,13 @@ function ladderMath(l: Ladder): string[] {
     ...mathOf(l.example.bridge),
     ...l.example.lines.flatMap(x => [x.math, ...mathOf(x.say)]),
     ...l.method.text.flatMap(mathOf),
+    ...kindRich(l.kinds).flatMap(mathOf),
+    ...(l.kinds
+      ? [l.kinds.idea.picture, l.kinds.example.picture].flatMap(p =>
+          (p.legend ?? []).map(x => x.math),
+        )
+      : []),
+    ...kindLines(l.kinds).map(x => x.math),
     ...(l.method.formula !== undefined ? [l.method.formula] : []),
     ...(l.method.fill?.lead !== undefined ? [l.method.fill.lead] : []),
   ];
@@ -397,11 +552,17 @@ export function giveawayIssues(input: HelpInput): string[] {
 /** Every example figure is a picture the component registry draws. */
 export function figureIssues(input: HelpInput): string[] {
   return ladders(input).flatMap(({ q, id, l }) => {
-    const fig = l.example.figure;
-    const r = fig ? resolveSpec(fig) : null;
-    return r && !r.ok
-      ? [`${q}/${id}: figure refused: ${r.detail.slice(0, 160)}`]
-      : [];
+    const figures = [
+      { where: 'example', fig: l.example.figure },
+      { where: 'level 1 Dessin', fig: l.kinds?.idea.picture.figure },
+      { where: 'level 2 Dessin', fig: l.kinds?.example.picture.figure },
+    ];
+    return figures.flatMap(({ where, fig }) => {
+      const r = fig ? resolveSpec(fig) : null;
+      return r && !r.ok
+        ? [`${q}/${id}: ${where} figure refused: ${r.detail.slice(0, 160)}`]
+        : [];
+    });
   });
 }
 
@@ -578,6 +739,11 @@ export const HELP_CHECKS: readonly {
     id: 'ladders',
     title: 'every line and card step has its 3 levels',
     run: missingLadders,
+  },
+  {
+    id: 'kinds',
+    title: 'levels 1 and 2 come in three kinds: Dessin, Exemple, Règle (D125)',
+    run: kindIssues,
   },
   {
     id: 'extra',

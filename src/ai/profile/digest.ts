@@ -9,6 +9,7 @@ import { SKILLS } from '../../content/skills';
 import type { QuestionNotes } from '../packs/notes';
 import type { StudentProfile } from './profile';
 import { warmupLines } from '../../warmup/warmup';
+import { kindDigestLine } from './kinds';
 
 const MAX_CHARS = 2500;
 
@@ -56,6 +57,10 @@ export function profileDigest(
         warm.answers,
       ).join('\n')}`,
     );
+  }
+  const kinds = kindDigestLine(p);
+  if (kinds !== null) {
+    lines.push(kinds);
   }
   const relevant = prerequisiteClosure([
     ...(notes?.skills ?? []),

@@ -50,7 +50,7 @@ export const trendOf = (slope: number): Trend =>
  */
 export function TangentSlope(p: ViewProps<TangentSlopeProps>) {
   const { t } = useTranslation();
-  const { fn, x0, step, showTable } = p.props;
+  const { fn, name, x0, step, showTable } = p.props;
   const domain = useInterval(p.props.domain);
   const given = p.props.range;
   const range = useMemo<Interval>(
@@ -159,7 +159,7 @@ export function TangentSlope(p: ViewProps<TangentSlopeProps>) {
         testID="tangent-x"
       />
       <MathReadout
-        latex="f'(x)"
+        latex={`${name ?? 'f'}'(x)`}
         value={slope}
         approx
         small={small}

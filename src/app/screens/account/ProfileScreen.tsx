@@ -3,7 +3,8 @@
  * «J'ai un code», «Se connecter». An account: who is signed in (partly
  * hidden), his access and its date, this phone, «Se déconnecter» and
  * «Supprimer mon compte» (asked first). Both: his class with «Changer»,
- * «Mes erreurs», and «Mode nuit» (owner, 2026-11-22: he changes it whenever he
+ * «Ce qui t'aide» with «Commencer toujours par» (D125), «Mes erreurs», and
+ * «Mode nuit» (owner, 2026-11-22: he changes it whenever he
  * wants; the app restarts to load the colours, src/app/nightMode.ts).
  */
 import React, { useState } from 'react';
@@ -16,6 +17,7 @@ import type { KeyValueStore } from '../../../storage/kv';
 import { theme } from '../../../theme';
 import { restartForColours, saveNightChoice } from '../../nightMode';
 import { loadStudentClass } from '../chapters/studentClass';
+import { HelpKindsCard } from './HelpKindsCard';
 import {
   AccountScreen,
   AlertLine,
@@ -223,6 +225,8 @@ export function ProfileScreen({
           </Pressable>
         )}
       </View>
+      {/* D125: what helps him when he is stuck, and his own first kind. */}
+      <HelpKindsCard store={store} />
       {onErrors && (
         <>
           <Text style={shared.section}>{t('account.profile.shortcuts')}</Text>

@@ -11,6 +11,12 @@
  * ✓ or ✗ per rule, in the order of docs/NEW_EXERCISE.md, each ✗ with where
  * to fix it. A few seconds: run it after every piece of work, not at the end.
  * Exit code 1 when a checked stage has a ✗.
+ *
+ *   KINDS_OVERLAY=<file.json> npm run check:exercise -- <id> --stage 3
+ * checks D125 kind pieces before they are in the help file: the overlay is
+ * `{ "<question>": { "<frame>": <kinds> } }`, merged into the help file in
+ * memory (the file on disk is not changed). Several writers can check their
+ * own pieces of one exercise this way, then the pieces are merged once.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -87,6 +93,39 @@ function readFile(file: string): { raw: unknown } | { error: string } {
   } catch (e) {
     return { error: `${rel(file)} is not JSON: ${(e as Error).message}` };
   }
+}
+
+/** The help file with the kind pieces of KINDS_OVERLAY merged in (memory only). */
+function withKindsOverlay(
+  r: { raw: unknown } | { error: string },
+): { raw: unknown } | { error: string } {
+  const file = process.env.KINDS_OVERLAY;
+  if (!file || !('raw' in r)) {
+    return r;
+  }
+  const o = readFile(file);
+  if ('error' in o) {
+    return { error: `KINDS_OVERLAY: ${o.error}` };
+  }
+  const help = JSON.parse(JSON.stringify(r.raw)) as {
+    ladders?: Record<string, Record<string, Record<string, unknown>>>;
+  };
+  const missing: string[] = [];
+  for (const [q, frames] of Object.entries(
+    o.raw as Record<string, Record<string, unknown>>,
+  )) {
+    for (const [f, kinds] of Object.entries(frames)) {
+      const step = help.ladders?.[q]?.[f];
+      if (step) {
+        step.kinds = kinds;
+      } else {
+        missing.push(`${q}/${f}`);
+      }
+    }
+  }
+  return missing.length > 0
+    ? { error: `KINDS_OVERLAY: no such step: ${missing.join(', ')}` }
+    : { raw: help };
 }
 
 // ---------------------------------------------------------------------------
@@ -529,7 +568,7 @@ function check(id: string, fast: boolean): Stage[] {
 
   // Stage 3.
   const s3: Row[] = [];
-  const helpRaw = readFile(files.help);
+  const helpRaw = withKindsOverlay(readFile(files.help));
   const help = 'raw' in helpRaw ? HelpFileSchema.safeParse(helpRaw.raw) : null;
   s3.push(
     row(

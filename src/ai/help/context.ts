@@ -7,7 +7,7 @@
  * Pure: the board passes what it has.
  */
 import { explainLanguage } from '../../i18n/explain';
-import type { Ladder } from '../../content/help/schema';
+import type { ExplanationKind, Ladder } from '../../content/help/schema';
 import type { Rich } from '../../content/schema';
 import type { QuestionCtx } from '../../hybrid/conductor/conductor';
 import type { ConductorState } from '../../hybrid/conductor/types';
@@ -123,6 +123,8 @@ export function helpRequest(o: {
   menu: MenuEntry[];
   /** A prepared question and its answer he asks about (D111). */
   about?: string;
+  /** The kind that helps him, when one is known (D125). */
+  startWith?: ExplanationKind;
 }): HelpRequest {
   return {
     kind: o.kind,
@@ -138,5 +140,7 @@ export function helpRequest(o: {
     menu: o.menu,
     model: HELP_MODEL,
     ...(explainLanguage() === 'fr' && { language: 'fr' as const }),
+    ...(o.startWith !== undefined &&
+      o.kind === 'explain' && { startWith: o.startWith }),
   };
 }

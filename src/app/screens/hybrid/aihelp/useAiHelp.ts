@@ -12,6 +12,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useRef,
   useState,
 } from 'react';
@@ -30,8 +31,18 @@ import {
   type MenuEntry,
 } from '../../../../ai/help';
 import { profileDigest } from '../../../../ai/profile/digest';
-import { loadProfile } from '../../../../ai/profile/profile';
-import type { Ladder } from '../../../../content/help/schema';
+import {
+  applyKindOutcome,
+  kindOrder as orderOf,
+  kindOutcome,
+  type KindOrder,
+} from '../../../../ai/profile/kinds';
+import {
+  emptyProfile,
+  loadProfile,
+  saveProfile,
+} from '../../../../ai/profile/profile';
+import type { ExplanationKind, Ladder } from '../../../../content/help/schema';
 import type { QuestionCtx } from '../../../../hybrid/conductor/conductor';
 import type { ConductorState } from '../../../../hybrid/conductor/types';
 import { errorsDigest, type ErrorFacts } from '../../../../mistakes/aiDigest';
@@ -92,7 +103,30 @@ export interface AiHelpValue {
     action: 'open' | 'tap' | 'explain' | 'feedback',
     extra?: { questionId?: string; helped?: boolean },
   ) => void;
+  /** A help level in three kinds (D125): which kind he saw, and his switches. */
+  kindEvent: (k: KindEventInput) => void;
+  /** The order levels 1 and 2 open in for him, from his profile (D125). */
+  kindOrder: () => KindOrder;
 }
+
+export interface KindEventInput {
+  frameId: string;
+  level: 1 | 2;
+  action: 'shown' | 'switched';
+  kind: ExplanationKind;
+  from?: ExplanationKind;
+  why?: 'default' | 'profile' | 'warmup' | 'chosen';
+}
+
+/** His first kind for «Explique autrement», when his profile knows one (D125). */
+const startWithOf = (
+  p: ReturnType<typeof loadProfile>,
+): { startWith?: ExplanationKind } => {
+  const o = orderOf(p);
+  return o.why === 'default' || o.order[0] === undefined
+    ? {}
+    : { startWith: o.order[0] };
+};
 
 export const AiHelpContext = createContext<AiHelpValue | null>(null);
 
@@ -210,6 +244,78 @@ export function useAiHelp(o: {
     [append],
   );
 
+  // D125: the kind he is reading on each level of a step, until his next
+  // act on the step says whether it helped (src/ai/profile/kinds.ts).
+  const reading = useRef(new Map<string, ExplanationKind>());
+  const readingKey = (frameId: string, level: number) => `${frameId}#${level}`;
+  const prevState = useRef(o.state);
+  useEffect(() => {
+    const prev = prevState.current;
+    const next = o.state;
+    prevState.current = next;
+    if (prev === next) {
+      return;
+    }
+    const outcome = kindOutcome(prev, next);
+    const frameId = prev.route[prev.at];
+    if (outcome === null || frameId === undefined) {
+      return;
+    }
+    const level = prev.progress.ladder as 1 | 2;
+    const key = readingKey(frameId, level);
+    const kind = reading.current.get(key);
+    reading.current.delete(key);
+    if (outcome === 'helped') {
+      // The step is behind him: no reading of it goes on.
+      for (const k of [...reading.current.keys()]) {
+        if (k.startsWith(`${frameId}#`)) {
+          reading.current.delete(k);
+        }
+      }
+    }
+    if (kind === undefined) {
+      return;
+    }
+    const { store } = latest.current;
+    try {
+      const now = Date.now();
+      const profile = loadProfile(store) ?? emptyProfile(now);
+      saveProfile(store, applyKindOutcome(profile, kind, outcome === 'helped'));
+    } catch {
+      // The board never stops for its notes.
+    }
+    append({
+      t: 'help_kind',
+      questionId: latest.current.ctx.questionId,
+      stepId: frameId,
+      action: outcome,
+      level,
+      kind,
+    } as EventDraft);
+  }, [o.state, append]);
+
+  const kindOrder = useCallback(
+    (): KindOrder => orderOf(loadProfile(latest.current.store)),
+    [],
+  );
+
+  const kindEvent = useCallback(
+    (k: KindEventInput) => {
+      reading.current.set(readingKey(k.frameId, k.level), k.kind);
+      append({
+        t: 'help_kind',
+        questionId: latest.current.ctx.questionId,
+        stepId: k.frameId,
+        action: k.action,
+        level: k.level,
+        kind: k.kind,
+        ...(k.from !== undefined && { from: k.from }),
+        ...(k.why !== undefined && { why: k.why }),
+      } as EventDraft);
+    },
+    [append],
+  );
+
   const update = useCallback(
     (id: string, f: (e: HelpEntry) => HelpEntry) =>
       setList(l => l.map(e => (e.id === id ? f(e) : e))),
@@ -301,6 +407,7 @@ export function useAiHelp(o: {
           .map(e => e.answer!.blocks as HelpBlock[]),
         profile: profileDigest(profile, ctx.pack.notes, ctx.exerciseId),
         errors,
+        ...startWithOf(profile),
         menu: menu?.(ctx) ?? [],
       });
       // Earlier answers on this level fold; the new one opens.
@@ -390,5 +497,7 @@ export function useAiHelp(o: {
     feedback,
     componentEvent,
     questionEvent,
+    kindEvent,
+    kindOrder,
   };
 }

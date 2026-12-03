@@ -453,6 +453,31 @@ export const EventSchema = z.discriminatedUnion('t', [
     helpQuestionId: Id.optional(),
     helped: z.boolean().optional(),
   }),
+  // A help level in three kinds (D125, docs/HELP_KINDS_PLAN.md), in the help
+  // session: `shown` the level opened with its first kind (`why` it came
+  // first), `switched` his tap on another kind's tab (`from` the one he
+  // left); `helped` / `missed` his next act on the step after reading that
+  // kind (the step settled; a wrong try or the next level), which the
+  // profile counts (src/ai/profile/kinds.ts).
+  z.strictObject({
+    ...base,
+    t: z.literal('help_kind'),
+    action: z.enum(['shown', 'switched', 'helped', 'missed']),
+    level: z.union([z.literal(1), z.literal(2)]),
+    kind: z.enum(['picture', 'example', 'rule']),
+    from: z.enum(['picture', 'example', 'rule']).optional(),
+    why: z.enum(['default', 'profile', 'warmup', 'chosen']).optional(),
+  }),
+  // What helps him, said by himself (D125): `source` the warm-up question
+  // («Quand tu bloques en maths…», once) or his profile's «Commencer
+  // toujours par»; `choice` a kind, `unsure` («Je ne sais pas encore») or
+  // `auto` («Automatique»). Its own session `explain-…`.
+  z.strictObject({
+    ...base,
+    t: z.literal('explain_pref'),
+    source: z.enum(['warmup', 'profile']),
+    choice: z.enum(['picture', 'example', 'rule', 'unsure', 'auto']),
+  }),
   // The board's writing dock (D97) folded to its «J'écris ma ligne» bar or
   // opened again (D121), in the `board-…` session; `stepId` is the step, or
   // `solo`. `via`: `help` a help level opened (automatic), `scroll` his

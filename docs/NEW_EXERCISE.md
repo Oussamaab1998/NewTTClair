@@ -121,6 +121,20 @@ File: `src/content/help/<id>.json` (D88). For every step where he writes a line 
 2. a small example with its own numbers, solved in front of him. Its lines are true, and no value is one of the exercise or of its similar questions;
 3. the method on our numbers. A line step has a line to fill: slots, value chips, and the line accepted by the engine. A card step has no line, and no level copies its right card.
 
+**Levels 1 and 2 come in three kinds (D125, `docs/HELP_KINDS_PLAN.md`):** «Dessin» (a picture), «Exemple» (small numbers), «Règle» (the rule in clean lines). The student sees three tabs, and the kind that helps him most opens first. Level 1's «Règle» is `idea` and level 2's «Exemple» is `example`. Every step also has `kinds` with the four other pieces:
+
+| `kinds.` | Kind | What it holds |
+|---|---|---|
+| `idea.picture` | level 1 Dessin | ONE sentence (`say`) and a small picture (`figure`: a registry component, read-only) |
+| `idea.example` | level 1 Exemple | one or two number lines (`lines`), for example `\ln 0{,}001 \approx -6{,}91`, and an optional sentence after |
+| `example.picture` | level 2 Dessin | one or two sentences saying what to look at, the picture, an optional legend |
+| `example.rule` | level 2 Règle | one to three clean lines (`say` + `math`), an optional note |
+
+- Pick the picture that explains the step: the curve of the function that decides (ln near 0, eˣ at −∞), a tree with its counts, an urn, a number line. Reuse one picture across the steps of the same idea.
+- A «≈» line is checked by the engine to the decimals it shows (ln, exp, sqrt and fractions are computed); a line the engine cannot compute is refused. Like the example: no value of the question or of its similar questions.
+- The kinds never write his answer line: he still writes it himself. A picture does not draw the step's answer either (on the step that asks for the asymptote x = 0, draw a model whose asymptote is x = 2).
+- Name every model you plot (`name`: g, h… in `FunctionPlot` and `TangentSlope`), so its title never reads as the exercise's own f; when the curve is a difference such as g(x) − 3x, give it its own letter (h).
+
 With the three levels, every step has its **three prepared questions** (`questions`, D111, «Des questions ?» under the help): what a medium student asks himself at this step, each with a prepared answer shown at once, free. Choose them well:
 
 - a question in his voice, one sentence in derja ending with «؟» (French words as their own `fr` runs);

@@ -5,6 +5,7 @@
  * warm-up, earlier presses, the press itself). Apart from the lesson's move
  * prompts (src/ai/move), whose bytes are pinned by their golden tests.
  */
+import { kindForModel } from '../profile/kinds';
 import { FRENCH_ANSWER } from '../prompt/language';
 import { bannedSentence } from '../prompt/lexicon';
 import { TEACHER_BANNED } from '../teacher/prompt';
@@ -116,6 +117,14 @@ export function helpUserText(req: HelpRequest): string {
       '# The prepared question he read, and its prepared answer',
       clip(req.about, 1_200),
       'Explain that same answer differently (another picture, simpler words); never repeat it.',
+    );
+  }
+  if (req.startWith !== undefined) {
+    out.push(
+      '# How he understands best',
+      `Start your answer with ${kindForModel(
+        req.startWith,
+      )}: it is what helps him most when he is stuck. The rest of the answer may use the other kinds.`,
     );
   }
   if (req.language === 'fr') {

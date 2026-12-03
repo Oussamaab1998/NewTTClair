@@ -15,6 +15,7 @@
  */
 import { z } from 'zod';
 
+import { EXPLANATION_KINDS } from '../../content/help/schema';
 import type { KeyValueStore } from '../../storage/kv';
 import type { SessionState } from '../session/state';
 import type { WarmupAnswer } from '../../warmup/warmup';
@@ -69,6 +70,30 @@ const SessionSummarySchema = z.object({
 });
 export type SessionSummary = z.infer<typeof SessionSummarySchema>;
 
+const KindCountSchema = z.object({
+  /** Readings of the kind that ended (his next act on the step came). */
+  shown: z.number().int(),
+  /** Of them, the ones where that act settled the step. */
+  helped: z.number().int(),
+});
+
+/** What helps him when he is stuck (D125, src/ai/profile/kinds.ts). */
+const ExplainPrefsSchema = z.object({
+  counts: z
+    .object({
+      picture: KindCountSchema,
+      example: KindCountSchema,
+      rule: KindCountSchema,
+    })
+    .optional(),
+  /** «Commencer toujours par» (absent: «Automatique»). */
+  first: z.enum(EXPLANATION_KINDS).optional(),
+  /** His warm-up answer (absent: not asked yet). */
+  warmup: z.enum([...EXPLANATION_KINDS, 'unsure']).optional(),
+});
+export type ExplainPrefs = z.infer<typeof ExplainPrefsSchema>;
+export type KindCounts = NonNullable<ExplainPrefs['counts']>;
+
 export const ProfileSchema = z.object({
   v: z.literal(1),
   createdAt: z.number(),
@@ -99,6 +124,7 @@ export const ProfileSchema = z.object({
       }),
     )
     .optional(),
+  explain: ExplainPrefsSchema.optional(),
 });
 export type StudentProfile = z.infer<typeof ProfileSchema>;
 

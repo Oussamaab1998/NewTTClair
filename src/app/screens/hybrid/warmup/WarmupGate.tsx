@@ -4,6 +4,8 @@
  * (`warmups`); «ابدا من جديد» forgets it with the rest of the exercise. The
  * answers become evidence on his skills and lines for the tutor
  * (applyWarmup, profileDigest). An exercise with no warm-up opens at once.
+ * The first warm-up he meets starts with one question on what helps him
+ * when he is stuck (D125, WarmupKindScreen), asked once in his life.
  */
 import React, { useState } from 'react';
 
@@ -17,8 +19,12 @@ import {
 import type { Rich, Warmup } from '../../../../content/schema';
 import type { KeyValueStore } from '../../../../storage/kv';
 import { appStore } from '../../../../storage/appStore';
+import { warmupKindAsked } from '../../../../ai/profile/kinds';
+import type { Event } from '../../../../telemetry/events';
+import { saveWarmupKind } from '../../../explain/explainPref';
 import type { WarmupAct } from '../../../../warmup/warmup';
 import { noteActiveDay } from '../../home/activeDays';
+import { WarmupKindScreen } from './WarmupKindScreen';
 import { WarmupScreen } from './WarmupScreen';
 
 export interface WarmupGateProps {
@@ -31,6 +37,8 @@ export interface WarmupGateProps {
   /** Debug builds: `-devWarmup off` skips it; `-devWarmupActs` plays acts. */
   skip?: boolean;
   acts?: readonly WarmupAct[];
+  /** Tests: where `explain_pref` goes (default: the app's event store). */
+  eventSink?: { append(events: readonly Event[]): void };
 }
 
 export function WarmupGate(p: WarmupGateProps) {
@@ -41,8 +49,23 @@ export function WarmupGate(p: WarmupGateProps) {
       !p.warmup ||
       warmupSeen(loadProfile(store), p.exerciseId),
   );
+  // Dev replays of a warm-up (`acts`) go straight to its questions.
+  const [kindAsked, setKindAsked] = useState(
+    () => p.acts !== undefined || warmupKindAsked(loadProfile(store)),
+  );
   if (seen || !p.warmup) {
     return <>{p.children}</>;
+  }
+  if (!kindAsked) {
+    return (
+      <WarmupKindScreen
+        onBack={p.onBack}
+        onAnswer={a => {
+          saveWarmupKind(store, a, p.eventSink);
+          setKindAsked(true);
+        }}
+      />
+    );
   }
   return (
     <WarmupScreen

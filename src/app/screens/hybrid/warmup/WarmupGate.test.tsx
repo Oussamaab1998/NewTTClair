@@ -14,7 +14,10 @@ import i18n from '../../../../i18n';
 import { loadProfile } from '../../../../ai/profile/profile';
 import { CATALOG } from '../../../exercises';
 import type { Rich } from '../../../../content/schema';
-import { memoryStore } from '../../../../storage/kv';
+import { saveProfile, emptyProfile } from '../../../../ai/profile/profile';
+import { setWarmupKind } from '../../../../ai/profile/kinds';
+import type { Event } from '../../../../telemetry/events';
+import { memoryStore, type KeyValueStore } from '../../../../storage/kv';
 import { WarmupGate } from './WarmupGate';
 
 beforeAll(() => i18n.changeLanguage('ar-TN'));
@@ -22,7 +25,14 @@ beforeAll(() => i18n.changeLanguage('ar-TN'));
 const ex2 = CATALOG.find(e => e.id === 'bac2022c-ex2')!;
 const loaded = ex2.result.ok ? ex2.result.loaded : null;
 
-function gate(store = memoryStore()) {
+/** A student who already answered «Quand tu bloques…» (D125). */
+function answered(): KeyValueStore {
+  const store = memoryStore();
+  saveProfile(store, setWarmupKind(emptyProfile(0), 'unsure'));
+  return store;
+}
+
+function gate(store = answered(), events?: Event[]) {
   return (
     <WarmupGate
       exerciseId="bac2022c-ex2"
@@ -30,13 +40,14 @@ function gate(store = memoryStore()) {
       title={loaded!.exercise.title as Rich}
       onBack={jest.fn()}
       store={store}
+      {...(events && { eventSink: { append: e => events.push(...e) } })}
     >
       <Text testID="lesson">lesson</Text>
     </WarmupGate>
   );
 }
 
-async function begin(store = memoryStore()) {
+async function begin(store = answered()) {
   await render(gate(store));
   await fireEvent.press(screen.getByTestId('warmup-begin'));
 }
@@ -81,7 +92,7 @@ describe('the warm-up gate', () => {
   });
 
   it('skip ends it with the general sentence, then the lesson; seen once', async () => {
-    const store = memoryStore();
+    const store = answered();
     await begin(store);
     await fireEvent.press(screen.getByTestId('warmup-dont-know'));
     await fireEvent.press(screen.getByTestId('warmup-skip'));
@@ -99,7 +110,7 @@ describe('the warm-up gate', () => {
   });
 
   it('skip on the explanation goes straight to the lesson, nothing asked', async () => {
-    const store = memoryStore();
+    const store = answered();
     await render(gate(store));
     await fireEvent.press(screen.getByTestId('warmup-skip-all'));
     expect(screen.getByTestId('lesson')).toBeOnTheScreen();
@@ -118,5 +129,37 @@ describe('the warm-up gate', () => {
     await fireEvent.press(screen.getByTestId('warmup-dont-know'));
     expect(screen.getByTestId('warmup-q-w_zero')).toBeOnTheScreen();
     expect(screen.getByTestId('warmup-cards')).toBeOnTheScreen();
+  });
+
+  it('the first warm-up he meets asks once what helps him (D125)', async () => {
+    const store = memoryStore();
+    const events: Event[] = [];
+    await render(gate(store, events));
+    expect(screen.getByTestId('warmup-kind')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        "Quand tu bloques en maths, qu'est-ce qui t'aide le plus ?",
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.queryByTestId('warmup-screen')).toBeNull();
+    await fireEvent.press(screen.getByTestId('warmup-kind-example'));
+    // Then the exercise's own warm-up.
+    expect(screen.getByTestId('warmup-intro')).toBeOnTheScreen();
+    expect(loadProfile(store)?.explain?.warmup).toBe('example');
+    expect(
+      events.map(e => (e.t === 'explain_pref' ? [e.source, e.choice] : null)),
+    ).toEqual([['warmup', 'example']]);
+    // Never asked again.
+    await render(gate(store));
+    expect(screen.queryByTestId('warmup-kind')).toBeNull();
+    expect(screen.getByTestId('warmup-intro')).toBeOnTheScreen();
+  });
+
+  it('«Je ne sais pas encore» counts as asked', async () => {
+    const store = memoryStore();
+    await render(gate(store));
+    await fireEvent.press(screen.getByTestId('warmup-kind-unsure'));
+    expect(loadProfile(store)?.explain?.warmup).toBe('unsure');
+    expect(screen.getByTestId('warmup-intro')).toBeOnTheScreen();
   });
 });

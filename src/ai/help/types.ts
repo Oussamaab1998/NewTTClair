@@ -7,6 +7,7 @@
  * he has not found.
  */
 import type { ComponentSpec } from '../../components/contract';
+import type { ExplanationKind } from '../../content/help/schema';
 import type { TeacherBlock, TeacherContext } from '../teacher/types';
 import type { HelpKind, HelpLevel, HelpModel } from './route';
 
@@ -52,6 +53,11 @@ export interface HelpRequest {
   model: HelpModel;
   /** His explanations' language (D114); absent: derja. */
   language?: 'ar' | 'fr';
+  /**
+   * «Explique autrement» starts with the kind that helps him (D125): his
+   * choice, his lead, or his warm-up answer; absent: nothing known yet.
+   */
+  startWith?: ExplanationKind;
 }
 
 export interface HelpAnswer {
