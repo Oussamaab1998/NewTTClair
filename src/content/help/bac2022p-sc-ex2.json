@@ -275,6 +275,217 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "تبّع الطريق المعلَّم بصبعك: "
+                    },
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " الأولى، ومن بعدها الثانية."
+                    }
+                  ],
+                  "simple": "Suis le chemin marqué avec ton doigt : la première branche, puis la deuxième."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "7/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "2/9",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a",
+                    "a.f"
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "طريق فيه زوز "
+                      },
+                      {
+                        "fr": "branches"
+                      },
+                      {
+                        "ar": ": نضربوهم."
+                      }
+                    ],
+                    "simple": "Un chemin à deux branches : on les multiplie."
+                  },
+                  "math": "\\frac{1}{2} \\times \\frac{4}{9} = \\frac{2}{9}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الطريق ديما أصغر من كل "
+                  },
+                  {
+                    "fr": "branche"
+                  },
+                  {
+                    "ar": " فيه."
+                  }
+                ],
+                "simple": "Le chemin est toujours plus petit que chaque branche."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الطريق المعلَّم يتعدّى على زوز "
+                    },
+                    {
+                      "fr": "branches"
+                    },
+                    {
+                      "ar": ": الأولى ومن بعدها الثانية."
+                    }
+                  ],
+                  "simple": "Le chemin marqué passe par deux branches : la première, puis la deuxième."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "احتمال الطريق الكامل هو ضرب الزوز:"
+                    }
+                  ],
+                  "math": "\\frac{1}{2} \\times \\frac{4}{9} = \\frac{2}{9}",
+                  "simple": "La probabilité du chemin complet, c'est le produit des deux :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "7/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "2/9",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a",
+                    "a.f"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "احتمال طريق كامل:"
+                      }
+                    ],
+                    "simple": "La probabilité d'un chemin complet :"
+                  },
+                  "math": "p(A \\cap F) = p(A) \\times p(F/A)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "على نفس الطريق نضربو، ما نزيدوش."
+                  }
+                ],
+                "simple": "Sur le même chemin, on multiplie, on n'additionne pas."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "why_times",
@@ -787,6 +998,211 @@
               "simple": "La dernière branche seule n'est pas un chemin complet. Et on multiplie seulement sur le même chemin, pas entre deux chemins."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف الطريقين المعلَّمين: واحد من فوق وواحد من تحت، والزوز يوصّلو لـ"
+                    },
+                    {
+                      "fr": "F"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Regarde les deux chemins marqués : un en haut, un en bas, et les deux mènent à F."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "7/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "2/9",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a",
+                    "a.f",
+                    "na",
+                    "na.f"
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نزيدو الطريقين:"
+                      }
+                    ],
+                    "simple": "On additionne les deux chemins :"
+                  },
+                  "math": "\\frac{2}{9} + \\frac{7}{18} = \\frac{11}{18}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "كل طريق يتحسب وحدو، ومن بعد نزيدوهم."
+                  }
+                ],
+                "simple": "Chaque chemin se calcule à part, puis on les additionne."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الطريق الفوقاني يوصّل لـ"
+                    },
+                    {
+                      "fr": "F"
+                    },
+                    {
+                      "ar": "، والطريق التحتاني زادة."
+                    }
+                  ],
+                  "simple": "Le chemin du haut mène à F, et le chemin du bas aussi."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الطريقين ما يتقابلوش: احتمال الحدث هو الطريق الفوقاني زايد التحتاني."
+                    }
+                  ],
+                  "simple": "Les deux chemins ne se croisent pas : la probabilité de l'événement, c'est le chemin du haut plus celui du bas."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "7/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "2/9",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a",
+                    "a.f",
+                    "na",
+                    "na.f"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "حدث يوصّلولو زوز طرق:"
+                      }
+                    ],
+                    "simple": "Un événement atteint par deux chemins :"
+                  },
+                  "math": "p(F) = p(A \\cap F) + p(\\overline{A} \\cap F)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "la branche"
+                  },
+                  {
+                    "ar": " الأخرانية وحدها موش طريق كامل: يلزمها اللي قبلها."
+                  }
+                ],
+                "simple": "La dernière branche seule n'est pas un chemin complet : il lui faut celle d'avant."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -1369,6 +1785,214 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الطريق المعلَّم ما عندوش أعداد، أما نعرفو "
+                    },
+                    {
+                      "fr": "la probabilité"
+                    },
+                    {
+                      "ar": " الكل متاع الحدث:"
+                    }
+                  ],
+                  "math": "p(F) = \\frac{11}{18}",
+                  "simple": "Le chemin marqué n'a pas de nombres, mais on connaît la probabilité totale de l'événement :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "1/2",
+                      "show": "blank",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "7/9",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "2/9",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.f"
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من الكل، نطرحو الطريق المعروف:"
+                      }
+                    ],
+                    "simple": "Du total, on enlève le chemin connu :"
+                  },
+                  "math": "\\frac{11}{18} - \\frac{2}{9} = \\frac{7}{18}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "اللي يبقى هو الطريق الآخر."
+                  }
+                ],
+                "simple": "Ce qui reste, c'est l'autre chemin."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الكل فيه طريقين: الفوقاني اللي نعرفوه، والتحتاني المعلَّم."
+                    }
+                  ],
+                  "simple": "Le total a deux chemins : celui du haut, connu, et celui du bas, marqué."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نطرحو الفوقاني من الكل، يبقى التحتاني:"
+                    }
+                  ],
+                  "math": "\\frac{11}{18} - \\frac{2}{9} = \\frac{7}{18}",
+                  "simple": "On enlève celui du haut du total, il reste celui du bas :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/2",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "1/2",
+                      "show": "found",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "7/9",
+                          "show": "found"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "2/9",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.f"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الحدث من طريقين:"
+                      }
+                    ],
+                    "simple": "L'événement vient de deux chemins :"
+                  },
+                  "math": "p(F) = p(A \\cap F) + p(\\overline{A} \\cap F)"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "يعني الطريق الآخر:"
+                      }
+                    ],
+                    "simple": "Donc l'autre chemin :"
+                  },
+                  "math": "p(\\overline{A} \\cap F) = p(F) - p(A \\cap F)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "la probabilité"
+                  },
+                  {
+                    "ar": " الكل تجي من النص، والطريق الفوقاني لقيناه قبل."
+                  }
+                ],
+                "simple": "La probabilité totale vient de l'énoncé, et le chemin du haut, on l'a trouvé avant."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "from_one",
@@ -1920,6 +2544,226 @@
               "2/3",
               "1/3"
             ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "le nœud"
+                    },
+                    {
+                      "ar": " الأوّل يخرجو زوز "
+                    },
+                    {
+                      "fr": "branches"
+                    },
+                    {
+                      "ar": " برك، والزوز مع بعض يعطيو واحد."
+                    }
+                  ],
+                  "simple": "Du premier nœud partent seulement deux branches, et les deux ensemble donnent 1."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "5/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "show": "hidden",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "1/2",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "1/2",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na"
+                  ],
+                  "ask": "na"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الناقصة:"
+                      }
+                    ],
+                    "simple": "La branche qui manque :"
+                  },
+                  "math": "1 - \\frac{5}{9} = \\frac{4}{9}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " الفوقانية والتحتانية يخرجو من نفس البلاصة."
+                    }
+                  ],
+                  "simple": "La branche du haut et celle du bas partent du même endroit."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الزوز مع بعض يعطيو واحد:"
+                    }
+                  ],
+                  "math": "\\frac{5}{9} + \\frac{4}{9} = 1",
+                  "simple": "Les deux ensemble donnent 1 :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "5/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "4/9",
+                      "show": "found",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "1/2",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "1/2",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز "
+                      },
+                      {
+                        "fr": "branches"
+                      },
+                      {
+                        "ar": " يخرجو من نفس "
+                      },
+                      {
+                        "fr": "nœud"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Deux branches qui partent du même nœud :"
+                  },
+                  "math": "p(A) + p(\\overline{A}) = 1"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "يعني "
+                      },
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الناقصة:"
+                      }
+                    ],
+                    "simple": "Donc la branche qui manque :"
+                  },
+                  "math": "p(\\overline{A}) = 1 - p(A)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "ما فماش طريق ثالث: يا من فوق يا من تحت."
+                  }
+                ],
+                "simple": "Il n'y a pas de troisième chemin : en haut ou en bas."
+              }
+            }
           }
         },
         "questions": [
@@ -2510,6 +3354,222 @@
               "simple": "On ne divise pas par la probabilité totale de F. Et soustraire de 1 ne marche que pour les branches d'un même nœud."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الطريق المعلَّم نعرفو احتمالو، و "
+                    },
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " الأولى متاعو زادة:"
+                    }
+                  ],
+                  "math": "p(\\overline{A} \\cap F) = \\frac{2}{9}",
+                  "simple": "Le chemin marqué, on connaît sa probabilité, et sa première branche aussi :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "5/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "4/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "show": "hidden"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "1/2",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.f"
+                  ],
+                  "ask": "na.f"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الطريق هو الأولى ضرب الثانية:"
+                      }
+                    ],
+                    "simple": "Le chemin, c'est la première fois la deuxième :"
+                  },
+                  "math": "\\frac{4}{9} \\times \\frac{1}{2} = \\frac{2}{9}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "باش نلقاو الثانية، نقسمو الطريق على الأولى."
+                  }
+                ],
+                "simple": "Pour trouver la deuxième, on divise le chemin par la première."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الطريق المعلَّم هو "
+                    },
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " الأولى ضرب الثانية."
+                    }
+                  ],
+                  "simple": "Le chemin marqué, c'est la première branche fois la deuxième."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نعرفو الطريق والأولى، نقسمو باش نلقاو الثانية:"
+                    }
+                  ],
+                  "math": "\\frac{2}{9} \\div \\frac{4}{9} = \\frac{1}{2}",
+                  "simple": "On connaît le chemin et la première, on divise pour trouver la deuxième :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "5/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "4/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "1/2",
+                          "show": "found"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "1/2",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.f"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الطريق التحتاني:"
+                      }
+                    ],
+                    "simple": "Le chemin du bas :"
+                  },
+                  "math": "p(\\overline{A} \\cap F) = p(\\overline{A}) \\times p(F/\\overline{A})"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الثانية: نقسمو الطريق على الأولى."
+                      }
+                    ],
+                    "simple": "La deuxième branche : on divise le chemin par la première."
+                  },
+                  "math": "p(F/\\overline{A}) = \\frac{p(\\overline{A} \\cap F)}{p(\\overline{A})}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "ما نقسموش على "
+                  },
+                  {
+                    "fr": "la probabilité"
+                  },
+                  {
+                    "ar": " الكل متاع الحدث: نقسمو على الأولى متاع نفس الطريق."
+                  }
+                ],
+                "simple": "On ne divise pas par la probabilité totale de l'événement : on divise par la première branche du même chemin."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -3148,6 +4208,217 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " المعلَّمة تبدا من "
+                    },
+                    {
+                      "fr": "le nœud"
+                    },
+                    {
+                      "ar": " التحتاني، موش من البداية."
+                    }
+                  ],
+                  "simple": "La branche marquée part du nœud du bas, pas du début."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "5/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "4/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "show": "hidden"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "1/2",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.f"
+                  ],
+                  "ask": "na.f"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نقسمو الطريق على "
+                      },
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الأولى:"
+                      }
+                    ],
+                    "simple": "On divise le chemin par la première branche :"
+                  },
+                  "math": "\\frac{\\frac{2}{9}}{\\frac{4}{9}} = \\frac{2}{9} \\times \\frac{9}{4} = \\frac{1}{2}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "القسمة على كسر هي الضرب في مقلوبو."
+                  }
+                ],
+                "simple": "Diviser par une fraction, c'est multiplier par son inverse."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الطريق المعلَّم:"
+                    }
+                  ],
+                  "math": "p(\\overline{A} \\cap F) = \\frac{2}{9}",
+                  "simple": "Le chemin marqué :"
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نقسموه على "
+                    },
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " الأولى، تطلع الثانية:"
+                    }
+                  ],
+                  "math": "\\frac{2}{9} \\times \\frac{9}{4} = \\frac{1}{2}",
+                  "simple": "On le divise par la première branche, la deuxième apparaît :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "5/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "4/9",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "1/2",
+                          "show": "found"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "1/2",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.f"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الثانية: نقسمو الطريق على الأولى."
+                      }
+                    ],
+                    "simple": "La deuxième branche : on divise le chemin par la première."
+                  },
+                  "math": "p(F/\\overline{A}) = \\frac{p(\\overline{A} \\cap F)}{p(\\overline{A})}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القسمة على كسر:"
+                      }
+                    ],
+                    "simple": "Diviser par une fraction :"
+                  },
+                  "math": "\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}"
+                }
+              ]
+            }
+          }
+        },
         "questions": [
           {
             "id": "frac_div",
@@ -3703,6 +4974,230 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "le nœud"
+                    },
+                    {
+                      "ar": " الأوّل يخرجو زوز "
+                    },
+                    {
+                      "fr": "branches"
+                    },
+                    {
+                      "ar": " برك، والزوز مع بعض يعطيو واحد."
+                    }
+                  ],
+                  "simple": "Du premier nœud partent seulement deux branches, et les deux ensemble donnent 1."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "7/9",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "show": "hidden",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na"
+                  ],
+                  "ask": "na"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الناقصة:"
+                      }
+                    ],
+                    "simple": "La branche qui manque :"
+                  },
+                  "math": "1 - \\frac{2}{7} = \\frac{5}{7}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " الفوقانية والتحتانية يخرجو من نفس البلاصة."
+                    }
+                  ],
+                  "simple": "La branche du haut et celle du bas partent du même endroit."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الزوز مع بعض يعطيو واحد:"
+                    }
+                  ],
+                  "math": "\\frac{2}{7} + \\frac{5}{7} = 1",
+                  "simple": "Les deux ensemble donnent 1 :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "7/9",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "5/7",
+                      "show": "found",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز "
+                      },
+                      {
+                        "fr": "branches"
+                      },
+                      {
+                        "ar": " يخرجو من نفس "
+                      },
+                      {
+                        "fr": "nœud"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Deux branches qui partent du même nœud :"
+                  },
+                  "math": "p(A) + p(\\overline{A}) = 1"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "يعني "
+                      },
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الناقصة:"
+                      }
+                    ],
+                    "simple": "Donc la branche qui manque :"
+                  },
+                  "math": "p(\\overline{A}) = 1 - p(A)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "ما فماش طريق ثالث: يا من فوق يا من تحت."
+                  }
+                ],
+                "simple": "Il n'y a pas de troisième chemin : en haut ou en bas."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "found_before",
@@ -4252,6 +5747,221 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " المعلَّمة تبدا من "
+                    },
+                    {
+                      "fr": "le nœud"
+                    },
+                    {
+                      "ar": " التحتاني. الطريق متاعها نعرفوه:"
+                    }
+                  ],
+                  "math": "p(\\overline{A} \\cap F) = \\frac{20}{63}",
+                  "simple": "La branche marquée part du nœud du bas. Son chemin, on le connaît :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "7/9",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "5/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "show": "hidden"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.f"
+                  ],
+                  "ask": "na.f"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نقسمو الطريق على "
+                      },
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الأولى:"
+                      }
+                    ],
+                    "simple": "On divise le chemin par la première branche :"
+                  },
+                  "math": "\\frac{\\frac{20}{63}}{\\frac{5}{7}} = \\frac{20}{63} \\times \\frac{7}{5} = \\frac{4}{9}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "القسمة على كسر هي الضرب في مقلوبو."
+                  }
+                ],
+                "simple": "Diviser par une fraction, c'est multiplier par son inverse."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الطريق المعلَّم هو "
+                    },
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " الأولى ضرب الثانية."
+                    }
+                  ],
+                  "simple": "Le chemin marqué, c'est la première branche fois la deuxième."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نقسمو الطريق على الأولى، تطلع الثانية:"
+                    }
+                  ],
+                  "math": "\\frac{20}{63} \\times \\frac{7}{5} = \\frac{4}{9}",
+                  "simple": "On divise le chemin par la première, la deuxième apparaît :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "7/9",
+                          "show": "blank"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "5/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "found"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.f"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الطريق التحتاني:"
+                      }
+                    ],
+                    "simple": "Le chemin du bas :"
+                  },
+                  "math": "p(\\overline{A} \\cap F) = p(\\overline{A}) \\times p(F/\\overline{A})"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الثانية: نقسمو الطريق على الأولى."
+                      }
+                    ],
+                    "simple": "La deuxième branche : on divise le chemin par la première."
+                  },
+                  "math": "p(F/\\overline{A}) = \\frac{p(\\overline{A} \\cap F)}{p(\\overline{A})}"
+                }
+              ]
+            }
+          }
+        },
         "questions": [
           {
             "id": "found_before",
@@ -4777,6 +6487,230 @@
               "1/4",
               "3/4"
             ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " المعلَّمة تخرج من "
+                    },
+                    {
+                      "fr": "le nœud"
+                    },
+                    {
+                      "ar": " الفوقاني، مع اللي مكتوبة حذاها."
+                    }
+                  ],
+                  "simple": "La branche marquée part du nœud du haut, avec celle qui est écrite à côté."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "show": "hidden"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "5/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a.nf"
+                  ],
+                  "ask": "a.nf"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من نفس "
+                      },
+                      {
+                        "fr": "le nœud"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Du même nœud :"
+                  },
+                  "math": "1 - \\frac{2}{9} = \\frac{7}{9}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "le nœud"
+                    },
+                    {
+                      "ar": " الفوقاني يخرجو زوز فروع برك."
+                    }
+                  ],
+                  "simple": "Du nœud du haut partent seulement deux branches."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الزوز مع بعض يعطيو واحد:"
+                    }
+                  ],
+                  "math": "\\frac{2}{9} + \\frac{7}{9} = 1",
+                  "simple": "Les deux ensemble donnent 1 :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "7/9",
+                          "show": "found"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "5/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "blank"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "blank"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a.nf"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من "
+                      },
+                      {
+                        "fr": "le nœud"
+                      },
+                      {
+                        "ar": " الفوقاني:"
+                      }
+                    ],
+                    "simple": "Du nœud du haut :"
+                  },
+                  "math": "p(F/A) + p(\\overline{F}/A) = 1"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "يعني "
+                      },
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الناقصة:"
+                      }
+                    ],
+                    "simple": "Donc la branche qui manque :"
+                  },
+                  "math": "p(\\overline{F}/A) = 1 - p(F/A)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "la branche"
+                  },
+                  {
+                    "ar": " الأولى ما تدخلش في الحساب هذا."
+                  }
+                ],
+                "simple": "La première branche n'entre pas dans ce calcul."
+              }
+            }
           }
         },
         "questions": [
@@ -5421,6 +7355,241 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " المعلَّمة تخرج من "
+                    },
+                    {
+                      "fr": "le nœud"
+                    },
+                    {
+                      "ar": " التحتاني: نخدمو بالأعداد متاعو برك."
+                    }
+                  ],
+                  "simple": "La branche marquée part du nœud du bas : on travaille seulement avec ses nombres."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "7/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "5/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "show": "hidden"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na.nf"
+                  ],
+                  "ask": "na.nf"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من نفس "
+                      },
+                      {
+                        "fr": "le nœud"
+                      },
+                      {
+                        "ar": " التحتاني:"
+                      }
+                    ],
+                    "simple": "Du même nœud du bas :"
+                  },
+                  "math": "1 - \\frac{4}{9} = \\frac{5}{9}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الأعداد متاع الفوق ما تخدمش هنا."
+                  }
+                ],
+                "simple": "Les nombres du haut ne servent pas ici."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل "
+                    },
+                    {
+                      "fr": "nœud"
+                    },
+                    {
+                      "ar": " وحدو: الفروع اللي خارجين منو يعطيو واحد."
+                    }
+                  ],
+                  "simple": "Chaque nœud à part : les branches qui en partent donnent 1."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "في التحتاني:"
+                    }
+                  ],
+                  "math": "\\frac{4}{9} + \\frac{5}{9} = 1",
+                  "simple": "En bas :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "7/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "5/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "found"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من "
+                      },
+                      {
+                        "fr": "le nœud"
+                      },
+                      {
+                        "ar": " التحتاني:"
+                      }
+                    ],
+                    "simple": "Du nœud du bas :"
+                  },
+                  "math": "p(F/\\overline{A}) + p(\\overline{F}/\\overline{A}) = 1"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "يعني "
+                      },
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الناقصة:"
+                      }
+                    ],
+                    "simple": "Donc la branche qui manque :"
+                  },
+                  "math": "p(\\overline{F}/\\overline{A}) = 1 - p(F/\\overline{A})"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "ما ناخذو حتى عدد من "
+                  },
+                  {
+                    "fr": "le nœud"
+                  },
+                  {
+                    "ar": " الفوقاني."
+                  }
+                ],
+                "simple": "On ne prend aucun nombre du nœud du haut."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "copy_up",
@@ -5965,6 +8134,220 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في "
+                    },
+                    {
+                      "fr": "l'arbre"
+                    },
+                    {
+                      "ar": " هذا ثلاثة بلايص يخرجو منهم فروع: نشوفو كل وحدة وحدها."
+                    }
+                  ],
+                  "simple": "Dans cet arbre, trois endroits d'où partent des branches : on regarde chacun à part."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "7/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "5/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الفوق:"
+                      }
+                    ],
+                    "simple": "En haut :"
+                  },
+                  "math": "\\frac{2}{9} + \\frac{7}{9} = 1"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "التحت:"
+                      }
+                    ],
+                    "simple": "En bas :"
+                  },
+                  "math": "\\frac{4}{9} + \\frac{5}{9} = 1"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نبداو بالبداية، ومن بعد الفوق، ومن بعد التحت."
+                    }
+                  ],
+                  "simple": "On commence par le début, puis le haut, puis le bas."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الفروع الأخرانيين الأربعة مع بعض ما يعطيوش واحد:"
+                    }
+                  ],
+                  "math": "\\frac{2}{9} + \\frac{7}{9} + \\frac{4}{9} + \\frac{5}{9} = 2",
+                  "simple": "Les quatre dernières branches ensemble ne donnent pas 1 :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "2/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "2/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "7/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "5/7",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "4/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "5/9",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na.f",
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "البداية:"
+                      }
+                    ],
+                    "simple": "Le début :"
+                  },
+                  "math": "p(A) + p(\\overline{A}) = 1"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الفوق:"
+                      }
+                    ],
+                    "simple": "Le haut :"
+                  },
+                  "math": "p(F/A) + p(\\overline{F}/A) = 1"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "التحت:"
+                      }
+                    ],
+                    "simple": "Le bas :"
+                  },
+                  "math": "p(F/\\overline{A}) + p(\\overline{F}/\\overline{A}) = 1"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "زوز فروع يوصّلو لنفس الحدث ينجمو يكونو مختلفين."
+                  }
+                ],
+                "simple": "Deux branches qui mènent au même événement peuvent être différentes."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "four_leaves",
@@ -6462,6 +8845,205 @@
               "5/12",
               "7/12"
             ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعرفو "
+                    },
+                    {
+                      "fr": "la probabilité"
+                    },
+                    {
+                      "ar": " متاع الحدث على الكل. اللي ما يصيرش هو الباقي."
+                    }
+                  ],
+                  "math": "p(F) = \\frac{4}{9}",
+                  "simple": "On connaît la probabilité de l'événement sur l'ensemble. Ce qui ne se produit pas, c'est le reste."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "5/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "7/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "3/7",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/7",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a",
+                    "a.nf",
+                    "na",
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الباقي من واحد:"
+                      }
+                    ],
+                    "simple": "Le reste jusqu'à 1 :"
+                  },
+                  "math": "1 - \\frac{4}{9} = \\frac{5}{9}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "F"
+                    },
+                    {
+                      "ar": " يا يصير يا ما يصيرش، والزوز مع بعض يعطيو واحد."
+                    }
+                  ],
+                  "simple": "F se produit ou ne se produit pas, et les deux ensemble donnent 1."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نتثبّتو بالطريقين المعلَّمين:"
+                    }
+                  ],
+                  "math": "\\frac{1}{8} \\times \\frac{4}{9} + \\frac{7}{8} \\times \\frac{4}{7} = \\frac{5}{9}",
+                  "simple": "On vérifie avec les deux chemins marqués :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "5/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "7/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "3/7",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/7",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a",
+                    "a.nf",
+                    "na",
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "l'événement contraire"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "L'événement contraire :"
+                  },
+                  "math": "p(\\overline{F}) = 1 - p(F)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "la probabilité"
+                  },
+                  {
+                    "ar": " متاع الحدث مكتوبة في النص."
+                  }
+                ],
+                "simple": "La probabilité de l'événement est écrite dans l'énoncé."
+              }
+            }
           }
         },
         "questions": [
@@ -6995,6 +9577,206 @@
               "1/4",
               "1/12"
             ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "تبّع الطريق المعلَّم: يتعدّى من التحت، ويوفى وين "
+                    },
+                    {
+                      "fr": "F"
+                    },
+                    {
+                      "ar": " ما صارش."
+                    }
+                  ],
+                  "simple": "Suis le chemin marqué : il passe par le bas et finit là où F n'a pas eu lieu."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "5/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "7/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "3/7",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/7",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نضربو "
+                      },
+                      {
+                        "fr": "les deux branches"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "On multiplie les deux branches :"
+                  },
+                  "math": "\\frac{7}{8} \\times \\frac{4}{7} = \\frac{1}{2}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la branche"
+                    },
+                    {
+                      "ar": " الأولى التحتانية، ومن بعدها الأخيرة."
+                    }
+                  ],
+                  "simple": "La première branche du bas, puis la dernière."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو الزوز:"
+                    }
+                  ],
+                  "math": "\\frac{7}{8} \\times \\frac{4}{7} = \\frac{1}{2}",
+                  "simple": "On multiplie les deux :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "5/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "7/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "3/7",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/7",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "طريق كامل:"
+                      }
+                    ],
+                    "simple": "Un chemin complet :"
+                  },
+                  "math": "p(\\overline{A} \\cap \\overline{F}) = p(\\overline{A}) \\times p(\\overline{F}/\\overline{A})"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "الثانية هي اللي توفى وين "
+                  },
+                  {
+                    "fr": "F"
+                  },
+                  {
+                    "ar": " ما صارش، موش اللي توصّل ليه."
+                  }
+                ],
+                "simple": "La deuxième est celle qui finit là où F n'a pas eu lieu, pas celle qui y mène."
+              }
+            }
           }
         },
         "questions": [
@@ -7538,6 +10320,201 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اللي نعرفوه يجي من الطريقين المعلَّمين. نحسبو في وسطهم برك."
+                    }
+                  ],
+                  "simple": "Ce qu'on sait vient des deux chemins marqués. On calcule seulement parmi eux."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "5/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "7/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "3/7",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/7",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a",
+                    "a.nf",
+                    "na",
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الطريق اللي فيه الزوز، على اللي نعرفوه:"
+                      }
+                    ],
+                    "simple": "Le chemin qui a les deux, sur ce qu'on sait :"
+                  },
+                  "math": "\\frac{\\frac{1}{2}}{\\frac{5}{9}} = \\frac{1}{2} \\times \\frac{9}{5} = \\frac{9}{10}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اللي نعرفوه: "
+                    },
+                    {
+                      "fr": "F"
+                    },
+                    {
+                      "ar": " ما صارش. يجي من الطريقين المعلَّمين."
+                    }
+                  ],
+                  "simple": "Ce qu'on sait : F n'a pas eu lieu. Ça vient des deux chemins marqués."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "في وسطهم، ناخذو اللي يتعدّى من التحت:"
+                    }
+                  ],
+                  "math": "\\frac{1}{2} \\div \\frac{5}{9} = \\frac{9}{10}",
+                  "simple": "Parmi eux, on prend celui qui passe par le bas :"
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "5/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "7/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "3/7",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/7",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "a",
+                    "a.nf",
+                    "na",
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "بالمقلوب:"
+                      }
+                    ],
+                    "simple": "À l'envers :"
+                  },
+                  "math": "p(\\overline{A}/\\overline{F}) = \\frac{p(\\overline{A} \\cap \\overline{F})}{p(\\overline{F})}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نقسمو على اللي نعرفوه، موش على "
+                  },
+                  {
+                    "fr": "la branche"
+                  },
+                  {
+                    "ar": " الأولى."
+                  }
+                ],
+                "simple": "On divise par ce qu'on sait, pas par la première branche."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "which_divisor",
@@ -7984,6 +10961,232 @@
               "simple": "Et l'inverse d'une probabilité dépasse un, alors qu'une probabilité ne dépasse jamais un."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نفس الطريق المعلَّم، أما كل مرّة نقسموه على حاجة أخرى."
+                    }
+                  ],
+                  "simple": "Le même chemin marqué, mais chaque fois on le divise par autre chose."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "5/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "7/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "3/7",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/7",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مرّة على "
+                      },
+                      {
+                        "fr": "la branche"
+                      },
+                      {
+                        "ar": " الأولى:"
+                      }
+                    ],
+                    "simple": "Une fois par la première branche :"
+                  },
+                  "math": "\\frac{1}{2} \\div \\frac{7}{8} = \\frac{4}{7}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ومرّة على الطريقين اللي يوفاو في نفس البلاصة:"
+                      }
+                    ],
+                    "simple": "Et une fois par les deux chemins qui finissent au même endroit :"
+                  },
+                  "math": "\\frac{1}{2} \\div \\frac{5}{9} = \\frac{9}{10}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "زوز نتائج مختلفين."
+                  }
+                ],
+                "simple": "Deux résultats différents."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اللي بعد العلامة المايلة هو اللي نعرفوه، ونحسبو في وسطو."
+                    }
+                  ],
+                  "simple": "Ce qui est après la barre oblique, c'est ce qu'on sait, et on calcule à l'intérieur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كي يتبدّل الترتيب، تتبدّل الحاجة اللي نقسمو عليها."
+                    }
+                  ],
+                  "simple": "Quand l'ordre change, ce par quoi on divise change."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "a",
+                      "latex": "A",
+                      "p": "1/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "a.f",
+                          "latex": "F",
+                          "p": "5/9",
+                          "show": "given"
+                        },
+                        {
+                          "id": "a.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/9",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "na",
+                      "latex": "\\overline{A}",
+                      "p": "7/8",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "na.f",
+                          "latex": "F",
+                          "p": "3/7",
+                          "show": "given"
+                        },
+                        {
+                          "id": "na.nf",
+                          "latex": "\\overline{F}",
+                          "p": "4/7",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "na",
+                    "na.nf"
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نعرفو اللي "
+                      },
+                      {
+                        "fr": "A"
+                      },
+                      {
+                        "ar": " ما صارش:"
+                      }
+                    ],
+                    "simple": "On sait que A n'a pas eu lieu :"
+                  },
+                  "math": "p(\\overline{F}/\\overline{A}) = \\frac{p(\\overline{A} \\cap \\overline{F})}{p(\\overline{A})}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نعرفو اللي "
+                      },
+                      {
+                        "fr": "F"
+                      },
+                      {
+                        "ar": " ما صارش:"
+                      }
+                    ],
+                    "simple": "On sait que F n'a pas eu lieu :"
+                  },
+                  "math": "p(\\overline{A}/\\overline{F}) = \\frac{p(\\overline{A} \\cap \\overline{F})}{p(\\overline{F})}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "الفوق نفس الطريق، أما اللي تحت يتبدّل."
+                  }
+                ],
+                "simple": "En haut, le même chemin ; en bas, ça change."
+              }
+            }
+          }
         },
         "questions": [
           {

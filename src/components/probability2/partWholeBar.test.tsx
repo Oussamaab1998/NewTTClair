@@ -177,6 +177,17 @@ describe('PartWholeBar: place', () => {
 });
 
 describe('PartWholeBar: fraction_of_quantity', () => {
+  it('read-only without a snapshot is a picture: 1/6 of 36 shown placed, no instruction, no slider, no praise', async () => {
+    const { events } = await host(fraction(), { mode: 'readonly' });
+    expect(screen.queryByTestId('part-slider')).toBeNull();
+    expect(screen.queryByTestId('part-reveal')).toBeNull();
+    expect(screen.queryByText('حطّيتها في بلاصتها.')).toBeNull();
+    expect(screen.getByText('الجزء:')).toBeOnTheScreen();
+    expect(screen.getByTestId('part-value')).toHaveTextContent('6');
+    expect(screen.getByTestId('part-calc')).toBeOnTheScreen();
+    expect(events).toEqual([]);
+  });
+
   it('1/6 of 36: nothing about 6 until a value is placed; then the engine writes the calculation', async () => {
     const { events } = await host(fraction());
     expect(screen.queryByTestId('part-calc')).toBeNull();

@@ -272,6 +272,21 @@ describe('ComplementView', () => {
       ['complement_toggled', { showing: true }],
     ]);
   });
+
+  it('drawn read-only as a picture (a help «Dessin»): both values, no dead button', async () => {
+    await host(
+      {
+        component: 'ComplementView',
+        props: {
+          event: { id: 'any_value', args: { value: 0 } },
+          labels: { event: 'B', complement: '\\bar{B}' },
+        },
+      },
+      { mode: 'readonly' },
+    );
+    expect(screen.getByTestId('complement-value-event')).toHaveTextContent('7/10');
+    expect(screen.queryByTestId('complement-toggle')).toBeNull();
+  });
 });
 
 describe('LawBuilder', () => {

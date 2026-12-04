@@ -342,37 +342,11 @@ export function exampleSumIssues(input: HelpInput): string[] {
 }
 
 /**
- * The exercises built before D125, whose steps get their four kind pieces
- * one exercise at a time (docs/HELP_KINDS_PLAN.md, stages 4 and 5). Remove
- * an id once its check is green; any other exercise needs them on every step.
+ * Levels 1 and 2 come in three kinds (D125): every step of every exercise
+ * has the four kind pieces (the 20 built before D125 were migrated in
+ * stages 4 and 5, docs/HELP_KINDS_PLAN.md).
  */
-export const KINDS_PENDING: ReadonlySet<string> = new Set<string>([
-  '3s-se-asymptotes-ex1',
-  '3s-se-asymptotes-ex2',
-  '3s-se-continuite-ex1',
-  '3s-se-denombrement-ex1',
-  '3s-se-denombrement-ex2',
-  '3s-se-etude-fonctions-ex1',
-  '3s-se-fonction-derivee-ex1',
-  '3s-se-fonctions-trigo-ex1',
-  '3s-se-generalites-ex1',
-  '3s-se-limites-continuite-ex1',
-  '3s-se-nombre-derive-ex1',
-  '3s-se-nombre-derive-ex2',
-  '3s-se-probabilites-ex1',
-  '3s-se-probabilites-ex2',
-  '4s-m-exp-ex1',
-  'bac2022c-ex2',
-  'bac2022c-ex4',
-  'bac2022c-sc-ex2',
-  'bac2022p-sc-ex2',
-]);
-
-/** Levels 1 and 2 come in three kinds (D125): every step has the four kind pieces. */
 export function kindIssues(input: HelpInput): string[] {
-  if (KINDS_PENDING.has(input.help.exerciseId)) {
-    return [];
-  }
   return ladders(input)
     .filter(({ l }) => l.kinds === undefined)
     .map(

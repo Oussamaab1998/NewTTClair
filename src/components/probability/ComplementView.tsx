@@ -72,6 +72,8 @@ export function ComplementView(p: ViewProps<ComplementViewProps>) {
   const live = p.mode === 'interactive' && interactive;
   // Static or readonly views show everything.
   const revealed = revealedState || !interactive || p.mode === 'readonly';
+  /** Read-only with nothing to restore: a picture (a help «Dessin», D125), no dead button. */
+  const picture = p.mode === 'readonly' && p.snapshot === undefined;
 
   useImperativeHandle(
     p.ref,
@@ -147,20 +149,22 @@ export function ComplementView(p: ViewProps<ComplementViewProps>) {
       {live && !revealedState && (
         <Text style={ui.readoutLabel}>{t('proba.complement.hint')}</Text>
       )}
-      <ActionButton
-        label={t(
-          showOutcomes
-            ? 'proba.complement.hideOutcomes'
-            : 'proba.complement.showOutcomes',
-        )}
-        disabled={p.mode !== 'interactive'}
-        onPress={() => {
-          setShowOutcomes(!showOutcomes);
-          emit('complement_toggled', { showing: !showOutcomes });
-          looked('outcomes_listed');
-        }}
-        testID="complement-toggle"
-      />
+      {!picture && (
+        <ActionButton
+          label={t(
+            showOutcomes
+              ? 'proba.complement.hideOutcomes'
+              : 'proba.complement.showOutcomes',
+          )}
+          disabled={p.mode !== 'interactive'}
+          onPress={() => {
+            setShowOutcomes(!showOutcomes);
+            emit('complement_toggled', { showing: !showOutcomes });
+            looked('outcomes_listed');
+          }}
+          testID="complement-toggle"
+        />
+      )}
       {showOutcomes &&
         (['event', 'complement'] as const).map(side => (
           <View key={side} style={styles.group}>

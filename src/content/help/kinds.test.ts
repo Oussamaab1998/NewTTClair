@@ -1,6 +1,6 @@
 /**
  * D125 (docs/HELP_KINDS_PLAN.md): levels 1 and 2 in three kinds. The four
- * new pieces parse, a step without them is refused outside KINDS_PENDING,
+ * new pieces parse, a step without them is refused in every exercise,
  * and the number lines of the pieces are checked by the engine, «≈» lines
  * to the decimals they show.
  */
@@ -8,7 +8,6 @@ import {
   approxIssue,
   exampleSumIssues,
   figureIssues,
-  KINDS_PENDING,
   kindIssues,
   latexToReal,
   type HelpInput,
@@ -82,20 +81,14 @@ test('level 1 pieces stay short: one sentence, two number lines at most', () => 
   expect(KindsSchema.safeParse(lines).success).toBe(false);
 });
 
-test('a step without kinds is refused, unless its exercise is pending', () => {
+test('a step without kinds is refused, in every exercise', () => {
   expect(kindIssues(inputWith('new-exercise', lnStep))).toEqual([
     'q1/f1: no kinds (Dessin and Exemple for level 1, Dessin and Règle for level 2)',
   ]);
+  expect(kindIssues(inputWith('4s-m-ln-ex1', lnStep))).toHaveLength(1);
   expect(
     kindIssues(inputWith('new-exercise', { ...lnStep, kinds: KINDS })),
   ).toEqual([]);
-  expect(kindIssues(inputWith('4s-m-exp-ex1', lnStep))).toEqual([]);
-});
-
-test('every pending exercise is a real exercise', () => {
-  for (const id of KINDS_PENDING) {
-    expect(HELP_SOURCES[id]).toBeDefined();
-  }
 });
 
 test('the engine computes ln, exp, sqrt and fractions written in LaTeX', () => {

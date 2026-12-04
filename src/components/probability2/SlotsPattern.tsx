@@ -76,6 +76,11 @@ export function SlotsPattern(p: ViewProps<SlotsPatternProps>) {
   const { t } = useTranslation();
   const { n, mode, listCap } = p.props;
   const live = p.mode === 'interactive';
+  /**
+   * Read-only with nothing to restore: a picture (a help «Dessin», D125).
+   * One pattern shown marked (the first k slots), no instruction, no list.
+   */
+  const picture = p.mode === 'readonly' && p.snapshot === undefined;
   const emit = useEmit('SlotsPattern', p);
   const hintLevel = hintLevelOf(p.lessonState);
   const level3 = hintAllows({ minHint: 2 }, hintLevel, false) || p.showSolution === true;
@@ -94,7 +99,7 @@ export function SlotsPattern(p: ViewProps<SlotsPatternProps>) {
       return s.data;
     }
     return {
-      marks: Array.from({ length: n }, () => false),
+      marks: Array.from({ length: n }, (_, i) => picture && i < p.props.k),
       lists: {},
       k: p.props.k,
       fixed: null,
@@ -445,7 +450,7 @@ export function SlotsPattern(p: ViewProps<SlotsPatternProps>) {
         ))}
       </View>
 
-      {!revealed && (
+      {!revealed && !picture && (
         <View style={styles.pair}>
           <Text style={ui.readoutLabel}>{t('pv2.slots.markCount')}</Text>
           <Text style={styles.number} testID="slots-mark-count">

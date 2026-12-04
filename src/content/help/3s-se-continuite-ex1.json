@@ -114,6 +114,261 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على يمين الخطّ العمودي، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تمشي بـ "
+                    },
+                    {
+                      "fr": "l'expression"
+                    },
+                    {
+                      "ar": " اللي شرطها فيه أكبر ولا يساوي."
+                    }
+                  ],
+                  "simple": "À droite de la ligne verticale, la courbe suit l'expression dont la condition dit « supérieur ou égal »."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:3x+(x^2+1-3x)*(1+(x-5)/abs(x-5))/2",
+                  "name": "h",
+                  "domain": [1, 7],
+                  "range": [0, 52],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "3x \\;(x<5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليسرى"
+                      }
+                    ],
+                    "simple": "La partie de gauche"
+                  }
+                },
+                {
+                  "math": "x^{2} + 1 \\;(x \\geq 5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليمنى"
+                      }
+                    ],
+                    "simple": "La partie de droite"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ستّة على اليمين متاع خمسة، إذن ناخذو "
+                      },
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " الثانية:"
+                      }
+                    ],
+                    "simple": "Le nombre 6 est à droite de 5, donc on prend la deuxième expression :"
+                  },
+                  "math": "h(6) = 6^{2} + 1 = 37"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الشرط على "
+                  },
+                  {
+                    "fr": "x"
+                  },
+                  {
+                    "ar": " هو اللي يختار."
+                  }
+                ],
+                "simple": "C'est la condition sur x qui choisit."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عندها "
+                    },
+                    {
+                      "fr": "deux parties"
+                    },
+                    {
+                      "ar": "، والخطّ العمودي يفرّق بيناتهم."
+                    }
+                  ],
+                  "simple": "La courbe a deux parties, et la ligne verticale les sépare."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "على اليمين، كل "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": " يتحسب بـ "
+                    },
+                    {
+                      "fr": "l'expression"
+                    },
+                    {
+                      "ar": " اللي شرطها فيه أكبر ولا يساوي."
+                    }
+                  ],
+                  "simple": "À droite, chaque point se calcule avec l'expression dont la condition dit « supérieur ou égal »."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:3x+(x^2+1-3x)*(1+(x-5)/abs(x-5))/2",
+                  "name": "h",
+                  "domain": [1, 7],
+                  "range": [0, 52],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 6,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "3x \\;(x<5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليسرى"
+                      }
+                    ],
+                    "simple": "La partie de gauche"
+                  }
+                },
+                {
+                  "math": "x^{2} + 1 \\;(x \\geq 5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليمنى"
+                      }
+                    ],
+                    "simple": "La partie de droite"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la fonction"
+                      },
+                      {
+                        "ar": " عندها زوز "
+                      },
+                      {
+                        "fr": "expressions"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La fonction a deux expressions :"
+                  },
+                  "math": "h(x) = A(x) \\;(x<a),\\; B(x) \\;(x \\geq a)"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من اليمين:"
+                      }
+                    ],
+                    "simple": "À droite :"
+                  },
+                  "math": "x \\geq a \\Rightarrow h(x) = B(x)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "في "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " نفسو، ناخذو اللي شرطها فيه يساوي."
+                  }
+                ],
+                "simple": "Au point lui-même, on prend celle dont la condition contient « égal »."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -376,6 +631,221 @@
             "template": "x+3≥{}",
             "chips": ["4", "1", "3"],
             "answer": ["4"]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "u"
+                    },
+                    {
+                      "ar": " طالعة: كي "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " يكبر، "
+                    },
+                    {
+                      "fr": "u"
+                    },
+                    {
+                      "ar": " يكبر زادة."
+                    }
+                  ],
+                  "simple": "La droite de u monte : quand x grandit, u grandit aussi."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+8",
+                  "name": "u",
+                  "domain": [0, 10],
+                  "range": [6, 20],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 13,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "u(x) = x + 8",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "اللي تحت "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " في المثال"
+                      }
+                    ],
+                    "simple": "Ce qui est sous la racine carrée dans l'exemple"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في خمسة:"
+                      }
+                    ],
+                    "simple": "En 5 :"
+                  },
+                  "math": "5 + 8 = 13"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في ستّة، أكبر:"
+                      }
+                    ],
+                    "simple": "En 6, c'est plus grand :"
+                  },
+                  "math": "6 + 8 = 14"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "كل عدد أكبر من خمسة يعطي أكبر من ثلطاش."
+                  }
+                ],
+                "simple": "Tout nombre plus grand que 5 donne plus que 13."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على يمين الخطّ العمودي، "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " ديما فوق الخطّ الأفقي."
+                    }
+                  ],
+                  "simple": "À droite de la ligne verticale, la droite est toujours au-dessus de la ligne horizontale."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "هذا اللي تقولو المقارنة: نزيدو نفس العدد للجهتين."
+                    }
+                  ],
+                  "simple": "C'est ce que dit l'inégalité : on ajoute le même nombre aux deux côtés."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+8",
+                  "name": "u",
+                  "domain": [0, 10],
+                  "range": [6, 20],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 13,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 8,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x \\geq 5",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الشرط"
+                      }
+                    ],
+                    "simple": "La condition"
+                  }
+                },
+                {
+                  "math": "x + 8 \\geq 13",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "نزيدو ثمنية للجهتين"
+                      }
+                    ],
+                    "simple": "On ajoute 8 aux deux côtés"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نفس العدد للجهتين:"
+                      }
+                    ],
+                    "simple": "Le même nombre aux deux côtés :"
+                  },
+                  "math": "x \\geq a \\Rightarrow x + b \\geq a + b"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "زيادة عدد ما تبدّلش اتجاه المقارنة."
+                  }
+                ],
+                "simple": "Ajouter un nombre ne change pas le sens de l'inégalité."
+              }
+            }
           }
         },
         "questions": [
@@ -704,6 +1174,246 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " تمشي بلا ما تتقطع على يمين الخطّ العمودي."
+                    }
+                  ],
+                  "simple": "La courbe de la racine carrée avance sans coupure à droite de la ligne verticale."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(x+8)",
+                  "name": "k",
+                  "domain": [-8, 10],
+                  "range": [0, 4.5],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في ثمنية، اللي تحت "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " هو "
+                      },
+                      {
+                        "fr": "positif"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "En 8, ce qui est sous la racine carrée est positif :"
+                  },
+                  "math": "\\sqrt{8 + 8} = 4"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "وفي سبعطاش زادة:"
+                      }
+                    ],
+                    "simple": "Et en 17 aussi :"
+                  },
+                  "math": "\\sqrt{17 + 8} = 5"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "اللي تحت "
+                  },
+                  {
+                    "fr": "la racine carrée"
+                  },
+                  {
+                    "ar": " يبقى "
+                  },
+                  {
+                    "fr": "positif"
+                  },
+                  {
+                    "ar": "، إذن "
+                  },
+                  {
+                    "fr": "la courbe"
+                  },
+                  {
+                    "ar": " ما تتقطعش."
+                  }
+                ],
+                "simple": "Ce qui est sous la racine carrée reste positif, donc la courbe ne se coupe pas."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من خمسة ولليمين، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تترسم بالقلم بلا ما نرفعوه."
+                    }
+                  ],
+                  "simple": "À partir de 5 et vers la droite, la courbe se trace sans lever le crayon."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "السبب: اللي تحت "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "affine"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "positif"
+                    },
+                    {
+                      "ar": " على الجهة هذي."
+                    }
+                  ],
+                  "simple": "La raison : ce qui est sous la racine carrée est affine et positif de ce côté."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(x+8)",
+                  "name": "k",
+                  "domain": [-8, 10],
+                  "range": [0, 4.5],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 8,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = \\sqrt{x + 8}",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la fonction"
+                      },
+                      {
+                        "ar": " متاع المثال"
+                      }
+                    ],
+                    "simple": "La fonction de l'exemple"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "u \\text{ continue et } u(x) \\geq 0 \\Rightarrow \\sqrt{u} \\text{ continue}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من اليمين متاع "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "À droite du point :"
+                  },
+                  "math": "k(x) = \\sqrt{u(x)} \\;(x \\geq a) \\Rightarrow k \\text{ continue à droite en } a"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "continue à droite"
+                  },
+                  {
+                    "ar": " تتحكم بـ "
+                  },
+                  {
+                    "fr": "l'expression"
+                  },
+                  {
+                    "ar": " متاع اليمين برك."
+                  }
+                ],
+                "simple": "Continue à droite se juge avec l'expression de droite seulement."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -996,6 +1706,282 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "les deux parties"
+                    },
+                    {
+                      "ar": " يتلاقاو في نفس "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تمشي بلا ما تتقطع."
+                    }
+                  ],
+                  "simple": "Les deux parties se rejoignent au même point : la courbe avance sans coupure."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+4+((x-3)+abs(x-3))/2",
+                  "name": "h",
+                  "domain": [0, 6],
+                  "range": [0, 14],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x + 4 \\;(x<3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليسرى"
+                      }
+                    ],
+                    "simple": "La partie de gauche"
+                  }
+                },
+                {
+                  "math": "2x + 1 \\;(x \\geq 3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليمنى"
+                      }
+                    ],
+                    "simple": "La partie de droite"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من اليمين، في ثلاثة:"
+                      }
+                    ],
+                    "simple": "À droite, en 3 :"
+                  },
+                  "math": "2 \\times 3 + 1 = 7"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من اليسار، في ثلاثة:"
+                      }
+                    ],
+                    "simple": "À gauche, en 3 :"
+                  },
+                  "math": "3 + 4 = 7"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "نفس "
+                  },
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " من الجهتين."
+                  }
+                ],
+                "simple": "La même valeur des deux côtés."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هنا "
+                    },
+                    {
+                      "fr": "la partie"
+                    },
+                    {
+                      "ar": " اليسرى توقف تحت "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي تبدا منو "
+                    },
+                    {
+                      "fr": "la partie"
+                    },
+                    {
+                      "ar": " اليمنى: "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تتقطع."
+                    }
+                  ],
+                  "simple": "Ici, la partie de gauche s'arrête sous le point où commence la partie de droite : la courbe se coupe."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "باش تولّي "
+                    },
+                    {
+                      "fr": "continue"
+                    },
+                    {
+                      "ar": "، يلزم "
+                    },
+                    {
+                      "fr": "l'expression"
+                    },
+                    {
+                      "ar": " متاع اليسار توصل لنفس "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Pour qu'elle devienne continue, l'expression de gauche doit arriver à la même valeur."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+1+((x-3)+abs(x-3))/2+1.5*(1+(x-3)/abs(x-3))",
+                  "name": "h",
+                  "domain": [0, 6],
+                  "range": [0, 14],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 3
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x + 1 \\;(x<3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليسرى"
+                      }
+                    ],
+                    "simple": "La partie de gauche"
+                  }
+                },
+                {
+                  "math": "2x + 1 \\;(x \\geq 3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليمنى"
+                      }
+                    ],
+                    "simple": "La partie de droite"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز الجهات:"
+                      }
+                    ],
+                    "simple": "Les deux côtés :"
+                  },
+                  "math": "h \\text{ continue en } p \\iff h \\text{ continue à droite et à gauche en } p"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من اليسار، "
+                      },
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع اليسار في "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "À gauche, l'expression de gauche au point :"
+                  },
+                  "math": "A(p) = h(p)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "اليمين يتشاف وحدو، واليسار وحدو."
+                  }
+                ],
+                "simple": "La droite se vérifie seule, et la gauche seule."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -1260,6 +2246,226 @@
             "answer": ["3", "4", "2"]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " هي الارتفاع متاع "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " فوقو."
+                    }
+                  ],
+                  "simple": "La valeur au point est la hauteur de la courbe au-dessus de lui."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(x+20)",
+                  "name": "k",
+                  "domain": [-20, 12],
+                  "range": [0, 6],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "اللي تحت "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " الأوّل:"
+                      }
+                    ],
+                    "simple": "D'abord ce qui est sous la racine carrée :"
+                  },
+                  "math": "\\sqrt{11 + 5} = \\sqrt{16} = 4"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "ما نفرّقوش "
+                  },
+                  {
+                    "fr": "la racine carrée"
+                  },
+                  {
+                    "ar": " على الجمع."
+                  }
+                ],
+                "simple": "On ne sépare pas la racine carrée sur la somme."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقراو "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " في خمسة على "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": ": هي نفس اللي يعطيها الحساب."
+                    }
+                  ],
+                  "simple": "On lit la valeur en 5 sur la courbe : c'est la même que celle du calcul."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الحساب: نجمعو اللي تحت "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": "، ومن بعد ناخذو "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le calcul : on additionne ce qui est sous la racine carrée, puis on prend la racine carrée."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(x+20)",
+                  "name": "k",
+                  "domain": [-20, 12],
+                  "range": [0, 6],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": -4,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = \\sqrt{x + 20}",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la fonction"
+                      },
+                      {
+                        "ar": " متاع المثال"
+                      }
+                    ],
+                    "simple": "La fonction de l'exemple"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو "
+                      },
+                      {
+                        "fr": "x"
+                      },
+                      {
+                        "ar": " بـ "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "On remplace x par le point :"
+                  },
+                  "math": "h(p) = \\sqrt{p + b}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ونجمعو تحت "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " قبل:"
+                      }
+                    ],
+                    "simple": "Et on additionne sous la racine carrée d'abord :"
+                  },
+                  "math": "\\sqrt{p + b} \\neq \\sqrt{p} + \\sqrt{b}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "la racine carrée"
+                  },
+                  {
+                    "ar": " ما تتفرّقش على الجمع."
+                  }
+                ],
+                "simple": "La racine carrée ne se sépare pas sur une somme."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -1520,6 +2726,271 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la partie"
+                    },
+                    {
+                      "ar": " اليسرى توصل لـ "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "l'expression"
+                    },
+                    {
+                      "ar": " متاعها في ثلاثة."
+                    }
+                  ],
+                  "simple": "La partie de gauche arrive au point avec la valeur de son expression en 3."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+4+((x-3)+abs(x-3))/2",
+                  "name": "h",
+                  "domain": [0, 6],
+                  "range": [0, 14],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x + 4 \\;(x<3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليسرى"
+                      }
+                    ],
+                    "simple": "La partie de gauche"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو "
+                      },
+                      {
+                        "fr": "x"
+                      },
+                      {
+                        "ar": " بزوز في كل "
+                      },
+                      {
+                        "fr": "terme"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "On remplace x par 2 dans chaque terme :"
+                  },
+                  "math": "Q(2) = 2^{2} + 2a - 5 = 2a - 1"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الحرف "
+                  },
+                  {
+                    "fr": "a"
+                  },
+                  {
+                    "ar": " يبقى كيما هو."
+                  }
+                ],
+                "simple": "La lettre a reste telle quelle."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " اللي توصل لها "
+                    },
+                    {
+                      "fr": "la partie"
+                    },
+                    {
+                      "ar": " اليسرى هي "
+                    },
+                    {
+                      "fr": "l'expression"
+                    },
+                    {
+                      "ar": " متاعها محسوبة في "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La valeur où arrive la partie de gauche est son expression calculée au point."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كي فيها حرف، "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " تبقى بالحرف."
+                    }
+                  ],
+                  "simple": "Quand elle a une lettre, la valeur garde la lettre."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+4+((x-3)+abs(x-3))/2",
+                  "name": "h",
+                  "domain": [0, 6],
+                  "range": [0, 14],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 1,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x + 4 \\;(x<3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليسرى"
+                      }
+                    ],
+                    "simple": "La partie de gauche"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " بالحرف:"
+                      }
+                    ],
+                    "simple": "L'expression avec la lettre :"
+                  },
+                  "math": "Q(x) = x^{2} + ax + c"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو "
+                      },
+                      {
+                        "fr": "x"
+                      },
+                      {
+                        "ar": " بـ "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " في كل "
+                      },
+                      {
+                        "fr": "terme"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "On remplace x par le point dans chaque terme :"
+                  },
+                  "math": "Q(p) = p^{2} + ap + c"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "ما ننساو حتى "
+                  },
+                  {
+                    "fr": "terme"
+                  },
+                  {
+                    "ar": "، حتى العدد اللي وحدو."
+                  }
+                ],
+                "simple": "On n'oublie aucun terme, même le nombre seul."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -1743,6 +3214,303 @@
               "simple": "Égale ce que tu as trouvé pour P avec la valeur de f en 1."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي زوز "
+                    },
+                    {
+                      "fr": "les valeurs"
+                    },
+                    {
+                      "ar": " موش كيف كيف، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تتقطع."
+                    }
+                  ],
+                  "simple": "Quand les deux valeurs sont différentes, la courbe se coupe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+1+((x-3)+abs(x-3))/2+1.5*(1+(x-3)/abs(x-3))",
+                  "name": "h",
+                  "domain": [0, 6],
+                  "range": [0, 14],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 3
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x + 1 \\;(x<3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليسرى"
+                      }
+                    ],
+                    "simple": "La partie de gauche"
+                  }
+                },
+                {
+                  "math": "2x + 1 \\;(x \\geq 3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليمنى"
+                      }
+                    ],
+                    "simple": "La partie de droite"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نساويو مع "
+                      },
+                      {
+                        "fr": "la valeur"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "On égale avec la valeur au point :"
+                  },
+                  "math": "2a - 1 = 7"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ونحلّو:"
+                      }
+                    ],
+                    "simple": "Et on résout :"
+                  },
+                  "math": "a = 4"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "بالحرف هذا، "
+                  },
+                  {
+                    "fr": "les deux parties"
+                  },
+                  {
+                    "ar": " يتلاقاو."
+                  }
+                ],
+                "simple": "Avec cette lettre, les deux parties se rejoignent."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " هذي، الحرف مختار باش "
+                    },
+                    {
+                      "fr": "les deux parties"
+                    },
+                    {
+                      "ar": " يتلاقاو في "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Dans cette courbe, la lettre est choisie pour que les deux parties se rejoignent au point."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " من اليسار ولّات هي "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La valeur de gauche est devenue la valeur au point."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+4+((x-3)+abs(x-3))/2",
+                  "name": "h",
+                  "domain": [0, 6],
+                  "range": [0, 14],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x + a \\;(x<3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "اليسار، بالحرف"
+                      }
+                    ],
+                    "simple": "À gauche, avec la lettre"
+                  }
+                },
+                {
+                  "math": "2x + 1 \\;(x \\geq 3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "اليمين"
+                      }
+                    ],
+                    "simple": "À droite"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نساويو "
+                      },
+                      {
+                        "fr": "la valeur"
+                      },
+                      {
+                        "ar": " من اليسار مع "
+                      },
+                      {
+                        "fr": "la valeur"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "On égale la valeur de gauche avec la valeur au point :"
+                  },
+                  "math": "Q(p) = h(p)"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ونحلّو "
+                      },
+                      {
+                        "fr": "l'équation"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Et on résout l'équation :"
+                  },
+                  "math": "\\text{on résout en } a"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " في "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " تجي من "
+                  },
+                  {
+                    "fr": "l'expression"
+                  },
+                  {
+                    "ar": " اللي شرطها فيه يساوي."
+                  }
+                ],
+                "simple": "La valeur au point vient de l'expression dont la condition contient « égal »."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -2000,6 +3768,201 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "polynôme"
+                    },
+                    {
+                      "ar": " تمشي بلا ما تتقطع."
+                    }
+                  ],
+                  "simple": "La courbe d'un polynôme avance sans coupure."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x^3-x",
+                  "name": "k",
+                  "domain": [-2, 0.9],
+                  "range": [-6.5, 1]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "polynôme"
+                      },
+                      {
+                        "ar": " نحسبوه في أي عدد:"
+                      }
+                    ],
+                    "simple": "Un polynôme se calcule en tout nombre :"
+                  },
+                  "math": "k(-1) = (-1)^{3} - (-1) = 0"
+                },
+                {
+                  "math": "k(-2) = (-2)^{3} - (-2) = -6"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "ما فيه حتى عدد ممنوع: "
+                  },
+                  {
+                    "fr": "la courbe"
+                  },
+                  {
+                    "ar": " ما تتقطعش."
+                  }
+                ],
+                "simple": "Il n'a aucune valeur interdite : la courbe ne se coupe pas."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على "
+                    },
+                    {
+                      "fr": "l'intervalle"
+                    },
+                    {
+                      "ar": " الكل، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تترسم بالقلم بلا ما نرفعوه."
+                    }
+                  ],
+                  "simple": "Sur tout l'intervalle, la courbe se trace sans lever le crayon."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "هذا صحيح لكل "
+                    },
+                    {
+                      "fr": "polynôme"
+                    },
+                    {
+                      "ar": ": ما فيه لا كسر لا "
+                    },
+                    {
+                      "fr": "racine carrée"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "C'est vrai pour tout polynôme : il n'a ni fraction ni racine carrée."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x^3-x",
+                  "name": "k",
+                  "domain": [-2, 0.9],
+                  "range": [-6.5, 1],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": -1,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": -1.5,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = x^{3} - x",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la fonction"
+                      },
+                      {
+                        "ar": " متاع المثال"
+                      }
+                    ],
+                    "simple": "La fonction de l'exemple"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "P \\text{ polynôme} \\Rightarrow P \\text{ continue sur } \\mathbb{R}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "على "
+                      },
+                      {
+                        "fr": "l'intervalle"
+                      },
+                      {
+                        "ar": " متاع اليسار:"
+                      }
+                    ],
+                    "simple": "Sur l'intervalle de gauche :"
+                  },
+                  "math": "h(x) = P(x) \\;(x<p) \\Rightarrow h \\text{ continue sur } ]{-\\infty}, p["
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " نفسو يتشاف وحدو."
+                  }
+                ],
+                "simple": "Le point lui-même se vérifie à part."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -2252,6 +4215,220 @@
               "simple": "Utilise ce qu'on a montré à la question 1 sur ce qui est sous la racine carrée."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " تمشي بلا ما تتقطع على يمين الخطّ العمودي."
+                    }
+                  ],
+                  "simple": "La courbe de la racine carrée avance sans coupure à droite de la ligne verticale."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(x+5)",
+                  "name": "k",
+                  "domain": [-5, 12],
+                  "range": [0, 4.5],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 0
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في أربعة:"
+                      }
+                    ],
+                    "simple": "En 4 :"
+                  },
+                  "math": "\\sqrt{4 + 5} = 3"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في حداش:"
+                      }
+                    ],
+                    "simple": "En 11 :"
+                  },
+                  "math": "\\sqrt{11 + 5} = 4"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "اللي تحت "
+                  },
+                  {
+                    "fr": "la racine carrée"
+                  },
+                  {
+                    "ar": " هو "
+                  },
+                  {
+                    "fr": "positif"
+                  },
+                  {
+                    "ar": "، والحساب يمشي."
+                  }
+                ],
+                "simple": "Ce qui est sous la racine carrée est positif, et le calcul marche."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على يمين الصفر، اللي تحت "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " أكبر من خمسة: ديما "
+                    },
+                    {
+                      "fr": "positif"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "À droite de 0, ce qui est sous la racine carrée est plus grand que 5 : toujours positif."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "هكّا "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " ما تتقطعش على "
+                    },
+                    {
+                      "fr": "l'intervalle"
+                    },
+                    {
+                      "ar": " الكل."
+                    }
+                  ],
+                  "simple": "Ainsi la courbe ne se coupe pas sur tout l'intervalle."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(x+5)",
+                  "name": "k",
+                  "domain": [-5, 12],
+                  "range": [0, 4.5],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 4,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 11,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = \\sqrt{x + 5}",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la fonction"
+                      },
+                      {
+                        "ar": " متاع المثال"
+                      }
+                    ],
+                    "simple": "La fonction de l'exemple"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "u \\text{ continue et } u(x) > 0 \\text{ sur } I \\Rightarrow \\sqrt{u} \\text{ continue sur } I"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نورّيو اللي تحت "
+                  },
+                  {
+                    "fr": "la racine carrée"
+                  },
+                  {
+                    "ar": " هو "
+                  },
+                  {
+                    "fr": "positif"
+                  },
+                  {
+                    "ar": " على "
+                  },
+                  {
+                    "fr": "l'intervalle"
+                  },
+                  {
+                    "ar": " الكل."
+                  }
+                ],
+                "simple": "On montre que ce qui est sous la racine carrée est positif sur tout l'intervalle."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -2511,6 +4688,319 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "les deux parties"
+                    },
+                    {
+                      "ar": " هوما "
+                    },
+                    {
+                      "fr": "continues"
+                    },
+                    {
+                      "ar": "، وفي "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " يتلاقاو: "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " الكل بلا تقطيع."
+                    }
+                  ],
+                  "simple": "Les deux parties sont continues, et elles se rejoignent au point : toute la courbe est sans coupure."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+4+((x-3)+abs(x-3))/2",
+                  "name": "h",
+                  "domain": [0, 6],
+                  "range": [0, 14],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x + 4 \\;(x<3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليسرى"
+                      }
+                    ],
+                    "simple": "La partie de gauche"
+                  }
+                },
+                {
+                  "math": "2x + 1 \\;(x \\geq 3)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اليمنى"
+                      }
+                    ],
+                    "simple": "La partie de droite"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": "، زوز "
+                      },
+                      {
+                        "fr": "expressions"
+                      },
+                      {
+                        "ar": " يعطيو نفس "
+                      },
+                      {
+                        "fr": "la valeur"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Au point, les deux expressions donnent la même valeur :"
+                  },
+                  "math": "2 \\times 3 + 1 = 7 = 3 + 4"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "اليسار، واليمين، و "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": ": هكّا الأعداد الكل."
+                  }
+                ],
+                "simple": "La gauche, la droite et le point : ainsi tous les nombres."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تتقرا في ثلاثة: "
+                    },
+                    {
+                      "fr": "l'intervalle"
+                    },
+                    {
+                      "ar": " اليسار، "
+                    },
+                    {
+                      "fr": "l'intervalle"
+                    },
+                    {
+                      "ar": " اليمين، و "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي بيناتهم."
+                    }
+                  ],
+                  "simple": "La courbe se lit en trois : l'intervalle de gauche, l'intervalle de droite, et le point entre les deux."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كل واحد "
+                    },
+                    {
+                      "fr": "continue"
+                    },
+                    {
+                      "ar": "، إذن "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تترسم من غير ما نرفعو القلم."
+                    }
+                  ],
+                  "simple": "Chacun est continu, donc la courbe se trace sans lever le crayon."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+4+((x-3)+abs(x-3))/2",
+                  "name": "h",
+                  "domain": [0, 6],
+                  "range": [0, 14],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "]{-\\infty}, 3[",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "اليسار"
+                      }
+                    ],
+                    "simple": "À gauche"
+                  }
+                },
+                {
+                  "math": "x = 3",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "le point"
+                      }
+                    ],
+                    "simple": "Le point"
+                  }
+                },
+                {
+                  "math": "]3, +\\infty[",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "اليمين"
+                      }
+                    ],
+                    "simple": "À droite"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "على زوز "
+                      },
+                      {
+                        "fr": "intervalles"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Sur les deux intervalles :"
+                  },
+                  "math": "h \\text{ continue sur } ]{-\\infty}, p[ \\text{ et sur } ]p, +\\infty["
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "وفي "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Et au point :"
+                  },
+                  "math": "h \\text{ continue en } p"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "إذن:"
+                      }
+                    ],
+                    "simple": "Donc :"
+                  },
+                  "math": "h \\text{ continue sur } \\mathbb{R}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "ما ننساوش "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " وين "
+                  },
+                  {
+                    "fr": "l'expression"
+                  },
+                  {
+                    "ar": " تتبدّل."
+                  }
+                ],
+                "simple": "On n'oublie pas le point où l'expression change."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -2756,6 +5246,211 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على يمين خمسة، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la valeur absolue"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع اللي داخلها."
+                    }
+                  ],
+                  "simple": "À droite de 5, la courbe de la valeur absolue est la droite de ce qu'il y a dedans."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x-5)",
+                  "name": "v",
+                  "domain": [0, 10],
+                  "range": [0, 6],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "بعدد أكبر من خمسة:"
+                      }
+                    ],
+                    "simple": "Avec un nombre plus grand que 5 :"
+                  },
+                  "math": "|8 - 5| = 3 = 8 - 5"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "اللي داخلها "
+                  },
+                  {
+                    "fr": "positif"
+                  },
+                  {
+                    "ar": ": تبقى كيما هي."
+                  }
+                ],
+                "simple": "Ce qu'il y a dedans est positif : elle reste telle quelle."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عندها زوز جناحات: على اليمين هي اللي داخلها، وعلى اليسار هي العكس متاعو."
+                    }
+                  ],
+                  "simple": "La courbe a deux branches : à droite c'est ce qu'il y a dedans, à gauche c'est son opposé."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "le signe"
+                    },
+                    {
+                      "ar": " متاع اللي داخلها هو اللي يختار الجناح."
+                    }
+                  ],
+                  "simple": "Le signe de ce qu'il y a dedans choisit la branche."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x-5)",
+                  "name": "v",
+                  "domain": [0, 10],
+                  "range": [0, 6],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "point",
+                      "at": 8,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x - 5 \\;(x>5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "اليمين"
+                      }
+                    ],
+                    "simple": "À droite"
+                  }
+                },
+                {
+                  "math": "-(x - 5) \\;(x<5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "اليسار"
+                      }
+                    ],
+                    "simple": "À gauche"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي اللي داخلها "
+                      },
+                      {
+                        "fr": "positif"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Quand ce qu'il y a dedans est positif :"
+                  },
+                  "math": "u > 0 \\Rightarrow |u| = u"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي اللي داخلها "
+                      },
+                      {
+                        "fr": "négatif"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Quand ce qu'il y a dedans est négatif :"
+                  },
+                  "math": "u < 0 \\Rightarrow |u| = -u"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "le signe"
+                  },
+                  {
+                    "ar": " نقراوه من الشرط على "
+                  },
+                  {
+                    "fr": "x"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On lit le signe à partir de la condition sur x."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -2997,6 +5692,211 @@
             "answer": ["x+2", "x+2"]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على يمين خمسة، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع الكسر هي "
+                    },
+                    {
+                      "fr": "une droite"
+                    },
+                    {
+                      "ar": ": بعد التبسيط يبقى حاجة ساهلة."
+                    }
+                  ],
+                  "simple": "À droite de 5, la courbe de la fraction est une droite : après simplification, il reste quelque chose de simple."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/(x-5)",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 7,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نجرّبو بسبعة:"
+                      }
+                    ],
+                    "simple": "On essaie avec 7 :"
+                  },
+                  "math": "\\frac{7^{2} - 25}{7 - 5} = \\frac{24}{2} = 12 = 7 + 5"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الكسر و "
+                  },
+                  {
+                    "fr": "l'expression"
+                  },
+                  {
+                    "ar": " المبسّطة يعطيو نفس العدد."
+                  }
+                ],
+                "simple": "La fraction et l'expression simplifiée donnent le même nombre."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": " من "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " قاعد على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " هذي: الكسر يتبسّط."
+                    }
+                  ],
+                  "simple": "Chaque point de la courbe est sur cette droite : la fraction se simplifie."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "البسط فرق زوز مربّعات: "
+                    },
+                    {
+                      "fr": "on factorise"
+                    },
+                    {
+                      "ar": "، ونبسّطو بالـ"
+                    },
+                    {
+                      "fr": "facteur"
+                    },
+                    {
+                      "ar": " اللي يتعاود."
+                    }
+                  ],
+                  "simple": "Le numérateur est une différence de deux carrés : on factorise, et on simplifie par le facteur qui se répète."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/(x-5)",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 6,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 8,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x^{2} - 25 = (x - 5)(x + 5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "فرق زوز مربّعات"
+                      }
+                    ],
+                    "simple": "Différence de deux carrés"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "فرق زوز مربّعات:"
+                      }
+                    ],
+                    "simple": "Différence de deux carrés :"
+                  },
+                  "math": "a^{2} - b^{2} = (a - b)(a + b)"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نبسّطو بالـ"
+                      },
+                      {
+                        "fr": "facteur"
+                      },
+                      {
+                        "ar": " المشترك:"
+                      }
+                    ],
+                    "simple": "On simplifie par le facteur commun :"
+                  },
+                  "math": "\\frac{(a - b)(a + b)}{a - b} = a + b \\quad (a \\neq b)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نبسّطو كان "
+                  },
+                  {
+                    "fr": "le facteur"
+                  },
+                  {
+                    "ar": " موش صفر."
+                  }
+                ],
+                "simple": "On simplifie seulement si le facteur n'est pas nul."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -3181,6 +6081,181 @@
               "simple": "Écris le résultat avec la condition sur x de la question."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " الفوقانية تمشي كان على يمين خمسة: على اليسار "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " حاجة أخرى."
+                    }
+                  ],
+                  "simple": "La droite du haut ne vaut qu'à droite de 5 : à gauche, la courbe est autre chose."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "على اليمين، النتيجة تمشي:"
+                      }
+                    ],
+                    "simple": "À droite, le résultat marche :"
+                  },
+                  "math": "k(7) = \\frac{24}{2} = 12 = 7 + 5"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "على اليسار، ما تمشيش:"
+                      }
+                    ],
+                    "simple": "À gauche, il ne marche pas :"
+                  },
+                  "math": "k(3) = \\frac{-16}{2} = -8 \\neq 3 + 5"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "النتيجة نكتبوها مع الشرط متاعها."
+                  }
+                ],
+                "simple": "On écrit le résultat avec sa condition."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عندها "
+                    },
+                    {
+                      "fr": "deux parties"
+                    },
+                    {
+                      "ar": ": الفوقانية على يمين خمسة، واللوطانية على يسارها."
+                    }
+                  ],
+                  "simple": "La courbe a deux parties : celle du haut à droite de 5, celle du bas à sa gauche."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كل نتيجة لقيناها تمشي كان على "
+                    },
+                    {
+                      "fr": "la partie"
+                    },
+                    {
+                      "ar": " متاعها."
+                    }
+                  ],
+                  "simple": "Chaque résultat trouvé ne vaut que sur sa partie."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "point",
+                      "at": 7,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x + 5 \\;(x>5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " الفوقانية"
+                      }
+                    ],
+                    "simple": "La partie du haut"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "النتيجة مع الشرط:"
+                      }
+                    ],
+                    "simple": "Le résultat avec la condition :"
+                  },
+                  "math": "x > p \\Rightarrow k(x) = A(x)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "بلا الشرط، النتيجة تولّي غالطة على الجهة الأخرى."
+                  }
+                ],
+                "simple": "Sans la condition, le résultat devient faux de l'autre côté."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -3408,6 +6483,211 @@
               "simple": "Regarde la condition sur x dans la question, et déduis le signe de ce qu'il y a dans la valeur absolue."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على يسار خمسة، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la valeur absolue"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع العكس متاع اللي داخلها."
+                    }
+                  ],
+                  "simple": "À gauche de 5, la courbe de la valeur absolue est la droite de l'opposé de ce qu'il y a dedans."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x-5)",
+                  "name": "v",
+                  "domain": [0, 10],
+                  "range": [0, 6],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "بعدد أصغر من خمسة:"
+                      }
+                    ],
+                    "simple": "Avec un nombre plus petit que 5 :"
+                  },
+                  "math": "|2 - 5| = 3 = 5 - 2"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "اللي داخلها "
+                  },
+                  {
+                    "fr": "négatif"
+                  },
+                  {
+                    "ar": ": ناخذو عكسو."
+                  }
+                ],
+                "simple": "Ce qu'il y a dedans est négatif : on prend son opposé."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عندها زوز جناحات: على اليمين هي اللي داخلها، وعلى اليسار هي العكس متاعو."
+                    }
+                  ],
+                  "simple": "La courbe a deux branches : à droite c'est ce qu'il y a dedans, à gauche c'est son opposé."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "le signe"
+                    },
+                    {
+                      "ar": " متاع اللي داخلها هو اللي يختار الجناح."
+                    }
+                  ],
+                  "simple": "Le signe de ce qu'il y a dedans choisit la branche."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x-5)",
+                  "name": "v",
+                  "domain": [0, 10],
+                  "range": [0, 6],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "x - 5 \\;(x>5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "اليمين"
+                      }
+                    ],
+                    "simple": "À droite"
+                  }
+                },
+                {
+                  "math": "-(x - 5) \\;(x<5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "اليسار"
+                      }
+                    ],
+                    "simple": "À gauche"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي اللي داخلها "
+                      },
+                      {
+                        "fr": "positif"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Quand ce qu'il y a dedans est positif :"
+                  },
+                  "math": "u > 0 \\Rightarrow |u| = u"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي اللي داخلها "
+                      },
+                      {
+                        "fr": "négatif"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Quand ce qu'il y a dedans est négatif :"
+                  },
+                  "math": "u < 0 \\Rightarrow |u| = -u"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "le signe"
+                  },
+                  {
+                    "ar": " نقراوه من الشرط على "
+                  },
+                  {
+                    "fr": "x"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On lit le signe à partir de la condition sur x."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -3656,6 +6936,199 @@
             "answer": ["x+2"]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على يسار خمسة، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع الكسر هي زادة "
+                    },
+                    {
+                      "fr": "une droite"
+                    },
+                    {
+                      "ar": "، أما نازلة."
+                    }
+                  ],
+                  "simple": "À gauche de 5, la courbe de la fraction est aussi une droite, mais elle descend."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/(5-x)",
+                  "name": "k",
+                  "domain": [0, 5],
+                  "range": [-11, -4],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نجرّبو بزوز:"
+                      }
+                    ],
+                    "simple": "On essaie avec 2 :"
+                  },
+                  "math": "\\frac{2^{2} - 25}{5 - 2} = \\frac{-21}{3} = -7 = -2 - 5"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "المقام هو عكس "
+                  },
+                  {
+                    "fr": "le facteur"
+                  },
+                  {
+                    "ar": "، إذن تطلع علامة ناقص."
+                  }
+                ],
+                "simple": "Le dénominateur est l'opposé du facteur, donc un signe moins apparaît."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": " من "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " قاعد على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " هذي."
+                    }
+                  ],
+                  "simple": "Chaque point de la courbe est sur cette droite."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "المقام نكتبوه بعلامة ناقص قدّام "
+                    },
+                    {
+                      "fr": "le facteur"
+                    },
+                    {
+                      "ar": "، ومن بعد نبسّطو."
+                    }
+                  ],
+                  "simple": "On écrit le dénominateur avec un signe moins devant le facteur, puis on simplifie."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/(5-x)",
+                  "name": "k",
+                  "domain": [0, 5],
+                  "range": [-11, -4],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 1,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "5 - x = -(x - 5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "المقام بعلامة ناقص"
+                      }
+                    ],
+                    "simple": "Le dénominateur avec un signe moins"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نقلبو المقام:"
+                      }
+                    ],
+                    "simple": "On retourne le dénominateur :"
+                  },
+                  "math": "b - a = -(a - b)"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ونبسّطو:"
+                      }
+                    ],
+                    "simple": "Et on simplifie :"
+                  },
+                  "math": "\\frac{(a - b)(a + b)}{-(a - b)} = -(a + b)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نبسّطو كان "
+                  },
+                  {
+                    "fr": "le facteur"
+                  },
+                  {
+                    "ar": " موش صفر."
+                  }
+                ],
+                "simple": "On simplifie seulement si le facteur n'est pas nul."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -3840,6 +7313,181 @@
               "simple": "Écris le résultat avec la condition sur x de la question."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " اللوطانية تمشي كان على يسار خمسة: على اليمين "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " حاجة أخرى."
+                    }
+                  ],
+                  "simple": "La droite du bas ne vaut qu'à gauche de 5 : à droite, la courbe est autre chose."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "على اليسار، النتيجة تمشي:"
+                      }
+                    ],
+                    "simple": "À gauche, le résultat marche :"
+                  },
+                  "math": "k(3) = \\frac{-16}{2} = -8 = -3 - 5"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "على اليمين، ما تمشيش:"
+                      }
+                    ],
+                    "simple": "À droite, il ne marche pas :"
+                  },
+                  "math": "k(7) = \\frac{24}{2} = 12 \\neq -7 - 5"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "النتيجة نكتبوها مع الشرط متاعها."
+                  }
+                ],
+                "simple": "On écrit le résultat avec sa condition."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عندها "
+                    },
+                    {
+                      "fr": "deux parties"
+                    },
+                    {
+                      "ar": ": الفوقانية على يمين خمسة، واللوطانية على يسارها."
+                    }
+                  ],
+                  "simple": "La courbe a deux parties : celle du haut à droite de 5, celle du bas à sa gauche."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كل نتيجة لقيناها تمشي كان على "
+                    },
+                    {
+                      "fr": "la partie"
+                    },
+                    {
+                      "ar": " متاعها."
+                    }
+                  ],
+                  "simple": "Chaque résultat trouvé ne vaut que sur sa partie."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "point",
+                      "at": 7,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "-x - 5 \\;(x<5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la partie"
+                      },
+                      {
+                        "ar": " اللوطانية"
+                      }
+                    ],
+                    "simple": "La partie du bas"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "النتيجة مع الشرط:"
+                      }
+                    ],
+                    "simple": "Le résultat avec la condition :"
+                  },
+                  "math": "x < p \\Rightarrow k(x) = C(x)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "بلا الشرط، النتيجة تولّي غالطة على الجهة الأخرى."
+                  }
+                ],
+                "simple": "Sans la condition, le résultat devient faux de l'autre côté."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -4090,6 +7738,213 @@
             "answer": ["2", "4"]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع اليمين توصل في خمسة لـ "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " هذا."
+                    }
+                  ],
+                  "simple": "La droite de droite arrive, en 5, à ce point."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+5",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = x + 5 \\;(x>5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع اليمين"
+                      }
+                    ],
+                    "simple": "L'expression de droite"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال آخر: "
+                      },
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع اليمين في ثلاثة:"
+                      }
+                    ],
+                    "simple": "Autre exemple : l'expression de droite en 3 :"
+                  },
+                  "math": "2 \\times 3 + 1 = 7"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو "
+                  },
+                  {
+                    "fr": "x"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": "، حتى كان الشرط ما فيهوش يساوي."
+                  }
+                ],
+                "simple": "On remplace x par le point, même si la condition ne contient pas « égal »."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نمشيو على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع اليمين حتى لخمسة، ونقراو الارتفاع."
+                    }
+                  ],
+                  "simple": "On suit la droite de droite jusqu'à 5, et on lit la hauteur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الحساب يعطي نفس الارتفاع: نعوّضو "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " بخمسة."
+                    }
+                  ],
+                  "simple": "Le calcul donne la même hauteur : on remplace x par 5."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+5",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 8,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = x + 5 \\;(x>5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع اليمين"
+                      }
+                    ],
+                    "simple": "L'expression de droite"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع اليمين في "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "L'expression de droite au point :"
+                  },
+                  "math": "h(x) = A(x) \\;(x > p) \\Rightarrow \\text{on calcule } A(p)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "من بعد نقارنو مع "
+                  },
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " اللي في الورقة."
+                  }
+                ],
+                "simple": "Ensuite on compare avec la valeur donnée dans l'énoncé."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -4328,6 +8183,231 @@
               "simple": "Compare ce que tu as calculé avec la valeur de g au point, dans l'énoncé."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي في الورقة قاعد على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " بالضبط: "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " تبدا منو."
+                    }
+                  ],
+                  "simple": "Le point donné par l'énoncé est exactement sur la droite : la droite part de lui."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+5",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = x + 5 \\;(x>5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع اليمين"
+                      }
+                    ],
+                    "simple": "L'expression de droite"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في المثال الآخر، نفس "
+                      },
+                      {
+                        "fr": "la valeur"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Dans l'autre exemple, la même valeur :"
+                  },
+                  "math": "2 \\times 3 + 1 = 7 = h(3)"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "إذن "
+                  },
+                  {
+                    "fr": "l'expression"
+                  },
+                  {
+                    "ar": " تمشي من ثلاثة ولقدّام."
+                  }
+                ],
+                "simple": "Donc l'expression vaut à partir de 3."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " في خمسة عندو نفس الارتفاع اللي توصل لو "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le point en 5 a la même hauteur que celle où arrive la droite."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "إذن نكتبو "
+                    },
+                    {
+                      "fr": "l'expression"
+                    },
+                    {
+                      "ar": " بشرط فيه يساوي: "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " يدخل معاها."
+                    }
+                  ],
+                  "simple": "Donc on écrit l'expression avec une condition qui contient « égal » : le point entre avec elle."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+5",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(5) = 10",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la valeur"
+                      },
+                      {
+                        "ar": " في الورقة"
+                      }
+                    ],
+                    "simple": "La valeur de l'énoncé"
+                  }
+                },
+                {
+                  "math": "5 + 5 = 10",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الحساب"
+                      }
+                    ],
+                    "simple": "Le calcul"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي نفس "
+                      },
+                      {
+                        "fr": "la valeur"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Quand c'est la même valeur :"
+                  },
+                  "math": "A(p) = h(p) \\Rightarrow h(x) = A(x) \\;(x \\geq p)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "كي "
+                  },
+                  {
+                    "fr": "les valeurs"
+                  },
+                  {
+                    "ar": " موش كيف كيف، "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " يبقى وحدو."
+                  }
+                ],
+                "simple": "Si les valeurs diffèrent, le point reste à part."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -4598,6 +8678,215 @@
               "simple": "Utilise la comparaison faite : l'expression de droite marche aussi au point."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " تبدا من "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " وتمشي بلا ما تتقطع: هذا "
+                    },
+                    {
+                      "fr": "continue à droite"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La droite part du point et avance sans coupure : c'est continue à droite."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+5",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "قريب من خمسة من اليمين:"
+                      }
+                    ],
+                    "simple": "Près de 5 à droite :"
+                  },
+                  "math": "k(5{,}1) = 10{,}1"
+                },
+                {
+                  "math": "k(5{,}01) = 10{,}01"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " تقرب لـ "
+                  },
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " في "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "La valeur s'approche de la valeur au point."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " ولليمين، "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " تترسم بالقلم بلا ما نرفعوه."
+                    }
+                  ],
+                  "simple": "À partir du point et vers la droite, la droite se trace sans lever le crayon."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عبارة "
+                    },
+                    {
+                      "fr": "affine"
+                    },
+                    {
+                      "ar": " ديما "
+                    },
+                    {
+                      "fr": "continue"
+                    },
+                    {
+                      "ar": "، و "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " داخل معاها."
+                    }
+                  ],
+                  "simple": "Une expression affine est toujours continue, et le point est inclus avec elle."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+5",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 7,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = x + 5 \\;(x \\geq 5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع اليمين، و "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " معاها"
+                      }
+                    ],
+                    "simple": "L'expression de droite, avec le point"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "h(x) = ax + b \\;(x \\geq p) \\Rightarrow h \\text{ continue à droite en } p"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "continue à droite"
+                  },
+                  {
+                    "ar": " برك: اليسار يتشاف وحدو."
+                  }
+                ],
+                "simple": "Seulement continue à droite : la gauche se vérifie à part."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -4899,6 +9188,263 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على يسار خمسة، "
+                    },
+                    {
+                      "fr": "la partie"
+                    },
+                    {
+                      "ar": " اللوطانية بعيدة على الخطّ الأفقي متاع "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "À gauche de 5, la partie du bas est loin de la ligne horizontale de la valeur au point."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في أربعة، اللي داخل "
+                      },
+                      {
+                        "fr": "la valeur absolue"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "En 4, ce qu'il y a dans la valeur absolue :"
+                  },
+                  "math": "-4 - 5 - 10 = -19"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "هو "
+                      },
+                      {
+                        "fr": "négatif"
+                      },
+                      {
+                        "ar": "، ناخذو عكسو:"
+                      }
+                    ],
+                    "simple": "Il est négatif, on prend son opposé :"
+                  },
+                  "math": "|-19| = 19"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخطّ الأفقي هو "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "، والفرق هو المسافة بين "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " والخطّ هذا."
+                    }
+                  ],
+                  "simple": "La ligne horizontale est la valeur au point, et l'écart est la distance entre la courbe et cette ligne."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "على اليسار "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تحت الخطّ، إذن اللي داخل "
+                    },
+                    {
+                      "fr": "la valeur absolue"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "négatif"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "À gauche, la courbe est sous la ligne, donc ce qu'il y a dans la valeur absolue est négatif."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 4,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "|k(x) - 10|",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "المسافة بين "
+                      },
+                      {
+                        "fr": "la courbe"
+                      },
+                      {
+                        "ar": " والخطّ الأفقي"
+                      }
+                    ],
+                    "simple": "La distance entre la courbe et la ligne horizontale"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو بـ "
+                      },
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع الجهة:"
+                      }
+                    ],
+                    "simple": "On remplace par l'expression du côté :"
+                  },
+                  "math": "|h(x) - h(p)| = |C(x) - h(p)|"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي اللي داخلها "
+                      },
+                      {
+                        "fr": "négatif"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Quand ce qu'il y a dedans est négatif :"
+                  },
+                  "math": "C(x) - h(p) < 0 \\Rightarrow |C(x) - h(p)| = h(p) - C(x)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو، نبسّطو، ومن بعد نحّيو "
+                  },
+                  {
+                    "fr": "la valeur absolue"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "le signe"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On remplace, on simplifie, puis on enlève la valeur absolue grâce au signe."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -5117,6 +9663,181 @@
             "answer": ["7"]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع الفرق ديما فوق الخطّ الأفقي على "
+                    },
+                    {
+                      "fr": "l'intervalle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La droite de l'écart est toujours au-dessus de la ligne horizontale sur l'intervalle."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+15",
+                  "name": "u",
+                  "domain": [0, 5],
+                  "range": [10, 22],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 15,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "u(x) = x + 15",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الفرق في المثال"
+                      }
+                    ],
+                    "simple": "L'écart dans l'exemple"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في واحد:"
+                      }
+                    ],
+                    "simple": "En 1 :"
+                  },
+                  "math": "1 + 15 = 16"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "وفي ثلاثة:"
+                      }
+                    ],
+                    "simple": "Et en 3 :"
+                  },
+                  "math": "3 + 15 = 18"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الزوز أكبر من خمسطاش."
+                  }
+                ],
+                "simple": "Les deux sont plus grands que 15."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " طالعة، وتبدا من فوق الخطّ الأفقي."
+                    }
+                  ],
+                  "simple": "La droite monte, et elle part d'au-dessus de la ligne horizontale."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "هذا اللي تقولو المقارنة: نبداو من الشرط ونزيدو نفس العدد للجهتين."
+                    }
+                  ],
+                  "simple": "C'est ce que dit l'inégalité : on part de la condition et on ajoute le même nombre aux deux côtés."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+15",
+                  "name": "u",
+                  "domain": [0, 5],
+                  "range": [10, 22],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 15,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 1,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 3,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "u(x) = x + 15",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الفرق في المثال"
+                      }
+                    ],
+                    "simple": "L'écart dans l'exemple"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نفس العدد للجهتين:"
+                      }
+                    ],
+                    "simple": "Le même nombre aux deux côtés :"
+                  },
+                  "math": "x > a \\Rightarrow x + b > a + b"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "زيادة عدد ما تبدّلش اتجاه المقارنة."
+                  }
+                ],
+                "simple": "Ajouter un nombre ne change pas le sens de l'inégalité."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -5308,6 +10029,221 @@
               "simple": "Écris la conclusion pour tout x de l'intervalle."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على "
+                    },
+                    {
+                      "fr": "l'intervalle"
+                    },
+                    {
+                      "ar": " الكل، "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " فوق الخطّ: موش في عدد وحيد."
+                    }
+                  ],
+                  "simple": "Sur tout l'intervalle, la droite est au-dessus de la ligne : pas pour un seul nombre."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+15",
+                  "name": "u",
+                  "domain": [0, 5],
+                  "range": [10, 22],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 15,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "u(x) = x + 15",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الفرق في المثال"
+                      }
+                    ],
+                    "simple": "L'écart dans l'exemple"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "قريب من الصفر:"
+                      }
+                    ],
+                    "simple": "Près de 0 :"
+                  },
+                  "math": "0{,}5 + 15 = 15{,}5"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "قريب من خمسة:"
+                      }
+                    ],
+                    "simple": "Près de 5 :"
+                  },
+                  "math": "4{,}9 + 15 = 19{,}9"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "لكل عدد من "
+                  },
+                  {
+                    "fr": "l'intervalle"
+                  },
+                  {
+                    "ar": "، الفرق أكبر من خمسطاش."
+                  }
+                ],
+                "simple": "Pour tout nombre de l'intervalle, l'écart est plus grand que 15."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على يسار خمسة، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تبقى ديما بعيدة على الخطّ الأفقي."
+                    }
+                  ],
+                  "simple": "À gauche de 5, la courbe reste toujours loin de la ligne horizontale."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الخلاصة نكتبوها لكل "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " من "
+                    },
+                    {
+                      "fr": "l'intervalle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On écrit la conclusion pour tout x de l'intervalle."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 1,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 4,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "|k(x) - 10|",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "المسافة بين "
+                      },
+                      {
+                        "fr": "la courbe"
+                      },
+                      {
+                        "ar": " والخطّ الأفقي"
+                      }
+                    ],
+                    "simple": "La distance entre la courbe et la ligne horizontale"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الخلاصة:"
+                      }
+                    ],
+                    "simple": "La conclusion :"
+                  },
+                  "math": "\\text{pour tout } x \\in I, \\; |h(x) - h(p)| > c"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "عدد وحيد ما يكفيش: نكتبو "
+                  },
+                  {
+                    "fr": "pour tout"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Un seul nombre ne suffit pas : on écrit « pour tout »."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -5550,6 +10486,212 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هنا، كي نقربو لـ "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " من اليسار، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تقرب للخطّ الأفقي."
+                    }
+                  ],
+                  "simple": "Ici, quand on s'approche du point par la gauche, la courbe s'approche de la ligne horizontale."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+4+((x-3)+abs(x-3))/2",
+                  "name": "h",
+                  "domain": [0, 6],
+                  "range": [0, 14],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 3
+                    },
+                    {
+                      "type": "hline",
+                      "at": 7,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "قريب من ثلاثة من اليسار:"
+                      }
+                    ],
+                    "simple": "Près de 3 à gauche :"
+                  },
+                  "math": "2{,}9 + 4 = 6{,}9"
+                },
+                {
+                  "math": "2{,}99 + 4 = 6{,}99"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الفرق مع سبعة يصغر قد ما نحبّو."
+                  }
+                ],
+                "simple": "L'écart avec 7 devient aussi petit qu'on veut."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هنا لا: كي نقربو لخمسة من اليسار، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تبقى بعيدة على الخطّ الأفقي."
+                    }
+                  ],
+                  "simple": "Ici non : quand on s'approche de 5 par la gauche, la courbe reste loin de la ligne horizontale."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "continue à gauche"
+                    },
+                    {
+                      "ar": " تحب الفرق يولّي صغير قد ما نحبّو."
+                    }
+                  ],
+                  "simple": "Continue à gauche demande que l'écart devienne aussi petit qu'on veut."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 4.5,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "|k(x) - 10|",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "المسافة بين "
+                      },
+                      {
+                        "fr": "la courbe"
+                      },
+                      {
+                        "ar": " والخطّ الأفقي"
+                      }
+                    ],
+                    "simple": "La distance entre la courbe et la ligne horizontale"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نقولو:"
+                      }
+                    ],
+                    "simple": "On dit :"
+                  },
+                  "math": "h \\text{ continue à gauche en } p"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي:"
+                      }
+                    ],
+                    "simple": "Quand :"
+                  },
+                  "math": "|h(x) - h(p)| \\text{ aussi petit que voulu, pour } x < p \\text{ près de } p"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "الفرق يتحسب بين "
+                  },
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " قريب و "
+                  },
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " في "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "L'écart se calcule entre la valeur proche et la valeur au point."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -5755,6 +10897,180 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على اليسار، "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " ما تقربش للخطّ الأفقي: الفرق يبقى كبير."
+                    }
+                  ],
+                  "simple": "À gauche, la courbe ne s'approche pas de la ligne horizontale : l'écart reste grand."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "قريب برشا من خمسة:"
+                      }
+                    ],
+                    "simple": "Très près de 5 :"
+                  },
+                  "math": "-4{,}99 - 5 - 10 = -19{,}99"
+                },
+                {
+                  "math": "|-19{,}99| = 19{,}99"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "حتى قريب برشا، الفرق أكبر من خمسطاش."
+                  }
+                ],
+                "simple": "Même très près, l'écart est plus grand que 15."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقربو لخمسة من اليسار: "
+                    },
+                    {
+                      "fr": "les points"
+                    },
+                    {
+                      "ar": " يبقاو تحت، بعيدين على الخطّ الأفقي."
+                    }
+                  ],
+                  "simple": "On s'approche de 5 par la gauche : les points restent en bas, loin de la ligne horizontale."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "فرق ما يصغرش من عدد ثابت ما ينجّمش يولّي صغير قد ما نحبّو."
+                    }
+                  ],
+                  "simple": "Un écart qui ne descend pas sous un nombre fixe ne peut pas devenir aussi petit qu'on veut."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 4.5,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 4.9,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "|k(x) - 10|",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "المسافة بين "
+                      },
+                      {
+                        "fr": "la courbe"
+                      },
+                      {
+                        "ar": " والخطّ الأفقي"
+                      }
+                    ],
+                    "simple": "La distance entre la courbe et la ligne horizontale"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "|h(x) - h(p)| > c > 0 \\text{ près de } p \\Rightarrow h \\text{ pas continue à gauche en } p"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "الفرق يلزم يبقى كبير حتى قريب برشا من "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "L'écart doit rester grand même tout près du point."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -5953,6 +11269,209 @@
               "simple": "Mets ensemble la droite montrée avant et la gauche qu'on vient de juger."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من اليمين "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " توصل لـ "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "، ومن اليسار لا: "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تتقطع."
+                    }
+                  ],
+                  "simple": "Par la droite la courbe arrive au point, par la gauche non : la courbe se coupe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من اليمين، قريب:"
+                      }
+                    ],
+                    "simple": "À droite, c'est proche :"
+                  },
+                  "math": "k(5{,}01) = 10{,}01"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من اليسار، بعيد:"
+                      }
+                    ],
+                    "simple": "À gauche, c'est loin :"
+                  },
+                  "math": "k(4{,}99) = -9{,}99"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "جهة وحدة تقرب، والأخرى لا."
+                  }
+                ],
+                "simple": "Un côté s'approche, l'autre non."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la partie"
+                    },
+                    {
+                      "ar": " اليمنى تبدا من "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "، أما اليسرى توقف بعيد عليه."
+                    }
+                  ],
+                  "simple": "La partie de droite part du point, mais celle de gauche s'arrête loin de lui."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "continue"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " تحب زوز الجهات مع بعضهم."
+                    }
+                  ],
+                  "simple": "Continue au point demande les deux côtés ensemble."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 5.5,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 4.5,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = \\frac{x^{2} - 25}{|x - 5|}",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la fonction"
+                      },
+                      {
+                        "ar": " متاع المثال"
+                      }
+                    ],
+                    "simple": "La fonction de l'exemple"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "h \\text{ continue en } p \\iff h \\text{ continue à droite et à gauche en } p"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "جهة وحدة ناقصة تكفي باش نقولو "
+                  },
+                  {
+                    "fr": "pas continue"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Un seul côté qui manque suffit pour dire « pas continue »."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -6256,6 +11775,208 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la demi-droite"
+                    },
+                    {
+                      "ar": " تبدا من "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " هذا، و "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " مرسوم مليان."
+                    }
+                  ],
+                  "simple": "La demi-droite part de ce point, et le point est dessiné plein."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+5",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "point"
+                      },
+                      {
+                        "ar": " ثاني باش نرسمو:"
+                      }
+                    ],
+                    "simple": "Un deuxième point pour tracer :"
+                  },
+                  "math": "k(8) = 8 + 5 = 13"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "زوز "
+                  },
+                  {
+                    "fr": "points"
+                  },
+                  {
+                    "ar": " يكفيو باش نرسمو "
+                  },
+                  {
+                    "fr": "la demi-droite"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Deux points suffisent pour tracer la demi-droite."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la demi-droite"
+                    },
+                    {
+                      "ar": " تبدا من خمسة وتطلع لليمين."
+                    }
+                  ],
+                  "simple": "La demi-droite part de 5 et monte vers la droite."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الشرط فيه يساوي، إذن "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي تبدا منو "
+                    },
+                    {
+                      "fr": "inclus"
+                    },
+                    {
+                      "ar": ": نرسموه مليان."
+                    }
+                  ],
+                  "simple": "La condition contient « égal », donc le point de départ est inclus : on le dessine plein."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x+5",
+                  "name": "k",
+                  "domain": [5, 10],
+                  "range": [8, 16],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 8,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = x + 5 \\;(x \\geq 5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع اليمين"
+                      }
+                    ],
+                    "simple": "L'expression de droite"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من اليمين:"
+                      }
+                    ],
+                    "simple": "À droite :"
+                  },
+                  "math": "h(x) = ax + b \\;(x \\geq p)"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "البداية:"
+                      }
+                    ],
+                    "simple": "Le départ :"
+                  },
+                  "math": "\\left(p\\,;\\,h(p)\\right) \\text{ inclus}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " الأوّل نحسبوه، و "
+                  },
+                  {
+                    "fr": "inclus"
+                  },
+                  {
+                    "ar": " كي الشرط فيه يساوي."
+                  }
+                ],
+                "simple": "On calcule le premier point, inclus quand la condition contient « égal »."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -6546,6 +12267,223 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la demi-droite"
+                    },
+                    {
+                      "ar": " متاع اليسار توقف عند الخطّ العمودي، و "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " هذاكا "
+                    },
+                    {
+                      "fr": "exclu"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La demi-droite de gauche s'arrête à la ligne verticale, et ce point est exclu."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:-x-5",
+                  "name": "k",
+                  "domain": [0, 5],
+                  "range": [-11, -4],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5,
+                      "label": "exclu"
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "point"
+                      },
+                      {
+                        "ar": " على "
+                      },
+                      {
+                        "fr": "la demi-droite"
+                      },
+                      {
+                        "ar": "، في زوز:"
+                      }
+                    ],
+                    "simple": "Un point sur la demi-droite, en 2 :"
+                  },
+                  "math": "-2 - 5 = -7"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "قريب من خمسة:"
+                      }
+                    ],
+                    "simple": "Près de 5 :"
+                  },
+                  "math": "-4{,}9 - 5 = -9{,}9"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "كل ما نقربو، نقربو من "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " اللي توقف فيه."
+                  }
+                ],
+                "simple": "Plus on s'approche, plus on s'approche du point où elle s'arrête."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على اليسار، "
+                    },
+                    {
+                      "fr": "la demi-droite"
+                    },
+                    {
+                      "ar": " تقرب للخطّ الأفقي اللوطاني وما توصلّوش."
+                    }
+                  ],
+                  "simple": "À gauche, la demi-droite s'approche de la ligne horizontale du bas sans l'atteindre."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الشرط ما فيهوش يساوي، إذن "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " هذا "
+                    },
+                    {
+                      "fr": "exclu"
+                    },
+                    {
+                      "ar": ": نرسموه فارغ."
+                    }
+                  ],
+                  "simple": "La condition ne contient pas « égal », donc ce point est exclu : on le dessine vide."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": -10,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "k(x) = -x - 5 \\;(x < 5)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'expression"
+                      },
+                      {
+                        "ar": " متاع اليسار"
+                      }
+                    ],
+                    "simple": "L'expression de gauche"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من اليسار:"
+                      }
+                    ],
+                    "simple": "À gauche :"
+                  },
+                  "math": "h(x) = cx + d \\;(x < p)"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "وين توقف:"
+                      }
+                    ],
+                    "simple": "Là où elle s'arrête :"
+                  },
+                  "math": "\\left(p\\,;\\,cp + d\\right) \\text{ exclu}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نحسبو وين توقف، و "
+                  },
+                  {
+                    "fr": "exclu"
+                  },
+                  {
+                    "ar": " كي الشرط ما فيهوش يساوي."
+                  }
+                ],
+                "simple": "On calcule où elle s'arrête, exclu quand la condition ne contient pas « égal »."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "q1",
@@ -6785,6 +12723,206 @@
               "simple": "Compare où s'arrête la première demi-droite et où commence la seconde."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "زوز "
+                    },
+                    {
+                      "fr": "demi-droites"
+                    },
+                    {
+                      "ar": " يوقفو في زوز ارتفاعات مختلفة: نرفعو القلم."
+                    }
+                  ],
+                  "simple": "Les deux demi-droites s'arrêtent à deux hauteurs différentes : on lève le crayon."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    },
+                    {
+                      "type": "hline",
+                      "at": -10,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الفرق بين الزوز ارتفاعات:"
+                      }
+                    ],
+                    "simple": "L'écart entre les deux hauteurs :"
+                  },
+                  "math": "10 - (-10) = 20"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "فرق موش صفر يعني "
+                  },
+                  {
+                    "fr": "la courbe"
+                  },
+                  {
+                    "ar": " تتقطع."
+                  }
+                ],
+                "simple": "Un écart non nul veut dire que la courbe se coupe."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الفوقانية تبدا من "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " المليان، واللوطانية توقف عند "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " الفارغ."
+                    }
+                  ],
+                  "simple": "Celle du haut part du point plein, celle du bas s'arrête au point vide."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ما نوصلوش بيناتهم: "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " مقطوعة في خمسة."
+                    }
+                  ],
+                  "simple": "On ne les relie pas : la courbe est coupée en 5."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x^2-25)/abs(x-5)",
+                  "name": "k",
+                  "domain": [0, 10],
+                  "range": [-15, 15],
+                  "markers": [
+                    {
+                      "type": "vline",
+                      "at": 5
+                    },
+                    {
+                      "type": "hline",
+                      "at": 10,
+                      "showValue": true
+                    },
+                    {
+                      "type": "hline",
+                      "at": -10,
+                      "showValue": true
+                    }
+                  ]
+                }
+              },
+              "legend": [
+                {
+                  "math": "(5\\,;\\,10)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "inclus"
+                      },
+                      {
+                        "ar": "، مليان"
+                      }
+                    ],
+                    "simple": "Inclus, plein"
+                  }
+                },
+                {
+                  "math": "(5\\,;\\,-10)",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "exclu"
+                      },
+                      {
+                        "ar": "، فارغ"
+                      }
+                    ],
+                    "simple": "Exclu, vide"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "A(p) \\neq C(p) \\Rightarrow \\text{la courbe se coupe en } p"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "ما نوصلوش "
+                  },
+                  {
+                    "fr": "les demi-droites"
+                  },
+                  {
+                    "ar": " بخطّ عمودي."
+                  }
+                ],
+                "simple": "On ne relie pas les demi-droites par un trait vertical."
+              }
+            }
+          }
         },
         "questions": [
           {

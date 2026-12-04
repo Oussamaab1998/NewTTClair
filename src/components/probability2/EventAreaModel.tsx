@@ -77,6 +77,12 @@ export function EventAreaModel(p: ViewProps<EventAreaModelProps>) {
   const route = useRef<string[]>([]);
   const emit = useEmit('EventAreaModel', p);
   const live = p.mode === 'interactive';
+  /**
+   * Read-only with nothing to restore: a picture (a help «Dessin», D125).
+   * No prompt and no buttons; every event is lit on the bar and listed with
+   * its parts. A past card (read-only with its snapshot) keeps what he did.
+   */
+  const picture = p.mode === 'readonly' && p.snapshot === undefined;
 
   useImperativeHandle(
     p.ref,
@@ -84,7 +90,9 @@ export function EventAreaModel(p: ViewProps<EventAreaModelProps>) {
     [selected, overlay, tried, explored],
   );
 
-  const events = selected.map(id => m.events.find(e => e.id === id)!);
+  const events = picture
+    ? m.events
+    : selected.map(id => m.events.find(e => e.id === id)!);
   const result = overlay ? overlayResult(m, overlay, events) : null;
   const lit = new Set(events.flatMap(e => e.slices));
   const marked = new Set(overlay && overlay !== 'conditional' ? result?.slices ?? [] : []);
@@ -161,29 +169,44 @@ export function EventAreaModel(p: ViewProps<EventAreaModelProps>) {
     <Panel testID={`event-area-${p.instanceId}`}>
       {p.props.insight && <RichView rich={p.props.insight} fontSize={theme.font.size.body} />}
 
-      <Text style={ui.readoutLabel}>{t('pv2.area.pick')}</Text>
-      <View style={styles.chips}>
-        {m.events.map(e => {
-          const on = selected.includes(e.id);
-          return (
-            <Pressable
-              key={e.id}
-              disabled={!live}
-              onPress={() => pickEvent(e.id)}
-              accessibilityRole="button"
-              accessibilityLabel={t('pv2.area.eventChip', { label: e.label })}
-              accessibilityState={{ selected: on, disabled: !live }}
-              testID={`area-event-${e.id}`}
-              style={[styles.chip, on && styles.chipOn]}
-            >
-              <Text style={styles.chipText}>
-                {on ? `${theme.feedback.success.icon} ` : ''}
-                {e.label}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      {picture ? (
+        <View style={styles.pair} testID="area-events">
+          {m.events.map(e => (
+            <Text key={e.id} style={styles.chipText} testID={`area-event-${e.id}`}>
+              {t('pv2.area.eventParts', {
+                label: e.label,
+                parts: e.slices.map(id => m.slices.find(s => s.id === id)?.label ?? id).join(' + '),
+              })}
+            </Text>
+          ))}
+        </View>
+      ) : (
+        <>
+          <Text style={ui.readoutLabel}>{t('pv2.area.pick')}</Text>
+          <View style={styles.chips}>
+            {m.events.map(e => {
+              const on = selected.includes(e.id);
+              return (
+                <Pressable
+                  key={e.id}
+                  disabled={!live}
+                  onPress={() => pickEvent(e.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('pv2.area.eventChip', { label: e.label })}
+                  accessibilityState={{ selected: on, disabled: !live }}
+                  testID={`area-event-${e.id}`}
+                  style={[styles.chip, on && styles.chipOn]}
+                >
+                  <Text style={styles.chipText}>
+                    {on ? `${theme.feedback.success.icon} ` : ''}
+                    {e.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </>
+      )}
 
       <SliceBar
         slices={items}
@@ -198,29 +221,31 @@ export function EventAreaModel(p: ViewProps<EventAreaModelProps>) {
         <MathBlock latex={String(m.total)} fontSize={theme.font.size.bodyLarge} />
       </View>
 
-      <View style={styles.chips}>
-        {m.overlays.map(o => {
-          const needTwo = o === 'intersection' || o === 'union';
-          const off = !live || events.length === 0 || (needTwo && events.length < 2);
-          return (
-            <Pressable
-              key={o}
-              disabled={off}
-              onPress={() => pickOverlay(o)}
-              accessibilityRole="button"
-              accessibilityLabel={t(OVERLAY_LABEL[o])}
-              accessibilityState={{ selected: overlay === o, disabled: off }}
-              testID={`area-overlay-${o}`}
-              style={[styles.chip, overlay === o && styles.chipOn, off && styles.chipOff]}
-            >
-              <Text style={styles.chipText}>
-                {overlay === o ? `${theme.feedback.success.icon} ` : ''}
-                {t(OVERLAY_LABEL[o])}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      {!picture && (
+        <View style={styles.chips}>
+          {m.overlays.map(o => {
+            const needTwo = o === 'intersection' || o === 'union';
+            const off = !live || events.length === 0 || (needTwo && events.length < 2);
+            return (
+              <Pressable
+                key={o}
+                disabled={off}
+                onPress={() => pickOverlay(o)}
+                accessibilityRole="button"
+                accessibilityLabel={t(OVERLAY_LABEL[o])}
+                accessibilityState={{ selected: overlay === o, disabled: off }}
+                testID={`area-overlay-${o}`}
+                style={[styles.chip, overlay === o && styles.chipOn, off && styles.chipOff]}
+              >
+                <Text style={styles.chipText}>
+                  {overlay === o ? `${theme.feedback.success.icon} ` : ''}
+                  {t(OVERLAY_LABEL[o])}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      )}
 
       {result && overlay && (
         <View style={styles.pair} testID="area-result">

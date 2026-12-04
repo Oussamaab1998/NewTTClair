@@ -57,6 +57,18 @@ describe('SlotsPattern: free mode', () => {
     expect(screen.getByText('اضغط على الخانات باش تعلّمها، وبعد اضغط على «زيد».')).toBeOnTheScreen();
   });
 
+  it('read-only without a snapshot is a picture: one pattern marked (the first k), no instruction, no count, no button', async () => {
+    const { events } = await host(spec(), { mode: 'readonly' });
+    expect(
+      screen.getAllByTestId(/^slots-slot-\d$/).map(s => s.props.accessibilityState.selected),
+    ).toEqual([true, true, false, false]);
+    expect(screen.queryByTestId('slots-mark-count')).toBeNull();
+    expect(screen.queryByTestId('slots-add')).toBeNull();
+    expect(screen.queryByTestId('slots-reveal')).toBeNull();
+    expect(screen.queryByTestId(/^slots-row-/)).toBeNull();
+    expect(events).toEqual([]);
+  });
+
   it('marking slots toggles them and emits an event each time; add opens at exactly k marks', async () => {
     const { events } = await host(spec());
     await fireEvent.press(screen.getByTestId('slots-slot-0'));

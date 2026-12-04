@@ -263,6 +263,17 @@ describe('EventAreaModel: state, readonly, replay, limits', () => {
     expect(events).toEqual([]);
   });
 
+  it('read-only without a snapshot is a picture: events listed and lit, no prompt, no button', async () => {
+    const { events } = await host(urn(), { mode: 'readonly' });
+    expect(screen.getByTestId('area-event-A')).toHaveTextContent('A : 1');
+    expect(screen.getByTestId('area-event-B')).toHaveTextContent('B : 0');
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByTestId('area-overlay-complement')).toBeNull();
+    expect(screen.queryByTestId('area-need-two')).toBeNull();
+    expect(screen.getByTestId('area-total')).toHaveTextContent(/120/);
+    expect(events).toEqual([]);
+  });
+
   it('a garbled snapshot is ignored', async () => {
     await render(
       <ComponentHost

@@ -169,6 +169,198 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل صندوق صغير هو "
+                    },
+                    {
+                      "fr": "tirage"
+                    },
+                    {
+                      "ar": " واحد: زوز كور مع بعض، والترتيب ما يهمّش."
+                    }
+                  ],
+                  "simple": "Chaque petite boîte est un tirage : deux boules ensemble, et l'ordre ne compte pas."
+                }
+              ],
+              "figure": {
+                "component": "GroupBoxes",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "a",
+                      "value": 1,
+                      "label": "A"
+                    },
+                    {
+                      "id": "b",
+                      "value": 2,
+                      "label": "B"
+                    },
+                    {
+                      "id": "c",
+                      "value": 3,
+                      "label": "C"
+                    },
+                    {
+                      "id": "d",
+                      "value": 4,
+                      "label": "D"
+                    }
+                  ],
+                  "k": 2,
+                  "mode": "show_all",
+                  "meantToDistinguish": false
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "أربعة كور، نجبدو زوز مع بعض:"
+                      }
+                    ],
+                    "simple": "Quatre boules, on en tire deux ensemble :"
+                  },
+                  "math": "C_{4}^{2} = \\frac{4 \\times 3}{2 \\times 1} = 6"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "نفس العدد متاع الصناديق في الرسم."
+                  }
+                ],
+                "simple": "Le même nombre que les boîtes du dessin."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " الكل متاع صندوق فيه ستّة كور: كل خانة زوز كور مع بعض."
+                    }
+                  ],
+                  "simple": "Regarde tous les tirages d'une urne de six boules : chaque case, ce sont deux boules ensemble."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الخانة متاع زوز كور تتحسب مرّة وحدة برك، مهما كان الترتيب."
+                    }
+                  ],
+                  "simple": "La case de deux boules compte une seule fois, quel que soit l'ordre."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "a",
+                      "value": 1,
+                      "label": "A"
+                    },
+                    {
+                      "id": "b",
+                      "value": 2,
+                      "label": "B"
+                    },
+                    {
+                      "id": "c",
+                      "value": 3,
+                      "label": "C"
+                    },
+                    {
+                      "id": "d",
+                      "value": 4,
+                      "label": "D"
+                    },
+                    {
+                      "id": "e",
+                      "value": 5,
+                      "label": "E"
+                    },
+                    {
+                      "id": "f",
+                      "value": 6,
+                      "label": "F"
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نجبدو "
+                      },
+                      {
+                        "fr": "k"
+                      },
+                      {
+                        "ar": " كور مع بعض من "
+                      },
+                      {
+                        "fr": "n"
+                      },
+                      {
+                        "ar": " كور:"
+                      }
+                    ],
+                    "simple": "On tire k boules ensemble parmi n boules :"
+                  },
+                  "math": "\\text{card}(\\Omega) = C_{n}^{k}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي نجبدو زوز كور:"
+                      }
+                    ],
+                    "simple": "Quand on tire deux boules :"
+                  },
+                  "math": "C_{n}^{2} = \\frac{n \\times (n - 1)}{2}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "simultanément"
+                  },
+                  {
+                    "ar": ": الترتيب ما يهمّش، لهذا نقسمو على زوز."
+                  }
+                ],
+                "simple": "Simultanément : l'ordre ne compte pas, c'est pour ça qu'on divise par deux."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "ordered",
@@ -515,6 +707,192 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخانات الملوّنين هوما "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " اللي الكورتين فيهم عليهم نفس الرقم."
+                    }
+                  ],
+                  "simple": "Les cases colorées sont les tirages où les deux boules portent le même numéro."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "b0",
+                      "value": 6
+                    },
+                    {
+                      "id": "b1",
+                      "value": 6
+                    },
+                    {
+                      "id": "b2",
+                      "value": 6
+                    },
+                    {
+                      "id": "b3",
+                      "value": 8
+                    },
+                    {
+                      "id": "b4",
+                      "value": 8
+                    },
+                    {
+                      "id": "b5",
+                      "value": 11
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "all_equal"
+                  },
+                  "colorBy": "event"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ثلاثة كور عليهم ستّة، نختارو زوز منهم:"
+                      }
+                    ],
+                    "simple": "Trois boules portent six, on en choisit deux :"
+                  },
+                  "math": "C_{3}^{2} = 3"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الرقم اللي مكتوب على كورة وحدة ما يعطي حتى "
+                  },
+                  {
+                    "fr": "tirage"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Un numéro écrit sur une seule boule ne donne aucun tirage."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في الصندوق هذا: الستّة على ثلاثة كور، والثمنية على زوز، والحداش على كورة وحدة."
+                    }
+                  ],
+                  "simple": "Dans cette urne : six est sur trois boules, huit sur deux, et onze sur une seule."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الستّة تعطي ثلاثة خانات ملوّنين، والثمنية خانة وحدة، والحداش حتى شي."
+                    }
+                  ],
+                  "simple": "Le six donne trois cases colorées, le huit une case, et le onze aucune."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "b0",
+                      "value": 6
+                    },
+                    {
+                      "id": "b1",
+                      "value": 6
+                    },
+                    {
+                      "id": "b2",
+                      "value": 6
+                    },
+                    {
+                      "id": "b3",
+                      "value": 8
+                    },
+                    {
+                      "id": "b4",
+                      "value": 8
+                    },
+                    {
+                      "id": "b5",
+                      "value": 11
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "all_equal"
+                  },
+                  "colorBy": "event"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "لكل رقم، نختارو زوز كور من الكور اللي عليهم:"
+                      }
+                    ],
+                    "simple": "Pour chaque numéro, on choisit deux boules parmi celles qui le portent :"
+                  },
+                  "math": "\\text{card}(A) = C_{m_1}^{2} + C_{m_2}^{2} + \\dots"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "رقم على كورة وحدة:"
+                      }
+                    ],
+                    "simple": "Un numéro sur une seule boule :"
+                  },
+                  "math": "C_{1}^{2} = 0"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "m"
+                  },
+                  {
+                    "ar": " هو عدد الكور اللي عليهم نفس الرقم."
+                  }
+                ],
+                "simple": "m est le nombre de boules qui portent ce numéro."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "balls_not_draws",
@@ -825,6 +1203,167 @@
               "simple": "Pour avoir un et un, la même boule devrait sortir deux fois dans le même tirage. Et le tirage ne le permet pas."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في الصندوق هذا التسعة على كورة وحدة: ما تنجّمش تخرج مرّتين في نفس "
+                    },
+                    {
+                      "fr": "le tirage"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Dans cette urne, neuf est sur une seule boule : elle ne peut pas sortir deux fois dans le même tirage."
+                }
+              ],
+              "figure": {
+                "component": "Urn",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "b0",
+                      "value": 6
+                    },
+                    {
+                      "id": "b1",
+                      "value": 6
+                    },
+                    {
+                      "id": "b2",
+                      "value": 9
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "mode": "display"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز كور من كورة وحدة:"
+                      }
+                    ],
+                    "simple": "Deux boules parmi une seule :"
+                  },
+                  "math": "C_{1}^{2} = 0"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "حتى "
+                  },
+                  {
+                    "fr": "tirage"
+                  },
+                  {
+                    "ar": " ما يعطي تسعة وتسعة."
+                  }
+                ],
+                "simple": "Aucun tirage ne donne neuf et neuf."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " الكل: فمّا خانة ملوّنة وحدة، الستّة مع الستّة."
+                    }
+                  ],
+                  "simple": "Regarde tous les tirages : il y a une seule case colorée, six avec six."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ما فمّاش خانة فيها التسعة مرّتين، خاطر الكورة متاعها وحدة."
+                    }
+                  ],
+                  "simple": "Aucune case n'a neuf deux fois, parce que sa boule est seule."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "b0",
+                      "value": 6
+                    },
+                    {
+                      "id": "b1",
+                      "value": 6
+                    },
+                    {
+                      "id": "b2",
+                      "value": 9
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "all_equal"
+                  },
+                  "colorBy": "event"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "رقم مكتوب على ثلاثة كور:"
+                      }
+                    ],
+                    "simple": "Un numéro écrit sur trois boules :"
+                  },
+                  "math": "C_{3}^{2} = 3"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "رقم مكتوب على كورة وحدة:"
+                      }
+                    ],
+                    "simple": "Un numéro écrit sur une seule boule :"
+                  },
+                  "math": "C_{1}^{2} = 0"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نفس الرقم مرّتين يحبّ زوز كور عليهم الرقم هذا."
+                  }
+                ],
+                "simple": "Le même numéro deux fois demande deux boules avec ce numéro."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -1229,6 +1768,224 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la probabilité"
+                    },
+                    {
+                      "ar": " هي الخانات الملوّنين على الخانات الكل."
+                    }
+                  ],
+                  "simple": "La probabilité, ce sont les cases colorées sur toutes les cases."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "b0",
+                      "value": 6
+                    },
+                    {
+                      "id": "b1",
+                      "value": 6
+                    },
+                    {
+                      "id": "b2",
+                      "value": 6
+                    },
+                    {
+                      "id": "b3",
+                      "value": 8
+                    },
+                    {
+                      "id": "b4",
+                      "value": 8
+                    },
+                    {
+                      "id": "b5",
+                      "value": 11
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "all_equal"
+                  },
+                  "colorBy": "event"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "أربعة خانات ملوّنين من خمستاش:"
+                      }
+                    ],
+                    "simple": "Quatre cases colorées sur quinze :"
+                  },
+                  "math": "p(A) = \\frac{4}{15}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "البسط "
+                  },
+                  {
+                    "fr": "les tirages"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "l'événement"
+                  },
+                  {
+                    "ar": "، والمقام "
+                  },
+                  {
+                    "fr": "les tirages"
+                  },
+                  {
+                    "ar": " الكل."
+                  }
+                ],
+                "simple": "Au numérateur, les tirages de l'événement \\; au dénominateur, tous les tirages."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الشريط فيه "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " الكل، والجزء "
+                    },
+                    {
+                      "fr": "A"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "l'événement"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La barre contient tous les tirages, et la partie A, ce sont les tirages de l'événement."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " الكل عندهم نفس الحظ: نقسمو الجزء على الشريط الكل."
+                    }
+                  ],
+                  "simple": "Tous les tirages ont la même chance : on divise la partie par toute la barre."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "A",
+                        "label": "A",
+                        "count": 4
+                      },
+                      {
+                        "id": "autres",
+                        "label": "autres",
+                        "count": 11
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "A",
+                      "label": "A",
+                      "slices": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "overlays": [
+                    "complement"
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la probabilité"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "l'événement"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La probabilité de l'événement :"
+                  },
+                  "math": "p(A) = \\frac{\\text{card}(A)}{\\text{card}(\\Omega)}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "هذا يمشي خاطر "
+                  },
+                  {
+                    "fr": "les tirages"
+                  },
+                  {
+                    "ar": " الكل عندهم نفس الحظ."
+                  }
+                ],
+                "simple": "Cela marche parce que tous les tirages ont la même chance."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "upside",
@@ -1606,6 +2363,216 @@
               "2",
               "10"
             ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الصناديق الصغار يتبدّلو كان كي يتبدّل الصندوق ولا "
+                    },
+                    {
+                      "fr": "le tirage"
+                    },
+                    {
+                      "ar": "، موش "
+                    },
+                    {
+                      "fr": "l'événement"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Les petites boîtes changent seulement si l'urne ou le tirage change, pas l'événement."
+                }
+              ],
+              "figure": {
+                "component": "GroupBoxes",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "a",
+                      "value": 1,
+                      "label": "A"
+                    },
+                    {
+                      "id": "b",
+                      "value": 2,
+                      "label": "B"
+                    },
+                    {
+                      "id": "c",
+                      "value": 3,
+                      "label": "C"
+                    },
+                    {
+                      "id": "d",
+                      "value": 4,
+                      "label": "D"
+                    }
+                  ],
+                  "k": 2,
+                  "mode": "show_all",
+                  "meantToDistinguish": false
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "أربعة كور، زوز مع بعض، مهما كان "
+                      },
+                      {
+                        "fr": "l'événement"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Quatre boules, deux ensemble, quel que soit l'événement :"
+                  },
+                  "math": "C_{4}^{2} = 6"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "l'événement"
+                  },
+                  {
+                    "ar": " يبدّل البسط برك."
+                  }
+                ],
+                "simple": "L'événement change seulement le numérateur."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هنا "
+                    },
+                    {
+                      "fr": "l'événement"
+                    },
+                    {
+                      "ar": " لوّن خانات أخرين، أما عدد الخانات الكل بقى كيف ما هو."
+                    }
+                  ],
+                  "simple": "Ici l'événement colore d'autres cases, mais le nombre de toutes les cases reste le même."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "r0",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "r1",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "n0",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n1",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n2",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n3",
+                      "value": 0,
+                      "color": "black"
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "any_value",
+                    "args": {
+                      "value": 1
+                    }
+                  },
+                  "colorBy": "event"
+                }
+              },
+              "legend": [
+                {
+                  "math": "R",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة حمرة"
+                      }
+                    ],
+                    "simple": "Une boule rouge"
+                  }
+                },
+                {
+                  "math": "N",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة كحلة"
+                      }
+                    ],
+                    "simple": "Une boule noire"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نفس الصندوق ونفس "
+                      },
+                      {
+                        "fr": "le tirage"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Même urne et même tirage :"
+                  },
+                  "math": "\\text{card}(\\Omega) = C_{n}^{k}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "المقام يبقى هو بيدو في الأسئلة الكل متاع نفس التجربة."
+                  }
+                ],
+                "simple": "Le dénominateur reste le même dans toutes les questions de la même expérience."
+              }
+            }
           }
         },
         "questions": [
@@ -2024,6 +2991,310 @@
               "simple": "L'événement contraire prend tous les tirages qui restent quand on enlève ceux-là."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l'événement"
+                    },
+                    {
+                      "ar": " فيه "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " اللي فيهم "
+                    },
+                    {
+                      "fr": "au moins une"
+                    },
+                    {
+                      "ar": " حمرة، و "
+                    },
+                    {
+                      "fr": "l'événement contraire"
+                    },
+                    {
+                      "ar": " هو اللي بقى: حتى حمرة."
+                    }
+                  ],
+                  "simple": "L'événement contient les tirages avec au moins une rouge, et l'événement contraire est ce qui reste : aucune rouge."
+                }
+              ],
+              "figure": {
+                "component": "ComplementView",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "r0",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "r1",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "n0",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n1",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n2",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n3",
+                      "value": 0,
+                      "color": "black"
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "event": {
+                    "id": "any_value",
+                    "args": {
+                      "value": 1
+                    }
+                  },
+                  "direction": "from_complement",
+                  "interactive": false,
+                  "labels": {
+                    "event": "E",
+                    "complement": "\\overline{E}"
+                  }
+                }
+              },
+              "legend": [
+                {
+                  "math": "R",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة حمرة"
+                      }
+                    ],
+                    "simple": "Une boule rouge"
+                  }
+                },
+                {
+                  "math": "N",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة كحلة"
+                      }
+                    ],
+                    "simple": "Une boule noire"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز حمر وأربعة كحل، "
+                      },
+                      {
+                        "fr": "l'événement contraire"
+                      },
+                      {
+                        "ar": " متاع «"
+                      },
+                      {
+                        "fr": "au moins une"
+                      },
+                      {
+                        "ar": " حمرة»:"
+                      }
+                    ],
+                    "simple": "Deux rouges et quatre noires, le contraire de « au moins une rouge » :"
+                  },
+                  "math": "\\{N \\; ; \\; N\\}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "au moins une"
+                  },
+                  {
+                    "ar": " يعني وحدة ولا أكثر، والعكس متاعها حتى وحدة."
+                  }
+                ],
+                "simple": "Au moins une veut dire une ou plus, et son contraire, aucune."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخانات الملوّنين فيهم حمرة وحدة ولا زوز حمر."
+                    }
+                  ],
+                  "simple": "Les cases colorées ont une rouge ou deux rouges."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الخانات اللي موش ملوّنين هوما "
+                    },
+                    {
+                      "fr": "l'événement contraire"
+                    },
+                    {
+                      "ar": ": الزوز كحل."
+                    }
+                  ],
+                  "simple": "Les cases non colorées sont l'événement contraire : les deux sont noires."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "r0",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "r1",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "n0",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n1",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n2",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n3",
+                      "value": 0,
+                      "color": "black"
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "any_value",
+                    "args": {
+                      "value": 1
+                    }
+                  },
+                  "colorBy": "event"
+                }
+              },
+              "legend": [
+                {
+                  "math": "R",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة حمرة"
+                      }
+                    ],
+                    "simple": "Une boule rouge"
+                  }
+                },
+                {
+                  "math": "N",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة كحلة"
+                      }
+                    ],
+                    "simple": "Une boule noire"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "l'événement"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "l'événement contraire"
+                      },
+                      {
+                        "ar": " متاعو ياخذو "
+                      },
+                      {
+                        "fr": "les tirages"
+                      },
+                      {
+                        "ar": " الكل:"
+                      }
+                    ],
+                    "simple": "L'événement et son contraire prennent tous les tirages :"
+                  },
+                  "math": "E \\cup \\overline{E} = \\Omega"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "وما يتلاقاوش:"
+                      }
+                    ],
+                    "simple": "Et ils ne se rencontrent pas :"
+                  },
+                  "math": "E \\cap \\overline{E} = \\emptyset"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "العكس متاع «"
+                  },
+                  {
+                    "fr": "au moins un"
+                  },
+                  {
+                    "ar": "» هو «حتى واحد»."
+                  }
+                ],
+                "simple": "Le contraire de « au moins un » est « aucun »."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -2468,6 +3739,262 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "حتى حمرة يعني الكورتين نجبدوهم من الكور الكحل برك."
+                    }
+                  ],
+                  "simple": "Aucune rouge veut dire qu'on tire les deux boules seulement parmi les noires."
+                }
+              ],
+              "figure": {
+                "component": "Urn",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "r0",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "r1",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "n0",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n1",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n2",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n3",
+                      "value": 0,
+                      "color": "black"
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "mode": "display"
+                }
+              },
+              "legend": [
+                {
+                  "math": "R",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة حمرة"
+                      }
+                    ],
+                    "simple": "Une boule rouge"
+                  }
+                },
+                {
+                  "math": "N",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة كحلة"
+                      }
+                    ],
+                    "simple": "Une boule noire"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز حمر وأربعة كحل، حتى حمرة:"
+                      }
+                    ],
+                    "simple": "Deux rouges et quatre noires, aucune rouge :"
+                  },
+                  "math": "\\frac{C_{4}^{2}}{C_{6}^{2}} = \\frac{6}{15} = \\frac{2}{5}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "البسط من الكور الكحل، والمقام من الكور الكل."
+                  }
+                ],
+                "simple": "Le numérateur parmi les noires, le dénominateur parmi toutes les boules."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخانات الملوّنين هوما "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " اللي ما فيهم حتى حمرة: الزوز كحل."
+                    }
+                  ],
+                  "simple": "Les cases colorées sont les tirages sans aucune rouge : les deux sont noires."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نعدّوهم، ونقسمو على الخانات الكل."
+                    }
+                  ],
+                  "simple": "On les compte, et on divise par toutes les cases."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "r0",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "r1",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "n0",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n1",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n2",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n3",
+                      "value": 0,
+                      "color": "black"
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "not",
+                    "args": {
+                      "event": {
+                        "id": "any_value",
+                        "args": {
+                          "value": 1
+                        }
+                      }
+                    }
+                  },
+                  "colorBy": "event"
+                }
+              },
+              "legend": [
+                {
+                  "math": "R",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة حمرة"
+                      }
+                    ],
+                    "simple": "Une boule rouge"
+                  }
+                },
+                {
+                  "math": "N",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة كحلة"
+                      }
+                    ],
+                    "simple": "Une boule noire"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الزوز من الكور اللي ما عندهمش الحاجة اللي نلوّجو عليها:"
+                      }
+                    ],
+                    "simple": "On choisit les deux parmi les boules qui n'ont pas ce qu'on cherche :"
+                  },
+                  "math": "\\text{card}(\\overline{E}) = C_{m}^{2}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ونقسمو على "
+                      },
+                      {
+                        "fr": "les tirages"
+                      },
+                      {
+                        "ar": " الكل:"
+                      }
+                    ],
+                    "simple": "Et on divise par tous les tirages :"
+                  },
+                  "math": "p(\\overline{E}) = \\frac{C_{m}^{2}}{C_{n}^{2}}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "m"
+                  },
+                  {
+                    "ar": " عدد الكور اللي ما عندهمش الحاجة هاذي، و "
+                  },
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " الكور الكل."
+                  }
+                ],
+                "simple": "m est le nombre de boules qui ne l'ont pas, et n toutes les boules."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "from_where",
@@ -2879,6 +4406,263 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l'événement"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "l'événement contraire"
+                    },
+                    {
+                      "ar": " متاعو يعمّرو "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " الكل: الزوز مع بعض يعطيو واحد."
+                    }
+                  ],
+                  "simple": "L'événement et son contraire remplissent tous les tirages : ensemble ils font un."
+                }
+              ],
+              "figure": {
+                "component": "ComplementView",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "r0",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "r1",
+                      "value": 1,
+                      "color": "red"
+                    },
+                    {
+                      "id": "n0",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n1",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n2",
+                      "value": 0,
+                      "color": "black"
+                    },
+                    {
+                      "id": "n3",
+                      "value": 0,
+                      "color": "black"
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "event": {
+                    "id": "any_value",
+                    "args": {
+                      "value": 1
+                    }
+                  },
+                  "direction": "from_complement",
+                  "interactive": false,
+                  "labels": {
+                    "event": "E",
+                    "complement": "\\overline{E}"
+                  }
+                }
+              },
+              "legend": [
+                {
+                  "math": "R",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة حمرة"
+                      }
+                    ],
+                    "simple": "Une boule rouge"
+                  }
+                },
+                {
+                  "math": "N",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "كورة كحلة"
+                      }
+                    ],
+                    "simple": "Une boule noire"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز حمر وأربعة كحل، "
+                      },
+                      {
+                        "fr": "au moins une"
+                      },
+                      {
+                        "ar": " حمرة:"
+                      }
+                    ],
+                    "simple": "Deux rouges et quatre noires, au moins une rouge :"
+                  },
+                  "math": "1 - \\frac{2}{5} = \\frac{3}{5}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "ننقصو "
+                  },
+                  {
+                    "fr": "l'événement contraire"
+                  },
+                  {
+                    "ar": " من واحد."
+                  }
+                ],
+                "simple": "On retire le contraire de un."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الشريط هو "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " الكل: الجزء "
+                    },
+                    {
+                      "fr": "E"
+                    },
+                    {
+                      "ar": " والجزء اللي بقى ما يتلاقاوش."
+                    }
+                  ],
+                  "simple": "La barre, ce sont tous les tirages : la partie E et la partie qui reste ne se rencontrent pas."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كي نعرفو الجزء الصغير، ننقصوه من الشريط الكل."
+                    }
+                  ],
+                  "simple": "Quand on connaît la petite partie, on la retire de toute la barre."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "E",
+                        "label": "E",
+                        "count": 9
+                      },
+                      {
+                        "id": "nonE",
+                        "label": "non E",
+                        "count": 6
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "E",
+                      "label": "E",
+                      "slices": [
+                        "E"
+                      ]
+                    }
+                  ],
+                  "overlays": [
+                    "complement"
+                  ],
+                  "labels": "probabilities"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "l'événement"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "l'événement contraire"
+                      },
+                      {
+                        "ar": " متاعو:"
+                      }
+                    ],
+                    "simple": "L'événement et son contraire :"
+                  },
+                  "math": "p(E) + p(\\overline{E}) = 1"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مالا:"
+                      }
+                    ],
+                    "simple": "Donc :"
+                  },
+                  "math": "p(E) = 1 - p(\\overline{E})"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "«"
+                  },
+                  {
+                    "fr": "au moins un"
+                  },
+                  {
+                    "ar": "» يتحسب بالساهل من العكس متاعو."
+                  }
+                ],
+                "simple": "« Au moins un » se calcule facilement par son contraire."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "stop_here",
@@ -3259,6 +5043,219 @@
             }
           ],
           "formula": "\\{-1 \\; ; \\; 1\\}, \\quad \\{-1 \\; ; \\; 2\\}, \\quad \\{1 \\; ; \\; 2\\}"
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل لون هو "
+                    },
+                    {
+                      "fr": "une valeur"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "le produit"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " اللي يعطيو نفس "
+                    },
+                    {
+                      "fr": "le produit"
+                    },
+                    {
+                      "ar": " عندهم نفس اللون."
+                    }
+                  ],
+                  "simple": "Chaque couleur est une valeur du produit : les tirages qui donnent le même produit ont la même couleur."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "p0",
+                      "value": -3
+                    },
+                    {
+                      "id": "p1",
+                      "value": 2
+                    },
+                    {
+                      "id": "p2",
+                      "value": 4
+                    },
+                    {
+                      "id": "p3",
+                      "value": 4
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "valueFn": "product",
+                  "colorBy": "value"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الصندوق فيه الأرقام هاذم، الكورة اللي عليها السالب مع كورة عليها أربعة:"
+                      }
+                    ],
+                    "simple": "Dans cette urne, la boule négative avec une boule quatre :"
+                  },
+                  "math": "(-3) \\times 4 = -12"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز كور عليهم أربعة:"
+                      }
+                    ],
+                    "simple": "Deux boules quatre :"
+                  },
+                  "math": "4 \\times 4 = 16"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " اللي تتعاود نكتبوها مرّة وحدة."
+                  }
+                ],
+                "simple": "Une valeur qui se répète, on l'écrit une seule fois."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الصندوق فيه زوز كور عليهم أربعة: كل وحدة مع السالب تعطي نفس "
+                    },
+                    {
+                      "fr": "le produit"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'urne a deux boules quatre : chacune avec la négative donne le même produit."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "les valeurs"
+                    },
+                    {
+                      "ar": " هوما الألوان المختلفين، كل لون مرّة وحدة."
+                    }
+                  ],
+                  "simple": "Les valeurs sont les couleurs différentes, chaque couleur une seule fois."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "p0",
+                      "value": -3
+                    },
+                    {
+                      "id": "p1",
+                      "value": 2
+                    },
+                    {
+                      "id": "p2",
+                      "value": 4
+                    },
+                    {
+                      "id": "p3",
+                      "value": 4
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "valueFn": "product",
+                  "colorBy": "value"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "tirage"
+                      },
+                      {
+                        "ar": " فيه زوز كور، عليهم "
+                      },
+                      {
+                        "fr": "a"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "b"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Un tirage de deux boules qui portent a et b :"
+                  },
+                  "math": "X = a \\times b"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في الصندوق متاع المثال:"
+                      }
+                    ],
+                    "simple": "Dans l'urne de l'exemple :"
+                  },
+                  "math": "X(\\Omega) = \\{-12 \\; ; \\; -6 \\; ; \\; 8 \\; ; \\; 16\\}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "الرقم اللي على كورة وحدة ما يتضربش في روحو."
+                  }
+                ],
+                "simple": "Un numéro écrit sur une seule boule ne se multiplie pas par lui-même."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -3654,6 +5651,254 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخانات الملوّنين هوما "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " اللي "
+                    },
+                    {
+                      "fr": "le produit"
+                    },
+                    {
+                      "ar": " متاعهم صفر: الكل فيهم "
+                    },
+                    {
+                      "fr": "au moins une"
+                    },
+                    {
+                      "ar": " كورة عليها صفر."
+                    }
+                  ],
+                  "simple": "Les cases colorées sont les tirages de produit nul : toutes ont au moins une boule numérotée zéro."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "z0",
+                      "value": 0
+                    },
+                    {
+                      "id": "z1",
+                      "value": 0
+                    },
+                    {
+                      "id": "z2",
+                      "value": 0
+                    },
+                    {
+                      "id": "z3",
+                      "value": 4
+                    },
+                    {
+                      "id": "z4",
+                      "value": 5
+                    },
+                    {
+                      "id": "z5",
+                      "value": 6
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "value_eq",
+                    "args": {
+                      "valueFn": "product",
+                      "value": 0
+                    }
+                  },
+                  "colorBy": "event"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ستّة كور، ثلاثة عليهم صفر، لقينا قبل "
+                      },
+                      {
+                        "fr": "la probabilité"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "au moins un"
+                      },
+                      {
+                        "ar": " صفر:"
+                      }
+                    ],
+                    "simple": "Six boules dont trois zéros, on a trouvé avant la probabilité d'au moins un zéro :"
+                  },
+                  "math": "p(X = 0) = p(Z) = \\frac{4}{5}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "نفس "
+                  },
+                  {
+                    "fr": "les tirages"
+                  },
+                  {
+                    "ar": "، نفس "
+                  },
+                  {
+                    "fr": "la probabilité"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Les mêmes tirages, la même probabilité."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هنا لوّنّا "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " اللي فيهم "
+                    },
+                    {
+                      "fr": "au moins un"
+                    },
+                    {
+                      "ar": " صفر."
+                    }
+                  ],
+                  "simple": "Ici on a coloré les tirages avec au moins un zéro."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "هوما بالضبط نفس الخانات متاع "
+                    },
+                    {
+                      "fr": "le produit"
+                    },
+                    {
+                      "ar": " صفر: نفس "
+                    },
+                    {
+                      "fr": "l'événement"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Ce sont exactement les mêmes cases que le produit nul : le même événement."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "z0",
+                      "value": 0
+                    },
+                    {
+                      "id": "z1",
+                      "value": 0
+                    },
+                    {
+                      "id": "z2",
+                      "value": 0
+                    },
+                    {
+                      "id": "z3",
+                      "value": 4
+                    },
+                    {
+                      "id": "z4",
+                      "value": 5
+                    },
+                    {
+                      "id": "z5",
+                      "value": 6
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "any_value",
+                    "args": {
+                      "value": 0
+                    }
+                  },
+                  "colorBy": "event"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "le produit"
+                      },
+                      {
+                        "ar": " صفر هو "
+                      },
+                      {
+                        "fr": "au moins un"
+                      },
+                      {
+                        "ar": " صفر:"
+                      }
+                    ],
+                    "simple": "Le produit nul, c'est au moins un zéro :"
+                  },
+                  "math": "p(X = 0) = p(\\text{au moins un } 0)"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "كي "
+                  },
+                  {
+                    "fr": "l'événement"
+                  },
+                  {
+                    "ar": " هو بيدو، ما نعاودوش الحساب."
+                  }
+                ],
+                "simple": "Quand l'événement est le même, on ne refait pas le calcul."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "same_event",
@@ -4022,6 +6267,218 @@
               "simple": "Notre produit est nul quand le tirage a un seul 0, ou les deux 0. Compare les deux : ce sont les mêmes tirages."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل "
+                    },
+                    {
+                      "fr": "tirage"
+                    },
+                    {
+                      "ar": " فيه صفر عندو نفس اللون: "
+                    },
+                    {
+                      "fr": "le produit"
+                    },
+                    {
+                      "ar": " متاعو صفر."
+                    }
+                  ],
+                  "simple": "Chaque tirage avec un zéro a la même couleur : son produit est nul."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "z0",
+                      "value": 0
+                    },
+                    {
+                      "id": "z1",
+                      "value": 0
+                    },
+                    {
+                      "id": "z2",
+                      "value": 0
+                    },
+                    {
+                      "id": "z3",
+                      "value": 4
+                    },
+                    {
+                      "id": "z4",
+                      "value": 5
+                    },
+                    {
+                      "id": "z5",
+                      "value": 6
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "valueFn": "product",
+                  "colorBy": "value"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "عدد واحد صفر:"
+                      }
+                    ],
+                    "simple": "Un seul nombre nul :"
+                  },
+                  "math": "7 \\times 0 = 0"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "حتى واحد موش صفر:"
+                      }
+                    ],
+                    "simple": "Aucun n'est nul :"
+                  },
+                  "math": "(-5) \\times 2 = -10"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "صفر واحد يكفي باش "
+                  },
+                  {
+                    "fr": "le produit"
+                  },
+                  {
+                    "ar": " يولّي صفر."
+                  }
+                ],
+                "simple": "Un seul zéro suffit pour que le produit soit nul."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخانات الملوّنين هوما "
+                    },
+                    {
+                      "fr": "le produit"
+                    },
+                    {
+                      "ar": " صفر: فيهم صفر واحد ولا زوز."
+                    }
+                  ],
+                  "simple": "Les cases colorées sont le produit nul : elles ont un zéro ou deux."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الخانات الأخرين ما فيهم حتى صفر، و "
+                    },
+                    {
+                      "fr": "le produit"
+                    },
+                    {
+                      "ar": " متاعهم موش صفر."
+                    }
+                  ],
+                  "simple": "Les autres cases n'ont aucun zéro, et leur produit n'est pas nul."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "z0",
+                      "value": 0
+                    },
+                    {
+                      "id": "z1",
+                      "value": 0
+                    },
+                    {
+                      "id": "z2",
+                      "value": 0
+                    },
+                    {
+                      "id": "z3",
+                      "value": 4
+                    },
+                    {
+                      "id": "z4",
+                      "value": 5
+                    },
+                    {
+                      "id": "z5",
+                      "value": 6
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "event": {
+                    "id": "value_eq",
+                    "args": {
+                      "valueFn": "product",
+                      "value": 0
+                    }
+                  },
+                  "colorBy": "event"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "le produit"
+                      },
+                      {
+                        "ar": " متاع زوز أعداد:"
+                      }
+                    ],
+                    "simple": "Le produit de deux nombres :"
+                  },
+                  "math": "a \\times b = 0 \\iff a = 0 \\text{ ou } b = 0"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "هذا معناه: "
+                  },
+                  {
+                    "fr": "au moins un"
+                  },
+                  {
+                    "ar": " من الزوز صفر."
+                  }
+                ],
+                "simple": "Cela veut dire : au moins un des deux est nul."
+              }
+            }
+          }
         },
         "questions": [
           {
@@ -4463,6 +6920,246 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لكل لون، نعدّو الخانات متاعو ونقسمو على الخانات الكل."
+                    }
+                  ],
+                  "simple": "Pour chaque couleur, on compte ses cases et on divise par toutes les cases."
+                }
+              ],
+              "figure": {
+                "component": "OutcomeSpace",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "p0",
+                      "value": -3
+                    },
+                    {
+                      "id": "p1",
+                      "value": 2
+                    },
+                    {
+                      "id": "p2",
+                      "value": 4
+                    },
+                    {
+                      "id": "p3",
+                      "value": 4
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "showCount": true,
+                  "valueFn": "product",
+                  "colorBy": "value"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في الصندوق هذا، "
+                      },
+                      {
+                        "fr": "le produit"
+                      },
+                      {
+                        "ar": " ثمنية يجي من زوز "
+                      },
+                      {
+                        "fr": "tirages"
+                      },
+                      {
+                        "ar": " من ستّة:"
+                      }
+                    ],
+                    "simple": "Dans cette urne, le produit huit vient de deux tirages sur six :"
+                  },
+                  "math": "p(X = 8) = \\frac{2}{6} = \\frac{1}{3}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " على سطر وحدها."
+                  }
+                ],
+                "simple": "Une valeur par ligne."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل عمود هو "
+                    },
+                    {
+                      "fr": "une valeur"
+                    },
+                    {
+                      "ar": "، والطول متاعو هو "
+                    },
+                    {
+                      "fr": "la probabilité"
+                    },
+                    {
+                      "ar": " متاعها."
+                    }
+                  ],
+                  "simple": "Chaque barre est une valeur, et sa hauteur est sa probabilité."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الطول هو عدد "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " اللي يعطيو "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " هاذي، على "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " الكل."
+                    }
+                  ],
+                  "simple": "La hauteur, c'est le nombre de tirages qui donnent cette valeur, sur tous les tirages."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "p0",
+                      "value": -3
+                    },
+                    {
+                      "id": "p1",
+                      "value": 2
+                    },
+                    {
+                      "id": "p2",
+                      "value": 4
+                    },
+                    {
+                      "id": "p3",
+                      "value": 4
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -12,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": -6,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      },
+                      {
+                        "value": 8,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": 16,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      }
+                    ],
+                    "of": "product"
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la probabilité"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "une valeur"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La probabilité d'une valeur :"
+                  },
+                  "math": "p(X = x_i) = \\frac{\\text{nombre de tirages}}{\\text{card}(\\Omega)}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في الصندوق متاع المثال:"
+                      }
+                    ],
+                    "simple": "Dans l'urne de l'exemple :"
+                  },
+                  "math": "p(X = -12) = \\frac{2}{6} = \\frac{1}{3}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "les tirages"
+                  },
+                  {
+                    "ar": " الكل لقيناهم في السؤال الأوّل."
+                  }
+                ],
+                "simple": "Tous les tirages, on les a trouvés à la première question."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "find_draws",
@@ -4845,6 +7542,270 @@
               "1/10",
               "1"
             ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الأعمدة الكل مع بعض يعطيو واحد: "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " الكل."
+                    }
+                  ],
+                  "simple": "Toutes les barres ensemble font un : tous les tirages."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "p0",
+                      "value": -3
+                    },
+                    {
+                      "id": "p1",
+                      "value": 2
+                    },
+                    {
+                      "id": "p2",
+                      "value": 4
+                    },
+                    {
+                      "id": "p3",
+                      "value": 4
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -12,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": -6,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      },
+                      {
+                        "value": 8,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": 16,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      }
+                    ],
+                    "of": "product"
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الصندوق متاع الرسم، "
+                      },
+                      {
+                        "fr": "les valeurs"
+                      },
+                      {
+                        "ar": " الأربعة:"
+                      }
+                    ],
+                    "simple": "L'urne du dessin, les quatre valeurs :"
+                  },
+                  "math": "\\frac{1}{3} + \\frac{1}{6} + \\frac{1}{3} + \\frac{1}{6} = 1"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "المجموع واحد: ما نسينا حتى "
+                  },
+                  {
+                    "fr": "valeur"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "La somme fait un : on n'a oublié aucune valeur."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل "
+                    },
+                    {
+                      "fr": "tirage"
+                    },
+                    {
+                      "ar": " يعطي "
+                    },
+                    {
+                      "fr": "une seule valeur"
+                    },
+                    {
+                      "ar": "، و "
+                    },
+                    {
+                      "fr": "les valeurs"
+                    },
+                    {
+                      "ar": " الكل يغطّيو "
+                    },
+                    {
+                      "fr": "les tirages"
+                    },
+                    {
+                      "ar": " الكل."
+                    }
+                  ],
+                  "simple": "Chaque tirage donne une seule valeur, et toutes les valeurs couvrent tous les tirages."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كي المجموع ما يعطيش واحد، فمّا "
+                    },
+                    {
+                      "fr": "une valeur"
+                    },
+                    {
+                      "ar": " فيها غلطة."
+                    }
+                  ],
+                  "simple": "Quand la somme ne fait pas un, une valeur a une erreur."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "balls": [
+                    {
+                      "id": "p0",
+                      "value": -3
+                    },
+                    {
+                      "id": "p1",
+                      "value": 2
+                    },
+                    {
+                      "id": "p2",
+                      "value": 4
+                    },
+                    {
+                      "id": "p3",
+                      "value": 4
+                    }
+                  ],
+                  "draw": "simultaneous",
+                  "k": 2,
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -12,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": -6,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      },
+                      {
+                        "value": 8,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": 16,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      }
+                    ],
+                    "of": "product"
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "les probabilités"
+                      },
+                      {
+                        "ar": " الكل متاع "
+                      },
+                      {
+                        "fr": "la loi de probabilité"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Toutes les probabilités de la loi :"
+                  },
+                  "math": "p_1 + p_2 + \\dots + p_n = 1"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "les valeurs"
+                  },
+                  {
+                    "ar": " ما يتلاقاوش، ومع بعض فيهم الكل."
+                  }
+                ],
+                "simple": "Les valeurs ne se rencontrent pas, et ensemble elles font tout."
+              }
+            }
           }
         },
         "questions": [
@@ -5240,6 +8201,265 @@
               "1/10",
               "-1/10"
             ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل عمود: "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " متاعو ضرب الطول متاعو، ومن بعد نزيدو الكل."
+                    }
+                  ],
+                  "simple": "Chaque barre : sa valeur fois sa hauteur, puis on additionne tout."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -2,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": 1,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      },
+                      {
+                        "value": 4,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              },
+              "legend": [
+                {
+                  "math": "x_i",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "une valeur"
+                      }
+                    ],
+                    "simple": "Une valeur"
+                  }
+                },
+                {
+                  "math": "p_i",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la probabilité"
+                      },
+                      {
+                        "ar": " متاعها"
+                      }
+                    ],
+                    "simple": "Sa probabilité"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la loi"
+                      },
+                      {
+                        "ar": " متاع الرسم:"
+                      }
+                    ],
+                    "simple": "La loi du dessin :"
+                  },
+                  "math": "(-2) \\times \\frac{1}{3} + 1 \\times \\frac{1}{2} + 4 \\times \\frac{1}{6} = \\frac{1}{2}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " السالبة تقعد بالإشارة متاعها."
+                  }
+                ],
+                "simple": "La valeur négative garde son signe."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " اللي "
+                    },
+                    {
+                      "fr": "la probabilité"
+                    },
+                    {
+                      "ar": " متاعها كبيرة تجبد "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": " ليها أكثر."
+                    }
+                  ],
+                  "simple": "La valeur dont la probabilité est grande tire l'espérance vers elle davantage."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la valeur moyenne"
+                    },
+                    {
+                      "ar": " كي نعاودو التجربة برشا."
+                    }
+                  ],
+                  "simple": "L'espérance est la valeur moyenne quand on répète beaucoup l'expérience."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -2,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": 1,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      },
+                      {
+                        "value": 4,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              },
+              "legend": [
+                {
+                  "math": "x_i",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "une valeur"
+                      }
+                    ],
+                    "simple": "Une valeur"
+                  }
+                },
+                {
+                  "math": "p_i",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "la probabilité"
+                      },
+                      {
+                        "ar": " متاعها"
+                      }
+                    ],
+                    "simple": "Sa probabilité"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كل "
+                      },
+                      {
+                        "fr": "valeur"
+                      },
+                      {
+                        "ar": " ضرب "
+                      },
+                      {
+                        "fr": "la probabilité"
+                      },
+                      {
+                        "ar": " متاعها:"
+                      }
+                    ],
+                    "simple": "Chaque valeur fois sa probabilité :"
+                  },
+                  "math": "E(X) = x_1 p_1 + x_2 p_2 + \\dots + x_n p_n"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "la valeur"
+                  },
+                  {
+                    "ar": " اللي هي صفر تعطي صفر، أما نكتبوها باش ما ننساوش حتى "
+                  },
+                  {
+                    "fr": "valeur"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "La valeur zéro donne zéro, mais on l'écrit pour n'oublier aucune valeur."
+              }
+            }
           }
         },
         "questions": [
@@ -5699,6 +8919,237 @@
               "4",
               "9/10"
             ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نفس الأطوال، أما كل "
+                    },
+                    {
+                      "fr": "valeur"
+                    },
+                    {
+                      "ar": " ولّات "
+                    },
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": " متاعها."
+                    }
+                  ],
+                  "simple": "Les mêmes hauteurs, mais chaque valeur est devenue son carré."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "law": {
+                    "rows": [
+                      {
+                        "value": 1,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      },
+                      {
+                        "value": 4,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": 16,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la loi"
+                      },
+                      {
+                        "ar": " متاع المثال:"
+                      }
+                    ],
+                    "simple": "La loi de l'exemple :"
+                  },
+                  "math": "(-2)^2 \\times \\frac{1}{3} + 1^2 \\times \\frac{1}{2} + 4^2 \\times \\frac{1}{6} = \\frac{9}{2}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "le carré"
+                  },
+                  {
+                    "ar": " متاع عدد سالب موجب."
+                  }
+                ],
+                "simple": "Le carré d'un nombre négatif est positif."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هاذي "
+                    },
+                    {
+                      "fr": "la loi"
+                    },
+                    {
+                      "ar": " قبل: "
+                    },
+                    {
+                      "fr": "les valeurs"
+                    },
+                    {
+                      "ar": " متاعها، و "
+                    },
+                    {
+                      "fr": "les probabilités"
+                    },
+                    {
+                      "ar": " متاعها."
+                    }
+                  ],
+                  "simple": "Voici la loi d'avant : ses valeurs et ses probabilités."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نبدّلو كل "
+                    },
+                    {
+                      "fr": "valeur"
+                    },
+                    {
+                      "ar": " ب "
+                    },
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": " متاعها، ونخلّيو "
+                    },
+                    {
+                      "fr": "les probabilités"
+                    },
+                    {
+                      "ar": " كيف ما هوما."
+                    }
+                  ],
+                  "simple": "On remplace chaque valeur par son carré, et on garde les probabilités telles quelles."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -2,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": 1,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      },
+                      {
+                        "value": 4,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "le carré"
+                      },
+                      {
+                        "ar": " متاع كل "
+                      },
+                      {
+                        "fr": "valeur"
+                      },
+                      {
+                        "ar": " ضرب "
+                      },
+                      {
+                        "fr": "la probabilité"
+                      },
+                      {
+                        "ar": " متاعها:"
+                      }
+                    ],
+                    "simple": "Le carré de chaque valeur fois sa probabilité :"
+                  },
+                  "math": "E(X^2) = x_1^2 p_1 + x_2^2 p_2 + \\dots + x_n^2 p_n"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "السالب يولّي موجب:"
+                      }
+                    ],
+                    "simple": "Le négatif devient positif :"
+                  },
+                  "math": "(-2)^2 = 4"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "les probabilités"
+                  },
+                  {
+                    "ar": " ما يتبدّلوش."
+                  }
+                ],
+                "simple": "Les probabilités ne changent pas."
+              }
+            }
           }
         },
         "questions": [
@@ -6214,6 +9665,267 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la variance"
+                    },
+                    {
+                      "ar": " تقيس قدّاش "
+                    },
+                    {
+                      "fr": "les valeurs"
+                    },
+                    {
+                      "ar": " بعاد على "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La variance mesure à quel point les valeurs sont loin de l'espérance."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -2,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": 1,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      },
+                      {
+                        "value": 4,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la loi"
+                      },
+                      {
+                        "ar": " متاع المثال، "
+                      },
+                      {
+                        "fr": "l'espérance"
+                      },
+                      {
+                        "ar": " نص و "
+                      },
+                      {
+                        "fr": "l'espérance"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "les carrés"
+                      },
+                      {
+                        "ar": " تسعة على زوز:"
+                      }
+                    ],
+                    "simple": "La loi de l'exemple, l'espérance un demi et l'espérance des carrés neuf demis :"
+                  },
+                  "math": "V(X) = \\frac{9}{2} - \\left(\\frac{1}{2}\\right)^2 = \\frac{17}{4}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "le carré"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "l'espérance"
+                  },
+                  {
+                    "ar": " قبل ما ننقصو."
+                  }
+                ],
+                "simple": "Le carré de l'espérance avant de soustraire."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "les valeurs"
+                    },
+                    {
+                      "ar": " اللي بعاد على الوسط يكبّرو "
+                    },
+                    {
+                      "fr": "la variance"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Les valeurs loin du milieu font grandir la variance."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نحسبوها بالحسابين اللي قبل: "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "les carrés"
+                    },
+                    {
+                      "ar": "، ننقصو منها "
+                    },
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On la calcule avec les deux calculs d'avant : l'espérance des carrés, moins le carré de l'espérance."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -2,
+                        "p": [
+                          1,
+                          3
+                        ]
+                      },
+                      {
+                        "value": 1,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      },
+                      {
+                        "value": 4,
+                        "p": [
+                          1,
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la variance"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La variance :"
+                  },
+                  "math": "V(X) = E(X^2) - \\left(E(X)\\right)^2"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "l'espérance"
+                      },
+                      {
+                        "ar": " السالبة، "
+                      },
+                      {
+                        "fr": "le carré"
+                      },
+                      {
+                        "ar": " متاعها موجب:"
+                      }
+                    ],
+                    "simple": "Une espérance négative a un carré positif :"
+                  },
+                  "math": "\\left(-\\frac{1}{3}\\right)^2 = \\frac{1}{9}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نحطّو "
+                  },
+                  {
+                    "fr": "l'espérance"
+                  },
+                  {
+                    "ar": " بين قوسين قبل "
+                  },
+                  {
+                    "fr": "le carré"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On met l'espérance entre parenthèses avant le carré."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "which_minus",
@@ -6657,6 +10369,224 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "les valeurs"
+                    },
+                    {
+                      "ar": " هنا الزوز سالبين، أما البعد متاعهم على "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": " يتحسب ب "
+                    },
+                    {
+                      "fr": "les carrés"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Ici les deux valeurs sont négatives, mais leur écart à l'espérance se calcule avec des carrés."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -5,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      },
+                      {
+                        "value": -1,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      }
+                    ]
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز "
+                      },
+                      {
+                        "fr": "valeurs"
+                      },
+                      {
+                        "ar": " سالبين، "
+                      },
+                      {
+                        "fr": "l'espérance"
+                      },
+                      {
+                        "ar": " متاعهم سالبة:"
+                      }
+                    ],
+                    "simple": "Deux valeurs négatives, leur espérance est négative :"
+                  },
+                  "math": "V(X) = \\frac{(-2)^2 + 2^2}{2} = 4"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "les carrés"
+                  },
+                  {
+                    "ar": " ما يكونوش سالبين."
+                  }
+                ],
+                "simple": "Les carrés ne sont pas négatifs."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل "
+                    },
+                    {
+                      "fr": "valeur"
+                    },
+                    {
+                      "ar": " بعيدة على "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": " بشوية: البعد هذا نربّعوه."
+                    }
+                  ],
+                  "simple": "Chaque valeur est un peu loin de l'espérance : cet écart, on le met au carré."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "مجموع متاع "
+                    },
+                    {
+                      "fr": "carrés"
+                    },
+                    {
+                      "ar": " ضرب "
+                    },
+                    {
+                      "fr": "probabilités"
+                    },
+                    {
+                      "ar": " ما ينجّمش يكون سالب."
+                    }
+                  ],
+                  "simple": "Une somme de carrés fois des probabilités ne peut pas être négative."
+                }
+              ],
+              "figure": {
+                "component": "LawChart",
+                "props": {
+                  "law": {
+                    "rows": [
+                      {
+                        "value": -5,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      },
+                      {
+                        "value": -1,
+                        "p": [
+                          1,
+                          2
+                        ]
+                      }
+                    ]
+                  },
+                  "reveal": [],
+                  "showFormula": false
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la variance"
+                      },
+                      {
+                        "ar": " هي "
+                      },
+                      {
+                        "fr": "l'espérance"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "les carrés"
+                      },
+                      {
+                        "ar": " متاع البعد:"
+                      }
+                    ],
+                    "simple": "La variance est l'espérance des carrés des écarts :"
+                  },
+                  "math": "V(X) = \\sum p_i \\left(x_i - E(X)\\right)^2 \\ge 0"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "la variance"
+                  },
+                  {
+                    "ar": " ديما "
+                  },
+                  {
+                    "fr": "positive"
+                  },
+                  {
+                    "ar": " ولا صفر، حتى كي "
+                  },
+                  {
+                    "fr": "les valeurs"
+                  },
+                  {
+                    "ar": " سالبين."
+                  }
+                ],
+                "simple": "La variance est positive ou nulle, même quand les valeurs sont négatives."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "what_measures",
@@ -7087,6 +11017,342 @@
             }
           ]
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "en remettant"
+                    },
+                    {
+                      "ar": ": في كل مرّة نفس الفروع ونفس "
+                    },
+                    {
+                      "fr": "les probabilités"
+                    },
+                    {
+                      "ar": "، والمرّة ما تأثّرش في اللي بعدها."
+                    }
+                  ],
+                  "simple": "En remettant : à chaque fois les mêmes branches et les mêmes probabilités, et une fois n'influence pas la suivante."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "s",
+                      "latex": "S",
+                      "p": "1/6",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "s.s",
+                          "latex": "S",
+                          "p": "1/6",
+                          "show": "given"
+                        },
+                        {
+                          "id": "s.e",
+                          "latex": "\\overline{S}",
+                          "p": "5/6",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "e",
+                      "latex": "\\overline{S}",
+                      "p": "5/6",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "e.s",
+                          "latex": "S",
+                          "p": "1/6",
+                          "show": "given"
+                        },
+                        {
+                          "id": "e.e",
+                          "latex": "\\overline{S}",
+                          "p": "5/6",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [],
+                  "pathNames": true
+                }
+              },
+              "legend": [
+                {
+                  "math": "S",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "le succès"
+                      }
+                    ],
+                    "simple": "Le succès"
+                  }
+                },
+                {
+                  "math": "\\overline{S}",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'échec"
+                      }
+                    ],
+                    "simple": "L'échec"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نرميو دي أربعة مرّات، "
+                      },
+                      {
+                        "fr": "le succès"
+                      },
+                      {
+                        "ar": " هو الستّة:"
+                      }
+                    ],
+                    "simple": "On lance un dé quatre fois, le succès est le six :"
+                  },
+                  "math": "p = \\frac{1}{6}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مرّات كيف كيف و "
+                      },
+                      {
+                        "fr": "indépendantes"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Des lancers identiques et indépendants :"
+                  },
+                  "math": "B\\left(4, \\frac{1}{6}\\right)"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "la variable"
+                  },
+                  {
+                    "ar": " تعدّ قدّاش من مرّة جانا "
+                  },
+                  {
+                    "fr": "le succès"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "La variable compte combien de fois le succès arrive."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف الفروع: بعد "
+                    },
+                    {
+                      "fr": "le succès"
+                    },
+                    {
+                      "ar": " ولا بعد "
+                    },
+                    {
+                      "fr": "l'échec"
+                    },
+                    {
+                      "ar": "، نفس الفروع ترجع."
+                    }
+                  ],
+                  "simple": "Regarde les branches : après un succès comme après un échec, les mêmes branches reviennent."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "هذا معناه المرّات كيف كيف وما تأثّرش في بعضها."
+                    }
+                  ],
+                  "simple": "Cela veut dire que les fois sont identiques et ne s'influencent pas."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "s",
+                      "latex": "S",
+                      "p": "1/6",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "s.s",
+                          "latex": "S",
+                          "p": "1/6",
+                          "show": "given"
+                        },
+                        {
+                          "id": "s.e",
+                          "latex": "\\overline{S}",
+                          "p": "5/6",
+                          "show": "given"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "e",
+                      "latex": "\\overline{S}",
+                      "p": "5/6",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "e.s",
+                          "latex": "S",
+                          "p": "1/6",
+                          "show": "given"
+                        },
+                        {
+                          "id": "e.e",
+                          "latex": "\\overline{S}",
+                          "p": "5/6",
+                          "show": "given"
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [],
+                  "pathNames": true
+                }
+              },
+              "legend": [
+                {
+                  "math": "S",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "le succès"
+                      }
+                    ],
+                    "simple": "Le succès"
+                  }
+                },
+                {
+                  "math": "\\overline{S}",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'échec"
+                      }
+                    ],
+                    "simple": "L'échec"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مرّات كيف كيف و "
+                      },
+                      {
+                        "fr": "indépendantes"
+                      },
+                      {
+                        "ar": "، و "
+                      },
+                      {
+                        "fr": "la variable"
+                      },
+                      {
+                        "ar": " تعدّ "
+                      },
+                      {
+                        "fr": "les succès"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Des épreuves identiques et indépendantes, et la variable compte les succès :"
+                  },
+                  "math": "B(n, p)"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "les valeurs"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "Y"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Les valeurs de Y :"
+                  },
+                  "math": "Y \\in \\{0, 1, \\dots, n\\}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " عدد المرّات، و "
+                  },
+                  {
+                    "fr": "p"
+                  },
+                  {
+                    "ar": " هي "
+                  },
+                  {
+                    "fr": "la probabilité du succès"
+                  },
+                  {
+                    "ar": " في مرّة وحدة."
+                  }
+                ],
+                "simple": "n est le nombre de fois, et p la probabilité du succès en une seule fois."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "remettant",
@@ -7462,6 +11728,288 @@
               "7",
               "10"
             ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الفرع "
+                    },
+                    {
+                      "fr": "S"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "le succès"
+                    },
+                    {
+                      "ar": " في مرّة وحدة: "
+                    },
+                    {
+                      "fr": "la probabilité"
+                    },
+                    {
+                      "ar": " متاعو هي "
+                    },
+                    {
+                      "fr": "p"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La branche S est le succès en une seule fois : sa probabilité est p."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "s",
+                      "latex": "S",
+                      "p": "3/5",
+                      "show": "given"
+                    },
+                    {
+                      "id": "e",
+                      "latex": "\\overline{S}",
+                      "p": "2/5",
+                      "show": "given"
+                    }
+                  ],
+                  "mark": [
+                    "s"
+                  ],
+                  "pathNames": false
+                }
+              },
+              "legend": [
+                {
+                  "math": "S",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "le succès"
+                      }
+                    ],
+                    "simple": "Le succès"
+                  }
+                },
+                {
+                  "math": "\\overline{S}",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'échec"
+                      }
+                    ],
+                    "simple": "L'échec"
+                  }
+                }
+              ]
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "زوز حمر وأربعة كحل، نجبدو زوز مع بعض، "
+                      },
+                      {
+                        "fr": "le succès"
+                      },
+                      {
+                        "ar": ": "
+                      },
+                      {
+                        "fr": "au moins une"
+                      },
+                      {
+                        "ar": " حمرة:"
+                      }
+                    ],
+                    "simple": "Deux rouges et quatre noires, on en tire deux ensemble, le succès : au moins une rouge :"
+                  },
+                  "math": "p = 1 - \\frac{2}{5} = \\frac{3}{5}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "la probabilité"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "l'événement"
+                  },
+                  {
+                    "ar": " اللي نعدّوه، موش العكس متاعو."
+                  }
+                ],
+                "simple": "La probabilité de l'événement qu'on compte, pas celle de son contraire."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في مرّة وحدة: الفرع "
+                    },
+                    {
+                      "fr": "S"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "l'événement"
+                    },
+                    {
+                      "ar": " اللي "
+                    },
+                    {
+                      "fr": "la variable"
+                    },
+                    {
+                      "ar": " تعدّو."
+                    }
+                  ],
+                  "simple": "En une seule fois : la branche S est l'événement que la variable compte."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "والفرع الآخر هو "
+                    },
+                    {
+                      "fr": "l'échec"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "l'événement contraire"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Et l'autre branche est l'échec : l'événement contraire."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "s",
+                      "latex": "S",
+                      "p": "3/5",
+                      "show": "given"
+                    },
+                    {
+                      "id": "e",
+                      "latex": "\\overline{S}",
+                      "p": "2/5",
+                      "show": "given"
+                    }
+                  ],
+                  "mark": [
+                    "s"
+                  ],
+                  "pathNames": false
+                }
+              },
+              "legend": [
+                {
+                  "math": "S",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "le succès"
+                      }
+                    ],
+                    "simple": "Le succès"
+                  }
+                },
+                {
+                  "math": "\\overline{S}",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'échec"
+                      }
+                    ],
+                    "simple": "L'échec"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la probabilité du succès"
+                      },
+                      {
+                        "ar": " في مرّة وحدة:"
+                      }
+                    ],
+                    "simple": "La probabilité du succès en une seule fois :"
+                  },
+                  "math": "p = p(S)"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "و "
+                      },
+                      {
+                        "fr": "l'échec"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Et l'échec :"
+                  },
+                  "math": "1 - p = p(\\overline{S})"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "le succès"
+                  },
+                  {
+                    "ar": " هو اللي تعدّو "
+                  },
+                  {
+                    "fr": "la variable"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le succès est ce que compte la variable."
+              }
+            }
           }
         },
         "questions": [
@@ -7905,6 +12453,309 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "أربعة مرّات و "
+                    },
+                    {
+                      "fr": "un seul succès"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "le succès"
+                    },
+                    {
+                      "ar": " ينجّم يجي في أي بلاصة من الأربعة."
+                    }
+                  ],
+                  "simple": "Quatre fois et un seul succès : le succès peut venir à n'importe laquelle des quatre places."
+                }
+              ],
+              "figure": {
+                "component": "SlotsPattern",
+                "props": {
+                  "n": 4,
+                  "k": 1,
+                  "mode": "free",
+                  "meantToDistinguish": false
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "أربعة مرّات، "
+                      },
+                      {
+                        "fr": "la probabilité du succès"
+                      },
+                      {
+                        "ar": " ثلث:"
+                      }
+                    ],
+                    "simple": "Quatre fois, la probabilité du succès un tiers :"
+                  },
+                  "math": "C_{4}^{1} \\times \\frac{1}{3} \\times \\left(\\frac{2}{3}\\right)^3 = \\frac{32}{81}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "عدد البلايص ضرب "
+                  },
+                  {
+                    "fr": "la probabilité"
+                  },
+                  {
+                    "ar": " متاع ترتيب واحد."
+                  }
+                ],
+                "simple": "Le nombre de places fois la probabilité d'un ordre."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ثلاثة مرّات: الطرقات المعلّمين فيهم "
+                    },
+                    {
+                      "fr": "S"
+                    },
+                    {
+                      "ar": " وحدة، في بلاصة مختلفة."
+                    }
+                  ],
+                  "simple": "Trois fois : les chemins marqués ont un seul S, à une place différente."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كل طريق عندو نفس "
+                    },
+                    {
+                      "fr": "la probabilité"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "succès"
+                    },
+                    {
+                      "ar": " مرّة، و "
+                    },
+                    {
+                      "fr": "échec"
+                    },
+                    {
+                      "ar": " مرّتين."
+                    }
+                  ],
+                  "simple": "Chaque chemin a la même probabilité : succès une fois, échec deux fois."
+                }
+              ],
+              "figure": {
+                "component": "ProbabilityTree",
+                "props": {
+                  "branches": [
+                    {
+                      "id": "s",
+                      "latex": "S",
+                      "p": "1/3",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "s.s",
+                          "latex": "S",
+                          "p": "1/3",
+                          "show": "given",
+                          "children": [
+                            {
+                              "id": "s.s.s",
+                              "latex": "S",
+                              "p": "1/3",
+                              "show": "given"
+                            },
+                            {
+                              "id": "s.s.e",
+                              "latex": "\\overline{S}",
+                              "p": "2/3",
+                              "show": "given"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "s.e",
+                          "latex": "\\overline{S}",
+                          "p": "2/3",
+                          "show": "given",
+                          "children": [
+                            {
+                              "id": "s.e.s",
+                              "latex": "S",
+                              "p": "1/3",
+                              "show": "given"
+                            },
+                            {
+                              "id": "s.e.e",
+                              "latex": "\\overline{S}",
+                              "p": "2/3",
+                              "show": "given"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "e",
+                      "latex": "\\overline{S}",
+                      "p": "2/3",
+                      "show": "given",
+                      "children": [
+                        {
+                          "id": "e.s",
+                          "latex": "S",
+                          "p": "1/3",
+                          "show": "given",
+                          "children": [
+                            {
+                              "id": "e.s.s",
+                              "latex": "S",
+                              "p": "1/3",
+                              "show": "given"
+                            },
+                            {
+                              "id": "e.s.e",
+                              "latex": "\\overline{S}",
+                              "p": "2/3",
+                              "show": "given"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e.e",
+                          "latex": "\\overline{S}",
+                          "p": "2/3",
+                          "show": "given",
+                          "children": [
+                            {
+                              "id": "e.e.s",
+                              "latex": "S",
+                              "p": "1/3",
+                              "show": "given"
+                            },
+                            {
+                              "id": "e.e.e",
+                              "latex": "\\overline{S}",
+                              "p": "2/3",
+                              "show": "given"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "mark": [
+                    "s",
+                    "s.e",
+                    "s.e.e",
+                    "e",
+                    "e.s",
+                    "e.s.e",
+                    "e",
+                    "e.e",
+                    "e.e.s"
+                  ],
+                  "pathNames": true
+                }
+              },
+              "legend": [
+                {
+                  "math": "S",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "le succès"
+                      }
+                    ],
+                    "simple": "Le succès"
+                  }
+                },
+                {
+                  "math": "\\overline{S}",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "l'échec"
+                      }
+                    ],
+                    "simple": "L'échec"
+                  }
+                }
+              ]
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "un seul succès"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "n"
+                      },
+                      {
+                        "ar": " مرّات:"
+                      }
+                    ],
+                    "simple": "Un seul succès en n fois :"
+                  },
+                  "math": "P(Y = 1) = C_{n}^{1} \\, p \\, (1 - p)^{n - 1}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "عدد البلايص:"
+                      }
+                    ],
+                    "simple": "Le nombre de places :"
+                  },
+                  "math": "C_{n}^{1} = n"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " يقعد حرف كي ما نعرفوش عدد المرّات."
+                  }
+                ],
+                "simple": "n reste une lettre quand on ne connaît pas le nombre de fois."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "times_n",
@@ -8328,6 +13179,141 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الشريط هو المرّات الكل، والجزء المعلّم هو "
+                    },
+                    {
+                      "fr": "le succès"
+                    },
+                    {
+                      "ar": " في المعدّل: ثلث المرّات."
+                    }
+                  ],
+                  "simple": "La barre, ce sont toutes les fois, et la partie marquée est le succès en moyenne : un tiers des fois."
+                }
+              ],
+              "figure": {
+                "component": "PartWholeBar",
+                "props": {
+                  "whole": "12",
+                  "mode": "fraction_of_quantity",
+                  "fraction": "1/3",
+                  "ticks": 6
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نعاودو لعبة ثناش مرّة، "
+                      },
+                      {
+                        "fr": "la probabilité du succès"
+                      },
+                      {
+                        "ar": " ثلث:"
+                      }
+                    ],
+                    "simple": "On répète un jeu douze fois, la probabilité du succès un tiers :"
+                  },
+                  "math": "E(Y) = 12 \\times \\frac{1}{3} = 4"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "عدد المرّات ضرب "
+                  },
+                  {
+                    "fr": "la probabilité du succès"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le nombre de fois fois la probabilité du succès."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في كل مرّة، "
+                    },
+                    {
+                      "fr": "le succès"
+                    },
+                    {
+                      "ar": " يزيد ثلث في المعدّل."
+                    }
+                  ],
+                  "simple": "À chaque fois, le succès ajoute un tiers en moyenne."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ثناش مرّة ثلث: الجزء المعلّم من الشريط."
+                    }
+                  ],
+                  "simple": "Douze fois un tiers : la partie marquée de la barre."
+                }
+              ],
+              "figure": {
+                "component": "PartWholeBar",
+                "props": {
+                  "whole": "12",
+                  "mode": "fraction_of_quantity",
+                  "fraction": "1/3",
+                  "ticks": 6
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la loi binomiale"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La loi binomiale :"
+                  },
+                  "math": "E(Y) = n \\, p"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "كي عدد المرّات حرف، "
+                  },
+                  {
+                    "fr": "l'espérance"
+                  },
+                  {
+                    "ar": " تقعد بالحرف."
+                  }
+                ],
+                "simple": "Quand le nombre de fois est une lettre, l'espérance garde la lettre."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "why_np",
@@ -8739,6 +13725,230 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": " حسب عدد المرّات، ونحبّوها توصل ل "
+                    },
+                    {
+                      "fr": "la droite horizontale"
+                    },
+                    {
+                      "ar": " ولا تفوتها."
+                    }
+                  ],
+                  "simple": "La droite est l'espérance selon le nombre de fois, et on veut qu'elle atteigne la ligne horizontale ou la dépasse."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.4*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    16
+                  ],
+                  "range": [
+                    0,
+                    7
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 5,
+                      "label": "objectif"
+                    },
+                    {
+                      "type": "vline",
+                      "at": 12.5,
+                      "label": "borne"
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la probabilité du succès"
+                      },
+                      {
+                        "ar": " زوز أخماس، "
+                      },
+                      {
+                        "fr": "l'espérance"
+                      },
+                      {
+                        "ar": " خمسة ولا أكثر:"
+                      }
+                    ],
+                    "simple": "La probabilité du succès deux cinquièmes, l'espérance cinq ou plus :"
+                  },
+                  "math": "n \\ge 5 \\div \\frac{2}{5} = \\frac{25}{2}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "نقسمو على عدد موجب: "
+                  },
+                  {
+                    "fr": "le sens de l'inégalité"
+                  },
+                  {
+                    "ar": " ما يتبدّلش."
+                  }
+                ],
+                "simple": "On divise par un nombre positif : le sens de l'inégalité ne change pas."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": " كي "
+                    },
+                    {
+                      "fr": "la probabilité du succès"
+                    },
+                    {
+                      "ar": " زوز أخماس."
+                    }
+                  ],
+                  "simple": "La droite g est l'espérance quand la probabilité du succès vaut deux cinquièmes."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite verticale"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la borne"
+                    },
+                    {
+                      "ar": ": من غادي "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": " توصل للهدف."
+                    }
+                  ],
+                  "simple": "La ligne verticale est la borne : à partir de là, l'espérance atteint l'objectif."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.4*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    16
+                  ],
+                  "range": [
+                    0,
+                    7
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 5,
+                      "label": "objectif"
+                    },
+                    {
+                      "type": "vline",
+                      "at": 12.5,
+                      "label": "borne"
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الشرط:"
+                      }
+                    ],
+                    "simple": "La condition :"
+                  },
+                  "math": "n \\, p \\ge a"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نقسمو على "
+                      },
+                      {
+                        "fr": "p"
+                      },
+                      {
+                        "ar": "، وهو موجب:"
+                      }
+                    ],
+                    "simple": "On divise par p, qui est positif :"
+                  },
+                  "math": "n \\ge \\frac{a}{p}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "la borne"
+                  },
+                  {
+                    "ar": " تنجّم ما تكونش عدد صحيح."
+                  }
+                ],
+                "simple": "La borne peut ne pas être un entier."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "times_or_divide",
@@ -9099,6 +14309,233 @@
             ]
           }
         },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "les deux points"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": ": واحد تحت الهدف، وواحد فوقو."
+                    }
+                  ],
+                  "simple": "Les deux points sur la droite : l'un sous l'objectif, l'autre au-dessus."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.4*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    16
+                  ],
+                  "range": [
+                    0,
+                    7
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 5,
+                      "label": "objectif"
+                    },
+                    {
+                      "type": "vline",
+                      "at": 12.5,
+                      "label": "borne"
+                    },
+                    {
+                      "type": "point",
+                      "at": 12
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la borne"
+                      },
+                      {
+                        "ar": " متاع المثال:"
+                      }
+                    ],
+                    "simple": "La borne de l'exemple :"
+                  },
+                  "math": "\\frac{25}{2} = 12{,}5"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "العدد الصحيح اللي بعدها:"
+                      }
+                    ],
+                    "simple": "L'entier qui la suit :"
+                  },
+                  "math": "12 + 1 = 13"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "موش العدد الأقرب: العدد اللي بعد "
+                  },
+                  {
+                    "fr": "la borne"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Pas le nombre le plus proche : l'entier après la borne."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "عدد المرّات عدد صحيح: ناخذو "
+                    },
+                    {
+                      "fr": "les points"
+                    },
+                    {
+                      "ar": " اللي على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " برك."
+                    }
+                  ],
+                  "simple": "Le nombre de fois est un entier : seulement les points sur la droite."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "أوّل "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": " بعد "
+                    },
+                    {
+                      "fr": "la droite verticale"
+                    },
+                    {
+                      "ar": " هو أصغر عدد يوصل للهدف."
+                    }
+                  ],
+                  "simple": "Le premier point après la ligne verticale est le plus petit nombre qui atteint l'objectif."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.4*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    16
+                  ],
+                  "range": [
+                    0,
+                    7
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 5,
+                      "label": "objectif"
+                    },
+                    {
+                      "type": "vline",
+                      "at": 12.5,
+                      "label": "borne"
+                    },
+                    {
+                      "type": "point",
+                      "at": 12
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la borne"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La borne :"
+                  },
+                  "math": "n \\ge \\frac{a}{p}"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي "
+                      },
+                      {
+                        "fr": "la borne"
+                      },
+                      {
+                        "ar": " موش عدد صحيح، العدد الصحيح اللي قبلها زائد واحد:"
+                      }
+                    ],
+                    "simple": "Quand la borne n'est pas entière, l'entier d'avant plus un :"
+                  },
+                  "math": "12 + 1 = 13"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "العدد الصحيح اللي قبل ما يوصلش للشرط."
+                  }
+                ],
+                "simple": "L'entier d'avant ne vérifie pas la condition."
+              }
+            }
+          }
+        },
         "questions": [
           {
             "id": "nearest",
@@ -9359,6 +14796,207 @@
               "simple": "C'est plus petit que cinq : la condition n'est pas vérifiée, même si c'est proche."
             }
           ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي قبل "
+                    },
+                    {
+                      "fr": "la droite verticale"
+                    },
+                    {
+                      "ar": " تحت الهدف، حتى كان قريب."
+                    }
+                  ],
+                  "simple": "Le point avant la ligne verticale est sous l'objectif, même s'il est proche."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.4*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    16
+                  ],
+                  "range": [
+                    0,
+                    7
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 5,
+                      "label": "objectif"
+                    },
+                    {
+                      "type": "vline",
+                      "at": 12.5,
+                      "label": "borne"
+                    },
+                    {
+                      "type": "point",
+                      "at": 12
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "ثناش مرّة، "
+                      },
+                      {
+                        "fr": "l'espérance"
+                      },
+                      {
+                        "ar": " تحت خمسة:"
+                      }
+                    ],
+                    "simple": "Douze fois, l'espérance est sous cinq :"
+                  },
+                  "math": "\\frac{2}{5} \\times 12 = \\frac{24}{5}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "قريب من الهدف ما يكفيش: لازم يوصلو."
+                  }
+                ],
+                "simple": "Proche de l'objectif ne suffit pas : il faut l'atteindre."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le premier point"
+                    },
+                    {
+                      "ar": " تحت "
+                    },
+                    {
+                      "fr": "la droite horizontale"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "l'espérance"
+                    },
+                    {
+                      "ar": " ما وصلتش."
+                    }
+                  ],
+                  "simple": "Le premier point est sous la ligne horizontale : l'espérance n'atteint pas l'objectif."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "le second point"
+                    },
+                    {
+                      "ar": " فوقها: هذا أوّل واحد يحقّق الشرط."
+                    }
+                  ],
+                  "simple": "Le second point est au-dessus : c'est le premier qui vérifie la condition."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.4*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    16
+                  ],
+                  "range": [
+                    0,
+                    7
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 5,
+                      "label": "objectif"
+                    },
+                    {
+                      "type": "vline",
+                      "at": 12.5,
+                      "label": "borne"
+                    },
+                    {
+                      "type": "point",
+                      "at": 12
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "العدد الصحيح اللي قبل:"
+                      }
+                    ],
+                    "simple": "L'entier d'avant :"
+                  },
+                  "math": "(n - 1) \\, p < a"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "والعدد اللي نختاروه:"
+                      }
+                    ],
+                    "simple": "Et le nombre qu'on choisit :"
+                  },
+                  "math": "n \\, p \\ge a"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "fr": "supérieur ou égal"
+                  },
+                  {
+                    "ar": " يعني لازم نوصلو للعدد المطلوب."
+                  }
+                ],
+                "simple": "Supérieur ou égal veut dire qu'il faut atteindre le nombre demandé."
+              }
+            }
+          }
         },
         "questions": [
           {

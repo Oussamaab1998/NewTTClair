@@ -64,11 +64,20 @@ export function PartWholeBar(p: ViewProps<PartWholeBarProps>) {
       ? -1
       : model.positions.findIndex(x => sameRat(x, model.target!));
 
+  /**
+   * Read-only with nothing to restore: a picture (a help «Dessin», D125).
+   * No instruction and no slider; a fraction of a quantity is shown placed,
+   * with its calculation (the model's own numbers).
+   */
+  const picture = p.mode === 'readonly' && p.snapshot === undefined;
   const initial = useMemo(() => {
     const s = SnapshotSchema.safeParse(p.snapshot);
     return s.success && s.data.index <= Math.max(last, 0)
       ? s.data
-      : { index: 0, explored: null as 'done' | 'skipped' | null };
+      : {
+          index: picture && targetAt >= 0 ? targetAt : 0,
+          explored: null as 'done' | 'skipped' | null,
+        };
     // Initial state only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -91,7 +100,7 @@ export function PartWholeBar(p: ViewProps<PartWholeBarProps>) {
   const feedbackMode = model.mode === 'feedback';
   const value = feedbackMode ? model.part! : model.positions[index]!;
   const parts = barParts(model, value);
-  const placed = feedbackMode || explored !== null;
+  const placed = feedbackMode || explored !== null || (picture && targetAt >= 0);
 
   const finish = useCallback(
     (why: string, how: 'done' | 'skipped', at: number) => {
@@ -168,15 +177,17 @@ export function PartWholeBar(p: ViewProps<PartWholeBarProps>) {
         <RichView rich={p.props.insight} fontSize={theme.font.size.body} />
       )}
 
-      <Text style={ui.readoutLabel}>
-        {t(
-          model.mode === 'place'
-            ? 'pv2.part.place'
-            : model.mode === 'fraction_of_quantity'
-            ? 'pv2.part.fraction'
-            : 'pv2.part.feedbackCaption',
-        )}
-      </Text>
+      {!picture && (
+        <Text style={ui.readoutLabel}>
+          {t(
+            model.mode === 'place'
+              ? 'pv2.part.place'
+              : model.mode === 'fraction_of_quantity'
+              ? 'pv2.part.fraction'
+              : 'pv2.part.feedbackCaption',
+          )}
+        </Text>
+      )}
 
       {model.fraction !== null && (
         <View style={styles.pair}>
@@ -224,7 +235,7 @@ export function PartWholeBar(p: ViewProps<PartWholeBarProps>) {
 
       {showValue && (
         <View style={styles.pair}>
-          <Text style={ui.readoutLabel}>{t('pv2.part.valueLabel')}</Text>
+          <Text style={ui.readoutLabel}>{t(picture ? 'pv2.part.partLabel' : 'pv2.part.valueLabel')}</Text>
           <View testID="part-value">
             <MathBlock latex={ratToLatex(value)} fontSize={theme.font.size.bodyLarge} />
           </View>
@@ -237,7 +248,7 @@ export function PartWholeBar(p: ViewProps<PartWholeBarProps>) {
         </Text>
       )}
 
-      {!feedbackMode && (
+      {!feedbackMode && !picture && (
         <Slider
           min={0}
           max={last}
@@ -261,7 +272,7 @@ export function PartWholeBar(p: ViewProps<PartWholeBarProps>) {
           ) : (
             <MathBlock latex={line!} fontSize={theme.font.size.bodyLarge} />
           )}
-          {model.mode === 'fraction_of_quantity' && placed && explored !== 'skipped' && (
+          {model.mode === 'fraction_of_quantity' && placed && explored !== 'skipped' && !picture && (
             <Text style={ui.readoutLabel}>
               {t(matches ? 'pv2.part.same' : 'pv2.part.notSame')}
             </Text>

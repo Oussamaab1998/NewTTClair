@@ -134,6 +134,7 @@ File: `src/content/help/<id>.json` (D88). For every step where he writes a line 
 - A «≈» line is checked by the engine to the decimals it shows (ln, exp, sqrt and fractions are computed); a line the engine cannot compute is refused. Like the example: no value of the question or of its similar questions.
 - The kinds never write his answer line: he still writes it himself. A picture does not draw the step's answer either (on the step that asks for the asymptote x = 0, draw a model whose asymptote is x = 2).
 - Name every model you plot (`name`: g, h… in `FunctionPlot` and `TangentSlope`), so its title never reads as the exercise's own f; when the curve is a difference such as g(x) − 3x, give it its own letter (h).
+- A probability picture is drawn read-only: `EventAreaModel` lights its events and lists their parts, `PartWholeBar` shows the part placed with its calculation, `SlotsPattern` shows one pattern marked, `ComplementView` shows both values; none shows an instruction or a button. `EventAreaModel` labels are read by the student: write them as words («M3 seul», «L et E», «A ∪ B», «k = 0», 12 characters at most); only ids stay short codes.
 
 With the three levels, every step has its **three prepared questions** (`questions`, D111, «Des questions ?» under the help): what a medium student asks himself at this step, each with a prepared answer shown at once, free. Choose them well:
 

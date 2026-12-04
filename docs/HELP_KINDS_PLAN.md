@@ -38,7 +38,7 @@ All three kinds are written by us for now (owner, choice 6), so the help works w
 
 ## Checks (`src/content/help/checks.ts`, run by `check:exercise` stage 3 and `help.test.ts`)
 
-- `kinds`: every step of an exercise has the four pieces, except exercises listed in `KINDS_PENDING` (the 20 built before D125, removed one by one as they are migrated).
+- `kinds`: every step of every exercise has the four pieces (`KINDS_PENDING`, the 20 built before D125, emptied during stage 5 and then removed).
 - The rules that already read the ladder also read the kinds: no question, no banned word, every formula drawable, no copy of a card step's right card, no value of a similar question.
 - Every picture is a component the registry draws.
 - Every number line is true: `=` sides are equal (exact), and a `≈` line is right to the decimals it shows (the engine computes the left side, ln and exp included).
@@ -82,3 +82,11 @@ All three kinds are written by us for now (owner, choice 6), so the help works w
   - `TangentSlope` gets an optional `name` (as `FunctionPlot`), so a help picture's model reads «g'(x)», not the exercise's «f'(x)»; content only (not offered to the AI). In Partie B, where f is the exercise's function, every model plot is named: g, or h where the curve is a difference such as g(x) − 3x.
   - Simulator (iPhone 17 Pro, $0.0000): derja ln1B2a (TangentSlope, Exemple), French ln1A1a1 (Exemple, Dessin). Level 2 pieces not looked at on screen; the check draws every figure.
   - For the teacher's reading: new words «la pente», «le coefficient directeur», «بلا صفر», «خطّ»; a few generic rules sit close to the student's line (ln1A1a2 c_limit «a < 0», ln1A1c1 c_rule (u+v)' = u'+v', ln1B1c c_solve); FunctionPlot draws one curve, so oblique asymptotes and parallel lines are shown in words only.
+- 2026-12-03/04, **stage 5 done** (uncommitted; brief `docs/HELP_KINDS_MIGRATION.md`):
+  - The 19 other built exercises got their four pieces, one writer session each: 801 steps across the 20 exercises have `kinds`. For each help file, HEAD and the new file are identical once `kinds` is removed. `KINDS_PENDING` is gone: `kindIssues` refuses a step without kinds in every exercise. All 20 exercises: `check:exercise` 0 ✗, «Ready».
+  - Read-only means a picture. `EventAreaModel`, `PartWholeBar`, `SlotsPattern` and `ComplementView` drawn read-only without a snapshot (a help «Dessin») show no instruction and no dead button: the events are lit and listed with their parts, the part is placed with its calculation («الجزء:» / «La part :»), one pattern is marked (the first k), the outcomes toggle is hidden. A past card (read-only with its snapshot) is unchanged. One test per component.
+  - `EventAreaModel` labels the student reads can have spaces, accents, ∪, ∩ and = (`ShownLabel`, 12 characters; ids keep `Label`). The help pictures now read «M3 seul», «L et E», «M3 ∪ M5», «k = 0», «0 b»… This also fixes four boards of `3s-se-probabilites-ex1` («F seul», «A ∪ B»), which the old rule refused, so the student saw the fallback.
+  - Picture components used: FunctionPlot 965, TangentSlope 176, EventAreaModel 107, ProbabilityTree 78, ChoiceProduct 71, GroupBoxes 61, OutcomeSpace 60, LawChart 25, SecantToTangent 23, SlotsPattern 13, Urn 9, ComplementView 8, PartWholeBar 6.
+  - Simulator (iPhone 17 Pro, $0.0000): 3s-se-denombrement-ex1 1.c, level 1, derja (Exemple, then the EventAreaModel Dessin). The other three pictures are checked by their tests only.
+  - Writers' findings: `latexToReal` cannot read braces inside `\frac` (`\frac{3e^{8}}{e^{8}+4}`) or a `\sqrt` in a denominator, and the writers worked around it; `\omega`, `\subset`, `\sim` are not drawn. The doubtful steps and new words are listed in each writer's report (sessions «Kinds: <id>»). Example: bac2022c-ex4 A4 `c_sym` (an even model shows the symmetry the right card names) and the new noun «أختو».
+  - Full suite: the only failures not caused by load are `cardShapes` and `treeContent` (bac2022p-sc-ex2 cards and slips), on files stage 5 does not touch; they fail the same way at HEAD.

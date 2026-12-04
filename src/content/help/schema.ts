@@ -161,9 +161,9 @@ export const LadderSchema = z.strictObject({
   example: ExampleSchema,
   method: MethodSchema,
   /**
-   * The four kind pieces of D125. Optional while the exercises built
-   * before it are migrated (`KINDS_PENDING` in checks.ts); required on
-   * every step of any other exercise.
+   * The four kind pieces of D125. Optional here so a step without them
+   * still draws (today's levels); the content check (`kindIssues`)
+   * requires them on every step of every exercise.
    */
   kinds: KindsSchema.optional(),
   /**

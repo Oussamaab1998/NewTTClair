@@ -134,6 +134,15 @@ export function resolvedBoxMode(p: GroupBoxesProps): 'show_all' | 'one_box_expan
 }
 
 const Label = z.string().regex(/^[A-Za-z0-9]{1,10}$/);
+/**
+ * A label the student reads on the bar («M10 seul», «L et E», «A \u222A B»):
+ * words of letters (accents too) and digits, one space between them, the
+ * signs \u222A, \u2229 and =; twelve characters at most. Ids stay `Label`.
+ */
+const ShownLabel = z
+  .string()
+  .max(12)
+  .regex(/^[\p{L}\p{N}\u222A\u2229=]+(?: [\p{L}\p{N}\u222A\u2229=]+)*$/u);
 
 /** Items of a ChoiceProduct pool (each one a chip when its stage is open). */
 export const MAX_POOL = 10;
@@ -919,7 +928,7 @@ export const EventAreaModelPropsSchema = z
           .array(
             z.strictObject({
               id: Label,
-              label: Label,
+              label: ShownLabel,
               count: z.number().int().min(0).max(1000),
             }),
           )
@@ -931,7 +940,7 @@ export const EventAreaModelPropsSchema = z
       .array(
         z.strictObject({
           id: Label,
-          label: Label,
+          label: ShownLabel,
           /** Slice ids (urn: s0, s1, ... for 0, 1, ... reds). */
           slices: z.array(Label).min(1).max(8),
         }),
