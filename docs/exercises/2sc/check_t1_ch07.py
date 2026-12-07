@@ -191,4 +191,28 @@ check(n2(vec(A3, O3)) == 9 and M1[1] == Q3(0, F(3, 2)) and Q3(3) * M1[1] == ar,
 check(n2(vec(mid(O3, M1), A3)) == F(27, 4), "4d: hauteur du triangle equilateral AOM1 = sqrt(27/4)")
 check(round(float(ar.a) + float(ar.b) * 3 ** 0.5, 2) == 7.79, "4d: ~ 7.79")
 
+# ---------- Ex3 (A5) : base, triangle ABC, I, J, K milieux, t de vecteur vec(IJ)
+for _ in range(300):
+    A, B, C = rpt(), rpt(), rpt()
+    if det(vec(A, B), vec(A, C)) == 0:
+        continue
+    I, J, K = mid(A, B), mid(A, C), mid(B, C)
+    u = vec(I, J)
+    t = lambda M: add(M, u)
+    check(u == mul(F(1, 2), vec(B, C)), "1a IJ = 1/2 BC")
+    check(t(I) == J and t(B) == K and t(K) == C, "1b t(I) = J, t(B) = K, t(K) = C")
+    A1 = t(A)
+    check(vec(A, A1) == vec(I, J) and mid(A, J) == mid(I, A1), "1c AIJA' parallelogram")
+    check(det(vec(J, K), vec(A, B)) == 0 and J != K, "2a (JK) parallel to (AB)")
+    for s in (F(-2), F(1, 3), F(5, 2)):
+        P = add(A, mul(s, vec(A, B)))
+        check(aligned(J, K, t(P)), "2a t of a point of (AB) is on (JK)")
+    for s in (F(0), F(1, 4), F(1, 2), F(1)):
+        P = add(I, mul(s, vec(I, B)))
+        Pt = t(P)
+        check(Pt == add(J, mul(s, vec(J, K))), "2b t([IB]) = [JK]")
+    r2 = n2(vec(A, B)) / 4
+    check(n2(vec(J, t(B))) == r2 and n2(vec(J, K)) == r2, "3 K on circle centre J radius AB/2")
+    check(n2(vec(J, t(A))) == r2, "3 t(A) on the image circle")
+
 print(f"all {ok} checks passed")

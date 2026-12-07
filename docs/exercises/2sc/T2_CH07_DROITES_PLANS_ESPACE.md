@@ -6,6 +6,8 @@
 - Outils autorisés : ce chapitre, la géométrie plane (Thalès, droite des milieux, centre de gravité aux deux tiers de chaque médiane, Pythagore), le calcul vectoriel du tome 1 dans un plan de l'espace (axiome 4). Le parallélisme dans l'espace (chapitre 8) et l'orthogonalité dans l'espace (chapitre 9) ne sont pas utilisés : deux droites parallèles ici sont toujours dans un même plan connu.
 - Notation : (ABC) est le plan passant par A, B et C ; vec(AB) est le vecteur AB ; AB est une longueur.
 - Toutes les affirmations sont vérifiées par `check_t2_ch07.py` : chaque solide y est placé dans un repère (des tétraèdres au hasard pour l'exercice 1), et chaque intersection, alignement, milieu, centre de gravité et longueur est recalculé exactement.
+- Niveaux (A5, décision D128) : exercice 1 = hard (gardé : positions relatives, intersections, point où une droite perce un plan, comme le seul exercice des sources) ; exercice 2 = devoir (gardé, l'histoire de la lampe retirée) ; exercice 3 = basic (nouveau : droites coplanaires ou non dans un tétraèdre, raisonnement par l'absurde, intersection de deux plans).
+- Sources suivies : `docs/content/sources/2s-sc.md`, chapitre 16 : ce chapitre n'apparaît dans les devoirs lus qu'à l'intérieur d'exercices de parallélisme ou d'orthogonalité (DS3-13a, DS3-14, DS3-15b) ; les exercices suivent ces questions (droites sécantes ou non coplanaires, par l'absurde).
 
 ---
 
@@ -75,9 +77,9 @@ Méthode du plan auxiliaire : (CK) est contenue dans le plan (ACD). Les plans (A
 
 ---
 
-## Exercice 2 — Une lampe en verre et ses cloisons
+## Exercice 2 — Une pyramide à base carrée dont toutes les arêtes sont égales
 
-Un artisan fabrique une lampe en verre en forme de pyramide SABCD de sommet S. La base ABCD est un carré de centre O (O est le point commun des diagonales [AC] et [BD]) et les huit arêtes mesurent 4 cm :
+SABCD est une pyramide de sommet S. La base ABCD est un carré de centre O (O est le point commun des diagonales [AC] et [BD]) et les huit arêtes mesurent 4 cm :
 
     AB = BC = CD = DA = SA = SB = SC = SD = 4
 
@@ -87,13 +89,13 @@ Le sommet S n'appartient pas au plan (ABC) de la base.
    b) Calculer AC. Montrer que le triangle SAC est rectangle et isocèle en S, puis calculer SO.
 2. a) Les droites (SA) et (BC) sont-elles coplanaires ? Justifier.
    b) Déterminer l'intersection des plans (SAC) et (SBD).
-3. À l'intérieur de la lampe, une plaque de verre occupe le triangle SBD. Un fil tendu relie le sommet A au milieu M de l'arête [SC].
+3. On note M le milieu de l'arête [SC].
    a) Montrer que les droites (AM) et (SO) sont sécantes en un point G, et que G est le centre de gravité du triangle SAC.
-   b) En déduire que la droite (AM) perce le plan (SBD) en G : le fil traverse la plaque. Calculer SG et AG.
+   b) En déduire que la droite (AM) perce le plan (SBD) en G, et que G appartient au triangle SBD. Calculer SG et AG.
 4. a) Montrer que G est aussi le centre de gravité du triangle SBD.
    b) En déduire que la droite (DG) coupe l'arête [SB] en son milieu N.
    c) Déterminer le point d'intersection de la droite (SB) et du plan (ADM).
-5. L'artisan colle un ruban sur le contour du quadrilatère ADMN. Calculer la longueur de ce ruban, puis en donner une valeur approchée à 0.01 près.
+5. Calculer le périmètre du quadrilatère ADMN, puis en donner une valeur approchée à 0.01 près.
 
 ### Corrigé
 
@@ -116,7 +118,7 @@ D'après l'axiome 3, les plans (SAC) et (SBD) sont sécants suivant une droite ;
 Dans le triangle SAC, M est le milieu de [SC] et O est le milieu de [AC] : (AM) et (SO) sont deux médianes. Elles se coupent au centre de gravité G du triangle SAC.
 
 **b)** G ∈ (SO) et (SO) est contenue dans le plan (SBD), donc G ∈ (SBD). De plus A ∉ (SBD) (question 2. b)), donc la droite (AM) n'est pas contenue dans (SBD) : elle perce ce plan en un seul point, qui est G.
-G est sur le segment [AM] et sur le segment [SO], qui est contenu dans le triangle SBD : le fil traverse bien la plaque.
+G est sur le segment [AM] et sur le segment [SO], qui est contenu dans le triangle SBD : G appartient au triangle SBD.
 Le centre de gravité est situé aux deux tiers de chaque médiane à partir du sommet :
 
 - SG = (2/3) SO = (2/3) × 2√2 = 4√2/3 ≈ 1.89 cm ;
@@ -136,4 +138,44 @@ La droite (SB) n'est pas contenue dans (ADM) : sinon ce plan contiendrait A, B e
 - MN : dans le triangle SBC, M et N sont les milieux de [SC] et [SB], donc MN = BC/2 = 2 ;
 - NA : dans le triangle équilatéral SAB, [AN] est une hauteur, donc NA = 2√3.
 
-Longueur du ruban : 4 + 2√3 + 2 + 2√3 = 6 + 4√3 ≈ 12.93 cm.
+Périmètre de ADMN : 4 + 2√3 + 2 + 2√3
+ = 6 + 4√3 ≈ 12.93 cm.
+
+---
+
+## Exercice 3 — Droites coplanaires ou non dans un tétraèdre
+
+ABCD est un tétraèdre. On note I le milieu de [AB], J le milieu de [AC] et K le point de [AD] tel que AK = (1/3) AD.
+
+1. a) Montrer que les droites (IJ) et (BC) sont parallèles.
+   b) Montrer, en raisonnant par l'absurde, que les droites (IJ) et (BD) ne sont pas coplanaires.
+2. a) Justifier que les droites (IK) et (BD) sont coplanaires. Sont-elles parallèles ?
+   b) Soit L le symétrique de D par rapport à B. Dans le plan (ABD), on utilise la base (vec(AB), vec(AD)). Donner les composantes de vec(IK) et de vec(IL). En déduire que (IK) et (BD) sont sécantes en L.
+   c) Montrer de même que les droites (JK) et (CD) sont sécantes en L', symétrique de D par rapport à C.
+   d) En déduire l'intersection des plans (IJK) et (BCD). Montrer qu'elle est parallèle à (BC).
+3. Soit N le milieu de [BC] et G le centre de gravité du triangle BCD. Montrer que les droites (DG) et (AB) ne sont pas coplanaires.
+
+### Corrigé
+
+**1. a)** Dans le triangle ABC (dans le plan (ABC)), I et J sont les milieux de [AB] et [AC] : d'après le théorème de la droite des milieux, (IJ) ∥ (BC).
+
+**b)** Supposons que (IJ) et (BD) soient dans un même plan P. Alors P contient I et B, donc la droite (IB) = (AB), donc A. P contient A et J, donc la droite (AJ) = (AC), donc C. P contient aussi D. Les quatre points A, B, C et D seraient dans le plan P : c'est impossible, car ABCD est un tétraèdre. Donc (IJ) et (BD) ne sont pas coplanaires.
+
+**2. a)** I ∈ [AB] et K ∈ [AD] sont dans le plan (ABD), ainsi que B et D : les deux droites sont dans le plan (ABD), elles sont coplanaires.
+Dans le triangle ABD : AI/AB = 1/2 et AK/AD = 1/3. Ces rapports sont différents ; si (IK) était parallèle à (BD), le théorème de Thalès donnerait AI/AB = AK/AD. Donc (IK) et (BD) ne sont pas parallèles : elles sont sécantes.
+
+**b)** B est le milieu de [DL], donc vec(AB) = (1/2)(vec(AD) + vec(AL)), soit vec(AL) = 2 vec(AB) − vec(AD). Avec vec(AI) = (1/2) vec(AB) et vec(AK) = (1/3) vec(AD) :
+
+    vec(IK) = vec(AK) − vec(AI) = −(1/2) vec(AB) + (1/3) vec(AD)        composantes (−1/2, 1/3)
+    vec(IL) = vec(AL) − vec(AI) = (3/2) vec(AB) − vec(AD)               composantes (3/2, −1)
+
+On a vec(IL) = −3 vec(IK) : les points I, K et L sont alignés, donc L ∈ (IK). Comme L ∈ (BD), le point d'intersection de (IK) et (BD) est L.
+
+**c)** Le calcul est le même dans le plan (ACD), avec la base (vec(AC), vec(AD)) : J est le milieu de [AC] et K est au tiers de [AD]. Si L' est le symétrique de D par rapport à C, vec(JL') = −3 vec(JK), donc (JK) et (CD) sont sécantes en L'.
+
+**d)** I, J et K ne sont pas alignés (I et J sont dans le plan (ABC), K n'y est pas, sinon D y serait) : ils déterminent le plan (IJK).
+L ∈ (IK) ⊂ (IJK) et L ∈ (BD) ⊂ (BCD) ; de même L' ∈ (JK) ⊂ (IJK) et L' ∈ (CD) ⊂ (BCD). Les plans (IJK) et (BCD) sont distincts (I n'est pas dans (BCD), sinon A le serait) et ont deux points communs distincts L et L' (L ≠ L' : sinon L = L' serait sur (BD) et sur (CD), qui ne se coupent qu'en D, alors que L ≠ D) : leur intersection est la droite (LL').
+Dans le triangle DLL', B et C sont les milieux de [DL] et [DL'] : (BC) ∥ (LL').
+
+**3.** G est sur la médiane [DN] du triangle BCD, donc la droite (DG) est la droite (DN).
+Supposons que (DN) et (AB) soient dans un même plan P. Alors P contient B et N, donc la droite (BN) = (BC), donc C. P contient aussi A et D : A, B, C et D seraient coplanaires, ce qui est impossible. Donc (DG) et (AB) ne sont pas coplanaires.

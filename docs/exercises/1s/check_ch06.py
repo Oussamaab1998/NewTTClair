@@ -118,4 +118,17 @@ for _ in range(300):
     check(d2(A2, E2) + d2(E2, F2) == d2(A2, F2), "AEF rectangle en E pour tout a")
     check((d2(A2, E2) + d2(E2, F2)) / (a * a) == F(20, 16) + F(5, 16) == d2(A2, F2) / (a * a), "20a^2/16 + 5a^2/16 = 25a^2/16")
 
+# ======================= Exercice 3 : composantes, distances, nature (A5)
+A, B, C = (F(-2), F(1)), (F(2), F(3)), (F(4), F(-1))
+check(vec(A, B) == (4, 2) and vec(B, C) == (2, -4) and vec(A, C) == (6, -2), "ex3 2: composantes")
+check(d2(A, B) == 20 == d2(B, C) and d2(A, C) == 40, "ex3 3: AB^2 = BC^2 = 20, AC^2 = 40")
+check(20 == 4 * 5 and 40 == 4 * 10, "ex3 3: 2 sqrt5 et 2 sqrt10")
+check(d2(A, B) + d2(B, C) == d2(A, C) and dot(vec(B, A), vec(B, C)) == 0, "ex3 4: rectangle en B")
+K = mid(A, C)
+check(K == (1, 0), "ex3 5: K(1, 0)")
+D = add(A, vec(B, C))
+check(D == (0, -3) and vec(A, D) == vec(B, C), "ex3 6a: D(0, -3)")
+check(mid(B, D) == K, "ex3 6b: K = B*D")
+check(d2(A, B) == d2(B, C) == d2(C, D) == d2(D, A) and d2(A, C) == d2(B, D), "ex3 6b: ABCD carre (cotes egaux, diagonales egales)")
+
 print(f"all {ok} checks passed")

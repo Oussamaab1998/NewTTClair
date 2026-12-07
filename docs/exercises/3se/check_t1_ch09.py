@@ -64,41 +64,34 @@ for n in range(40):
     check(v[n] == (2 - 2 * q ** n) / (1 + 2 * q ** n), "v(n) en fonction de n")
 check((2 - 2 * F(64, 1000)) / (1 + 2 * F(64, 1000)) == F(78, 47), "controle v3 avec 0.4^3 = 0.064")
 
-# ---------- Ex2 : epargne d'Amine (geometrique / recurrente affine) et de Salma (arithmetique)
-k = F(105, 100)
-A = [F(2000)]
-for _ in range(60):
-    A.append(k * A[-1] + 300)
-S = lambda n: 3000 + 400 * n
-check(A[1] == 2400 and A[2] == 2820, "A1 = 2400, A2 = 2820")
-check(S(1) == 3400 and S(2) == 3800, "S1 = 3400, S2 = 3800")
-check(-6000 == k * -6000 + 300, "point fixe -6000")
-B = [a + 6000 for a in A]
-check(B[0] == 8000, "B0 = 8000")
-for n in range(60):
-    check(B[n + 1] == k * B[n], "B geometrique de raison 1.05")
-    check(A[n] == 8000 * k ** n - 6000, "A(n) = 8000*1.05^n - 6000")
-    check(A[n + 1] - A[n] == 400 * k ** n, "A(n+1) - A(n) = 400*1.05^n")
-    check(A[n] == 2000 * k ** n + 300 * sum(k ** i for i in range(n)), "forme avec la somme geometrique")
+# ---------- Ex2 : u0 = 1, u(n+1) = u(n) + 2n + 3
+import math
+us = [F(1)]
+for n in range(200):
+    us.append(us[-1] + 2 * n + 3)
+check(us[1:4] == [4, 9, 16], "Ex2 u1, u2, u3")
+check(us[1] - us[0] != us[2] - us[1] and F(us[1], us[0]) != F(us[2], us[1]), "Ex2 ni arithmetique ni geometrique")
+for n in range(200):
+    check(us[n] == (n + 1) ** 2, "Ex2 u(n) = (n+1)^2")
+    check(us[n + 1] - us[n] == 2 * n + 3 > 0, "Ex2 croissante")
+    check((n + 1) ** 2 + 2 * n + 3 == (n + 2) ** 2, "Ex2 heredite")
     if n >= 1:
-        check(sum(k ** i for i in range(n)) == (k ** n - 1) / (k - 1), "somme 1 + ... + 1.05^(n-1)")
-check(300 / (k - 1) == 6000, "300 / 0.05 = 6000")
-check(r3(A[10]) == F(7031157, 1000), "A10 ~ 7031.157")
-check(r3(A[10] - 5000) == F(2031157, 1000), "interets sur 10 ans ~ 2031.157")
-check(2000 + 300 * 10 == 5000, "versements cumules sur 10 ans")
-d = [A[n] - S(n) for n in range(61)]
-for n in range(60):
-    check(d[n] == 8000 * k ** n - 9000 - 400 * n, "d(n) explicite")
-    check(d[n + 1] - d[n] == 400 * (k ** n - 1), "d(n+1) - d(n)")
-    check(d[n + 1] - d[n] >= 0, "d croissante")
-check(all(d[n] < 0 for n in range(10)) and all(d[n] > 0 for n in range(10, 61)), "A(n) > S(n) <=> n >= 10")
-check([r3(A[n]) for n in (8, 9, 10)] == [F(5819644, 1000), F(6410626, 1000), F(7031157, 1000)], "A8, A9, A10")
-check([S(n) for n in (8, 9, 10)] == [6200, 6600, 7000], "S8, S9, S10")
-check([r3(d[n]) for n in (8, 9, 10)] == [F(-380356, 1000), F(-189374, 1000), F(31157, 1000)], "d8, d9, d10")
-for n in range(300):
-    check(k ** n >= 1 + F(n, 20), "1.05^n >= 1 + 0.05n")
-    check(8000 * k ** n - 6000 >= 2000 + 400 * n, "A(n) >= 2000 + 400n")
-# non majoree : pour M = 10^6, n = 2500 > M/400 convient
-check(2000 + 400 * 2501 > 10 ** 6, "exemple M = 10^6")
+        check(sum(2 * k + 3 for k in range(n)) == n * (n + 2) == us[n] - 1, "Ex2 somme arithmetique")
+check(45 ** 2 == 2025 and 46 ** 2 == 2116 and us[44] == 2025 and us[45] == 2116, "Ex2 rang 45")
+check(min(n for n in range(200) if us[n] > 2026) == 45, "Ex2 plus petit n")
+# ---------- Ex3 : u0 = 0, u(n+1) = sqrt(2 + u(n))
+w = [0.0]
+for n in range(20):
+    w.append(math.sqrt(2 + w[-1]))
+for n in range(20):
+    check(0 <= w[n] < 2 and w[n + 1] > w[n], "Ex3 bornes et croissance")
+    check(abs(w[n + 1] ** 2 - w[n] ** 2 - (2 - w[n]) * (1 + w[n])) < 1e-12, "Ex3 identite")
+    check(abs(w[n] - 2 * math.cos(math.pi / 2 ** (n + 1))) < 1e-12, "Ex3 u(n) = 2cos(pi/2^(n+1))")
+    check(abs((2 - w[n]) - 4 * math.sin(math.pi / 2 ** (n + 2)) ** 2) < 1e-12, "Ex3 2 - u(n) = 4 sin^2")
+for t in [k * math.pi / 50 for k in range(51)]:
+    check(abs(2 + 2 * math.cos(t) - 4 * math.cos(t / 2) ** 2) < 1e-12 and math.cos(t / 2) >= -1e-15, "Ex3 2+2cos = 4cos^2")
+check(abs(w[1] - math.sqrt(2)) < 1e-15 and abs(w[2] - math.sqrt(2 + math.sqrt(2))) < 1e-15, "Ex3 u1, u2")
+check(abs(math.cos(math.pi / 8) - math.sqrt(2 + math.sqrt(2)) / 2) < 1e-15, "Ex3 cos(pi/8)")
+check(abs(math.cos(math.pi / 16) - math.sqrt(2 + math.sqrt(2 + math.sqrt(2))) / 2) < 1e-15, "Ex3 cos(pi/16)")
 
 print(f"all {ok} checks passed")

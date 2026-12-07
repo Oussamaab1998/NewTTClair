@@ -3,10 +3,12 @@
 - reviewed: false (à faire relire par un professeur de mathématiques)
 - Programme 2005, p. 21 (activités sur les fonctions) : fonctions x ↦ ax² + bx + c, x ↦ (ax + b)/(cx + d) et x ↦ √(x + b) (dans le programme, les types de fonctions sont des images ; ils ont été lus dans le manuel) ; ensemble de définition, sens de variation ; sommet et axe d'une parabole à partir de la forme réduite ; centre et asymptotes d'une hyperbole à partir de la forme réduite ; représentation graphique ; courbe déduite d'une autre par symétrie, translation ou homothétie ; position relative de deux courbes ; optimisation.
 - Manuel CNP (tome 2, chapitre 4, p. 48–71) : la courbe de x ↦ a(x − α)² + β est une parabole de sommet S(α, β) et d'axe la droite x = α ; celle de x ↦ (ax + b)/(cx + d) (c ≠ 0) est une hyperbole de centre (−d/c, a/c) et d'asymptotes les droites x = −d/c et y = a/c ; celle de x ↦ a/(x + α) a pour centre (−α, 0) ; celle de x ↦ √(x + b) est l'image de celle de x ↦ √x par la translation de vecteur −b i. Ces résultats sont admis dans le manuel (« on admet que la courbe est une parabole / une hyperbole ») ; le manuel justifie la nature de la courbe par un changement de repère (repère (Ω, i, j), équation Y = k/X) ou par une translation, comme les corrigés.
-- Répartition : l'exercice 1 traite la parabole et la courbe de x ↦ √(x + 4) ; l'exercice 2 traite l'hyperbole (forme réduite, centre, asymptotes, position par rapport à une droite) dans un problème.
+- Répartition : l'exercice 1 traite la parabole et la courbe de x ↦ √(x + 4) ; l'exercice 2 traite l'hyperbole (forme réduite, centre, asymptotes, position par rapport à une droite) dans un problème ; l'exercice 3 traite une fonction homographique et sa position par rapport à une droite, d'abord graphiquement puis par le calcul (9 des 14 devoirs lus).
 - Outils autorisés : ce chapitre, le chapitre 3 (sens de variation par le signe de f(a) − f(b), parité), le tome 1 (forme canonique, discriminant, signe d'un trinôme, translations et homothéties) et la 1ère année. Pas de limites ni de dérivées : le manuel parle de façon informelle de « f(x) tend vers … », les corrigés ne l'utilisent pas.
 - Notation : vec(OS) est un vecteur ; i, j sont les vecteurs du repère ; une translation est donnée par son vecteur, une homothétie par son centre et son rapport.
 - Toutes les valeurs sont vérifiées par `check_t2_ch04.py` (calcul exact en fractions).
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé) ; exercice 2 = hard (gardé : le problème de la lentille, hyperbole et optimisation, que le fichier des sources accepte) ; exercice 3 = basic (nouveau : f(x) = α + β/(x − γ), centre, asymptotes, tableau, intersection avec la droite y = x − 1).
+- Sources suivies : `docs/content/sources/2s-sc.md`, chapitre 13 ; devoirs DC6-14, DS2-14, DS2-16, SG 544, DS3-08, DS3-13a, DS3-15a (identifiants de ce fichier).
 
 ---
 
@@ -172,3 +174,71 @@ La distance objet-écran est au moins 40 cm. Elle vaut 40 cm lorsque l'objet est
 Le discriminant vaut 45² − 4 × 450 = 2025 − 1800 = 225 = 15². Racines : x = (45 − 15)/2 = 15 et x = (45 + 15)/2 = 30, toutes deux supérieures à 10.
 On peut placer la lentille à 15 cm de l'objet (l'image est alors à 30 cm de la lentille) ou à 30 cm de l'objet (l'image est alors à 15 cm). Contrôle : 15 + 30 = 45.
 Si l'objet et l'écran sont à 35 cm l'un de l'autre : 35 < 40, la plus petite distance possible (question 4. b)). On ne peut pas obtenir d'image nette.
+
+---
+
+## Exercice 3 — Une fonction homographique et une droite
+
+Le plan est muni d'un repère orthonormé (O, i, j). Soit f la fonction définie par
+
+    f(x) = (2x + 1) / (x − 1)
+
+et 𝒞 sa courbe représentative.
+
+1. a) Déterminer l'ensemble de définition D de f.
+   b) Montrer que pour tout x de D : f(x) = 2 + 3/(x − 1).
+   c) En déduire que 𝒞 est une hyperbole dont on précisera le centre Ω et les asymptotes.
+2. a) Montrer que pour tous réels a et b de D : f(a) − f(b) = 3(b − a) / ((a − 1)(b − 1)).
+   b) En déduire le sens de variation de f sur ]−∞, 1[ et sur ]1, +∞[. Dresser le tableau de variation de f.
+3. Recopier et compléter le tableau de valeurs suivant, puis tracer 𝒞 et ses asymptotes.
+
+       x     | −2 | −1 | 0 | 2 | 3 | 4
+       f(x)  |    |    |   |   |   |
+
+4. Soit D' la droite d'équation y = x − 1.
+   a) Tracer D' dans le même repère. Lire graphiquement les coordonnées des points d'intersection de 𝒞 et D'.
+   b) Retrouver ces points par le calcul.
+   c) Montrer que pour tout x de D : f(x) − (x − 1) = x(4 − x)/(x − 1). En déduire la position relative de 𝒞 et D'.
+
+### Corrigé
+
+**1. a)** f(x) existe ⟺ x − 1 ≠ 0 ⟺ x ≠ 1. D = ℝ \ {1} = ]−∞, 1[ ∪ ]1, +∞[.
+
+**b)** Pour x ≠ 1 : 2 + 3/(x − 1) = (2(x − 1) + 3)/(x − 1) = (2x + 1)/(x − 1) = f(x).
+
+**c)** On pose X = x − 1 et Y = y − 2 (repère (Ω, i, j) avec Ω(1, 2)). Le point M(x, y) appartient à 𝒞 si et seulement si Y = 3/X. Dans le repère (Ω, i, j), 𝒞 a pour équation Y = 3/X : c'est une hyperbole de centre Ω(1, 2), d'asymptotes les droites d'équations x = 1 et y = 2.
+(𝒞 est l'image de la courbe de x ↦ 3/x par la translation de vecteur i + 2j.)
+
+**2. a)** f(a) − f(b) = 3/(a − 1) − 3/(b − 1) = 3((b − 1) − (a − 1)) / ((a − 1)(b − 1)) = 3(b − a)/((a − 1)(b − 1)).
+
+**b)** Si a < b sont dans le même intervalle ]−∞, 1[ ou ]1, +∞[, alors a − 1 et b − 1 ont le même signe, donc (a − 1)(b − 1) > 0 ; et b − a > 0. Donc f(a) − f(b) > 0, soit f(a) > f(b) : f est strictement décroissante sur ]−∞, 1[ et sur ]1, +∞[.
+
+    x     | −∞                1                 +∞
+    f(x)  |        ↘          ||         ↘
+
+(La double barre indique que f n'est pas définie en 1.)
+
+**3.**
+
+    x     | −2  |  −1  |  0  |  2  |  3   |  4
+    f(x)  |  1  | 1/2  | −1  |  5  | 7/2  |  3
+
+Par exemple f(−2) = (−4 + 1)/(−3) = 1 et f(3) = 7/2. Les points sont symétriques deux à deux par rapport à Ω : (0, −1) et (2, 5), (−1, 1/2) et (3, 7/2), (−2, 1) et (4, 3).
+
+**4. a)** Sur le graphique, 𝒞 et D' se coupent en deux points, qui semblent être A(0, −1) et B(4, 3).
+
+**b)** Pour x ≠ 1 : f(x) = x − 1 ⟺ 2x + 1 = (x − 1)² ⟺ 2x + 1 = x² − 2x + 1 ⟺ x² − 4x = 0 ⟺ x(x − 4) = 0 ⟺ x = 0 ou x = 4.
+Les points d'intersection sont A(0, −1) et B(4, 3) (car 0 − 1 = −1 et 4 − 1 = 3).
+
+**c)** f(x) − (x − 1) = (2x + 1 − (x − 1)²)/(x − 1) = (−x² + 4x)/(x − 1) = x(4 − x)/(x − 1).
+Tableau de signes :
+
+    x            | −∞      0       1       4      +∞
+    x            |    −    0   +       +       +
+    4 − x        |    +        +       +   0   −
+    x − 1        |    −        −   ||  +       +
+    f(x) − (x−1) |    +    0   −   ||  +   0   −
+
+- 𝒞 est au-dessus de D' sur ]−∞, 0[ et sur ]1, 4[ ;
+- 𝒞 est au-dessous de D' sur ]0, 1[ et sur ]4, +∞[ ;
+- 𝒞 et D' se coupent en A(0, −1) et B(4, 3).

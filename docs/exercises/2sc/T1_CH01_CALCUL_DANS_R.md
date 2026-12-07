@@ -1,11 +1,12 @@
 # 2ème Sciences — Tome 1, Chapitre 1 : Calcul dans ℝ
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Sources (A5, D128, 2026-12-07) : `docs/content/sources/2s-sc.md`, chapitre 1 (types, niveaux et « Proposed 3 »). Niveaux : Ex1 devoir (gardé : radicaux, valeur absolue, encadrements) ; Ex2 base (nouveau, remplace « Un terrain triangulaire », histoire absente des devoirs) ; Ex3 difficile (nouveau : radicaux emboîtés et inverses, équations avec √ et |·|, nombre d'or).
 - Programme sept. 2005 (2ème Sciences et Technologie de l'informatique), p. 19, activités numériques : calcul dans ℝ. Aptitudes : calculer et simplifier une expression numérique, donner une valeur approchée, un arrondi, une estimation d'une expression numérique ; résoudre des problèmes en rapport avec l'environnement (proportionnalité).
-- Manuel CNP (tome 1, p. 7–16) : ensembles de nombres, proportionnalité et pourcentages, identités remarquables, comparaison de a, a², √a et 1/a, encadrements et inégalités, radicaux (pas de radical au dénominateur, simplification de √(p − q√r)), formule de Héron (activité 34), valeur absolue et distance sur une droite graduée, valeurs approchées et arrondis, écriture scientifique et ordre de grandeur. Définitions du manuel utilisées : a est une valeur approchée de b à 10ⁿ près si |b − a| ≤ 10ⁿ, par défaut si a < b, par excès si a > b ; si a × 10ⁿ est l'écriture scientifique d'un nombre, son ordre de grandeur est b × 10ⁿ, où b est l'arrondi de a à l'unité. La formule de Héron est une image dans la copie du manuel : elle est rappelée dans l'énoncé.
+- Manuel CNP (tome 1, p. 7–16) : ensembles de nombres, proportionnalité et pourcentages, identités remarquables, comparaison de a, a², √a et 1/a, encadrements et inégalités, radicaux (pas de radical au dénominateur, simplification de √(p − q√r)), formule de Héron (activité 34), valeur absolue et distance sur une droite graduée, valeurs approchées et arrondis, écriture scientifique et ordre de grandeur. Définitions du manuel utilisées : a est une valeur approchée de b à 10ⁿ près si |b − a| ≤ 10ⁿ, par défaut si a < b, par excès si a > b ; si a × 10ⁿ est l'écriture scientifique d'un nombre, son ordre de grandeur est b × 10ⁿ, où b est l'arrondi de a à l'unité.
 - Outils autorisés : ce chapitre et les acquis de 1ère année (identités remarquables, racine carrée, valeur absolue, équations du premier degré, théorème de Pythagore, aires). Pas de second degré (chapitre 2).
 - Notation : sur une droite graduée, M(x) est le point d'abscisse x ; AB est une longueur.
-- Toutes les valeurs sont vérifiées par `check_t1_ch01.py` (calcul exact en fractions et en nombres de la forme p + q√5 ou p + q√6).
+- Toutes les valeurs sont vérifiées par `check_t1_ch01.py` (calcul exact en fractions et en nombres de la forme p + q√3 ou p + q√5).
 
 ---
 
@@ -79,68 +80,122 @@ De plus 0.055 < t² < 0.06 : t² est plus proche de 0.06 que de 0.05. L'arrondi 
 
 ---
 
-## Exercice 2 — Un terrain triangulaire
+## Exercice 2 — Radicaux et valeur absolue (niveau de base)
 
-Un agriculteur possède un terrain plat en forme de triangle ABC, avec AB = 50 m, BC = 60 m et AC = 70 m. On note H le pied de la hauteur issue de A ; on admet que H appartient au segment [BC]. On pose BH = x (en mètres).
-
-1. a) En utilisant le théorème de Pythagore dans les triangles ABH et ACH, montrer que 2500 − x² = 4900 − (60 − x)².
-   b) En déduire x, puis montrer que AH = 20√6.
-   c) Calculer l'aire 𝒜 du terrain, en m², sous la forme k√6 avec k entier.
-2. On rappelle la formule de Héron : l'aire d'un triangle dont les côtés mesurent a, b et c est
-
-       𝒜 = √(p(p − a)(p − b)(p − c)),   où p = (a + b + c) / 2 est le demi-périmètre.
-
-   Retrouver l'aire du terrain avec cette formule.
-3. Sans calculatrice, comparer AH et 49, puis AH et 48.9. En déduire une valeur approchée de AH à 0.1 près par défaut.
-4. a) On donne 2.449 < √6 < 2.450. En déduire un encadrement de 𝒜. Cet encadrement permet-il de donner l'arrondi de 𝒜 à l'unité ?
-   b) On donne maintenant 2.4494 < √6 < 2.4495. Donner l'arrondi de 𝒜 à l'unité.
-5. Dans la suite, on prend 𝒜 ≈ 1470 m². Le terrain est estimé à 45 dinars le mètre carré.
-   a) Calculer la valeur du terrain.
-   b) Le prix du mètre carré augmente de 20 %, puis baisse de 20 %. Calculer le nouveau prix du mètre carré et le pourcentage global de variation.
-   c) Après la hausse de 20 %, de quel pourcentage le prix doit-il baisser pour revenir à 45 dinars ? Donner l'arrondi de ce pourcentage à 0.01 près.
-6. L'agriculteur sème du blé sur tout le terrain, à raison de 350 grains par mètre carré. Un grain de blé pèse environ 4 × 10⁻² g. On rappelle que si a × 10ⁿ est l'écriture scientifique d'un nombre (1 ≤ a < 10, n entier), son ordre de grandeur est b × 10ⁿ, où b est l'arrondi de a à l'unité.
-   a) Calculer le nombre de grains semés. Donner son écriture scientifique et son ordre de grandeur.
-   b) Calculer la masse de ces grains, en grammes. Donner son écriture scientifique et son ordre de grandeur, puis exprimer cette masse en kilogrammes.
+1. a) Simplifier le réel A = √12 + √75 − 2√27.
+   b) Écrire le réel B = 2 / (√3 − 1) sans radical au dénominateur.
+   c) Calculer B − A.
+2. a) Développer (√3 + 1)².
+   b) En déduire que √(4 + 2√3) = B.
+3. Résoudre dans ℝ :
+   a) |2x − 3| = 5 ;
+   b) |x + 1| ≤ 2 ;
+   c) |x − 1| > 3 ;
+   d) |x − 2| = |x + 4|.
 
 ### Corrigé
 
-**1. a)** Le triangle ABH est rectangle en H : AB² = AH² + BH², donc AH² = 2500 − x².
-Comme H ∈ [BC], HC = BC − BH = 60 − x. Le triangle ACH est rectangle en H : AH² = AC² − HC² = 4900 − (60 − x)².
-En égalant les deux expressions de AH² : 2500 − x² = 4900 − (60 − x)².
+**1. a)** √12 = √(4 × 3) = 2√3, √75 = √(25 × 3) = 5√3 et √27 = √(9 × 3) = 3√3.
+A = 2√3 + 5√3 − 6√3 = √3.
 
-**b)** 4900 − (60 − x)² = 4900 − 3600 + 120x − x² = 1300 + 120x − x².
-L'équation devient 2500 − x² = 1300 + 120x − x², soit 120x = 1200, donc x = 10.
-AH² = 2500 − 10² = 2400 = 400 × 6. Comme AH > 0 : AH = √400 × √6 = 20√6 m.
-(Contrôle : HC = 50 et AH² + HC² = 2400 + 2500 = 4900 = AC².)
+**b)** On multiplie par le conjugué √3 + 1 :
 
-**c)** 𝒜 = BC × AH / 2 = 60 × 20√6 / 2 = 600√6 m².
+    B = 2(√3 + 1) / ((√3 − 1)(√3 + 1)) = 2(√3 + 1) / (3 − 1) = √3 + 1
 
-**2.** p = (50 + 60 + 70) / 2 = 90, puis p − 60 = 30, p − 70 = 20 et p − 50 = 40.
+**c)** B − A = (√3 + 1) − √3 = 1.
 
-    p(p − a)(p − b)(p − c) = 90 × 30 × 20 × 40 = 2160000 = 600² × 6
+**2. a)** (√3 + 1)² = 3 + 2√3 + 1 = 4 + 2√3.
 
-Donc 𝒜 = √(600² × 6) = 600√6 m² : on retrouve le résultat du 1. c).
+**b)** D'après a), 4 + 2√3 = (√3 + 1)² et √3 + 1 > 0, donc √(4 + 2√3) = √3 + 1 = B.
 
-**3.** AH² = 2400 et 49² = 2401. Les deux nombres AH et 49 sont positifs et AH² < 49², donc AH < 49.
-48.9² = 2391.21 < 2400 = AH², donc 48.9 < AH.
-Ainsi 48.9 < AH < 49, donc 0 < AH − 48.9 < 0.1 : 48.9 est une valeur approchée de AH à 0.1 près par défaut.
+**3. a)** |2x − 3| = 5 ⟺ 2x − 3 = 5 ou 2x − 3 = −5 ⟺ x = 4 ou x = −1. S = {−1, 4}.
 
-**4. a)** En multipliant par 600 > 0 : 600 × 2.449 < 𝒜 < 600 × 2.450, soit 1469.4 < 𝒜 < 1470.
-L'arrondi à l'unité est 1469 si 𝒜 < 1469.5, et 1470 si 𝒜 ≥ 1469.5. L'encadrement contient 1469.5 : il ne permet pas de conclure. (Il montre seulement que 1469 est une valeur approchée de 𝒜 à l'unité par défaut.)
+**b)** |x + 1| ≤ 2 ⟺ −2 ≤ x + 1 ≤ 2 ⟺ −3 ≤ x ≤ 1. S = [−3, 1].
 
-**b)** 600 × 2.4494 < 𝒜 < 600 × 2.4495, soit 1469.64 < 𝒜 < 1469.7.
-Donc 1469.5 < 𝒜 < 1470 : l'arrondi de 𝒜 à l'unité est 1470 m². (Pour information, 𝒜 ≈ 1469.69 m².)
+**c)** |x − 1| > 3 ⟺ x − 1 > 3 ou x − 1 < −3 ⟺ x > 4 ou x < −2. S = ]−∞, −2[ ∪ ]4, +∞[.
 
-**5. a)** 1470 × 45 = 66150 dinars.
+**d)** |x − 2| = |x + 4| ⟺ x − 2 = x + 4 ou x − 2 = −(x + 4).
+La première égalité donne −2 = 4 : impossible. La seconde donne 2x = −2, soit x = −1. S = {−1}.
+(Sur une droite graduée : le point d'abscisse x est à égale distance des points d'abscisses 2 et −4, c'est le milieu, d'abscisse −1.)
 
-**b)** Une hausse de 20 % revient à multiplier par 1.2, une baisse de 20 % à multiplier par 0.8.
-Après la hausse : 45 × 1.2 = 54 dinars ; après la baisse : 54 × 0.8 = 43.2 dinars.
-Le coefficient global est 1.2 × 0.8 = 0.96 = 1 − 0.04 : c'est une baisse globale de 4 %. Le prix ne revient pas à 45 dinars.
+---
 
-**c)** On cherche le coefficient k tel que 54 × k = 45 : k = 45 / 54 = 5/6.
-La baisse est 1 − 5/6 = 1/6 ≈ 0.16667, c'est-à-dire environ 16.67 %.
+## Exercice 3 — Radicaux emboîtés, équations, nombre d'or (niveau difficile)
 
-**6. a)** 350 × 1470 = 514500 grains, soit 5.145 × 10⁵. L'arrondi de 5.145 à l'unité est 5 : l'ordre de grandeur est 5 × 10⁵ grains.
+On pose a = √(7 − 4√3) et b = √(7 + 4√3).
 
-**b)** 514500 × 4 × 10⁻² = 20580 g, soit 2.058 × 10⁴ g. L'arrondi de 2.058 à l'unité est 2 : l'ordre de grandeur est 2 × 10⁴ g.
-20580 g = 20.58 kg, soit environ 21 kg de blé.
+1. a) Développer (2 − √3)² et (2 + √3)². En déduire une écriture simplifiée de a et de b.
+   b) Montrer que a est l'inverse de b.
+   c) Calculer a + b, a² + b², puis a/b + b/a.
+2. Résoudre dans ℝ :
+   a) √(x² − 4x + 4) = 3 ;
+   b) |x − 1| + |x − 3| = 4 ;
+   c) (2x − 1) / (x + 3) ≤ 1.
+3. On pose φ = (1 + √5) / 2 (le nombre d'or).
+   a) Montrer que φ² = φ + 1.
+   b) En déduire que 1/φ = φ − 1, puis écrire 1/φ sans radical au dénominateur.
+   c) Écrire φ³ et φ⁴ sous la forme pφ + q, avec p et q entiers. En déduire φ⁴ sous la forme (m + n√5) / 2.
+   d) Montrer que 1/φ² = 2 − φ, puis que 1/φ + 1/φ² = 1.
+4. a) Montrer que pour tous réels x > 0 et y > 0, x/y + y/x ≥ 2. Dans quel cas a-t-on l'égalité ?
+   b) Calculer φ + 1/φ, puis vérifier le résultat de a) en prenant x = φ et y = 1.
+
+### Corrigé
+
+**1. a)** (2 − √3)² = 4 − 4√3 + 3 = 7 − 4√3 et (2 + √3)² = 7 + 4√3.
+Comme 3 < 4, √3 < 2 et 2 − √3 > 0 ; de même 2 + √3 > 0. Donc a = √((2 − √3)²) = 2 − √3 et b = 2 + √3.
+
+**b)** ab = (2 − √3)(2 + √3) = 4 − 3 = 1, donc a = 1/b : a est l'inverse de b.
+
+**c)** a + b = 4 ; a² + b² = (7 − 4√3) + (7 + 4√3) = 14 ;
+a/b + b/a = (a² + b²) / (ab) = 14 / 1 = 14.
+
+**2. a)** x² − 4x + 4 = (x − 2)², donc √(x² − 4x + 4) = |x − 2|.
+|x − 2| = 3 ⟺ x − 2 = 3 ou x − 2 = −3 ⟺ x = 5 ou x = −1. S = {−1, 5}.
+
+**b)** On enlève les valeurs absolues suivant la position de x par rapport à 1 et 3.
+
+| x | x ≤ 1 | 1 ≤ x ≤ 3 | x ≥ 3 |
+|---|---|---|---|
+| \|x − 1\| | 1 − x | x − 1 | x − 1 |
+| \|x − 3\| | 3 − x | 3 − x | x − 3 |
+| somme | 4 − 2x | 2 | 2x − 4 |
+
+- Si x ≤ 1 : 4 − 2x = 4 ⟺ x = 0, qui convient (0 ≤ 1).
+- Si 1 ≤ x ≤ 3 : la somme vaut 2 ≠ 4 : pas de solution.
+- Si x ≥ 3 : 2x − 4 = 4 ⟺ x = 4, qui convient (4 ≥ 3).
+
+S = {0, 4}.
+
+**c)** Valeur interdite : x = −3. Pour x ≠ −3 :
+
+    (2x − 1)/(x + 3) − 1 = (2x − 1 − x − 3)/(x + 3) = (x − 4)/(x + 3)
+
+L'inéquation équivaut à (x − 4)/(x + 3) ≤ 0.
+
+| x | −∞ | | −3 | | 4 | | +∞ |
+|---|---|---|---|---|---|---|---|
+| x − 4 | | − | | − | 0 | + | |
+| x + 3 | | − | 0 | + | | + | |
+| quotient | | + | ‖ | − | 0 | + | |
+
+S = ]−3, 4].
+
+**3. a)** φ² = (1 + 2√5 + 5)/4 = (6 + 2√5)/4 = (3 + √5)/2 et φ + 1 = (1 + √5)/2 + 2/2 = (3 + √5)/2. Donc φ² = φ + 1.
+
+**b)** φ² − φ = 1, soit φ(φ − 1) = 1. Comme φ ≠ 0, 1/φ = φ − 1 = (1 + √5)/2 − 1 = (√5 − 1)/2.
+
+**c)** φ³ = φ × φ² = φ(φ + 1) = φ² + φ = (φ + 1) + φ = 2φ + 1.
+φ⁴ = φ × φ³ = 2φ² + φ = 2(φ + 1) + φ = 3φ + 2.
+Donc φ⁴ = 3(1 + √5)/2 + 2 = (3 + 3√5 + 4)/2 = (7 + 3√5)/2.
+
+**d)** 1/φ² = (1/φ)² = (φ − 1)² = φ² − 2φ + 1 = (φ + 1) − 2φ + 1 = 2 − φ.
+1/φ + 1/φ² = (φ − 1) + (2 − φ) = 1.
+
+**4. a)** Pour x > 0 et y > 0 :
+
+    x/y + y/x − 2 = (x² + y² − 2xy)/(xy) = (x − y)²/(xy)
+
+Un carré est positif et xy > 0, donc x/y + y/x − 2 ≥ 0, soit x/y + y/x ≥ 2. L'égalité a lieu si et seulement si (x − y)² = 0, c'est-à-dire x = y.
+
+**b)** φ + 1/φ = φ + (φ − 1) = 2φ − 1 = (1 + √5) − 1 = √5.
+Avec x = φ et y = 1 (φ ≠ 1), a) donne √5 > 2 : c'est vrai, car 5 > 4.

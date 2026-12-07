@@ -201,4 +201,22 @@ check(round(math.sqrt(x0sq), 2) == 4.24, "3 sqrt2 ~ 4.24")
 check(res[F(3)][0] == 15 and res[F(3)][1] == F(27, 4) ** 2 * 3, "x = 3 : p = 15, aire = 27 sqrt3 / 4")
 check(round(math.sqrt(res[F(3)][1]), 2) == 11.69 and round(math.sqrt(areaSAB2), 2) == 15.59, "approximations 11.69 et 15.59")
 
+
+# ================= Exercice 3 : milieux des aretes d'un tetraedre =================
+cnt = 0
+while cnt < 60:
+    A, B, C, D = [V(rnd(), rnd(), rnd()) for _ in range(4)]
+    if det3(sub(B, A), sub(C, A), sub(D, A)) == 0:
+        continue
+    cnt += 1
+    I, J, K, L = mid(A, B), mid(A, C), mid(D, C), mid(D, B)
+    check(sub(J, I) == mul(F(1, 2), sub(C, B)) == sub(K, L), "IJ = BC/2 = LK (vecteurs)")
+    check(parallel(sub(J, I), sub(K, L)) and sub(J, I) == sub(K, L), "IJKL parallelogramme")
+    check(line_par_plane(sub(J, I), (B, C, D)) and not in_plane(I, B, C, D), "(IJ) // (BCD)")
+    check(parallel(sub(K, J), sub(D, A)), "(JK) // (AD)")
+    check(line_par_plane(sub(D, A), (I, J, K)) and not in_plane(A, I, J, K), "(AD) // (IJK)")
+    check(in_plane(L, I, J, K), "L dans (IJK)")
+    check(not in_plane(J, A, B, D) and I != L and in_plane(I, A, B, D) and in_plane(L, A, B, D), "(IJK) cap (ABD) = (IL)")
+    check(parallel(sub(L, I), sub(D, A)), "(IL) // (AD)")
+
 print(f"all {ok} checks passed")

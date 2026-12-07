@@ -1,6 +1,7 @@
 # 2ème Sciences — Tome 1, Chapitre 2 : Problèmes du premier degré et problèmes du second degré
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Sources (A5, D128, 2026-12-07) : `docs/content/sources/2s-sc.md`, chapitre 2 (types, niveaux et « Proposed 3 »). Niveaux : Ex1 devoir (gardé) ; Ex2 difficile (gardé : enclos, aire et forme canonique, 3/16 devoirs) ; Ex3 base (nouveau : équations, inéquation, « sans calculer Δ » et sommes x₁² + x₂², x₁³ + x₂³, système somme-produit).
 - Programme sept. 2005 (2ème Sciences et Technologie de l'informatique), p. 20, activités algébriques : problèmes du premier et du second degré, équations et inéquations du second degré à une inconnue réelle. Aptitudes : reconnaître un zéro d'un trinôme, factoriser un trinôme, résoudre des équations et inéquations se ramenant au premier degré, résoudre des équations se ramenant au second degré, déterminer deux réels connaissant leur somme et leur produit, déterminer le signe d'un trinôme, résoudre des inéquations se ramenant au second degré, résoudre des problèmes d'optimisation, modéliser des situations réelles.
 - Manuel CNP (tome 1, p. 17–36) : problèmes et inéquations du premier degré, forme canonique a[(x + p)² + q], discriminant Δ = b² − 4ac, discriminant réduit Δ' = b'² − ac quand b = 2b' (racines (−b' ± √Δ') / a), somme −b/a et produit c/a des racines, cas a + b + c = 0 (1 est racine, l'autre est c/a), factorisation a(x − x₁)(x − x₂), signe du trinôme (signe de a à l'extérieur des racines, signe de −a entre les racines), équations se ramenant au second degré (bicarrées, avec √x, avec des fractions), inéquations produits et quotients, maximum d'une hauteur par la forme canonique.
 - Outils autorisés : ce chapitre, le chapitre 1 et les acquis de 1ère année (Pythagore, aires). Pas de polynômes de degré 3 (chapitre 3), pas d'étude de fonctions (tome 2).
@@ -162,3 +163,51 @@ x = 30 n'appartient pas à ]0, 30[ (le côté parallèle au mur serait nul). Don
 Comme 5(x − 24)² ≥ 0, d² ≥ 720 pour tout x, avec égalité si et seulement si x = 24, qui appartient à ]0, 30[.
 d est positif et la racine carrée conserve l'ordre sur [0, +∞[, donc d ≥ √720 = √(144 × 5) = 12√5.
 La plus petite diagonale mesure 12√5 ≈ 26.83 m ; elle est obtenue pour x = 24, c'est-à-dire un enclos de 24 m sur 60 − 48 = 12 m.
+
+---
+
+## Exercice 3 — Équations, inéquation, somme et produit des racines (niveau de base)
+
+1. Résoudre dans ℝ :
+   a) x² − 6x + 5 = 0 ;
+   b) 3x² + 2x − 8 = 0 ;
+   c) 4x² − 12x + 9 = 0.
+2. Résoudre dans ℝ l'inéquation −x² + x + 6 ≥ 0.
+3. On considère l'équation (E) : 3x² − 5x − 4 = 0.
+   a) Sans calculer le discriminant, montrer que (E) admet deux racines distinctes x₁ et x₂ de signes contraires.
+   b) Sans calculer x₁ et x₂, donner x₁ + x₂ et x₁x₂, puis calculer :
+
+       1/x₁ + 1/x₂,     x₁² + x₂²,     x₁³ + x₂³
+
+   (On pourra développer (x₁ + x₂)² et (x₁ + x₂)³.)
+
+4. Déterminer deux réels dont la somme est 5 et le produit est −14.
+
+### Corrigé
+
+**1. a)** a + b + c = 1 − 6 + 5 = 0, donc 1 est une racine ; l'autre est c/a = 5. S = {1, 5}.
+
+**b)** Δ = 2² − 4 × 3 × (−8) = 4 + 96 = 100 = 10².
+x₁ = (−2 − 10)/6 = −2 et x₂ = (−2 + 10)/6 = 4/3. S = {−2, 4/3}.
+
+**c)** 4x² − 12x + 9 = (2x − 3)² (Δ = 144 − 144 = 0) : une racine double x = 3/2. S = {3/2}.
+
+**2.** Les racines de −x² + x + 6 : Δ = 1 + 24 = 25, x₁ = (−1 − 5)/(−2) = 3 et x₂ = (−1 + 5)/(−2) = −2.
+Le trinôme a le signe de a = −1 < 0 à l'extérieur des racines, et le signe contraire entre elles :
+
+| x | −∞ | | −2 | | 3 | | +∞ |
+|---|---|---|---|---|---|---|---|
+| −x² + x + 6 | | − | 0 | + | 0 | − | |
+
+S = [−2, 3].
+
+**3. a)** a = 3 et c = −4 sont de signes contraires, donc ac < 0 et Δ = b² − 4ac > 0 : (E) a deux racines distinctes. Leur produit c/a = −4/3 est négatif : elles sont de signes contraires.
+
+**b)** S = x₁ + x₂ = −b/a = 5/3 et P = x₁x₂ = c/a = −4/3.
+
+- 1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁x₂) = (5/3) / (−4/3) = −5/4.
+- x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 25/9 + 8/3 = 25/9 + 24/9 = 49/9.
+- x₁³ + x₂³ = (x₁ + x₂)³ − 3x₁x₂(x₁ + x₂) = 125/27 − 3 × (−4/3) × (5/3) = 125/27 + 20/3 = 125/27 + 180/27 = 305/27.
+
+**4.** Deux réels de somme 5 et de produit −14 sont les racines de x² − 5x − 14 = 0.
+Δ = 25 + 56 = 81 = 9², donc x = (5 − 9)/2 = −2 ou x = (5 + 9)/2 = 7. Les deux réels sont −2 et 7 (contrôle : −2 + 7 = 5, −2 × 7 = −14).

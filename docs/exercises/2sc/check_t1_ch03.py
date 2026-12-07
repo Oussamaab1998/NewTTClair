@@ -120,47 +120,38 @@ for x in fD:
 check(sorted(set(x for x in fD if ev(P, x) == 0)) == [-2, F(1, 2)], "5d antecedents de 0 : -2 et 1/2")
 check(ev(P, 3) == 0 and 3 * 3 - 9 == 0, "5d 3 is a root of P but not in D")
 
-# ---------- Ex2 : bac a base carree, volume 32
-S = lambda x: x * x + F(128) / x
-hgt = lambda x: F(32) / (x * x)
-pos = [abs(x) for x in rats if x != 0]
-for x in pos:
-    check(x * x * hgt(x) == 32, "1a volume x^2 h = 32")
-    check(x * x + 4 * x * hgt(x) == S(x), "1b S(x) = x^2 + 4xh = x^2 + 128/x")
-check((S(2), S(4), S(8)) == (68, 48, 80), "1c S(2), S(4), S(8)")
-check((hgt(2), hgt(4), hgt(8)) == (8, 2, F(1, 2)), "1c hauteurs 8, 2, 0.5")
-P2 = trim([128, -48, 0, 1])
-check(ev(P2, 4) == 0, "2a P(4) = 0")
-m2 = 1
-n2 = 0 + 4 * m2
-p2 = -48 + 4 * n2
-check((m2, n2, p2) == (1, 4, -32) and -4 * p2 == 128, "2b identification m = 1, n = 4, p = -32 (consistent)")
-check(pmul([-4, 1], [p2, n2, m2]) == P2, "2b P(x) = (x - 4)(x^2 + 4x - 32)")
-check(2 ** 2 + 32 == 36 and -2 - 6 == -8 and -2 + 6 == 4, "2c discriminant reduit 36, racines -8 et 4")
-check(ev([-32, 4, 1], 4) == 0 and ev([-32, 4, 1], -8) == 0, "2c racines du trinome")
-check(pmul(pmul([-4, 1], [-4, 1]), [8, 1]) == P2, "2c P(x) = (x - 4)^2 (x + 8)")
-xs = [F(k, 256) for k in range(1, 4096)]  # ]0, 16[
-for x in pos:
-    check(S(x) - 48 == ev(P2, x) / x, "3a S(x) - 48 = P(x)/x")
-for x in xs + pos:
-    check(S(x) >= 48 and (S(x) == 48) == (x == 4), "3b S(x) >= 48, equality only at 4")
-check(hgt(4) == 2 and 4 == 2 * hgt(4), "3b bac 4 x 4 x 2")
-T = trim([128, -68, 0, 1])
-for x in xs + pos:
-    check((S(x) <= 68) == (ev(T, x) <= 0), "4a S(x) <= 68 <=> T(x) <= 0 for x > 0")
-check(ev(T, 2) == 0, "4b T(2) = 0")
-b = 0 + 2
-c = -68 + 2 * b
-check((b, c) == (2, -64) and -2 * c == 128, "4b identification b = 2, c = -64 (consistent)")
-check(pmul([-2, 1], [c, b, 1]) == T, "4b T(x) = (x - 2)(x^2 + 2x - 64)")
-r65 = R(0, 1)
-x0, x1 = -1 - r65, r65 - 1
-check(1 + 64 == 65 and x0 * x0 + 2 * x0 - 64 == 0 and x1 * x1 + 2 * x1 - 64 == 0, "4c racines -1 -+ sqrt65")
-check(x0 < 0 and x1 > 2, "4c -1 - sqrt65 < 0 < 2 < sqrt65 - 1")
-for x in xs + pos:
-    check((ev(T, x) <= 0) == (2 <= x <= x1), "4c T(x) <= 0 on ]0, +inf[ <=> x in [2, sqrt65 - 1]")
-    check((S(x) <= 68) == (2 <= x <= x1), "4c S(x) <= 68 <=> x in [2, sqrt65 - 1]")
-check(F("8.06") ** 2 == F("64.9636") and F("8.07") ** 2 == F("65.1249"), "4c carres 8.06 et 8.07")
-check(F("8.06") ** 2 < 65 < F("8.07") ** 2 and F("7.06") < x1 < F("7.07"), "4c 7.06 < sqrt65 - 1 < 7.07")
+# ---------- Ex2 (A5) : base, P(x) = x^3 - 2x^2 - 5x + 6
+P2 = [6, -5, -2, 1]
+grid = [F(k, 4) for k in range(-40, 41)] + [F(random.randint(-90, 90), random.randint(1, 13)) for _ in range(200)]
+check(ev(P2, 1) == 0, "1a P(1) = 0")
+check(pmul([-1, 1], [-6, -1, 1]) == trim(P2), "1b P = (x - 1)(x^2 - x - 6)")
+check(pmul([2, 1], [-3, 1]) == trim([-6, -1, 1]), "2a x^2 - x - 6 = (x + 2)(x - 3)")
+check(pmul(pmul([-1, 1], [2, 1]), [-3, 1]) == trim(P2), "2b P = (x - 1)(x + 2)(x - 3)")
+check({x for x in grid if ev(P2, x) == 0} == {-2, 1, 3}, "2b roots")
+check(all((ev(P2, x) <= 0) == (x <= -2 or 1 <= x <= 3) for x in grid), "3 P <= 0 on ]-inf, -2] U [1, 3]")
+
+# ---------- Ex3 (A5) : difficile, P = x^3 - 3x^2 - 4x + 12, Q = x^3 + x^2 - 4x - 4
+P3, Q3 = [12, -4, -3, 1], [-4, -4, 1, 1]
+check(psub(P3, Q3) == trim([16, 0, -4]), "1a P - Q = -4x^2 + 16")
+check(all(ev(P3, a) == 0 for a in (2, -2)) and all(ev(Q3, a) == 0 for a in (2, -2)), "1b 2 and -2 common roots")
+check({x for x in grid if ev(P3, x) == 0 and ev(Q3, x) == 0} == {2, -2}, "1 common roots exactly 2, -2")
+check(pmul([-4, 0, 1], [-3, 1]) == trim(P3) and pmul([-4, 0, 1], [1, 1]) == trim(Q3), "2 factorisations")
+check({x for x in grid if ev(Q3, x) == 0} == {-2, -1, 2}, "3a D = R minus {-2, -1, 2}")
+D3 = [x for x in grid if x not in (-2, -1, 2)]
+check(all(ev(P3, x) / ev(Q3, x) == (x - 3) / (x + 1) for x in D3), "3b simplification")
+check(all((ev(P3, x) / ev(Q3, x) >= 0) == (x < -1 or x >= 3) for x in D3), "4 f >= 0 <=> x < -1 or x >= 3 (on D)")
+dom_g = lambda x: x not in (-2, -1, 2) and ev(P3, x) / ev(Q3, x) >= 0
+check(all(dom_g(x) == ((x < -1 and x != -2) or x >= 3) for x in grid), "4 D_g")
+check(all(1 - F(4) / (x + 1) == (x - 3) / (x + 1) for x in D3), "5a f = 1 - 4/(x + 1)")
+ints = [n for n in range(-60, 61) if n not in (-2, -1, 2)]
+good = [n for n in ints if (F(ev(P3, n)) / ev(Q3, n)).denominator == 1]
+check(good == [-5, -3, 0, 1, 3], "5b integers n with f(n) integer")
+check([F(n - 3, n + 1) for n in good] == [2, 3, -3, -1, 0], "5b values")
+
+# ---------- A6 row 14 : Ex3 Q2 step by step, P = (x - 2)P1, Q = (x - 2)Q1
+P1, Q1 = [-6, -1, 1], [2, 3, 1]
+check(pmul([-2, 1], P1) == trim(P3) and pmul([-2, 1], Q1) == trim(Q3), "A6 P = (x - 2)P1, Q = (x - 2)Q1")
+check(ev(P1, -2) == 0 and ev(Q1, -2) == 0, "A6 P1(-2) = 0, Q1(-2) = 0")
+check(pmul([2, 1], [-3, 1]) == trim(P1) and pmul([2, 1], [1, 1]) == trim(Q1), "A6 P1 = (x + 2)(x - 3), Q1 = (x + 2)(x + 1)")
 
 print(f"all {ok} checks passed")

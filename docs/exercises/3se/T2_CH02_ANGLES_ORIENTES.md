@@ -5,6 +5,9 @@
 - Manuel CNP : mesure principale dans ]−π, π], relation de Chasles, (−u, v) ≡ π + (u, v), somme des angles orientés d'un triangle ≡ π, triangle isocèle, colinéarité ((u, v) ≡ 0 [π]) et orthogonalité ((u, v) ≡ π/2 [π]), théorème de l'angle inscrit 2(vec(MA), vec(MB)) ≡ (vec(OA), vec(OB)) [2π], ensemble des M tels que (vec(MA), vec(MB)) ≡ θ [2π] (arc de cercle privé de A et B), base orthonormée directe, déterminant. La formule du déterminant est illisible dans le texte extrait du manuel : elle est rappelée dans l'énoncé (dét(u, v) = u'·v, avec ‖u'‖ = ‖u‖ et (u, u') ≡ π/2 [2π]) ; à confirmer sur le manuel papier. L'expression xy' − x'y n'arrive qu'au chapitre 3.
 - Notation : vec(AB) est le vecteur AB ; (vec(AB), vec(AC)) est l'angle orienté de ce couple de vecteurs ; u, v, w, n désignent des vecteurs.
 - Outils autorisés : chapitres 1 et 2 du tome 2 et acquis antérieurs (angles d'un triangle, cosinus de π/6, π/4, π/3). Pas de cosinus ni de sinus d'un réel, pas de formules trigonométriques (chapitre 3).
+- Créneaux (A5, D128) : `3s-se.angles-orientes` et `3s-m.angles-orientes` pour les trois exercices ; l'Exercice 3 (tronc commun) compte aussi pour `3s-st.angles-orientes` (SHARING.md T10 : CORE + EXTRA M/SE). Les Exercices 1 et 2 (angle inscrit, déterminant, ensembles de points) sont le supplément M/SE.
+- Niveaux (A5) : Exercice 1 « devoir » (gardé), Exercice 2 « hard » (gardé), Exercice 3 « basic » (nouveau). Deux autres exercices du tronc commun, un « devoir » et un « hard », sont dans `docs/exercises/3s/3s-geometrie-plan/ANGLES_ORIENTES.md`.
+- Sources suivies (`docs/content/sources/`) : 3s-se ang (mesures principales sur une figure), 3s-m ang (« a figure, five measures »), 3s-st AO (mesure principale d'une grande fraction, puis relation de Chasles sur une figure).
 - Toutes les valeurs sont vérifiées par `check_t2_ch02.py` (calcul en coordonnées, mesures comparées modulo 2π à 10⁻⁹ près).
 
 ---
@@ -190,3 +193,66 @@ Avec le b) : 2 × 3π/4 = 3π/2 ≡ −π/2 [2π]. Les deux résultats concorden
 
 F n'appartient pas à Λ, et la mesure principale de (vec(FA), vec(FC)) est −π/4.
 Vérification directe par Chasles : (vec(FB), vec(FC)) ≡ −π/3 (BCF équilatéral avec (vec(BC), vec(BF)) ≡ −π/3). Le triangle ABF est isocèle en B avec (vec(BA), vec(BF)) ≡ (vec(BA), vec(BC)) + (vec(BC), vec(BF)) ≡ −π/2 − π/3 = −5π/6, donc (vec(BF), vec(BA)) ≡ 5π/6. La somme des angles donne 2(vec(FA), vec(FB)) ≡ π − 5π/6 = π/6 [2π] et, l'angle géométrique AFB valant (π − 5π/6)/2 = π/12, (vec(FA), vec(FB)) ≡ π/12. Donc (vec(FA), vec(FC)) ≡ π/12 − π/3 = −π/4 [2π].
+
+---
+
+## Exercice 3 — Mesures principales et relation de Chasles
+
+Le plan est orienté dans le sens direct.
+
+1. Déterminer la mesure principale de chacun des angles orientés dont une mesure est :
+
+       37π/4      −53π/6      2026π/3
+
+2. u, v et w sont trois vecteurs non nuls tels que
+
+       (u, v) ≡ 37π/4 [2π]     et     (u, w) ≡ −53π/6 [2π]
+
+   Déterminer la mesure principale de chacun des angles (v, w), (−u, v), (v, −w) et (3w, −2u).
+3. ABC est un triangle équilatéral tel que (vec(AB), vec(AC)) ≡ π/3 [2π]. D est le point tel que ACD est un triangle rectangle et isocèle en C, avec (vec(CA), vec(CD)) ≡ −π/2 [2π].
+   a) Faire une figure.
+   b) Donner, sans justifier, la mesure principale de (vec(BC), vec(BA)), puis en déduire celle de (vec(BA), vec(BC)) et celle de (vec(AB), vec(BC)).
+   c) Montrer que (vec(AC), vec(AD)) ≡ π/4 [2π]. En déduire la mesure principale de (vec(AB), vec(AD)).
+   d) Déterminer la mesure principale de (vec(CB), vec(CD)).
+   e) Le triangle BCD est isocèle en C. En déduire que (vec(BC), vec(BD)) ≡ π/12 [2π], puis la mesure principale de (vec(AB), vec(BD)).
+
+### Corrigé
+
+**1.** On retranche un multiple de 2π pour arriver dans ]−π, π] :
+
+- 37π/4 = −3π/4 + 10π (car 37 = −3 + 40), mesure principale −3π/4 ;
+- −53π/6 = −5π/6 − 8π (car −53 = −5 − 48), mesure principale −5π/6 ;
+- 2026π/3 = −2π/3 + 676π (car 2026 = −2 + 2028 et 2028 = 3 × 676, 676 pair), mesure principale −2π/3.
+
+**2.** D'après le 1., (u, v) ≡ −3π/4 [2π] et (u, w) ≡ −5π/6 [2π].
+
+- Chasles : (v, w) ≡ (v, u) + (u, w) ≡ 3π/4 − 5π/6 ≡ −π/12 [2π]. Mesure principale : −π/12.
+- (−u, v) ≡ π + (u, v) ≡ π − 3π/4 ≡ π/4 [2π]. Mesure principale : π/4.
+- (v, −w) ≡ (v, w) + π ≡ −π/12 + π ≡ 11π/12 [2π]. Mesure principale : 11π/12.
+- Multiplier un vecteur par un réel strictement positif ne change pas l'angle : (3w, −2u) ≡ (w, −u) ≡ (w, u) + π ≡ 5π/6 + π ≡ 11π/6 ≡ −π/6 [2π]. Mesure principale : −π/6.
+
+**3. a)** Figure : par exemple A(0, 0), B(1, 0), C(1/2, √3/2) ; D est du côté de (AC) opposé à B, D((1 − √3)/2, (1 + √3)/2).
+
+**b)** ABC est équilatéral et (vec(AB), vec(AC)) ≡ π/3 [2π] : le triangle est direct, donc (vec(BC), vec(BA)) ≡ π/3 [2π].
+Alors (vec(BA), vec(BC)) ≡ −π/3 [2π] et (vec(AB), vec(BC)) ≡ π + (vec(BA), vec(BC)) ≡ π − π/3 ≡ 2π/3 [2π].
+
+**c)** Dans le triangle ACD, la somme des angles orientés vaut π modulo 2π :
+
+    (vec(CA), vec(CD)) + (vec(DC), vec(DA)) + (vec(AD), vec(AC)) ≡ π [2π]
+
+Le triangle est isocèle en C, donc (vec(DC), vec(DA)) ≡ (vec(AD), vec(AC)) [2π]. Donc 2(vec(AD), vec(AC)) ≡ π + π/2 ≡ 3π/2 [2π], et (vec(AD), vec(AC)) ≡ 3π/4 [π]. Les angles géométriques à la base d'un triangle rectangle isocèle mesurent π/4, donc (vec(AD), vec(AC)) ≡ −π/4 [2π] (3π/4 − π = −π/4), c'est-à-dire (vec(AC), vec(AD)) ≡ π/4 [2π].
+Chasles : (vec(AB), vec(AD)) ≡ (vec(AB), vec(AC)) + (vec(AC), vec(AD)) ≡ π/3 + π/4 ≡ 7π/12 [2π]. Mesure principale : 7π/12.
+
+**d)** (vec(CB), vec(CD)) ≡ (vec(CB), vec(CA)) + (vec(CA), vec(CD)). Le triangle ABC est direct et équilatéral, donc (vec(CA), vec(CB)) ≡ π/3 et (vec(CB), vec(CA)) ≡ −π/3 [2π]. Donc
+
+    (vec(CB), vec(CD)) ≡ −π/3 − π/2 ≡ −5π/6 [2π]
+
+Mesure principale : −5π/6.
+
+**e)** CB = CA = CD, donc BCD est isocèle en C. Comme au c) :
+
+    (vec(CD), vec(CB)) + (vec(BC), vec(BD)) + (vec(DB), vec(DC)) ≡ π [2π],   avec (vec(BC), vec(BD)) ≡ (vec(DB), vec(DC))
+
+donc 2(vec(BC), vec(BD)) ≡ π − 5π/6 ≡ π/6 [2π] et (vec(BC), vec(BD)) ≡ π/12 [π]. L'angle géométrique CBD est un angle à la base d'un triangle isocèle, il est aigu : (vec(BC), vec(BD)) ≡ π/12 [2π].
+Chasles : (vec(AB), vec(BD)) ≡ (vec(AB), vec(BC)) + (vec(BC), vec(BD)) ≡ 2π/3 + π/12 ≡ 3π/4 [2π]. Mesure principale : 3π/4.
+

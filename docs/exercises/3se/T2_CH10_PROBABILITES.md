@@ -5,6 +5,9 @@
 - Manuel CNP (p. 186–203) : p(Ā) = 1 − p(A) (Ā est l'événement contraire de A), p(A ∪ B) = p(A) + p(B) − p(A ∩ B), p(A) = card(A) / card(E) en cas d'équiprobabilité. Épreuves successives : la probabilité que A1, A2, …, An se réalisent successivement est p1 × p2 × … × pn, lue sur un arbre de choix ; pour des épreuves dépendantes, p2 est « la probabilité de A2 si A1 se réalise ». Le manuel n'utilise pas de notation de probabilité conditionnelle (pas de p(A/B)) : les corrigés n'en utilisent pas.
 - Toutes les valeurs sont vérifiées par `check_t2_ch10.py` (fractions exactes ; chaque probabilité est aussi recalculée par énumération complète de l'univers avec itertools).
 - Outils autorisés : ceux du chapitre et du chapitre 8 (dénombrement, avec la notation C(n, p) pour Cₙᵖ). Pas de variable aléatoire, pas d'espérance.
+- Niveaux (A5, D128) : Exercice 1 « basic » (application `3s-se-probabilites-ex1`), Exercice 2 « devoir » (application `3s-se-probabilites-ex2` ; arbres et épreuves successives), Exercice 3 « devoir », Exercice 4 « hard ».
+- Chapitres (A4, SHARING T18) : les Exercices 1, 3 et 4 n'utilisent que le tronc commun (équiprobabilité, réunion, intersection, contraire, dénombrement, sans arbre) et servent pour les quatre sections (`3s-m.probabilites`, `3s-se.probabilites`, `3s-st.probabilites`, `3s-si.probabilites`). L'Exercice 2 (arbres, épreuves indépendantes) sert pour Maths, Sc. exp. et Sc. techniques.
+- Sources suivies (`docs/content/sources/`) : 3s-m « pro » (urne, trois comptages, dé truqué), 3s-se « pro » (A même couleur, B au plus une rouge), 3s-st PR (A même couleur, B même numéro, A ∩ B, A ∪ B ; trois façons de tirer), 3s-si PR (dé truqué ; bonbons tirés simultanément puis successivement ; urne avec ∪).
 
 ---
 
@@ -149,3 +152,128 @@ La probabilité de gagner au moins une partie est 1 − 27/125 = 98/125.
 
 **c)** Trois branches conviennent : GPP, PGP et PPG. Chacune a pour probabilité (2/5) × (3/5) × (3/5) = 18/125.
 La probabilité de gagner exactement une partie est 3 × 18/125 = 54/125.
+
+---
+
+## Exercice 3 — Une boîte de bonbons, trois façons de tirer
+
+Une boîte contient 9 bonbons indiscernables au toucher : 4 à la menthe, 3 au citron et 2 à l'orange.
+
+1. On tire simultanément 3 bonbons de la boîte.
+   a) Combien y a-t-il de tirages possibles ?
+   b) Calculer la probabilité de chacun des événements suivants :
+      A : « les trois bonbons ont le même parfum » ;
+      B : « les trois bonbons ont des parfums deux à deux différents » ;
+      C : « on tire au moins un bonbon à la menthe » ;
+      D : « on tire exactement deux bonbons à la menthe ».
+2. On tire maintenant successivement et sans remise 3 bonbons de la boîte.
+   a) Combien y a-t-il de tirages possibles ?
+   b) Calculer la probabilité de l'événement E : « le premier bonbon est à la menthe et les deux autres sont au citron ».
+   c) Calculer la probabilité de l'événement F : « on tire exactement deux bonbons à la menthe ». Comparer avec p(D).
+   d) Calculer la probabilité de l'événement G : « le troisième bonbon tiré est à l'orange ».
+3. On tire successivement et avec remise 3 bonbons de la boîte (on remet chaque bonbon avant de tirer le suivant).
+   a) Combien y a-t-il de tirages possibles ?
+   b) Calculer la probabilité de l'événement H : « les trois bonbons sont à la menthe ».
+   c) Calculer la probabilité de l'événement I : « on tire au moins un bonbon à l'orange ».
+
+### Corrigé
+
+**1. a)** Un tirage est une partie à 3 éléments de l'ensemble des 9 bonbons : C(9, 3) = (9 × 8 × 7) / (3 × 2 × 1) = 84 tirages. Les bonbons étant indiscernables au toucher, les tirages sont équiprobables.
+
+**b)** A : trois à la menthe (C(4, 3) = 4 tirages) ou trois au citron (C(3, 3) = 1 tirage) ; trois à l'orange est impossible (il n'y en a que 2).
+p(A) = (4 + 1) / 84 = 5/84.
+
+B : un bonbon de chaque parfum : 4 × 3 × 2 = 24 tirages, donc p(B) = 24/84 = 2/7.
+
+C : le contraire de C est « aucun bonbon à la menthe » : on tire les 3 bonbons parmi les 5 autres, C(5, 3) = 10 tirages.
+p(C) = 1 − 10/84 = 74/84 = 37/42.
+
+D : deux bonbons parmi les 4 à la menthe et un parmi les 5 autres : C(4, 2) × 5 = 6 × 5 = 30 tirages, donc p(D) = 30/84 = 5/14.
+
+**2. a)** Un tirage est un arrangement de 3 bonbons parmi 9 : A(9, 3) = 9 × 8 × 7 = 504 tirages, équiprobables.
+
+**b)** 4 choix pour le premier (menthe), 3 pour le deuxième (citron), 2 pour le troisième (citron) : 24 tirages.
+p(E) = 24/504 = 1/21.
+
+**c)** Le bonbon qui n'est pas à la menthe peut être tiré en 1ère, 2ème ou 3ème position : 3 places. Pour chaque place : 5 choix pour ce bonbon et 4 × 3 = 12 façons de tirer les deux bonbons à la menthe dans les deux autres positions.
+Nombre de tirages : 3 × 5 × 12 = 180, donc p(F) = 180/504 = 5/14 = p(D).
+(L'ordre ne change pas la composition du tirage : tirer sans remise en tenant compte de l'ordre donne les mêmes probabilités, pour un événement qui ne dépend pas de l'ordre, que le tirage simultané.)
+
+**d)** 2 choix pour le troisième bonbon (orange) ; les deux premiers forment un arrangement de 2 bonbons parmi les 8 restants : 8 × 7 = 56 façons.
+Nombre de tirages : 2 × 56 = 112, donc p(G) = 112/504 = 2/9.
+(C'est aussi la probabilité que le premier bonbon soit à l'orange : 2/9.)
+
+**3. a)** À chaque tirage, 9 choix : 9³ = 729 tirages (des 3-uplets), équiprobables.
+
+**b)** 4 choix à chaque tirage : 4³ = 64 tirages, donc p(H) = 64/729.
+
+**c)** Contraire : « aucun bonbon à l'orange » : 7 choix à chaque tirage, 7³ = 343 tirages.
+p(I) = 1 − 343/729 = 386/729.
+
+---
+
+## Exercice 4 — Même couleur, même numéro ; puis une urne à composer
+
+### Partie A
+
+Une urne contient 7 boules indiscernables au toucher : 3 boules rouges numérotées 1, 1, 2 et 4 boules blanches numérotées 1, 2, 2, 2. On tire simultanément 2 boules de l'urne.
+
+1. Montrer qu'il y a 21 tirages possibles.
+2. On considère les événements :
+   A : « les deux boules ont la même couleur » ;
+   B : « les deux boules portent le même numéro ».
+   a) Calculer p(A) et p(B).
+   b) Décrire l'événement A ∩ B, puis calculer p(A ∩ B) et p(A ∪ B).
+3. Soit C l'événement : « la somme des deux numéros tirés est égale à 3 ».
+   a) Montrer que C est l'événement contraire de B.
+   b) En déduire p(C), puis retrouver ce résultat en comptant les tirages.
+4. Calculer la probabilité de l'événement D : « on tire au plus une boule blanche ».
+
+### Partie B
+
+Soit n un entier naturel non nul. Une urne contient 3 boules rouges et n boules blanches, indiscernables au toucher. On tire simultanément 2 boules de l'urne. On note pₙ la probabilité que les deux boules aient la même couleur.
+
+1. Montrer que pₙ = (n² − n + 6) / ((n + 2)(n + 3)). Vérifier que p₄ = p(A) (Partie A).
+2. Déterminer les valeurs de n pour lesquelles pₙ = 1/2.
+3. Un joueur gagne s'il tire deux boules de la même couleur. Pour quelles valeurs de n a-t-il au moins une chance sur deux de gagner ?
+
+### Corrigé — Partie A
+
+**1.** Un tirage est une partie à 2 éléments de l'ensemble des 7 boules : C(7, 2) = (7 × 6) / 2 = 21 tirages, équiprobables.
+
+**2. a)** A : deux rouges (C(3, 2) = 3 tirages) ou deux blanches (C(4, 2) = 6 tirages) : 9 tirages, p(A) = 9/21 = 3/7.
+B : trois boules portent le numéro 1 (deux rouges, une blanche) et quatre portent le numéro 2 (une rouge, trois blanches). Deux numéros 1 : C(3, 2) = 3 tirages ; deux numéros 2 : C(4, 2) = 6 tirages. Donc 9 tirages et p(B) = 9/21 = 3/7.
+
+**b)** A ∩ B : « les deux boules ont la même couleur et le même numéro ». Ce sont les deux rouges numérotées 1 (1 tirage) ou deux des trois blanches numérotées 2 (C(3, 2) = 3 tirages). La rouge numérotée 2 et la blanche numérotée 1 sont seules de leur sorte.
+p(A ∩ B) = 4/21.
+p(A ∪ B) = p(A) + p(B) − p(A ∩ B) = 9/21 + 9/21 − 4/21 = 14/21 = 2/3.
+
+**3. a)** Les numéros valent 1 ou 2. La somme de deux numéros vaut 2 (1 + 1), 3 (1 + 2) ou 4 (2 + 2). Elle vaut 3 si et seulement si les deux numéros sont différents, c'est-à-dire si B n'est pas réalisé. Donc C = B̄.
+
+**b)** p(C) = 1 − p(B) = 1 − 3/7 = 4/7.
+Par comptage : une boule numérotée 1 (3 choix) et une boule numérotée 2 (4 choix) : 12 tirages, et 12/21 = 4/7.
+
+**4.** Le contraire de D est « on tire deux boules blanches » : C(4, 2) = 6 tirages.
+p(D) = 1 − 6/21 = 15/21 = 5/7.
+
+### Corrigé — Partie B
+
+**1.** L'urne contient n + 3 boules : il y a C(n + 3, 2) = (n + 3)(n + 2) / 2 tirages équiprobables.
+Tirages de même couleur : deux rouges, C(3, 2) = 3 tirages, ou deux blanches, C(n, 2) = n(n − 1) / 2 tirages (0 si n = 1). En tout : 3 + n(n − 1)/2 = (n² − n + 6) / 2.
+Donc pₙ = [(n² − n + 6) / 2] / [(n + 2)(n + 3) / 2] = (n² − n + 6) / ((n + 2)(n + 3)).
+Pour n = 4 : p₄ = (16 − 4 + 6) / (6 × 7) = 18/42 = 3/7 = p(A).
+
+**2.** (n + 2)(n + 3) > 0, donc pₙ = 1/2 ⟺ 2(n² − n + 6) = (n + 2)(n + 3) ⟺ 2n² − 2n + 12 = n² + 5n + 6 ⟺ n² − 7n + 6 = 0.
+Le trinôme a pour racine évidente 1, et le produit des racines vaut 6 : n² − 7n + 6 = (n − 1)(n − 6).
+Donc pₙ = 1/2 ⟺ n = 1 ou n = 6.
+(Contrôle : p₁ = 6/12 = 1/2 et p₆ = 36/72 = 1/2.)
+
+**3.** De même, pₙ ≥ 1/2 ⟺ n² − 7n + 6 ≥ 0 ⟺ (n − 1)(n − 6) ≥ 0. Signe de (n − 1)(n − 6) :
+
+    n               |       1        6
+    n − 1           |   −   0   +        +
+    n − 6           |   −       −    0   +
+    (n − 1)(n − 6)  |   +   0   −    0   +
+
+Donc (n − 1)(n − 6) ≥ 0 ⟺ n ≤ 1 ou n ≥ 6.
+Comme n ≥ 1 : le joueur a au moins une chance sur deux de gagner si et seulement si n = 1 ou n ≥ 6. Pour n = 2, 3, 4, 5, il a moins d'une chance sur deux.

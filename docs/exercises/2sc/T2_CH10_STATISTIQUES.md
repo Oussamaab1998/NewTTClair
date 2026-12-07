@@ -7,6 +7,8 @@
 - Outils autorisés : ceux du chapitre et de la 1ère année (moyenne, médiane, mode, étendue, pourcentages) ; calculatrice autorisée. Pas de séries à deux variables, pas de distribution normale (programme de 3ème).
 - Notation : x̄ la moyenne, V la variance, σ l'écart type, Me ou m la médiane, Q1 et Q3 les quartiles.
 - Toutes les valeurs sont vérifiées par `check_t2_ch10.py` (calcul exact en fractions ; écarts types en flottants, arrondis).
+- Niveaux (A5, décision D128) : exercice 1 = basic (gardé : série discrète, moyenne, écart type, quartiles) ; exercice 2 = devoir (gardé, réduit à l'ancienne partie A : classes, histogramme, polygone des fréquences cumulées, médiane et quartiles par interpolation, boîte ; l'ancienne partie B, série chronologique et indices, est retirée : aucun devoir lu n'en a) ; exercice 3 = hard (nouveau : deux séries comparées, maths et physique, deux diagrammes en boîte interprétés).
+- Sources suivies : `docs/content/sources/2s-sc.md`, chapitre 19 ; devoirs DS2-18, DS3-08, DS3-10, DS3-12, DS3-13b, DS3-15a (identifiants de ce fichier). Tableaux en annexe à compléter, comme dans les devoirs de synthèse.
 
 ---
 
@@ -88,9 +90,8 @@ La moyenne tient compte de toutes les valeurs : ajouter des valeurs nulles la fa
 
 ---
 
-## Exercice 2 — Durée des trajets et production d'huile d'olive
+## Exercice 2 — Durée des trajets : série continue
 
-### Partie A
 
 On a relevé la durée t (en minutes) du trajet domicile–lycée de 80 élèves d'un lycée. On suppose que, dans chaque classe, les durées sont réparties de façon régulière.
 
@@ -107,21 +108,7 @@ On a relevé la durée t (en minutes) du trajet domicile–lycée de 80 élèves
    d) Construire le diagramme en boîte de la série (on prendra 0 et 50 comme valeurs extrêmes).
 4. Estimer le nombre d'élèves dont le trajet dure moins de 15 minutes.
 
-### Partie B
-
-Le tableau donne la production annuelle d'huile d'olive (en tonnes) d'une coopérative de 2018 à 2025.
-
-    Année            |  2018   2019   2020   2021   2022   2023   2024   2025
-    Production (t)   |   400    520    360    464    300    248    540    612
-
-5. a) Représenter cette série chronologique par une courbe d'évolution.
-   b) Décrire l'évolution de la production.
-6. a) Pour chaque année, calculer le coefficient multiplicateur qui permet de passer de la production de 2018 à celle de cette année, puis l'indice de la production (base 100 en 2018).
-   b) Interpréter l'indice de 2023 et celui de 2025.
-7. a) Calculer la production annuelle moyenne de 2018 à 2025 et l'étendue de la série. Quelles années ont une production supérieure à la moyenne ?
-   b) Entre 2024 et 2025, l'indice passe de 135 à 153. Un élève affirme : « la production a augmenté de 18 % ». A-t-il raison ? Calculer le pourcentage d'augmentation de la production entre 2024 et 2025 (arrondi à 0.1 %).
-
-### Corrigé — Partie A
+### Corrigé
 
 **1. a)** Les classes ont toutes la même amplitude 10 : on trace, au-dessus de chaque classe, un rectangle de hauteur proportionnelle à l'effectif (par exemple 1 cm pour 4 élèves) : 4, 20, 32, 16 et 8.
 
@@ -168,26 +155,65 @@ La moitié environ des élèves ont un trajet compris entre 18 et 32.5 minutes. 
 **4.** 4 élèves ont un trajet de moins de 10 minutes. Les 20 élèves de la classe [10, 20[ sont supposés répartis régulièrement : environ la moitié d'entre eux, soit 10, ont un trajet de moins de 15 minutes.
 Estimation : 4 + 10 = 14 élèves, soit 17.5 % des élèves.
 
-### Corrigé — Partie B
+---
 
-**5. a)** Dans un repère, on porte les années en abscisses et la production en ordonnées (par exemple 1 cm pour 50 tonnes, en commençant à 200 tonnes) ; on place les points (2018, 400), (2019, 520), ..., (2025, 612) et on les relie par des segments.
+## Exercice 3 — Deux séries comparées : mathématiques et physique
 
-**b)** De 2018 à 2021, la production alterne une hausse et une baisse (400, 520, 360, 464). Elle baisse ensuite deux années de suite jusqu'à son minimum, 248 tonnes en 2023, puis remonte fortement en 2024 et 2025, où elle atteint son maximum, 612 tonnes.
+Le tableau donne les notes (sur 20) obtenues par les 40 élèves d'une classe de 2ème année au devoir de synthèse de mathématiques (série X) et au devoir de synthèse de physique (série Y).
 
-**6. a)** Le coefficient multiplicateur de l'année est (production de l'année) / 400, et l'indice est ce coefficient multiplié par 100.
+    Note              |  4   6   8   10   12   14   16   18
+    Effectif (maths)  |  2   5   6    6    7    5    6    3
+    Effectif (physique)| 0   1   5   12   14    6    2    0
 
-    Année                       |  2018   2019   2020   2021   2022   2023   2024   2025
-    Coefficient multiplicateur  |  1      1.3    0.9    1.16   0.75   0.62   1.35   1.53
-    Indice (base 100 en 2018)   |  100    130    90     116    75     62     135    153
+1. a) Calculer la moyenne x̄ de la série X et la moyenne ȳ de la série Y.
+   b) Calculer la variance et l'écart type de chacune des deux séries (écarts types arrondis à 0.01).
+   c) Que peut-on dire des deux séries d'après ces résultats ?
+2. a) Dresser, pour chaque série, le tableau des effectifs cumulés croissants.
+   b) On rappelle que, N étant pair, la médiane est la demi-somme des valeurs de rangs N/2 et N/2 + 1, et que Q1 (resp. Q3) est la plus petite valeur dont l'effectif cumulé atteint au moins 25 % (resp. 75 %) de l'effectif. Déterminer la médiane, le premier quartile et le troisième quartile de chaque série, puis les écarts interquartiles.
+   c) Construire, sur un même graphique, les diagrammes en boîte des deux séries (les extrémités des moustaches sont la plus petite et la plus grande note de la série).
+   d) Comparer les deux séries à l'aide de ces diagrammes.
+3. Un élève a obtenu 14 en mathématiques et 14 en physique. Calculer, dans chaque matière, le pourcentage des élèves qui ont une note strictement inférieure à 14. Dans quelle matière cet élève est-il le mieux placé par rapport à sa classe ?
+4. Le professeur de physique décide d'ajouter 1 point à la note de chaque élève. Sans refaire tous les calculs, donner la nouvelle moyenne, le nouvel écart type, la nouvelle médiane et les nouveaux quartiles de la série des notes de physique. Justifier pour la moyenne et l'écart type.
 
-**b)** Indice 62 en 2023 : la production de 2023 représente 62 % de celle de 2018 ; elle a baissé de 38 % par rapport à 2018.
-Indice 153 en 2025 : la production de 2025 a augmenté de 53 % par rapport à 2018.
+### Corrigé
 
-**7. a)**
+**1. a)** x̄ = (4 × 2 + 6 × 5 + 8 × 6 + 10 × 6 + 12 × 7 + 14 × 5 + 16 × 6 + 18 × 3)/40 = (8 + 30 + 48 + 60 + 84 + 70 + 96 + 54)/40 = 450/40 = 11.25.
+ȳ = (6 × 1 + 8 × 5 + 10 × 12 + 12 × 14 + 14 × 6 + 16 × 2)/40 = (6 + 40 + 120 + 168 + 84 + 32)/40 = 450/40 = 11.25.
 
-    Σ = 400 + 520 + 360 + 464 + 300 + 248 + 540 + 612 = 3444      moyenne = 3444 / 8 = 430.5 t
+**b)** Série X : Σ nᵢxᵢ² = 32 + 180 + 384 + 600 + 1008 + 980 + 1536 + 972 = 5692.
 
-L'étendue est 612 − 248 = 364 t. Les années dont la production dépasse 430.5 t sont 2019 (520 t), 2021 (464 t), 2024 (540 t) et 2025 (612 t).
+    V(X) = 5692/40 − 11.25² = 142.3 − 126.5625 = 15.7375,   σ(X) = √15.7375 ≈ 3.97
 
-**b)** L'élève a tort : 153 − 135 = 18 points d'indice représentent 18 % de la production de 2018 (l'année de base), pas de celle de 2024.
-Le coefficient multiplicateur de 2024 à 2025 est 612 / 540 = 153 / 135 ≈ 1.1333 : la production a augmenté d'environ 13.3 % entre 2024 et 2025.
+Série Y : Σ nᵢyᵢ² = 36 + 320 + 1200 + 2016 + 1176 + 512 = 5260.
+
+    V(Y) = 5260/40 − 11.25² = 131.5 − 126.5625 = 4.9375,   σ(Y) = √4.9375 ≈ 2.22
+
+**c)** Les deux séries ont la même moyenne, 11.25. L'écart type de la série X est presque le double de celui de la série Y : les notes de mathématiques sont beaucoup plus dispersées autour de la moyenne que celles de physique.
+
+**2. a)**
+
+    Note                      |  4   6   8   10   12   14   16   18
+    Effectifs cumulés (maths) |  2   7  13   19   26   31   37   40
+    Effectifs cumulés (phys.) |  0   1   6   18   32   38   40   40
+
+**b)** N = 40 : la médiane est la demi-somme des notes de rangs 20 et 21 ; Q1 est la plus petite note dont l'effectif cumulé atteint 40/4 = 10 ; Q3 est la plus petite note dont l'effectif cumulé atteint 30.
+
+- Série X : les rangs 20 et 21 correspondent à la note 12 (19 < 20 et 26 ≥ 21), donc Me = 12. Q1 = 8 (7 < 10 ≤ 13). Q3 = 14 (26 < 30 ≤ 31). Écart interquartile : 14 − 8 = 6.
+- Série Y : les rangs 20 et 21 correspondent à la note 12 (18 < 20 et 32 ≥ 21), donc Me = 12. Q1 = 10 (6 < 10 ≤ 18). Q3 = 12 (18 < 30 ≤ 32). Écart interquartile : 12 − 10 = 2.
+
+**c)** Sur un axe gradué de 0 à 20 :
+
+- série X : moustache de 4 à 8, boîte de 8 à 14 avec la médiane en 12, moustache de 14 à 18 ;
+- série Y : moustache de 6 à 10, boîte de 10 à 12 avec la médiane en 12 (la médiane est confondue avec Q3), moustache de 12 à 16.
+
+**d)** Les deux séries ont la même médiane (12) et la même moyenne. Mais la boîte de la série X est trois fois plus longue (écart interquartile 6 contre 2) et ses moustaches vont de 4 à 18 contre 6 à 16 : en mathématiques, les notes sont très étalées (au moins un quart des élèves a au plus 8, au moins un quart a au moins 14) ; en physique, au moins la moitié des élèves a une note comprise entre 10 et 12. La classe est plus homogène en physique.
+
+**3.** Mathématiques : 26 élèves ont moins de 14 (effectif cumulé de la note 12), soit 26/40 = 65 %.
+Physique : 32 élèves ont moins de 14, soit 32/40 = 80 %.
+Avec la même note 14, l'élève dépasse 80 % de la classe en physique et seulement 65 % en mathématiques : il est mieux placé en physique.
+
+**4.** Chaque note yᵢ devient yᵢ + 1.
+
+- Moyenne : (Σ nᵢ(yᵢ + 1))/40 = ȳ + 40/40 = ȳ + 1 = 12.25.
+- Variance : (1/40)Σ nᵢ(yᵢ + 1)² − (ȳ + 1)² = (1/40)Σ nᵢyᵢ² + 2ȳ + 1 − ȳ² − 2ȳ − 1 = (1/40)Σ nᵢyᵢ² − ȳ² = V(Y) : la variance et l'écart type ne changent pas, σ ≈ 2.22.
+- L'ordre des notes ne change pas et chaque note augmente de 1 : Me = 13, Q1 = 11, Q3 = 13.

@@ -1,9 +1,12 @@
 # 3ème Sc. exp. — Tome 1, Chapitre 10 : Limites de suites réelles
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = basic (raccourci en A5 : la question sur le développement décimal périodique et la question sur la définition de la convergence ont été retirées ; en A6, la suite affine de la question 4 a été remplacée par des limites de suites géométriques, pour ne pas répéter l'exercice 3) ; exercice 2 = hard (nouveau en A5, remplace « des fractions qui s'approchent de √2 », absent des devoirs : inégalité de contraction et somme Sₙ/n) ; exercice 3 = devoir (nouveau : suite récurrente affine, suite géométrique auxiliaire, limites et sommes).
+- Chapitres (slots) : 3ème Maths et Sc. exp. `limites-de-suites-reelles` (exercices 1 à 3) ; l'exercice 3 sert aussi en Sc. techniques et en Sc. de l'informatique `suites-reelles` (il n'utilise ni la récurrence ni l'étude de fonctions, et la limite de qⁿ fait partie du chapitre Suites dans ces deux sections).
+- Sources suivies : `docs/content/sources/3s-se.md` et `3s-m.md`, chapitre lsu (limite par la forme explicite ; |uₙ₊₁ − 2| ≤ k|uₙ − 2| puis ≤ kⁿ ; Sₙ et lim Sₙ/n) ; `3s-st.md` SU et `3s-si.md` SU pour l'exercice 3 (« ni arithmétique ni géométrique », suite auxiliaire, deux sommes).
 - Programme 2006, p. 17–19 : définition d'une suite convergente et d'une suite tendant vers l'infini ; théorèmes de comparaison (démontrés à partir de la définition) ; limite d'une suite uₙ = f(n) (f polynôme ou rationnelle) ; limite d'une suite arithmétique ou géométrique ; somme de n termes d'une suite géométrique ; écriture fractionnaire d'un développement décimal illimité périodique ; limite d'une suite récurrente uₙ₊₁ = f(uₙ) (f affine ou homographique) au moyen d'une suite auxiliaire géométrique ; suites homographiques de rationnels qui convergent vers un irrationnel.
 - Manuel CNP : définition avec ε et N ; unicité de la limite et opérations sur les limites (admis) ; si f(x) tend vers L quand x tend vers +∞, alors f(n) tend vers L ; (uₙ) converge vers L ⟺ (|uₙ − L|) converge vers 0 ; comparaison : 0 ≤ |uₙ| ≤ vₙ avec vₙ → 0, vₙ ≤ uₙ avec vₙ → +∞, uₙ ≤ vₙ avec vₙ → −∞ ; limite de qⁿ (q > 1 : +∞ ; |q| < 1 : 0 ; q ≤ −1 : pas de limite).
-- Toutes les valeurs sont vérifiées par `check_t1_ch10.py` (calcul exact en fractions ; pour l'exercice 2, calcul exact avec des nombres a + b√2, a et b rationnels).
+- Toutes les valeurs sont vérifiées par `check_t1_ch10.py` (calcul exact en fractions).
 - Outils autorisés : ceux du chapitre et des chapitres 1 à 9 (limites de fonctions, principe de récurrence). Pas de théorème « suite monotone et bornée » (hors programme de 3ème), pas de logarithme ; calculatrice autorisée.
 
 ---
@@ -15,21 +18,9 @@
    b) vₙ = √(n² + 3n) − n, n ≥ 1. (On pourra multiplier et diviser par l'expression conjuguée.)
 2. a) Soit wₙ = (3n + 2 cos n) / (n + 1), n ≥ 0. Montrer que |wₙ − 3| ≤ 5 / (n + 1) pour tout n, puis en déduire la limite de (wₙ).
    b) Soit tₙ = 5 sin n − n², n ≥ 0. Montrer que tₙ ≤ 5 − n² pour tout n, puis en déduire la limite de (tₙ).
-3. a) Déterminer la limite de la suite définie par sₙ = (4ⁿ + 3ⁿ) / (2 × 4ⁿ − 1), n ≥ 0.
-   b) On considère le nombre a = 2.135135135... (le bloc 135 se répète indéfiniment). Pour tout entier n ≥ 1, on pose
-
-       dₙ = 2 + 135/10³ + 135/10⁶ + ... + 135/10³ⁿ
-
-   (dₙ est le nombre décimal formé de 2 suivi de n blocs 135 après la virgule). Montrer que dₙ = 2 + (5/37)(1 − (1/1000)ⁿ), puis déterminer la limite de (dₙ). En déduire l'écriture fractionnaire de a.
-4. Soit (rₙ) la suite définie par rₙ = (−1)ⁿ × n / (n + 1), n ≥ 0.
-   a) Montrer que pour tout n ≥ 1 : |rₙ₊₁ − rₙ| = n / (n + 1) + (n + 1) / (n + 2), puis que |rₙ₊₁ − rₙ| ≥ 7/6.
-   b) On suppose que (rₙ) converge vers un réel L. En utilisant la définition avec ε = 1/2, obtenir une contradiction.
-   c) Montrer que (rₙ) ne tend ni vers +∞, ni vers −∞. Conclure.
-5. Soit (xₙ) la suite définie par x₀ = 5 et xₙ₊₁ = −0.5 xₙ + 3 pour tout entier naturel n.
-   a) Calculer x₁, x₂ et x₃. La suite (xₙ) est-elle monotone ?
-   b) Déterminer le réel α tel que α = −0.5 α + 3. On pose yₙ = xₙ − α. Montrer que (yₙ) est une suite géométrique, puis exprimer yₙ et xₙ en fonction de n.
-   c) En déduire la limite de la suite (xₙ).
-   d) Déterminer le plus petit entier N tel que, pour tout n ≥ N, |xₙ − 2| < 10⁻³.
+3. Déterminer la limite de la suite définie par sₙ = (4ⁿ + 3ⁿ) / (2 × 4ⁿ − 1), n ≥ 0.
+4. Déterminer la limite de chacune des suites suivantes, définies pour n ≥ 0 :
+   a) aₙ = (5/4)ⁿ      b) bₙ = 3 + 2 × (−0.9)ⁿ      c) cₙ = (2ⁿ − 5ⁿ)/3ⁿ
 
 ### Corrigé
 
@@ -49,128 +40,110 @@ La suite (5 / (n + 1)) tend vers 0, donc, par comparaison, |wₙ − 3| tend ver
 **b)** sin n ≤ 1, donc 5 sin n ≤ 5 et tₙ ≤ 5 − n².
 lim (5 − n²) = −∞. Par comparaison (tₙ ≤ 5 − n² et 5 − n² tend vers −∞), lim tₙ = −∞.
 
-**3. a)** En divisant le numérateur et le dénominateur par 4ⁿ :
+**3.** En divisant le numérateur et le dénominateur par 4ⁿ :
 
     sₙ = (1 + (3/4)ⁿ) / (2 − (1/4)ⁿ)
 
 Comme 0 < 3/4 < 1 et 0 < 1/4 < 1, (3/4)ⁿ et (1/4)ⁿ tendent vers 0. Donc lim sₙ = 1/2.
 
-**b)** dₙ − 2 est la somme de n termes consécutifs de la suite géométrique de premier terme 135/1000 et de raison 1/1000 :
+**4. a)** 5/4 > 1, donc lim (5/4)ⁿ = +∞.
 
-    dₙ − 2 = (135/1000) × (1 − (1/1000)ⁿ) / (1 − 1/1000) = (135/999)(1 − (1/1000)ⁿ) = (5/37)(1 − (1/1000)ⁿ)
+**b)** |−0.9| < 1, donc (−0.9)ⁿ tend vers 0 et lim bₙ = 3.
 
-(car 135 = 27 × 5 et 999 = 27 × 37). Comme 0 < 1/1000 < 1, (1/1000)ⁿ tend vers 0, donc lim dₙ = 2 + 5/37 = 79/37.
-dₙ est la valeur approchée par défaut de a à 10⁻³ⁿ près : 0 ≤ a − dₙ ≤ 10⁻³ⁿ. Par comparaison, (dₙ) converge vers a. Par unicité de la limite, a = 79/37.
-(Vérification : 79 = 2 × 37 + 5 et la division de 5 par 37 donne 0.135135...)
-
-**4. a)** Pour n ≥ 1, rₙ et rₙ₊₁ sont non nuls et de signes contraires (à cause de (−1)ⁿ). Donc
-
-    |rₙ₊₁ − rₙ| = |rₙ₊₁| + |rₙ| = (n + 1)/(n + 2) + n/(n + 1)
-
-Pour n ≥ 1 : n/(n + 1) ≥ 1/2 (car 2n ≥ n + 1) et (n + 1)/(n + 2) ≥ 2/3 (car 3n + 3 ≥ 2n + 4). Donc |rₙ₊₁ − rₙ| ≥ 1/2 + 2/3 = 7/6.
-
-**b)** Si (rₙ) converge vers L, il existe un entier N tel que, pour tout n ≥ N, |rₙ − L| < 1/2. Pour n ≥ N et n ≥ 1 :
-
-    |rₙ₊₁ − rₙ| ≤ |rₙ₊₁ − L| + |L − rₙ| < 1/2 + 1/2 = 1
-
-Ceci contredit |rₙ₊₁ − rₙ| ≥ 7/6. Donc (rₙ) ne converge pas.
-
-**c)** Pour tout n, |rₙ| = n/(n + 1) < 1, soit −1 < rₙ < 1.
-Si (rₙ) tendait vers +∞, il existerait (avec A = 1) un entier N tel que rₙ > 1 pour n ≥ N : impossible. De même, avec A = −1, (rₙ) ne tend pas vers −∞.
-Conclusion : la suite (rₙ) n'a pas de limite. (Ses termes de rang pair s'approchent de 1, ceux de rang impair de −1.)
-
-**5. a)** x₁ = −2.5 + 3 = 0.5, x₂ = −0.25 + 3 = 2.75, x₃ = −1.375 + 3 = 1.625.
-x₁ < x₀ mais x₂ > x₁ : la suite n'est ni croissante, ni décroissante. Elle n'est pas monotone.
-
-**b)** α = −0.5 α + 3 ⟺ 1.5 α = 3 ⟺ α = 2.
-yₙ₊₁ = xₙ₊₁ − 2 = −0.5 xₙ + 1 = −0.5 (xₙ − 2) = −0.5 yₙ.
-(yₙ) est une suite géométrique de raison −0.5 et de premier terme y₀ = 5 − 2 = 3. Donc yₙ = 3 × (−0.5)ⁿ et xₙ = 2 + 3 × (−0.5)ⁿ.
-
-**c)** |−0.5| < 1, donc (−0.5)ⁿ tend vers 0 et lim xₙ = 2.
-
-**d)** |xₙ − 2| = 3 × 0.5ⁿ = 3 / 2ⁿ. Donc |xₙ − 2| < 10⁻³ ⟺ 2ⁿ > 3000.
-Or 2¹¹ = 2048 < 3000 < 4096 = 2¹², et la suite (2ⁿ) est croissante. Donc 2ⁿ > 3000 ⟺ n ≥ 12.
-Le plus petit entier qui convient est N = 12 : pour tout n ≥ 12, |xₙ − 2| < 10⁻³ (c'est la définition de la convergence vers 2, avec ε = 10⁻³).
+**c)** cₙ = (2/3)ⁿ − (5/3)ⁿ. Comme 0 < 2/3 < 1, (2/3)ⁿ tend vers 0 ; comme 5/3 > 1, (5/3)ⁿ tend vers +∞. Donc lim cₙ = −∞.
 
 ---
 
-## Exercice 2 — Des fractions qui s'approchent de √2
 
-Soit f la fonction définie sur [0, +∞[ par f(x) = (x + 2) / (x + 1), et (uₙ) la suite définie par
+## Exercice 2 — Une inégalité de contraction et la limite de Sₙ/n
 
-    u₀ = 1    et    uₙ₊₁ = (uₙ + 2) / (uₙ + 1)  pour tout entier naturel n
+Soit f la fonction définie sur [0, +∞[ par f(x) = (x + 6)/(x + 2), et (uₙ) la suite définie par
 
-1. a) Calculer u₁, u₂, u₃ et u₄ sous forme de fractions irréductibles.
-   b) Montrer que f(x) = 1 + 1 / (x + 1) pour tout x ≥ 0. En déduire que f est strictement décroissante sur [0, +∞[.
-   c) Montrer par récurrence que, pour tout entier naturel n, uₙ est un nombre rationnel et 1 ≤ uₙ ≤ 3/2.
-2. Montrer que l'équation f(x) = x admet dans [0, +∞[ une unique solution, que l'on déterminera.
-3. Pour tout entier naturel n, on pose vₙ = (uₙ − √2) / (uₙ + √2).
-   a) Montrer que vₙ₊₁ = q vₙ, où q = (1 − √2) / (1 + √2).
-   b) Montrer que q = 2√2 − 3, puis que −1 < q < 0.
-   c) Exprimer vₙ en fonction de n et en déduire la limite de la suite (vₙ).
-4. a) Montrer que pour tout entier naturel n : uₙ = √2 (1 + vₙ) / (1 − vₙ).
-   b) En déduire la limite de la suite (uₙ). Que remarque-t-on sur la nature des termes uₙ et sur celle de leur limite ?
-5. a) Montrer que uₙ < √2 lorsque n est pair et uₙ > √2 lorsque n est impair.
-   b) Calculer u₅, u₆, u₇ et u₈. En déduire un encadrement de √2 par deux fractions dont la différence est inférieure à 10⁻⁵.
-   c) Montrer que |uₙ − √2| ≤ 3 |q|ⁿ⁺¹ pour tout entier naturel n. En utilisant |q| < 0.172, montrer que |uₙ − √2| < 10⁻⁶ pour tout n ≥ 8.
+    u₀ = 1    et    uₙ₊₁ = (uₙ + 6)/(uₙ + 2)  pour tout entier naturel n
+
+1. a) Calculer u₁ et u₂.
+   b) Vérifier que pour tout x ≥ 0 : f(x) = 1 + 4/(x + 2). En déduire que f est décroissante sur [0, +∞[ et que f([1, 3]) ⊂ [1, 3].
+   c) Montrer par récurrence que pour tout entier naturel n : 1 ≤ uₙ ≤ 3.
+   d) La suite (uₙ) est-elle monotone ?
+2. a) Montrer que pour tout entier naturel n : uₙ₊₁ − 2 = −(uₙ − 2)/(uₙ + 2).
+   b) En déduire que pour tout entier naturel n : |uₙ₊₁ − 2| ≤ (1/3)|uₙ − 2|.
+   c) Montrer par récurrence que pour tout entier naturel n : |uₙ − 2| ≤ (1/3)ⁿ.
+   d) En déduire que la suite (uₙ) converge et donner sa limite.
+   e) Déterminer un entier N tel que, pour tout n ≥ N, |uₙ − 2| < 10⁻⁴.
+3. Pour tout entier n ≥ 1, on pose Sₙ = u₀ + u₁ + ... + uₙ₋₁.
+   a) Montrer que pour tout n ≥ 1 : |Sₙ − 2n| ≤ 1 + 1/3 + ... + (1/3)ⁿ⁻¹, puis que |Sₙ − 2n| < 3/2.
+   b) En déduire la limite de Sₙ/n.
 
 ### Corrigé
 
-**1. a)** u₁ = (1 + 2) / (1 + 1) = 3/2.
-u₂ = (3/2 + 2) / (3/2 + 1) = (7/2) / (5/2) = 7/5.
-u₃ = (7/5 + 2) / (7/5 + 1) = (17/5) / (12/5) = 17/12.
-u₄ = (17/12 + 2) / (17/12 + 1) = (41/12) / (29/12) = 41/29.
+**1. a)** u₁ = (1 + 6)/(1 + 2) = 7/3 ; u₂ = (7/3 + 6)/(7/3 + 2) = (25/3)/(13/3) = 25/13.
 
-**b)** 1 + 1 / (x + 1) = (x + 1 + 1) / (x + 1) = (x + 2) / (x + 1) = f(x).
-Si 0 ≤ a < b, alors 0 < a + 1 < b + 1, donc 1 / (a + 1) > 1 / (b + 1) et f(a) > f(b) : f est strictement décroissante sur [0, +∞[.
+**b)** 1 + 4/(x + 2) = (x + 2 + 4)/(x + 2) = (x + 6)/(x + 2) = f(x).
+Si 0 ≤ a < b, alors a + 2 < b + 2, donc 4/(a + 2) > 4/(b + 2) et f(a) > f(b) : f est (strictement) décroissante sur [0, +∞[.
+Pour x ∈ [1, 3] : f(3) ≤ f(x) ≤ f(1), avec f(3) = 9/5 et f(1) = 7/3. Or [9/5, 7/3] ⊂ [1, 3]. Donc f([1, 3]) ⊂ [1, 3].
 
-**c)** Notons Pₙ la propriété « uₙ est rationnel et 1 ≤ uₙ ≤ 3/2 ».
+**c)** u₀ = 1 ∈ [1, 3]. Si uₙ ∈ [1, 3], alors uₙ₊₁ = f(uₙ) ∈ [1, 3] d'après b). Donc 1 ≤ uₙ ≤ 3 pour tout n.
 
-- P₀ est vraie : u₀ = 1.
-- Supposons Pₙ vraie. Alors uₙ + 1 ≥ 2, donc uₙ₊₁ existe ; c'est le quotient de deux rationnels, le dénominateur étant non nul : uₙ₊₁ est rationnel. Comme f est décroissante sur [0, +∞[ et 1 ≤ uₙ ≤ 3/2 : f(3/2) ≤ f(uₙ) ≤ f(1), soit 7/5 ≤ uₙ₊₁ ≤ 3/2. Donc Pₙ₊₁ est vraie.
+**d)** u₀ = 1 < u₁ = 7/3 et u₂ = 25/13 < u₁ : la suite n'est ni croissante ni décroissante.
 
-D'après le principe de récurrence, Pₙ est vraie pour tout entier naturel n.
+**2. a)** uₙ₊₁ − 2 = (uₙ + 6 − 2uₙ − 4)/(uₙ + 2) = (2 − uₙ)/(uₙ + 2) = −(uₙ − 2)/(uₙ + 2).
 
-**2.** Pour x ≥ 0 : f(x) = x ⟺ x + 2 = x(x + 1) ⟺ x² = 2 ⟺ x = √2 (car x ≥ 0).
-L'unique solution est √2. On remarque que 1 < √2 < 3/2 (car 1 < 2 < 9/4).
+**b)** D'après 1. c), uₙ + 2 ≥ 3, donc 1/(uₙ + 2) ≤ 1/3 et |uₙ₊₁ − 2| = |uₙ − 2|/(uₙ + 2) ≤ (1/3)|uₙ − 2|.
 
-**3. a)** uₙ + √2 > 0, donc vₙ est bien défini. En développant, on vérifie que :
+**c)** |u₀ − 2| = 1 = (1/3)⁰. Si |uₙ − 2| ≤ (1/3)ⁿ, alors |uₙ₊₁ − 2| ≤ (1/3)|uₙ − 2| ≤ (1/3)ⁿ⁺¹. Donc |uₙ − 2| ≤ (1/3)ⁿ pour tout n.
 
-    uₙ₊₁ − √2 = (uₙ + 2 − √2 uₙ − √2) / (uₙ + 1) = (1 − √2)(uₙ − √2) / (uₙ + 1)
-    uₙ₊₁ + √2 = (uₙ + 2 + √2 uₙ + √2) / (uₙ + 1) = (1 + √2)(uₙ + √2) / (uₙ + 1)
+**d)** 0 < 1/3 < 1, donc (1/3)ⁿ tend vers 0. Comme 0 ≤ |uₙ − 2| ≤ (1/3)ⁿ, par comparaison |uₙ − 2| tend vers 0 : la suite (uₙ) converge vers 2.
 
-En faisant le quotient : vₙ₊₁ = [(1 − √2) / (1 + √2)] × (uₙ − √2) / (uₙ + √2) = q vₙ.
+**e)** Il suffit que (1/3)ⁿ < 10⁻⁴, c'est-à-dire 3ⁿ > 10 000. Or 3⁸ = 6561 et 3⁹ = 19 683, et (3ⁿ) est croissante : N = 9 convient.
+(La question demande un entier N, pas le plus petit : tout N tel que la majoration le garantisse est accepté. En calculant les termes, on trouve que l'inégalité |uₙ − 2| < 10⁻⁴ est en fait vraie dès n = 7 ; tout N ≥ 7 est donc correct si l'élève le justifie.)
 
-**b)** q = (1 − √2)² / ((1 + √2)(1 − √2)) = (1 − 2√2 + 2) / (1 − 2) = 2√2 − 3.
+**3. a)** Sₙ − 2n = (u₀ − 2) + (u₁ − 2) + ... + (uₙ₋₁ − 2). Par l'inégalité triangulaire et 2. c) :
 
-- q < 0 ⟺ 2√2 < 3 ⟺ 8 < 9 (on compare les carrés de deux nombres positifs) : vrai.
-- q > −1 ⟺ 2√2 > 2 ⟺ √2 > 1 : vrai.
+    |Sₙ − 2n| ≤ |u₀ − 2| + ... + |uₙ₋₁ − 2| ≤ 1 + 1/3 + ... + (1/3)ⁿ⁻¹ = (1 − (1/3)ⁿ)/(1 − 1/3) = (3/2)(1 − (1/3)ⁿ) < 3/2
 
-Donc −1 < q < 0 (q ≈ −0.1716).
+**b)** Pour n ≥ 1 : |Sₙ/n − 2| = |Sₙ − 2n|/n < 3/(2n). Comme 3/(2n) tend vers 0, par comparaison Sₙ/n tend vers 2.
 
-**c)** (vₙ) est une suite géométrique de raison q et de premier terme v₀ = (1 − √2) / (1 + √2) = q. Donc vₙ = q × qⁿ = qⁿ⁺¹.
-Comme |q| < 1, qⁿ tend vers 0, donc lim vₙ = lim (q × qⁿ) = 0.
+---
 
-**4. a)** De vₙ(uₙ + √2) = uₙ − √2, on tire uₙ(1 − vₙ) = √2 (1 + vₙ). Or |vₙ| = |q|ⁿ⁺¹ < 1, donc 1 − vₙ ≠ 0 et uₙ = √2 (1 + vₙ) / (1 − vₙ).
+## Exercice 3 — Suite récurrente affine, suite géométrique auxiliaire et sommes
 
-**b)** 1 + vₙ tend vers 1 et 1 − vₙ tend vers 1 ≠ 0. Par opérations sur les limites, lim uₙ = √2 × 1 / 1 = √2.
-Tous les termes uₙ sont des nombres rationnels (1. c)), alors que leur limite √2 est irrationnelle : une suite de rationnels peut converger vers un irrationnel. Chaque fraction uₙ est une valeur approchée de √2.
+Soit (uₙ) la suite définie par
 
-**5. a)** uₙ − √2 = vₙ(uₙ + √2) avec uₙ + √2 > 0 : uₙ − √2 a le signe de vₙ = qⁿ⁺¹.
-Comme q < 0, qⁿ⁺¹ < 0 lorsque n + 1 est impair (n pair) et qⁿ⁺¹ > 0 lorsque n + 1 est pair (n impair). D'où le résultat.
+    u₀ = 1    et    uₙ₊₁ = (1/2)uₙ + 3  pour tout entier naturel n
 
-**b)** u₅ = 99/70, u₆ = 239/169, u₇ = 577/408, u₈ = 1393/985.
-D'après le a), u₈ < √2 < u₇, soit
+1. a) Calculer u₁ et u₂.
+   b) Montrer que la suite (uₙ) n'est ni arithmétique ni géométrique.
+2. Pour tout entier naturel n, on pose vₙ = uₙ − 6.
+   a) Montrer que (vₙ) est une suite géométrique dont on précisera la raison et le premier terme.
+   b) Exprimer vₙ puis uₙ en fonction de n.
+   c) En déduire les limites des suites (vₙ) et (uₙ).
+3. Montrer que pour tout entier naturel n : uₙ₊₁ − uₙ = 5 × (1/2)ⁿ⁺¹. En déduire le sens de variation de (uₙ).
+4. Pour tout entier naturel n, on pose Sₙ = v₀ + v₁ + ... + vₙ et S'ₙ = u₀ + u₁ + ... + uₙ.
+   a) Exprimer Sₙ en fonction de n et calculer sa limite.
+   b) En déduire S'ₙ en fonction de n, puis la limite de S'ₙ.
+5. Déterminer le plus petit entier naturel n tel que uₙ > 5.99.
 
-    1393/985 < √2 < 577/408
+### Corrigé
 
-Différence : 577/408 − 1393/985 = (577 × 985 − 1393 × 408) / (408 × 985) = (568345 − 568344) / 401880 = 1/401880 ≈ 2.49 × 10⁻⁶ < 10⁻⁵.
-(Valeurs décimales : 1393/985 ≈ 1.4142132, √2 ≈ 1.4142136, 577/408 ≈ 1.4142157.)
+**1. a)** u₁ = 1/2 + 3 = 7/2 ; u₂ = 7/4 + 3 = 19/4.
 
-**c)** |uₙ − √2| = |vₙ| (uₙ + √2) ≤ |q|ⁿ⁺¹ (3/2 + √2) ≤ 3 |q|ⁿ⁺¹, car uₙ ≤ 3/2 et √2 < 3/2.
-On a |q| = 3 − 2√2 < 0.172, car 1.414² = 1.999396 < 2 donne √2 > 1.414 et 2√2 > 2.828.
-Pour n ≥ 8 : |q|ⁿ⁺¹ ≤ |q|⁹ (car 0 < |q| < 1), donc
+**b)** u₁ − u₀ = 5/2 et u₂ − u₁ = 5/4 : pas arithmétique. u₁/u₀ = 7/2 et u₂/u₁ = (19/4)/(7/2) = 19/14 : pas géométrique.
 
-    |uₙ − √2| ≤ 3 |q|⁹ < 3 × 0.172⁹ ≈ 3.95 × 10⁻⁷ < 10⁻⁶
+**2. a)** vₙ₊₁ = uₙ₊₁ − 6 = (1/2)uₙ − 3 = (1/2)(uₙ − 6) = (1/2)vₙ. (vₙ) est géométrique de raison 1/2 et de premier terme v₀ = 1 − 6 = −5.
 
-Ainsi, pour tout n ≥ 8, |uₙ − √2| < 10⁻⁶ : la fraction u₈ = 1393/985 est une valeur approchée de √2 à 10⁻⁶ près. C'est la définition de la convergence vers √2, avec ε = 10⁻⁶ et N = 8.
+**b)** vₙ = −5 × (1/2)ⁿ et uₙ = vₙ + 6 = 6 − 5 × (1/2)ⁿ.
+
+**c)** 0 < 1/2 < 1, donc (1/2)ⁿ tend vers 0 : lim vₙ = 0 et lim uₙ = 6.
+
+**3.** uₙ₊₁ − uₙ = −5(1/2)ⁿ⁺¹ + 5(1/2)ⁿ = 5(1/2)ⁿ(1 − 1/2) = 5 × (1/2)ⁿ⁺¹ > 0 : la suite (uₙ) est strictement croissante.
+
+**4. a)** Sₙ est la somme des n + 1 premiers termes de la suite géométrique (vₙ) :
+
+    Sₙ = v₀ × (1 − (1/2)ⁿ⁺¹)/(1 − 1/2) = −10(1 − (1/2)ⁿ⁺¹)
+
+Comme (1/2)ⁿ⁺¹ tend vers 0, lim Sₙ = −10.
+
+**b)** uₖ = vₖ + 6 pour tout k, donc S'ₙ = Sₙ + 6(n + 1) = 6n − 4 + 10 × (1/2)ⁿ⁺¹.
+6n − 4 tend vers +∞ et 10 × (1/2)ⁿ⁺¹ tend vers 0, donc lim S'ₙ = +∞.
+
+**5.** uₙ > 5.99 ⟺ 5 × (1/2)ⁿ < 0.01 ⟺ 2ⁿ > 500. Or 2⁸ = 256 et 2⁹ = 512, et (2ⁿ) est croissante : le plus petit entier est n = 9 (u₈ ≈ 5.980 et u₉ ≈ 5.990 2).

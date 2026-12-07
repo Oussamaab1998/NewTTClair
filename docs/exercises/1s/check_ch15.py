@@ -120,4 +120,33 @@ check(F(27, 10) / 9 == F(3, 10) and F(54, 10) / 9 == F(6, 10), "30 % et 60 %")
 check(F(3, 10) * 9 == F(27, 10) and F(6, 10) * 9 == F(54, 10), "bornes atteintes en y = 0 et x = 0")
 check(not (F(3, 10) <= F(7, 10) <= F(6, 10)) and F(3, 10) <= F(4, 10) <= F(6, 10), "40 % possible, 70 % non")
 
+# ---------- Exercice 3 (hard, nouveau en A5)
+Sig = ((F(2), F(3), F(13)), (F(3), F(-2), F(0)))
+check(solve(*Sig) == (2, 3), "Sigma : (2, 3)")
+check(tuple(2 * u + 3 * v for u, v in zip(*Sig)) == (13, 0, 26), "2 x (1) + 3 x (2) : 13x = 26")
+check([p for p in itertools.product(small, small) if all(sat(e, p) for e in Sig)] == [(2, 3)], "Sigma unique sur la grille")
+# Sigma1 : |x| = 2, y^2 = 3 (y irrational : checked exactly with y^2 = 3)
+for x in (F(2), F(-2)):
+    check(2 * abs(x) + 3 * 3 == 13 and 3 * abs(x) - 2 * 3 == 0, "Sigma1 avec y^2 = 3")
+check([x for x in small if abs(x) == 2] == [-2, 2], "|x| = 2")
+check(not any(y * y == 3 for y in small), "y^2 = 3 sans solution rationnelle : y = +-sqrt3")
+# Sigma2
+x2, y2 = F(3, 2), F(9)
+check(2 / (x2 - 1) + 3 * 3 == 13 and 3 / (x2 - 1) - 2 * 3 == 0 and 3 * 3 == y2, "Sigma2 : (3/2, 9)")
+check([x for x in small if x != 1 and 1 / (x - 1) == 2] == [F(3, 2)], "1/(x - 1) = 2 <=> x = 3/2")
+# Sigma3
+sol3 = [p for p in itertools.product(small, small) if 2 * (p[0] + p[1]) + 3 * (p[0] - p[1]) == 13 and 3 * (p[0] + p[1]) - 2 * (p[0] - p[1]) == 0]
+check(sol3 == [(F(5, 2), F(-1, 2))], "Sigma3 : (5/2, -1/2)")
+# Sigma_m
+for m in [F(k, 3) for k in range(-30, 31)]:
+    for x in rats[:40]:
+        y = m / 2 * x
+        check(2 * x + 3 * y == 13 * ((m / 2 + F(2, 3)) * x) / F(13, 3), "substitution (m/2 + 2/3) x = 13/3")
+    if m == F(-4, 3):
+        check(m / 2 + F(2, 3) == 0, "m = -4/3 : pas de solution")
+    else:
+        x = F(13, 3) / (m / 2 + F(2, 3)); y = m / 2 * x
+        check(2 * x + 3 * y == 13 and m * x - 2 * y == 0, "solution unique si m != -4/3")
+check(F(-4, 3) / 2 == F(-2, 3), "pour m = -4/3 : y = -2/3 x, parallele a y = -2/3 x + 13/3")
+
 print(f"all {ok} checks passed")

@@ -175,4 +175,79 @@ check(dot(JK, IF) == 0, "JK . IF = 0")
 check(FK == (F(-4, 9), F(4, 9), F(-16, 9)) and dot(FK, IJ) == 0, "FK(-4/9,4/9,-16/9), FK . IJ = 0 (troisieme hauteur)")
 check(K2 not in (I, J, Fc), "K distinct de I, J, F")
 
+# ================= Exercice 1 : reshaped 2. b) (elimination of the parameters) =================
+for a in rats[:40]:
+    for b in rats[40:80]:
+        x, y, z = 1 + a + 2 * b, 1 - a, -a + 2 * b
+        check(1 - y == a and x - z == 1 + 2 * a == 3 - 2 * y, "alpha = 1 - y, x - z = 3 - 2y")
+for _ in range(300):
+    y, z = random.choice(rats), random.choice(rats)
+    x = 3 - 2 * y + z
+    a = 1 - y; b = (z + a) / 2
+    check((1 + a + 2 * b, 1 - a, -a + 2 * b) == (x, y, z), "reciproque : M dans P")
+check(4 + 2 * (-1) - 0 - 2 == 0, "d = -2 pour P'")
+
+# ================= Exercice 3 (basic) =================
+A3, B3 = (F(2), F(-1), F(0)), (F(3), F(1), F(-2))
+AB3 = sub(B3, A3)
+check(AB3 == (1, 2, -2), "AB(1,2,-2)")
+L3 = lambda a: add(A3, mul(a, AB3))
+check(L3(F(3)) == (5, 5, -6), "C = point de parametre 3")
+check(L3(F(-2)) == (0, -5, 4), "D : alpha = -2 donne z = 4, pas 3")
+P3 = lambda M: M[0] + M[1] + M[2] - 1
+check(P3(A3) == 0 and P3(B3) == 1, "A dans P, B pas dans P (valeur 1)")
+for a in rats:
+    check(P3(L3(a)) == a, "substitution : alpha")
+Fp3, u3 = (F(1), F(1), F(2)), (F(1), F(-1), F(0))
+for b in rats:
+    check(P3(add(Fp3, mul(b, u3))) == 3, "1 + b + 1 - b + 2 - 1 = 3 (jamais 0)")
+check(B3[0] + B3[1] + B3[2] - 2 == 0 and 3 + 1 - 2 == 2, "P' : x + y + z - 2 = 0 passe par B")
+
+# ================= Exercice 4 (hard) : P_m =================
+Pm = lambda m, M: (1 + m) * M[0] + (1 - m) * M[1] + m * M[2] - 2
+ms = rats + [F(-2), F(1, 4), F(0), F(1), F(-1)]
+for m in ms:
+    check((1 + m, 1 - m, m) != (0, 0, 0), "triplet non nul")
+Dl4 = lambda a: (a, 2 - a, 2 - 2 * a)
+for a in rats[:60]:
+    M = Dl4(a)
+    check(M[0] + M[1] - 2 == 0 and M[0] - M[1] + M[2] == 0, "D = Q1 inter Q2")
+    for m in ms[:60]:
+        check(Pm(m, M) == 0, "D contenue dans P_m")
+# every point of Q1 inter Q2 is on D
+for x in rats[:60]:
+    y = 2 - x; z = y - x
+    check((x, y, z) == Dl4(x), "parametrage complet de D")
+check(not colinear((1, 1, 0), (1, -1, 1)), "Q1, Q2 secants")
+# Q2 is not a P_m : (1+m, 1-m, m, -2) never proportional to (1, -1, 1, 0)
+for m in ms:
+    trip = (1 + m, 1 - m, m)
+    check(not (colinear(trip, (1, -1, 1)) and F(-2) == 0), "Q2 n'est pas un P_m")
+check(all(Pm(F(0), M) == M[0] + M[1] - 2 for M in [(F(1), F(2), F(3)), (F(-1), F(5), F(7))]), "P_0 = Q1")
+# 3. a) D and Delta not coplanar
+u4, v4 = (F(1), F(-1), F(-2)), (F(1), F(1), F(1))
+check(not colinear(u4, v4), "u, v non colineaires")
+Dt4 = lambda b: (1 + b, b, 1 + b)
+check(Dl4(F(3, 2))[:2] == Dt4(F(1, 2))[:2] and Dl4(F(3, 2))[2] == -1 and Dt4(F(1, 2))[2] == F(3, 2), "beta = 1/2, alpha = 3/2, z : -1 != 3/2")
+check(det(u4, v4, sub(Dt4(F(0)), Dl4(F(0)))) != 0, "non coplanaires (controle par le determinant, non ecrit)")
+# 3. b) substitution (m + 2) beta + 2m - 1
+for m in ms:
+    for b in rats[:40]:
+        check(Pm(m, Dt4(b)) == (m + 2) * b + 2 * m - 1, "(m + 2) beta + 2m - 1")
+    if m != -2:
+        b0 = (1 - 2 * m) / (m + 2)
+        check(Pm(m, Dt4(b0)) == 0, "point d'intersection")
+        X = Dt4(b0)
+        check(not (X[0] + X[1] - 2 == 0 and X[0] - X[1] + X[2] == 0), "jamais sur D")
+check(all(Pm(F(-2), Dt4(b)) == -5 for b in rats), "m = -2 : -5 = 0 impossible")
+check(all(Pm(F(-2), M) == -M[0] + 3 * M[1] - 2 * M[2] - 2 for M in [(F(1), F(2), F(3)), (F(4), F(-1), F(0))]), "P_-2 : -x + 3y - 2z - 2")
+# 4. E(1,0,3)
+E4 = (F(1), F(0), F(3))
+check(Dl4(F(1)) == (1, 1, 0) and Dl4(F(1)) != E4, "E pas sur D")
+for m in ms:
+    check(Pm(m, E4) == 4 * m - 1, "4m - 1")
+check(5 * E4[0] + 3 * E4[1] + E4[2] - 8 == 0, "E dans 5x + 3y + z - 8 = 0")
+for M in [(F(1), F(2), F(3)), (F(-2), F(7), F(1, 3))]:
+    check(4 * Pm(F(1, 4), M) == 5 * M[0] + 3 * M[1] + M[2] - 8, "P_1/4 : 5x + 3y + z - 8 = 0")
+
 print(f"all {ok} checks passed")

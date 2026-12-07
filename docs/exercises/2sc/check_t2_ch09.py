@@ -142,27 +142,35 @@ check(vol_tetra(S, A, B, C) + vol_tetra(S, A, C, D) == 12 == F(1, 3) * fsqrt(4 *
 faces = [area2_tri(S, A, B), area2_tri(S, A, D), area2_tri(S, B, C), area2_tri(S, C, D)]
 check(faces == [36, 36, F(225, 4), F(225, 4)], "aires 6, 6, 7.5, 7.5")
 check(sum(fsqrt(a) for a in faces) + fsqrt(4 * area2_tri(A, B, C)) == 36, "aire totale 36")
-# 4) H foot of altitude from A in SAB ; (AH) perp (SBC) ; AH = 12/5 ; volumes
-u = sub(B, S)
-H_ = add(S, mul(dot(sub(A, S), u) / dot(u, u), u))
-check(on_line(H_, S, B) and dot(sub(H_, A), u) == 0, "H pied de la hauteur issue de A")
-check(0 < dot(sub(H_, S), u) / dot(u, u) < 1, "H sur le segment [SB]")
-check(line_perp_plane(sub(H_, A), (S, B, C)), "(AH) perp (SBC)")
-check(d2(A, H_) == F(144, 25) and fsqrt(d2(A, H_)) == fsqrt(d2(S, A)) * fsqrt(d2(A, B)) / fsqrt(d2(S, B)) == F(12, 5), "AH = SA x AB / SB = 12/5")
-check(d2(S, H_) == F(256, 25) and d2(H_, B) == F(81, 25), "SH = 3.2, HB = 1.8")
-check(vol_tetra(S, A, B, C) == 6 == F(1, 3) * fsqrt(area2_tri(A, B, C)) * fsqrt(d2(S, A)) == F(1, 3) * fsqrt(area2_tri(S, B, C)) * fsqrt(d2(A, H_)), "V(SABC) = 6 de deux facons")
-check(fsqrt(area2_tri(A, B, C)) == F(9, 2) and fsqrt(area2_tri(S, B, C)) == F(15, 2), "aires 4.5 et 7.5")
-# 5) axis of the circle circumscribed to ABCD ; K midpoint of [SC]
-K = mid(S, C)
-check(parallel(sub(K, O), sub(S, A)) and sub(K, O) == mul(F(1, 2), sub(S, A)), "(OK) // (SA), OK = 2")
-check(line_perp_plane(sub(K, O), (A, B, D)), "(OK) perp (ABC)")
-check(d2(O, A) == d2(O, B) == d2(O, C) == d2(O, D) == F(9, 2), "O centre du cercle circonscrit, rayon 3 sqrt2 / 2")
-for _ in range(100):      # every point of the axis is equidistant from A, B, C, D
-    P = add(O, mul(rnd(), sub(K, O)))
-    check(d2(P, A) == d2(P, B) == d2(P, C) == d2(P, D), "points de l'axe equidistants")
-check(d2(K, S) == d2(K, A) == d2(K, B) == d2(K, C) == d2(K, D) == F(34, 4), "K equidistant des 5 sommets, distance sqrt34/2")
-check(dot(sub(S, A), sub(C, A)) == 0, "SAC rectangle en A")
-check(d2(O, K) + d2(O, A) == F(17, 2) == d2(K, A) and dot(sub(K, O), sub(A, O)) == 0 and d2(O, K) == 4, "KA^2 = OK^2 + OA^2 = 4 + 9/2 = 17/2")
-check(round(math.sqrt(d2(K, S)), 2) == 2.92, "sqrt34 / 2 ~ 2.92")
+# ================= Exercice 3 : tetraedre regulier d'arete 6 =================
+# Vertices of a regular tetrahedron inside a cube: edge 2 sqrt2. Squared lengths are scaled by
+# k2 = 6^2 / 8 = 9/2 to get edge 6 (the scaling is a similarity: angles, alignments, orthogonality kept).
+A, B, C, D = V(1, 1, 1), V(1, -1, -1), V(-1, 1, -1), V(-1, -1, 1)
+k2 = F(36, 8)
+L2 = lambda P, Q: k2 * d2(P, Q)
+for P, Q in [(A, B), (A, C), (A, D), (B, C), (B, D), (C, D)]:
+    check(L2(P, Q) == 36, "toutes les aretes mesurent 6")
+I = mid(C, D); J = mid(A, B); G = mul(F(1, 3), add(B, C, D))
+check(dot(sub(I, A), sub(D, C)) == 0 and dot(sub(I, B), sub(D, C)) == 0, "(AI), (BI) perp (CD)")
+check(not parallel(sub(I, A), sub(I, B)) and line_perp_plane(sub(D, C), (A, B, I)), "(CD) perp (ABI)")
+check(L2(A, C) == L2(A, D) and L2(B, C) == L2(B, D), "(ABI) plan mediateur de [CD]")
+for _ in range(100):
+    P = add(A, mul(rnd(), sub(B, A)), mul(rnd(), sub(I, A)))
+    check(d2(P, C) == d2(P, D), "points de (ABI) equidistants de C et D")
+check(dot(sub(B, A), sub(D, C)) == 0, "(AB) orthogonale a (CD)")
+check(L2(A, I) == 27 and L2(B, I) == 27, "AI = BI = 3 sqrt3")
+check(dot(sub(J, I), sub(B, A)) == 0 and dot(sub(J, I), sub(D, C)) == 0, "(IJ) perp (AB) et (CD)")
+check(L2(I, J) == 18 and L2(A, I) - L2(A, J) == 18, "IJ = 3 sqrt2")
+check(on_line(G, B, I) and sub(G, B) == mul(F(2, 3), sub(I, B)), "G sur [BI], BG = 2/3 BI")
+check(L2(G, B) == L2(G, C) == L2(G, D) == 12 and F(4, 9) * 27 == 12, "GB = GC = GD = 2 sqrt3")
+check(line_perp_plane(sub(A, G), (B, C, D)), "(AG) perp (BCD)")
+check(L2(A, G) == 24 and 36 - 12 == 24, "AG = 2 sqrt6")
+area2_BCD = k2 * k2 * area2_tri(B, C, D)
+check(area2_BCD == 243 and F(1, 4) * 36 * 27 == 243, "aire BCD = 9 sqrt3 (carre 243)")
+vol2 = k2 ** 3 * vol_tetra(A, B, C, D) ** 2
+check(vol2 == 648 and 18 ** 2 * 2 == 648 and F(1, 9) * 243 * 24 == 648, "V = 18 sqrt2 (carre 648)")
+check(round(18 * math.sqrt(2), 2) == 25.46, "18 sqrt2 ~ 25.46")
+check(in_plane(G, A, B, I) and line_perp_plane(sub(A, G), (B, C, D)), "(ABI) contient (AG) perp (BCD)")
+check(dot(normal(A, B, I), normal(B, C, D)) == 0, "(ABI) perp (BCD)")
 
 print(f"all {ok} checks passed")

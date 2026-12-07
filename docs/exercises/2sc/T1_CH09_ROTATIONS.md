@@ -1,6 +1,7 @@
 # 2ème Sciences — Tome 1, Chapitre 9 : Rotations
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Sources (A5, D128, 2026-12-07) : `docs/content/sources/2s-sc.md`, chapitre 9 (types, niveaux et « Proposed 3 »). Niveaux : Ex1 devoir (gardé) ; Ex2 difficile (gardé) ; Ex3 base (nouveau : images dans un hexagone régulier).
 - Programme 2005, p. 22 (activités géométriques) : rotation d'angle dont une mesure appartient à [0, π]. Aptitudes : construire l'image d'un point par une rotation, reconnaître l'image d'une figure, reconnaître qu'une application du plan est une rotation, reconnaître les éléments de symétrie d'une figure plane ; résoudre des problèmes d'alignement, de concours, de construction et de lieux géométriques en utilisant les propriétés d'une rotation.
 - Manuel CNP (tome 1, chapitre 9, p. 148–164) : mesure d'un angle en radians (rapport L/r de la longueur L de l'arc intercepté au rayon r ; l'angle plat mesure π rad) ; rotation directe et rotation indirecte de centre O et d'angle α ∈ ]0, π[ (O est invariant et, pour M ≠ O, OM' = OM et l'angle MOM' mesure α ; le sens direct est par convention le sens contraire du mouvement des aiguilles d'une montre) ; l'angle π donne la symétrie centrale, l'angle 0 l'identité ; quart de tour (angle π/2) ; une rotation conserve les distances, les angles, l'alignement, le milieu, le barycentre (admis), le parallélisme, l'orthogonalité et le contact ; image d'un segment, d'une droite, d'un cercle (même rayon, centre image) ; l'image d'une droite par un quart de tour lui est perpendiculaire ; figures globalement invariantes, éléments de symétrie.
 - Pas d'angles orientés en 2ème (ils sont au programme de 3ème) : chaque rotation est donnée par son centre, son sens (direct ou indirect) et une mesure en radians de son angle géométrique, prise dans [0, π]. Dans la copie texte du manuel, la différence entre rotation directe et rotation indirecte n'apparaît que sur les figures : la définition est donc rappelée dans chaque énoncé (« On rappelle que … »). Le radian n'est pas cité dans la liste des contenus du programme : c'est le manuel qui l'introduit au début de ce chapitre.
@@ -12,7 +13,7 @@
 
 ## Exercice 1 — Radians, images par une rotation, carré inscrit dans un carré
 
-Le plan est orienté : le sens direct est le sens contraire du mouvement des aiguilles d'une montre. On rappelle que, pour un point O et un réel α de ]0, π[, l'image d'un point M distinct de O par la rotation directe (respectivement indirecte) de centre O et d'angle α est le point M' tel que OM' = OM et que l'angle MOM' mesure α, M' étant obtenu en tournant autour de O à partir de M dans le sens direct (respectivement indirect) ; le point O est sa propre image. Le quart de tour direct (respectivement indirect) de centre O est la rotation directe (respectivement indirecte) de centre O et d'angle π/2.
+Le plan est orienté : le sens direct est le sens contraire du mouvement des aiguilles d'une montre. On rappelle que, pour un point O et un réel α de ]0, π[, l'image d'un point M distinct de O par la rotation directe (respectivement indirecte) de centre O et d'angle α est le point M' tel que OM' = OM et que l'angle MOM' mesure α, M' étant obtenu en tournant autour de O à partir de M dans le sens direct (respectivement indirect) ; le point O est sa propre image. Le quart de tour direct (respectivement indirect) de centre O est la rotation directe (respectivement indirecte) de centre O et d'angle π/2. On appelle aussi rotation de centre O et d'angle π la symétrie centrale de centre O : M' est alors le point tel que O soit le milieu de [MM'] (dans ce cas, on ne précise pas de sens).
 
 Soit ABCD un carré de côté 4 et de centre O tel que D soit l'image de B par le quart de tour direct de centre A : les sommets A, B, C, D se succèdent dans le sens direct. On note r la rotation directe de centre O et d'angle π/2.
 
@@ -150,3 +151,41 @@ Contrôle avec les questions 1 à 3 : BE = 2, donc KI = 1 = KL/2 (KL = AD/2 = 2)
 **d)** Le point K n'est pas sur la droite (BD) (sinon A serait sur (BD)), donc la demi-droite [KL) ne rencontre la droite (BD) qu'en L. Ainsi I ∈ (BD) ⟺ I = L ⟺ vec(KI) = vec(KL) ⟺ (1/2) vec(BE) = (1/2) vec(AD) ⟺ vec(BE) = vec(AD).
 Les vecteurs vec(BE) et vec(AD) ont le même sens ; ils sont égaux si et seulement si BE = AD = 4, c'est-à-dire BC = 4 : C est le point de [Bx) tel que BC = 4 (le symétrique de A par rapport à B).
 Dans ce cas vec(BE) = vec(AD), donc ABED est un parallélogramme ; ses côtés consécutifs AB et AD mesurent 4 : ABED est un losange (formé des triangles équilatéraux ABD et BED).
+
+---
+
+## Exercice 3 — Images dans un hexagone régulier (niveau de base)
+
+Le plan est orienté : le sens direct est le sens contraire du mouvement des aiguilles d'une montre. On rappelle que, pour un point O et un réel α de ]0, π[, l'image d'un point M distinct de O par la rotation directe (respectivement indirecte) de centre O et d'angle α est le point M' tel que OM' = OM et que l'angle MOM' mesure α, M' étant obtenu en tournant autour de O à partir de M dans le sens direct (respectivement indirect) ; le point O est sa propre image.
+
+Soit ABCDEF un hexagone régulier de centre O et de côté 2, dont les sommets A, B, C, D, E, F se succèdent dans le sens direct. On rappelle que les six triangles OAB, OBC, OCD, ODE, OEF et OFA sont équilatéraux. On note r la rotation directe de centre O et d'angle π/3.
+
+1. Déterminer r(A), r(B), r(E), r(F) et r(O).
+2. Déterminer l'image par r :
+   a) du segment [AB] ;
+   b) du triangle OAB ;
+   c) de la droite (AD).
+3. Soit r' la rotation directe de centre O et d'angle 2π/3.
+   a) Déterminer r'(A), r'(C) et r'(E).
+   b) En déduire que le triangle ACE est équilatéral.
+4. Déterminer l'image du point C, puis celle du point O, par la rotation directe de centre B et d'angle π/3.
+
+### Corrigé
+
+**1.** Chaque triangle OAB, OBC, … est équilatéral, donc OA = OB = … = 2 et chaque angle au centre AOB, BOC, … mesure π/3. Les sommets se succèdent dans le sens direct, donc en tournant de π/3 autour de O dans le sens direct, chaque sommet va sur le suivant :
+
+    r(A) = B,   r(B) = C,   r(E) = F,   r(F) = A,   r(O) = O
+
+**2. a)** L'image d'un segment est le segment joignant les images : r⟨[AB]⟩ = [BC].
+
+**b)** r(O) = O, r(A) = B et r(B) = C, donc r⟨OAB⟩ est le triangle OBC.
+
+**c)** r(A) = B et r(D) = E, donc r⟨(AD)⟩ = (BE). (Les deux droites passent par O, centre de r, et l'angle entre elles mesure π/3.)
+
+**3. a)** L'angle AOC mesure 2π/3 (deux angles de π/3), OA = OC, et C est obtenu à partir de A en tournant dans le sens direct : r'(A) = C. De même r'(C) = E et r'(E) = A.
+
+**b)** Une rotation conserve les distances : r'(A) = C et r'(C) = E donnent CE = AC, et r'(C) = E et r'(E) = A donnent EA = CE. Donc AC = CE = EA : le triangle ACE est équilatéral.
+
+**4.** Le triangle OBC est équilatéral : BC = BO et l'angle CBO mesure π/3. En tournant de π/3 autour de B dans le sens direct, on passe de C à O : l'image de C est O.
+De même, le triangle OAB est équilatéral : BO = BA et l'angle OBA mesure π/3 ; l'image de O est A.
+(Contrôle : l'angle CBA de l'hexagone mesure 2π/3 = π/3 + π/3.)

@@ -197,7 +197,7 @@ check(r2(shoelace) == 30.62, "5b: aire ~ 30.62")
 check(close(fangle(D, Be, Ce), angB - 30) and r2(fangle(D, Be, Ce)) == 23.13, "5c: angle DBC ~ 23.13")
 
 
-# ======================= Exercice 2, partie A : le toit =======================
+# ======================= Exercice 2 : le toit =======================
 # [BC] = 8 horizontal, angle ABC = 30, angle ACB = 60 (A built in floats from the angles)
 Bf, Cf = (0.0, 0.0), (8.0, 0.0)
 Af = finter(Bf, fdir(30), Cf, fdir(180 - 60))
@@ -236,28 +236,76 @@ check(panel == 40 * S3 and panel * panel == 100 * n2(A, B), "4: aire du pan 10 x
 check(r2(10 * fdist(A, B)) == 69.28, "4: aire ~ 69.28")
 
 
-# ======================= Exercice 2, partie B : l'echelle =======================
-# wall foot W = (0, 0), wall = positive y-axis, ladder foot P = (x, 0), top S on the wall with PS = 6
-def ladder(x):
-    W, P = (0.0, 0.0), (x, 0.0)
-    S = (0.0, math.sqrt(36 - x * x))
-    check(close(fdist(P, S), 6) and close(fangle(P, W, S), 90), "echelle de 6 m, mur perpendiculaire au sol")
-    return fangle(S, P, W), S[1]
-def safe(a): return 65 - 1e-9 <= a <= 75 + 1e-9
-alpha_a, h_a = ladder(2.0)
-check(close(math.cos(deg(alpha_a)), 1 / 3) and r2(alpha_a) == 70.53, "5a: cos a = 2/6 = 1/3, a ~ 70.53")
-check(safe(alpha_a), "5a: recommandation respectee")
-check(close(h_a * h_a, 32) and close(h_a, 4 * math.sqrt(2)) and r2(h_a) == 5.66, "5a: hauteur^2 = 32, hauteur 4 sqrt 2 ~ 5.66")
-alpha_b, h_b = ladder(3.0)
-check(close(math.cos(deg(alpha_b)), 0.5) and close(alpha_b, 60) and not safe(alpha_b), "5b: cos a = 1/2, a = 60, non respectee")
-check(close(h_b * h_b, 27) and close(h_b, 3 * math.sqrt(3)) and close(h_b, 6 * float(SIN60)) and r2(h_b) == 5.20,
-      "5b: hauteur^2 = 27, hauteur 3 sqrt 3 = 6 sin 60 ~ 5.20")
-x75 = 6 * math.cos(deg(75))
-alpha_c, h_c = ladder(x75)
-check(close(alpha_c, 75) and safe(alpha_c) and r2(x75) == 1.55, "5c: a = 75 respecte la regle, pied a 6 cos 75 ~ 1.55")
-check(close(h_c, 6 * math.sin(deg(75))) and r2(h_c) == 5.80, "5c: hauteur 6 sin 75 ~ 5.80")
-verdicts = [h >= 5.5 and safe(a) for a, h in ((alpha_a, h_a), (alpha_b, h_b), (alpha_c, h_c))]
-check(verdicts == [True, False, True], "5d: fenetre a 5.5 m atteinte en respectant la regle dans a) et c) seulement")
-check(h_b < 5.5, "5d: en b) la fenetre n'est pas atteinte")
+# ======================= Exercice 3 : identites, cos 15, sin 15, tan 15 =======================
+class Q23:
+    """exact numbers a + b sqrt2 + c sqrt3 + d sqrt6 with fraction coefficients"""
+    def __init__(self, a=0, b=0, c=0, d=0): self.v = tuple(F(x) for x in (a, b, c, d))
+    def __add__(s, o): o = o if isinstance(o, Q23) else Q23(o); return Q23(*(x + y for x, y in zip(s.v, o.v)))
+    __radd__ = __add__
+    def __neg__(s): return Q23(*(-x for x in s.v))
+    def __sub__(s, o): return s + (-(o if isinstance(o, Q23) else Q23(o)))
+    def __rsub__(s, o): return Q23(o) - s
+    def __mul__(s, o):
+        o = o if isinstance(o, Q23) else Q23(o)
+        a, b, c, d = s.v; e, f, g, h = o.v
+        return Q23(a*e + 2*b*f + 3*c*g + 6*d*h, a*f + b*e + 3*c*h + 3*d*g, a*g + c*e + 2*b*h + 2*d*f, a*h + d*e + b*g + c*f)
+    __rmul__ = __mul__
+    def conj_inv(s):
+        """1/s by brute force: solve s * t = 1 over Q (4 linear equations)"""
+        a, b, c, d = s.v
+        M = [[a, 2*b, 3*c, 6*d], [b, a, 3*d, 3*c], [c, 2*d, a, 2*b], [d, c, b, a]]
+        rhs = [F(1), F(0), F(0), F(0)]
+        n = 4; Mx = [row[:] + [rhs[i]] for i, row in enumerate(M)]
+        for col in range(n):
+            piv = next(r for r in range(col, n) if Mx[r][col] != 0); Mx[col], Mx[piv] = Mx[piv], Mx[col]
+            for r in range(n):
+                if r != col and Mx[r][col] != 0:
+                    k = Mx[r][col] / Mx[col][col]; Mx[r] = [x - k * y for x, y in zip(Mx[r], Mx[col])]
+        return Q23(*(Mx[i][n] / Mx[i][i] for i in range(n)))
+    def __truediv__(s, o): o = o if isinstance(o, Q23) else Q23(o); return s * o.conj_inv()
+    def __rtruediv__(s, o): return Q23(o) / s
+    def __eq__(s, o): o = o if isinstance(o, Q23) else Q23(o); return s.v == o.v
+    def __float__(s): a, b, c, d = s.v; return float(a) + float(b) * math.sqrt(2) + float(c) * math.sqrt(3) + float(d) * math.sqrt(6)
+R2, R3, R6 = Q23(0, 1), Q23(0, 0, 1), Q23(0, 0, 0, 1)
+check(R2 * R2 == 2 and R3 * R3 == 3 and R2 * R3 == R6, "Q23 : regles de calcul")
+# Partie A
+for deg_x in (10, 25, 40, 55, 70, 85):
+    x = math.radians(deg_x)
+    check(close(1 + math.tan(x) ** 2, 1 / math.cos(x) ** 2), "ex3 1: 1 + tan^2 = 1/cos^2")
+    check(close((math.sin(x) + math.cos(x)) ** 2 + (math.sin(x) - math.cos(x)) ** 2, 2), "ex3 2: somme = 2")
+cx = Q23(0, F(2, 3))
+check(1 - cx * cx == Q23(F(1, 9)), "ex3 3: sin^2 x = 1/9")
+sx = Q23(F(1, 3)); tx = sx / cx
+check(tx == Q23(0, F(1, 4)), "ex3 3: tan x = sqrt2/4")
+check(1 + tx * tx == Q23(F(9, 8)) == 1 / (cx * cx), "ex3 3: 1 + tan^2 = 9/8 = 1/cos^2")
+xa = math.acos(float(cx)); check(close(math.sin(xa), 1 / 3) and close(math.tan(xa), math.sqrt(2) / 4), "ex3 3: controle flottant")
+# Partie B : A = (0, 0), B on the positive x-axis, C = (0, 2)
+SIN30, TAN30 = Q23(F(1, 2)), Q23(0, 0, F(1, 3))
+BCx = Q23(2) / SIN30; ABx = Q23(2) / TAN30
+check(BCx == 4 and ABx == 2 * R3 and ABx * ABx + 4 == BCx * BCx, "ex3 4: BC = 4, AB = 2 sqrt3, Pythagore")
+Af, Bf, Cf = (0.0, 0.0), (float(ABx), 0.0), (0.0, 2.0)
+check(close(fangle(Af, Bf, Cf), 30) and close(fangle(Bf, Af, Cf), 90), "ex3: figure, angle ABC = 30, rectangle en A")
+ADx = ABx + BCx
+Df = (float(ADx), 0.0)
+check(close(fdist(Bf, Df), fdist(Bf, Cf)) and Df[0] > Bf[0], "ex3 5: BD = BC, B entre A et D")
+check(close(fangle(Df, Bf, Cf), 150) and close(fangle(Bf, Df, Cf), 15) and close(fangle(Bf, Cf, Df), 15), "ex3 5a: DBC = 150, BDC = BCD = 15")
+check(ADx == 4 + 2 * R3, "ex3 5b: AD = 4 + 2 sqrt3")
+tan15 = Q23(2) / ADx
+check(tan15 == 2 - R3 and close(float(tan15), math.tan(math.radians(15))), "ex3 5b: tan 15 = 2 - sqrt3")
+CD2 = 4 + ADx * ADx
+check(CD2 == 32 + 16 * R3, "ex3 5c: CD^2 = 32 + 16 sqrt3")
+check((R6 + R2) * (R6 + R2) == 8 + 4 * R3 and 4 * (R6 + R2) * (R6 + R2) == CD2, "ex3 5c: (sqrt6 + sqrt2)^2 = 8 + 4 sqrt3")
+CD = 2 * (R6 + R2)
+check(close(float(CD), fdist(Cf, Df)), "ex3 5c: CD = 2(sqrt6 + sqrt2) (mesure)")
+sin15, cos15 = Q23(2) / CD, ADx / CD
+check(sin15 == (R6 - R2) * F(1, 4) and cos15 == (R6 + R2) * F(1, 4), "ex3 5d: sin 15 et cos 15")
+check(close(float(sin15), math.sin(math.radians(15))) and close(float(cos15), math.cos(math.radians(15))), "ex3 5d: controle flottant")
+check(R3 * R6 == 3 * R2 and (2 + R3) * (R6 - R2) == R6 + R2, "ex3 5d: (2 + sqrt3)(sqrt6 - sqrt2) = sqrt6 + sqrt2")
+check(1 + tan15 * tan15 == 8 - 4 * R3 == 1 / (cos15 * cos15), "ex3 6a: 1 + tan^2 15 = 8 - 4 sqrt3 = 1/cos^2 15")
+check(cos15 * cos15 == (2 + R3) * F(1, 4), "ex3 6a: cos^2 15 = (2 + sqrt3)/4")
+check(close(math.sin(math.radians(75)), float(cos15)) and close(math.cos(math.radians(75)), float(sin15)), "ex3 6b: sin 75 = cos 15, cos 75 = sin 15")
+check(r2(float(sin15)) == 0.26 and r2(float(tan15)) == 0.27, "ex3 6c: 0.26 et 0.27")
+check(round(math.sin(math.radians(15)), 4) == 0.2588 and round(math.tan(math.radians(15)), 4) == 0.2679, "ex3 6c: calculatrice")
+
 
 print(f"all {ok} checks passed")

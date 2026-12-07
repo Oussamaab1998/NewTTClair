@@ -172,4 +172,23 @@ check(sub(N, M) == mul(F(1, 2), sub(B, C)), "MN = BC/2 (droite des milieux)")
 rib = sum(math.sqrt(d2(P, Q)) for P, Q in [(A, D), (D, M), (M, N), (N, A)])
 check(abs(rib - (6 + 4 * math.sqrt(3))) < 1e-9 and round(rib, 2) == 12.93, "ruban 6 + 4 sqrt3 ~ 12.93")
 
+
+# ================= Exercice 3 : tetraedre, droites coplanaires ou non =================
+for A, B, C, D in tetras:
+    I = mid(A, B); J = mid(A, C); K = add(A, mul(F(1, 3), sub(D, A)))
+    check(parallel(sub(J, I), sub(C, B)), "(IJ) // (BC)")
+    check(not coplanar(I, J, B, D), "(IJ), (BD) non coplanaires")
+    check(coplanar(I, K, B, D) and not parallel(sub(K, I), sub(D, B)), "(IK), (BD) coplanaires, non paralleles")
+    L = sub(mul(2, B), D); L2 = sub(mul(2, C), D)
+    check(mid(D, L) == B and mid(D, L2) == C, "L, L' symetriques de D")
+    check(comps(sub(K, I), sub(B, A), sub(D, A)) == (F(-1, 2), F(1, 3)), "IK (-1/2, 1/3)")
+    check(comps(sub(L, I), sub(B, A), sub(D, A)) == (F(3, 2), F(-1)), "IL (3/2, -1)")
+    check(sub(L, I) == mul(-3, sub(K, I)) and sub(L2, J) == mul(-3, sub(K, J)), "IL = -3 IK, JL' = -3 JK")
+    check(line_inter(I, K, B, D) == L and line_inter(J, K, C, D) == L2, "intersections L, L'")
+    check(in_plane(L, I, J, K) and in_plane(L2, I, J, K) and in_plane(L, B, C, D) and in_plane(L2, B, C, D), "L, L' dans les deux plans")
+    check(not in_plane(I, B, C, D) and L != L2, "plans distincts, L != L'")
+    check(parallel(sub(L2, L), sub(C, B)), "(LL') // (BC)")
+    N = mid(B, C); G = bary(B, C, D)
+    check(on_line(G, D, N) and not coplanar(D, G, A, B), "(DG), (AB) non coplanaires")
+
 print(f"all {ok} checks passed")

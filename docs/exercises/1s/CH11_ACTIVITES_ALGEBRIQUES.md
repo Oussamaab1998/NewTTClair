@@ -1,11 +1,13 @@
 # 1ère année — Chapitre 11 : Activités algébriques
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé) ; exercice 2 = basic (nouveau en A5 : développer, factoriser, valeur numérique ; il remplace l'ancien problème « la boîte sans couvercle », qu'aucun devoir n'a) ; exercice 3 = hard (nouveau en A5 : factoriser x⁴ − 10x² + 9 puis en déduire une divisibilité, simplifier une fraction rationnelle, a + b et ab donnés).
+- Sources suivies : `docs/content/sources/1s.md`, chapitre 11 ; devoirs DC2-20a, DC4-17b, DS1-19a, SG 384 (identifiants de ce fichier). Énoncés et nombres sont les nôtres.
 - Programme sept. 2005 (1ère année secondaire), p. 9, activités algébriques : identités remarquables ; additionner, soustraire et multiplier des expressions algébriques ; calculer la valeur numérique d'une expression littérale ; développer, factoriser et simplifier des expressions en utilisant les produits remarquables ; résoudre des problèmes d'optimisation en modélisant des situations réelles.
 - Manuel CNP (partie 2, p. 169–184) : expressions littérales tirées de situations (pourcentages, volumes) ; valeur numérique exacte, approchée ou arrondie ; distributivité (a + b)(c + d) = ac + ad + bc + bd ; identités remarquables (a + b)², (a − b)², a² − b² = (a − b)(a + b), (a + b)³, (a − b)³, a³ − b³ = (a − b)(a² + ab + b²), a³ + b³ = (a + b)(a² − ab + b²) ; factoriser, c'est transformer une somme ou une différence en produit ; égalité de deux expressions (on ne modifie pas une égalité en ajoutant un même terme à ses deux membres, ni en les multipliant par un même nombre non nul) ; calcul mental ; recherche des valeurs qui annulent une expression (activité 16) ; situations de mesure de grandeurs.
 - La règle « un produit est nul si et seulement si l'un de ses facteurs est nul » n'est énoncée qu'au chapitre 13 : le corrigé de l'exercice 1 (question 2) la remplace par un raisonnement direct avec la règle des signes du chapitre 10. Aucune théorie du second degré n'est utilisée.
-- Outils autorisés : ce chapitre, les chapitres 9 et 10 (racines carrées, règles de signe et de comparaison, arrondi) et les acquis du collège (aire du carré et du rectangle, volume du pavé droit, 1 L = 1000 cm³). Pas de fonctions (chapitres 12 et 14), pas d'équations ni d'inéquations comme objet d'étude (chapitre 13).
-- Notation : E(x) est la valeur de l'expression E pour le réel x ; × désigne le produit de deux nombres ; ]0, 10[ est l'intervalle ouvert.
+- Outils autorisés : ce chapitre, les chapitres 9 et 10 (racines carrées, règles de signe et de comparaison, arrondi) et les acquis du collège. Pas de fonctions (chapitres 12 et 14), pas d'équations ni d'inéquations comme objet d'étude (chapitre 13).
+- Notation : E(x) est la valeur de l'expression E pour le réel x ; × désigne le produit de deux nombres .
 - Toutes les valeurs et identités sont vérifiées par `check_ch11.py` (calcul exact en fractions, identités comparées coefficient par coefficient et sur de nombreux rationnels).
 
 ---
@@ -88,78 +90,90 @@ Pour x = 1000 : 1001³ − 999³ = 6 × 1 000 000 + 2 = 6 000 002.
 
 ---
 
-## Exercice 2 — La boîte sans couvercle (problème d'optimisation)
+## Exercice 2 — Développer, factoriser, calculer une valeur
 
-Dans une feuille de carton carrée de 20 cm de côté, on découpe aux quatre coins quatre carrés identiques de côté x cm. On relève ensuite les quatre bords pour obtenir une boîte sans couvercle, en forme de pavé droit, dont le fond est un carré.
+1. Développer et réduire :
 
-1. a) Expliquer pourquoi 0 < x < 10. Exprimer en fonction de x le côté du fond et la hauteur de la boîte.
-   b) On note S(x) l'aire du carton qui forme la boîte (le fond et les quatre faces latérales). En pensant aux quatre coins retirés, montrer que S(x) = 400 − 4x².
-   c) Retrouver S(x) en additionnant l'aire du fond et celles des quatre faces latérales, puis en factorisant : montrer que S(x) = (20 − 2x)(20 + 2x).
-   d) Écrire S(x) comme le produit de trois facteurs, dont l'un est un nombre, puis calculer S(2.5) avec cette forme.
-2. On note V(x) le volume de la boîte, en cm³.
-   a) Montrer que V(x) = x(20 − 2x)², puis que V(x) = 4x(10 − x)².
-   b) Développer et réduire V(x).
-3. Recopier et compléter le tableau suivant, puis indiquer, parmi ces valeurs entières de x, celle qui donne la boîte de plus grand volume.
+       A = (x − 3)²          B = (2x + 1)(2x − 1)          C = (x + 2)³
 
-       x (cm)      |  1    2    3    4    5    6    7    8    9
-       V(x) (cm³)  |
+2. Factoriser :
 
-4. a) Calculer la valeur exacte de V(10/3), puis son arrondi au centième.
-   b) Montrer que pour tout réel x :
+       D = 9x² − 16          E = x² + 10x + 25          F = (x + 1)(x − 2) + 3(x + 1)          G = x³ − 27
 
-          16000 − 27 V(x) = 4(3x − 10)²(40 − 3x)
-
-   c) En déduire que, pour tout x de ]0, 10[, V(x) ≤ 16000/27. Pour quelle valeur de x le volume de la boîte est-il le plus grand ? Donner les dimensions de cette boîte.
-5. Peut-on fabriquer de cette façon une boîte de 0.5 litre ? une boîte de 0.6 litre ? (On rappelle que 1 L = 1000 cm³.)
+3. On considère, pour tout réel x, H(x) = (x − 2)² − 9.
+   a) Factoriser H(x).
+   b) Développer et réduire H(x).
+   c) En choisissant la forme la mieux adaptée, calculer H(0), H(−1) et H(√2).
 
 ### Corrigé
 
-**1. a)** x est une longueur, donc x > 0. Le long de chaque côté de 20 cm, on retire deux carrés de côté x : il faut 2x < 20, soit x < 10, pour qu'il reste un fond.
-Le fond est un carré de côté 20 − 2x (en cm) et la hauteur de la boîte est x (en cm).
+**1.**
 
-**b)** La feuille a une aire de 20² = 400 cm² et on retire quatre carrés d'aire x² chacun : S(x) = 400 − 4x².
+- A = x² − 2 × x × 3 + 3² = x² − 6x + 9.
+- B = (2x)² − 1² = 4x² − 1.
+- C = x³ + 3 × x² × 2 + 3 × x × 2² + 2³ = x³ + 6x² + 12x + 8.
 
-**c)** Le fond a pour aire (20 − 2x)². Chaque face latérale est un rectangle de dimensions 20 − 2x et x, d'aire x(20 − 2x). Donc
+**2.**
 
-    S(x) = (20 − 2x)² + 4x(20 − 2x) = (20 − 2x)[(20 − 2x) + 4x] = (20 − 2x)(20 + 2x)
+- D = (3x)² − 4² = (3x − 4)(3x + 4).
+- E = x² + 2 × x × 5 + 5² = (x + 5)².
+- F = (x + 1)[(x − 2) + 3] = (x + 1)(x + 1) = (x + 1)² (facteur commun x + 1).
+- G = x³ − 3³ = (x − 3)(x² + 3x + 9).
 
-On retrouve le résultat du b) : (20 − 2x)(20 + 2x) = 20² − (2x)² = 400 − 4x².
+**3. a)** H(x) = (x − 2)² − 3² = [(x − 2) − 3][(x − 2) + 3] = (x − 5)(x + 1).
 
-**d)** 20 − 2x = 2(10 − x) et 20 + 2x = 2(10 + x), donc S(x) = 4(10 − x)(10 + x).
-S(2.5) = 4 × 7.5 × 12.5 = 30 × 12.5 = 375 cm². (Contrôle : 400 − 4 × 6.25 = 375.)
+**b)** H(x) = x² − 4x + 4 − 9 = x² − 4x − 5. (Contrôle : (x − 5)(x + 1) = x² + x − 5x − 5 = x² − 4x − 5.)
 
-**2. a)** Volume du pavé droit = aire du fond × hauteur : V(x) = (20 − 2x)² × x = x(20 − 2x)².
-Comme 20 − 2x = 2(10 − x), (20 − 2x)² = 4(10 − x)², donc V(x) = 4x(10 − x)².
+**c)**
 
-**b)** (20 − 2x)² = 400 − 80x + 4x², donc V(x) = x(400 − 80x + 4x²) = 4x³ − 80x² + 400x.
+- H(0) : forme développée, H(0) = −5.
+- H(−1) : forme factorisée, H(−1) = (−6) × 0 = 0.
+- H(√2) : forme développée, H(√2) = 2 − 4√2 − 5 = −3 − 4√2.
 
-**3.** Avec la forme V(x) = 4x(10 − x)² (par exemple V(3) = 12 × 49 = 588) :
+---
 
-    x (cm)      |   1     2     3     4     5     6     7     8     9
-    V(x) (cm³)  |  324   512   588   576   500   384   252   128    36
+## Exercice 3 — Factoriser pour calculer, simplifier, diviser
 
-Parmi ces valeurs entières, x = 3 cm donne le plus grand volume : 588 cm³.
+1. On considère, pour tout réel x, P(x) = x⁴ − 10x² + 9.
+   a) Montrer que P(x) = (x² − 5)² − 16.
+   b) En déduire une factorisation de P(x) en un produit de quatre facteurs du premier degré.
+   c) Sans calculatrice, montrer que le nombre N = 2027⁴ − 10 × 2027² + 9 est divisible par 2024, et écrire N comme un produit de quatre entiers.
+2. a) Factoriser x³ − 8 et x² − 4.
+   b) Pour tout réel x différent de 2 et de −2, on pose F(x) = (x³ − 8)/(x² − 4). Montrer que F(x) = (x² + 2x + 4)/(x + 2).
+   c) Calculer F(√3) et l'écrire sans radical au dénominateur.
+3. a et b sont deux réels tels que a + b = 5 et ab = 3.
+   a) Calculer a² + b² et (a − b)².
+   b) Développer (a + b)³ et en déduire a³ + b³.
+   c) Retrouver a³ + b³ à l'aide de l'identité a³ + b³ = (a + b)(a² − ab + b²).
 
-**4. a)** V(10/3) = 4 × (10/3) × (10 − 10/3)² = (40/3) × (20/3)² = (40/3) × (400/9) = 16000/27.
-16000/27 = 592.592…, donc l'arrondi au centième est 592.59 cm³.
+### Corrigé
 
-**b)** (3x − 10)² = 9x² − 60x + 100, puis
+**1. a)** (x² − 5)² − 16 = x⁴ − 10x² + 25 − 16 = x⁴ − 10x² + 9 = P(x).
 
-    (9x² − 60x + 100)(40 − 3x) = 360x² − 27x³ − 2400x + 180x² + 4000 − 300x
-                               = −27x³ + 540x² − 2700x + 4000
+**b)** P(x) = (x² − 5)² − 4² = (x² − 5 − 4)(x² − 5 + 4) = (x² − 9)(x² − 1).
+Puis x² − 9 = (x − 3)(x + 3) et x² − 1 = (x − 1)(x + 1), donc
 
-En multipliant par 4 : 4(3x − 10)²(40 − 3x) = −108x³ + 2160x² − 10800x + 16000.
-D'autre part 27 V(x) = 27(4x³ − 80x² + 400x) = 108x³ − 2160x² + 10800x, donc 16000 − 27 V(x) = −108x³ + 2160x² − 10800x + 16000. Les deux expressions sont égales pour tout réel x.
+    P(x) = (x − 3)(x − 1)(x + 1)(x + 3)
 
-**c)** Soit x ∈ ]0, 10[.
+**c)** N = P(2027) = (2027 − 3)(2027 − 1)(2027 + 1)(2027 + 3) = 2024 × 2026 × 2028 × 2030.
+N = 2024 × (2026 × 2028 × 2030), où 2026 × 2028 × 2030 est un entier : N est divisible par 2024.
 
-- (3x − 10)² ≥ 0, comme tout carré ;
-- x < 10 donne 3x < 30, donc 40 − 3x > 10 > 0 ;
-- 4 > 0.
+**2. a)** x³ − 8 = x³ − 2³ = (x − 2)(x² + 2x + 4) et x² − 4 = (x − 2)(x + 2).
 
-Le produit 4(3x − 10)²(40 − 3x) est donc positif ou nul : 16000 − 27 V(x) ≥ 0, soit 27 V(x) ≤ 16000. En multipliant par 1/27, réel positif : V(x) ≤ 16000/27.
-Égalité : si x = 10/3, alors 3x − 10 = 0, le produit est nul et V(10/3) = 16000/27 (comme au a)). Si x ≠ 10/3, alors 3x − 10 ≠ 0 et (3x − 10)² = (3x − 10) × (3x − 10) est le produit de deux réels non nuls de même signe, donc strictement positif ; 4 et 40 − 3x sont aussi strictement positifs. Le produit 4(3x − 10)²(40 − 3x) est alors strictement positif, donc V(x) < 16000/27.
-Le volume est le plus grand pour x = 10/3 cm (environ 3.33 cm) ; il vaut alors 16000/27 cm³, environ 592.59 cm³. La boîte a un fond carré de côté 20 − 20/3 = 40/3 cm (environ 13.33 cm) et une hauteur de 10/3 cm.
+**b)** Pour x ≠ 2 et x ≠ −2, x − 2 ≠ 0 et x + 2 ≠ 0. On simplifie par x − 2 :
 
-**5.** 0.5 L = 500 cm³. D'après le tableau, V(5) = 500 : avec x = 5 cm, on obtient une boîte de 0.5 L (fond de 10 cm de côté, hauteur 5 cm).
-0.6 L = 600 cm³. Or le volume ne dépasse jamais 16000/27 ≈ 592.59 cm³ < 600 cm³ : on ne peut pas fabriquer une boîte de 0.6 L de cette façon.
+    F(x) = (x − 2)(x² + 2x + 4) / ((x − 2)(x + 2)) = (x² + 2x + 4)/(x + 2)
+
+**c)** √3 est différent de 2 et de −2. F(√3) = (3 + 2√3 + 4)/(√3 + 2) = (7 + 2√3)/(2 + √3).
+(2 + √3)(2 − √3) = 4 − 3 = 1. On multiplie le numérateur et le dénominateur par 2 − √3 :
+
+    F(√3) = (7 + 2√3)(2 − √3) / 1 = 14 − 7√3 + 4√3 − 6 = 8 − 3√3
+
+**3. a)** a² + b² = (a + b)² − 2ab = 25 − 6 = 19.
+(a − b)² = a² + b² − 2ab = 19 − 6 = 13.
+
+**b)** (a + b)³ = a³ + 3a²b + 3ab² + b³ = a³ + b³ + 3ab(a + b). Donc
+
+    a³ + b³ = (a + b)³ − 3ab(a + b) = 125 − 3 × 3 × 5 = 125 − 45 = 80
+
+**c)** a² − ab + b² = 19 − 3 = 16, donc a³ + b³ = 5 × 16 = 80 : on retrouve le résultat.

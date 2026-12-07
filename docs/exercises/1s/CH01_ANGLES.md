@@ -1,6 +1,9 @@
 # 1ère année — Chapitre 1 : Angles
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé : il a la forme des devoirs) ; exercice 2 = basic (histoire de l'horloge, gardée comme exercice de base) ; exercice 3 = hard (nouveau : chaîne sur un cercle, losange, second cercle).
+- Sources suivies : `docs/content/sources/1s.md`, chapitre 1 ; devoirs de contrôle n°1 DC1-17a, DC1-18a, DC1-18c, DC1-19a, SG 410, DC1-21a (identifiants de ce fichier).
+- Habitudes des devoirs : « I = A*C » signifie que I est le milieu du segment [AC] (notation des devoirs de 1ère année) ; « Justifier » demande de nommer la propriété utilisée.
 - Programme officiel (septembre 2005), 1ère année, p. 10, « Activités géométriques » : configurations de base dans le plan ; montrer que deux droites sont parallèles en utilisant la propriété des angles alternes-internes ; reconnaître certains lieux géométriques (médiatrice, bissectrice, cercle) ; construire un polygone régulier connaissant son centre et un sommet. P. 14, « Activités sur les mesures de grandeurs » : angles, temps ; mesurer des angles en utilisant l'angle inscrit et l'angle au centre associé.
 - Manuel CNP, chapitre 1 (p. 9–22) : angles et figures de base (somme des angles d'un triangle, triangles isocèle et équilatéral ; l'angle extérieur d'un triangle est vu en activité) ; deux droites parallèles forment avec une sécante des angles alternes-internes égaux, des angles correspondants égaux et des angles intérieurs d'un même côté supplémentaires, avec les trois réciproques ; si un côté d'un triangle est un diamètre de son cercle circonscrit, le triangle est rectangle ; les points P tels que l'angle APB mesure 90° forment le cercle de diamètre [AB] privé de A et de B ; un angle inscrit est égal à la moitié de l'angle au centre qui intercepte le même arc ; deux angles inscrits qui interceptent le même arc sont égaux.
 - Outils autorisés : ce chapitre et les acquis du collège (bissectrice, médiatrice, parallélogramme et losange, théorème de Pythagore, aire d'un secteur circulaire, rapporteur). Pas de théorème de Thalès (chapitre 2), pas de rapports trigonométriques (chapitre 3).
@@ -131,3 +134,61 @@ La surface balayée est un secteur circulaire de rayon 9 cm et d'angle 120° :
 
 **b)** À 4 h, l'aiguille des heures est dirigée vers H₄, à 120° de [OH₁₂). En 20 minutes, c'est-à-dire un tiers d'heure, elle tourne de 30° / 3 = 10° : à 4 h 20, elle est à 130° de [OH₁₂).
 À 4 h 20, l'aiguille des minutes est dirigée vers H₄, à 120° de [OH₁₂). Les deux aiguilles forment donc un angle de 130° − 120° = 10°.
+
+---
+
+## Exercice 3 — Cercle, angles inscrits et losange
+
+(C) est un cercle de centre O et de rayon 4 cm, et [AB] est un diamètre de (C). C est un point de (C) tel que l'angle ABC mesure 60°. Faire une figure.
+
+1. a) Montrer que le triangle ABC est rectangle en C. Calculer l'angle BAC.
+   b) Montrer que le triangle OBC est équilatéral. En déduire BC et l'angle AOC.
+2. Soit I = A*C.
+   a) Justifier que la droite (OI) est la médiatrice du segment [AC].
+   b) En déduire que (OI) // (BC).
+   c) Calculer l'angle AOI.
+3. La demi-droite [OI) coupe le cercle (C) en D.
+   a) Montrer que les triangles OAD et OCD sont équilatéraux.
+   b) En déduire que le quadrilatère OADC est un losange.
+4. a) Calculer l'angle inscrit ABD. En déduire que la demi-droite [BD) est la bissectrice de l'angle ABC.
+   b) Calculer l'angle ACD de deux façons : comme angle inscrit, puis à l'aide des triangles OAC et OCD.
+5. Soit (C') le cercle de centre D passant par O. La droite (OD) recoupe (C') en E.
+   a) Montrer que les points A et C appartiennent à (C').
+   b) Montrer que le triangle OAE est rectangle en A. En déduire que (AE) ⟂ (AB).
+   c) Calculer l'angle AEC.
+   d) En déduire que le triangle ACE est équilatéral. Vérifier, à l'aide du théorème de Pythagore, que AE = AC = 4√3 cm.
+
+### Corrigé
+
+**1. a)** Le triangle ABC est inscrit dans le cercle (C) et son côté [AB] est un diamètre de ce cercle : il est rectangle en C.
+La somme des angles du triangle ABC vaut 180°, donc l'angle BAC mesure 180° − 90° − 60° = 30°.
+
+**b)** OB = OC = 4 cm (rayons) : le triangle OBC est isocèle en O. Son angle OBC est l'angle ABC (O ∈ [AB]), il mesure 60°. Un triangle isocèle qui a un angle de 60° est équilatéral (ses angles à la base mesurent 60°, donc le troisième aussi : 180° − 60° − 60° = 60°).
+Donc BC = OB = 4 cm et l'angle BOC mesure 60°. Les points A, O et B sont alignés et O est entre A et B : les angles AOC et COB sont supplémentaires, donc l'angle AOC mesure 180° − 60° = 120°.
+
+**2. a)** OA = OC (rayons) : O est équidistant de A et de C, il appartient à la médiatrice de [AC]. I = A*C, donc I appartient aussi à cette médiatrice. O et I sont deux points distincts de la médiatrice (O est sur (AB), I est sur (AC), et ces deux droites n'ont en commun que le point A, qui n'est ni O ni I) : la droite (OI) est la médiatrice de [AC].
+
+**b)** (OI) est la médiatrice de [AC], donc (OI) ⟂ (AC). D'après 1. a), (BC) ⟂ (AC). Deux droites perpendiculaires à une même droite sont parallèles : (OI) // (BC).
+
+**c)** Les droites parallèles (OI) et (BC) sont coupées par la sécante (AB). Les points I et C sont du même côté de (AB), et les demi-droites [OA) et [BA) ont le même sens : les angles AOI et ABC sont correspondants, donc égaux. L'angle AOI mesure 60°.
+
+**3. a)** D est sur la demi-droite [OI), donc l'angle AOD est l'angle AOI : 60°. De plus OA = OD = 4 cm (rayons). Le triangle OAD est isocèle en O avec un angle de 60° : il est équilatéral.
+I est sur le segment [AC], donc à l'intérieur de l'angle AOC, et D est sur la demi-droite [OI) : D est aussi à l'intérieur de l'angle AOC. L'angle DOC mesure donc 120° − 60° = 60°. Et OD = OC = 4 cm : le triangle OCD est aussi équilatéral.
+
+**b)** D'après a) : OA = AD = DC = CO = 4 cm. Le quadrilatère OADC a ses quatre côtés égaux : c'est un losange.
+
+**4. a)** L'angle ABD est un angle inscrit dans (C) : il intercepte l'arc AD qui ne contient pas B. L'angle au centre associé est l'angle AOD, qui mesure 60°. Un angle inscrit est égal à la moitié de l'angle au centre qui intercepte le même arc : l'angle ABD mesure 30°.
+De même, l'angle inscrit DBC intercepte l'arc DC qui ne contient pas B ; l'angle au centre associé DOC mesure 60°, donc l'angle DBC mesure 30°. Les angles ABD et DBC sont égaux (30° = 60° / 2) : la demi-droite [BD) est la bissectrice de l'angle ABC.
+
+**b)** Première façon : l'angle inscrit ACD intercepte le même arc AD que l'angle ABD (C n'est pas sur cet arc). Deux angles inscrits qui interceptent le même arc sont égaux : l'angle ACD mesure 30°.
+Deuxième façon : le triangle OAC est isocèle en O avec un angle AOC de 120°, donc l'angle OCA mesure (180° − 120°) / 2 = 30°. Le triangle OCD est équilatéral, donc l'angle OCD mesure 60°. Dans le losange OADC, la diagonale [CA] est la bissectrice de l'angle OCD, donc l'angle ACD mesure 60° / 2 = 30° (et l'on retrouve OCA = 30°).
+
+**5. a)** D'après 3. a), DA = DO = 4 cm et DC = DO = 4 cm. Le cercle (C') a pour centre D et pour rayon DO = 4 cm : A et C appartiennent à (C').
+
+**b)** E est sur (C') et sur la droite (OD), avec E ≠ O : [OE] est un diamètre de (C') (D est le milieu de [OE]). Le triangle OAE est inscrit dans (C') et son côté [OE] est un diamètre : il est rectangle en A.
+Donc (AE) ⟂ (AO). Comme la droite (AO) est la droite (AB), on a (AE) ⟂ (AB).
+
+**c)** L'angle AEC est un angle inscrit dans (C'). Il intercepte l'arc AC de (C') qui ne contient pas E, c'est-à-dire l'arc qui contient O (E est le point de (C') diamétralement opposé à O). L'angle au centre associé est l'angle ADC. Dans le losange OADC, les angles opposés ADC et AOC sont égaux : l'angle ADC mesure 120°. Donc l'angle AEC mesure 120° / 2 = 60°.
+
+**d)** E est sur la droite (OD), qui est la droite (OI), médiatrice de [AC] (question 2. a)) : EA = EC. Le triangle ACE est isocèle en E et son angle en E mesure 60° : il est équilatéral.
+Vérification : dans le triangle OAE rectangle en A, OE = 2 × 4 = 8 cm et OA = 4 cm, donc AE² = 64 − 16 = 48 et AE = √48 = 4√3 cm. Dans le triangle ABC rectangle en C, AB = 8 cm et BC = 4 cm, donc AC² = 64 − 16 = 48 et AC = 4√3 cm. On a bien AE = AC.

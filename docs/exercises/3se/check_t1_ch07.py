@@ -139,4 +139,55 @@ for x in rats:
     check(u(x) - 16 == x * x + 2 * x - 24 == (x - 4) * (x + 6), "x^2 + 2x - 24 = (x-4)(x+6)")
 check(abs(4 + 1) == 5 and abs(-6 + 1) == 5 and 3 ** 2 + 4 ** 2 == 5 ** 2, "Omega M = 5, triangle 3-4-5")
 
+# ---------- Ex3 : f(x) = x^3 + 3x^2 - 1
+f3 = lambda x: x ** 3 + 3 * x ** 2 - 1
+d3 = lambda x: 3 * x * x + 6 * x
+for x in rats + grid:
+    check(d3(x) == 3 * x * (x + 2), "Ex3 f'")
+    check(close(numder(lambda t: t ** 3 + 3 * t * t - 1, float(x)), float(d3(x)), 1e-5), "Ex3 f' numerique")
+    check(f3(-2 - x) == -x ** 3 - 3 * x * x + 3 and f3(-2 - x) + f3(x) == 2, "Ex3 centre I(-1,1)")
+    check(f3(x) - (-3 * x - 2) == (x + 1) ** 3, "Ex3 f - T = (x+1)^3")
+    check(f3(x) + 1 == x * x * (x + 3) and f3(x) - 3 == (x - 1) * (x + 2) ** 2, "Ex3 factorisations")
+    if x not in (-2, 0):
+        check((d3(x) > 0) == (x < -2 or x > 0), "Ex3 signe de f'")
+    if x != -1:
+        check((f3(x) > -3 * x - 2) == (x > -1), "Ex3 position / T")
+check(f3(F(-2)) == 3 and f3(F(0)) == -1 and f3(F(-1)) == 1 and d3(F(-1)) == -3, "Ex3 valeurs")
+check(f3(F(-3)) == -1 and f3(F(1)) == 3, "Ex3 points (-3,-1), (1,3)")
+def nroots(m):
+    # count real roots of x^3 + 3x^2 - 1 - m by sign changes on a fine grid plus exact roots
+    xs = [F(k, 64) for k in range(-64 * 8, 64 * 8 + 1)]
+    vals = [f3(x) - m for x in xs]
+    n = sum(1 for v in vals if v == 0)
+    n += sum(1 for i in range(len(vals) - 1) if vals[i] * vals[i + 1] < 0)
+    return n
+for m, want in [(F(-5), 1), (F(-1), 2), (F(0), 3), (F(2), 3), (F(3), 2), (F(10), 1), (F(-3, 2), 1), (F(29, 10), 3)]:
+    check(nroots(m) == want, f"Ex3 nombre de solutions f(x) = {m}")
+# g(x) = f(|x|) = 0 : one root of f on ]0, +inf[
+check(f3(F(0)) < 0 < f3(F(1)), "Ex3 gamma dans ]0,1[")
+check(all(f3(x) < f3(x + F(1, 64)) for x in [F(k, 64) for k in range(0, 300)]), "Ex3 f croissante sur [0, +inf[")
+
+# ---------- Ex4 A : QCM
+q = lambda x: x * x - 4 * x + 1
+h = lambda x: x ** 3 - 3 * x * x + 2
+for x in rats + grid:
+    check(q(x) == (x - 2) ** 2 - 3 and q(4 - x) == q(x), "Ex4 axe x = 2")
+    check(h(2 - x) == -h(x) and h(2 - x) + h(x) == 0, "Ex4 centre (1,0)")
+    check(h(-x) + h(x) == 4 - 6 * x * x, "Ex4 h(-x)+h(x)")
+    check(-3 * (x - 1) ** 2 <= 0, "Ex4 k' <= 0")
+    check(close(numder(lambda t: -(t - 1) ** 3, float(x)), float(-3 * (x - 1) ** 2), 1e-5), "Ex4 k'")
+check(h(F(1)) == 0 and h(F(0)) == 2 and h(F(2)) == -2 and h(F(-1)) == -2 and h(F(4)) == 18, "Ex4 valeurs de h")
+check(h(F(-1)) + h(F(1)) == -2 and h(F(4)) + h(F(0)) == 20, "Ex4 contre-exemples")
+# ---------- Ex4 B : f(x) = (2x + 3)/(x + 1)
+g = lambda x: (2 * x + 3) / (x + 1)
+for x in rats + grid:
+    if x == -1:
+        continue
+    check(g(x) == 2 + 1 / (x + 1), "Ex4 f = 2 + 1/(x+1)")
+    check(close(numder(lambda t: (2 * t + 3) / (t + 1), float(x)), float(-1 / (x + 1) ** 2), 1e-4) or abs(x + 1) < F(1, 4), "Ex4 f'")
+    check(g(-2 - x) + g(x) == 4, "Ex4 centre I(-1,2)")
+check(g(F(0)) == 3 and g(F(-3, 2)) == 0 and g(F(1)) == F(5, 2) and g(F(-2)) == 1 and g(F(-3)) == F(3, 2), "Ex4 points")
+check(g(F(-2)) < g(F(0)), "Ex4 pas decroissante sur D_f")
+check(abs(g(F(10 ** 6)) - 2) < F(1, 10 ** 5) and g(F(-1) - F(1, 10 ** 6)) < -10 ** 5 and g(F(-1) + F(1, 10 ** 6)) > 10 ** 5, "Ex4 limites")
+
 print(f"all {ok} checks passed")

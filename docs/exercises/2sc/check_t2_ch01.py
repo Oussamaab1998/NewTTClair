@@ -111,22 +111,29 @@ check(all(A[n] == 6 * n * n + 794 * n and B[n] == 3 * n * n + 947 * n for n in A
 check(all(A[n] == F(n * (800 + aa[n]), 2) for n in A), "A_n = n (a1 + an)/2")
 check(A[24] == 22512 and B[24] == 24456 and B[24] - A[24] == 1944, "A24, B24, ecart 1944")
 check(3456 + 19056 == 22512 and 1728 + 22728 == 24456, "details A24, B24")
-check(all(A[n] - B[n] == 3 * n * (n - 51) for n in A), "A_n - B_n = 3n(n - 51)")
-check(A[51] == B[51] == 56100, "A51 = B51 = 56100")
-check(all((A[n] > B[n]) == (n >= 52) for n in A), "A_n > B_n <=> n >= 52")
-check(A[60] == 69240 and B[60] == 67620 and A[60] - B[60] == 1620, "60 mois : A de 1620 de plus")
-check(aa[25] == 1088 and aa[36] == 1220 and sum(aa[n] for n in range(25, 37)) == 13848, "3eme annee 13848")
-check(A[36] == 36360 and A[36] - A[24] == 13848 and 7776 + 28584 == 36360, "controle A36 - A24")
-# 5. A_n >= 50000
-D = 397 ** 2 + 4 * 3 * 25000
-check(D == 457609 and 397 ** 2 == 157609, "Delta = 457609")
-sq = math.sqrt(D)
-x1, x2 = (-397 - sq) / 6, (-397 + sq) / 6
-check(round(sq, 2) == 676.47 and round(x1, 2) == -178.91 and round(x2, 2) == 46.58, "racines -178.91 et 46.58")
-check(all((6 * n * n + 794 * n >= 50000) == (3 * n * n + 397 * n - 25000 >= 0) for n in range(1, 301)), "equivalence")
-check(next(n for n in A if A[n] >= 50000) == 47 and A[46] == 49220 and A[47] == 50572, "47 mois")
-check(all((A[n] >= 50000) == (n >= 47) for n in A), "A_n >= 50000 <=> n >= 47")
-check(12696 + 36524 == 49220 and 13254 + 37318 == 50572, "details A46, A47")
+
+# ================= Exercice 3 =================
+Uq = [F(1)]
+for n in range(3000):
+    Uq.append(Uq[-1] / (1 + 2 * Uq[-1]))
+check(Uq[1:4] == [F(1, 3), F(1, 5), F(1, 7)], "U1, U2, U3")
+check(Uq[1] - Uq[0] == F(-2, 3) and Uq[2] - Uq[1] == F(-2, 15) and not is_arith(Uq[:3]), "U pas arithmetique")
+check(all(u > 0 for u in Uq), "U_n > 0 (admis, verifie)")
+Vq = [1 / u for u in Uq]
+check(all(Vq[n + 1] - Vq[n] == 2 for n in range(3000)) and Vq[0] == 1, "V arithmetique r = 2, V0 = 1")
+check(all(Vq[n] == 2 * n + 1 and Uq[n] == F(1, 2 * n + 1) for n in range(3001)), "V_n = 2n + 1, U_n = 1/(2n+1)")
+check(Uq.index(F(1, 2027)) == 1013 and F(1, 2026) not in Uq, "1/2027 = U_1013, 1/2026 pas un terme")
+check(next(n for n in range(3001) if Uq[n] < F(1, 1000)) == 500 and Uq[500] == F(1, 1001) and Uq[499] == F(1, 999), "plus petit n : 500")
+Ssum = 0
+for n in range(3000):
+    Ssum += Vq[n]
+    check(Ssum == (n + 1) ** 2, "S_n = (n+1)^2")
+check(next(n for n in range(3000) if (n + 1) ** 2 == 2025) == 44 and 45 ** 2 == 2025, "S_44 = 2025")
+T = 0
+for n in range(2999):
+    check(Uq[n] * Uq[n + 1] == F(1, 2) * (Uq[n] - Uq[n + 1]), "U_n U_{n+1} = (U_n - U_{n+1})/2")
+    T += Uq[n] * Uq[n + 1]
+    check(T == F(n + 1, 2 * n + 3) and T < F(1, 2) and F(1, 2) - T == F(1, 2 * (2 * n + 3)), "T_n = (n+1)/(2n+3) < 1/2")
 
 # ================= text hygiene of the exercise file =================
 md = os.path.join(os.path.dirname(os.path.abspath(__file__)), "T2_CH01_SUITES_ARITHMETIQUES.md")

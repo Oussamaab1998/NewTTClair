@@ -96,41 +96,48 @@ check(1002 ** 2 == 1004004 == 1000 ** 2 + 2 * 1000 * 2 + 4, "1002^2")
 check(998 ** 2 == 996004 == 1000 ** 2 - 2 * 1000 * 2 + 4, "998^2")
 check(1002 * 998 == 999996 == 1000 ** 2 - 4, "1002 x 998")
 
-# ================= Exercice 2 =================
-side = P(20, -2)                                  # 20 - 2x
-S1 = sub(P(400), sc(4, pw(X, 2)))                 # 400 - 4x^2
-S2 = add(pw(side, 2), sc(4, mul(X, side)))        # fond + 4 faces
-same(S2, S1, "fond + faces laterales = 400 - 4x^2")
-same(mul(side, add(side, sc(4, X))), S2, "(20-2x)[(20-2x) + 4x] = fond + faces")
-same(add(side, sc(4, X)), P(20, 2), "(20-2x) + 4x = 20 + 2x")
-same(mul(P(20, -2), P(20, 2)), S1, "(20-2x)(20+2x) = 400 - 4x^2")
-same(sc(4, mul(P(10, -1), P(10, 1))), S1, "400 - 4x^2 = 4(10-x)(10+x)")
-check(ev(S1, F(5, 2)) == 375 == 15 * 25 == 4 * F(15, 2) * F(25, 2), "S(2.5) = 375")
-V = mul(X, pw(side, 2))
-same(V, sc(4, mul(X, pw(P(10, -1), 2))), "V = 4x(10-x)^2")
-same(pw(side, 2), P(400, -80, 4), "(20-2x)^2 = 400 - 80x + 4x^2")
-same(V, P(0, 400, -80, 4), "V = 4x^3 - 80x^2 + 400x")
-table = {x: ev(V, F(x)) for x in range(1, 10)}
-check(table == {1: 324, 2: 512, 3: 588, 4: 576, 5: 500, 6: 384, 7: 252, 8: 128, 9: 36}, "tableau de valeurs")
-check(max(table, key=table.get) == 3, "meilleur entier x = 3")
-vmax = ev(V, F(10, 3))
-check(vmax == F(16000, 27) and F(40, 3) * F(20, 3) ** 2 == F(16000, 27), "V(10/3) = 16000/27")
-check(10 - F(10, 3) == F(20, 3) and 4 * F(10, 3) == F(40, 3), "4x = 40/3 et 10 - x = 20/3")
-check(math.isclose(float(vmax), 592.5926, abs_tol=1e-4) and round(float(vmax)) == 593, "16000/27 ~ 592.59, arrondi 593")
-check(F(59255, 100) <= vmax < F(59265, 100), "arrondi au centieme 592.59")
-rhs = sc(4, mul(pw(P(-10, 3), 2), P(40, -3)))
-same(sub(P(16000), sc(27, V)), rhs, "16000 - 27 V(x) = 4(3x-10)^2(40-3x)")
-same(sc(27, V), P(0, 10800, -2160, 108), "27 V(x) = 108x^3 - 2160x^2 + 10800x")
-same(pw(P(-10, 3), 2), P(100, -60, 9), "(3x-10)^2 = 9x^2 - 60x + 100")
-same(mul(P(100, -60, 9), P(40, -3)), P(4000, -2700, 540, -27), "(9x^2-60x+100)(40-3x)")
-check(sc(4, P(4000, -2700, 540, -27)) == P(16000, -10800, 2160, -108), "x 4 : -108x^3 + 2160x^2 - 10800x + 16000")
-fine = [F(k, 300) for k in range(1, 3000)]   # ]0, 10[
-check(all(ev(V, x) < vmax for x in fine if x != F(10, 3)), "V(x) < 16000/27 strictement si x != 10/3")
-check(all(ev(rhs, x) > 0 for x in fine if x != F(10, 3)) and ev(rhs, F(10, 3)) == 0, "4(3x-10)^2(40-3x) > 0 sauf en 10/3")
-check(all(40 - 3 * x > 10 for x in fine), "40 - 3x > 10 > 0 sur ]0, 10[")
-check(all(ev(V, x) <= vmax for x in fine), "V(x) <= 16000/27 sur ]0, 10[")
-check([x for x in fine if ev(V, x) == vmax] == [F(10, 3)], "egalite seulement en 10/3")
-check(ev(V, F(5)) == 500 and vmax < 600, "500 cm3 possible (x = 5), 600 cm3 impossible")
-check(20 - 2 * F(10, 3) == F(40, 3), "fond de cote 40/3 pour x = 10/3")
+# ================= Exercice 2 (basic) =================
+same(pw(P(-3, 1), 2), P(9, -6, 1), "A = x^2 - 6x + 9")
+same(mul(P(1, 2), P(-1, 2)), P(-1, 0, 4), "B = 4x^2 - 1")
+same(pw(P(2, 1), 3), P(8, 12, 6, 1), "C = (x + 2)^3")
+same(P(-16, 0, 9), mul(P(-4, 3), P(4, 3)), "D = (3x - 4)(3x + 4)")
+same(P(25, 10, 1), pw(P(5, 1), 2), "E = (x + 5)^2")
+same(add(mul(P(1, 1), P(-2, 1)), sc(3, P(1, 1))), pw(P(1, 1), 2), "F = (x + 1)^2")
+same(P(-27, 0, 0, 1), mul(P(-3, 1), P(9, 3, 1)), "G = (x - 3)(x^2 + 3x + 9)")
+H = sub(pw(P(-2, 1), 2), P(9))
+same(H, mul(P(-5, 1), P(1, 1)), "H = (x - 5)(x + 1)")
+same(H, P(-5, -4, 1), "H = x^2 - 4x - 5")
+check(ev(H, F(0)) == -5 and ev(H, F(-1)) == 0, "H(0) = -5, H(-1) = 0")
+# H(sqrt2) = (rational part, sqrt2 part): x^2 = 2, x = sqrt2
+check((2 - 5, -4) == (-3, -4), "H(sqrt2) = -3 - 4 sqrt2")
+check(abs((math.sqrt(2) - 2) ** 2 - 9 - (-3 - 4 * math.sqrt(2))) < 1e-12, "H(sqrt2) numerique")
 
+# ================= Exercice 3 (hard) =================
+Pp = P(9, 0, -10, 0, 1)
+same(sub(pw(P(-5, 0, 1), 2), P(16)), Pp, "P = (x^2 - 5)^2 - 16")
+same(mul(mul(P(-3, 1), P(-1, 1)), mul(P(1, 1), P(3, 1))), Pp, "P = (x-3)(x-1)(x+1)(x+3)")
+N = 2027 ** 4 - 10 * 2027 ** 2 + 9
+check(N == 2024 * 2026 * 2028 * 2030 and N % 2024 == 0, "N = 2024 x 2026 x 2028 x 2030")
+same(P(-8, 0, 0, 1), mul(P(-2, 1), P(4, 2, 1)), "x^3 - 8")
+same(P(-4, 0, 1), mul(P(-2, 1), P(2, 1)), "x^2 - 4")
+for x in rats:
+    if x not in (2, -2):
+        check(ev(P(-8, 0, 0, 1), x) / ev(P(-4, 0, 1), x) == (x * x + 2 * x + 4) / (x + 2), "F simplifie")
+# F(sqrt3) in the form p + q sqrt3: numerator 7 + 2 sqrt3, denominator 2 + sqrt3
+def m3(u, v): return (u[0] * v[0] + 3 * u[1] * v[1], u[0] * v[1] + u[1] * v[0])
+check(m3((2, 1), (2, -1)) == (1, 0), "(2 + sqrt3)(2 - sqrt3) = 1")
+Fs = m3((7, 2), (2, -1))
+check(Fs == (8, -3), "F(sqrt3) = 8 - 3 sqrt3")
+check(m3(Fs, (2, 1)) == (7, 2), "(8 - 3 sqrt3)(2 + sqrt3) = 7 + 2 sqrt3")
+s3 = math.sqrt(3)
+check(abs((s3 ** 3 - 8) / (3 - 4) - (8 - 3 * s3)) < 1e-12, "F(sqrt3) numerique")
+for _ in range(300):
+    u, v = random.choice(rats), random.choice(rats)
+    check(u * u + v * v == (u + v) ** 2 - 2 * u * v and (u - v) ** 2 == u * u + v * v - 2 * u * v, "a^2 + b^2, (a - b)^2")
+    check(u ** 3 + v ** 3 == (u + v) ** 3 - 3 * u * v * (u + v) == (u + v) * (u * u - u * v + v * v), "a^3 + b^3")
+s, p = 5, 3
+check(s * s - 2 * p == 19 and 19 - 2 * p == 13 and s ** 3 - 3 * p * s == 80 and s * (19 - p) == 80, "19, 13, 80")
+# such a and b exist: a, b = (5 +- sqrt13)/2
+ra, rb = (5 + math.sqrt(13)) / 2, (5 - math.sqrt(13)) / 2
+check(abs(ra + rb - 5) < 1e-12 and abs(ra * rb - 3) < 1e-12 and abs(ra ** 3 + rb ** 3 - 80) < 1e-9, "a, b existent")
 print(f"all {ok} checks passed")

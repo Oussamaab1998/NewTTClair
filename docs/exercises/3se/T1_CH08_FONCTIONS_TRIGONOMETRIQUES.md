@@ -1,12 +1,15 @@
 # 3ème Sc. exp. — Tome 1, Chapitre 8 : Fonctions trigonométriques
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé ; c'est l'exercice de l'app `3s-se-fonctions-trigo-ex1`) ; exercice 2 = devoir (nouveau en A5, remplace le problème de la grande roue, une histoire absente des devoirs) ; exercice 3 = basic (nouveau : période, parité, x ↦ 3 sin 2x) ; exercice 4 = hard (nouveau : x ↦ sin² x + cos x, limites par un nombre dérivé, discussion, prolongement par continuité de (f(x) − 1)/sin x ajouté en A6).
+- Chapitres (slots) : 3ème Maths et Sc. exp. `fonctions-trigonometriques` (exercices 1 à 4) ; les exercices 2 (sans sa question 3), 3 et 4 servent aussi en Sc. techniques `fonctions-circulaires` (le programme de Sc. techniques contient les mêmes fonctions et les équations cos(ax + b) = c).
+- Sources suivies : `docs/content/sources/3s-se.md` et `3s-m.md`, chapitre trf (période, axe de symétrie, intersections avec l'axe, tangentes horizontales ; f = sin² x + cos x ; limite par un nombre dérivé) ; `3s-st.md` FC (période, domaine d'étude réduit, étude de a sin(bx + c)).
 - Programme 2006, p. 17-18 : étude et représentation graphique des fonctions circulaires x ↦ sin(ax + b), x ↦ cos(ax + b) et x ↦ tan x. Partie géométrie, p. 20 : formules d'addition et de multiplication par 2, équations et inéquations cos(ax + b) = c, cos(ax + b) ≥ c, cos(ax + b) ≤ c, transformation de a cos x + b sin x en r cos(x − φ).
 - Manuel CNP, tome 1 : fonction périodique ; sin et cos périodiques de période 2π, sin impaire, cos paire ; (sin)' = cos et (cos)' = −sin ; x ↦ sin(ωx + φ) et x ↦ cos(ωx + φ) sont périodiques de période 2π/|ω|, de dérivées ω cos(ωx + φ) et −ω sin(ωx + φ) ; tan impaire, périodique de période π, (tan)' = 1 + tan², limite +∞ à gauche en π/2 ; translation de vecteur kT i (i vecteur du repère) pour tracer une fonction de période T.
 - Formules de trigonométrie utilisées (tome 2, chapitre 3, comme le fait le manuel du tome 1) : cos² x + sin² x = 1, angles associés (cos(x + π) = −cos x), cos(a − b) = cos a cos b + sin a sin b, cos a = cos b ⟺ a = b + 2kπ ou a = −b + 2kπ, inéquations cos u ≥ c et cos u ≤ c sur le cercle trigonométrique.
 - Sens de variation (chapitre 6, manuel p. 106) : on utilise la conséquence du théorème admis : si f' ≥ 0 sur I et ne s'annule qu'en des points isolés, f est strictement croissante sur I (sinon f serait constante sur un intervalle [x₁, x₂] avec x₁ < x₂, et f' y serait nulle) ; de même pour f' ≤ 0 et « strictement décroissante ».
 - Outils autorisés : chapitres 1 à 8 du tome 1 et chapitre 3 (Trigonométrie) du tome 2. Pas de suites (chapitres 9-10).
-- Toutes les valeurs sont vérifiées par `check_t1_ch08.py` (fractions exactes pour les instants et les coefficients ; identités, dérivées, signes et limites contrôlés numériquement sur de nombreux points).
+- Toutes les valeurs sont vérifiées par `check_t1_ch08.py` (fractions exactes pour les coefficients ; identités, dérivées, signes et limites contrôlés numériquement sur de nombreux points).
 
 ---
 
@@ -119,75 +122,167 @@ Le seul point commun est O : la courbe traverse sa tangente en O.
 
 ---
 
-## Exercice 2 — Problème : la grande roue
+## Exercice 2 — Étude de x ↦ 2 cos(2x + π/3) + 1 : période, axe de symétrie, zéros
 
-Une grande roue a pour centre un point Ω situé à 20 m au-dessus du sol et pour rayon 18 m. Elle tourne à vitesse constante et fait un tour complet en 20 minutes. À l'instant t = 0, une cabine K se trouve au point le plus bas de la roue.
-On admet que la hauteur au-dessus du sol (en m) de la cabine K à l'instant t (en minutes) est
+Soit f la fonction définie sur ℝ par
 
-    h(t) = 20 − 18 cos(πt/10)
+    f(x) = 2 cos(2x + π/3) + 1
 
-1. a) Calculer h(0), h(5) et h(10). Interpréter ces résultats.
-   b) Montrer que h est périodique de période 20. Interpréter.
-2. a) Montrer que h est dérivable sur ℝ et que h'(t) = (9π/5) sin(πt/10).
-   b) Dresser le tableau de variation de h sur [0, 20]. Quelles sont la hauteur minimale et la hauteur maximale de la cabine ?
-3. a) Résoudre dans [0, 20] l'équation h(t) = 29.
-   b) Pendant un tour, combien de temps la cabine reste-t-elle à 29 m ou plus du sol ? Donner le résultat en minutes et secondes.
-4. La vitesse verticale de la cabine à l'instant t est v(t) = h'(t) (en m/min).
-   a) Étudier les variations de v sur [0, 20].
-   b) À quel instant de [0, 20] la cabine monte-t-elle le plus vite ? À quel instant descend-elle le plus vite ? À quelle hauteur est-elle alors ?
-   c) Montrer que pour tout réel t : |v(t)| ≤ 9π/5. Donner une valeur approchée de 9π/5 à 0.01 près.
-5. Une deuxième cabine K' est diamétralement opposée à K sur la roue. Elle a donc, à l'instant t, la hauteur qu'aura K à l'instant t + 10 (une demi-période plus tard) : h₂(t) = h(t + 10).
-   a) Montrer que h₂(t) = 20 + 18 cos(πt/10), puis que h(t) + h₂(t) = 40. Interpréter.
-   b) Déterminer les instants de [0, 20] où les deux cabines sont à la même hauteur.
+On note 𝒞 sa courbe représentative dans un repère orthonormé (O, i, j).
+
+1. a) Montrer que f est périodique de période π.
+   b) Montrer que la droite d'équation x = π/3 est un axe de symétrie de 𝒞.
+2. a) Montrer que f est dérivable sur ℝ et calculer f'(x).
+   b) Étudier le signe de f'(x) pour x ∈ [0, π], puis dresser le tableau de variation de f sur [0, π].
+   c) Préciser les points de 𝒞 d'abscisses dans [0, π] en lesquels la tangente est parallèle à l'axe des abscisses.
+3. (Maths et Sc. exp. seulement ; en Sc. techniques, l'équation cos(ax + b) = c vient au chapitre « Équations trigonométriques », après celui-ci.)
+   a) Résoudre dans ℝ l'équation f(x) = 0, puis donner ses solutions dans [0, π].
+   b) En déduire le signe de f(x) pour x ∈ [0, π].
+4. Tracer la restriction de 𝒞 à [0, π], puis 𝒞 sur [−π, π].
 
 ### Corrigé
 
-**1. a)** h(0) = 20 − 18 cos 0 = 2 ; h(5) = 20 − 18 cos(π/2) = 20 ; h(10) = 20 − 18 cos π = 38.
-Au départ, la cabine est à 2 m du sol (point le plus bas : 20 − 18). Après 5 minutes (un quart de tour), elle est à la hauteur du centre Ω. Après 10 minutes (un demi-tour), elle est au point le plus haut : 20 + 18 = 38 m.
+**1. a)** Pour tout réel x, x + π ∈ ℝ et f(x + π) = 2 cos(2x + 2π + π/3) + 1 = 2 cos(2x + π/3) + 1 = f(x), car cos est périodique de période 2π. Donc f est périodique de période π (c'est la période 2π/2 de x ↦ cos(2x + π/3)).
 
-**b)** Pour tout réel t : h(t + 20) = 20 − 18 cos(πt/10 + 2π) = 20 − 18 cos(πt/10) = h(t). Donc h est périodique de période 20 (c'est 2π/ω avec ω = π/10) : toutes les 20 minutes, c'est-à-dire à chaque tour, la cabine repasse par les mêmes hauteurs.
+**b)** Pour tout réel x, 2 × π/3 − x ∈ ℝ et
 
-**2. a)** La fonction t ↦ cos(πt/10) est dérivable sur ℝ, de dérivée t ↦ −(π/10) sin(πt/10). Donc h est dérivable sur ℝ et
+    f(2π/3 − x) = 2 cos(4π/3 − 2x + π/3) + 1 = 2 cos(5π/3 − 2x) + 1 = 2 cos(2x − 5π/3) + 1     (cos est paire)
+                = 2 cos(2x + π/3 − 2π) + 1 = 2 cos(2x + π/3) + 1 = f(x)
 
-    h'(t) = −18 × (−(π/10) sin(πt/10)) = (18π/10) sin(πt/10) = (9π/5) sin(πt/10)
+Donc la droite d'équation x = π/3 est un axe de symétrie de 𝒞.
 
-**b)** Pour t ∈ [0, 20], u = πt/10 ∈ [0, 2π] :
+**2. a)** x ↦ cos(2x + π/3) est dérivable sur ℝ, de dérivée x ↦ −2 sin(2x + π/3). Donc f est dérivable sur ℝ et f'(x) = −4 sin(2x + π/3).
 
-- sin u > 0 ⟺ u ∈ ]0, π[ ⟺ t ∈ ]0, 10[ : h'(t) > 0 ;
-- sin u < 0 ⟺ u ∈ ]π, 2π[ ⟺ t ∈ ]10, 20[ : h'(t) < 0 ;
-- h'(0) = h'(10) = h'(20) = 0.
+**b)** Pour x ∈ [0, π], on pose u = 2x + π/3 ∈ [π/3, 7π/3].
 
-    t      | 0            10            20
-    h'(t)  | 0     +      0      −      0
-    h(t)   | 2     ↗      38     ↘      2
+- sin u > 0 pour u ∈ [π/3, π[, c'est-à-dire x ∈ [0, π/3[ : f'(x) < 0 ;
+- sin u < 0 pour u ∈ ]π, 2π[, c'est-à-dire x ∈ ]π/3, 5π/6[ : f'(x) > 0 ;
+- sin u > 0 pour u ∈ ]2π, 7π/3], c'est-à-dire x ∈ ]5π/6, π] : f'(x) < 0 ;
+- f'(π/3) = f'(5π/6) = 0.
 
-La hauteur minimale est 2 m (en t = 0 et t = 20), la hauteur maximale est 38 m (en t = 10).
+f(0) = 2 cos(π/3) + 1 = 2 ; f(π/3) = 2 cos π + 1 = −1 ; f(5π/6) = 2 cos 2π + 1 = 3 ; f(π) = 2 cos(7π/3) + 1 = 2 cos(π/3) + 1 = 2.
 
-**3. a)** h(t) = 29 ⟺ −18 cos(πt/10) = 9 ⟺ cos(πt/10) = −1/2 = cos(2π/3).
-Avec u = πt/10 ∈ [0, 2π] : cos u = −1/2 ⟺ u = 2π/3 ou u = 4π/3 ⟺ t = 20/3 ou t = 40/3.
+    x      | 0           π/3          5π/6          π
+    f'(x)  |       −      0      +      0      −
+    f(x)   | 2     ↘     −1      ↗      3      ↘     2
 
-**b)** h(t) ≥ 29 ⟺ cos u ≤ −1/2. Pour u ∈ [0, 2π], sur le cercle trigonométrique : cos u ≤ −1/2 ⟺ u ∈ [2π/3, 4π/3] ⟺ t ∈ [20/3, 40/3].
-La durée est 40/3 − 20/3 = 20/3 min, soit 6 min 40 s (le tiers d'un tour).
-C'est cohérent avec le tableau : h croît de 2 à 38 sur [0, 10] et passe par 29 en 20/3 ≈ 6.67 ; elle décroît de 38 à 2 sur [10, 20] et repasse par 29 en 40/3 ≈ 13.33.
+**c)** La tangente est parallèle à l'axe des abscisses quand f'(x) = 0 : aux points (π/3, −1) et (5π/6, 3).
 
-**4. a)** v(t) = (9π/5) sin(πt/10) est dérivable sur ℝ et
+**3. a)** f(x) = 0 ⟺ cos(2x + π/3) = −1/2 = cos(2π/3)
+⟺ 2x + π/3 = 2π/3 + 2kπ ou 2x + π/3 = −2π/3 + 2kπ (k ∈ ℤ)
+⟺ x = π/6 + kπ ou x = −π/2 + kπ (k ∈ ℤ).
+Dans [0, π] : x = π/6 et x = π/2.
 
-    v'(t) = (9π/5) × (π/10) cos(πt/10) = (9π²/50) cos(πt/10)
+**b)** D'après le tableau de variation, f est strictement décroissante sur [0, π/3] de 2 à −1 et s'annule en π/6 ; strictement croissante sur [π/3, 5π/6] de −1 à 3 et s'annule en π/2 ; puis décroissante de 3 à 2 sur [5π/6, π]. Donc :
+f(x) > 0 sur [0, π/6[ ∪ ]π/2, π] ; f(x) < 0 sur ]π/6, π/2[ ; f(π/6) = f(π/2) = 0.
 
-Pour u = πt/10 ∈ [0, 2π] : cos u > 0 sur [0, π/2[ et sur ]3π/2, 2π], cos u < 0 sur ]π/2, 3π/2[. Donc v'(t) > 0 sur [0, 5[ et sur ]15, 20], v'(t) < 0 sur ]5, 15[.
-v(0) = 0, v(5) = (9π/5) sin(π/2) = 9π/5, v(15) = (9π/5) sin(3π/2) = −9π/5, v(20) = 0.
+**4.** On place les points (0, 2), (π/3, −1), (5π/6, 3), (π, 2) (et, si la question 3 a été traitée, (π/6, 0) et (π/2, 0)) et les tangentes horizontales, puis on trace 𝒞 sur [0, π]. Comme f est périodique de période π, on obtient 𝒞 sur [−π, 0] par la translation de vecteur −π i. (On peut contrôler avec l'axe x = π/3 et avec l'axe x = −π/6 = π/3 − π/2, qui en est aussi un : f(−π/3 − x) = 2 cos(−2π/3 − 2x + π/3) + 1 = 2 cos(2x + π/3) + 1 = f(x).)
 
-    t      | 0            5             15            20
-    v'(t)  |       +      0      −      0      +
-    v(t)   | 0     ↗     9π/5    ↘    −9π/5    ↗      0
+---
 
-**b)** La cabine monte le plus vite à t = 5 min (v = 9π/5 m/min) et descend le plus vite à t = 15 min (v = −9π/5 m/min).
-h(5) = 20 et h(15) = 20 − 18 cos(3π/2) = 20 : dans les deux cas, la cabine est à la hauteur du centre Ω.
+## Exercice 3 — Période, parité et étude de x ↦ 3 sin 2x
 
-**c)** |v(t)| = (9π/5) |sin(πt/10)| ≤ 9π/5, car |sin(πt/10)| ≤ 1. On a 9π/5 ≈ 5.65 : la vitesse verticale ne dépasse jamais environ 5.65 m/min.
+1. Donner la période de chacune des fonctions suivantes, définies sur ℝ :
+   f₁(x) = sin 3x ;   f₂(x) = cos(−2x + π/3) ;   f₃(x) = cos(πx/2).
+2. Soit g la fonction définie sur ℝ par g(x) = 3 sin 2x, et Γ sa courbe dans un repère orthonormé.
+   a) Montrer que g est impaire et périodique de période π.
+   b) Expliquer pourquoi il suffit d'étudier g sur [0, π/2] pour tracer Γ.
+   c) Calculer g'(x), puis dresser le tableau de variation de g sur [0, π/2].
+   d) Donner une équation de la tangente à Γ au point O.
+   e) Tracer Γ sur [−π, π].
 
-**5. a)** h₂(t) = h(t + 10) = 20 − 18 cos(πt/10 + π) = 20 + 18 cos(πt/10), car cos(α + π) = −cos α.
-Donc h(t) + h₂(t) = 40, soit (h(t) + h₂(t)) / 2 = 20 : la moyenne des hauteurs des deux cabines est la hauteur de Ω. C'est normal, Ω est le milieu du diamètre [KK'].
+### Corrigé
 
-**b)** h(t) = h₂(t) ⟺ −18 cos(πt/10) = 18 cos(πt/10) ⟺ cos(πt/10) = 0 ⟺ πt/10 = π/2 + kπ (k ∈ ℤ) ⟺ t = 5 + 10k.
-Dans [0, 20] : t = 5 min et t = 15 min. Les deux cabines sont alors à 20 m : le diamètre [KK'] est horizontal.
+**1.** x ↦ sin(ax + b) et x ↦ cos(ax + b) (a ≠ 0) sont périodiques de période 2π/|a|.
+f₁ : 2π/3 ; f₂ : 2π/|−2| = π ; f₃ : 2π/(π/2) = 4.
+
+**2. a)** Pour tout réel x, −x ∈ ℝ et g(−x) = 3 sin(−2x) = −3 sin 2x = −g(x) : g est impaire.
+g(x + π) = 3 sin(2x + 2π) = 3 sin 2x = g(x) : g est périodique de période π.
+
+**b)** Par périodicité, il suffit d'étudier g sur un intervalle de longueur π, par exemple [−π/2, π/2]. Comme g est impaire, Γ est symétrique par rapport à O : il suffit d'étudier g sur [0, π/2], puis de compléter par la symétrie de centre O, et enfin par les translations de vecteurs kπ i.
+
+**c)** g est dérivable sur ℝ et g'(x) = 3 × 2 cos 2x = 6 cos 2x.
+Pour x ∈ [0, π/2], 2x ∈ [0, π] : cos 2x > 0 pour x ∈ [0, π/4[, cos 2x < 0 pour x ∈ ]π/4, π/2], et g'(π/4) = 0.
+g(0) = 0, g(π/4) = 3 sin(π/2) = 3, g(π/2) = 3 sin π = 0.
+
+    x      | 0           π/4          π/2
+    g'(x)  |       +      0      −
+    g(x)   | 0     ↗      3      ↘     0
+
+**d)** g(0) = 0 et g'(0) = 6 : la tangente en O a pour équation y = 6x.
+
+**e)** On trace Γ sur [0, π/2] (points (0, 0), (π/4, 3), (π/2, 0), tangente y = 6x en O), on complète sur [−π/2, 0] par la symétrie de centre O (minimum −3 en −π/4), puis sur [−π, −π/2] et [π/2, π] par les translations de vecteurs −π i et π i.
+
+---
+
+## Exercice 4 — Étude de x ↦ sin² x + cos x
+
+Soit f la fonction définie sur ℝ par
+
+    f(x) = sin² x + cos x
+
+On note 𝒞 sa courbe représentative dans un repère orthonormé.
+
+1. Montrer que f est paire et périodique de période 2π. En déduire qu'il suffit d'étudier f sur [0, π].
+2. a) Montrer que pour tout réel x : f'(x) = sin x (2 cos x − 1).
+   b) Dresser le tableau de variation de f sur [0, π].
+3. a) Vérifier que pour tout réel x : f(x) − 1 = cos x (1 − cos x).
+   b) Résoudre dans [0, π] l'équation f(x) = 1, puis étudier le signe de f(x) − 1 sur [0, π].
+4. En utilisant un nombre dérivé, calculer les limites suivantes :
+
+       lim_{x→0} (f(x) − 1)/x        et        lim_{x→π/2} (f(x) − 1)/(x − π/2)
+
+   Interpréter graphiquement la deuxième.
+5. a) Discuter, suivant les valeurs du réel m, le nombre de solutions dans [0, π] de l'équation f(x) = m.
+   b) Tracer 𝒞 sur [−π, 3π].
+6. Soit g la fonction définie sur ]0, π[ par g(x) = (f(x) − 1)/sin x.
+   a) Montrer que pour tout x de ]0, π[ : g(x) = cos x × sin x/(1 + cos x).
+   b) En déduire que g admet une limite finie à droite en 0, que l'on précisera, et une limite à gauche en π.
+   c) Montrer que g est prolongeable par continuité en 0, et préciser ce prolongement.
+
+### Corrigé
+
+**1.** Pour tout réel x, −x ∈ ℝ et f(−x) = (−sin x)² + cos(−x) = sin² x + cos x = f(x) : f est paire.
+f(x + 2π) = sin²(x + 2π) + cos(x + 2π) = f(x) : f est périodique de période 2π.
+Par périodicité, on peut étudier f sur [−π, π] ; comme f est paire, 𝒞 est symétrique par rapport à l'axe des ordonnées, et il suffit d'étudier f sur [0, π].
+
+**2. a)** sin² = (sin)² est dérivable, de dérivée 2 sin x cos x ; cos est dérivable de dérivée −sin. Donc f est dérivable sur ℝ et
+f'(x) = 2 sin x cos x − sin x = sin x (2 cos x − 1).
+
+**b)** Sur [0, π], sin x ≥ 0 et sin x = 0 seulement en 0 et en π. Sur [0, π], cos est strictement décroissante et cos(π/3) = 1/2 : 2 cos x − 1 > 0 pour x < π/3 et < 0 pour x > π/3.
+Donc f'(x) > 0 sur ]0, π/3[, f'(x) < 0 sur ]π/3, π[, et f'(0) = f'(π/3) = f'(π) = 0.
+f(0) = 0 + 1 = 1 ; f(π/3) = 3/4 + 1/2 = 5/4 ; f(π) = 0 − 1 = −1.
+
+    x      | 0            π/3            π
+    f'(x)  | 0      +      0      −      0
+    f(x)   | 1      ↗     5/4     ↘     −1
+
+**3. a)** sin² x = 1 − cos² x, donc f(x) − 1 = −cos² x + cos x = cos x (1 − cos x).
+
+**b)** f(x) = 1 ⟺ cos x = 0 ou cos x = 1. Dans [0, π] : x = π/2 ou x = 0.
+Sur [0, π], 1 − cos x ≥ 0 (nul seulement en 0), et cos x > 0 sur [0, π/2[, cos x < 0 sur ]π/2, π]. Donc f(x) − 1 > 0 sur ]0, π/2[, f(x) − 1 < 0 sur ]π/2, π], et f(x) − 1 = 0 pour x = 0 ou x = π/2.
+
+**4.** f est dérivable en 0 et en π/2, et f(0) = f(π/2) = 1. Donc :
+
+    lim_{x→0} (f(x) − 1)/x = lim_{x→0} (f(x) − f(0))/(x − 0) = f'(0) = 0
+    lim_{x→π/2} (f(x) − 1)/(x − π/2) = f'(π/2) = sin(π/2)(2 cos(π/2) − 1) = −1
+
+Interprétation : la tangente à 𝒞 au point (π/2, 1) a pour coefficient directeur −1 ; son équation est y = −(x − π/2) + 1 = −x + π/2 + 1.
+
+**5. a)** f est continue sur [0, π], strictement croissante de 1 à 5/4 sur [0, π/3], strictement décroissante de 5/4 à −1 sur [π/3, π]. Donc, dans [0, π] :
+
+- m < −1 ou m > 5/4 : aucune solution ;
+- −1 ≤ m < 1 : une seule solution (dans ]π/2, π]) ;
+- 1 ≤ m < 5/4 : deux solutions, une dans [0, π/3[ et une dans ]π/3, π/2] (pour m = 1 : 0 et π/2) ;
+- m = 5/4 : une seule solution, π/3.
+
+**b)** On trace 𝒞 sur [0, π] (points (0, 1), (π/3, 5/4), (π/2, 1), (π, −1), tangentes horizontales en 0, π/3 et π) ; on complète sur [−π, 0] par la symétrie par rapport à l'axe des ordonnées, puis sur [π, 3π] par la translation de vecteur 2π i.
+
+**6. a)** Pour x ∈ ]0, π[, sin x > 0 et 1 + cos x > 0. D'après 3. a), f(x) − 1 = cos x (1 − cos x), et
+(1 − cos x)/sin x = (1 − cos x)(1 + cos x)/[sin x (1 + cos x)] = sin² x/[sin x (1 + cos x)] = sin x/(1 + cos x).
+Donc g(x) = cos x × sin x/(1 + cos x).
+
+**b)** Quand x tend vers 0⁺ : cos x tend vers 1, sin x vers 0 et 1 + cos x vers 2, donc g(x) tend vers 1 × 0/2 = 0.
+Quand x tend vers π⁻ : sin x tend vers 0⁺ et 1 + cos x tend vers 0⁺. On écrit sin x/(1 + cos x) = (1 − cos x)/sin x (même calcul qu'au a), lu dans l'autre sens) : le numérateur tend vers 2 et le dénominateur vers 0⁺, donc ce quotient tend vers +∞ ; comme cos x tend vers −1, g(x) tend vers −∞.
+
+**c)** g a une limite finie (0) à droite en 0 : on prolonge g par continuité en 0 en posant g(0) = 0. La fonction prolongée, définie sur [0, π[, est continue en 0.

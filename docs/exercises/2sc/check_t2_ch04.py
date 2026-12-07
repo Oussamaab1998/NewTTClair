@@ -155,4 +155,27 @@ d45, r45 = roots_by_discriminant(na, nb, nc)
 check(d45 == 225 and r45 == [15, 30] and all(r > 10 for r in r45), "discriminant 2025 - 1800 = 225, roots 15 and 30")
 check([r + phi(r) for r in r45] == [45, 45] and phi(F(15)) == 30 and phi(F(30)) == 15, "15 + 30 = 45 both ways")
 
+
+# ---------- Ex3 : f(x) = (2x + 1)/(x - 1), line y = x - 1
+f5 = lambda x: (2 * x + 1) / (x - 1)
+pts5 = [F(k, 7) for k in range(-70, 71) if F(k, 7) != 1] + [F(random.randint(-500, 500), random.randint(1, 30)) for _ in range(300)]
+pts5 = [x for x in pts5 if x != 1]
+for x in pts5:
+    check(f5(x) == 2 + F(3) / (x - 1), "f(x) = 2 + 3/(x - 1)")
+    X, Y = x - 1, f5(x) - 2
+    check(Y == F(3) / X, "Y = 3/X dans le repere (Omega, i, j)")
+    check(f5(2 - x) == 4 - f5(x), "symetrie par rapport a Omega(1, 2)")
+    d = f5(x) - (x - 1)
+    check(d == x * (4 - x) / (x - 1), "f(x) - (x - 1) = x(4 - x)/(x - 1)")
+    expect = 1 if (x < 0 or 1 < x < 4) else (0 if x in (0, 4) else -1)
+    check((d > 0) - (d < 0) == expect, "position relative")
+for a_ in pts5[:80]:
+    for b_ in pts5[80:160]:
+        check(f5(a_) - f5(b_) == 3 * (b_ - a_) / ((a_ - 1) * (b_ - 1)), "f(a) - f(b)")
+        if a_ < b_ and (a_ - 1) * (b_ - 1) > 0:
+            check(f5(a_) > f5(b_), "f decroissante sur chaque intervalle")
+check([f5(F(v)) for v in (-2, -1, 0, 2, 3, 4)] == [1, F(1, 2), -1, 5, F(7, 2), 3], "tableau de valeurs")
+check([x for x in pts5 if f5(x) == x - 1] == [0, 4] or sorted(set(x for x in pts5 if f5(x) == x - 1)) == [0, 4], "intersections x = 0, 4")
+check(f5(F(0)) == -1 and f5(F(4)) == 3, "A(0, -1), B(4, 3)")
+
 print(f"all {ok} checks passed")

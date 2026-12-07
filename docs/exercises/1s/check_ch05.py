@@ -2,8 +2,7 @@
 somme de deux vecteurs, vecteurs colineaires).
 
 Each figure is placed in a coordinate system inside this script. Exact
-arithmetic with fractions; numbers a*sqrt(7) are handled through their
-squares; floats only for angles and approximate values."""
+arithmetic with fractions, on hundreds of random triangles."""
 from fractions import Fraction as F
 import math, random
 
@@ -84,76 +83,40 @@ while done < 300:
     check(vec(B, G) == mul(F(1, 3), vec(B, E)), "vec(BG) = 1/3 vec(BE)")
     check(aligned(B, G, E) and on_segment(B, E, G), "B, G, E alignes, G sur [BE]")
 
-# ======================= Exercice 2 : la barque (unite : le metre ; repere : x le long des rives)
-# d : y = 0 ; d' : y = 120 ; A(0, 0) ; H(0, 120).
-A, H = (F(0), F(0)), (F(0), F(120))
-u, v = (F(0), F(60)), (F(45), F(0))
-check(dot(u, v) == 0 and n2(u) == 60 ** 2 and n2(v) == 45 ** 2, "u perpendiculaire aux rives (60 m), v parallele (45 m)")
-# 1. P, Q, M1 ; APM1Q rectangle ; AM1 = 75
-P, Q = add(A, u), add(A, v)
-M1 = add(A, vsum(u, v))
-check(parallelogram(A, P, M1, Q), "APM1Q parallelogramme")
-check(dot(vec(A, P), vec(A, Q)) == 0, "angle droit en A : rectangle")
-check(vec(P, M1) == v and d2(P, M1) == 45 ** 2, "PM1 = AQ = 45")
-check(M1[1] == P[1] and M1[0] == Q[0], "construction de M1 (parallele a d par P, perpendiculaire par Q)")
-check(d2(A, M1) == 75 ** 2 and d2(A, P) + d2(P, M1) == d2(A, M1), "AM1 = 75 (Pythagore dans APM1)")
-# 2. M2 ; vec(AM2) = 2 vec(AM1) ; M1 milieu de [AM2]
-M2 = add(M1, vsum(u, v))
-check(vsum(vec(A, M1), vec(M1, M2)) == vec(A, M2) == mul(2, vec(A, M1)), "vec(AM2) = 2 vec(AM1)")
-check(aligned(A, M1, M2) and mid(A, M2) == M1, "A, M1, M2 alignes, M1 milieu de [AM2]")
-check(mid(A, H) == P and vec(A, H) == mul(2, u), "P milieu de [AH]")
-# route de Chasles du corrige
-check(vsum(vec(H, P), vec(P, M1), vec(M1, M2)) == vec(H, M2), "Chasles : vec(HM2) = vec(HP) + vec(PM1) + vec(M1M2)")
-check(vec(H, P) == vec(P, A) and vec(M1, M2) == vec(A, M1), "vec(HP) = vec(PA), vec(M1M2) = vec(AM1)")
-check(vsum(vec(P, A), vec(A, M1)) == vec(P, M1), "vec(PA) + vec(AM1) = vec(PM1)")
-check(vec(H, M2) == mul(2, vec(P, M1)) and vec(P, M1) == vec(A, Q) == v, "vec(HM2) = 2 vec(PM1) = 2 v")
-check(det(vec(H, M2), v) == 0 and M2[1] == H[1] == 120, "(HM2) parallele aux rives : M2 sur d'")
-check(d2(H, M2) == 90 ** 2 and d2(A, M2) == 150 ** 2, "HM2 = 90, AM2 = 150")
-check(dot(vec(H, A), vec(H, M2)) == 0, "AHM2 rectangle en H")
-tanH = math.sqrt(d2(H, M2)) / math.sqrt(d2(A, H))
-ang = math.degrees(math.atan(tanH))
-check(tanH == 0.75 and round(ang, 1) == 36.9, "tan(HAM2) = 0.75, angle HAM2 = 36.9 degres")
-# 3. w : |w| = 60, dirige vers d' (composante y > 0), N = W + v sur la demi-droite [AH).
-# Recherche sur le demi-cercle de rayon 60 : w = 60 (cos t, sin t), 0 < t < pi.
-# f(t) = abscisse de N = 60 cos t + v_x est strictement decroissante : une seule solution, par dichotomie.
-vx = float(v[0])
-f = lambda t: 60 * math.cos(t) + vx
-grid_t = [k * math.pi / 3600 for k in range(1, 3600)]
-sign_changes = [k for k in range(len(grid_t) - 1) if f(grid_t[k]) * f(grid_t[k + 1]) <= 0]
-check(len(sign_changes) == 1, "une seule direction de w met N sur (AH) du cote de d'")
-lo, hi = grid_t[sign_changes[0]], grid_t[sign_changes[0] + 1]
-for _ in range(80):
-    mid_t = (lo + hi) / 2
-    lo, hi = (mid_t, hi) if f(mid_t) > 0 else (lo, mid_t)
-t0 = (lo + hi) / 2
-w = (60 * math.cos(t0), 60 * math.sin(t0))
-Af = (0.0, 0.0); Hf = (0.0, 120.0)
-W = (Af[0] + w[0], Af[1] + w[1])
-N = (W[0] + vx, W[1] + float(v[1]))                 # image de W par la translation de vecteur v
-check(abs(N[0]) < 1e-9 and N[1] > 0, "N sur la demi-droite [AH)")
-check(math.isclose(w[0], -45, abs_tol=1e-9) and math.isclose(w[1], 15 * math.sqrt(7)), "w = (-45, 15 sqrt7)")
-# valeur exacte : la composante de w le long des rives est l'opposee de celle de v
-a = -v[0]
-b2 = 60 ** 2 - a * a
-check(b2 == 1575 == 225 * 7 and math.isclose(math.sqrt(b2), w[1]), "AN^2 = 1575 = 225 * 7, AN = 15 sqrt7")
-vAN = (N[0] - Af[0], N[1] - Af[1])
-check(math.isclose(vAN[0], w[0] + vx, abs_tol=1e-9) and math.isclose(vAN[1], w[1] + float(v[1])), "Chasles : vec(AN) = vec(AW) + vec(WN) = w + v")
-dWN = (N[0] - W[0], N[1] - W[1]); dNA = (Af[0] - N[0], Af[1] - N[1])
-check(abs(dWN[0] * dNA[0] + dWN[1] * dNA[1]) < 1e-9, "ANW rectangle en N")
-AN = math.hypot(*vAN); WN = math.hypot(*dWN); AW = math.hypot(*w)
-check(math.isclose(AN ** 2 + WN ** 2, AW ** 2) and math.isclose(AW, 60) and math.isclose(WN, 45), "Pythagore ANW : AW = 60, WN = 45")
-check(math.isclose(AN, 15 * math.sqrt(7)) and round(AN, 1) == 39.7, "AN = 15 sqrt7 = 39.7")
-angW = math.degrees(math.atan2(abs(w[0] * vAN[1] - w[1] * vAN[0]), w[0] * vAN[0] + w[1] * vAN[1]))
-check(math.isclose(math.sin(math.radians(angW)), WN / AW) and round(angW, 1) == 48.6, "angle WAN = 48.6 degres (sin = 3/4)")
-check(W[0] < 0 < vx, "W du cote oppose au courant (en amont)")
-AH = math.sqrt(d2(A, H))
-T = AH / AN
-check(F(d2(A, H)) / b2 == F(64, 7) and math.isclose(T, 8 / math.sqrt(7)) and math.isclose(T, 8 * math.sqrt(7) / 7), "duree^2 = 120^2 / 1575 = 64/7 : duree = 8 sqrt7 / 7")
-check(round(T, 2) == 3.02 and round((T - 3) * 60) == 1, "duree = 3.02 min, environ 3 min 1 s")
-# 4. comparaison : premiere traversee (duree = nombre de minutes pour atteindre y = 120)
-t1 = H[1] / vsum(u, v)[1]
-check(t1 == 2 and add(A, mul(t1, vsum(u, v))) == M2, "premiere traversee : 2 min, arrivee en M2")
-check(d2(A, H) < d2(A, M2) and math.sqrt(d2(A, H)) == 120 and math.sqrt(d2(A, M2)) == 150, "longueurs : 120 m < 150 m")
-check(t1 < T and math.sqrt(d2(H, M2)) == 90, "deuxieme traversee plus longue en temps ; premiere arrivee a 90 m de H")
+# ======================= Exercice 2 : Chasles et regle du parallelogramme (A5 : remplace la barque)
+for _ in range(300):
+    A, B, C, D, M = rpt(), rpt(), rpt(), rpt(), rpt()
+    check(vsum(vec(A, B), vec(C, A), vec(B, C)) == (0, 0), "ex2 1: u = 0")
+    check(vsum(vec(M, B), mul(-1, vec(M, A)), vec(B, C)) == vec(A, C), "ex2 1: v = vec(AC)")
+    check(vsum(vec(A, B), mul(-1, vec(C, B)), mul(-1, vec(D, C))) == vec(A, D), "ex2 1: w = vec(AD)")
+    if aligned(A, B, C):
+        continue
+    D = add(A, vsum(vec(A, B), vec(A, C))); E = add(A, vsum(vec(A, B), mul(-1, vec(A, C))))
+    check(parallelogram(A, B, D, C), "ex2 2a: ABDC parallelogramme")
+    check(vec(A, E) == vec(C, B) and not aligned(A, E, C) and parallelogram(A, E, B, C), "ex2 2b: AEBC parallelogramme")
+    check(vec(B, D) == vec(A, C) and vec(B, E) == vec(C, A) and mid(D, E) == B, "ex2 2c: B = D*E")
+    check(vec(E, D) == mul(2, vec(A, C)) and d2(E, D) == 4 * d2(A, C), "ex2 3: vec(ED) = 2 vec(AC), ED = 2 AC")
+
+# ======================= Exercice 3 : 3 MA - MB - MC = 0, alignement
+for _ in range(300):
+    A, B, C = rpt(), rpt(), rpt()
+    if aligned(A, B, C):
+        continue
+    I = mid(B, C)
+    check(vsum(vec(A, B), vec(A, C)) == mul(2, vec(A, I)), "ex3 1a: AB + AC = 2 AI")
+    check(vsum(vec(A, B), vec(A, C), vec(I, A)) == vec(A, I), "ex3 (controle): AB + AC + IA = AI")
+    M = add(A, mul(-2, vec(A, I)))
+    check(vsum(mul(3, vec(M, A)), mul(-1, vec(M, B)), mul(-1, vec(M, C))) == (0, 0), "ex3 2: M verifie 3MA - MB - MC = 0")
+    # uniqueness: the condition is linear in M with coefficient 3 - 1 - 1 = 1, so M is the only solution
+    P = rpt()
+    check(vsum(mul(3, vec(P, A)), mul(-1, vec(P, B)), mul(-1, vec(P, C))) == vsum(vec(P, M), (0, 0)), "ex3 2: 3PA - PB - PC = vec(PM) pour tout P")
+    check(vec(M, A) == vsum(vec(A, B), vec(A, C)), "ex3 2a: MA = AB + AC")
+    check(aligned(A, I, M) and dot(vec(A, I), vec(A, M)) < 0, "ex3 2b: A, I, M alignes, A entre I et M")
+    D = add(A, vsum(vec(A, B), vec(A, C)))
+    check(mid(M, D) == A, "ex3 3: A = M*D")
+    E = mid(A, B); Fp = add(A, mul(F(-1, 3), vec(A, C)))
+    check(vec(M, E) == vsum(mul(F(3, 2), vec(A, B)), vec(A, C)), "ex3 4a: ME = 3/2 AB + AC")
+    check(vec(M, Fp) == vsum(vec(A, B), mul(F(2, 3), vec(A, C))), "ex3 4a: MF = AB + 2/3 AC")
+    check(vec(M, E) == mul(F(3, 2), vec(M, Fp)) and aligned(M, E, Fp), "ex3 4b: ME = 3/2 MF, M, E, F alignes")
 
 print(f"all {ok} checks passed")

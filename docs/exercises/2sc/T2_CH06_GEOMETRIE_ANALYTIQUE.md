@@ -6,6 +6,8 @@
 - Outils autorisés : ce chapitre, le tome 1 (calcul vectoriel, second degré) et la 1ère année (Pythagore, médiatrice, tangente à un cercle perpendiculaire au rayon). Pas de produit scalaire (programme de 3ème) : l'orthogonalité se teste avec xx' + yy' = 0.
 - Notation : vec(AB) est le vecteur AB et vec(AB)(4, 2) ses composantes ; AB est une distance ; dét(u, v) est le déterminant des vecteurs u et v (dans le manuel il s'écrit comme un tableau à deux colonnes) ; ‖u‖ est la norme de u.
 - Toutes les valeurs sont vérifiées par `check_t2_ch06.py` (calcul exact en fractions).
+- Niveaux (A5, décision D128) : exercice 1 = basic (gardé : équations de droites, parallèles, perpendiculaires, distance) ; exercice 2 = devoir (gardé, l'histoire de l'antenne et des villages retirée : cercle par trois points, centre, rayon, position, tangente, Γ_k) ; exercice 3 = hard (nouveau : famille de droites Δₘ, point fixe, tangentes à un cercle selon m).
+- Sources suivies : `docs/content/sources/2s-sc.md`, chapitre 15 ; devoirs DC5-13, DC6-14, DS2-13, DS2-16, SG 544, DS3-08, DS3-13b, DS3-15a (identifiants de ce fichier).
 
 ---
 
@@ -102,33 +104,31 @@ Comme B et D appartiennent à Δ', Δ' est la droite (BD) : c'est l'autre diagon
 
 ---
 
-## Exercice 2 — Une antenne, trois villages et deux routes
+## Exercice 2 — Cercle passant par trois points, position d'une droite, tangente
 
-Une région est représentée dans un repère orthonormé (O, i, j) ; l'unité est le kilomètre. Trois villages sont situés aux points
+Le plan est muni d'un repère orthonormé (O, i, j). On considère les points
 
     A(−1, 5),   B(6, 4),   C(5, −3)
-
-On veut installer une antenne en un point Ω situé à la même distance des trois villages.
 
 1. On cherche des réels a, b et c tels que A, B et C appartiennent à l'ensemble Γ des points M(x, y) vérifiant x² + y² + ax + by + c = 0.
    a) Écrire le système vérifié par a, b et c, puis le résoudre.
    b) Montrer que Γ est un cercle dont on précisera le centre Ω et le rayon R. Vérifier que ΩA = ΩB = ΩC.
-2. L'antenne, placée en Ω, couvre le disque de centre Ω et de rayon 5, c'est-à-dire l'ensemble des points M tels que ΩM ≤ 5. Les villages E(−3, −1) et F(1, −3) sont-ils couverts ?
-3. Une route rectiligne est représentée par la droite D d'équation x + 2y − 14 = 0.
-   a) Calculer la distance d(Ω, D). La route traverse-t-elle la zone couverte ?
-   b) Déterminer les coordonnées des points d'intersection de D et de Γ. Quelle est la longueur du tronçon de route situé dans la zone couverte ? Donner la valeur exacte, puis une valeur approchée à 0.01 près.
-   c) Déterminer les coordonnées du point H de la route le plus proche de l'antenne, c'est-à-dire le projeté orthogonal de Ω sur D. Vérifier que H est le milieu du tronçon couvert.
-4. Une deuxième route, représentée par une droite T, passe par le village A et ne touche le cercle Γ qu'au point A : T est la tangente à Γ en A. Déterminer une équation cartésienne de T, puis vérifier que d(Ω, T) = R.
-5. Pour économiser l'énergie, on veut réduire la zone couverte. Pour tout réel k, on note Γ_k l'ensemble des points M(x, y) du plan tels que
+2. Préciser la position des points E(−3, −1) et F(1, −3) par rapport au cercle Γ.
+3. Soit D la droite d'équation x + 2y − 14 = 0.
+   a) Calculer la distance d(Ω, D). En déduire la position relative de D et Γ.
+   b) Déterminer les coordonnées des points d'intersection de D et de Γ, puis la longueur de la corde qu'ils déterminent. Donner la valeur exacte, puis une valeur approchée à 0.01 près.
+   c) Déterminer les coordonnées du projeté orthogonal H de Ω sur D. Vérifier que H est le milieu de cette corde.
+4. Soit T la tangente à Γ en A. Déterminer une équation cartésienne de T, puis vérifier que d(Ω, T) = R.
+5. Pour tout réel k, on note Γ_k l'ensemble des points M(x, y) du plan tels que
 
        x² + y² − 4x − 2y + k = 0
 
    a) Déterminer l'ensemble Γ_k selon les valeurs de k.
-   b) Déterminer k pour que Γ_k soit le cercle de centre Ω tangent à la route D. Avec cette nouvelle portée, le village F est-il encore couvert ?
+   b) Déterminer k pour que Γ_k soit le cercle de centre Ω tangent à la droite D. Le point F est-il intérieur à ce cercle ?
 
 ### Corrigé
 
-**1. a)** On écrit que les coordonnées de chaque village vérifient l'équation :
+**1. a)** On écrit que les coordonnées de chacun des points A, B, C vérifient l'équation :
 
     A(−1, 5) :  1 + 25 − a + 5b + c = 0    soit   −a + 5b + c = −26
     B(6, 4)  :  36 + 16 + 6a + 4b + c = 0  soit   6a + 4b + c = −52
@@ -143,15 +143,15 @@ Enfin c = −26 + a − 5b = −26 − 4 + 10 = −20. Le système a une seule s
     M(x, y) ∈ Γ ⟺ (x − 2)² + (y − 1)² = 25
 
 Le repère est orthonormé : Γ est le cercle de centre Ω(2, 1) et de rayon R = 5.
-Contrôle : vec(ΩA)(−3, 4), vec(ΩB)(4, 3), vec(ΩC)(3, −4), donc ΩA² = ΩB² = ΩC² = 9 + 16 = 25 et ΩA = ΩB = ΩC = 5. L'antenne doit être placée en Ω(2, 1).
+Contrôle : vec(ΩA)(−3, 4), vec(ΩB)(4, 3), vec(ΩC)(3, −4), donc ΩA² = ΩB² = ΩC² = 9 + 16 = 25 et ΩA = ΩB = ΩC = 5.
 
 **2.** On compare ΩM² à R² = 25.
 
-- E(−3, −1) : ΩE² = (−5)² + (−2)² = 29 > 25. E est à l'extérieur de Γ : le village E n'est pas couvert (ΩE = √29 ≈ 5.39 km).
-- F(1, −3) : ΩF² = (−1)² + (−4)² = 17 < 25. F est à l'intérieur de Γ : le village F est couvert (ΩF = √17 ≈ 4.12 km).
+- E(−3, −1) : ΩE² = (−5)² + (−2)² = 29 > 25. E est à l'extérieur de Γ (ΩE = √29 ≈ 5.39).
+- F(1, −3) : ΩF² = (−1)² + (−4)² = 17 < 25. F est à l'intérieur de Γ (ΩF = √17 ≈ 4.12).
 
 **3. a)** d(Ω, D) = |2 + 2 × 1 − 14| / √(1² + 2²) = 10/√5 = 2√5 ≈ 4.47.
-d(Ω, D) < R = 5, donc la droite D et le cercle Γ sont sécants : la route traverse la zone couverte.
+d(Ω, D) < R = 5, donc la droite D et le cercle Γ sont sécants en deux points.
 
 **b)** M(x, y) ∈ D ⟺ x = 14 − 2y. On remplace dans (x − 2)² + (y − 1)² = 25 :
 
@@ -159,10 +159,10 @@ d(Ω, D) < R = 5, donc la droite D et le cercle Γ sont sécants : la route trav
 
 Discriminant : 100 − 96 = 4, donc y = (10 − 2)/2 = 4 ou y = (10 + 2)/2 = 6.
 
-- y = 4 donne x = 14 − 8 = 6 : c'est le village B(6, 4).
+- y = 4 donne x = 14 − 8 = 6 : c'est le point B(6, 4).
 - y = 6 donne x = 14 − 12 = 2 : c'est le point G(2, 6).
 
-Le tronçon couvert est le segment [BG] : BG = √((2 − 6)² + (6 − 4)²) = √20 = 2√5 ≈ 4.47 km.
+La corde est le segment [BG] : BG = √((2 − 6)² + (6 − 4)²) = √20 = 2√5 ≈ 4.47.
 
 **c)** Un vecteur normal à D est n(1, 2) ; c'est un vecteur directeur de la perpendiculaire à D passant par Ω. Pour M(x, y), vec(ΩM)(x − 2, y − 1) :
 
@@ -190,5 +190,84 @@ On retrouve que T est tangente à Γ.
 
     √(5 − k) = 2√5 ⟺ 5 − k = 20 ⟺ k = −15
 
-La nouvelle zone est le disque de centre Ω et de rayon 2√5 ≈ 4.47 km ; il touche la route au seul point H(4, 5) (contrôle : 16 + 25 − 16 − 10 − 15 = 0).
-ΩF² = 17 < 20, donc ΩF < 2√5 : le village F est encore couvert.
+Γ₋₁₅ est le cercle de centre Ω et de rayon 2√5 ≈ 4.47 ; il touche D au seul point H(4, 5) (contrôle : 16 + 25 − 16 − 10 − 15 = 0).
+ΩF² = 17 < 20, donc ΩF < 2√5 : F est intérieur à ce cercle.
+
+---
+
+## Exercice 3 — Une famille de droites et un cercle
+
+Le plan est muni d'un repère orthonormé (O, i, j). Pour tout réel m, on note Δₘ l'ensemble des points M(x, y) tels que
+
+    mx + (m − 1)y − 4m + 1 = 0
+
+On note 𝒞 l'ensemble des points M(x, y) tels que x² + y² − 2x − 4y + 4 = 0.
+
+1. a) Montrer que pour tout réel m, Δₘ est une droite. Donner un vecteur directeur uₘ de Δₘ.
+   b) Montrer que toutes les droites Δₘ passent par un même point A dont on donnera les coordonnées.
+   c) Déterminer m pour que Δₘ soit parallèle à l'axe des abscisses, puis pour qu'elle soit parallèle à l'axe des ordonnées. Donner alors son équation.
+   d) Soit D la droite d'équation x − y = 0. Déterminer m pour que Δₘ soit parallèle à D. Existe-t-il un réel m tel que Δₘ soit perpendiculaire à D ? En déduire que la droite d'équation x + y − 4 = 0 passe par A mais n'est aucune des droites Δₘ.
+2. a) Montrer que 𝒞 est un cercle dont on précisera le centre I et le rayon R.
+   b) Préciser la position du point A par rapport à 𝒞.
+   c) Déterminer m pour que Δₘ passe par I. Quelle est alors la longueur de la corde découpée par Δₘ sur 𝒞 ?
+3. a) Montrer que pour tout réel m, 2m² − 2m + 1 > 0, puis que
+
+       d(I, Δₘ) = |m + 1| / √(2m² − 2m + 1)
+
+   b) Discuter, suivant les valeurs de m, la position relative de Δₘ et 𝒞.
+   c) En déduire les équations des deux tangentes à 𝒞 passant par A, et les coordonnées de leurs points de contact T₁ et T₂.
+   d) Calculer AT₁ et AT₂. Vérifier que IA² = R² + AT₁².
+
+### Corrigé
+
+**1. a)** L'équation est de la forme ax + by + c = 0 avec a = m et b = m − 1. On ne peut pas avoir à la fois m = 0 et m − 1 = 0, donc (a, b) ≠ (0, 0) : Δₘ est une droite.
+Un vecteur directeur est uₘ(−b, a) = uₘ(1 − m, m).
+
+**b)** Pour tout réel m, l'équation s'écrit m(x + y − 4) + (1 − y) = 0.
+Si x + y − 4 = 0 et 1 − y = 0, c'est-à-dire y = 1 et x = 3, l'égalité est vraie pour tout m. Le point A(3, 1) appartient donc à toutes les droites Δₘ.
+(Contrôle : 3m + (m − 1) − 4m + 1 = 0.)
+
+**c)** Δₘ est parallèle à l'axe des abscisses ⟺ le coefficient de x est nul ⟺ m = 0. Δ₀ : −y + 1 = 0, soit y = 1.
+Δₘ est parallèle à l'axe des ordonnées ⟺ le coefficient de y est nul ⟺ m = 1. Δ₁ : x − 3 = 0, soit x = 3.
+
+**d)** v(1, 1) est un vecteur directeur de D.
+Δₘ ∥ D ⟺ dét(uₘ, v) = 0 ⟺ (1 − m) × 1 − m × 1 = 0 ⟺ 1 − 2m = 0 ⟺ m = 1/2. Alors Δ_{1/2} : (1/2)x − (1/2)y − 1 = 0, soit x − y − 2 = 0.
+Δₘ ⟂ D ⟺ uₘ et v sont orthogonaux ⟺ (1 − m) × 1 + m × 1 = 0 ⟺ 1 = 0 : impossible. Aucune droite Δₘ n'est perpendiculaire à D.
+La droite d'équation x + y − 4 = 0 passe par A (3 + 1 − 4 = 0) ; elle a pour vecteur directeur w(−1, 1), et (−1) × 1 + 1 × 1 = 0 : elle est perpendiculaire à D. Ce n'est donc aucune des droites Δₘ.
+
+**2. a)** x² − 2x = (x − 1)² − 1 et y² − 4y = (y − 2)² − 4, donc
+
+    M(x, y) ∈ 𝒞 ⟺ (x − 1)² + (y − 2)² − 1 − 4 + 4 = 0 ⟺ (x − 1)² + (y − 2)² = 1
+
+𝒞 est le cercle de centre I(1, 2) et de rayon R = 1.
+
+**b)** IA² = (3 − 1)² + (1 − 2)² = 5 > 1 = R² : A est à l'extérieur de 𝒞.
+
+**c)** I ∈ Δₘ ⟺ m × 1 + (m − 1) × 2 − 4m + 1 = 0 ⟺ −m − 1 = 0 ⟺ m = −1.
+Δ₋₁ : −x − 2y + 5 = 0, soit x + 2y − 5 = 0. Elle passe par le centre : la corde est un diamètre, de longueur 2R = 2.
+
+**3. a)** 2m² − 2m + 1 = m² + (m − 1)², somme de deux carrés qui ne sont pas nuls en même temps : elle est strictement positive.
+
+    d(I, Δₘ) = |m × 1 + (m − 1) × 2 − 4m + 1| / √(m² + (m − 1)²) = |−m − 1| / √(2m² − 2m + 1) = |m + 1| / √(2m² − 2m + 1)
+
+**b)** Les deux membres étant positifs :
+
+    d(I, Δₘ) < 1 ⟺ (m + 1)² < 2m² − 2m + 1 ⟺ 0 < m² − 4m ⟺ m(m − 4) > 0
+
+De même d(I, Δₘ) = 1 ⟺ m(m − 4) = 0, et d(I, Δₘ) > 1 ⟺ m(m − 4) < 0. Donc :
+
+- si m < 0 ou m > 4 : Δₘ et 𝒞 sont sécants (deux points communs) ;
+- si m = 0 ou m = 4 : Δₘ est tangente à 𝒞 ;
+- si 0 < m < 4 : Δₘ et 𝒞 n'ont aucun point commun.
+
+**c)** Une tangente à 𝒞 passant par A est une droite passant par A ; ce n'est pas la droite x + y − 4 = 0, qui n'est pas tangente à 𝒞 : elle est à la distance |1 + 2 − 4|/√2 = √2/2 < 1 de I. On vérifie que toute autre droite passant par A est une Δₘ : une droite passant par A et de vecteur directeur (p, q) avec p + q ≠ 0 est Δₘ pour m = q/(p + q), puisque uₘ(1 − m, m) est alors colinéaire à (p, q).
+Les tangentes passant par A sont donc Δ₀ et Δ₄ :
+
+    Δ₀ : y = 1          Δ₄ : 4x + 3y − 15 = 0
+
+Point de contact T₁ de Δ₀ : le projeté orthogonal de I(1, 2) sur la droite y = 1, soit T₁(1, 1).
+Point de contact T₂ de Δ₄ : la perpendiculaire à Δ₄ passant par I a pour vecteur directeur n(4, 3) ; ses points sont (1 + 4t, 2 + 3t). On remplace : 4(1 + 4t) + 3(2 + 3t) − 15 = 0 ⟺ 25t − 5 = 0 ⟺ t = 1/5. Donc T₂(9/5, 13/5).
+(Contrôles : (1 − 1)² + (1 − 2)² = 1 et (4/5)² + (3/5)² = 1 : T₁ et T₂ sont sur 𝒞.)
+
+**d)** AT₁ = √((3 − 1)² + 0²) = 2 et AT₂ = √((3 − 9/5)² + (1 − 13/5)²) = √(36/25 + 64/25) = √4 = 2.
+R² + AT₁² = 1 + 4 = 5 = IA² : le triangle IT₁A est rectangle en T₁ (la tangente est perpendiculaire au rayon).

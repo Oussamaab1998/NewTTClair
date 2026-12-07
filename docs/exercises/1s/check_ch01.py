@@ -204,4 +204,42 @@ check(close(area, 27 * math.pi) and round(area, 2) == 84.82, "5a: aire = 27 pi ~
 check(close(hand_angles(260)[0], 130), "5b: aiguille des heures a 130 a 4 h 20")
 check(close(between_hands(260), 10), "5b: angle entre les aiguilles a 4 h 20 = 10")
 
+# ======================= Exercice 3 : cercle, angles inscrits, losange =======================
+def line_circle(P, w, O, r):
+    """the point P + t w (t != 0) of the circle (O, r), P being on the circle"""
+    t = -2 * dot(vec(O, P), w) / dot(w, w)
+    return add(P, mul(t, w))
+def on_circle(M, O, r): return close(dist(O, M), r)
+O = (0.0, 0.0); A3, B3 = (-4.0, 0.0), (4.0, 0.0)
+C3 = line_circle(B3, rot(vec(B3, A3), -60), O, 4)
+check(on_circle(C3, O, 4) and C3[1] > 0 and close(angle(A3, B3, C3), 60), "ex3: C sur (C), angle ABC = 60")
+check(close(angle(A3, C3, B3), 90) and close(angle(B3, A3, C3), 30), "ex3 1a: rectangle en C, BAC = 30")
+check(close(dist(O, B3), dist(B3, C3)) and close(dist(B3, C3), 4) and close(angle(B3, O, C3), 60), "ex3 1b: OBC equilateral, BC = 4")
+check(close(angle(A3, O, C3), 120), "ex3 1b: AOC = 120")
+I3 = ((A3[0] + C3[0]) / 2, (A3[1] + C3[1]) / 2)
+check(close(dot(vec(O, I3), vec(A3, C3)), 0) and close(dist(O, A3), dist(O, C3)), "ex3 2a: (OI) mediatrice de [AC]")
+check(parallel(vec(O, I3), vec(B3, C3)), "ex3 2b: (OI) // (BC)")
+check(side(A3, B3, I3) * side(A3, B3, C3) > 0 and close(angle(A3, O, I3), 60), "ex3 2c: I, C meme cote de (AB) ; AOI = 60")
+D3 = add(O, mul(4, unit(vec(O, I3))))
+check(on_circle(D3, O, 4) and dot(vec(O, D3), vec(O, I3)) > 0, "ex3 3: D sur [OI) et sur (C)")
+check(close(dist(A3, D3), 4) and close(dist(O, D3), 4) and close(dist(C3, D3), 4), "ex3 3a: OAD et OCD equilateraux")
+check(close(angle(D3, O, C3), 60) and close(angle(A3, O, D3) + angle(D3, O, C3), angle(A3, O, C3)), "ex3 3a: DOC = 60, D dans l'angle AOC")
+check(close(dist(O, A3), dist(A3, D3)) and close(dist(A3, D3), dist(D3, C3)) and close(dist(D3, C3), dist(C3, O)), "ex3 3b: losange OADC")
+check(close(angle(A3, B3, D3), 30) and close(angle(D3, B3, C3), 30), "ex3 4a: ABD = DBC = 30, bissectrice")
+check(close(angle(A3, C3, D3), 30), "ex3 4b: ACD = 30 (angle inscrit)")
+check(close(angle(O, C3, A3), 30) and close(angle(O, C3, D3), 60) and close(angle(O, C3, A3) + angle(A3, C3, D3), angle(O, C3, D3)),
+      "ex3 4b: OCA = 30, OCD = 60, A dans l'angle OCD")
+# the four points on (C) in the order B, C, D, A: B and C are not on the arc AD
+def polar(M): return math.degrees(math.atan2(M[1], M[0])) % 360
+check(polar(B3) < polar(C3) < polar(D3) < polar(A3), "ex3 4: ordre B, C, D, A sur le cercle (B et C hors de l'arc AD)")
+check(on_circle(A3, D3, 4) and on_circle(C3, D3, 4) and on_circle(O, D3, 4), "ex3 5a: A, C, O sur (C')")
+E3 = (2 * D3[0] - O[0], 2 * D3[1] - O[1])
+check(on_circle(E3, D3, 4) and close(det(vec(O, D3), vec(O, E3)), 0), "ex3 5: E sur (C') et sur (OD)")
+check(close(angle(O, A3, E3), 90) and close(dot(vec(A3, E3), vec(A3, B3)), 0), "ex3 5b: OAE rectangle en A, (AE) perp (AB)")
+check(close(angle(A3, D3, C3), 120) and close(angle(A3, E3, C3), 60), "ex3 5c: ADC = 120, AEC = 60")
+check(side(A3, C3, O) * side(A3, C3, E3) < 0, "ex3 5c: O et E de part et d'autre de (AC) (E hors de l'arc AC qui contient O)")
+check(close(dist(E3, A3), dist(E3, C3)) and close(dist(A3, C3), dist(A3, E3)), "ex3 5d: ACE equilateral")
+check(close(dist(A3, E3) ** 2, 48) and close(dist(A3, C3) ** 2, 48) and close(dist(A3, E3), 4 * math.sqrt(3)), "ex3 5d: AE = AC = 4 sqrt 3")
+
+
 print(f"all {ok} checks passed")

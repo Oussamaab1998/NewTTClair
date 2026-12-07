@@ -157,4 +157,87 @@ check(BG == mul(F(1, 3), add(BC0, BD0)), "BG = (1/3)(BC + BD)")
 check(BG == mul(F(1, 2), add(mul(F(2, 3), BC0), mul(F(2, 3), BD0))) and BG == mul(F(1, 2), add(BN, BP)), "BG = (1/2)(BN + BP)")
 check(sub(mul(F(1, 3), add(B0, C0, D0)), M) == add(sub(N, M), mul(F(1, 2), sub(Q, M))), "MG = MN + (1/2) MQ pour t = 2/3")
 
+# ================= Exercice 1 : systems written in the reshaped corrige (no determinant named) =================
+def combos(u, v, target):
+    """All (a, b) with a u + b v = target (u, v not colinear): solve on two coordinates, check the third."""
+    for i in range(3):
+        for j in range(i + 1, 3):
+            d = u[i] * v[j] - u[j] * v[i]
+            if d != 0:
+                a = (target[i] * v[j] - target[j] * v[i]) / d
+                b = (u[i] * target[j] - u[j] * target[i]) / d
+                return [(a, b)] if add(mul(a, u), mul(b, v)) == target else []
+    raise SystemExit("FAIL: colinear")
+# 2. a) a AB + b AC + c w = 0 : eq1 - eq3 gives 3a = 0
+for a in rats[:30]:
+    for b in rats[30:45]:
+        for c in rats[45:50]:
+            lhs = add(mul(a, AB), mul(b, AC), mul(c, w))
+            check(lhs[0] - lhs[2] == 3 * a, "eq1 - eq3 = 3 alpha")
+            check(lhs[1] == a + 3 * b, "eq2 : alpha + 3 beta")
+            if lhs == (0, 0, 0):
+                check(a == b == c == 0, "famille libre")
+check(det(AB, AC, w) != 0, "base (controle par le determinant, non ecrit)")
+# 3. a) AD = 2 AB - AC, from the first two equations 4 beta = -4
+check(combos(AB, AC, AD) == [(2, -1)], "AD = 2AB - AC")
+check((-1 - 3) == 4 * (-1) and -2 * 2 - (-1) == -3, "4 beta = -4 ; troisieme equation -4 + 1 = -3")
+# 3. b) eq2, eq3 give beta = -1, alpha = 1 ; then m - 1 = 2
+a_, b_ = solve3((V(1, -2, 0), V(3, -1, 0), V(0, 0, 1)), V(-2, -1, 0))[:2]
+check((a_, b_) == (1, -1), "alpha = 1, beta = -1 (equations 2 et 3)")
+check(4 + 6 * b_ - b_ == -1 and a_ == -2 - 3 * b_, "4 + 6 beta - beta = -1")
+for m in rats + [F(3)]:
+    sol = combos(AB, AC, sub((m, F(-2), F(1)), A))
+    check((len(sol) == 1) == (m == 3), "E dans (ABC) <=> m = 3 (systeme)")
+check(combos(AB, AC, sub(E3, A)) == [(1, -1)], "AE = AB - AC")
+# 4. b) O : beta = 1/4, alpha = -3/4, third equation 5/4 != -2
+ab2 = solve3((V(1, 1, 0), V(-1, 3, 0), V(0, 0, 1)), V(-1, 0, 0))
+check(ab2[:2] == (F(-3, 4), F(1, 4)), "alpha = -3/4, beta = 1/4")
+check(-2 * F(-3, 4) - F(1, 4) == F(5, 4) and combos(AB, AC, AO) == [], "5/4 != -2 : O hors du plan")
+
+# ================= Exercice 2, question 6 : the system a(1-t) = 1/3, -bt = 1/3 - t, bt = 1/3 =================
+for t in ts:
+    M, N, P, Q = pts(t, A0, B0, C0, D0)
+    G6 = mul(F(1, 3), add(B0, C0, D0))
+    MN, MQ, MG = sub(N, M), sub(Q, M), sub(G6, M)
+    for a in rats[:10]:
+        for b in rats[10:20]:
+            comb = add(mul(a, MN), mul(b, MQ))
+            check(comb == (a * (1 - t), -b * t, b * t), "systeme du 6. b)")
+    sol = combos(MN, MQ, MG)
+    check((len(sol) == 1) == (t == F(2, 3)), "G dans (MNQ) <=> t = 2/3 (systeme)")
+    check(F(1, 3) - t + F(1, 3) == F(2, 3) - t, "somme des deux dernieres equations")
+check(combos(*[sub(X, pts(F(2, 3), A0, B0, C0, D0)[0]) for X in pts(F(2, 3), A0, B0, C0, D0)[1:4:2]],
+             sub(mul(F(1, 3), add(B0, C0, D0)), pts(F(2, 3), A0, B0, C0, D0)[0])) == [(1, F(1, 2))], "a = 1, b = 1/2")
+
+# ================= Exercice 3 : cube, repere (A, AB, AD, AE) =================
+cA, cB, cD, cE = V(0, 0, 0), V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)
+cC, cF, cG, cH = add(cB, cD), add(cB, cE), add(cB, cD, cE), add(cD, cE)
+check(cC == (1, 1, 0) and cF == (1, 0, 1) and cG == (1, 1, 1) and cH == (0, 1, 1), "C, F, G, H")
+# cube structure : faces are parallelograms
+check(sub(cC, cB) == sub(cD, cA) and sub(cG, cC) == sub(cE, cA) and sub(cF, cB) == sub(cE, cA)
+      and sub(cH, cD) == sub(cE, cA) and sub(cG, cF) == sub(cD, cA), "aretes paralleles")
+# a) AB + AD + AE = AG
+check(add(sub(cB, cA), sub(cD, cA), sub(cE, cA)) == sub(cG, cA), "a) vrai")
+# b) DF = AB - AD + AE
+check(sub(cF, cD) == add(sub(cB, cA), mul(-1, sub(cD, cA)), sub(cE, cA)), "b) vrai")
+# c) A, C, G, E coplanar
+check(det(sub(cC, cA), sub(cG, cA), sub(cE, cA)) == 0 and sub(cE, cA) == sub(cG, cC), "c) vrai, AE = CG")
+check(not colinear(sub(cC, cA), sub(cE, cA)), "A, C, E non alignes")
+# d) A, B, C, F not coplanar
+check(det(sub(cB, cA), sub(cC, cA), sub(cF, cA)) != 0 and combos(sub(cB, cA), sub(cC, cA), sub(cF, cA)) == [], "d) faux")
+# e) midpoint of [AG] = midpoint of [DF]
+cO = mid(cA, cG)
+check(cO == (F(1, 2), F(1, 2), F(1, 2)) and mid(cD, cF) == cO, "e) vrai, O(1/2,1/2,1/2)")
+# 3. K, J ; AEJK parallelogram
+cK, cJ = mid(cB, cC), mid(cF, cG)
+check(cK == (1, F(1, 2), 0) and cJ == (1, F(1, 2), 1), "K(1,1/2,0), J(1,1/2,1)")
+check(sub(cJ, cK) == sub(cE, cA) and not colinear(sub(cK, cA), sub(cE, cA)), "AEJK parallelogramme")
+check(mid(cA, cJ) == mid(cE, cK), "diagonales de meme milieu (controle)")
+# 4. A, O, M(a,1,b) aligned <=> a = b = 1
+for a in rats[:40] + [F(1)]:
+    for b in rats[40:60] + [F(1)]:
+        Mab = (a, F(1), b)
+        check(colinear(sub(Mab, cA), sub(cO, cA)) == (a == 1 and b == 1), "alignes <=> a = b = 1")
+check((F(1), F(1), F(1)) == cG, "M = G")
+
 print(f"all {ok} checks passed")

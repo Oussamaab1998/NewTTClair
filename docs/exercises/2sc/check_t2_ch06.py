@@ -190,4 +190,60 @@ for _ in range(60):
     check(Ek(M) == 5 * (t - 5) ** 2, "D tangente a Gamma_-15 en H")
 check(d2(Om, Fv) < 20, "F encore couvert (17 < 20)")
 
+
+# ================= Exercice 3 =================
+def line_m(m):
+    return (m, m - 1, -4 * m + 1)   # a x + b y + c = 0
+ms6 = [F(k, 4) for k in range(-40, 41)] + [F(random.randint(-300, 300), random.randint(1, 23)) for _ in range(300)]
+for m in ms6:
+    a6, b6, c6 = line_m(m)
+    check((a6, b6) != (0, 0), "Delta_m est une droite")
+    check(a6 * 3 + b6 * 1 + c6 == 0, "A(3, 1) sur Delta_m")
+    u6 = (1 - m, m)
+    check(a6 * u6[0] + b6 * u6[1] == 0, "u_m directeur")
+    check((u6[0] * 1 - u6[1] * 1 == 0) == (m == F(1, 2)), "Delta_m // D <=> m = 1/2")
+    check(u6[0] * 1 + u6[1] * 1 == 1, "jamais perpendiculaire a D")
+    check((a6 == 0) == (m == 0) and (b6 == 0) == (m == 1), "paralleles aux axes")
+    q6 = 2 * m * m - 2 * m + 1
+    check(q6 > 0 and q6 == m * m + (m - 1) ** 2, "2m^2 - 2m + 1 > 0")
+    num = a6 * 1 + b6 * 2 + c6
+    check(num == -m - 1, "a xI + b yI + c = -m - 1")
+    d2 = F(num * num) / (a6 * a6 + b6 * b6)
+    check(d2 == (m + 1) ** 2 / q6, "d(I, Delta_m)^2")
+    pos = (d2 < 1, d2 == 1, d2 > 1)
+    check(pos == (m * (m - 4) > 0, m * (m - 4) == 0, m * (m - 4) < 0), "position selon m")
+    # count intersection points exactly: parametrize line through A with direction u : (3 + s(1-m), 1 + s m)
+    A2 = (1 - m) ** 2 + m * m
+    B2 = 2 * ((3 - 1) * (1 - m) + (1 - 2) * m)
+    C2 = (3 - 1) ** 2 + (1 - 2) ** 2 - 1
+    disc = B2 * B2 - 4 * A2 * C2
+    expect = 2 if (m < 0 or m > 4) else 1 if m in (0, 4) else 0
+    check((2 if disc > 0 else 1 if disc == 0 else 0) == expect, "nombre de points communs")
+check(line_m(F(1, 2)) == (F(1, 2), F(-1, 2), -1), "Delta_1/2 : x - y - 2 = 0")
+check(line_m(F(0)) == (0, -1, 1) and line_m(F(1)) == (1, 0, -3), "Delta_0 : y = 1, Delta_1 : x = 3")
+check(3 + 1 - 4 == 0 and (-1) * 1 + 1 * 1 == 0, "x + y - 4 = 0 passe par A, perpendiculaire a D")
+# every line through A with direction (p, q), p + q != 0, is Delta_m with m = q/(p+q)
+for _ in range(300):
+    p_, q_ = F(random.randint(-50, 50)), F(random.randint(-50, 50))
+    if p_ + q_ == 0 or (p_, q_) == (0, 0):
+        continue
+    m = q_ / (p_ + q_)
+    check((1 - m) * q_ - m * p_ == 0, "toute droite par A (sauf x + y = 4) est une Delta_m")
+# circle
+Ic, R2 = (F(1), F(2)), F(1)
+for x in [F(k, 3) for k in range(-12, 13)]:
+    for y in [F(k, 3) for k in range(-6, 19)]:
+        check(x * x + y * y - 2 * x - 4 * y + 4 == (x - 1) ** 2 + (y - 2) ** 2 - 1, "cercle I(1, 2), R = 1")
+check((3 - 1) ** 2 + (1 - 2) ** 2 == 5, "IA^2 = 5 > 1")
+check(line_m(F(-1)) == (-1, -2, 5) and -1 * 1 - 2 * 2 + 5 == 0, "Delta_-1 passe par I")
+check(F((1 + 2 - 4) ** 2, 2) == F(1, 2) and F(1, 2) < 1, "x + y - 4 = 0 secante (distance sqrt2/2)")
+check(line_m(F(4)) == (4, 3, -15), "Delta_4 : 4x + 3y - 15 = 0")
+T1, T2 = (F(1), F(1)), (F(9, 5), F(13, 5))
+for T_, (a6, b6, c6) in ((T1, line_m(F(0))), (T2, line_m(F(4)))):
+    check((T_[0] - 1) ** 2 + (T_[1] - 2) ** 2 == 1 and a6 * T_[0] + b6 * T_[1] + c6 == 0, "point de contact sur le cercle et la tangente")
+    check((T_[0] - 1) * (-b6) + (T_[1] - 2) * a6 == 0, "IT perpendiculaire a la tangente")
+check(4 * (1 + 4 * F(1, 5)) + 3 * (2 + 3 * F(1, 5)) - 15 == 0, "t = 1/5")
+check((3 - T1[0]) ** 2 + (1 - T1[1]) ** 2 == 4 and (3 - T2[0]) ** 2 + (1 - T2[1]) ** 2 == 4, "AT1 = AT2 = 2")
+check(1 + 4 == 5, "IA^2 = R^2 + AT^2")
+
 print(f"all {ok} checks passed")

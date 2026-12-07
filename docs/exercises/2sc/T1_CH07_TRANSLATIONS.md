@@ -1,6 +1,7 @@
 # 2ème Sciences — Tome 1, Chapitre 7 : Translations
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Sources (A5, D128, 2026-12-07) : `docs/content/sources/2s-sc.md`, chapitre 7 (types, niveaux et « Proposed 3 »). Niveaux : Ex1 devoir (gardé : reconnaître une translation) ; Ex2 difficile (gardé : lieu géométrique) ; Ex3 base (nouveau : images d'un point, d'une droite et d'un cercle, notation t⟨…⟩).
 - Programme 2005, p. 22 (activités géométriques) : translation. Aptitudes : construire l'image d'un point par une translation, reconnaître l'image d'une figure, reconnaître qu'une application du plan est une translation ; résoudre des problèmes d'alignement, de construction et de lieux géométriques en utilisant les propriétés d'une translation.
 - Manuel CNP (tome 1, chapitre 7, p. 109–128) : application du plan dans lui-même, image et antécédent ; translation de vecteur u : t(M) = M' ⟺ vec(MM') = u ; propriété caractéristique (une application est une translation si et seulement si vec(M'N') = vec(MN) pour tous points M et N) ; une translation conserve les distances, l'alignement, le milieu, le barycentre, le parallélisme, l'orthogonalité, le contact et les angles ; l'image d'une droite est une droite qui lui est parallèle, celle d'un cercle est un cercle de même rayon ; la succession de deux symétries centrales est étudiée en activité, point par point (sans notation de composée) ; problèmes de lieux et de construction.
 - Outils autorisés : ce chapitre, le calcul vectoriel et le barycentre (chapitres 5 et 6), les acquis de 1ère année (symétries, théorème de Thalès et droite des milieux, Pythagore, angle inscrit dans un demi-cercle, losange). Pas d'homothétie ni de rotation (chapitres 8 et 9). Les figures sont décrites en mots, sans repère.
@@ -116,3 +117,34 @@ De la même façon, l'antécédent M₂ de Q est le symétrique de M₁ par rapp
 **d)** La diagonale [OM₁] du losange mesure 3 : le losange AOPM₁ est formé des deux triangles équilatéraux AOM₁ et OPM₁, de côté 3. La hauteur d'un triangle équilatéral de côté 3 vaut √(3² − (3/2)²) = √(27/4) = 3√3/2. L'aire du losange est base × hauteur :
 
     AO × 3√3/2 = 3 × 3√3/2 = 9√3/2 ≈ 7.79
+
+---
+
+## Exercice 3 — Images d'un point, d'une droite et d'un cercle (niveau de base)
+
+Soit ABC un triangle. On note I le milieu de [AB], J le milieu de [AC] et K le milieu de [BC]. On note t la translation de vecteur vec(IJ). L'image d'une figure 𝓕 par t est notée t⟨𝓕⟩.
+
+1. a) Montrer que vec(IJ) = (1/2) vec(BC).
+   b) Déterminer t(I) et t(B). Justifier que t(K) = C.
+   c) Construire le point A' = t(A). Quelle est la nature du quadrilatère AIJA' ?
+2. a) Déterminer t⟨(AB)⟩. Justifier que cette droite est parallèle à (AB).
+   b) Déterminer t⟨[IB]⟩.
+3. Soit 𝒞 le cercle de diamètre [AB]. Déterminer t⟨𝒞⟩ : préciser son centre et son rayon, puis montrer qu'il passe par K.
+
+### Corrigé
+
+**1. a)** D'après le théorème de la droite des milieux dans le triangle ABC, (IJ) ∥ (BC) et IJ = BC/2 ; plus précisément, vec(IJ) = vec(IA) + vec(AJ) = (1/2) vec(BA) + (1/2) vec(AC) = (1/2) vec(BC).
+
+**b)** t(I) = J, puisque vec(IJ) est le vecteur de t.
+vec(BK) = (1/2) vec(BC) = vec(IJ), donc t(B) = K.
+vec(KC) = (1/2) vec(BC) = vec(IJ), donc t(K) = C.
+
+**c)** vec(AA') = vec(IJ), donc le quadrilatère AIJA' est un parallélogramme ; A' est le point tel que vec(AA') = (1/2) vec(BC).
+
+**2. a)** I et B sont deux points de (AB), d'images J et K. L'image d'une droite par une translation est une droite, donc t⟨(AB)⟩ = (JK).
+Une translation transforme une droite en une droite parallèle : (JK) ∥ (AB). (C'est aussi la droite des milieux dans le triangle ABC.)
+
+**b)** L'image d'un segment est le segment joignant les images des extrémités : t⟨[IB]⟩ = [JK].
+
+**3.** 𝒞 a pour centre I et pour rayon AB/2. Une translation conserve les distances : t⟨𝒞⟩ est le cercle 𝒞' de centre t(I) = J et de rayon AB/2.
+B ∈ 𝒞 et t(B) = K, donc K ∈ t⟨𝒞⟩. (Contrôle : JK = AB/2 par la droite des milieux.)

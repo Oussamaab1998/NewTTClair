@@ -1,11 +1,12 @@
 # 2ème Sciences — Tome 1, Chapitre 3 : Notion de polynômes
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Sources (A5, D128, 2026-12-07) : `docs/content/sources/2s-sc.md`, chapitre 3 (types, niveaux et « Proposed 3 »). Niveaux : Ex1 devoir (gardé) ; Ex2 base (nouveau, remplace « Un bac en tôle », histoire absente des devoirs) ; Ex3 difficile (nouveau : racines communes, domaine d'une racine carrée, valeurs entières).
 - Programme sept. 2005 (2ème Sciences et Technologie de l'informatique), p. 20, activités algébriques : notion de polynômes. Aptitudes : reconnaître un zéro d'un polynôme, factoriser un polynôme connaissant un ou plusieurs de ses zéros, déterminer le signe d'une expression algébrique, résoudre des inéquations se ramenant au second degré, résoudre des problèmes d'optimisation, modéliser des situations réelles.
 - Manuel CNP (tome 1, p. 37–54) : notion de fonction (ensemble de définition, image, antécédent), fonction polynôme et coefficients, polynôme nul, égalité de deux polynômes (mêmes coefficients), degré (le degré d'un produit est la somme des degrés), racine ou zéro d'un polynôme, factorisation par (x − α) quand α est une racine (méthode d'identification ; la division est présentée en « Math et culture »), un polynôme de degré n admet au plus n racines (admis), fonctions rationnelles (ensemble de définition, simplification, signe).
-- Outils autorisés : ce chapitre, les chapitres 1 et 2 (trinôme : discriminant, discriminant réduit, factorisation, signe) et les acquis de 1ère année (volume d'un pavé droit).
+- Outils autorisés : ce chapitre, les chapitres 1 et 2 (trinôme : discriminant, discriminant réduit, factorisation, signe) et les acquis de 1ère année (diviseurs d'un entier).
 - Notation : d°(P) est le degré du polynôme P ; || dans un tableau de signe marque une valeur interdite.
-- Toutes les valeurs sont vérifiées par `check_t1_ch03.py` (calcul exact en fractions et en nombres de la forme p + q√65).
+- Toutes les valeurs sont vérifiées par `check_t1_ch03.py` (calcul exact en fractions ; énumération des entiers pour l'exercice 3).
 
 ---
 
@@ -88,67 +89,90 @@ Les antécédents de 0 par f sont −2 et 1/2. Attention : 3 est une racine de P
 
 ---
 
-## Exercice 2 — Un bac en tôle le plus économique
+## Exercice 2 — Racine évidente, factorisation, signe (niveau de base)
 
-Un artisan fabrique des bacs sans couvercle en tôle. Chaque bac a la forme d'un pavé droit à base carrée : le côté de la base mesure x dm et la hauteur h dm (x > 0, h > 0). Chaque bac doit contenir 32 litres, c'est-à-dire avoir un volume de 32 dm³. On note S(x) l'aire de tôle utilisée, en dm² : le fond et les quatre faces latérales (on néglige les soudures).
+Soit P le polynôme défini sur ℝ par P(x) = x³ − 2x² − 5x + 6.
 
-1. a) Exprimer h en fonction de x.
-   b) Montrer que S(x) = x² + 128/x.
-   c) Calculer S(2), S(4) et S(8), ainsi que les hauteurs correspondantes.
-2. Soit P le polynôme défini par P(x) = x³ − 48x + 128.
-   a) Vérifier que 4 est une racine de P.
-   b) Déterminer trois réels m, n et p tels que, pour tout réel x, P(x) = (x − 4)(mx² + nx + p).
-   c) En déduire que P(x) = (x − 4)²(x + 8) pour tout réel x.
-3. a) Montrer que pour tout réel x > 0, S(x) − 48 = P(x) / x.
-   b) En déduire que S(x) ≥ 48 pour tout x > 0. Quelles dimensions l'artisan doit-il choisir pour utiliser le moins de tôle possible ?
-4. L'artisan ne veut pas utiliser plus de 68 dm² de tôle par bac. On cherche les valeurs de x pour lesquelles S(x) ≤ 68.
-   a) Montrer que, pour x > 0 : S(x) ≤ 68 ⟺ x³ − 68x + 128 ≤ 0.
-   b) Soit T(x) = x³ − 68x + 128. Vérifier que 2 est une racine de T, puis déterminer deux réels b et c tels que, pour tout réel x, T(x) = (x − 2)(x² + bx + c).
-   c) Résoudre l'inéquation T(x) ≤ 0 dans ]0, +∞[. Conclure, et donner un encadrement d'amplitude 10⁻² de la plus grande valeur de x possible.
+1. a) Calculer P(1). Que peut-on en déduire ?
+   b) Déterminer les réels a, b et c tels que, pour tout réel x, P(x) = (x − 1)(ax² + bx + c).
+2. a) Factoriser le trinôme x² − x − 6.
+   b) En déduire une écriture de P(x) comme produit de trois facteurs du premier degré, puis résoudre l'équation P(x) = 0.
+3. Dresser le tableau de signe de P(x), puis résoudre l'inéquation P(x) ≤ 0.
 
 ### Corrigé
 
-**1. a)** Le volume du pavé est x² × h = 32, donc h = 32 / x².
+**1. a)** P(1) = 1 − 2 − 5 + 6 = 0 : 1 est une racine de P, donc P(x) se factorise par (x − 1).
 
-**b)** Le fond est un carré d'aire x². Chaque face latérale est un rectangle de côtés x et h, d'aire xh = 32/x. Donc
+**b)** (x − 1)(ax² + bx + c) = ax³ + (b − a)x² + (c − b)x − c.
+Par identification avec x³ − 2x² − 5x + 6 : a = 1 ; b − a = −2, donc b = −1 ; −c = 6, donc c = −6 ; contrôle : c − b = −6 + 1 = −5. ✓
+Donc P(x) = (x − 1)(x² − x − 6).
 
-    S(x) = x² + 4 × 32/x = x² + 128/x
+**2. a)** Δ = 1 + 24 = 25, les racines sont (1 − 5)/2 = −2 et (1 + 5)/2 = 3, donc x² − x − 6 = (x + 2)(x − 3).
 
-**c)** S(2) = 4 + 64 = 68, avec h = 32/4 = 8 ;
-S(4) = 16 + 32 = 48, avec h = 32/16 = 2 ;
-S(8) = 64 + 16 = 80, avec h = 32/64 = 0.5.
+**b)** P(x) = (x − 1)(x + 2)(x − 3). Un produit est nul si et seulement si l'un de ses facteurs est nul : S = {−2, 1, 3}.
 
-**2. a)** P(4) = 64 − 192 + 128 = 0 : 4 est une racine de P.
+**3.**
 
-**b)** (x − 4)(mx² + nx + p) = mx³ + (n − 4m)x² + (p − 4n)x − 4p. Par identification avec x³ + 0x² − 48x + 128 :
+| x | −∞ | | −2 | | 1 | | 3 | | +∞ |
+|---|---|---|---|---|---|---|---|---|---|
+| x + 2 | | − | 0 | + | | + | | + | |
+| x − 1 | | − | | − | 0 | + | | + | |
+| x − 3 | | − | | − | | − | 0 | + | |
+| P(x) | | − | 0 | + | 0 | − | 0 | + | |
 
-    m = 1 ;   n − 4m = 0 ;   p − 4n = −48 ;   −4p = 128
+P(x) ≤ 0 ⟺ x ∈ ]−∞, −2] ∪ [1, 3].
 
-On obtient m = 1, n = 4, p = −32 (et −4p = 128 est bien vérifié). Donc P(x) = (x − 4)(x² + 4x − 32).
+---
 
-**c)** Pour x² + 4x − 32 : b' = 2 et Δ' = 4 + 32 = 36, donc les racines sont −2 − 6 = −8 et −2 + 6 = 4.
-x² + 4x − 32 = (x − 4)(x + 8), d'où P(x) = (x − 4)²(x + 8).
+## Exercice 3 — Racines communes, fonction rationnelle, domaine d'une racine carrée (niveau difficile)
 
-**3. a)** Pour x > 0 : S(x) − 48 = x² + 128/x − 48 = (x³ − 48x + 128)/x = P(x)/x.
+On considère les polynômes
 
-**b)** Pour x > 0 : (x − 4)² ≥ 0, x + 8 > 0 et x > 0, donc S(x) − 48 = (x − 4)²(x + 8)/x ≥ 0, soit S(x) ≥ 48.
-L'égalité a lieu si et seulement si (x − 4)² = 0, c'est-à-dire x = 4.
-L'aire minimale de tôle est 48 dm² : base carrée de côté 4 dm et hauteur h = 32/16 = 2 dm. (Le côté de la base est le double de la hauteur.)
+    P(x) = x³ − 3x² − 4x + 12     et     Q(x) = x³ + x² − 4x − 4
 
-**4. a)** Pour x > 0 : S(x) ≤ 68 ⟺ x² + 128/x − 68 ≤ 0 ⟺ (x³ − 68x + 128)/x ≤ 0 ⟺ x³ − 68x + 128 ≤ 0, car x > 0.
+1. a) Calculer P(x) − Q(x). En déduire que si un réel α est une racine commune de P et de Q, alors α = 2 ou α = −2.
+   b) Vérifier que 2 et −2 sont des racines communes de P et de Q.
+2. En déduire une factorisation de P(x) et de Q(x) en produits de trois facteurs du premier degré.
+3. Soit f la fonction définie par f(x) = P(x) / Q(x).
+   a) Déterminer l'ensemble de définition D de f.
+   b) Montrer que pour tout x de D, f(x) = (x − 3) / (x + 1).
+4. Soit g la fonction définie par g(x) = √(P(x) / Q(x)). Déterminer l'ensemble de définition de g.
+5. a) Montrer que pour tout x de D, f(x) = 1 − 4/(x + 1).
+   b) En déduire les entiers relatifs n de D pour lesquels f(n) est un entier.
 
-**b)** T(2) = 8 − 136 + 128 = 0 : 2 est une racine de T.
-(x − 2)(x² + bx + c) = x³ + (b − 2)x² + (c − 2b)x − 2c. Par identification : b − 2 = 0, c − 2b = −68 et −2c = 128.
-Donc b = 2 et c = −64 (et −2c = 128 est bien vérifié) : T(x) = (x − 2)(x² + 2x − 64).
+### Corrigé
 
-**c)** Pour x² + 2x − 64 : b' = 1 et Δ' = 1 + 64 = 65, donc les racines sont −1 − √65 et −1 + √65 = √65 − 1.
-On a −1 − √65 < 0, et √65 > √9 = 3, donc √65 − 1 > 2. Sur ]0, +∞[, le trinôme est négatif entre 0 et √65 − 1, et positif après √65 − 1 (a = 1 > 0, signe de −a entre les racines).
+**1. a)** P(x) − Q(x) = (−3 − 1)x² + (−4 + 4)x + (12 + 4) = −4x² + 16 = −4(x² − 4).
+Si α est une racine commune, P(α) − Q(α) = 0, donc −4(α² − 4) = 0, soit α² = 4 : α = 2 ou α = −2.
 
-    x            |    0                 2              √65 − 1              +∞
-    x − 2        |             −        0        +                 +
-    x² + 2x − 64 |             −                 −        0        +
-    T(x)         |             +        0        −        0        +
+**b)** P(2) = 8 − 12 − 8 + 12 = 0 ; Q(2) = 8 + 4 − 8 − 4 = 0 ;
+P(−2) = −8 − 12 + 8 + 12 = 0 ; Q(−2) = −8 + 4 + 8 − 4 = 0.
+2 et −2 sont des racines communes de P et de Q.
 
-Dans ]0, +∞[ : T(x) ≤ 0 ⟺ x ∈ [2, √65 − 1]. D'après a), S(x) ≤ 68 ⟺ 2 ≤ x ≤ √65 − 1.
-8.06² = 64.9636 < 65 < 65.1249 = 8.07², donc 8.06 < √65 < 8.07 et 7.06 < √65 − 1 < 7.07.
-Conclusion : le côté de la base doit être compris entre 2 dm et √65 − 1 ≈ 7.06 dm.
+**2.** P(2) = 0, donc P(x) = (x − 2)P₁(x) avec P₁ de degré 2. Par identification, (x − 2)(x² + bx + c) = x³ + (b − 2)x² + (c − 2b)x − 2c, d'où b − 2 = −3, b = −1, et −2c = 12, c = −6 (contrôle : c − 2b = −6 + 2 = −4 ✓) : P₁(x) = x² − x − 6.
+P(−2) = 0 s'écrit (−2 − 2)P₁(−2) = 0, et −4 ≠ 0, donc P₁(−2) = 0 : −2 est racine de P₁. Le produit des racines de P₁ est −6, donc l'autre racine est −6/(−2) = 3 et P₁(x) = (x + 2)(x − 3).
+De même Q(2) = 0 donne Q(x) = (x − 2)Q₁(x) avec Q₁(x) = x² + 3x + 2 (b − 2 = 1, −2c = −4 ; contrôle : c − 2b = 2 − 6 = −4 ✓), puis Q(−2) = 0 donne Q₁(−2) = 0 et Q₁(x) = (x + 2)(x + 1).
+
+    P(x) = (x − 2)(x + 2)(x − 3)     et     Q(x) = (x − 2)(x + 2)(x + 1)
+
+**3. a)** f(x) existe si et seulement si Q(x) ≠ 0, c'est-à-dire x ∉ {−2, −1, 2} : D = ℝ \ {−2, −1, 2}.
+
+**b)** Pour x ∈ D, (x − 2)(x + 2) ≠ 0, et on simplifie : f(x) = (x − 3)/(x + 1).
+
+**4.** g(x) existe si et seulement si x ∈ D et f(x) ≥ 0, c'est-à-dire x ∈ D et (x − 3)/(x + 1) ≥ 0.
+
+| x | −∞ | | −1 | | 3 | | +∞ |
+|---|---|---|---|---|---|---|---|
+| x − 3 | | − | | − | 0 | + | |
+| x + 1 | | − | 0 | + | | + | |
+| (x − 3)/(x + 1) | | + | ‖ | − | 0 | + | |
+
+(x − 3)/(x + 1) ≥ 0 ⟺ x < −1 ou x ≥ 3. En retirant −2 et 2 (qui n'est pas dans [3, +∞[) :
+
+    D_g = ]−∞, −2[ ∪ ]−2, −1[ ∪ [3, +∞[
+
+**5. a)** 1 − 4/(x + 1) = (x + 1 − 4)/(x + 1) = (x − 3)/(x + 1) = f(x).
+
+**b)** Pour n entier de D, f(n) est un entier si et seulement si 4/(n + 1) est un entier, c'est-à-dire si n + 1 est un diviseur de 4 : n + 1 ∈ {−4, −2, −1, 1, 2, 4}, soit n ∈ {−5, −3, −2, 0, 1, 3}.
+On retire −2, qui n'appartient pas à D : n ∈ {−5, −3, 0, 1, 3}.
+(Valeurs : f(−5) = 2, f(−3) = 3, f(0) = −3, f(1) = −1, f(3) = 0.)

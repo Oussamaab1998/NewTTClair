@@ -6,6 +6,8 @@
 - Outils autorisés : ce chapitre, les chapitres 7 et 8 (intersections, parallélisme), la géométrie plane (Pythagore et sa réciproque, droite des milieux, médiane d'un triangle rectangle, hauteur d'un triangle) et les volumes de 1ère année. La distance d'un point à un plan n'est pas définie dans le manuel : elle est définie dans l'énoncé comme la hauteur d'un tétraèdre.
 - Notation : (ABC) est le plan passant par A, B et C ; AB est une longueur ; ⟂ se lit « perpendiculaire à ».
 - Toutes les affirmations sont vérifiées par `check_t2_ch09.py` : le cube et la pyramide y sont placés dans un repère orthonormé, et chaque orthogonalité, plan médiateur, axe, longueur, aire et volume est recalculé exactement.
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé : plan médiateur dans un cube, plans perpendiculaires, hauteur d'un tétraèdre) ; exercice 2 = basic (gardé, l'histoire du présentoir retirée et l'exercice raccourci aux questions 1 à 3 : droite perpendiculaire à un plan, plans perpendiculaires, plan médiateur, volume) ; exercice 3 = hard (nouveau : tétraèdre régulier, plan médiateur, arêtes opposées orthogonales, axe du cercle circonscrit, hauteur et volume).
+- Sources suivies : `docs/content/sources/2s-sc.md`, chapitre 18 ; devoirs de synthèse n°3 DS3-08, DS3-09, DS3-10, DS3-13a, DS3-13c, DS3-14, DS3-15a (identifiants de ce fichier).
 
 ---
 
@@ -91,9 +93,9 @@ On retrouve le résultat du c).
 
 ---
 
-## Exercice 2 — Un présentoir en forme de pyramide
+## Exercice 2 — Une pyramide dont une arête est perpendiculaire à la base
 
-Un présentoir en verre a la forme d'une pyramide SABCD de sommet S. Sa base ABCD est un carré de centre O et de côté 3 dm. L'arête [SA] est perpendiculaire au plan (ABC) de la base, et SA = 4 dm.
+SABCD est une pyramide de sommet S. Sa base ABCD est un carré de centre O et de côté 3 dm. L'arête [SA] est perpendiculaire au plan (ABC) de la base, et SA = 4 dm.
 
 1. a) Montrer que la droite (BC) est perpendiculaire au plan (SAB). En déduire la nature du triangle SBC.
    b) Montrer de même que le triangle SDC est rectangle en D.
@@ -101,14 +103,7 @@ Un présentoir en verre a la forme d'une pyramide SABCD de sommet S. Sa base ABC
 2. a) Montrer que les plans (SAB) et (SBC) sont perpendiculaires.
    b) Montrer que la droite (BD) est perpendiculaire au plan (SAC). En déduire que les droites (BD) et (SC) sont orthogonales.
    c) Montrer que le plan (SAC) est le plan médiateur du segment [BD].
-3. Calculer le volume de la pyramide SABCD, puis l'aire totale de ses cinq faces (quantité de verre nécessaire).
-4. On note H le pied de la hauteur issue de A dans le triangle SAB.
-   a) Montrer que la droite (AH) est perpendiculaire au plan (SBC).
-   b) Calculer AH.
-   c) Calculer de deux façons le volume du tétraèdre SABC (en prenant pour base ABC, puis SBC), et vérifier que l'on trouve la même valeur.
-5. On veut placer une petite lampe en un point situé à égale distance des cinq sommets S, A, B, C et D. On note 𝒞 le cercle circonscrit au carré ABCD et K le milieu de l'arête [SC].
-   a) Montrer que la droite (OK) est l'axe du cercle 𝒞.
-   b) En déduire que K est à égale distance de A, B, C et D, puis que KS = KA. Conclure et calculer la distance commune (valeur exacte, puis valeur approchée à 0.01 près).
+3. Calculer le volume de la pyramide SABCD, puis l'aire totale de ses cinq faces.
 
 ### Corrigé
 
@@ -150,32 +145,46 @@ Aires des faces (toutes les faces latérales sont des triangles rectangles) :
 
 Aire totale : 6 + 6 + 7.5 + 7.5 + 9 = 36 dm².
 
-**4. a)** (AH) est contenue dans le plan (SAB), et (BC) est perpendiculaire à ce plan : (AH) est orthogonale à (BC).
-Par définition de H, (AH) ⟂ (SB).
-(SB) et (BC) sont sécantes en B dans le plan (SBC) : (AH) est perpendiculaire au plan (SBC).
+---
 
-**b)** On écrit l'aire du triangle SAB, rectangle en A, de deux façons : (1/2) × SA × AB = (1/2) × SB × AH. Donc
+## Exercice 3 — Le tétraèdre régulier
 
-    AH = (SA × AB) / SB = (4 × 3) / 5 = 12/5 = 2.4 dm
+ABCD est un tétraèdre régulier d'arête 6 cm : ses six arêtes mesurent 6 cm, et ses quatre faces sont des triangles équilatéraux. On note I le milieu de [CD], J le milieu de [AB] et G le centre de gravité du triangle BCD.
 
-(Le pied H est sur le segment [SB], avec SH = SA²/SB = 3.2 et HB = AB²/SB = 1.8.)
+1. a) Montrer que les droites (AI) et (BI) sont perpendiculaires à (CD). En déduire que la droite (CD) est perpendiculaire au plan (ABI).
+   b) Montrer que le plan (ABI) est le plan médiateur du segment [CD].
+   c) En déduire que les arêtes opposées (AB) et (CD) sont orthogonales.
+2. a) Calculer AI et BI.
+   b) Montrer que la droite (IJ) est perpendiculaire à (AB) et à (CD). Calculer IJ.
+3. a) Justifier que G appartient à [BI] et que G est le centre du cercle 𝒞 circonscrit au triangle BCD. Calculer GB.
+   b) Montrer que la droite (AG) est l'axe du cercle 𝒞. En déduire que (AG) est perpendiculaire au plan (BCD).
+   c) Calculer AG, puis le volume du tétraèdre ABCD.
+4. Montrer que les plans (ABI) et (BCD) sont perpendiculaires.
 
-**c)**
+### Corrigé
 
-- Base ABC, d'aire 9/2 = 4.5, et hauteur SA = 4 : V(SABC) = (1/3) × 4.5 × 4 = 6.
-- Base SBC, d'aire 7.5, et hauteur AH = 2.4 (car (AH) ⟂ (SBC)) : V(SABC) = (1/3) × 7.5 × 2.4 = 6.
+**1. a)** Le triangle ACD est équilatéral, donc isocèle en A : sa médiane (AI) est aussi sa hauteur, donc (AI) ⟂ (CD). De même, dans le triangle équilatéral BCD, (BI) ⟂ (CD).
+A, B et I ne sont pas alignés (I n'est pas sur (AB), sinon A, B, C, D seraient coplanaires) : (ABI) est un plan. (CD) est orthogonale à deux droites sécantes (en I) du plan (ABI) : (CD) est perpendiculaire au plan (ABI).
 
-On trouve bien la même valeur, 6 dm³ (la moitié du volume de la pyramide).
+**b)** Le plan (ABI) est perpendiculaire à (CD) et passe par I, milieu de [CD] : c'est le plan médiateur de [CD].
+(On le retrouve avec AC = AD = 6 et BC = BD = 6 : A et B sont équidistants de C et D, ainsi que I.)
 
-**5. a)** O est le centre du carré, donc OA = OB = OC = OD = AC/2 = 3√2/2 : 𝒞 est le cercle de centre O et de rayon 3√2/2, contenu dans le plan (ABC).
-Dans le triangle SAC, O est le milieu de [AC] et K le milieu de [SC] : par la droite des milieux, (OK) est parallèle à (SA) et OK = SA/2 = 2.
-(SA) est perpendiculaire au plan (ABC) ; d'après la propriété 17, la droite (OK), parallèle à (SA), est aussi perpendiculaire à (ABC).
-(OK) passe par le centre O de 𝒞 et elle est perpendiculaire au plan de 𝒞 : c'est l'axe du cercle 𝒞.
+**c)** (CD) est perpendiculaire au plan (ABI), donc elle est orthogonale à toute droite de ce plan, en particulier à (AB).
 
-**b)** Tout point de l'axe d'un cercle est équidistant de tous les points de ce cercle. A, B, C et D sont sur 𝒞, donc KA = KB = KC = KD.
-K est le milieu de [SC], donc KS = KC. On a aussi KS = KA : le triangle SAC est rectangle en A, et dans un triangle rectangle le milieu de l'hypoténuse est à égale distance des trois sommets.
-Donc K est à égale distance des cinq sommets ; c'est l'endroit où placer la lampe. La distance commune est
+**2. a)** Dans le triangle AIC, rectangle en I : AI² = AC² − IC² = 36 − 9 = 27, donc AI = 3√3 cm. De même BI = 3√3 cm.
 
-    KS = SC/2 = √34/2 ≈ 2.92 dm
+**b)** AI = BI : le triangle ABI est isocèle en I, et J est le milieu de [AB], donc (IJ) ⟂ (AB).
+(CD) ⟂ (ABI) et (IJ) est une droite du plan (ABI) : (CD) est orthogonale à (IJ) ; comme elles se coupent en I, (IJ) ⟂ (CD).
+Dans le triangle AJI, rectangle en J : IJ² = AI² − AJ² = 27 − 9 = 18, donc IJ = 3√2 cm.
 
-Contrôle : le triangle KOA est rectangle en O ((OK) ⟂ (ABC)), donc KA² = OK² + OA² = 4 + 9/2 = 17/2 = 34/4.
+**3. a)** [BI] est une médiane du triangle BCD, et le centre de gravité est sur chaque médiane, aux deux tiers à partir du sommet : G ∈ [BI] et BG = (2/3) BI = 2√3.
+Dans un triangle équilatéral, les médianes sont aussi les médiatrices : G est sur les trois médiatrices, c'est le centre du cercle circonscrit. Donc GB = GC = GD = 2√3 cm.
+
+**b)** L'axe de 𝒞 est l'ensemble des points équidistants de tous les points de 𝒞 ; c'est la droite perpendiculaire au plan (BCD) en G. Montrons que (AG) est cette droite. AB = AC et GB = GC : A et G sont dans le plan médiateur de [BC], donc la droite (AG) (A ≠ G, car A ∉ (BCD)) est contenue dans ce plan, qui est perpendiculaire à (BC) : (AG) est orthogonale à (BC). De même AC = AD et GC = GD : (AG) est orthogonale à (CD). (AG) est orthogonale à deux droites sécantes du plan (BCD) : (AG) ⟂ (BCD), et elle passe par G. C'est donc l'axe de 𝒞.
+
+**c)** (AG) ⟂ (BCD), donc le triangle AGB est rectangle en G : AG² = AB² − GB² = 36 − 12 = 24, AG = 2√6 cm.
+L'aire du triangle équilatéral BCD est (1/2) × CD × BI = (1/2) × 6 × 3√3 = 9√3 cm². Le volume est
+
+    V = (1/3) × 9√3 × 2√6 = 6√18 = 18√2 cm³ (≈ 25.46 cm³)
+
+**4.** La droite (AG) est perpendiculaire au plan (BCD), et elle est contenue dans le plan (ABI) (A ∈ (ABI) et G ∈ [BI] ⊂ (ABI)). Le plan (ABI) contient une droite perpendiculaire au plan (BCD) : les plans (ABI) et (BCD) sont perpendiculaires.

@@ -6,6 +6,8 @@
 - Outils autorisés : ceux du chapitre, le tome 1 (critères de divisibilité ; équations et inéquations du second degré, discriminant Δ = b² − 4ac) et la 1ère année. Pas de raisonnement par récurrence, pas de limites ; calculatrice autorisée.
 - Notation du manuel : suite (Uₙ), terme général Uₙ, raison r.
 - Toutes les valeurs sont vérifiées par `check_t2_ch01.py` (calcul exact en fractions).
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé : r et U₀ à partir de deux termes, rang, sommes, « pas arithmétique », comme les devoirs) ; exercice 2 = basic (histoire des deux offres, raccourcie : on garde les termes, les formules et une somme) ; exercice 3 = hard (nouveau : suite définie par Uₙ₊₁ = Uₙ / (1 + 2Uₙ) et suite auxiliaire Vₙ = 1/Uₙ arithmétique).
+- Sources suivies : `docs/content/sources/2s-sc.md`, chapitre 10 ; devoirs de contrôle DC3-15a, DC3-16, DC3-18, DC4-16, devoirs de synthèse DS2-13, DS2-14, DS2-18 (identifiants de ce fichier). Calculatrice : autorisée.
 
 ---
 
@@ -121,11 +123,7 @@ Pour tout entier n ≥ 1, on note aₙ et bₙ les salaires du n-ième mois avec
 3. Pour tout entier n ≥ 1, on note Aₙ = a₁ + a₂ + ... + aₙ et Bₙ = b₁ + b₂ + ... + bₙ les sommes totales perçues pendant les n premiers mois.
    a) Montrer que Aₙ = 6n² + 794n et Bₙ = 3n² + 947n.
    b) Calculer A₂₄ et B₂₄. Quelle offre rapporte le plus pendant les deux premières années ?
-   c) Montrer que Aₙ − Bₙ = 3n(n − 51). En déduire à partir de combien de mois de travail le total perçu avec l'offre A dépasse celui de l'offre B.
-4. Le technicien compte garder cet emploi 5 ans, soit 60 mois.
-   a) Quelle offre est la plus avantageuse sur 60 mois ? De combien de dinars ?
-   b) Avec l'offre A, calculer la somme perçue pendant la troisième année (du 25ème au 36ème mois).
-5. Avec l'offre A, à partir de combien de mois le total perçu atteint-il 50000 dinars ?
+
 
 ### Corrigé
 
@@ -154,31 +152,76 @@ De même :
 B₂₄ = 3 × 576 + 947 × 24 = 1728 + 22728 = 24456 dinars.
 Pendant les deux premières années, l'offre B rapporte plus (1944 dinars de plus).
 
-**c)** Aₙ − Bₙ = 6n² + 794n − 3n² − 947n = 3n² − 153n = 3n(n − 51).
-Pour n ≥ 1, 3n > 0, donc Aₙ − Bₙ a le signe de n − 51 :
+---
 
-- si n < 51 : Aₙ < Bₙ ;
-- si n = 51 : Aₙ = Bₙ (A₅₁ = B₅₁ = 56100 dinars) ;
-- si n > 51 : Aₙ > Bₙ.
+## Exercice 3 — Une suite auxiliaire arithmétique
 
-Le total perçu avec l'offre A dépasse celui de l'offre B à partir du 52ème mois.
-(Le salaire mensuel de A dépasse celui de B dès le 27ème mois, mais il faut encore 25 mois pour rattraper le retard accumulé pendant les 26 premiers mois.)
+Soit (Uₙ) la suite définie par U₀ = 1 et, pour tout n ∈ ℕ,
 
-**4. a)** A₆₀ − B₆₀ = 3 × 60 × (60 − 51) = 1620. L'offre A est la plus avantageuse sur 60 mois, de 1620 dinars.
-(A₆₀ = 21600 + 47640 = 69240 et B₆₀ = 10800 + 56820 = 67620.)
+    Uₙ₊₁ = Uₙ / (1 + 2Uₙ)
 
-**b)** Du 25ème au 36ème mois il y a 12 termes, avec a₂₅ = 788 + 300 = 1088 et a₃₆ = 788 + 432 = 1220 :
+On admet que Uₙ > 0 pour tout n ∈ ℕ.
 
-    a₂₅ + a₂₆ + ... + a₃₆ = 12 × (1088 + 1220) / 2 = 6 × 2308 = 13848 dinars
+1. a) Calculer U₁, U₂ et U₃.
+   b) La suite (Uₙ) est-elle arithmétique ? Justifier.
+2. Pour tout n ∈ ℕ, on pose Vₙ = 1 / Uₙ.
+   a) Montrer que (Vₙ) est une suite arithmétique dont on précisera la raison et le premier terme.
+   b) Exprimer Vₙ, puis Uₙ, en fonction de n.
+   c) Les réels 1/2027 et 1/2026 sont-ils des termes de la suite (Uₙ) ?
+   d) Déterminer le plus petit entier naturel n tel que Uₙ < 10⁻³.
+3. Pour tout n ∈ ℕ, on pose Sₙ = V₀ + V₁ + ... + Vₙ.
+   a) Montrer que Sₙ = (n + 1)².
+   b) Déterminer l'entier n tel que Sₙ = 2025.
+4. a) Montrer que pour tout n ∈ ℕ : Uₙ × Uₙ₊₁ = (1/2)(Uₙ − Uₙ₊₁).
+   b) En déduire que pour tout n ∈ ℕ :
 
-Contrôle : A₃₆ − A₂₄ = (7776 + 28584) − 22512 = 36360 − 22512 = 13848.
+       Tₙ = U₀U₁ + U₁U₂ + ... + UₙUₙ₊₁ = (n + 1) / (2n + 3)
 
-**5.** On cherche les entiers n ≥ 1 tels que Aₙ ≥ 50000 :
+   c) Montrer que Tₙ < 1/2 pour tout n ∈ ℕ.
 
-    6n² + 794n ≥ 50000  ⟺  6n² + 794n − 50000 ≥ 0  ⟺  3n² + 397n − 25000 ≥ 0
+### Corrigé
 
-Pour le trinôme 3x² + 397x − 25000 : Δ = 397² + 4 × 3 × 25000 = 157609 + 300000 = 457609, et √Δ ≈ 676.47.
-Ses racines sont x₁ = (−397 − √Δ) / 6 ≈ −178.91 et x₂ = (−397 + √Δ) / 6 ≈ 46.58.
-Le coefficient de x² est positif : le trinôme est positif ou nul à l'extérieur des racines. Pour n ≥ 1 (donc n > x₁), on a Aₙ ≥ 50000 ⟺ n ≥ x₂ ≈ 46.58 ⟺ n ≥ 47.
-Contrôle : A₄₆ = 12696 + 36524 = 49220 < 50000 et A₄₇ = 13254 + 37318 = 50572 ≥ 50000.
-Le total perçu atteint 50000 dinars à partir du 47ème mois.
+**1. a)** U₁ = 1 / (1 + 2) = 1/3 ; U₂ = (1/3) / (1 + 2/3) = (1/3) × (3/5) = 1/5 ; U₃ = (1/5) / (1 + 2/5) = (1/5) × (5/7) = 1/7.
+
+**b)** U₁ − U₀ = 1/3 − 1 = −2/3 et U₂ − U₁ = 1/5 − 1/3 = −2/15. Ces différences ne sont pas égales : (Uₙ) n'est pas arithmétique.
+
+**2. a)** Pour tout n ∈ ℕ, Uₙ > 0, donc Uₙ₊₁ > 0 et Vₙ est bien défini :
+
+    Vₙ₊₁ = 1 / Uₙ₊₁ = (1 + 2Uₙ) / Uₙ = 1/Uₙ + 2 = Vₙ + 2
+
+(Vₙ) est arithmétique de raison 2 et de premier terme V₀ = 1/U₀ = 1.
+
+**b)** Vₙ = V₀ + 2n = 1 + 2n, donc Uₙ = 1 / Vₙ = 1 / (2n + 1) pour tout n ∈ ℕ.
+(Contrôle : U₃ = 1/7.)
+
+**c)** Uₙ = 1/2027 ⟺ 2n + 1 = 2027 ⟺ n = 1013 : 1/2027 = U₁₀₁₃ est un terme de la suite.
+Uₙ = 1/2026 ⟺ 2n + 1 = 2026 : impossible, car 2n + 1 est impair et 2026 est pair. 1/2026 n'est pas un terme de la suite.
+
+**d)** Uₙ < 10⁻³ ⟺ 1/(2n + 1) < 1/1000 ⟺ 2n + 1 > 1000 (les deux nombres sont positifs) ⟺ n > 499.5.
+Le plus petit entier qui convient est n = 500 : U₅₀₀ = 1/1001 < 10⁻³, alors que U₄₉₉ = 1/999 > 10⁻³.
+
+**3. a)** Sₙ est la somme des n + 1 termes consécutifs V₀, ..., Vₙ d'une suite arithmétique, de premier terme V₀ = 1 et de dernier terme Vₙ = 2n + 1 :
+
+    Sₙ = (n + 1) × (1 + 2n + 1) / 2 = (n + 1) × (2n + 2) / 2 = (n + 1)²
+
+(C'est la somme des n + 1 premiers nombres impairs.)
+
+**b)** Sₙ = 2025 ⟺ (n + 1)² = 2025 ⟺ n + 1 = 45 (car n + 1 > 0 et 45² = 2025) ⟺ n = 44.
+
+**4. a)** Pour tout n ∈ ℕ, Uₙ₊₁ = 1/(2n + 3) :
+
+    Uₙ − Uₙ₊₁ = 1/(2n + 1) − 1/(2n + 3) = ((2n + 3) − (2n + 1)) / ((2n + 1)(2n + 3)) = 2 / ((2n + 1)(2n + 3)) = 2 Uₙ Uₙ₊₁
+
+Donc UₙUₙ₊₁ = (1/2)(Uₙ − Uₙ₊₁).
+
+**b)** On écrit chaque terme de Tₙ à l'aide de a) :
+
+    Tₙ = (1/2)[(U₀ − U₁) + (U₁ − U₂) + ... + (Uₙ − Uₙ₊₁)]
+
+Les termes U₁, ..., Uₙ apparaissent une fois avec + et une fois avec − : ils s'éliminent. Il reste
+
+    Tₙ = (1/2)(U₀ − Uₙ₊₁) = (1/2)(1 − 1/(2n + 3)) = (1/2) × (2n + 2)/(2n + 3) = (n + 1)/(2n + 3)
+
+(Contrôle : T₀ = U₀U₁ = 1/3 et (0 + 1)/(0 + 3) = 1/3.)
+
+**c)** 1/2 − Tₙ = (1/2)Uₙ₊₁ = 1/(2(2n + 3)) > 0, donc Tₙ < 1/2 pour tout n ∈ ℕ.

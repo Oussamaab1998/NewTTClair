@@ -1,8 +1,10 @@
 # 1ère année — Chapitre 13 : Équations et inéquations du premier degré à une inconnue
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé) ; exercice 2 = basic (raccourci en A5 : les tarifs gardent les inéquations simples et le budget ; le tableau du meilleur tarif et le prix moyen sont retirés, le prénom aussi) ; exercice 3 = hard (nouveau en A5 : valeurs absolues, (3x − 2)² ≤ (x + 4)², inéquation quotient, rectangle et carré de même aire).
+- Sources suivies : `docs/content/sources/1s.md`, chapitre 13 ; devoirs DC3-15a, DC3-17a, DC3-17b, SG 412, DC4-16a, DC4-17b, DC2-20a, SG 384 (identifiants de ce fichier). Énoncés et nombres sont les nôtres.
 - Programme officiel (septembre 2005), 1ère année, p. 9, « Activités algébriques » : équations et inéquations linéaires du premier degré à une inconnue réelle ; équations et inéquations se ramenant au premier degré ; signe d'un binôme du premier degré ; modéliser des situations réelles menant à des équations ou des inéquations.
-- Manuel CNP, chapitre 13 (p. 197–212) : équations équivalentes (on ajoute un même terme aux deux membres, on multiplie les deux membres par un même réel non nul) ; l'équation ax + b = 0 (a ≠ 0) a pour unique solution −b/a ; ab = 0 équivaut à a = 0 ou b = 0 ; équation x² = a ; |a| = |b| équivaut à a² = b² ; inéquations ; tableau de signe de ax + b et d'un produit de deux binômes ; comparaison de tarifs.
+- Manuel CNP, chapitre 13 (p. 197–212) : équations équivalentes (on ajoute un même terme aux deux membres, on multiplie les deux membres par un même réel non nul) ; l'équation ax + b = 0 (a ≠ 0) a pour unique solution −b/a ; ab = 0 équivaut à a = 0 ou b = 0 ; équation x² = a ; |a| = |b| équivaut à a² = b² ; inéquations ; tableau de signe de ax + b et d'un produit de deux binômes (au chapitre 10 : signe d'un quotient) ; comparaison de tarifs.
 - Outils autorisés : ce chapitre, les identités remarquables (chapitre 11), les intervalles, l'ordre et la valeur absolue (chapitres 9 et 10). Pas de théorie du second degré : les équations de degré 2 sont toutes résolues par factorisation.
 - Notation : S est l'ensemble des solutions ; intervalles [a, b], ]a, b[, ]−∞, a[, [a, +∞[ ; prix en dinars (D) ; point décimal (0.5).
 - Toutes les valeurs sont vérifiées par `check_ch13.py` (calcul exact en fractions, et balayage d'une grille de rationnels pour les ensembles de solutions).
@@ -86,7 +88,7 @@ Contrôle : E(−2) = (−1) × 0 = 0 et E(−1) = 1 × 1 = 1 > 0. Réponse : n 
 
 ---
 
-## Exercice 2 — Choisir le tarif le plus avantageux
+## Exercice 2 — Choisir un tarif
 
 Une piscine municipale propose trois tarifs pour une année :
 
@@ -99,10 +101,8 @@ On note x le nombre d'entrées dans l'année (x est un entier naturel) et A(x), 
 1. a) Exprimer A(x), B(x) et C(x) en fonction de x.
    b) Calculer A(15), B(15) et C(15). Quel est le tarif le moins cher pour 15 entrées ?
 2. a) Résoudre l'inéquation A(x) < B(x). Pour quelle valeur de x les tarifs A et B donnent-ils le même prix ?
-   b) Résoudre l'inéquation B(x) < C(x), puis l'inéquation A(x) < C(x).
-3. En déduire, suivant le nombre d'entrées x, le tarif le moins cher. Résumer la réponse dans un tableau.
-4. Sami dispose de 100 D pour l'année. Quel est le nombre maximal d'entrées qu'il peut payer avec chacun des tarifs ? Quel tarif doit-il choisir ?
-5. Avec le tarif B, une entrée revient en moyenne à B(x)/x dinars (pour x ≥ 1). À partir de combien d'entrées ce prix moyen est-il inférieur ou égal à 3 D ?
+   b) Résoudre l'inéquation B(x) < C(x).
+3. Un nageur dispose de 100 D pour l'année. Pour chaque tarif, peut-il le payer, et combien d'entrées au plus ? Quel tarif doit-il choisir ?
 
 ### Corrigé
 
@@ -113,27 +113,64 @@ On note x le nombre d'entrées dans l'année (x est un entier naturel) et A(x), 
 **2. a)** A(x) < B(x) équivaut à 4x < 30 + 2.5x, soit 1.5x < 30, soit x < 20. x étant un entier naturel : S = {0, 1, …, 19}.
 A(x) = B(x) équivaut à 1.5x = 30, soit x = 20 : pour 20 entrées, A(20) = B(20) = 80 D.
 
-**b)** B(x) < C(x) équivaut à 30 + 2.5x < 120, soit 2.5x < 90, soit x < 36. x étant un entier naturel : S = {0, 1, …, 35}. Pour x = 36, B(36) = C(36) = 120 D.
-A(x) < C(x) équivaut à 4x < 120, soit x < 30. x étant un entier naturel : S = {0, 1, …, 29}.
+**b)** B(x) < C(x) équivaut à 30 + 2.5x < 120, soit 2.5x < 90, soit x < 36. x étant un entier naturel : S = {0, 1, …, 35}.
 
-**3.** x est un entier naturel.
-
-- Si 0 ≤ x ≤ 19 : x < 20 donc A(x) < B(x), et x < 30 donc A(x) < C(x). Le tarif A est le moins cher.
-- Si x = 20 : A(20) = B(20) = 80 < 120. Les tarifs A et B sont les moins chers.
-- Si 21 ≤ x ≤ 35 : x > 20 donc B(x) < A(x), et x < 36 donc B(x) < C(x). Le tarif B est le moins cher.
-- Si x = 36 : B(36) = C(36) = 120 < A(36) = 144. Les tarifs B et C sont les moins chers.
-- Si x ≥ 37 : x > 36 donc C(x) < B(x), et x > 30 donc C(x) < A(x). Le tarif C est le moins cher.
-
-En résumé :
-
-    nombre d'entrées x    | 0 à 19 | 20     | 21 à 35 | 36     | 37 ou plus
-    tarif le moins cher   | A      | A ou B | B       | B ou C | C
-
-**4.** Tarif A : 4x ≤ 100 équivaut à x ≤ 25 : au plus 25 entrées.
+**3.** Tarif A : 4x ≤ 100 équivaut à x ≤ 25 : au plus 25 entrées.
 Tarif B : 30 + 2.5x ≤ 100 équivaut à 2.5x ≤ 70, soit x ≤ 28 : au plus 28 entrées.
-Tarif C : 120 > 100, Sami ne peut pas payer l'abonnement.
-Sami doit choisir le tarif B, qui lui permet 28 entrées.
+Tarif C : 120 > 100, le nageur ne peut pas payer l'abonnement.
+Il doit choisir le tarif B, qui lui permet 28 entrées.
 
-**5.** Pour x ≥ 1 : B(x)/x ≤ 3 équivaut à 30 + 2.5x ≤ 3x (on multiplie les deux membres par x, qui est positif), soit 30 ≤ 0.5x, soit x ≥ 60.
-Le prix moyen d'une entrée avec le tarif B est inférieur ou égal à 3 D à partir de 60 entrées (B(60) = 180 et 180/60 = 3).
-Remarque : à partir de 37 entrées, le tarif C est de toute façon moins cher que le tarif B (question 3).
+---
+
+## Exercice 3 — Valeurs absolues, carrés, quotient, un problème d'aires
+
+1. Résoudre dans ℝ les inéquations suivantes ; donner les solutions sous forme d'intervalles.
+
+       a) |2x − 5| ≤ 3          b) |x + 1| > 2
+
+2. a) Factoriser (3x − 2)² − (x + 4)².
+   b) Résoudre dans ℝ l'inéquation (3x − 2)² ≤ (x + 4)².
+3. a) Montrer que, pour tout réel x ≠ −2, (x − 1)/(x + 2) − 2 = (−x − 5)/(x + 2).
+   b) Dresser le tableau de signe de (−x − 5)/(x + 2), puis résoudre dans ℝ l'inéquation (x − 1)/(x + 2) ≥ 2.
+4. x est un réel tel que x > 3. Un rectangle a pour dimensions x + 4 et x − 3 (en cm) ; un carré a pour côté x − 1 (en cm).
+   a) Déterminer x pour que le rectangle et le carré aient la même aire. Calculer cette aire.
+   b) Pour quelles valeurs de x l'aire du rectangle est-elle strictement plus grande que celle du carré ?
+
+### Corrigé
+
+**1. a)** |2x − 5| ≤ 3 équivaut à −3 ≤ 2x − 5 ≤ 3, soit 2 ≤ 2x ≤ 8, soit 1 ≤ x ≤ 4. S = [1, 4].
+
+**b)** |x + 1| est la distance entre x et −1. |x + 1| > 2 équivaut à x + 1 > 2 ou x + 1 < −2, soit x > 1 ou x < −3.
+S = ]−∞, −3[ ∪ ]1, +∞[.
+
+**2. a)** a² − b² = (a − b)(a + b) avec a = 3x − 2 et b = x + 4 :
+
+    (3x − 2)² − (x + 4)² = (3x − 2 − x − 4)(3x − 2 + x + 4) = (2x − 6)(4x + 2)
+
+**b)** L'inéquation équivaut à (2x − 6)(4x + 2) ≤ 0. 2x − 6 = 0 pour x = 3 ; 4x + 2 = 0 pour x = −1/2.
+
+    x          | −∞         −1/2          3           +∞
+    2x − 6     |      −             −     0     +
+    4x + 2     |      −      0      +           +
+    produit    |      +      0      −     0     +
+
+S = [−1/2, 3].
+
+**3. a)** Pour x ≠ −2 :
+
+    (x − 1)/(x + 2) − 2 = (x − 1 − 2(x + 2))/(x + 2) = (x − 1 − 2x − 4)/(x + 2) = (−x − 5)/(x + 2)
+
+**b)** −x − 5 = 0 pour x = −5 ; −x − 5 est positif pour x < −5 et négatif pour x > −5. x + 2 = 0 pour x = −2.
+
+    x               | −∞          −5           −2          +∞
+    −x − 5          |       +      0     −             −
+    x + 2           |       −            −      0      +
+    (−x − 5)/(x+2)  |       −      0     +      ||     −
+
+(x − 1)/(x + 2) ≥ 2 équivaut à (x − 1)/(x + 2) − 2 ≥ 0, soit (−x − 5)/(x + 2) ≥ 0. D'après le tableau, S = [−5, −2[ (−2 est exclu : le quotient n'y est pas défini).
+
+**4. a)** Aire du rectangle : (x + 4)(x − 3) = x² + x − 12. Aire du carré : (x − 1)² = x² − 2x + 1.
+x² + x − 12 = x² − 2x + 1 équivaut à 3x = 13, soit x = 13/3. On a bien 13/3 > 3.
+L'aire commune est (13/3 − 1)² = (10/3)² = 100/9 cm². (Contrôle : (13/3 + 4)(13/3 − 3) = (25/3)(4/3) = 100/9.)
+
+**b)** x² + x − 12 > x² − 2x + 1 équivaut à 3x > 13, soit x > 13/3. Avec x > 3 : S = ]13/3, +∞[.

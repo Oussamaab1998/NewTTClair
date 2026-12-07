@@ -1,6 +1,7 @@
 # 2ème Sciences — Tome 1, Chapitre 5 : Calcul vectoriel
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Sources (A5, D128, 2026-12-07) : `docs/content/sources/2s-sc.md`, chapitre 5 (types, niveaux et « Proposed 3 »). Niveaux : Ex1 difficile (gardé ; A6 : question 4 laissée ouverte, sans l'étape intermédiaire) ; Ex2 devoir (gardé) ; Ex3 base (nouveau : base, composantes dans une nouvelle base, quatrième sommet, paramètre m pour la colinéarité et l'orthogonalité).
 - Programme 2005, p. 22 (activités géométriques) : calcul vectoriel ; calculer et simplifier une expression vectorielle ; résoudre des problèmes d'alignement ou de concours avec les règles du calcul vectoriel. p. 24 (activités dans un repère) : condition de colinéarité de deux vecteurs, norme d'un vecteur, condition d'orthogonalité de deux vecteurs.
 - Manuel CNP (tome 1, p. 67–92) : somme et produit par un réel (règles), vecteurs colinéaires (l'un est le produit de l'autre par un réel), base de l'ensemble des vecteurs du plan et composantes, déterminant det(u, v) = xy' − x'y et condition analytique de colinéarité det(u, v) = 0, repère cartésien et coordonnées, base et repère orthonormés, norme ‖u‖ = √(x² + y²) et distance (base orthonormée), condition d'orthogonalité xx' + yy' = 0 (base orthonormée), vecteurs et configurations : A, B, C alignés ⟺ vec(AB) et vec(AC) colinéaires, (AB) // (CD) ⟺ vec(AB) et vec(CD) colinéaires, M ∈ (AB) ⟺ vec(AM) = x vec(AB), milieu, centre de gravité (vec(GA) + vec(GB) + vec(GC) = 0), forme vectorielle du théorème de Thalès.
 - Outils autorisés : ce chapitre et les acquis de 1ère (milieu, parallélogramme, centre de gravité aux deux tiers de chaque médiane, Pythagore). Pas de produit scalaire ni d'équation cartésienne de droite (tome 2, chapitre 6) : l'appartenance d'un point à une droite se traduit par la colinéarité de deux vecteurs.
@@ -27,9 +28,7 @@ Soit ABC un triangle. On note I le milieu de [BC] et G le centre de gravité du 
 3. a) En utilisant l'égalité vec(GA) + vec(GB) + vec(GC) = 0, montrer que vec(AG) = (1/3)(vec(AB) + vec(AC)).
    b) Montrer que le quadrilatère AEGF est un parallélogramme.
    c) Soit J le milieu de [EF]. Montrer que J est le milieu de [AG], puis que vec(AJ) = (1/3) vec(AI).
-4. Soit P le symétrique de A par rapport à B et Q le point tel que vec(AQ) = (2/3) vec(AC).
-   a) Exprimer vec(PI) et vec(PQ) en fonction de vec(AB) et vec(AC).
-   b) En déduire que les points P, I et Q sont alignés.
+4. Soit P le symétrique de A par rapport à B et Q le point tel que vec(AQ) = (2/3) vec(AC). Montrer que les points P, I et Q sont alignés.
 5. On munit le plan du repère cartésien (A, vec(AB), vec(AC)).
    a) Donner les coordonnées des points B, C, I, G, E, F, P et Q.
    b) Retrouver, à l'aide de déterminants, que les droites (EF) et (BC) sont parallèles et que les points P, I et Q sont alignés.
@@ -67,12 +66,12 @@ I est le milieu de [BC], donc vec(AB) + vec(AC) = 2 vec(AI) et, d'après le a), 
 
 Les points A, J, G et I sont alignés sur la médiane issue de A.
 
-**4. a)** B est le milieu de [AP], donc vec(AP) = 2 vec(AB) et vec(PA) = −2 vec(AB).
+**4.** On exprime vec(PI) et vec(PQ) en fonction de vec(AB) et vec(AC). B est le milieu de [AP], donc vec(AP) = 2 vec(AB) et vec(PA) = −2 vec(AB).
 
     vec(PI) = vec(PA) + vec(AI) = −2 vec(AB) + (1/2) vec(AB) + (1/2) vec(AC) = −(3/2) vec(AB) + (1/2) vec(AC)
     vec(PQ) = vec(PA) + vec(AQ) = −2 vec(AB) + (2/3) vec(AC)
 
-**b)** (4/3) vec(PI) = (4/3) × (−3/2) vec(AB) + (4/3) × (1/2) vec(AC) = −2 vec(AB) + (2/3) vec(AC) = vec(PQ).
+Puis (4/3) vec(PI) = (4/3) × (−3/2) vec(AB) + (4/3) × (1/2) vec(AC) = −2 vec(AB) + (2/3) vec(AC) = vec(PQ).
 Les vecteurs vec(PI) et vec(PQ) sont colinéaires : les points P, I et Q sont alignés (I est entre P et Q, avec PI = (3/4) PQ).
 
 **5. a)** Dans le repère (A, vec(AB), vec(AC)), un point M a pour coordonnées (x, y) lorsque vec(AM) = x vec(AB) + y vec(AC). D'après les questions précédentes :
@@ -160,3 +159,44 @@ Contrôle : D et I ont la même abscisse 1, et K aussi.
 
 K est donc le centre de gravité du triangle ABD.
 Explication : I est le milieu de [AB], donc (DI) est la médiane issue de D du triangle ABD. Les diagonales du parallélogramme ABCD se coupent en leur milieu Ω, donc Ω est le milieu de [BD] et la droite (AC) = (AΩ) est la médiane issue de A. Deux médianes se coupent au centre de gravité. On retrouve aussi vec(AK) = (1/3) vec(AC) = (2/3) vec(AΩ).
+
+---
+
+## Exercice 3 — Base, composantes, colinéarité et orthogonalité avec un paramètre (niveau de base)
+
+Le plan est muni d'un repère orthonormé (O, i, j). On considère les points A(1, 2), B(4, 3) et C(2, 5).
+
+1. a) Calculer les composantes des vecteurs vec(AB) et vec(AC).
+   b) Montrer que (vec(AB), vec(AC)) est une base. Que peut-on en déduire pour les points A, B et C ?
+   c) Déterminer les coordonnées du point D tel que ABDC soit un parallélogramme.
+2. Soit w(5, 7). Déterminer les réels x et y tels que w = x vec(AB) + y vec(AC). Quelles sont les composantes de w dans la base (vec(AB), vec(AC)) ?
+3. a) Calculer AB et AC. Quelle est la nature du triangle ABC ?
+   b) On note I le milieu de [BC]. Montrer que les vecteurs vec(AI) et vec(BC) sont orthogonaux.
+4. Pour tout réel m, on considère les vecteurs u(m, 2) et v(3, m − 1).
+   a) Déterminer les valeurs de m pour lesquelles u et v sont colinéaires.
+   b) Déterminer la valeur de m pour laquelle u et v sont orthogonaux.
+
+### Corrigé
+
+**1. a)** vec(AB)(4 − 1, 3 − 2) = vec(AB)(3, 1) et vec(AC)(2 − 1, 5 − 2) = vec(AC)(1, 3).
+
+**b)** det(vec(AB), vec(AC)) = 3 × 3 − 1 × 1 = 8 ≠ 0 : les vecteurs ne sont pas colinéaires, donc (vec(AB), vec(AC)) est une base. Les points A, B et C ne sont pas alignés.
+
+**c)** ABDC est un parallélogramme ⟺ vec(AB) = vec(CD). Avec D(x, y) : x − 2 = 3 et y − 5 = 1, donc D(5, 6).
+(Contrôle : le milieu de [AD] est (3, 4), comme celui de [BC].)
+
+**2.** w = x vec(AB) + y vec(AC) ⟺ 3x + y = 5 et x + 3y = 7.
+La première donne y = 5 − 3x ; en reportant : x + 15 − 9x = 7, soit x = 1, puis y = 2.
+Donc w = vec(AB) + 2 vec(AC) : ses composantes dans la base (vec(AB), vec(AC)) sont (1, 2).
+
+**3. a)** Le repère est orthonormé : AB = √(3² + 1²) = √10 et AC = √(1² + 3²) = √10. Le triangle ABC est isocèle en A.
+(Il n'est pas rectangle en A : 3 × 1 + 1 × 3 = 6 ≠ 0.)
+
+**b)** I((4 + 2)/2, (3 + 5)/2) = I(3, 4), donc vec(AI)(2, 2) et vec(BC)(−2, 2).
+2 × (−2) + 2 × 2 = 0 : vec(AI) et vec(BC) sont orthogonaux (la médiane issue de A est aussi la hauteur, ce qu'on attendait dans un triangle isocèle en A).
+
+**4. a)** u et v colinéaires ⟺ det(u, v) = 0 ⟺ m(m − 1) − 2 × 3 = 0 ⟺ m² − m − 6 = 0.
+Δ = 1 + 24 = 25 : m = (1 − 5)/2 = −2 ou m = (1 + 5)/2 = 3.
+(m = 3 : u(3, 2), v(3, 2) ; m = −2 : u(−2, 2), v(3, −3) = −(3/2)u.)
+
+**b)** La base est orthonormée : u ⟂ v ⟺ 3m + 2(m − 1) = 0 ⟺ 5m − 2 = 0 ⟺ m = 2/5.

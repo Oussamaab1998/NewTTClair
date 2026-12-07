@@ -167,4 +167,26 @@ dm = R(0, 12, 5)
 check(dm > 0 and dm * dm == 720 and 60 - 48 == 12, "B4c diagonale minimale 12sqrt5, enclos 24 x 12")
 check(round(float(dm), 2) == 26.83, "B4c 12sqrt5 ~ 26.83")
 
+# ---------- Ex3 (A5) : base, equations, inequation, somme et produit
+grid3 = [F(k, 6) for k in range(-60, 61)] + rats
+check({x for x in grid3 if x * x - 6 * x + 5 == 0} == {1, 5} and 1 - 6 + 5 == 0, "1a roots 1, 5")
+check(2 ** 2 - 4 * 3 * (-8) == 100, "1b delta = 100")
+check({x for x in grid3 if 3 * x * x + 2 * x - 8 == 0} == {-2, F(4, 3)}, "1b roots -2, 4/3")
+check(all(4 * x * x - 12 * x + 9 == (2 * x - 3) ** 2 for x in grid3) and 144 - 144 == 0, "1c (2x - 3)^2")
+check({x for x in grid3 if 4 * x * x - 12 * x + 9 == 0} == {F(3, 2)}, "1c double root 3/2")
+check(1 + 24 == 25 and {x for x in grid3 if -x * x + x + 6 == 0} == {-2, 3}, "2 roots -2, 3")
+check(all((-x * x + x + 6 >= 0) == (-2 <= x <= 3) for x in grid3), "2 S = [-2, 3]")
+check(3 * (-4) < 0 and 25 - 4 * 3 * (-4) == 73 > 0, "3a ac < 0, delta = 73 > 0")
+x1, x2 = R(F(5, 6), F(-1, 6), 73), R(F(5, 6), F(1, 6), 73)
+for r in (x1, x2):
+    check(3 * r * r - 5 * r - 4 == 0, "3 x1, x2 roots of (E)")
+check(x1 < 0 < x2, "3a opposite signs")
+S3, P3 = x1 + x2, x1 * x2
+check(S3 == F(5, 3) and P3 == F(-4, 3), "3b S = 5/3, P = -4/3")
+check(1 / x1 + 1 / x2 == F(-5, 4) and F(5, 3) / F(-4, 3) == F(-5, 4), "3b 1/x1 + 1/x2 = -5/4")
+check(x1 * x1 + x2 * x2 == F(49, 9) and F(25, 9) + F(8, 3) == F(49, 9), "3b x1^2 + x2^2 = 49/9")
+check(x1 ** 3 + x2 ** 3 == F(305, 27) and F(125, 27) + F(20, 3) == F(305, 27), "3b x1^3 + x2^3 = 305/27")
+check(25 + 56 == 81 and {x for x in grid3 if x * x - 5 * x - 14 == 0} == {-2, 7}, "4 roots -2, 7")
+check(-2 + 7 == 5 and -2 * 7 == -14, "4 sum and product")
+
 print(f"all {ok} checks passed")

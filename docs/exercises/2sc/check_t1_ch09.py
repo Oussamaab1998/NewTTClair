@@ -244,4 +244,31 @@ check(not aligned(B, D, K), "4d: K n'est pas sur (BD)")
 check(ydir[1] > Q3(0) and D[1] > Q3(0), "4b: [By) du cote de D")
 check(mid(A, E) == mid(K, Lm), "pour BC = 2, I est le milieu de [KL]")
 
+# ---------- Ex3 (A5) : base, hexagone regulier ABCDEF de centre O, cote 2
+O = pt(0, 0)
+V = [pt(2, 0)]
+for _ in range(5):
+    V.append(rot(O, F(1, 3))(V[-1]))
+A, B, C, D, E, Fh = V
+check(rot(O, F(1, 3))(Fh) == A, "hexagon closes")
+for i in range(6):
+    P, Q = V[i], V[(i + 1) % 6]
+    check(n2(vec(O, P)) == 4 and n2(vec(P, Q)) == 4, "six equilateral triangles of side 2")
+    check(det(vec(O, P), vec(O, Q)) > 0, "vertices in the direct sense")
+r = rot(O, F(1, 3))
+check(r(A) == B and r(B) == C and r(E) == Fh and r(Fh) == A and r(O) == O, "1 images by r")
+for P, Q in ((A, B), (B, C), (E, Fh), (Fh, A)):
+    check(is_rot_image(O, P, Q, F(1, 3), True), "1 definition check")
+for s in (F(0), F(1, 3), F(1, 2), F(1)):
+    M = add(A, mul(s, vec(A, B)))
+    check(r(M) == add(B, mul(s, vec(B, C))), "2a r([AB]) = [BC]")
+check(r(D) == E and aligned(O, A, D) and aligned(O, B, E), "2c r((AD)) = (BE), both through O")
+r2 = rot(O, F(2, 3))
+check(r2(A) == C and r2(C) == E and r2(E) == A, "3a r'(A) = C, r'(C) = E, r'(E) = A")
+check(n2(vec(A, C)) == n2(vec(C, E)) == n2(vec(E, A)) == 12, "3b ACE equilateral (side 2sqrt3)")
+rb = rot(B, F(1, 3))
+check(rb(C) == O and rb(O) == A, "4 rotation (B, pi/3, direct): C -> O -> A")
+check(is_rot_image(B, C, O, F(1, 3), True) and is_rot_image(B, O, A, F(1, 3), True), "4 definition check")
+check(math.isclose(angle(C, B, A), 2 * math.pi / 3), "4 angle CBA = 2pi/3")
+
 print(f"all {ok} checks passed")

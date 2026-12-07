@@ -6,6 +6,10 @@
 - Outils autorisés : chapitres 1 à 3 (pas de limites infinies, pas de limites en l'infini, pas de dérivées).
 - Notation : lim(x→a) f(x) est la limite de f(x) quand x tend vers a ; lim(x→a⁺) f(x) et lim(x→a⁻) f(x) sont les limites à droite et à gauche en a.
 - Toutes les valeurs sont vérifiées par `check_t1_ch03.py` (calcul exact en fractions ; contrôle numérique pour les racines carrées).
+- Fichier A4/A5 (D128, unité `3s-analyse-a`, 2026-12-07). Cases : `3s-se.limites-et-continuite`, `3s-m.limites-et-continuite` ; les exercices 3 et 4 servent aussi `3s-st.continuite` (ex. 4) et `3s-si.limites-continuite` (ex. 3 et 4) (programme : Maths p. 9, Sc. exp p. 17, Sc. tech p. 24, Sc. info p. 29).
+- Niveaux (A5) : Exercice 1 = devoir (exercice de l'application `3s-se-limites-continuite-ex1`) ; Exercice 2 = difficile ; Exercice 3 = de base ; Exercice 4 = devoir.
+- Sources suivies (`docs/content/sources/3s-*.md`, chapitre lim / LI / CO / LC) : « étudier la limite de f en a » ×4 en ouverture (3s-m 9/9 DC1, 3s-se 3/6, 3s-st 12/20, 3s-si 10/15) ; fonction définie par morceaux avec √(…) − c sur (x − a), continuité à droite et à gauche, paramètre (3s-se 3/6 et 2/6, 3s-st 5/12, 3s-si 8/15).
+- Pour Sc. tech (ex. 4) et Sc. info (ex. 3 et 4), ces exercices n'utilisent que des limites finies en un réel, la quantité conjuguée et la continuité en un point (aucune définition par β et α).
 
 ---
 
@@ -175,3 +179,93 @@ Donc g(x) ≤ 3 pour tout réel x et la valeur 3 est atteinte (en 1 seulement) :
 - Sur ]1, +∞[ : 18 / (√(2x + 7) + 3) = 2 ⟺ √(2x + 7) + 3 = 9 ⟺ √(2x + 7) = 6 ⟺ 2x + 7 = 36 ⟺ x = 14.5, qui appartient bien à ]1, +∞[.
 
 S = {0 ; 14.5}.
+
+---
+
+## Exercice 3 — Étudier une limite en un réel
+
+1. Étudier les limites suivantes.
+   a) lim(x→3) (x² − 2x − 3) / (x² − 9)
+   b) lim(x→−2) (x³ + 8) / (x + 2)
+   c) lim(x→5) (√(x + 4) − 3) / (x − 5)
+   d) lim(x→1) (x² + x − 2) / |x − 1|
+2. Soit a un réel et g la fonction définie sur ℝ par
+
+       g(x) = (x³ + 8) / (x + 2)    si x ≠ −2
+       g(−2) = a
+
+   Déterminer a pour que g soit continue en −2.
+
+### Corrigé
+
+**1. a)** Pour x ≠ 3 et x ≠ −3 : x² − 2x − 3 = (x − 3)(x + 1) et x² − 9 = (x − 3)(x + 3), donc
+
+    (x² − 2x − 3) / (x² − 9) = (x + 1) / (x + 3)
+
+La fonction rationnelle x ↦ (x + 1) / (x + 3) est continue en 3 ; la limite vaut (3 + 1) / (3 + 3) = 2/3.
+
+**b)** −2 est une racine de x³ + 8 : x³ + 8 = (x + 2)(x² − 2x + 4). Pour x ≠ −2 : (x³ + 8) / (x + 2) = x² − 2x + 4.
+La fonction polynôme x ↦ x² − 2x + 4 est continue en −2 ; la limite vaut 4 + 4 + 4 = 12.
+
+**c)** Pour x ≥ −4 et x ≠ 5, avec la quantité conjuguée (√(x + 4) + 3 > 0) :
+
+    (√(x + 4) − 3) / (x − 5) = (x + 4 − 9) / ((x − 5)(√(x + 4) + 3)) = 1 / (√(x + 4) + 3)
+
+La fonction x ↦ 1 / (√(x + 4) + 3) est continue en 5 ; la limite vaut 1 / (√9 + 3) = 1/6.
+
+**d)** x² + x − 2 = (x − 1)(x + 2).
+
+- Pour x > 1 : |x − 1| = x − 1, le quotient vaut x + 2, donc lim(x→1⁺) = 1 + 2 = 3.
+- Pour x < 1 : |x − 1| = −(x − 1), le quotient vaut −(x + 2), donc lim(x→1⁻) = −3.
+
+Les limites à droite et à gauche en 1 sont différentes : la fonction n'a pas de limite en 1.
+
+**2.** D'après le 1. b), lim(x→−2) g(x) = 12. g est continue en −2 ⟺ lim(x→−2) g(x) = g(−2) ⟺ a = 12.
+
+---
+
+## Exercice 4 — Continuité d'une fonction définie par morceaux
+
+Soit m un réel et f la fonction définie sur ℝ par
+
+    f(x) = mx − 8                si x ≤ 4
+    f(x) = (x − 4) / (√x − 2)    si x > 4
+
+1. Justifier que f est bien définie sur ℝ.
+2. a) Montrer que pour tout x > 4 : f(x) = √x + 2.
+   b) En déduire lim(x→4⁺) f(x).
+3. a) Montrer que f est continue à gauche en 4, quel que soit m.
+   b) Déterminer m pour que f soit continue en 4.
+   c) Dans cette question, m = 1. f est-elle continue en 4 ? Justifier.
+4. Dans la suite, m = 3.
+   a) Montrer que f est continue sur ℝ.
+   b) Résoudre dans ℝ l'équation f(x) = 7.
+
+### Corrigé
+
+**1.** Pour x ≤ 4, mx − 8 existe. Pour x > 4 : √x existe et √x > √4 = 2, donc √x − 2 ≠ 0. f est définie sur ℝ.
+
+**2. a)** Pour x > 4 : x − 4 = (√x)² − 2² = (√x − 2)(√x + 2), donc f(x) = √x + 2.
+
+**b)** La fonction x ↦ √x + 2 est continue en 4 et coïncide avec f sur ]4, +∞[ : lim(x→4⁺) f(x) = √4 + 2 = 4.
+
+**3. a)** Sur ]−∞, 4], f coïncide avec la fonction affine x ↦ mx − 8, continue en 4 : lim(x→4⁻) f(x) = 4m − 8 = f(4). f est continue à gauche en 4.
+
+**b)** f est continue en 4 ⟺ lim(x→4⁺) f(x) = lim(x→4⁻) f(x) = f(4) ⟺ 4 = 4m − 8 ⟺ m = 3.
+
+**c)** Pour m = 1 : f(4) = −4 = lim(x→4⁻) f(x), mais lim(x→4⁺) f(x) = 4 ≠ −4. f est continue à gauche mais pas à droite en 4 : f n'est pas continue en 4.
+
+**4. a)**
+
+- Sur ]−∞, 4[, f(x) = 3x − 8 : fonction affine, continue.
+- Sur ]4, +∞[, f(x) = √x + 2 : x ↦ √x est continue sur [0, +∞[, donc f est continue.
+- En 4, f est continue d'après le 3. b).
+
+Donc f est continue sur ℝ.
+
+**b)**
+
+- Pour x ≤ 4 : 3x − 8 = 7 ⟺ x = 5, qui n'appartient pas à ]−∞, 4] : pas de solution.
+- Pour x > 4 : √x + 2 = 7 ⟺ √x = 5 ⟺ x = 25, qui appartient bien à ]4, +∞[.
+
+S = {25}.

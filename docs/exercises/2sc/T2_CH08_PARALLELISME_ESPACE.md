@@ -6,6 +6,8 @@
 - Outils autorisés : ce chapitre, le chapitre 7 (axiomes, intersections de plans), la géométrie plane (Thalès et sa réciproque, droite des milieux, parallélogramme, trapèze, Pythagore). L'orthogonalité dans l'espace (chapitre 9) n'est pas utilisée.
 - Notation : (ABC) est le plan passant par A, B et C ; vec(AB) est le vecteur AB, utilisé seulement à l'intérieur d'un plan (question 3. c) de l'exercice 1, dans le plan (ABC)) ; AB est une longueur.
 - Toutes les affirmations sont vérifiées par `check_t2_ch08.py` : le cube (et aussi des parallélépipèdes quelconques, car les propriétés utilisées sont affines) et la pyramide y sont placés dans un repère, et chaque parallélisme, intersection, section, longueur et aire est recalculé exactement.
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé : parallélisme de droites et de plans dans un cube) ; exercice 2 = hard (gardé : plan parallèle à une face qui coupe une pyramide, section, aire, comme dans les sources) ; exercice 3 = basic (nouveau : droite des milieux dans les faces d'un tétraèdre, IJ ∥ KL, droite parallèle à un plan).
+- Sources suivies : `docs/content/sources/2s-sc.md`, chapitre 17 ; devoirs de synthèse n°3 DS3-12, DS3-13a, DS3-14, DS3-15b (identifiants de ce fichier).
 
 ---
 
@@ -141,3 +143,33 @@ x = 3√2 ≈ 4.24 cm, qui appartient bien à ]0, 6[.
 
 **c)** M est le milieu de [BC] pour x = 3 : p(3) = 18 − 3 = 15 cm et 𝒜(3) = (√3/4)(36 − 9) = 27√3/4 ≈ 11.69 cm².
 Dans ce cas, N, Q et R sont les milieux de [AD], [SD] et [SC].
+
+---
+
+## Exercice 3 — Milieux des arêtes d'un tétraèdre
+
+ABCD est un tétraèdre. On note I, J, K et L les milieux respectifs des arêtes [AB], [AC], [DC] et [DB].
+
+1. a) Montrer que les droites (IJ) et (LK) sont toutes les deux parallèles à (BC).
+   b) En déduire que les droites (IJ) et (LK) sont parallèles, puis que IJKL est un parallélogramme.
+2. a) Montrer que la droite (IJ) est parallèle au plan (BCD).
+   b) Montrer que la droite (JK) est parallèle à (AD). En déduire que la droite (AD) est parallèle au plan (IJK).
+3. a) Justifier que le point L appartient au plan (IJK).
+   b) Déterminer l'intersection des plans (IJK) et (ABD). Montrer qu'elle est parallèle à (AD).
+
+### Corrigé
+
+**1. a)** Dans le triangle ABC, I et J sont les milieux de [AB] et [AC] : (IJ) ∥ (BC) et IJ = BC/2 (droite des milieux).
+Dans le triangle DBC, L et K sont les milieux de [DB] et [DC] : (LK) ∥ (BC) et LK = BC/2.
+
+**b)** Deux droites parallèles à une même troisième sont parallèles : (IJ) ∥ (LK). Ces deux droites sont donc dans un même plan. De plus, dans les triangles ABD et ACD, la droite des milieux donne (IL) ∥ (AD) et (JK) ∥ (AD), donc (IL) ∥ (JK). Le quadrilatère plan IJKL a ses côtés opposés parallèles deux à deux : c'est un parallélogramme (et IJ = LK = BC/2).
+
+**2. a)** (IJ) est parallèle à la droite (BC), qui est contenue dans le plan (BCD) : (IJ) est parallèle au plan (BCD).
+
+**b)** Dans le triangle ACD, J et K sont les milieux de [AC] et [CD] : (JK) ∥ (AD).
+(AD) est parallèle à la droite (JK), contenue dans le plan (IJK) : (AD) est parallèle au plan (IJK).
+
+**3. a)** IJKL est un parallélogramme (question 1. b)), donc ses quatre sommets sont dans un même plan, qui est le plan (IJK) : L ∈ (IJK).
+
+**b)** I ∈ [AB] et L ∈ [DB] sont dans le plan (ABD), et ils sont dans le plan (IJK). Les plans (IJK) et (ABD) sont distincts (J n'est pas dans (ABD), sinon C le serait), et I ≠ L : leur intersection est la droite (IL).
+Dans le triangle BAD, I et L sont les milieux de [BA] et [BD] : (IL) ∥ (AD).

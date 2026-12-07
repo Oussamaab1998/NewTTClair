@@ -203,4 +203,68 @@ for y in rats + [F(2), F(3)]:
     check((2 * z - C(3, 5)).norm2() == R3(9 + (2 * y - 5) ** 2), "|2iy - 3 - 5i|^2 = 9 + (2y - 5)^2")
 check(C(0, 3) == zC, "y = 3 donne C")
 
+# ---------- Ex3 and Ex4 : exact complex numbers with rational parts (Python complex for arguments)
+class Q:
+    def __init__(s, x, y=0): s.x, s.y = F(x), F(y)
+    def __add__(s, o): o = q(o); return Q(s.x + o.x, s.y + o.y)
+    __radd__ = __add__
+    def __neg__(s): return Q(-s.x, -s.y)
+    def __sub__(s, o): return s + (-q(o))
+    def __rsub__(s, o): return q(o) - s
+    def __mul__(s, o): o = q(o); return Q(s.x * o.x - s.y * o.y, s.x * o.y + s.y * o.x)
+    __rmul__ = __mul__
+    def conj(s): return Q(s.x, -s.y)
+    def n2(s): return s.x * s.x + s.y * s.y
+    def __truediv__(s, o):
+        o = q(o); n = o.n2(); t = s * o.conj(); return Q(t.x / n, t.y / n)
+    def __rtruediv__(s, o): return q(o) / s
+    def __eq__(s, o): o = q(o); return s.x == o.x and s.y == o.y
+    __hash__ = None
+def q(z): return z if isinstance(z, Q) else Q(z)
+I_ = Q(0, 1)
+# Ex3 A
+check((Q(2, -1) / Q(1, 1)).conj() == Q(F(1, 2), F(3, 2)), "VF1 vrai")
+check((Q(3, 4) * Q(1, -1)).n2() == 50 and math.isclose(math.sqrt(50), 5 * math.sqrt(2)), "VF2 vrai: |.| = 5 sqrt2")
+zz = complex(-1, math.sqrt(3))
+check(math.isclose(abs(zz), 2) and math.isclose(cmath.phase(zz), 2 * math.pi / 3), "VF3 faux: arg = 2pi/3")
+for _ in range(100):
+    z = Q(F(random.randint(-30, 30), 7), F(random.randint(-30, 30), 5))
+    check((z + z.conj()).y == 0, "VF4 vrai")
+pw = Q(1)
+for _ in range(2027): pw = pw * I_
+check(pw == Q(0, -1) and 2027 % 4 == 3, "VF5 faux: i^2027 = -i")
+# Ex3 B
+a, b = complex(math.sqrt(3), 1), complex(1, -1)
+check(math.isclose(abs(a), 2) and math.isclose(cmath.phase(a), math.pi / 6), "a: 2, pi/6")
+check(math.isclose(abs(b), math.sqrt(2)) and math.isclose(cmath.phase(b), -math.pi / 4), "b: sqrt2, -pi/4")
+check(math.isclose(abs(a * b), 2 * math.sqrt(2)) and math.isclose(cmath.phase(a * b), -math.pi / 12), "ab: 2sqrt2, -pi/12")
+check(math.isclose(abs(a / b), math.sqrt(2)) and math.isclose(cmath.phase(a / b), 5 * math.pi / 12), "a/b: sqrt2, 5pi/12")
+check(cmath.isclose(a * a, complex(2, 2 * math.sqrt(3))) and cmath.isclose(4 * cmath.exp(1j * math.pi / 3), a * a), "a^2 = 2 + 2sqrt3 i")
+# Ex4
+zA, zB = Q(-1), Q(0, 2)
+def zp(z): return (z - zB) / (z + 1)
+check(zp(I_) == Q(F(-1, 2), F(-1, 2)), "z = i -> -1/2 - i/2")
+check(zp(zB) == 0, "z = 2i -> 0")
+for _ in range(400):
+    x, y = F(random.randint(-40, 40), random.randint(1, 6)), F(random.randint(-40, 40), random.randint(1, 6))
+    if (x, y) == (-1, 0): continue
+    D = (x + 1) ** 2 + y ** 2
+    w = zp(Q(x, y))
+    check(w == Q((x * x + y * y + x - 2 * y) / D, (y - 2 * x - 2) / D), "algebraic form of z'")
+    check((w.y == 0) == (y == 2 * x + 2), "E1: y = 2x + 2")
+    check((w.x == 0) == ((x + F(1, 2)) ** 2 + (y - 1) ** 2 == F(5, 4)), "E2: circle")
+    check((w.n2() == 1) == (2 * x + 4 * y - 3 == 0), "E3: 2x + 4y - 3 = 0")
+    check((w.n2() == 1) == ((Q(x, y) - zA).n2() == (Q(x, y) - zB).n2()), "|z'| = 1 <=> MA = MB")
+check(F(0) == 2 * 0 + 2 - 2 and 2 == 2 * 0 + 2 and 0 == 2 * (-1) + 2, "A and B on y = 2x + 2")
+W = (zA + zB) / 2
+check(W == Q(F(-1, 2), 1) and (zB - zA).n2() == 5 and F(5, 4) == F(5, 4), "centre = midpoint of [AB], r^2 = AB^2/4 = 5/4")
+check(F(-1, 2) ** 2 + (0 - 1) ** 2 == F(5, 4), "A on the circle (excluded)")
+P, Qp = Q(F(-3, 2), F(3, 2)), Q(F(1, 2), F(1, 2))
+check(3 * I_ / Q(1, -1) == P and I_ / Q(1, 1) == Qp, "solutions of z' = i and z' = -i")
+check(zp(P) == I_ and zp(Qp) == Q(0, -1), "z'(P) = i, z'(Q) = -i")
+for M in (P, Qp):
+    check(M.x ** 2 + M.y ** 2 + M.x - 2 * M.y == 0 and 2 * M.x + 4 * M.y - 3 == 0, "P, Q on E2 and E3")
+check((P + Qp) / 2 == W, "P and Q diametrically opposite")
+check(2 * W.x + 4 * W.y - 3 == 0, "mediatrice passes through the centre")
+
 print(f"all {ok} checks passed; cos(7pi/12) = {math.cos(7 * math.pi / 12):.4f}, sin(7pi/12) = {math.sin(7 * math.pi / 12):.4f}")

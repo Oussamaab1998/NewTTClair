@@ -1,6 +1,10 @@
 # 3ème Sc. exp. — Tome 1, Chapitre 9 : Suites réelles
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé) ; exercice 2 = basic (nouveau en A5, remplace les deux plans d'épargne, une histoire absente des devoirs) ; exercice 3 = hard (nouveau : uₙ₊₁ = √(2 + uₙ) écrite 2 cos(π/2ⁿ⁺¹)).
+- Chapitres (slots) : 3ème Maths et Sc. exp. `suites-reelles` (exercices 1 à 3) ; l'exercice 2 sert aussi en Sc. techniques `suites-reelles` (la récurrence y est enseignée dans le chapitre Suites). L'exercice affine avec sommes, commun aux quatre sections, est l'exercice 3 du chapitre 10 (il utilise des limites).
+- Sources suivies : `docs/content/sources/3s-se.md` et `3s-m.md`, chapitre sui (« ni arithmétique ni géométrique », récurrence, uₙ₊₁ = uₙ + 2n + 3 ; la suite √(2 + u) écrite avec un cosinus, sg:409) ; `3s-st.md` SU.
+- L'exercice 3 utilise aussi la formule cos 2a = 2 cos² a − 1 (Trigonométrie, tome 2, chapitre 3, déjà vue en DC2 dans les devoirs lus).
 - Programme 2006, p. 17–19 : principe de récurrence ; suite croissante, décroissante, majorée, minorée ; suites arithmétiques et géométriques ; suites uₙ = f(n) (f polynôme ou rationnelle) ; suites récurrentes uₙ₊₁ = f(uₙ) avec f affine ou homographique, étudiées au moyen d'une suite auxiliaire géométrique ; représentation des points Aₙ(n, uₙ) et des termes d'une suite récurrente sur un axe.
 - Manuel CNP : principe de récurrence (à partir d'un rang n₀) ; si f est croissante (décroissante) sur [0, +∞[, la suite uₙ = f(n) l'est aussi ; construction des termes uₙ₊₁ = f(uₙ) sur l'axe des abscisses avec la droite y = x. Les limites de suites ne sont vues qu'au chapitre 10 : les corrigés n'en utilisent pas.
 - Toutes les valeurs sont vérifiées par `check_t1_ch09.py` (calcul exact en fractions).
@@ -111,96 +115,93 @@ De wₙ(vₙ + 1) = vₙ − 2, on tire vₙ(1 − wₙ) = 2 + wₙ. Comme wₙ 
 
 ---
 
-## Exercice 2 — Deux plans d'épargne
+## Exercice 2 — Une suite définie par uₙ₊₁ = uₙ + 2n + 3
 
-Amine et Salma commencent à épargner le même jour.
+Soit (uₙ) la suite définie par
 
-- Amine place 2000 D sur un compte rémunéré. À la fin de chaque année, la banque ajoute au capital 5 % d'intérêts, puis Amine verse 300 D sur le compte.
-- Salma met 3000 D dans une tirelire (sans intérêts) et y ajoute 400 D à la fin de chaque année.
+    u₀ = 1    et    uₙ₊₁ = uₙ + 2n + 3  pour tout entier naturel n
 
-Pour tout entier naturel n, on note Aₙ le capital d'Amine et Sₙ celui de Salma au bout de n années (après le versement de l'année). Ainsi A₀ = 2000 et S₀ = 3000.
-
-1. a) Calculer A₁, A₂, S₁ et S₂.
-   b) Quelle est la nature de la suite (Sₙ) ? Exprimer Sₙ en fonction de n.
-2. a) Justifier que pour tout entier naturel n : Aₙ₊₁ = 1.05 Aₙ + 300.
-   b) On pose Bₙ = Aₙ + 6000. Montrer que (Bₙ) est une suite géométrique dont on précisera la raison et le premier terme.
-   c) En déduire que pour tout entier naturel n : Aₙ = 8000 × 1.05ⁿ − 6000.
-   d) Montrer que Aₙ₊₁ − Aₙ = 400 × 1.05ⁿ et en déduire le sens de variation de la suite (Aₙ).
-3. a) Montrer par récurrence que pour tout entier n ≥ 1 :
-
-       Aₙ = 2000 × 1.05ⁿ + 300 × (1 + 1.05 + 1.05² + ... + 1.05ⁿ⁻¹)
-
-   b) Retrouver alors l'expression de Aₙ obtenue au 2. c).
-   c) Calculer le capital d'Amine au bout de 10 ans (au millime près) et le montant total des intérêts gagnés pendant ces 10 ans.
-4. Pour tout entier naturel n, on pose dₙ = Aₙ − Sₙ.
-   a) Montrer que dₙ₊₁ − dₙ = 400(1.05ⁿ − 1). En déduire que la suite (dₙ) est croissante.
-   b) Calculer d₈, d₉ et d₁₀ (au millime près).
-   c) À partir de combien d'années le capital d'Amine dépasse-t-il celui de Salma ? Justifier qu'ensuite il reste toujours supérieur.
-5. a) Montrer par récurrence que pour tout entier naturel n : 1.05ⁿ ≥ 1 + 0.05n.
-   b) En déduire que Aₙ ≥ 2000 + 400n pour tout entier naturel n.
-   c) La suite (Aₙ) est-elle majorée ? Justifier.
+1. a) Calculer u₁, u₂ et u₃.
+   b) Montrer que la suite (uₙ) n'est ni arithmétique ni géométrique.
+2. Étudier le sens de variation de la suite (uₙ).
+3. a) Quelle conjecture peut-on faire sur l'expression de uₙ en fonction de n ?
+   b) Démontrer cette conjecture par récurrence.
+4. Pour tout entier naturel n, on pose vₙ = uₙ₊₁ − uₙ.
+   a) Montrer que (vₙ) est une suite arithmétique dont on précisera la raison et le premier terme.
+   b) Calculer, pour n ≥ 1, la somme v₀ + v₁ + ... + vₙ₋₁ de deux façons, et retrouver l'expression de uₙ.
+5. Déterminer le plus petit entier naturel n tel que uₙ > 2026.
 
 ### Corrigé
 
-**1. a)** A₁ = 2000 × 1.05 + 300 = 2100 + 300 = 2400 D et A₂ = 2400 × 1.05 + 300 = 2520 + 300 = 2820 D.
-S₁ = 3000 + 400 = 3400 D et S₂ = 3800 D.
+**1. a)** u₁ = u₀ + 0 + 3 = 4 ; u₂ = u₁ + 2 + 3 = 9 ; u₃ = u₂ + 4 + 3 = 16.
 
-**b)** Pour tout n, Sₙ₊₁ = Sₙ + 400 : (Sₙ) est une suite arithmétique de raison 400 et de premier terme S₀ = 3000. Donc Sₙ = 3000 + 400n.
+**b)** u₁ − u₀ = 3 et u₂ − u₁ = 5 : ces différences ne sont pas égales, donc (uₙ) n'est pas arithmétique.
+u₁/u₀ = 4 et u₂/u₁ = 9/4 : ces quotients ne sont pas égaux, donc (uₙ) n'est pas géométrique.
 
-**2. a)** Pendant l'année n + 1, le capital Aₙ augmente de 5 % : il devient Aₙ + 0.05 Aₙ = 1.05 Aₙ. Amine verse ensuite 300 D, d'où Aₙ₊₁ = 1.05 Aₙ + 300.
+**2.** Pour tout entier naturel n, uₙ₊₁ − uₙ = 2n + 3 > 0 : la suite (uₙ) est strictement croissante.
 
-**b)** Bₙ₊₁ = Aₙ₊₁ + 6000 = 1.05 Aₙ + 6300 = 1.05 (Aₙ + 6000) = 1.05 Bₙ.
-(Bₙ) est une suite géométrique de raison 1.05 et de premier terme B₀ = 2000 + 6000 = 8000.
-(Remarque : −6000 est le réel α tel que α = 1.05 α + 300.)
+**3. a)** u₀ = 1 = 1², u₁ = 4 = 2², u₂ = 9 = 3², u₃ = 16 = 4² : on conjecture que uₙ = (n + 1)² pour tout entier naturel n.
 
-**c)** Bₙ = 8000 × 1.05ⁿ, donc Aₙ = Bₙ − 6000 = 8000 × 1.05ⁿ − 6000.
+**b)** Notons P(n) : « uₙ = (n + 1)² ».
+- Initialisation : u₀ = 1 = (0 + 1)², donc P(0) est vraie.
+- Hérédité : soit n un entier naturel tel que P(n) est vraie, c'est-à-dire uₙ = (n + 1)². Alors
+  uₙ₊₁ = (n + 1)² + 2n + 3 = n² + 2n + 1 + 2n + 3 = n² + 4n + 4 = (n + 2)², donc P(n + 1) est vraie.
+- Conclusion : pour tout entier naturel n, uₙ = (n + 1)².
 
-**d)** Aₙ₊₁ − Aₙ = 8000 × 1.05ⁿ⁺¹ − 8000 × 1.05ⁿ = 8000 × 1.05ⁿ × (1.05 − 1) = 400 × 1.05ⁿ.
-Ce nombre est strictement positif : la suite (Aₙ) est strictement croissante.
+**4. a)** vₙ = uₙ₊₁ − uₙ = 2n + 3. Pour tout n, vₙ₊₁ − vₙ = 2(n + 1) + 3 − (2n + 3) = 2 : (vₙ) est arithmétique de raison 2 et de premier terme v₀ = 3.
 
-**3. a)** Pour n = 1 : 2000 × 1.05 + 300 × 1 = 2400 = A₁. La formule est vraie.
-Supposons-la vraie pour un entier n ≥ 1. Alors
+**b)** Première façon : v₀ + v₁ + ... + vₙ₋₁ = (u₁ − u₀) + (u₂ − u₁) + ... + (uₙ − uₙ₋₁) = uₙ − u₀ = uₙ − 1.
+Deuxième façon : c'est la somme de n termes consécutifs d'une suite arithmétique, égale à n × (premier terme + dernier terme)/2 = n(3 + 2n + 1)/2 = n(n + 2).
+Donc uₙ = 1 + n(n + 2) = n² + 2n + 1 = (n + 1)². (Cette égalité est aussi vraie pour n = 0.)
 
-    Aₙ₊₁ = 1.05 Aₙ + 300
-         = 2000 × 1.05ⁿ⁺¹ + 300 × (1.05 + 1.05² + ... + 1.05ⁿ) + 300
-         = 2000 × 1.05ⁿ⁺¹ + 300 × (1 + 1.05 + ... + 1.05ⁿ)
+**5.** uₙ > 2026 ⟺ (n + 1)² > 2026. Or 45² = 2025 et 46² = 2116. Comme n + 1 > 0, (n + 1)² > 2026 ⟺ n + 1 ≥ 46 ⟺ n ≥ 45.
+Le plus petit entier cherché est n = 45 (u₄₄ = 2025 et u₄₅ = 2116).
 
-La formule est vraie au rang n + 1. D'après le principe de récurrence, elle est vraie pour tout n ≥ 1.
+---
 
-**b)** 1 + 1.05 + ... + 1.05ⁿ⁻¹ est la somme de n termes consécutifs d'une suite géométrique de premier terme 1 et de raison 1.05 :
+## Exercice 3 — La suite uₙ₊₁ = √(2 + uₙ) et les cosinus de π/2ⁿ
 
-    1 + 1.05 + ... + 1.05ⁿ⁻¹ = (1.05ⁿ − 1) / (1.05 − 1) = 20 (1.05ⁿ − 1)
+Soit (uₙ) la suite définie par
 
-Donc Aₙ = 2000 × 1.05ⁿ + 6000 (1.05ⁿ − 1) = 8000 × 1.05ⁿ − 6000.
+    u₀ = 0    et    uₙ₊₁ = √(2 + uₙ)  pour tout entier naturel n
 
-**c)** A₁₀ = 8000 × 1.05¹⁰ − 6000 ≈ 7031.157 D.
-Amine a versé en tout 2000 + 10 × 300 = 5000 D. Les intérêts gagnés valent environ 7031.157 − 5000 = 2031.157 D.
+1. a) Calculer u₁ et u₂ (valeurs exactes).
+   b) Montrer par récurrence que pour tout entier naturel n, uₙ est bien défini et 0 ≤ uₙ < 2.
+2. a) Montrer que pour tout entier naturel n : uₙ₊₁² − uₙ² = (2 − uₙ)(1 + uₙ).
+   b) En déduire que la suite (uₙ) est strictement croissante.
+3. On rappelle que pour tout réel a : cos 2a = 2 cos² a − 1.
+   a) Montrer que pour tout réel θ de [0, π] : 2 + 2 cos θ = 4 cos²(θ/2), puis que √(2 + 2 cos θ) = 2 cos(θ/2).
+   b) Montrer par récurrence que pour tout entier naturel n : uₙ = 2 cos(π/2ⁿ⁺¹).
+   c) En déduire les valeurs exactes de cos(π/8) et de cos(π/16).
+4. a) Montrer que pour tout entier naturel n : 2 − uₙ = 4 sin²(π/2ⁿ⁺²).
+   b) Retrouver ainsi que uₙ < 2 pour tout n.
 
-**4. a)** dₙ₊₁ − dₙ = (Aₙ₊₁ − Aₙ) − (Sₙ₊₁ − Sₙ) = 400 × 1.05ⁿ − 400 = 400 (1.05ⁿ − 1).
-Comme 1.05 > 1, on a 1.05ⁿ ≥ 1 (produit de n facteurs supérieurs à 1, et 1.05⁰ = 1). Donc dₙ₊₁ − dₙ ≥ 0 : la suite (dₙ) est croissante.
+### Corrigé
 
-**b)** dₙ = 8000 × 1.05ⁿ − 9000 − 400n. Valeurs arrondies au millime :
+**1. a)** u₁ = √(2 + 0) = √2 ; u₂ = √(2 + √2).
 
-    n    | Aₙ (D)     | Sₙ (D) | dₙ (D)
-    8    | 5819.644   | 6200   | −380.356
-    9    | 6410.626   | 6600   | −189.374
-    10   | 7031.157   | 7000   |   31.157
+**b)** Notons P(n) : « uₙ est défini et 0 ≤ uₙ < 2 ».
+- P(0) est vraie : u₀ = 0.
+- Si P(n) est vraie, alors 2 + uₙ ≥ 2 > 0, donc uₙ₊₁ = √(2 + uₙ) est défini et uₙ₊₁ ≥ 0. De plus 2 + uₙ < 4, et la fonction racine carrée est strictement croissante sur [0, +∞[, donc uₙ₊₁ < √4 = 2. P(n + 1) est vraie.
+- Donc pour tout n : 0 ≤ uₙ < 2.
 
-**c)** La suite (dₙ) est croissante.
+**2. a)** uₙ₊₁² − uₙ² = 2 + uₙ − uₙ² et (2 − uₙ)(1 + uₙ) = 2 + 2uₙ − uₙ − uₙ² = 2 + uₙ − uₙ².
 
-- Pour n ≤ 9 : dₙ ≤ d₉ < 0, donc Aₙ < Sₙ.
-- Pour n ≥ 10 : dₙ ≥ d₁₀ > 0, donc Aₙ > Sₙ.
+**b)** D'après 1. b), 2 − uₙ > 0 et 1 + uₙ > 0, donc uₙ₊₁² − uₙ² > 0, c'est-à-dire (uₙ₊₁ − uₙ)(uₙ₊₁ + uₙ) > 0.
+Comme uₙ₊₁ + uₙ ≥ uₙ₊₁ = √(2 + uₙ) > 0, on obtient uₙ₊₁ − uₙ > 0 : la suite est strictement croissante.
 
-Le capital d'Amine dépasse celui de Salma à partir de 10 années, et il reste ensuite toujours supérieur.
+**3. a)** Avec a = θ/2 : cos θ = 2 cos²(θ/2) − 1, donc 2 + 2 cos θ = 4 cos²(θ/2).
+Pour θ ∈ [0, π], θ/2 ∈ [0, π/2], donc cos(θ/2) ≥ 0 et √(4 cos²(θ/2)) = 2 |cos(θ/2)| = 2 cos(θ/2).
 
-**5. a)** Notons Pₙ la propriété « 1.05ⁿ ≥ 1 + 0.05n ».
+**b)** Notons Q(n) : « uₙ = 2 cos(π/2ⁿ⁺¹) ».
+- Q(0) : 2 cos(π/2) = 0 = u₀.
+- Si Q(n) est vraie, posons θ = π/2ⁿ⁺¹ ∈ [0, π]. Alors uₙ₊₁ = √(2 + 2 cos θ) = 2 cos(θ/2) = 2 cos(π/2ⁿ⁺²) : Q(n + 1) est vraie.
+- Donc uₙ = 2 cos(π/2ⁿ⁺¹) pour tout entier naturel n.
 
-- P₀ est vraie : 1.05⁰ = 1 ≥ 1.
-- Supposons Pₙ vraie. En multipliant par 1.05 > 0 : 1.05ⁿ⁺¹ ≥ 1.05 (1 + 0.05n) = 1 + 0.05n + 0.05 + 0.0025n ≥ 1 + 0.05(n + 1). Donc Pₙ₊₁ est vraie.
+**c)** u₂ = 2 cos(π/8), donc cos(π/8) = √(2 + √2)/2.
+u₃ = √(2 + u₂) = √(2 + √(2 + √2)) = 2 cos(π/16), donc cos(π/16) = √(2 + √(2 + √2))/2.
 
-D'après le principe de récurrence, 1.05ⁿ ≥ 1 + 0.05n pour tout entier naturel n.
+**4. a)** D'après le rappel, cos 2a = 2 cos² a − 1 = 2(1 − sin² a) − 1 = 1 − 2 sin² a, donc 1 − cos 2a = 2 sin² a. Avec a = π/2ⁿ⁺² :
+2 − uₙ = 2 − 2 cos(π/2ⁿ⁺¹) = 2(1 − cos(2 × π/2ⁿ⁺²)) = 4 sin²(π/2ⁿ⁺²).
 
-**b)** Aₙ = 8000 × 1.05ⁿ − 6000 ≥ 8000 (1 + 0.05n) − 6000 = 2000 + 400n.
-
-**c)** Non. Soit M un réel quelconque. Il existe un entier naturel n tel que n > M / 400. Pour cet entier, Aₙ ≥ 2000 + 400n > 400n > M.
-Aucun réel M ne majore tous les termes : la suite (Aₙ) n'est pas majorée. (Par exemple, pour M = 10⁶, tout entier n ≥ 2501 convient.)
+**b)** Pour tout n, 0 < π/2ⁿ⁺² ≤ π/4, donc sin(π/2ⁿ⁺²) > 0 et 2 − uₙ > 0 : uₙ < 2.

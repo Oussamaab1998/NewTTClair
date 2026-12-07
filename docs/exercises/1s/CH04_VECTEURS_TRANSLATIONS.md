@@ -1,10 +1,12 @@
 # 1ère année — Chapitre 4 : Vecteurs et translations
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé) ; exercice 2 = basic (nouveau en A5, remplace le problème du pont, une histoire absente des devoirs) ; exercice 3 = hard (nouveau : deux translations dans un parallélogramme, image d'un cercle, centre de gravité).
+- Sources suivies : `docs/content/sources/1s.md`, chapitre 4 ; devoirs DC3-17a, DC3-17b, SG 412, DC4-15a, DC4-16a, DC4-17b, DC5-13a, SG 384 (identifiants de ce fichier).
 - Programme officiel (septembre 2005), 1ère année, p. 10–11, « Activités géométriques » : transformations du plan, dont la translation ; construire l'image d'un point par une translation ; reconnaître l'image d'une figure par une translation ; résoudre des problèmes d'alignement, de construction et de lieux géométriques. P. 14 : longueurs, périmètres.
 - Manuel CNP, chapitre 4 (p. 51–68) : définition, vec(AB) = vec(CD) si et seulement si [AD] et [BC] ont le même milieu ; vec(AB) = vec(CD) ⟺ vec(AC) = vec(BD) ; si A, B et C ne sont pas alignés, vec(AB) = vec(CD) ⟺ ABDC est un parallélogramme ; si vec(AB) = vec(CD) alors AB = CD ; pour A, B, C distincts, vec(AB) = vec(BC) ⟺ B est le milieu de [AC]. Le point M' est l'image du point M par la translation de vecteur vec(AB) si vec(MM') = vec(AB) ; l'image de A est B, l'image de B est le symétrique de A par rapport à B. La translation conserve les distances ; l'image d'une droite est une droite qui lui est parallèle ; l'image d'un segment est un segment qui lui est isométrique. Admis : l'image d'un cercle est le cercle de même rayon dont le centre est l'image du centre ; un polygone et son image sont superposables (même périmètre, même aire, angles homologues égaux).
-- Outils autorisés : ce chapitre, les chapitres 1 à 3 (angles, théorème de Thalès, Pythagore) et les acquis du collège (parallélogramme, symétrie centrale, inégalité triangulaire : pour tous points A, B, M, MA + MB ≥ AB, avec égalité si et seulement si M appartient au segment [AB]). Pas de somme de vecteurs ni de relation de Chasles (chapitre 5), pas de coordonnées (chapitre 6) : les figures sont décrites en mots.
-- Notation : vec(AB) est le vecteur AB et AB la distance ; « F est le symétrique de C par rapport à B » signifie que B est le milieu de [CF]. Unités : le centimètre (exercice 1), le mètre (exercice 2).
+- Outils autorisés : ce chapitre, les chapitres 1 à 3 (angles, théorème de Thalès, Pythagore) et les acquis du collège (parallélogramme, symétrie centrale, inégalité triangulaire : pour tous points A, B, M, MA + MB ≥ AB, avec égalité si et seulement si M appartient au segment [AB]). Centre de gravité situé aux deux tiers de chaque médiane à partir du sommet (collège). Si vec(AB) = vec(CD), alors vec(BA) = vec(DC) (même critère du milieu commun). Pas de somme de vecteurs ni de relation de Chasles (chapitre 5), pas de coordonnées (chapitre 6) : les figures sont décrites en mots.
+- Notation : vec(AB) est le vecteur AB et AB la distance ; « F est le symétrique de C par rapport à B » signifie que B est le milieu de [CF]. Unité : le centimètre. « I = A*C » signifie que I est le milieu du segment [AC] (notation des devoirs de 1ère année).
 - Toutes les affirmations des corrigés sont vérifiées par `check_ch04.py` (chaque figure est placée dans un repère à l'intérieur du script ; calcul exact en fractions).
 
 ---
@@ -71,67 +73,83 @@ Or B vérifie IB + BI' = 3 + 3 = 6 = II', donc B appartient à [II'] et en est l
 
 ---
 
-## Exercice 2 — Problème : où construire le pont ?
+## Exercice 2 — Parallélogramme et translation
 
-Deux villages A et B sont séparés par une rivière. Les rives sont deux droites parallèles d1 et d2, distantes de 20 m. Le village A est du côté de d1, à 45 m de d1 ; le village B est de l'autre côté de la rivière, à 15 m de d2. On note H et K les pieds des perpendiculaires à d1 issues de A et de B ; on mesure HK = 80 m.
+ABC est un triangle. On note I = A*C et t la translation de vecteur vec(BC).
 
-On veut construire un pont [MN] perpendiculaire aux rives, avec M sur d1 et N sur d2, de façon que le trajet formé des segments [AM], [MN] et [NB] soit le plus court possible. On note L = AM + MN + NB la longueur de ce trajet.
-
-1. On considère deux positions possibles du pont, [MN] et [M1N1], avec M ≠ M1. Montrer que MNN1M1 est un parallélogramme. En déduire que le vecteur vec(MN) ne dépend pas de la position du pont.
-   On note u ce vecteur et t la translation de vecteur u.
-2. On note A' l'image de A par t.
-   a) Préciser la position de A' : sur quelle droite se trouve-t-il ? À quelle distance de d1 et de d2 ?
-   b) Montrer que, pour toute position du pont, AM = A'N, puis que L = A'N + NB + 20.
-3. a) Montrer que, pour toute position du pont, L ≥ A'B + 20. Dans quel cas a-t-on l'égalité ?
-   b) Expliquer pourquoi le segment [A'B] coupe la droite d2 en un point N0. En déduire la construction du pont [M0N0] qui donne le trajet le plus court.
-4. On note P le pied de la perpendiculaire à (AH) issue de B, et Q le point d'intersection des droites (AH) et d2.
-   a) Calculer A'P et PB, puis A'B. En déduire la longueur minimale du trajet.
-   b) En utilisant le théorème de Thalès dans le triangle A'PB, calculer QN0. En déduire la distance HM0.
-   c) Calculer AM0 et N0B, et vérifier le résultat du 4. a).
-5. Un habitant propose de construire le pont juste en face du village A (c'est-à-dire M = H). Calculer la longueur du trajet correspondant, à 0.1 m près, et la comparer à la longueur minimale.
+1. Construire le point D tel que vec(AD) = vec(BC). Quelle est la nature du quadrilatère ABCD ? Justifier.
+2. Montrer que I = B*D.
+3. Construire le point E tel que C = B*E.
+   a) Montrer que vec(CE) = vec(AD).
+   b) En déduire que ADEC est un parallélogramme, puis que vec(AC) = vec(DE).
+4. a) Déterminer les images par t des points B, A et C.
+   b) En déduire l'image du triangle ABC par t, puis justifier que DE = AC.
 
 ### Corrigé
 
-**1.** Les droites (MN) et (M1N1) sont toutes deux perpendiculaires à d1 : elles sont parallèles. Les droites (MM1) = d1 et (NN1) = d2 sont parallèles. Le quadrilatère MNN1M1 a ses côtés opposés parallèles deux à deux : c'est un parallélogramme.
-Comme M, N et M1 ne sont pas alignés, le cours donne vec(MN) = vec(M1N1). Le vecteur vec(MN) est donc le même pour toutes les positions du pont : sa direction est perpendiculaire aux rives, son sens va de d1 vers d2 et sa longueur est la largeur de la rivière, 20 m.
+**1.** Les points A, B et C ne sont pas alignés et vec(AD) = vec(BC) : le quadrilatère ABCD est un parallélogramme (vec(AD) = vec(BC) signifie que [AC] et [DB] ont le même milieu).
 
-**2. a)** vec(AA') = u, donc (AA') est perpendiculaire à d1 : A' est sur la droite (AH). De plus AA' = 20 et A' est du côté de d2 par rapport à A, c'est-à-dire en direction de H. Comme AH = 45 > 20, A' appartient au segment [AH] et A'H = 45 − 20 = 25.
-A' est à 25 m de d1 (du côté du village A) et à 25 + 20 = 45 m de d2.
+**2.** Les diagonales [AC] et [BD] du parallélogramme ABCD ont le même milieu. Ce milieu est I, puisque I = A*C. Donc I = B*D.
 
-**b)** t transforme A en A' et M en N (car vec(MN) = u). La translation conserve les distances : A'N = AM.
-Donc L = AM + MN + NB = A'N + 20 + NB.
+**3. a)** C = B*E, donc vec(BC) = vec(CE). Par définition de D, vec(AD) = vec(BC). Donc vec(CE) = vec(AD).
 
-**3. a)** D'après l'inégalité triangulaire, A'N + NB ≥ A'B, avec égalité si et seulement si N appartient au segment [A'B]. Donc L ≥ A'B + 20, avec égalité si et seulement si N ∈ [A'B].
+**b)** vec(AD) = vec(CE) et les points A, D, C ne sont pas alignés (D n'est pas sur (AC), car ABCD est un vrai parallélogramme) : le quadrilatère ADEC est un parallélogramme.
+Dans le parallélogramme ADEC, les côtés opposés [AC] et [DE] donnent vec(AC) = vec(DE).
 
-**b)** A' est du même côté de d2 que d1, alors que B est de l'autre côté de d2 : le segment [A'B] traverse la droite d2 en un point N0.
-Construction du pont le plus court :
+**4. a)**
+- vec(BC) = vec(BC) : t(B) = C.
+- vec(AD) = vec(BC) : t(A) = D.
+- vec(CE) = vec(BC) (question 3. a)) : t(C) = E.
 
-- on place A' sur [AH] tel que HA' = 25 m (A' est l'image de A par t) ;
-- on trace le segment [A'B], qui coupe d2 en N0 ;
-- on trace la perpendiculaire à d1 passant par N0 : elle coupe d1 en M0 (N0 est l'image de M0 par t).
+**b)** L'image du triangle ABC par t est le triangle DCE (image de A, de B, de C dans cet ordre).
+La translation conserve les distances : l'image du segment [AC] est le segment [DE], donc DE = AC (ce que confirme aussi vec(AC) = vec(DE)).
 
-Pour ce pont, L = A'B + 20. Pour toute autre position, N est un point de d2 distinct de N0, donc N n'est pas sur [A'B] et le trajet est plus long.
+---
 
-**4. a)** Les droites (PB) et d1 sont perpendiculaires à (AH), donc parallèles ; le quadrilatère HPBK a trois angles droits : c'est un rectangle. Donc PB = HK = 80 et HP = KB = 15 + 20 = 35.
-A' est entre A et H, et P est de l'autre côté de H : A'P = A'H + HP = 25 + 35 = 60.
-Le triangle A'PB est rectangle en P. D'après le théorème de Pythagore :
+## Exercice 3 — Deux translations dans un parallélogramme
 
-    A'B² = A'P² + PB² = 3600 + 6400 = 10000,   donc A'B = 100
+ABCD est un parallélogramme de centre O. On note t₁ la translation de vecteur vec(AB) et t₂ la translation de vecteur vec(AD).
 
-La longueur minimale du trajet est 100 + 20 = 120 m.
+1. a) Construire les points E = t₁(B) et F = t₂(D).
+   b) Montrer que B = A*E et que D = A*F.
+2. a) Montrer que vec(BE) = vec(DC). En déduire que BECD est un parallélogramme.
+   b) Montrer de même que DFCB est un parallélogramme.
+   c) En déduire que vec(EC) = vec(CF), puis que C = E*F.
+3. Soit (Γ) le cercle de centre O passant par A.
+   a) Justifier que C appartient à (Γ).
+   b) On note (Γ') l'image de (Γ) par t₁ et O' = t₁(O). Préciser le centre et le rayon de (Γ'). Montrer que B appartient à (Γ').
+   c) Montrer que O' = E*C.
+4. Soit G le centre de gravité du triangle AEF.
+   a) Justifier que G appartient au segment [AC] et que AG = (2/3) AC.
+   b) Montrer que CG = (2/3) CO.
+   c) En déduire que G est aussi le centre de gravité du triangle BCD.
 
-**b)** Dans le triangle A'PB : Q appartient à [A'P] (A'Q = A'H + HQ = 25 + 20 = 45), N0 appartient à [A'B], et (QN0) = d2 est parallèle à (PB). D'après le théorème de Thalès :
+### Corrigé
 
-    A'Q / A'P = QN0 / PB,   soit   45 / 60 = QN0 / 80,   donc QN0 = 60
+**1. a)** E est le point tel que vec(BE) = vec(AB) ; F est le point tel que vec(DF) = vec(AD).
 
-Le quadrilatère HM0N0Q est un rectangle (côtés (HM0) ⟂ (HQ) et (M0N0) ⟂ d1), donc HM0 = QN0 = 60 m. Le pont se trouve sur d1 à 60 m de H, en direction de K (donc à 20 m de K).
+**b)** vec(AB) = vec(BE) et A, B, E sont distincts : B est le milieu de [AE], B = A*E.
+De même vec(AD) = vec(DF) : D = A*F.
 
-**c)** Le triangle AHM0 est rectangle en H : AM0² = 45² + 60² = 2025 + 3600 = 5625, donc AM0 = 75.
-Soit K' le point d'intersection de (BK) et de d2. On a QK' = HK = 80, donc N0K' = 80 − 60 = 20, et K'B = 15. Le triangle N0K'B est rectangle en K' : N0B² = 20² + 15² = 625, donc N0B = 25.
-On retrouve L = 75 + 20 + 25 = 120 m.
+**2. a)** vec(BE) = vec(AB) (définition de E) et vec(AB) = vec(DC) (ABCD est un parallélogramme). Donc vec(BE) = vec(DC).
+Les points B, E, D ne sont pas alignés (D n'est pas sur la droite (AB), qui contient B et E) : le quadrilatère BECD est un parallélogramme.
 
-**5.** Si M = H, alors N = Q. On a AH = 45 et HQ = 20. Le triangle QK'B est rectangle en K' :
+**b)** vec(DF) = vec(AD) (définition de F) et vec(AD) = vec(BC). Donc vec(DF) = vec(BC), et D, F, B ne sont pas alignés : DFCB est un parallélogramme.
 
-    QB² = 80² + 15² = 6400 + 225 = 6625,   donc QB = √6625 = 5√265 ≈ 81.4
+**c)** Dans le parallélogramme BECD : vec(EC) = vec(BD). Dans le parallélogramme DFCB : vec(FC) = vec(DB), donc, en échangeant les extrémités des deux vecteurs, vec(CF) = vec(BD).
+Ainsi vec(EC) = vec(CF), et E, C, F sont distincts : C est le milieu de [EF], C = E*F.
 
-Le trajet mesure 45 + 20 + 5√265 ≈ 146.4 m, soit environ 26.4 m de plus que le trajet minimal de 120 m.
+**3. a)** O est le centre du parallélogramme ABCD, donc O est le milieu de la diagonale [AC] : OC = OA. Le point C appartient à (Γ).
+
+**b)** L'image d'un cercle par une translation est le cercle de même rayon dont le centre est l'image du centre : (Γ') est le cercle de centre O' et de rayon OA.
+A appartient à (Γ), donc son image t₁(A) appartient à (Γ'). Or vec(AB) = vec(AB) : t₁(A) = B. Donc B ∈ (Γ').
+
+**c)** t₁(B) = E et t₁(D) = C (car vec(DC) = vec(AB)). L'image du segment [BD] est donc le segment [EC], et O' = t₁(O) appartient à [EC] puisque O ∈ [BD].
+La translation conserve les distances : EO' = BO et O'C = OD. Comme O est le milieu de [BD], BO = OD, donc EO' = O'C : O' est le milieu de [EC], O' = E*C.
+
+**4. a)** C = E*F (question 2. c)), donc [AC] est la médiane du triangle AEF issue de A. Le centre de gravité est situé sur chaque médiane, aux deux tiers à partir du sommet : G ∈ [AC] et AG = (2/3) AC.
+
+**b)** G ∈ [AC], donc CG = AC − AG = (1/3) AC. Et O est le milieu de [AC], donc CO = (1/2) AC, c'est-à-dire AC = 2 CO. Ainsi CG = (1/3) × 2 CO = (2/3) CO.
+
+**c)** O est le milieu de [BD], donc [CO] est la médiane du triangle BCD issue de C. Comme AG = (2/3) AC > (1/2) AC = AO, le point G est entre O et C : il est sur la médiane [CO], avec CG = (2/3) CO. C'est le centre de gravité du triangle BCD.
+Les triangles AEF et BCD ont donc le même centre de gravité.

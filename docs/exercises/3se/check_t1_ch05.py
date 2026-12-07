@@ -123,4 +123,57 @@ check(abs(float(approx) - 0.3133) < 5e-5, "approx ~ 0.3133")
 check(fb(F(303, 100)) == F(9409, 30000) and abs(float(fb(F(303, 100))) - 0.3136) < 5e-5, "exact f(3.03) = 0.9409/3")
 check(fb(F(303, 100)) - approx == F(3, 10000), "error = 0.0003 exactly")
 
+
+# ---------- Ex3 (A5 2026-12-07) : figure = x^2 + 2x - 1 on [-3,0], (x^2 - 2x - 2)/2 on [0,3]
+fg = lambda x: x * x + 2 * x - 1 if x <= 0 else (x * x - 2 * x - 2) / 2
+check(fg(F(-3)) == 2 and fg(F(-1)) == -2 and fg(F(0)) == -1 and fg(F(1)) == F(-3, 2) and fg(F(2)) == -1 and fg(F(3)) == F(1, 2), "points de la figure")
+check((F(0) * F(0) - 2 * 0 - 2) / 2 == -1, "raccord en 0")
+for h in smallh:
+    if h > 0:
+        check((fg(h) - fg(F(0))) / h == (h - 2) / 2, "taux a droite en 0 = (h-2)/2 -> -1")
+    else:
+        check((fg(h) - fg(F(0))) / h == h + 2, "taux a gauche en 0 = h + 2 -> 2")
+    check((fg(F(-1) + h) - fg(F(-1))) / h == h, "taux en -1 = h -> 0")
+    check((fg(F(2) + h) - fg(F(2))) / h == 1 + h / 2, "taux en 2 = 1 + h/2 -> 1")
+    check((fg(F(1) + h) - fg(F(1))) / h == h / 2, "taux en 1 -> 0")
+check(F(1) * (3 - 2) - 1 == 0 and fg(F(2)) == 2 - 3, "tangente en C : y = x - 3 passe par E(3,0)")
+
+# ---------- Ex4 : f(x) = x^2 - 3x + 2 (x < 2), sqrt(x^2+5) - 3 (x >= 2)
+check(F(4 - 6 + 2) == 0 and math.sqrt(9) - 3 == 0, "f(2) = 0, continuite")
+for x in [2 + float(e) for e in smallh if e > 0] + [2.5, 3.0, 10.0]:
+    r = (math.sqrt(x * x + 5) - 3) / (x - 2)
+    check(close(r, (x + 2) / (math.sqrt(x * x + 5) + 3), 1e-6), "taux a droite = (x+2)/(sqrt(x^2+5)+3)")
+    check(close((math.sqrt(x * x + 5) - 3) / (x * x - 4), r / (x + 2), 1e-6), "quotient par x^2 - 4")
+check(F(4, 6) == F(2, 3) and F(2, 3) * F(1, 4) == F(1, 6), "f'_d(2) = 2/3, limite 1/6")
+for x in rats:
+    if x != 2:
+        check((x * x - 3 * x + 2) / (x - 2) == x - 1, "taux a gauche = x - 1 -> 1")
+for a in rats[:50]:
+    for h in smallh[:8]:
+        q = lambda x: x * x - 3 * x + 2
+        check((q(a + h) - q(a)) / h == 2 * a - 3 + h, "taux en a = 2a - 3 + h")
+check(2 * 1 - 3 == -1 and F(1 - 3 + 2) == 0, "tangente parallele a y = -x + 5 en (1, 0)")
+
+# ---------- Ex5 : f(x) = sqrt(x^2 - 2x - 8)
+P = lambda x: x * x - 2 * x - 8
+for x in rats:
+    check(P(x) == (x - 4) * (x + 2), "factorisation")
+    check(P(2 - x) == P(x), "axe x = 1")
+    check((P(x) >= 0) == (x <= -2 or x >= 4), "domaine")
+for h in [F(1, 10 ** k) for k in range(1, 8)]:
+    check(P(4 + h) == h * (h + 6), "P(4+h) = h(h+6)")
+    check(math.sqrt(float(P(4 + h))) / float(h) > 1 / math.sqrt(float(h)), "taux -> +inf")
+for a in (6, 10, 4.5):
+    hh = 1e-7
+    num = (math.sqrt(P(a + hh)) - math.sqrt(P(a))) / hh
+    check(abs(num - (a - 1) / math.sqrt(P(a))) < 1e-5, "f'(a) = (a-1)/sqrt(P(a))")
+check(P(F(6)) == 16 and F(5, 4) == F(6 - 1, 4), "f(6) = 4, f'(6) = 5/4")
+for a in rats:
+    lhs = 16 * (a - 1) ** 2 - 25 * P(a)
+    check(lhs == -9 * (a * a - 2 * a - 24), "16(a-1)^2 - 25P(a) = -9(a^2-2a-24)")
+check(F(6) ** 2 - 12 - 24 == 0 and F(-4) ** 2 + 8 - 24 == 0, "a = 6 ou a = -4")
+check(P(F(-4)) == 16 and F(-4 - 1, 4) == F(-5, 4), "en -4 la pente vaut -5/4")
+check(F(5, 4) * 6 - 4 == F(7, 2), "tangente y = 5/4 x - 7/2")
+check(4 + F(5, 4) * F(2, 100) == F(4025, 1000) and abs(math.sqrt(P(6.02)) - 4.025) < 1e-3, "f(6.02) ~ 4.025")
+
 print(f"all {ok} checks passed")

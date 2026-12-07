@@ -113,50 +113,91 @@ check(F(2, 3) - F(1, 6) == F(1, 2) and F(4, 3) - F(1, 6) == F(7, 6), "bounds pi/
 check(ineq_ok(lambda x: f(x) <= -1, 0, 2 * PI, [(PI / 2, 7 * PI / 6)], right_open=True), "f(x) <= -1 on [0, 2pi[ : [pi/2, 7pi/6]")
 check(near(f(PI / 2), -1) and near(f(7 * PI / 6), -1), "equality at bounds")
 
-# ---------- Ex2 : grande roue, R = 8, centre at 10 m, theta(t) = pi t / 15 - pi/2
-theta = lambda t: PI * t / 15 - PI / 2
-def principal(a):
-    while a <= -PI: a += 2 * PI
-    while a > PI: a -= 2 * PI
-    return a
-check(near(principal(theta(0)), -PI / 2) and near(principal(theta(5)), -PI / 6) and near(principal(theta(20)), 5 * PI / 6), "polar angles at t = 0, 5, 20")
-check(near(theta(30) - theta(0), 2 * PI), "one turn in 30 min")
-N = lambda t: (8 * cos(theta(t)), 8 * sin(theta(t)))
-check(near(N(0)[0], 0) and near(N(0)[1], -8), "N(0) = (0, -8), lowest point")
-check(near(N(5)[0], 4 * sqrt(3)) and near(N(5)[1], -4), "N(5) = (4sqrt3, -4)")
-check(near(N(20)[0], -4 * sqrt(3)) and near(N(20)[1], 4), "N(20) = (-4sqrt3, 4)")
-h = lambda t: 10 - 8 * cos(PI * t / 15)
-for t in samples:
-    check(near(10 + 8 * sin(theta(t)), h(t)), "h(t) = 10 + 8 sin(theta) = 10 - 8cos(pi t/15)")
-    check(near(sin(t - PI / 2), -cos(t)), "sin(a - pi/2) = -cos a")
-check(near(h(5), 6) and near(h(20), 14), "h(5) = 6, h(20) = 14")
-check(near(10 + N(5)[1], 6) and near(10 + N(20)[1], 14), "consistent with cartesian coordinates")
-for k in range(-4, 5):
-    check(near(h(10 + 30 * k), 14) and near(h(-10 + 30 * k), 14), "t = +-10 + 30k solutions")
-check(same_list(roots(lambda t: h(t) - 14, 0, 30), [10, 20]), "no other solution on one period [0, 30)")
-check(same_list(roots(lambda t: h(t) - 14, 0, 60.5), [10, 20, 40, 50]), "solutions in [0, 60]")
-check(ineq_ok(lambda t: h(t) >= 14, 0, 30, [(10, 20)]), "h >= 14 on [0, 30] <=> t in [10, 20]")
-# Q4 chord between neighbouring cabins
-for th in samples[:300]:
-    P1, P2 = (8 * cos(th), 8 * sin(th)), (8 * cos(th + PI / 4), 8 * sin(th + PI / 4))
-    d2 = (P1[0] - P2[0]) ** 2 + (P1[1] - P2[1]) ** 2
-    check(near(d2, 128 - 64 * sqrt(2), 1e-8), "NN'^2 = 128 - 64 sqrt2")
-    check(near(P1[0] * P2[0] + P1[1] * P2[1], 64 * cos(PI / 4), 1e-8), "OmegaN . OmegaN' = 64 cos(pi/4)")
-for a in samples:
-    check(near(1 - cos(a), 2 * sin(a / 2) ** 2), "1 - cos a = 2 sin^2(a/2)")
-check(near(sqrt(128 - 64 * sqrt(2)), 8 * sqrt(2 - sqrt(2))), "NN' = 8 sqrt(2 - sqrt2)")
-check(near(16 * sin(PI / 8), 8 * sqrt(2 - sqrt(2))) and sin(PI / 8) > 0, "NN' = 16 sin(pi/8)")
-check(near(sin(PI / 8), sqrt(2 - sqrt(2)) / 2), "sin(pi/8) = sqrt(2 - sqrt2)/2")
-check(round(8 * sqrt(2 - sqrt(2)), 2) == 6.12, "NN' ~ 6.12 m")
-# Q5 same height : sin(theta + pi/4) = sin(theta)
-gs = lambda th: sin(th + PI / 4) - sin(th)
-for k in range(-4, 5):
-    check(near(gs(3 * PI / 8 + k * PI), 0), "theta = 3pi/8 + k pi solutions")
-check(same_list(roots(gs, 0, 2 * PI), [3 * PI / 8, 11 * PI / 8]), "no other solution on one period [0, 2pi)")
-check(F(3, 8) + F(1, 2) == F(7, 8) and F(7, 8) * 15 == F(105, 8) == F(13125, 1000), "t = 105/8 = 13.125")
-gt5 = lambda t: sin(theta(t) + PI / 4) - sin(theta(t))
-check(same_list(roots(gt5, 0, 30.01), [13.125, 28.125]), "t in [0, 30] : 13.125 and 28.125")
-check(round(10 + 8 * sin(3 * PI / 8), 2) == 17.39 and round(10 + 8 * sin(11 * PI / 8), 2) == 2.61, "heights 17.39 m, 2.61 m")
-check(near(theta(13.125), 3 * PI / 8) and near(theta(28.125), 11 * PI / 8), "theta at those times")
+class R5:
+    """Exact number a + b*sqrt5, a and b rational."""
+    def __init__(self, a, b=0): self.a, self.b = F(a), F(b)
+    def __add__(s, o): o = r5(o); return R5(s.a + o.a, s.b + o.b)
+    __radd__ = __add__
+    def __neg__(s): return R5(-s.a, -s.b)
+    def __sub__(s, o): return s + (-r5(o))
+    def __rsub__(s, o): return r5(o) - s
+    def __mul__(s, o): o = r5(o); return R5(s.a * o.a + 5 * s.b * o.b, s.a * o.b + s.b * o.a)
+    __rmul__ = __mul__
+    def inv(s):
+        n = s.a * s.a - 5 * s.b * s.b
+        return R5(s.a / n, -s.b / n)
+    def __truediv__(s, o): return s * r5(o).inv()
+    def __eq__(s, o): o = r5(o); return s.a == o.a and s.b == o.b
+    __hash__ = None
+    def __float__(s): return float(s.a) + float(s.b) * sqrt(5)
+def r5(x): return x if isinstance(x, R5) else R5(x)
+
+# ---------- Ex2 Q1 : sin 3x = 3 sin x - 4 sin^3 x ; sin3x - sin2x = sin x (4cos^2 x - 2cos x - 1)
+for x in samples:
+    check(near(sin(3 * x), 3 * sin(x) - 4 * sin(x) ** 3), "sin 3x")
+    check(near(sin(3 * x), sin(x) * (4 * cos(x) ** 2 - 1)), "sin 3x = sin x (4cos^2 x - 1)")
+    check(near(sin(3 * x) - sin(2 * x), sin(x) * (4 * cos(x) ** 2 - 2 * cos(x) - 1)), "factorisation")
+# ---------- Ex2 Q2 : sin 3x = sin 2x  <=>  x = 2k pi  or  x = pi/5 + 2k pi/5
+h = lambda x: sin(3 * x) - sin(2 * x)
+expected = sorted(set([0.0] + [PI / 5 + 2 * k * PI / 5 for k in range(5)]))
+expected = [e for e in expected if e < 2 * PI - 1e-9]
+check(same_list(roots(h, -1e-9, 2 * PI - 1e-6), expected), "solutions on one period [0, 2pi): 0, pi/5, 3pi/5, pi, 7pi/5, 9pi/5")
+check(near(PI / 5 + 2 * 2 * PI / 5, PI), "pi belongs to the second family (k = 2)")
+c5 = R5(F(1, 4), F(1, 4))  # cos(pi/5)
+check(near(float(c5), cos(PI / 5)), "cos(pi/5) = (1 + sqrt5)/4")
+check(4 * c5 * c5 - 2 * c5 - 1 == 0, "4t^2 - 2t - 1 = 0 at cos(pi/5)")
+check(4 * R5(F(1, 4), F(-1, 4)) * R5(F(1, 4), F(-1, 4)) - 2 * R5(F(1, 4), F(-1, 4)) - 1 == 0, "other root (1 - sqrt5)/4")
+check(float(R5(F(1, 4), F(-1, 4))) < 0, "(1 - sqrt5)/4 < 0")
+check(c5 * c5 == R5(F(3, 8), F(1, 8)), "cos^2(pi/5) = (3 + sqrt5)/8")
+c25 = 2 * c5 * c5 - 1
+check(c25 == R5(F(-1, 4), F(1, 4)) and near(float(c25), cos(2 * PI / 5)), "cos(2pi/5) = (sqrt5 - 1)/4")
+check(near(float(-c25), cos(3 * PI / 5)) and near(float(-c5), cos(4 * PI / 5)), "cos(3pi/5), cos(4pi/5)")
+# ---------- Ex2 Q3
+q = lambda x: 4 * cos(x) ** 2 - 2 * cos(x) - 1 <= 0
+check(ineq_ok(q, -PI, PI, [(-3 * PI / 5, -PI / 5), (PI / 5, 3 * PI / 5)], left_open=True), "S = [-3pi/5, -pi/5] U [pi/5, 3pi/5]")
+check(ineq_ok(lambda x: sin(3 * x) <= sin(2 * x) + 1e-12, 1e-9, PI - 1e-9, [(PI / 5, 3 * PI / 5)]), "sin3x <= sin2x on ]0, pi[ : [pi/5, 3pi/5]")
+check(near(h(0), 0) and near(h(PI), 0), "x = 0 and x = pi: equality")
+# ---------- Ex2 Q4 : regular pentagon
+A0 = (1.0, 0.0)
+Ak = [(cos(2 * k * PI / 5), sin(2 * k * PI / 5)) for k in range(5)]
+check(near(Ak[1][0], float(c25)), "A1 = ((sqrt5 - 1)/4, sin 2pi/5)")
+d01 = R5(2) - 2 * c25
+check(d01 == R5(F(5, 2), F(-1, 2)), "A0A1^2 = (5 - sqrt5)/2")
+check(near((Ak[1][0] - 1) ** 2 + Ak[1][1] ** 2, float(d01)), "A0A1^2 numerically")
+d02 = R5(2) + 2 * c5
+check(d02 == R5(F(5, 2), F(1, 2)), "A0A2^2 = (5 + sqrt5)/2")
+check(near((Ak[2][0] - 1) ** 2 + Ak[2][1] ** 2, float(d02)), "A0A2^2 numerically")
+ratio2 = d02 / d01
+check(ratio2 == R5(F(3, 2), F(1, 2)), "(A0A2/A0A1)^2 = (3 + sqrt5)/2")
+phi = R5(F(1, 2), F(1, 2))
+check(phi * phi == ratio2 and near(sqrt(float(d02) / float(d01)), float(phi)), "ratio = golden number")
+check((R5(5, 1) * R5(5, 1)) == R5(30, 10) and R5(5, 1) * R5(5, -1) == 20, "(5 + sqrt5)^2 = 30 + 10 sqrt5, (5+sqrt5)(5-sqrt5) = 20")
+
+# ---------- Ex3 Q1
+def principal(fr):
+    m = math.ceil((fr - 1) / 2)
+    return fr - 2 * m
+check(principal(F(47, 6)) == F(-1, 6) and F(47, 6) + F(1, 6) == 8, "47pi/6 -> -pi/6")
+check(principal(F(-22, 3)) == F(2, 3) and F(-22, 3) - F(2, 3) == -8, "-22pi/3 -> 2pi/3")
+check(principal(F(1001, 4)) == F(1, 4) and F(1001, 4) - F(1, 4) == 250, "1001pi/4 -> pi/4")
+# ---------- Ex3 Q2
+for x in samples:
+    A_ = cos(PI - x) + sin(PI / 2 + x) + cos(3 * PI + x) - sin(5 * PI / 2 - x)
+    check(near(A_, -2 * cos(x), 1e-8), "A(x) = -2cos x")
+    if abs(cos(x)) > 1e-3:
+        B_ = sin(-x) + sin(PI - x) + tan(PI + x) * cos(x)
+        check(near(B_, sin(x), 1e-8), "B(x) = sin x")
+# ---------- Ex3 Q3
+check(near(cos(7 * PI / 12), -cos(5 * PI / 12)) and near(cos(11 * PI / 12), -cos(PI / 12)), "associated angles")
+check(near(cos(5 * PI / 12), sin(PI / 12)), "cos 5pi/12 = sin pi/12")
+check(near(sum(cos(k * PI / 12) ** 2 for k in (1, 5, 7, 11)), 2), "S = 2")
+# ---------- Ex3 Q4
+check(same_list(roots(lambda x: 2 * cos(x) + 1, 0, 2 * PI), [2 * PI / 3, 4 * PI / 3]), "2cos x + 1 = 0 on [0, 2pi[")
+check(same_list(roots(lambda x: 2 * sin(x) - sqrt(3), -PI, PI), [PI / 3, 2 * PI / 3]), "2 sin x = sqrt3 on ]-pi, pi]")
+check(same_list(roots(lambda x: sin(x) + cos(x), -PI, PI), [-PI / 4, 3 * PI / 4]), "tan x = -1 <=> sin x + cos x = 0 (cos x != 0)")
+check(near(tan(-PI / 4), -1) and near(tan(3 * PI / 4), -1), "tan values")
+check(same_list(roots(lambda x: 2 * cos(2 * x) - sqrt(2), 0, PI + 1e-9), [PI / 8, 7 * PI / 8]), "2cos 2x = sqrt2 on [0, pi]")
+for k in range(-5, 6):
+    check(near(2 * cos(2 * (PI / 8 + k * PI)), sqrt(2)) and near(2 * cos(2 * (-PI / 8 + k * PI)), sqrt(2)), "families pi/8 + k pi, -pi/8 + k pi")
 
 print(f"all {ok} checks passed")

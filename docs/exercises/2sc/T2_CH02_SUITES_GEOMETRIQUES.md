@@ -3,9 +3,11 @@
 - reviewed: false (à faire relire par un professeur de mathématiques)
 - Programme 2005, p. 19 (activités numériques) : reconnaître qu'une suite est géométrique ; déterminer sa raison ; déterminer son terme général (premier terme et raison donnés) ; calculer des sommes de termes consécutifs ; représenter les points Aₙ(n, Uₙ) ; modéliser des situations réelles (en 1ère : pourcentages, intérêts simples et composés).
 - Manuel CNP (tome 2, p. 21–31) : (Uₙ) est géométrique s'il existe un réel q tel que Uₙ₊₁ = qUₙ pour tout n ; Vₙ = V₀qⁿ, Vₙ = Vₚqⁿ⁻ᵖ, en particulier Vₙ = V₁qⁿ⁻¹ ; la somme de n termes consécutifs d'une suite géométrique de raison q ≠ 1 est S = a × (1 − qⁿ) / (1 − q), où a est le premier terme de la somme (S = na si q = 1) ; 1 + q + ... + qⁿ = (1 − qⁿ⁺¹) / (1 − q) pour q ≠ 1. Le manuel fait chercher « à la calculatrice » à partir de quel rang un terme dépasse un seuil (pas de logarithme en 2ème année).
-- Outils autorisés : ceux du chapitre, le chapitre 1 (suites arithmétiques), le tome 1 (polynômes, second degré) et la 1ère année (pourcentages, intérêts composés). Pas de récurrence, pas de limites, pas de logarithme, pas de suite auxiliaire du type Uₙ₊₁ = aUₙ + b (programme de 3ème) ; calculatrice autorisée.
-- Notation du manuel : suite (Uₙ), raison q. Les sommes d'argent sont arrondies au millime (0.001 dinar).
-- Toutes les valeurs sont vérifiées par `check_t2_ch02.py` (calcul exact en fractions ; arrondis contrôlés sur la valeur exacte).
+- Outils autorisés : ceux du chapitre, le chapitre 1 (suites arithmétiques), le tome 1 (polynômes, second degré) et la 1ère année. Pas de récurrence, pas de limites, pas de logarithme. Les suites définies par Uₙ₊₁ = aUₙ + b ou par une relation homographique sont traitées avec une suite auxiliaire donnée ou guidée par l'énoncé, comme dans 6 des 9 exercices de suites des devoirs lus ; la propriété Uₙ > 2 (exercice 3) est admise. Calculatrice : autorisée (recherche d'un rang).
+- Notation du manuel : suite (Uₙ), raison q.
+- Toutes les valeurs sont vérifiées par `check_t2_ch02.py` (calcul exact en fractions).
+- Niveaux (A5, décision D128) : exercice 1 = basic (gardé : reconnaître, q et U₀ à partir de deux termes, sommes) ; exercice 2 = devoir (nouveau, remplace l'exercice « placer son argent », histoire absente des devoirs : le « rituel » U₁, U₂, ni arithmétique ni géométrique, Vₙ = Uₙ + c géométrique, Uₙ, sommes) ; exercice 3 = hard (nouveau : relation homographique et suite auxiliaire Vₙ = (Uₙ − 2)/(Uₙ − 1)).
+- Sources suivies : `docs/content/sources/2s-sc.md`, chapitre 11 ; devoirs de contrôle DC4-16, SG 543, DC5-13, DC5-14, devoirs de synthèse DS1-17, DS2-13, DS2-14, DS2-18 (identifiants de ce fichier).
 
 ---
 
@@ -106,75 +108,117 @@ Le plus petit entier cherché est n = 13 (V₁₂ = 80 / 4096 ≈ 0.0195 et V₁
 
 ---
 
-## Exercice 2 — Placer son argent : intérêts simples, intérêts composés, épargne régulière
+## Exercice 2 — Suite définie par Uₙ₊₁ = aUₙ + b
 
-### Partie A
+Soit (Uₙ) la suite définie par U₀ = 1 et, pour tout n ∈ ℕ,
 
-Le 1er janvier 2026, Sami dispose de 5000 dinars à placer. Deux formules lui sont proposées.
+    Uₙ₊₁ = (1/2)Uₙ + 3
 
-- Formule A (intérêts simples) : à la fin de chaque année, on ajoute au capital des intérêts égaux à 6 % du capital de départ, 5000 dinars.
-- Formule B (intérêts composés) : à la fin de chaque année, on ajoute au capital des intérêts égaux à 5 % du capital disponible au début de cette année.
+1. a) Calculer U₁ et U₂.
+   b) Montrer que la suite (Uₙ) n'est ni arithmétique ni géométrique.
+2. Soit c un réel. Pour tout n ∈ ℕ, on pose Vₙ = Uₙ + c.
+   a) Montrer que pour tout n ∈ ℕ : Vₙ₊₁ = (1/2)Vₙ + 3 + c/2.
+   b) Déterminer c pour que (Vₙ) soit une suite géométrique de raison 1/2. Préciser alors V₀.
+3. Dans la suite, c a la valeur trouvée au 2. b).
+   a) Exprimer Vₙ, puis Uₙ, en fonction de n.
+   b) Montrer que Uₙ < 6 pour tout n ∈ ℕ.
+   c) À l'aide de la calculatrice, déterminer le plus petit entier n tel que 6 − Uₙ < 10⁻².
+4. Pour tout n ∈ ℕ, on pose Sₙ = V₀ + V₁ + ... + Vₙ et Tₙ = U₀ + U₁ + ... + Uₙ.
+   a) Montrer que Sₙ = −10 + 5 × (1/2)ⁿ.
+   b) En déduire que Tₙ = 6n − 4 + 5 × (1/2)ⁿ. Vérifier pour n = 3.
 
-On note aₙ et bₙ les capitaux (en dinars) obtenus au bout de n années avec la formule A et avec la formule B. Ainsi a₀ = b₀ = 5000.
+### Corrigé
 
-1. a) Calculer a₁, a₂, b₁ et b₂.
-   b) Montrer que (aₙ) est une suite arithmétique et que (bₙ) est une suite géométrique. Exprimer aₙ et bₙ en fonction de n.
-2. a) À l'aide de la calculatrice, dresser le tableau des valeurs de aₙ et de bₙ pour n allant de 1 à 10 (bₙ arrondi au millime).
-   b) Sami veut laisser son argent placé 5 ans. Quelle formule doit-il choisir ? Même question pour 10 ans.
-   c) Quelle est la plus petite durée, en années entières, pour laquelle la formule B donne un capital plus grand que la formule A ?
+**1. a)** U₁ = (1/2) × 1 + 3 = 7/2 ; U₂ = (1/2) × (7/2) + 3 = 7/4 + 3 = 19/4.
 
-### Partie B
+**b)** U₁ − U₀ = 5/2 et U₂ − U₁ = 19/4 − 14/4 = 5/4 : ces différences ne sont pas égales, (Uₙ) n'est pas arithmétique.
+U₁ / U₀ = 7/2 et U₂ / U₁ = (19/4) × (2/7) = 19/14 : ces quotients ne sont pas égaux, (Uₙ) n'est pas géométrique.
 
-Leila préfère épargner régulièrement. Le 1er janvier de chaque année, de 2026 à 2035, elle verse 600 dinars sur un compte rémunéré selon la formule B (intérêts composés à 5 % par an, ajoutés à la fin de chaque année). Elle ne retire rien.
+**2. a)** Pour tout n ∈ ℕ, Uₙ = Vₙ − c, donc
 
-3. a) Montrer que les 600 dinars versés le 1er janvier 2026 sont devenus 600 × 1.05⁹ dinars le 1er janvier 2035.
-   b) Plus généralement, pour k = 0, 1, ..., 9, que sont devenus le 1er janvier 2035 les 600 dinars versés le 1er janvier de l'année 2026 + k ?
-4. a) En déduire que le capital C de Leila le 1er janvier 2035, juste après son dernier versement, est
+    Vₙ₊₁ = Uₙ₊₁ + c = (1/2)Uₙ + 3 + c = (1/2)(Vₙ − c) + 3 + c = (1/2)Vₙ + 3 + c/2
 
-       C = 600 × (1 + 1.05 + 1.05² + ... + 1.05⁹)
+**b)** Si 3 + c/2 = 0, c'est-à-dire c = −6, alors Vₙ₊₁ = (1/2)Vₙ pour tout n : (Vₙ) est géométrique de raison 1/2.
+Réciproquement, si Vₙ₊₁ = (1/2)Vₙ pour tout n, alors d'après a), 3 + c/2 = 0, donc c = −6.
+On prend c = −6 ; alors V₀ = U₀ − 6 = −5.
 
-   b) Calculer C au millime près. Quel est le montant total des intérêts acquis ?
-5. Quelle somme, arrondie au dinar supérieur, Leila aurait-elle dû verser chaque année (aux mêmes dates) pour disposer d'au moins 10000 dinars le 1er janvier 2035 ?
+**3. a)** Vₙ = V₀ × (1/2)ⁿ = −5 × (1/2)ⁿ, donc Uₙ = Vₙ + 6 = 6 − 5 × (1/2)ⁿ pour tout n ∈ ℕ.
+(Contrôle : U₂ = 6 − 5/4 = 19/4.)
 
-### Corrigé — Partie A
+**b)** Pour tout n, 5 × (1/2)ⁿ > 0, donc Uₙ = 6 − 5 × (1/2)ⁿ < 6.
 
-**1. a)** Les intérêts de la formule A sont 6 % de 5000, soit 300 dinars par an : a₁ = 5300 et a₂ = 5600.
-Formule B : b₁ = 5000 + 0.05 × 5000 = 5250 et b₂ = 5250 + 0.05 × 5250 = 5512.5.
+**c)** 6 − Uₙ = 5 × (1/2)ⁿ = 5 / 2ⁿ, donc 6 − Uₙ < 10⁻² ⟺ 2ⁿ > 500.
+À la calculatrice : 2⁸ = 256 et 2⁹ = 512 ; les puissances de 2 augmentent avec n. Le plus petit entier cherché est n = 9 (6 − U₈ = 5/256 ≈ 0.0195 et 6 − U₉ = 5/512 ≈ 0.0098).
 
-**b)** Pour tout n ∈ ℕ : aₙ₊₁ = aₙ + 300. (aₙ) est arithmétique de raison 300 et de premier terme 5000 : aₙ = 5000 + 300n.
-Pour tout n ∈ ℕ : bₙ₊₁ = bₙ + 0.05bₙ = 1.05bₙ. (bₙ) est géométrique de raison 1.05 et de premier terme 5000 : bₙ = 5000 × 1.05ⁿ.
+**4. a)** Sₙ est la somme des n + 1 premiers termes de la suite géométrique (Vₙ), de premier terme −5 et de raison 1/2 ≠ 1 :
 
-**2. a)**
+    Sₙ = −5 × (1 − (1/2)ⁿ⁺¹) / (1 − 1/2) = −10 × (1 − (1/2)ⁿ⁺¹) = −10 + 10 × (1/2)ⁿ⁺¹ = −10 + 5 × (1/2)ⁿ
 
-    n    |   1      2         3          4          5          6          7          8          9          10
-    aₙ   | 5300   5600      5900       6200       6500       6800       7100       7400       7700       8000
-    bₙ   | 5250   5512.5    5788.125   6077.531   6381.408   6700.478   7035.502   7387.277   7756.641   8144.473
+**b)** Uₖ = Vₖ + 6 pour tout k, donc, en ajoutant les n + 1 égalités pour k = 0, ..., n :
 
-**b)** Sur 5 ans : a₅ = 6500 > b₅ ≈ 6381.408. Sami doit choisir la formule A (environ 118.592 dinars de plus).
-Sur 10 ans : a₁₀ = 8000 < b₁₀ ≈ 8144.473. Il doit choisir la formule B (environ 144.473 dinars de plus).
+    Tₙ = Sₙ + 6(n + 1) = −10 + 5 × (1/2)ⁿ + 6n + 6 = 6n − 4 + 5 × (1/2)ⁿ
 
-**c)** D'après le tableau, aₙ > bₙ pour n ≤ 8 (a₈ = 7400 > b₈ ≈ 7387.277) et b₉ ≈ 7756.641 > a₉ = 7700. La plus petite durée cherchée est 9 ans.
-Remarque : ensuite la formule B reste meilleure. En effet, chaque année le capital A augmente de 300 dinars et le capital B de 0.05bₙ dinars ; dès que bₙ > 6000 (comme bₙ₊₁ = 1.05 bₙ > bₙ, les capitaux B augmentent, donc bₙ ≥ b₄ ≈ 6077.531 > 6000 pour n ≥ 4), 0.05bₙ > 300 : l'écart bₙ − aₙ, positif pour n = 9, augmente chaque année.
+Pour n = 3 : T₃ = 1 + 7/2 + 19/4 + 43/8 = (8 + 28 + 38 + 43)/8 = 117/8, et 6 × 3 − 4 + 5/8 = 14 + 5/8 = 117/8 (avec U₃ = (1/2)(19/4) + 3 = 43/8).
 
-### Corrigé — Partie B
+---
 
-**3. a)** Un capital placé selon la formule B est multiplié par 1.05 chaque année. Du 1er janvier 2026 au 1er janvier 2035, il s'écoule 9 années : les 600 dinars versés en 2026 sont devenus 600 × 1.05⁹ dinars.
+## Exercice 3 — Relation homographique et suite auxiliaire
 
-**b)** Les 600 dinars versés le 1er janvier de l'année 2026 + k restent placés 2035 − (2026 + k) = 9 − k années. Ils sont devenus 600 × 1.05⁹⁻ᵏ dinars le 1er janvier 2035. (Pour k = 9, c'est le versement du jour : 600 × 1.05⁰ = 600.)
+Soit (Uₙ) la suite définie par U₀ = 3 et, pour tout n ∈ ℕ,
 
-**4. a)** Le capital C est la somme des valeurs des 10 versements le 1er janvier 2035 :
+    Uₙ₊₁ = (4Uₙ − 2) / (Uₙ + 1)
 
-    C = 600 × 1.05⁹ + 600 × 1.05⁸ + ... + 600 × 1.05 + 600 = 600 × (1 + 1.05 + 1.05² + ... + 1.05⁹)
+On admet que Uₙ > 2 pour tout n ∈ ℕ (en particulier Uₙ + 1 ≠ 0 et Uₙ − 1 ≠ 0).
 
-**b)** 1 + 1.05 + ... + 1.05⁹ est la somme de 10 termes consécutifs d'une suite géométrique de raison 1.05 et de premier terme 1 :
+1. a) Calculer U₁ et U₂.
+   b) Montrer que la suite (Uₙ) n'est ni arithmétique ni géométrique.
+2. Pour tout n ∈ ℕ, on pose Vₙ = (Uₙ − 2) / (Uₙ − 1).
+   a) Montrer que pour tout n ∈ ℕ : Uₙ₊₁ − 2 = 2(Uₙ − 2)/(Uₙ + 1) et Uₙ₊₁ − 1 = 3(Uₙ − 1)/(Uₙ + 1).
+   b) En déduire que (Vₙ) est une suite géométrique dont on précisera la raison et le premier terme.
+   c) Exprimer Vₙ en fonction de n et vérifier que 0 < Vₙ ≤ 1/2.
+3. a) Montrer que pour tout n ∈ ℕ : Uₙ = (2 − Vₙ) / (1 − Vₙ).
+   b) En déduire que Uₙ = (4 × 3ⁿ − 2ⁿ) / (2 × 3ⁿ − 2ⁿ). Vérifier pour n = 0, 1 et 2.
+4. On pose Sₙ = V₀ + V₁ + ... + Vₙ. Calculer Sₙ en fonction de n et montrer que Sₙ < 3/2.
+5. a) Montrer que Uₙ − 2 = Vₙ / (1 − Vₙ).
+   b) À l'aide de la calculatrice, déterminer le plus petit entier n tel que Uₙ − 2 < 10⁻².
 
-    C = 600 × (1 − 1.05¹⁰) / (1 − 1.05) = 12000 × (1.05¹⁰ − 1) ≈ 7546.736 dinars
+### Corrigé
 
-Leila a versé 10 × 600 = 6000 dinars ; les intérêts acquis s'élèvent à environ 7546.736 − 6000 = 1546.736 dinars.
+**1. a)** U₁ = (12 − 2)/(3 + 1) = 10/4 = 5/2 ; U₂ = (10 − 2)/(5/2 + 1) = 8 × (2/7) = 16/7.
 
-**5.** Si Leila verse x dinars chaque année, le même calcul donne un capital
+**b)** U₁ − U₀ = −1/2 et U₂ − U₁ = 32/14 − 35/14 = −3/14 : différences différentes, (Uₙ) n'est pas arithmétique.
+U₁ / U₀ = 5/6 et U₂ / U₁ = (16/7) × (2/5) = 32/35 : quotients différents, (Uₙ) n'est pas géométrique.
 
-    x × (1 − 1.05¹⁰) / (1 − 1.05) = 20x × (1.05¹⁰ − 1) ≈ 12.577893 x
+**2. a)** Pour tout n ∈ ℕ (Uₙ + 1 ≠ 0) :
 
-On veut 12.577893 x ≥ 10000, soit x ≥ 10000 / 12.577893 ≈ 795.046.
-Arrondie au dinar supérieur, la somme à verser est 796 dinars. (Avec 795 dinars par an, on n'obtiendrait qu'environ 9999.425 dinars ; avec 796 dinars, environ 10012.002 dinars.)
+    Uₙ₊₁ − 2 = (4Uₙ − 2 − 2Uₙ − 2)/(Uₙ + 1) = (2Uₙ − 4)/(Uₙ + 1) = 2(Uₙ − 2)/(Uₙ + 1)
+    Uₙ₊₁ − 1 = (4Uₙ − 2 − Uₙ − 1)/(Uₙ + 1) = (3Uₙ − 3)/(Uₙ + 1) = 3(Uₙ − 1)/(Uₙ + 1)
+
+**b)** En divisant (Uₙ₊₁ − 1 ≠ 0 et Uₙ − 1 ≠ 0) :
+
+    Vₙ₊₁ = (Uₙ₊₁ − 2)/(Uₙ₊₁ − 1) = [2(Uₙ − 2)/(Uₙ + 1)] × [(Uₙ + 1)/(3(Uₙ − 1))] = (2/3) × (Uₙ − 2)/(Uₙ − 1) = (2/3)Vₙ
+
+(Vₙ) est géométrique de raison 2/3 et de premier terme V₀ = (3 − 2)/(3 − 1) = 1/2.
+
+**c)** Vₙ = (1/2) × (2/3)ⁿ. Comme 0 < (2/3)ⁿ ≤ 1 (produit de n facteurs compris entre 0 et 1), on a 0 < Vₙ ≤ 1/2.
+
+**3. a)** Vₙ(Uₙ − 1) = Uₙ − 2 ⟺ VₙUₙ − Vₙ = Uₙ − 2 ⟺ Uₙ(1 − Vₙ) = 2 − Vₙ. Comme Vₙ ≤ 1/2, 1 − Vₙ ≠ 0 et
+
+    Uₙ = (2 − Vₙ)/(1 − Vₙ)
+
+**b)** Avec Vₙ = 2ⁿ/(2 × 3ⁿ), on multiplie le numérateur et le dénominateur par 2 × 3ⁿ :
+
+    Uₙ = (2 − 2ⁿ/(2 × 3ⁿ)) / (1 − 2ⁿ/(2 × 3ⁿ)) = (4 × 3ⁿ − 2ⁿ)/(2 × 3ⁿ − 2ⁿ)
+
+n = 0 : (4 − 1)/(2 − 1) = 3 = U₀ ; n = 1 : (12 − 2)/(6 − 2) = 5/2 = U₁ ; n = 2 : (36 − 4)/(18 − 4) = 32/14 = 16/7 = U₂.
+
+**4.** Somme de n + 1 termes d'une suite géométrique de raison 2/3 ≠ 1 :
+
+    Sₙ = (1/2) × (1 − (2/3)ⁿ⁺¹)/(1 − 2/3) = (3/2)(1 − (2/3)ⁿ⁺¹)
+
+Comme (2/3)ⁿ⁺¹ > 0, Sₙ < 3/2.
+
+**5. a)** Uₙ − 2 = (2 − Vₙ)/(1 − Vₙ) − 2 = (2 − Vₙ − 2 + 2Vₙ)/(1 − Vₙ) = Vₙ/(1 − Vₙ).
+
+**b)** À la calculatrice : U₉ − 2 = V₉/(1 − V₉) ≈ 0.0132 et U₁₀ − 2 = V₁₀/(1 − V₁₀) ≈ 0.0087. De plus Vₙ/(1 − Vₙ) diminue quand n augmente (Vₙ diminue, donc le numérateur diminue et le dénominateur augmente).
+Le plus petit entier cherché est n = 10.

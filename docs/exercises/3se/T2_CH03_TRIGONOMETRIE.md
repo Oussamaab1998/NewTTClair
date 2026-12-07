@@ -5,6 +5,9 @@
 - Manuel CNP : angles associés (−x, π − x, π + x, π/2 − x), tan x = sin x / cos x, coordonnées polaires (r, θ) avec r > 0 et θ ∈ ]−π, π], u·v = ‖u‖ ‖v‖ cos(u, v), cos(a ± b), sin(a ± b), cos 2a, sin 2a, a cos x + b sin x = r cos(x − φ), sin a = sin b ⟺ a = b + 2kπ ou a = π − b + 2kπ, cos a = cos b ⟺ a = b + 2kπ ou a = −b + 2kπ, tan a = tan b ⟺ a = b + kπ.
 - Notation : vec(ΩN) est le vecteur ΩN ; ΩN·ΩN' est un produit scalaire ; k désigne un entier relatif.
 - Outils autorisés : chapitres 1 à 3 du tome 2 (produit scalaire, Al-Kashi, angles orientés, trigonométrie). Pas d'étude de fonctions (pas de dérivées), pas de nombres complexes.
+- Créneaux (A5, D128) : `3s-se.trigonometrie` et `3s-m.trigonometrie` pour les trois exercices. L'Exercice 1 compte aussi pour `3s-st.equations-trigonometriques` (cos(ax + b) = c, tan x = c, inéquations et r cos(x − φ) sont demandés en Sc. techniques, A3) ; l'Exercice 3 (tronc commun) compte aussi pour `3s-st.equations-trigonometriques` et `3s-si.trigonometrie`. L'Exercice 2 (coordonnées polaires, produit scalaire) est le supplément M/SE.
+- Niveaux (A5) : Exercice 1 « devoir » (gardé), Exercice 2 « hard » (nouveau : il remplace « la grande roue », un problème concret qu'aucun devoir ne pose), Exercice 3 « basic » (nouveau, tronc commun). Les autres exercices partagés (formules, équations, factorisation, cos 4x = sin x, linéarisation) sont dans `docs/exercises/3s/3s-geometrie-plan/TRIGONOMETRIE.md`.
+- Sources suivies (`docs/content/sources/`) : 3s-se tri (cos 3x − cos 2x et cos(2π/5) par 4t² + 2t − 1, sg:241 ; a cos x + b sin x), 3s-m tri (r cos(x − φ) 7/10, coordonnées polaires 6/10, inéquation dans ]−π, π] 4/10), 3s-si TR (mesures principales de grandes fractions 13/17, angles associés 12/17, équations dans un intervalle 9/17, tan), 3s-st ET (« résoudre dans ℝ puis dans … »).
 - Toutes les valeurs sont vérifiées par `check_t2_ch03.py` (identités testées sur de nombreux angles ; chaque ensemble de solutions est contrôlé sur une grille fine d'une période).
 
 ---
@@ -91,78 +94,135 @@ S = [π/2, 7π/6].
 
 ---
 
-## Exercice 2 — Problème : la grande roue
+## Exercice 2 — sin 3x = sin 2x, cos(π/5) et le pentagone régulier
 
-Une grande roue a un rayon de 8 m ; son centre Ω est à 10 m au-dessus du sol. Dans le plan de la roue, on choisit un repère orthonormé direct (Ω, i, j), d'unité le mètre, où i est horizontal et j vertical, dirigé vers le haut.
-La roue tourne dans le sens direct, à vitesse constante, et fait un tour complet en 30 minutes. À l'instant t = 0, la nacelle N est au point le plus bas de la roue. On admet qu'à l'instant t (en minutes), une mesure de l'angle orienté (i, vec(ΩN)) est
+1. a) Montrer que pour tout réel x :
 
-    θ(t) = πt/15 − π/2
+       sin 3x = 3 sin x − 4 sin³x
 
-1. a) Donner les coordonnées polaires de N aux instants t = 0, t = 5 et t = 20 (avec une mesure de l'angle dans ]−π, π]).
-   b) En déduire les coordonnées cartésiennes de N à ces trois instants.
-2. a) Montrer que la hauteur de N au-dessus du sol à l'instant t est
+   b) En déduire que pour tout réel x :
 
-       h(t) = 10 − 8cos(πt/15)
+       sin 3x − sin 2x = sin x (4cos²x − 2cos x − 1)
 
-   b) Calculer h(5) et h(20). Comparer avec le 1. b).
-3. a) Résoudre dans ℝ l'équation h(t) = 14.
-   b) En déduire les instants de [0, 60] où la nacelle est exactement à 14 m du sol.
-   c) Au cours du premier tour (t ∈ [0, 30]), déterminer les instants où la nacelle est à au moins 14 m du sol. Pendant combien de temps l'est-elle ?
-4. La roue porte 8 nacelles régulièrement réparties. On considère deux nacelles voisines N et N' telles que (vec(ΩN), vec(ΩN')) ≡ π/4 [2π].
-   a) En utilisant le produit scalaire ΩN·ΩN', calculer la distance NN'.
-   b) Montrer que pour tout réel a : 1 − cos a = 2sin²(a/2). En déduire que NN' = 16 sin(π/8), puis la valeur exacte de sin(π/8).
-   c) Donner une valeur approchée de NN' à 0.01 près.
-5. On note θ une mesure de (i, vec(ΩN)).
-   a) Montrer que N et N' sont à la même hauteur si et seulement si sin(θ + π/4) = sin θ.
-   b) Résoudre cette équation d'inconnue θ. En déduire les instants t de [0, 30] où le segment [NN'] est horizontal.
+2. a) Résoudre dans ℝ l'équation sin 3x = sin 2x.
+   b) Vérifier que π/5 en est une solution. En déduire que cos(π/5) est une solution de l'équation 4t² − 2t − 1 = 0.
+   c) En déduire que cos(π/5) = (1 + √5)/4.
+   d) Calculer cos(2π/5), puis cos(3π/5) et cos(4π/5).
+3. a) Résoudre dans ]−π, π] l'inéquation 4cos²x − 2cos x − 1 ≤ 0.
+   b) En déduire l'ensemble des réels x de [0, π] tels que sin 3x ≤ sin 2x.
+4. Le plan est muni d'un repère orthonormé direct (O, i, j). Pour k ∈ {0, 1, 2, 3, 4}, on note A_k le point de coordonnées polaires (1, 2kπ/5).
+   a) Donner les coordonnées cartésiennes de A₀ et de A₁.
+   b) Calculer le produit scalaire OA₀·OA₁, puis montrer que A₀A₁² = (5 − √5)/2.
+   c) Calculer de même A₀A₂².
+   d) Montrer que A₀A₂ / A₀A₁ = (1 + √5)/2.
 
 ### Corrigé
 
-**1. a)** ΩN = 8 à chaque instant.
+**1. a)** sin 3x = sin(2x + x) = sin 2x cos x + cos 2x sin x = 2 sin x cos²x + (1 − 2 sin²x) sin x.
+Avec cos²x = 1 − sin²x : sin 3x = 2 sin x − 2 sin³x + sin x − 2 sin³x = 3 sin x − 4 sin³x.
 
-- t = 0 : θ(0) = −π/2. Coordonnées polaires (8, −π/2).
-- t = 5 : θ(5) = π/3 − π/2 = −π/6. Coordonnées polaires (8, −π/6).
-- t = 20 : θ(20) = 4π/3 − π/2 = 5π/6, qui appartient à ]−π, π]. Coordonnées polaires (8, 5π/6).
+**b)** sin 3x = sin x (3 − 4 sin²x) = sin x (3 − 4 + 4cos²x) = sin x (4cos²x − 1), et sin 2x = 2 sin x cos x. Donc
 
-**b)** Si N a pour coordonnées polaires (r, θ), ses coordonnées cartésiennes sont (r cos θ, r sin θ).
+    sin 3x − sin 2x = sin x (4cos²x − 1 − 2cos x) = sin x (4cos²x − 2cos x − 1)
 
-- t = 0 : (8cos(−π/2), 8sin(−π/2)) = (0, −8) : c'est bien le point le plus bas.
-- t = 5 : (8 × √3/2, 8 × (−1/2)) = (4√3, −4).
-- t = 20 : (8 × (−√3/2), 8 × 1/2) = (−4√3, 4).
+**2. a)** sin a = sin b ⟺ a = b + 2kπ ou a = π − b + 2kπ (k ∈ ℤ). Donc
 
-**2. a)** L'ordonnée de N dans le repère (Ω, i, j) est 8 sin θ(t), et Ω est à 10 m du sol, donc la hauteur de N est 10 + 8 sin(πt/15 − π/2).
-Angles associés : sin(a − π/2) = −sin(π/2 − a) = −cos a. Donc h(t) = 10 − 8cos(πt/15).
+    sin 3x = sin 2x ⟺ 3x = 2x + 2kπ  ou  3x = π − 2x + 2kπ ⟺ x = 2kπ  ou  x = π/5 + 2kπ/5   (k ∈ ℤ)
 
-**b)** h(5) = 10 − 8cos(π/3) = 10 − 4 = 6 m et h(20) = 10 − 8cos(4π/3) = 10 + 4 = 14 m.
-On retrouve 10 + (−4) = 6 et 10 + 4 = 14 avec les ordonnées du 1. b).
+**b)** π/5 s'obtient avec k = 0 dans la seconde famille : sin(3π/5) = sin(2π/5). D'après le 1. b) :
 
-**3. a)** h(t) = 14 ⟺ cos(πt/15) = −1/2 = cos(2π/3)
+    0 = sin(3π/5) − sin(2π/5) = sin(π/5) (4cos²(π/5) − 2cos(π/5) − 1)
 
-    ⟺ πt/15 = 2π/3 + 2kπ  ou  πt/15 = −2π/3 + 2kπ
-    ⟺ t = 10 + 30k  ou  t = −10 + 30k   (k ∈ ℤ)
+Comme 0 < π/5 < π, sin(π/5) ≠ 0, donc 4cos²(π/5) − 2cos(π/5) − 1 = 0 : cos(π/5) est solution de 4t² − 2t − 1 = 0.
 
-**b)** Dans [0, 60] : t = 10, t = 20, t = 40 et t = 50 (en minutes).
+**c)** Δ = 4 + 16 = 20 = (2√5)², les solutions sont t = (2 ± 2√5)/8 = (1 ± √5)/4. Comme 0 < π/5 < π/2, cos(π/5) > 0 ; or (1 − √5)/4 < 0. Donc cos(π/5) = (1 + √5)/4.
 
-**c)** Pour t ∈ [0, 30], X = πt/15 décrit [0, 2π]. h(t) ≥ 14 ⟺ cos X ≤ −1/2 ⟺ X ∈ [2π/3, 4π/3] (arc des points de 𝒞 d'abscisse au plus −1/2) ⟺ t ∈ [10, 20].
-La nacelle est à au moins 14 m du sol entre t = 10 et t = 20 : pendant 10 minutes, soit un tiers du tour.
+**d)** cos²(π/5) = (1 + 2√5 + 5)/16 = (3 + √5)/8, donc cos(2π/5) = 2cos²(π/5) − 1 = (3 + √5)/4 − 1 = (√5 − 1)/4.
+cos(3π/5) = cos(π − 2π/5) = −cos(2π/5) = (1 − √5)/4 et cos(4π/5) = cos(π − π/5) = −cos(π/5) = −(1 + √5)/4.
 
-**4. a)** ΩN = ΩN' = 8 et l'angle géométrique entre vec(ΩN) et vec(ΩN') vaut π/4, donc ΩN·ΩN' = 8 × 8 × cos(π/4) = 32√2.
-vec(NN') = vec(ΩN') − vec(ΩN), donc
+**3. a)** Le trinôme 4t² − 2t − 1 a pour racines (1 − √5)/4 et (1 + √5)/4 (question 2. c)) ; il est négatif ou nul entre ses racines. Avec t = cos x :
 
-    NN'² = ΩN'² − 2 ΩN·ΩN' + ΩN² = 64 − 64√2 + 64 = 128 − 64√2 = 64(2 − √2)
+    4cos²x − 2cos x − 1 ≤ 0 ⟺ (1 − √5)/4 ≤ cos x ≤ (1 + √5)/4 ⟺ cos(3π/5) ≤ cos x ≤ cos(π/5)
 
-NN' = 8√(2 − √2).
+Sur [0, π], la fonction cosinus est strictement décroissante : la condition s'écrit π/5 ≤ x ≤ 3π/5. Sur [−π, 0], cos(−x) = cos x donne −3π/5 ≤ x ≤ −π/5. Donc
 
-**b)** cos a = cos(2 × a/2) = 1 − 2sin²(a/2), donc 1 − cos a = 2sin²(a/2).
-NN'² = 128(1 − cos(π/4)) = 128 × 2sin²(π/8) = 256 sin²(π/8). Comme 0 < π/8 < π, sin(π/8) > 0, donc NN' = 16 sin(π/8).
-Avec le a) : 16 sin(π/8) = 8√(2 − √2), donc sin(π/8) = √(2 − √2)/2.
+    S = [−3π/5, −π/5] ∪ [π/5, 3π/5]
 
-**c)** NN' = 8√(2 − √2) ≈ 6.12 m.
+**b)** Pour x ∈ [0, π], sin x ≥ 0 et, d'après le 1. b), sin 3x − sin 2x = sin x (4cos²x − 2cos x − 1).
 
-**5. a)** Chasles : (i, vec(ΩN')) ≡ (i, vec(ΩN)) + (vec(ΩN), vec(ΩN')) ≡ θ + π/4 [2π]. Les hauteurs de N et N' sont 10 + 8 sin θ et 10 + 8 sin(θ + π/4). Elles sont égales si et seulement si sin(θ + π/4) = sin θ.
+- Pour x = 0 et x = π : sin x = 0, donc sin 3x = sin 2x : 0 et π conviennent.
+- Pour x ∈ ]0, π[ : sin x > 0, donc sin 3x ≤ sin 2x ⟺ 4cos²x − 2cos x − 1 ≤ 0 ⟺ x ∈ [π/5, 3π/5] (question 3. a)).
 
-**b)** sin(θ + π/4) = sin θ ⟺ θ + π/4 = θ + 2kπ  ou  θ + π/4 = π − θ + 2kπ.
-La première égalité donne π/4 = 2kπ, impossible. La seconde donne 2θ = 3π/4 + 2kπ, soit θ = 3π/8 + kπ (k ∈ ℤ).
-Avec θ = πt/15 − π/2 : πt/15 = 3π/8 + π/2 + kπ = 7π/8 + kπ, donc t = 105/8 + 15k = 13.125 + 15k.
-Dans [0, 30] : t = 13.125 min (13 min 7.5 s) et t = 28.125 min (28 min 7.5 s).
-À ces instants, [NN'] est horizontal : en haut de la roue à t = 13.125 (θ = 3π/8, hauteur ≈ 17.39 m) et en bas à t = 28.125 (θ = 11π/8, hauteur ≈ 2.61 m).
+L'ensemble cherché est {0} ∪ [π/5, 3π/5] ∪ {π}.
+
+**4. a)** Un point de coordonnées polaires (r, θ) a pour coordonnées cartésiennes (r cos θ, r sin θ). Donc A₀(1, 0) et A₁(cos(2π/5), sin(2π/5)) = ((√5 − 1)/4, sin(2π/5)).
+
+**b)** OA₀·OA₁ = OA₀ × OA₁ × cos(vec(OA₀), vec(OA₁)) = 1 × 1 × cos(2π/5) = (√5 − 1)/4. Par Al-Kashi :
+
+    A₀A₁² = OA₀² + OA₁² − 2 OA₀·OA₁ = 2 − (√5 − 1)/2 = (5 − √5)/2
+
+**c)** (vec(OA₀), vec(OA₂)) ≡ 4π/5 [2π], donc OA₀·OA₂ = cos(4π/5) = −(1 + √5)/4 et
+
+    A₀A₂² = 2 + (1 + √5)/2 = (5 + √5)/2
+
+**d)** (A₀A₂ / A₀A₁)² = (5 + √5)/(5 − √5) = (5 + √5)²/(25 − 5) = (30 + 10√5)/20 = (3 + √5)/2.
+Or ((1 + √5)/2)² = (6 + 2√5)/4 = (3 + √5)/2. Les deux nombres A₀A₂ / A₀A₁ et (1 + √5)/2 sont positifs et ont le même carré, donc A₀A₂ / A₀A₁ = (1 + √5)/2 (le « nombre d'or »).
+
+---
+
+## Exercice 3 — Mesures principales, angles associés, équations simples
+
+Le plan est muni d'un repère orthonormé direct (O, i, j) ; 𝒞 est le cercle trigonométrique.
+
+1. Déterminer la mesure principale de chacun des réels suivants, puis placer sur 𝒞 les points qui leur sont associés :
+
+       47π/6      −22π/3      1001π/4
+
+2. Simplifier, pour tout réel x (et, pour B, pour tout x tel que cos x ≠ 0) :
+
+       A(x) = cos(π − x) + sin(π/2 + x) + cos(3π + x) − sin(5π/2 − x)
+       B(x) = sin(−x) + sin(π − x) + tan(π + x) × cos x
+
+3. a) Montrer que cos(7π/12) = −cos(5π/12) et cos(11π/12) = −cos(π/12).
+   b) Montrer que cos(5π/12) = sin(π/12).
+   c) En déduire la valeur de S = cos²(π/12) + cos²(5π/12) + cos²(7π/12) + cos²(11π/12).
+4. Résoudre :
+   a) 2cos x + 1 = 0, dans [0, 2π[ ;
+   b) 2 sin x − √3 = 0, dans ]−π, π] ;
+   c) tan x = −1, dans ]−π, π] ;
+   d) 2cos 2x = √2, dans ℝ, puis dans [0, π].
+
+### Corrigé
+
+**1.**
+
+- 47π/6 = −π/6 + 8π (47 = −1 + 48) : mesure principale −π/6 ;
+- −22π/3 = 2π/3 − 8π (−22 = 2 − 24) : mesure principale 2π/3 ;
+- 1001π/4 = π/4 + 250π (1001 = 1 + 1000, et 250π = 125 × 2π) : mesure principale π/4.
+
+Sur 𝒞 : les points associés sont à −30°, 120° et 45° (dans le sens direct à partir de i).
+
+**2.** Angles associés : cos(π − x) = −cos x ; sin(π/2 + x) = cos x ; cos(3π + x) = cos(π + x) = −cos x ; sin(5π/2 − x) = sin(π/2 − x) = cos x. Donc
+
+    A(x) = −cos x + cos x − cos x − cos x = −2cos x
+
+sin(−x) = −sin x ; sin(π − x) = sin x ; tan(π + x) = tan x, et tan x × cos x = sin x. Donc
+
+    B(x) = −sin x + sin x + sin x = sin x
+
+**3. a)** 7π/12 = π − 5π/12, donc cos(7π/12) = −cos(5π/12) ; 11π/12 = π − π/12, donc cos(11π/12) = −cos(π/12).
+
+**b)** 5π/12 = π/2 − π/12, donc cos(5π/12) = sin(π/12).
+
+**c)** D'après le a), cos²(7π/12) = cos²(5π/12) et cos²(11π/12) = cos²(π/12). Donc
+
+    S = 2(cos²(π/12) + cos²(5π/12)) = 2(cos²(π/12) + sin²(π/12)) = 2 × 1 = 2
+
+**4. a)** cos x = −1/2 = cos(2π/3) ⟺ x = 2π/3 + 2kπ ou x = −2π/3 + 2kπ. Dans [0, 2π[ : x = 2π/3 ou x = 4π/3.
+
+**b)** sin x = √3/2 = sin(π/3) ⟺ x = π/3 + 2kπ ou x = 2π/3 + 2kπ. Dans ]−π, π] : x = π/3 ou x = 2π/3.
+
+**c)** tan x = −1 = tan(−π/4) ⟺ x = −π/4 + kπ. Dans ]−π, π] : x = −π/4 ou x = 3π/4.
+
+**d)** cos 2x = √2/2 = cos(π/4) ⟺ 2x = π/4 + 2kπ ou 2x = −π/4 + 2kπ ⟺ x = π/8 + kπ ou x = −π/8 + kπ (k ∈ ℤ).
+Dans [0, π] : x = π/8 (k = 0) ou x = 7π/8 (−π/8 + π).

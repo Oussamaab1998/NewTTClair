@@ -95,51 +95,78 @@ check(g(0) == 0 and math.tan(0) == 0, "g(0) = 0")
 check(g(pi / 2 - 1e-9) > 1e8, "limite +inf en pi/2")
 check(near(1 + math.tan(0) ** 2, 1), "tangente y = x en O")
 
-# ---------- Ex2 : h(t) = 20 - 18 cos(pi t / 10)
-h = lambda t: 20 - 18 * math.cos(pi * t / 10)
-hp = lambda t: (9 * pi / 5) * math.sin(pi * t / 10)
-h2 = lambda t: h(t + 10)
-check(F(18, 10) == F(9, 5), "18pi/10 = 9pi/5")
-check(abs(h(0) - 2) < 1e-12 and abs(h(5) - 20) < 1e-12 and abs(h(10) - 38) < 1e-12, "h(0), h(5), h(10)")
-check(abs(h(15) - 20) < 1e-12 and abs(h(20) - 2) < 1e-12, "h(15), h(20)")
-check((20 - 18, 20 + 18) == (2, 38), "hauteurs extremes")
-check(near(2 * pi / (pi / 10), 20), "periode 20")
-for t in reals:
-    check(near(h(t + 20), h(t)), "h periodique de periode 20")
-    check(near(numder(h, t), hp(t), 1e-6), "h' = (9pi/5) sin(pi t/10)")
-    check(near(numder(hp, t), (9 * pi ** 2 / 50) * math.cos(pi * t / 10), 1e-6), "v' = (9pi^2/50) cos(pi t/10)")
-    check(abs(hp(t)) <= 9 * pi / 5 + 1e-12, "|v| <= 9pi/5")
-    check(near(h2(t), 20 + 18 * math.cos(pi * t / 10)), "h2 = 20 + 18cos")
-    check(near(h(t) + h2(t), 40), "h + h2 = 40")
-check(F(9, 5) * F(1, 10) == F(9, 50), "9/5 * 1/10 = 9/50")
-M = 20000
-for k in range(M + 1):
-    t = 20 * k / M
-    if min(abs(t - c) for c in (0, 5, 10, 15, 20)) < 1e-6:
-        continue
-    check((hp(t) > 0) == (t < 10), "signe de h'")
-    check((math.cos(pi * t / 10) > 0) == (t < 5 or t > 15), "signe de v'")
-    check((h(t) > h(t + 10)) == (5 < t < 15), "h = h2 seulement en 5 et 15")
-    if min(abs(t - 20 / 3), abs(t - 40 / 3)) > 1e-6:
-        check((h(t) > 29) == (20 / 3 < t < 40 / 3), "h >= 29 <=> t in [20/3, 40/3]")
-check(abs(h(20 / 3) - 29) < 1e-9 and abs(h(40 / 3) - 29) < 1e-9, "h(20/3) = h(40/3) = 29")
-check(near(math.cos(2 * pi / 3), -0.5) and near(math.cos(4 * pi / 3), -0.5), "cos(2pi/3) = cos(4pi/3) = -1/2")
-check(near(pi * 20 / 3 / 10, 2 * pi / 3) and near(pi * 40 / 3 / 10, 4 * pi / 3), "u = 2pi/3, 4pi/3")
-dur = F(40, 3) - F(20, 3)
-check(dur == F(20, 3) and dur * 60 == 400 and divmod(400, 60) == (6, 40), "duree 6 min 40 s")
-check(dur == F(20) / 3, "un tiers de tour")
-check(round(20 / 3, 2) == 6.67 and round(40 / 3, 2) == 13.33, "valeurs approchees des instants")
-check(near(hp(5), 9 * pi / 5) and near(hp(15), -9 * pi / 5) and abs(hp(0)) < 1e-12 and abs(hp(20)) < 1e-12, "v(5), v(15), v(0), v(20)")
-ps = [20 * i / 2000 for i in range(2001)]
-for lo, hi, inc in ((0, 5, True), (5, 15, False), (15, 20, True)):
-    seg = [t for t in ps if lo <= t <= hi]
-    check(all((hp(seg[i]) < hp(seg[i + 1])) == inc for i in range(len(seg) - 1)), "monotonie de v")
-for lo, hi, inc in ((0, 10, True), (10, 20, False)):
-    seg = [t for t in ps if lo <= t <= hi]
-    check(all((h(seg[i]) < h(seg[i + 1])) == inc for i in range(len(seg) - 1)), "monotonie de h")
-check(round(9 * pi / 5, 2) == 5.65, "9pi/5 ~ 5.65")
-check(near(math.cos(1.234 + pi), -math.cos(1.234)), "cos(a + pi) = -cos a")
-check([5 + 10 * kk for kk in range(-3, 4) if 0 <= 5 + 10 * kk <= 20] == [5, 15], "t = 5 + 10k dans [0, 20]")
-check(abs(h(5) - 20) < 1e-12 and abs(h(15) - 20) < 1e-12, "cabines a 20 m")
+# ---------- Ex2 : f(x) = 2 cos(2x + pi/3) + 1
+f2 = lambda x: 2 * math.cos(2 * x + pi / 3) + 1
+d2 = lambda x: -4 * math.sin(2 * x + pi / 3)
+for x in reals:
+    check(near(f2(x + pi), f2(x)), "Ex2 periode pi")
+    check(near(f2(2 * pi / 3 - x), f2(x)), "Ex2 axe x = pi/3")
+    check(near(f2(-pi / 3 - x), f2(x)), "Ex2 axe x = -pi/6")
+    check(near(numder(f2, x), d2(x), 1e-6), "Ex2 f'")
+check(near(f2(0), 2) and near(f2(pi / 3), -1) and near(f2(5 * pi / 6), 3) and near(f2(pi), 2), "Ex2 valeurs du tableau")
+check(abs(d2(pi / 3)) < 1e-12 and abs(d2(5 * pi / 6)) < 1e-12, "Ex2 f' nul en pi/3 et 5pi/6")
+check(near(math.cos(2 * pi / 3), -0.5), "Ex2 cos(2pi/3) = -1/2")
+check(abs(f2(pi / 6)) < 1e-12 and abs(f2(pi / 2)) < 1e-12, "Ex2 zeros pi/6 et pi/2")
+for k in range(-5, 6):
+    check(abs(f2(pi / 6 + k * pi)) < 1e-9 and abs(f2(-pi / 2 + k * pi)) < 1e-9, "Ex2 familles de zeros")
+fine = [pi * j / 720 for j in range(0, 721)]
+for x in fine:
+    if min(abs(x - pi / 3), abs(x - 5 * pi / 6)) > 1e-9:
+        check((d2(x) > 0) == (pi / 3 < x < 5 * pi / 6), "Ex2 signe de f'")
+    if min(abs(x - pi / 6), abs(x - pi / 2)) > 1e-9:
+        check((f2(x) < 0) == (pi / 6 < x < pi / 2), "Ex2 signe de f")
+zeros = [x for x in fine if abs(f2(x)) < 1e-9]
+check(len(zeros) == 2, "Ex2 deux zeros dans [0, pi]")
 
+# ---------- Ex3 : periods ; g(x) = 3 sin 2x
+for x in reals:
+    check(near(math.sin(3 * (x + 2 * pi / 3)), math.sin(3 * x)), "Ex3 periode f1")
+    check(near(math.cos(-2 * (x + pi) + pi / 3), math.cos(-2 * x + pi / 3)), "Ex3 periode f2")
+    check(near(math.cos(pi * (x + 4) / 2), math.cos(pi * x / 2)), "Ex3 periode f3")
+    g = lambda t: 3 * math.sin(2 * t)
+    check(near(g(-x), -g(x)) and near(g(x + pi), g(x)), "Ex3 g impaire, periode pi")
+    check(near(numder(g, x), 6 * math.cos(2 * x), 1e-6), "Ex3 g'")
+check(abs(3 * math.sin(0)) < 1e-15 and near(3 * math.sin(pi / 2), 3) and abs(3 * math.sin(pi)) < 1e-12, "Ex3 valeurs")
+check(near(2 * pi / abs(-2), pi) and near(2 * pi / (pi / 2), 4), "Ex3 periodes")
+for x in fine[:361]:
+    if abs(x - pi / 4) > 1e-9 and x <= pi / 2 + 1e-12:
+        check((6 * math.cos(2 * x) > 0) == (x < pi / 4), "Ex3 signe de g'")
+
+# ---------- Ex4 : f(x) = sin^2 x + cos x
+f4 = lambda x: math.sin(x) ** 2 + math.cos(x)
+d4 = lambda x: math.sin(x) * (2 * math.cos(x) - 1)
+for x in reals:
+    check(near(f4(-x), f4(x)) and near(f4(x + 2 * pi), f4(x)), "Ex4 paire, 2pi-periodique")
+    check(near(numder(f4, x), d4(x), 1e-6), "Ex4 f'")
+    check(near(f4(x) - 1, math.cos(x) * (1 - math.cos(x))), "Ex4 f - 1")
+    check(near(2 * math.sin(x) * math.cos(x) - math.sin(x), d4(x)), "Ex4 forme factorisee")
+check(near(f4(0), 1) and near(f4(pi / 3), 1.25) and near(f4(pi), -1) and near(f4(pi / 2), 1), "Ex4 valeurs")
+check(F(3, 4) + F(1, 2) == F(5, 4), "Ex4 f(pi/3) = 5/4 exact")
+for x in fine:
+    if 1e-9 < x < pi - 1e-9 and abs(x - pi / 3) > 1e-9:
+        check((d4(x) > 0) == (x < pi / 3), "Ex4 signe de f'")
+    if x > 1e-9 and abs(x - pi / 2) > 1e-9:
+        check((f4(x) - 1 > 0) == (x < pi / 2), "Ex4 signe de f - 1")
+check(abs(d4(0)) < 1e-15 and near(d4(pi / 2), -1), "Ex4 f'(0) = 0, f'(pi/2) = -1")
+for h in (1e-4, -1e-4):
+    check(abs((f4(h) - 1) / h) < 1e-3 and near((f4(pi / 2 + h) - 1) / h, -1, 1e-3), "Ex4 limites numeriques")
+# number of solutions of f(x) = m in [0, pi]
+xs = [pi * j / 20000 for j in range(20001)]
+vals = [f4(x) for x in xs]
+def nsol(m):
+    n = sum(1 for v in vals if abs(v - m) < 1e-12)
+    n += sum(1 for i in range(len(vals) - 1) if (vals[i] - m) * (vals[i + 1] - m) < 0)
+    return n
+for m, want in [(-2, 0), (-1, 1), (-0.5, 1), (0.99, 1), (1, 2), (1.1, 2), (1.24, 2), (1.3, 0)]:
+    check(nsol(m) == want, f"Ex4 nombre de solutions pour m = {m}")
+check(near(max(vals), 1.25, 1e-6), "Ex4 maximum 5/4")
+
+# Ex4 Q6 : g(x) = (f(x) - 1)/sin x on ]0, pi[
+for x in fine:
+    if 1e-6 < x < pi - 1e-6:
+        g6 = (f4(x) - 1) / math.sin(x)
+        check(near(g6, math.cos(x) * math.sin(x) / (1 + math.cos(x)), 1e-7), "Ex4 g = cos x sin x/(1 + cos x)")
+        check(near(math.sin(x) / (1 + math.cos(x)), (1 - math.cos(x)) / math.sin(x), 1e-7), "Ex4 sin/(1+cos) = (1-cos)/sin")
+check(abs((f4(1e-7) - 1) / math.sin(1e-7)) < 1e-6, "Ex4 lim g en 0+ = 0")
+check((f4(pi - 1e-6) - 1) / math.sin(pi - 1e-6) < -1e5, "Ex4 lim g en pi- = -inf")
 print(f"all {ok} checks passed")

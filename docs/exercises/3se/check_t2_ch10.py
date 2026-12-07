@@ -113,4 +113,51 @@ check(proba(w5, lambda g: wins(g) >= 1) == F(98, 125) == 1 - F(27, 125), "au moi
 check(proba(w5, lambda g: wins(g) == 1) == F(54, 125) == 3 * F(2, 5) * F(3, 5) ** 2, "exactement un gain : 54/125")
 check(F(2, 5) * F(3, 5) ** 2 == F(18, 125), "une branche : 18/125")
 
+
+# ================= Exercice 3 : 9 bonbons =================
+from math import perm
+box = ["M"] * 4 + ["C"] * 3 + ["O"] * 2
+sim = list(combinations(range(9), 3))
+col = lambda w: [box[i] for i in w]
+check(len(sim) == 84 == comb(9, 3), "84 tirages simultanes")
+check(proba(sim, lambda w: len(set(col(w))) == 1) == F(5, 84), "p(A) = 5/84")
+check(proba(sim, lambda w: len(set(col(w))) == 3) == F(2, 7) == F(24, 84), "p(B) = 2/7")
+check(proba(sim, lambda w: "M" in col(w)) == F(37, 42) == 1 - F(comb(5, 3), 84), "p(C) = 37/42")
+check(proba(sim, lambda w: col(w).count("M") == 2) == F(5, 14) == F(30, 84), "p(D) = 5/14")
+suc = list(permutations(range(9), 3))
+check(len(suc) == 504 == perm(9, 3), "504 tirages sans remise")
+check(proba(suc, lambda w: col(w) == ["M", "C", "C"]) == F(1, 21) == F(24, 504), "p(E) = 1/21")
+check(proba(suc, lambda w: col(w).count("M") == 2) == F(5, 14) == F(180, 504), "p(F) = 5/14 = p(D)")
+check(proba(suc, lambda w: col(w)[2] == "O") == F(2, 9) == F(112, 504), "p(G) = 2/9")
+check(proba(suc, lambda w: col(w)[0] == "O") == F(2, 9), "premier a l'orange : 2/9")
+rem = list(product(range(9), repeat=3))
+check(len(rem) == 729, "729 tirages avec remise")
+check(proba(rem, lambda w: col(w) == ["M"] * 3) == F(64, 729), "p(H) = 64/729")
+check(proba(rem, lambda w: "O" in col(w)) == F(386, 729) == 1 - F(343, 729), "p(I) = 386/729")
+
+# ================= Exercice 4 =================
+balls = [("R", 1), ("R", 1), ("R", 2), ("B", 1), ("B", 2), ("B", 2), ("B", 2)]
+d2 = list(combinations(range(7), 2))
+same_c = lambda w: balls[w[0]][0] == balls[w[1]][0]
+same_n = lambda w: balls[w[0]][1] == balls[w[1]][1]
+check(len(d2) == 21, "21 tirages")
+check(proba(d2, same_c) == F(3, 7) and proba(d2, same_n) == F(3, 7), "p(A) = p(B) = 3/7")
+check(proba(d2, lambda w: same_c(w) and same_n(w)) == F(4, 21), "p(A inter B) = 4/21")
+check(proba(d2, lambda w: same_c(w) or same_n(w)) == F(2, 3), "p(A union B) = 2/3")
+s3 = lambda w: balls[w[0]][1] + balls[w[1]][1] == 3
+check(all(s3(w) == (not same_n(w)) for w in d2), "C = contraire de B")
+check(proba(d2, s3) == F(4, 7) == F(12, 21), "p(C) = 4/7")
+check(proba(d2, lambda w: sum(balls[i][0] == "B" for i in w) <= 1) == F(5, 7), "p(D) = 5/7")
+def pn_brute(n):
+    urn = ["R"] * 3 + ["B"] * n
+    sp = list(combinations(range(n + 3), 2))
+    return proba(sp, lambda w: urn[w[0]] == urn[w[1]])
+pn = lambda n: F(n * n - n + 6, (n + 2) * (n + 3))
+for n in range(1, 30):
+    check(pn_brute(n) == pn(n), f"formule p_n (n={n})")
+    check((pn(n) == F(1, 2)) == (n in (1, 6)), f"p_n = 1/2 ssi n = 1 ou 6 (n={n})")
+    check((pn(n) >= F(1, 2)) == (n == 1 or n >= 6), f"p_n >= 1/2 ssi n = 1 ou n >= 6 (n={n})")
+    check(n * n - 7 * n + 6 == (n - 1) * (n - 6), "n^2 - 7n + 6 = (n-1)(n-6)")
+check(pn(4) == F(3, 7) == F(18, 42), "p_4 = 3/7")
+
 print(f"all {ok} checks passed")

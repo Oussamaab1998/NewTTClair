@@ -136,4 +136,28 @@ check(CG == (F(1, 3), F(-5, 6)) and CK == (F(2, 5), -1) and det(CG, CK) == 0, "d
 check(F(1, 3) * (-1) == F(-1, 3) and F(2, 5) * F(-5, 6) == F(-1, 3), "det(CG, CK) = -1/3 + 1/3")
 check(vec(c["B"], c["L"]) == (1, -1) and vec(c["B"], c["C"]) == (-1, 1), "BL = -BC")
 
+# ---------- Ex3 (A5) : base, G1 = bary{(A,1),(B,3)}, G = bary{(A,1),(B,3),(C,2)}
+for _ in range(300):
+    A, B, C = rpt(), rpt(), rpt()
+    if det(vec(A, B), vec(A, C)) == 0:
+        continue
+    O = mid(A, B)
+    G1 = pt(A, mul(F(3, 4), vec(A, B)))
+    check(comb(G1, [(A, 1), (B, 3)]) == Z, "1 G1 = bary{(A,1),(B,3)}, AG1 = 3/4 AB")
+    G = pt(G1, mul(F(1, 3), vec(G1, C)))
+    check(comb(G, [(A, 1), (B, 3), (C, 2)]) == Z, "2 G = bary{(A,1),(B,3),(C,2)} via (G1,4),(C,2)")
+    check(comb(G, [(G1, 4), (C, 2)]) == Z, "2a associativity")
+    check(G != O and det(vec(A, B), vec(A, G)) != 0, "4b G not on (AB), G != O")
+    for _ in range(5):
+        M = rpt()
+        w = comb(M, [(A, 1), (B, 3), (C, 2)])
+        check(w == mul(6, vec(M, G)), "3 reduction")
+        check((n2(w) == 144) == (n2(vec(M, G)) == 4), "4a E1 circle centre G radius 2")
+        check((n2(w) == 9 * n2(add(vec(M, A), vec(M, B)))) == (n2(vec(M, G)) == n2(vec(M, O))), "4b E2 mediatrice of [GO]")
+    # points that are really on the sets
+    P = pt(G, (F(6, 5), F(8, 5)))
+    check(n2(comb(P, [(A, 1), (B, 3), (C, 2)])) == 144, "4a a point of E1")
+    K = mid(G, O)
+    check(n2(comb(K, [(A, 1), (B, 3), (C, 2)])) == 9 * n2(add(vec(K, A), vec(K, B))), "4b midpoint of [GO] in E2")
+
 print(f"all {ok} checks passed")

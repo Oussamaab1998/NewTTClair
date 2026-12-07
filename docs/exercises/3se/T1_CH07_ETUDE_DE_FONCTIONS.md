@@ -1,6 +1,9 @@
 # 3ème Sc. exp. — Tome 1, Chapitre 7 : Exemples d'étude de fonctions
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé ; c'est l'exercice de l'app `3s-se-etude-fonctions-ex1`) ; exercice 2 = hard (gardé : fonction racine avec demi-tangentes verticales et asymptotes obliques) ; exercice 3 = devoir (nouveau : fonction polynôme de degré 3, centre de symétrie, f(|x|)) ; exercice 4 = basic (nouveau : QCM et fonction homographique).
+- Chapitres (slots) : 3ème Maths et Sc. exp. `etude-de-fonctions` (exercices 1 à 4). Partagés : exercices 3 et 4 en Sc. techniques `etude-de-fonctions` et en Sc. de l'informatique `etude-fonctions-polynomes` (sans la question 6 de l'exercice 3) ; exercices 1 et 4 en Sc. de l'informatique `etude-fonctions-rationnelles`.
+- Sources suivies : `docs/content/sources/3s-se.md` et `3s-m.md`, chapitre etu (rationnelle avec a, b, c, asymptote, centre ; fonction cubique avec tangente en I et f(|x|) ; fonction racine) ; `3s-st.md` EF (QCM inflexion et axe) ; `3s-si.md` EP et ER (cubique, homographique).
 - Programme 2006, p. 17-18 : étude et représentation graphique de fonctions polynômes (degrés 1, 2, 3, bicarrées) et des fonctions du type x ↦ (ax + b)/(cx + d), x ↦ (ax² + bx + c)/(dx + e), x ↦ (ax² + bx + c)/(dx² + ex + f), x ↦ √(ax + b) et x ↦ √(ax² + bx + c) ; centre et axe de symétrie d'une courbe ; asymptotes (pour une asymptote oblique y = ax + b, on montre que f(x) − (ax + b) tend vers 0).
 - Manuel CNP : la droite x = a est un axe de symétrie de 𝒞 ⟺ pour tout x de D, 2a − x ∈ D et f(2a − x) = f(x) ; le point (a, b) est un centre de symétrie de 𝒞 ⟺ pour tout x de D, 2a − x ∈ D et f(2a − x) = 2b − f(x) ; plan d'étude (ensemble de définition, continuité et dérivabilité, dérivée et son signe, tableau de variation avec les limites, asymptotes, courbe) ; demi-tangentes verticales ; forme canonique du trinôme pour les asymptotes obliques de x ↦ √(ax² + bx + c).
 - Sens de variation (chapitre 6, manuel p. 106) : on utilise la conséquence du théorème admis : si f' ≥ 0 sur I et ne s'annule qu'en des points isolés, f est strictement croissante sur I (sinon f serait constante sur un intervalle [x₁, x₂] avec x₁ < x₂, et f' y serait nulle) ; de même pour f' ≤ 0 et « strictement décroissante ».
@@ -206,3 +209,139 @@ D et D' passent par Ω(−1, 0). Comme ΩM = |x + 1|, on a montré que MT − Ω
 **7.** MT = 4 ⟺ x ∈ D_f et x² + 2x − 8 = 16 ⟺ x² + 2x − 24 = 0 ⟺ (x − 4)(x + 6) = 0 ⟺ x = 4 ou x = −6.
 Ces deux réels sont dans D_f (4 ≥ 2 et −6 ≤ −4). Les points cherchés sont M₁(4, 0) et M₂(−6, 0), symétriques par rapport à Δ.
 ΩM₁ = |4 + 1| = 5 et ΩM₂ = |−6 + 1| = 5 : le triangle ΩTM a pour côtés 3, 4 et 5 (et 3² + 4² = 5²).
+
+---
+
+## Exercice 3 — Étude d'une fonction polynôme de degré 3, centre de symétrie, courbe de f(|x|)
+
+Soit f la fonction définie sur ℝ par
+
+    f(x) = x³ + 3x² − 1
+
+On note 𝒞 sa courbe représentative dans un repère orthonormé (O, i, j).
+
+1. Calculer les limites de f en −∞ et en +∞.
+2. a) Calculer f'(x) et étudier son signe.
+   b) Dresser le tableau de variation de f et préciser ses extrema locaux.
+3. a) Montrer que le point I(−1, 1) est un centre de symétrie de 𝒞.
+   b) Donner une équation de la tangente T à 𝒞 au point I.
+   c) Vérifier que pour tout réel x : f(x) − (−3x − 2) = (x + 1)³. En déduire la position de 𝒞 par rapport à T. Que remarque-t-on au point I ?
+4. a) Vérifier que pour tout réel x : f(x) + 1 = x²(x + 3) et f(x) − 3 = (x − 1)(x + 2)².
+   b) Discuter graphiquement, suivant les valeurs du réel m, le nombre de solutions de l'équation f(x) = m. Utiliser le a) pour les cas m = −1 et m = 3.
+5. Tracer T et 𝒞.
+6. (Pas pour Sc. de l'informatique : les courbes de f(|x|) et |f| ne sont pas à son programme.) Soit g la fonction définie sur ℝ par g(x) = f(|x|), et 𝒞' sa courbe représentative.
+   a) Montrer que g est paire et que g(x) = f(x) pour tout x ≥ 0.
+   b) Expliquer comment construire 𝒞' à partir de 𝒞, puis tracer 𝒞' dans un autre repère.
+   c) Combien de solutions l'équation g(x) = 0 admet-elle ?
+
+### Corrigé
+
+**1.** La limite d'une fonction polynôme en −∞ ou en +∞ est celle de son terme de plus haut degré, ici x³ : la limite de f en −∞ est −∞ et la limite de f en +∞ est +∞.
+
+**2. a)** f est une fonction polynôme, donc dérivable sur ℝ, et f'(x) = 3x² + 6x = 3x(x + 2).
+C'est un trinôme de racines −2 et 0, de coefficient dominant 3 > 0 : f'(x) > 0 sur ]−∞, −2[ et sur ]0, +∞[, f'(x) < 0 sur ]−2, 0[, et f'(−2) = f'(0) = 0.
+
+**b)** f(−2) = −8 + 12 − 1 = 3 et f(0) = −1.
+
+    x      | −∞          −2           0          +∞
+    f'(x)  |       +      0     −     0     +
+    f(x)   | −∞    ↗      3     ↘    −1     ↗    +∞
+
+f admet en −2 un maximum local égal à 3 et en 0 un minimum local égal à −1.
+
+**3. a)** Pour tout réel x, 2 × (−1) − x = −2 − x appartient à ℝ, et
+
+    f(−2 − x) = (−2 − x)³ + 3(−2 − x)² − 1 = −(x + 2)³ + 3(x + 2)² − 1
+              = −(x³ + 6x² + 12x + 8) + 3(x² + 4x + 4) − 1 = −x³ − 3x² + 3
+
+Donc f(−2 − x) + f(x) = −x³ − 3x² + 3 + x³ + 3x² − 1 = 2 = 2 × 1. Le point I(−1, 1) est un centre de symétrie de 𝒞.
+
+**b)** f(−1) = −1 + 3 − 1 = 1 et f'(−1) = 3 × (−1) × 1 = −3. Donc T : y = −3(x + 1) + 1, soit y = −3x − 2.
+
+**c)** f(x) − (−3x − 2) = x³ + 3x² + 3x + 1 = (x + 1)³.
+Ce nombre est négatif pour x < −1 et positif pour x > −1 : 𝒞 est au-dessous de T sur ]−∞, −1[ et au-dessus de T sur ]−1, +∞[.
+Au point I, la courbe traverse sa tangente (on dit que I est un point d'inflexion de 𝒞).
+
+**4. a)** x²(x + 3) = x³ + 3x² = f(x) + 1.
+(x − 1)(x + 2)² = (x − 1)(x² + 4x + 4) = x³ + 4x² + 4x − x² − 4x − 4 = x³ + 3x² − 4 = f(x) − 3.
+
+**b)** Les solutions de f(x) = m sont les abscisses des points communs à 𝒞 et à la droite d'équation y = m. D'après le tableau de variation (f continue et strictement monotone sur ]−∞, −2], [−2, 0] et [0, +∞[) :
+
+- m < −1 : une seule solution (dans ]−∞, −2[) ;
+- m = −1 : f(x) = −1 ⟺ x²(x + 3) = 0 ⟺ x = 0 ou x = −3 : deux solutions ;
+- −1 < m < 3 : trois solutions, une dans chacun des intervalles ]−∞, −2[, ]−2, 0[ et ]0, +∞[ ;
+- m = 3 : f(x) = 3 ⟺ (x − 1)(x + 2)² = 0 ⟺ x = 1 ou x = −2 : deux solutions ;
+- m > 3 : une seule solution (dans ]0, +∞[).
+
+**5.** On place I(−1, 1), les points (−2, 3) et (0, −1) à tangente horizontale, les points (−3, −1) et (1, 3), la tangente T, puis 𝒞, symétrique par rapport à I.
+
+**6. a)** Pour tout réel x, −x ∈ ℝ et g(−x) = f(|−x|) = f(|x|) = g(x) : g est paire. Pour x ≥ 0, |x| = x donc g(x) = f(x).
+
+**b)** Sur [0, +∞[, 𝒞' coïncide avec 𝒞. Comme g est paire, 𝒞' est symétrique par rapport à l'axe des ordonnées : on garde la partie de 𝒞 d'abscisses positives et on la complète par sa symétrique par rapport à (O, j).
+
+**c)** Sur [0, +∞[, f est continue et strictement croissante, avec f(0) = −1 < 0 et une limite +∞ en +∞ : l'équation f(x) = 0 a une seule solution γ dans ]0, +∞[ (d'après le 4. b), avec m = 0). Comme g est paire, g(x) = 0 a exactement deux solutions : γ et −γ.
+
+---
+
+## Exercice 4 — Questions à choix multiples et étude d'une fonction homographique
+
+### Partie A
+
+Pour chaque question, une seule réponse est exacte. Indiquer laquelle, avec justification.
+
+1. La courbe de la fonction x ↦ x² − 4x + 1 admet pour axe de symétrie la droite d'équation :
+   a) x = −2      b) x = 2      c) y = 2
+2. La courbe de la fonction h : x ↦ x³ − 3x² + 2 admet pour centre de symétrie le point :
+   a) (0, 2)      b) (1, 0)      c) (2, −2)
+3. La fonction k : x ↦ −(x − 1)³ est :
+   a) strictement croissante sur ℝ      b) strictement décroissante sur ℝ      c) ni croissante ni décroissante sur ℝ
+
+### Partie B
+
+Soit f la fonction définie par f(x) = (2x + 3) / (x + 1), et 𝒞 sa courbe représentative dans un repère orthonormé.
+
+1. a) Déterminer l'ensemble de définition D_f de f.
+   b) Vérifier que pour tout x de D_f : f(x) = 2 + 1 / (x + 1).
+2. a) Calculer les limites de f en −∞, en +∞, à gauche en −1 et à droite en −1.
+   b) En déduire que 𝒞 admet deux asymptotes, dont on donnera des équations.
+3. a) Calculer f'(x) et dresser le tableau de variation de f.
+   b) Montrer que le point I(−1, 2) est un centre de symétrie de 𝒞.
+4. a) Déterminer les points d'intersection de 𝒞 avec les axes du repère.
+   b) Tracer les asymptotes et 𝒞.
+
+### Corrigé — Partie A
+
+**1. Réponse b).** x² − 4x + 1 = (x − 2)² − 3. Pour tout réel x, 4 − x ∈ ℝ et (4 − x − 2)² − 3 = (2 − x)² − 3 = (x − 2)² − 3 : la droite x = 2 est un axe de symétrie (c'est l'axe de la parabole, de sommet (2, −3)).
+
+**2. Réponse b).** h(1) = 1 − 3 + 2 = 0. Pour tout réel x, 2 − x ∈ ℝ et
+h(2 − x) = (2 − x)³ − 3(2 − x)² + 2 = (8 − 12x + 6x² − x³) − 3(4 − 4x + x²) + 2 = −x³ + 3x² − 2 = −h(x).
+Donc h(2 − x) + h(x) = 0 = 2 × 0 : le point (1, 0) est un centre de symétrie.
+Les deux autres réponses sont fausses : pour a), il faudrait h(−x) + h(x) = 4 pour tout x, or pour x = 1 on trouve h(−1) + h(1) = −2 + 0 = −2 ; pour c), il faudrait h(4 − x) + h(x) = −4 pour tout x, or pour x = 0 on trouve h(4) + h(0) = 18 + 2 = 20.
+
+**3. Réponse b).** k est dérivable et k'(x) = −3(x − 1)² ≤ 0, avec k'(x) = 0 seulement pour x = 1 (un point isolé) : k est strictement décroissante sur ℝ.
+
+### Corrigé — Partie B
+
+**1. a)** D_f = ℝ ∖ {−1}.
+
+**b)** 2 + 1/(x + 1) = (2(x + 1) + 1)/(x + 1) = (2x + 3)/(x + 1) = f(x).
+
+**2. a)** En −∞ et en +∞, 1/(x + 1) tend vers 0, donc f(x) tend vers 2.
+À gauche en −1, x + 1 tend vers 0 en restant négatif : 1/(x + 1) tend vers −∞, donc f(x) tend vers −∞. À droite en −1, f(x) tend vers +∞.
+
+**b)** La droite d'équation y = 2 est asymptote à 𝒞 en −∞ et en +∞ ; la droite d'équation x = −1 est asymptote à 𝒞.
+
+**3. a)** f est dérivable sur D_f et f'(x) = −1/(x + 1)² < 0.
+
+    x      | −∞               −1               +∞
+    f'(x)  |         −         ||        −
+    f(x)   | 2       ↘      −∞ || +∞     ↘      2
+
+f est strictement décroissante sur ]−∞, −1[ et sur ]−1, +∞[ (mais pas sur D_f : f(−2) = 1 < f(0) = 3).
+
+**b)** Pour x ≠ −1, −2 − x ≠ −1, et f(−2 − x) = 2 + 1/(−2 − x + 1) = 2 − 1/(x + 1). Donc f(−2 − x) + f(x) = 4 = 2 × 2 : I(−1, 2) est un centre de symétrie de 𝒞.
+
+**4. a)** f(0) = 3 : 𝒞 coupe l'axe des ordonnées au point (0, 3).
+f(x) = 0 ⟺ 2x + 3 = 0 et x ≠ −1 ⟺ x = −3/2 : 𝒞 coupe l'axe des abscisses au point (−3/2, 0).
+
+**b)** On trace les asymptotes x = −1 et y = 2, on place (0, 3), (−3/2, 0), (1, 5/2), (−2, 1), (−3, 3/2), puis les deux branches de l'hyperbole, symétriques par rapport à I.

@@ -103,61 +103,37 @@ squares = {a * a for a in range(0, 273)}
 check(272 ** 2 < 74251 < 273 ** 2, "a <= 272")
 check(not any(74251 - s in squares for s in squares), "74251 is not a sum of two squares (brute force)")
 
-# ---------- Ex2 : codes = 3 distinct digits among 1..5
-E = [100 * x + 10 * y + z for x, y, z in permutations(range(1, 6), 3)]
-check(len(E) == 60 == 5 * 4 * 3 and len(set(E)) == 60, "card E = 60")
-check(len([n for n in E if n > 400]) == 24 == 2 * 4 * 3, "24 codes > 400")
-check(min(n for n in E if n // 100 == 4) == 412, "smallest code starting with 4")
-check(all(n < 400 for n in E if n // 100 <= 3) and all(n > 400 for n in E if n // 100 >= 4), "> 400 <=> first digit 4 or 5")
-check(len([n for n in E if n // 100 == 4]) == 12 == len([n for n in E if n // 100 == 5]), "12 + 12")
-A2 = {n for n in E if n % 2 == 0}
-A5 = {n for n in E if n % 5 == 0}
-check(len(A2) == 24 == 2 * 4 * 3 and len(A5) == 12 == 1 * 4 * 3, "card A2 = 24, card A5 = 12")
-check(A2 & A5 == set() and len(A2 | A5) == 36, "disjoint, union 36")
-neither = [n for n in E if n % 2 and n % 5]
-check(len(neither) == 24 == 60 - 36 and all(n % 10 in (1, 3) for n in neither), "24 codes divisible by neither")
-parts = {frozenset(c): sum(c) for c in combinations(range(1, 6), 3)}
-check(len(parts) == 10, "10 parts")
-check(sorted((tuple(sorted(p)), s) for p, s in parts.items()) ==
-      [((1, 2, 3), 6), ((1, 2, 4), 7), ((1, 2, 5), 8), ((1, 3, 4), 8), ((1, 3, 5), 9),
-       ((1, 4, 5), 10), ((2, 3, 4), 9), ((2, 3, 5), 10), ((2, 4, 5), 11), ((3, 4, 5), 12)], "list of sums")
-three = sorted(tuple(sorted(p)) for p, s in parts.items() if s % 3 == 0)
-check(three == [(1, 2, 3), (1, 3, 5), (2, 3, 4), (3, 4, 5)], "4 parts with sum divisible by 3")
-A3 = {n for n in E if n % 3 == 0}
-check(len(A3) == 24 == 4 * 3 * 2 * 1, "24 codes divisible by 3")
-check(all(len([n for n in E if set(digits(n)) == set(p)]) == 6 for p in three), "6 codes per part")
-A9 = {n for n in E if n % 9 == 0}
-check(len(A9) == 12 and {frozenset(digits(n)) for n in A9} == {frozenset({1, 3, 5}), frozenset({2, 3, 4})}, "12 codes divisible by 9")
-ends4 = [10 * a + b for a, b in permutations(range(1, 6), 2) if (10 * a + b) % 4 == 0]
-check(sorted(ends4) == [12, 24, 32, 52], "endings 12, 24, 32, 52")
-check([m for m in range(12, 55, 4)] == [12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52], "multiples of 4 from 12 to 52")
-removed = [m for m in range(12, 55, 4) if m not in ends4]
-check(removed == [16, 20, 28, 36, 40, 44, 48], "eliminated multiples of 4")
-check([m for m in removed if not set(str(m)) <= set("12345")] == [16, 20, 28, 36, 40, 48], "eliminated for a digit outside 1..5")
-A4 = {n for n in E if n % 4 == 0}
-check(len(A4) == 12 == 4 * 3, "12 codes divisible by 4")
-check(sorted(n for n in E if n % 25 == 0) == [125, 325, 425], "codes divisible by 25")
-check(sorted(A3 & A4) == [132, 312, 324, 432], "codes divisible by 3 and 4")
-by_end = {e: [x for x in range(1, 6) if x not in digits(e) and (x + sum(digits(e))) % 3 == 0] for e in ends4}
-check(by_end == {12: [3], 24: [3], 32: [1, 4], 52: []}, "hundreds digit per ending")
-check({e: [x for x in range(1, 6) if x not in digits(e)] for e in ends4} ==
-      {12: [3, 4, 5], 24: [1, 3, 5], 32: [1, 4, 5], 52: [1, 3, 4]}, "available hundreds digits")
-check([7 + x for x in (1, 3, 4)] == [8, 10, 11], "ending 52: sums 8, 10, 11")
-check(len(A3 | A4) == 32 == 24 + (12 - 4) and len(A4 - A3) == 8, "32 codes divisible by 3 or 4")
-check(all(n % 12 == 0 for n in A3 & A4), "they are multiples of 12")
-for n in E:
-    x, y, z = digits(n)
-    d = (x + z) - y
-    check(-2 <= d <= 8, "d in [-2, 8]")
-    check(s1_s2(n) == (x + z, y), "S1 = x+z, S2 = y")
-    check((n % 11 == 0) == (y == x + z), "11 | n <=> y = x + z")
-check(min((x + z) - y for x, y, z in permutations(range(1, 6), 3)) == -2 and
-      max((x + z) - y for x, y, z in permutations(range(1, 6), 3)) == 8, "d range attained")
-A11 = sorted(n for n in E if n % 11 == 0)
-check(A11 == sorted([132, 231, 143, 341, 154, 451, 253, 352]) and len(A11) == 8, "8 codes divisible by 11")
-check([n // 11 for n in [132, 231, 143, 341, 154, 451, 253, 352]] == [12, 21, 13, 31, 14, 41, 23, 32], "quotients by 11")
-pairs = sorted(tuple(sorted(p)) for p in combinations(range(1, 6), 2) if sum(p) <= 5)
-check(pairs == [(1, 2), (1, 3), (1, 4), (2, 3)], "pairs {x,z} with x+z <= 5")
-check(all(x + z not in (x, z) and 1 <= x + z <= 5 for x, z in pairs), "y = x + z differs from x and z")
+# ---------- Ex2 (A5) : base
+sol = [(a, b) for a in range(10) for b in range(10) if (5000 + 100 * a + 60 + b) % 5 == 0 and (5000 + 100 * a + 60 + b) % 9 == 0]
+check(sol == [(2, 5), (7, 0)], "1 (a, b) = (7, 0), (2, 5)")
+check(5760 % 45 == 0 and 5265 % 45 == 0 and 5 + 7 + 6 == 18 and 5 + 2 + 6 + 5 == 18, "1 5760 and 5265")
+check(2347 % 9 == 7 and 2 + 3 + 4 + 7 == 16 and 2347 % 4 == 3 and 47 % 4 == 3, "2 remainders 7 and 3")
+check(all(n * n + 5 * n + 9 == (n + 2) * (n + 3) + 3 for n in range(500)), "3a identity")
+check([n for n in range(2000) if (n * n + 5 * n + 9) % (n + 2) == 0] == [1], "3b only n = 1")
+check(all(n * (n + 1) % 2 == 0 for n in range(2000)), "4 n(n + 1) even")
+
+# ---------- Ex3 (A5) : difficile
+for n in range(3000):
+    a, b = 3 * n + 5, 5 * n + 14
+    check(5 * a - 3 * b == -17, "1a 5a - 3b = -17")
+    g = gcd(a, b)
+    check(g in (1, 17), "1a gcd in {1, 17}")
+    check((g == 17) == (n % 17 == 4), "1b gcd = 17 <=> n = 17k + 4")
+check(gcd(17, 34) == 17 and gcd(20, 39) == 1, "1c n = 4 and n = 5")
+for n in range(3000):
+    check(n ** 5 - n == (n - 1) * n * (n + 1) * (n * n + 1), "2a factorisation")
+    check((n ** 5 - n) % 10 == 0 and (n ** 5) % 10 == n % 10, "2d 10 | n^5 - n, same units digit")
+for r in range(5):
+    fac = [(r - 1) % 5, r % 5, (r + 1) % 5, (r * r + 1) % 5]
+    check(0 in fac, "2c a factor divisible by 5 for remainder %d" % r)
+check([(r, (r * r + 1) % 5) for r in (2, 3)] == [(2, 0), (3, 0)], "2c r = 2, 3 : n^2 + 1")
+sols = [n for n in range(1000) if n % 3 == 2 and n % 4 == 3 and n % 5 == 4]
+check(sols == [60 * k - 1 for k in range(1, 17)], "3b n = 60k - 1")
+check(sols[0] == 59 and 59 == 3 * 19 + 2 == 4 * 14 + 3 == 5 * 11 + 4, "3b smallest 59")
+check([n for n in sols if 100 <= n <= 300] == [119, 179, 239, 299], "3c between 100 and 300")
+
+# ---------- A6 row 14 : Ex3 Q1b, n - 4 >= -4 and no multiple of 17 in [-4, -1]
+check(all(m % 17 != 0 for m in range(-4, 0)), "A6 no multiple of 17 between -4 and -1")
+check(all((3 * n + 5) % 17 != 0 or (n - 4) % 17 == 0 and n >= 4 for n in range(3000)), "A6 17 | a => n = 17k + 4, k >= 0")
 
 print(f"all {ok} checks passed")

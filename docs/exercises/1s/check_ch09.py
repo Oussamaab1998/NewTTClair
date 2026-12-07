@@ -111,40 +111,56 @@ for n in range(2, 3000):
     check(is_square(n) == all(e % 2 == 0 for e in fac.values()), "critere carre")
     check(is_cube(n) == all(e % 3 == 0 for e in fac.values()), "critere cube")
 
-# ================= Exercice 2 =================
-R, T = 252, 180
-check(252 % 24 == 12 and 252 // 24 == 10, "252 = 24 x 10 + 12 : pas 24 bouquets")
-check(252 % 18 == 0 and 180 % 18 == 0 and 252 // 18 == 14 and 180 // 18 == 10, "18 bouquets de 14 roses et 10 tulipes")
-check(factor(R) == {2: 2, 3: 2, 7: 1} and factor(T) == {2: 2, 3: 2, 5: 1}, "252 = 2^2 3^2 7, 180 = 2^2 3^2 5")
-check(math.gcd(R, T) == 36 and R // 36 == 7 and T // 36 == 5, "36 bouquets de 7 roses et 5 tulipes")
-common = [d for d in range(1, 253) if R % d == 0 and T % d == 0]
-check(common == [1, 2, 3, 4, 6, 9, 12, 18, 36], "liste des nombres de bouquets possibles")
-check(sorted(2 ** i * 3 ** j for i, j in product(range(3), range(3))) == common, "forme 2^a 3^b, a, b dans {0,1,2}")
-check(len(common) == 3 * 3 == 9, "9 possibilites")
-check(divmod(180, 7) == (25, 5), "180 = 7 x 25 + 5 : 7 ne divise pas 180")
-for p_ in range(-30, 31):
-    for q_ in range(-30, 31):
-        check((2 * p_ + 1) * (2 * q_ + 1) == 2 * (2 * p_ * q_ + p_ + q_) + 1, "produit de deux impairs")
-# Partie B
-tickets = range(1, 501)
-check(divmod(500, 12) == (41, 8) and divmod(500, 18) == (27, 14) and divmod(500, 36) == (13, 32), "divisions euclidiennes")
-S = {n for n in tickets if n % 12 == 0}
-L = {n for n in tickets if n % 18 == 0}
-check(len(S) == 41 and len(L) == 27, "41 stylos, 27 livres")
-check(12 * 41 == 492 and 18 * 27 == 486 and 36 * 13 == 468, "derniers multiples")
-for k in range(1, 200):
-    check(((18 * k) % 12 == 0) == (k % 2 == 0), "18k multiple de 12 <=> k pair")
-check(S & L == {n for n in tickets if n % 36 == 0} and len(S & L) == 13, "les deux lots : multiples de 36, 13 tickets")
-check(math.lcm(12, 18) == 36 and factor(12) == {2: 2, 3: 1} and factor(18) == {2: 1, 3: 2}, "PPCM(12, 18) = 36")
-check(len(S - L) == 28 and len(L - S) == 14 and len(S ^ L) == 42, "exactement un lot : 28 + 14 = 42")
-check(len(S | L) == 55 == 13 + 28 + 14 and 500 - len(S | L) == 445, "au moins un lot 55, aucun 445")
-check(F(55, 500) == F(11, 100), "11 % de tickets gagnants")
-check(F(445, 500) == F(89, 100), "89 % de tickets perdants")
-# ventes
-d1 = F(2, 5) * 500
-d2 = F(3, 4) * (500 - d1)
-check(d1 == 200 and d2 == 225 and 500 - d1 - d2 == 75, "200 puis 225 vendus, 75 invendus")
-check(1 - F(2, 5) - F(3, 4) * F(3, 5) == F(3, 20) and F(9, 20) == F(3, 4) * F(3, 5), "fraction invendue 3/20")
-check(F(3, 20) * 500 == 75 and F(3, 20) == F(15, 100), "75 tickets, 15 %")
-check(F(425) * F(8, 10) == 340, "recette 425 x 0.800 = 340 dinars")
+# ================= Exercice 2 (basic) =================
+check(91 == 7 * 13 and not is_prime(91), "91 = 7 x 13 n'est pas premier")
+check(2 ** 3 * 3 * 5 == 120 == 12 * 10, "120 = 12 x 10")
+check(51 == 3 * 17 and 85 == 5 * 17 and math.gcd(51, 85) == 17 and F(51, 85) == F(3, 5), "51/85 = 3/5")
+check(F(7, 40) == F(175, 1000) and 40 * 25 == 1000, "7/40 = 0.175")
+check(factor(180) == {2: 2, 3: 2, 5: 1} and factor(84) == {2: 2, 3: 1, 7: 1}, "180 et 84 decomposes")
+check(math.gcd(180, 84) == 12 and math.lcm(180, 84) == 1260, "PGCD 12, PPCM 1260")
+check(divmod(180, 84) == (2, 12) and divmod(84, 12) == (7, 0), "Euclide 180, 84")
+check(F(84, 180) == F(7, 15) and math.gcd(7, 15) == 1, "84/180 = 7/15")
+check(1260 == 84 * 15 == 180 * 7, "1260 = 84 x 15 = 180 x 7")
+check(F(1, 84) + F(1, 180) == F(22, 1260) == F(11, 630), "1/84 + 1/180 = 11/630")
+check(factor(630) == {2: 1, 3: 2, 5: 1, 7: 1} and is_prime(11) and math.gcd(11, 630) == 1, "11/630 irreductible")
+check(F(36, 100000) * 5 * 10 ** 8 == F(18, 10) * 10 ** 5, "A = 1.8 x 10^5")
+check(F(4500) * F(1, 10 ** 7) == F(45, 10) * F(1, 10 ** 4), "B = 4.5 x 10^-4")
+r, digits = 22 % 7, []
+check(22 // 7 == 3 and r == 1, "22 = 7 x 3 + 1")
+steps = []
+for _ in range(4):
+    q, r2 = divmod(10 * r, 7)
+    steps.append((10 * r, q, r2)); digits.append(q); r = r2
+check(steps == [(10, 1, 3), (30, 4, 2), (20, 2, 6), (60, 8, 4)], "division de 22 par 7")
+check(F(31428, 10000) < F(22, 7) < F(31429, 10000), "22/7 = 3.1428...")
+check(abs(F(22, 7) - F(314, 100)) < F(5, 1000) and abs(F(22, 7) - F(3143, 1000)) < F(5, 10000), "arrondis 3.14 et 3.143")
+
+# ================= Exercice 3 (hard) =================
+sols = [(x, y) for x in range(10) for y in range(10) if (7000 + 100 * x + 20 + y) % 5 == 0 and (7000 + 100 * x + 20 + y) % 9 == 0]
+check(sorted(sols) == [(0, 0), (4, 5), (9, 0)], "couples (0,0), (4,5), (9,0)")
+Ns = [7020, 7920, 7425]
+check(sorted(7000 + 100 * x + 20 + y for x, y in sols) == sorted(Ns), "N = 7020, 7920, 7425")
+check(factor(7020) == {2: 2, 3: 3, 5: 1, 13: 1}, "7020 decompose")
+check(factor(7920) == {2: 4, 3: 2, 5: 1, 11: 1}, "7920 decompose")
+check(factor(7425) == {3: 3, 5: 2, 11: 1}, "7425 decompose")
+check([n // 45 for n in Ns] == [156, 176, 165] and all(n % 45 == 0 for n in Ns), "divisibles par 45")
+check(math.gcd(math.gcd(7020, 7920), 7425) == 45, "PGCD des trois = 45")
+for n in range(1, 500):
+    check(F(2 * n + 90, n) == 2 + F(90, n), "(2n+90)/n = 2 + 90/n")
+okn = [n for n in range(1, 1000) if (2 * n + 90) % n == 0]
+check(okn == [1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45, 90] == divisors(90), "12 diviseurs de 90")
+check(factor(90) == {2: 1, 3: 2, 5: 1} and 2 * 3 * 2 == 12, "90 = 2 x 3^2 x 5")
+okm = [n for n in range(0, 1000) if (3 * n + 20) % (n + 2) == 0]
+check(okm == [0, 5, 12], "(3n+20)/(n+2) entier : n = 0, 5, 12")
+check([(3 * n + 20) // (n + 2) for n in okm] == [10, 5, 4], "valeurs 10, 5, 4")
+for n in range(0, 40):
+    a = 7 * 2 ** (3 * n + 1) + 8 ** (n + 1)
+    check(a == 22 * 8 ** n == 2 ** (3 * n + 1) * 11, "a = 22 x 8^n = 2^(3n+1) x 11")
+    check(math.gcd(a, 1320) == (88 if n >= 1 else 22), "PGCD(a, 1320)")
+check(factor(1320) == {2: 3, 3: 1, 5: 1, 11: 1}, "1320 = 2^3 x 3 x 5 x 11")
+check(1320 == 22 * 60, "22 divise 1320")
+a1 = 7 * 2 ** 4 + 8 ** 2
+check(a1 == 176 and factor(176) == {2: 4, 11: 1}, "a = 176 pour n = 1")
+check(math.lcm(176, 1320) == 2640 and 88 * 2640 == 176 * 1320 == 232320, "PPCM 2640")
+check(F(176, 1320) == F(2, 15), "176/1320 = 2/15")
 print(f"all {ok} checks passed")

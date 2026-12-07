@@ -1,6 +1,9 @@
 # 1ère année — Chapitre 6 : Activités dans un repère
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé) ; exercice 2 = hard (gardé : carré, alignement, médiatrice, cas général) ; exercice 3 = basic (nouveau en A5 : composantes, distances, nature, quatrième sommet).
+- Sources suivies : `docs/content/sources/1s.md`, chapitre 6 ; devoirs DC3-16b, DC5-15a, DC6-13, DC6-21, DS2-16a, DS3-13, SG 394, SG 415 (identifiants de ce fichier).
+- Habitudes des devoirs : « I = A*C » signifie que I est le milieu du segment [AC] (notation des devoirs de 1ère année) ; « Justifier » demande de nommer la propriété utilisée.
 - Programme officiel (septembre 2005), 1ère année, p. 13, « Activités dans un repère » : repère cartésien d'une droite (abscisse d'un point, abscisse du milieu d'un segment, mesure algébrique, distance de deux points) ; repère cartésien d'un plan (coordonnées d'un point, coordonnées du milieu d'un segment, composantes d'un vecteur, distance de deux points dans un repère orthonormé) ; déterminer les coordonnées d'un point à partir d'une relation vectorielle ; reconnaître que deux vecteurs donnés par leurs composantes sont colinéaires. La représentation graphique des fonctions linéaires et affines figure aussi à la p. 13 ; elle n'est pas utilisée ici (chapitres 12 et 14).
 - Manuel CNP, chapitre 6 (p. 81–100) : sur une droite munie d'un repère (O, vec(OI)), l'abscisse de M est le réel x tel que vec(OM) = x vec(OI) ; vec(AB) = (x_B − x_A) vec(OI) (le réel x_B − x_A est la mesure algébrique de vec(AB)) ; le milieu de [AB] a pour abscisse (x_A + x_B)/2 ; vec(AB) = k vec(CD) ⟺ x_B − x_A = k(x_D − x_C) ; si OI = 1, AB = |x_B − x_A|. Dans le plan muni d'un repère (O, vec(OI), vec(OJ)) : vec(OM) = x vec(OI) + y vec(OJ) ; vec(AB) a pour composantes (x_B − x_A, y_B − y_A) ; deux vecteurs sont égaux si et seulement s'ils ont les mêmes composantes ; milieu ((x_A + x_B)/2, (y_A + y_B)/2) ; vec(AB) = k vec(CD) ⟺ x_B − x_A = k(x_D − x_C) et y_B − y_A = k(y_D − y_C) ; trois points A, B, C sont alignés lorsque vec(AB) = k vec(AC) ; dans un repère orthonormé, AB = √((x_B − x_A)² + (y_B − y_A)²). En situation : choisir un repère pour résoudre un problème (alignement, droite des milieux).
 - Outils autorisés : ce chapitre, les chapitres 1 à 5 (angles, Thalès, Pythagore et sa réciproque, vecteurs, translations, somme de vecteurs, vecteurs colinéaires) et les acquis du collège (parallélogramme, losange, carré, médiatrice, aire d'un triangle et d'un losange, triangle rectangle inscrit dans le cercle de diamètre son hypoténuse, calcul littéral simple, racines carrées). Pas d'équation de droite.
@@ -154,3 +157,40 @@ MB = √((4 − 1.5)² + 2²) = √10.25 = √41 / 2 ≈ 3.2 ≠ 2.5 : le point 
     AF² = (3a/4)² + a² = 9a²/16 + 16a²/16 = 25a²/16
 
 AE² + EF² = 20a²/16 + 5a²/16 = 25a²/16 = AF². D'après la réciproque du théorème de Pythagore, le triangle AEF est rectangle en E, quel que soit le côté a du carré. Le choix d'un repère a permis de démontrer la propriété pour tous les carrés à la fois.
+
+---
+
+## Exercice 3 — Composantes, distances, nature d'un triangle
+
+Le plan est muni d'un repère orthonormé (O, vec(OI), vec(OJ)). On considère les points
+
+    A(−2, 1),   B(2, 3),   C(4, −1)
+
+1. Placer les points A, B et C.
+2. Calculer les composantes des vecteurs vec(AB), vec(BC) et vec(AC).
+3. Calculer les distances AB, BC et AC.
+4. Montrer que le triangle ABC est rectangle et isocèle en B.
+5. Soit K = A*C. Calculer les coordonnées de K.
+6. a) Déterminer les coordonnées du point D tel que vec(AD) = vec(BC).
+   b) Vérifier que K = B*D. En déduire que ABCD est un carré.
+
+### Corrigé
+
+**1.** On place A(−2, 1), B(2, 3) et C(4, −1) dans le repère.
+
+**2.** vec(AB)(2 − (−2), 3 − 1) = vec(AB)(4, 2) ; vec(BC)(4 − 2, −1 − 3) = vec(BC)(2, −4) ; vec(AC)(4 − (−2), −1 − 1) = vec(AC)(6, −2).
+
+**3.** Le repère est orthonormé :
+
+    AB = √(4² + 2²) = √20 = 2√5      BC = √(2² + (−4)²) = √20 = 2√5      AC = √(6² + (−2)²) = √40 = 2√10
+
+**4.** AB = BC = 2√5 : le triangle ABC est isocèle en B.
+AB² + BC² = 20 + 20 = 40 = AC² : d'après la réciproque du théorème de Pythagore, le triangle ABC est rectangle en B.
+Le triangle ABC est rectangle et isocèle en B.
+
+**5.** K = A*C : x_K = (−2 + 4)/2 = 1 et y_K = (1 + (−1))/2 = 0. Donc K(1, 0).
+
+**6. a)** On note D(x, y). vec(AD)(x + 2, y − 1) et vec(BC)(2, −4). Deux vecteurs sont égaux s'ils ont les mêmes composantes : x + 2 = 2 et y − 1 = −4, donc x = 0 et y = −3. D(0, −3).
+
+**b)** Le milieu de [BD] a pour coordonnées ((2 + 0)/2, (3 + (−3))/2) = (1, 0) : c'est K. Donc K = B*D.
+Les diagonales [AC] et [BD] du quadrilatère ABCD ont le même milieu K : ABCD est un parallélogramme. Il a un angle droit en B (question 4) : c'est un rectangle. Il a deux côtés consécutifs égaux, AB = BC : c'est un carré.

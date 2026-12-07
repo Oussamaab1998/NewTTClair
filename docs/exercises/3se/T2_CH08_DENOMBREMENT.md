@@ -6,6 +6,9 @@
 - Notation : A(n, p) = n! / (n − p)! est le nombre d'arrangements noté Aₙᵖ dans le manuel, C(n, p) = n! / (p!(n − p)!) est le nombre de combinaisons noté Cₙᵖ.
 - Toutes les valeurs sont vérifiées par `check_t2_ch08.py` (par la formule et par énumération complète avec itertools).
 - Outils autorisés : ceux du chapitre (pas encore de probabilités).
+- Niveaux (A5, D128) : Exercice 1 « basic » (Sc. exp. seulement, exercice déjà construit dans l'application `3s-se-denombrement-ex1` ; il garde la formule du binôme, que les devoirs réels ne posent presque jamais), Exercice 2 « devoir » (application `3s-se-denombrement-ex2`), Exercice 3 « basic », Exercice 4 « hard ».
+- Chapitres (A4) : les Exercices 2, 3 et 4 servent aussi en 3ème Maths, Sc. techniques et Sc. de l'informatique (`3s-m.denombrement`, `3s-st.denombrement`, `3s-si.denombrement`) : SHARING T17, tout le contenu est commun aux quatre sections. nᵖ est utilisé sans son nom.
+- Sources suivies (`docs/content/sources/`) : 3s-m « den » (un code, des anagrammes, deux urnes ; n tirages de n parmi 2n), 3s-se « den » (urne, anagrammes, nᵖ), 3s-st DN (S06 : 2¹⁰ et 26³ ; « au moins un » par le contraire), 3s-si DN (lettres et 5-uplets ; « au moins / au plus une blanche »).
 
 ---
 
@@ -145,3 +148,119 @@ Nombre de dispositions : 5·720·24 = 86400 (c'est aussi 5!·6! : on range le «
 
 **c)** 4 choix pour la chaise 1 (un garçon), puis 3 choix pour la chaise 10 (un autre garçon), puis 8! = 40320 façons de placer les 8 autres membres sur les chaises 2 à 9.
 Nombre de dispositions : 4·3·40320 = 483840.
+
+---
+
+## Exercice 3 — Un code, des mots, une grille de réponses
+
+1. Un cadenas s'ouvre avec un code de 4 chiffres, chaque chiffre étant choisi parmi 0, 1, 2, …, 9.
+   a) Combien de codes différents peut-on former ?
+   b) Combien de codes sont formés de 4 chiffres deux à deux distincts ?
+   c) Combien de codes sont formés de 4 chiffres distincts et commencent par un chiffre pair ?
+   d) Combien de codes contiennent au moins une fois le chiffre 0 ?
+2. On appelle anagramme d'un mot tout mot (ayant un sens ou non) formé avec toutes ses lettres.
+   a) Combien d'anagrammes a le mot LIVRE ?
+   b) Combien de ces anagrammes commencent par une voyelle ?
+   c) Combien d'anagrammes a le mot ANANAS ?
+3. Un questionnaire comporte 8 questions. À chaque question, l'élève répond « Vrai » ou « Faux ». On appelle grille la liste ordonnée de ses 8 réponses.
+   a) Combien de grilles différentes y a-t-il ?
+   b) Combien de grilles contiennent exactement 3 réponses « Vrai » ?
+   c) Combien de grilles contiennent au moins une réponse « Vrai » ?
+
+### Corrigé
+
+**1. a)** Un code est une liste ordonnée de 4 chiffres, avec répétition possible : pour chacune des 4 positions il y a 10 choix.
+Nombre de codes : 10 × 10 × 10 × 10 = 10⁴ = 10000.
+
+**b)** Les 4 chiffres sont distincts et l'ordre compte : c'est un arrangement de 4 éléments parmi 10.
+A(10, 4) = 10 × 9 × 8 × 7 = 5040.
+
+**c)** Le premier chiffre est choisi parmi 0, 2, 4, 6, 8 : 5 choix. Il reste ensuite 9 chiffres pour la deuxième position, 8 pour la troisième, 7 pour la quatrième.
+Nombre de codes : 5 × 9 × 8 × 7 = 2520.
+
+**d)** On passe par le contraire : « le code ne contient aucun 0 ». Chaque chiffre est alors choisi parmi les 9 chiffres 1, …, 9 : 9⁴ = 6561 codes.
+Codes avec au moins un 0 : 10000 − 6561 = 3439.
+
+**2. a)** Les 5 lettres L, I, V, R, E sont distinctes : une anagramme est une permutation de ces 5 lettres.
+Nombre d'anagrammes : 5! = 120.
+
+**b)** La première lettre est I ou E : 2 choix ; les 4 autres lettres se rangent ensuite de 4! = 24 façons.
+Nombre d'anagrammes : 2 × 24 = 48.
+
+**c)** Le mot ANANAS a 6 lettres : trois A, deux N et un S. On choisit les 3 places des A parmi les 6 places : C(6, 3) = 20 façons ; puis les 2 places des N parmi les 3 places restantes : C(3, 2) = 3 façons ; le S prend la dernière place.
+Nombre d'anagrammes : 20 × 3 = 60.
+
+**3. a)** Pour chacune des 8 questions, 2 réponses possibles : 2⁸ = 256 grilles.
+
+**b)** Il suffit de choisir les 3 questions où l'élève répond « Vrai » parmi les 8 (les autres réponses sont « Faux ») : C(8, 3) = (8 × 7 × 6) / (3 × 2 × 1) = 56 grilles.
+
+**c)** Une seule grille ne contient aucune réponse « Vrai » (huit fois « Faux »). Grilles avec au moins une réponse « Vrai » : 256 − 1 = 255.
+
+---
+
+## Exercice 4 — Deux urnes, puis une égalité par double comptage
+
+### Partie A
+
+Une urne U₁ contient 4 boules rouges et 3 boules blanches. Une urne U₂ contient 2 boules rouges et 4 boules blanches. Les boules sont indiscernables au toucher.
+
+1. On tire simultanément 2 boules de U₁ et, en même temps, 2 boules de U₂. Un résultat est formé des 2 boules tirées de U₁ et des 2 boules tirées de U₂.
+   a) Montrer qu'il y a 315 résultats possibles.
+   b) Combien de résultats donnent 4 boules rouges ?
+   c) Combien de résultats donnent exactement 2 boules rouges ?
+   d) Combien de résultats donnent au moins une boule rouge ?
+   e) Combien de résultats donnent autant de boules rouges tirées de U₁ que de boules rouges tirées de U₂ ?
+2. On tire maintenant de U₁ seulement, successivement et sans remise, 3 boules.
+   a) Combien y a-t-il de tirages possibles ?
+   b) Combien de tirages donnent une boule rouge, puis deux boules blanches (dans cet ordre) ?
+   c) Combien de tirages donnent exactement une boule rouge ?
+
+### Partie B
+
+Soit n un entier naturel non nul. Une classe compte n filles et n garçons. On veut former un groupe de n élèves de cette classe.
+
+1. Combien de groupes de n élèves peut-on former ?
+2. Soit k un entier tel que 0 ≤ k ≤ n. Montrer que le nombre de groupes formés de k filles et de n − k garçons est égal à C(n, k)².
+3. En déduire que C(n, 0)² + C(n, 1)² + C(n, 2)² + … + C(n, n)² = C(2n, n).
+4. Vérifier cette égalité pour n = 4.
+
+### Corrigé — Partie A
+
+**1. a)** On choisit une partie à 2 éléments de U₁ (7 boules) : C(7, 2) = 21 façons ; et une partie à 2 éléments de U₂ (6 boules) : C(6, 2) = 15 façons. Ces deux choix sont indépendants (principe multiplicatif) :
+21 × 15 = 315 résultats.
+
+**b)** Deux rouges de U₁ parmi 4 et deux rouges de U₂ parmi 2 : C(4, 2) × C(2, 2) = 6 × 1 = 6 résultats.
+
+**c)** On sépare les cas selon le nombre de rouges tirées de U₁ :
+
+- 2 rouges de U₁ et 0 rouge de U₂ : C(4, 2) × C(4, 2) = 6 × 6 = 36 ;
+- 1 rouge de U₁ et 1 rouge de U₂ : (C(4, 1) × C(3, 1)) × (C(2, 1) × C(4, 1)) = 12 × 8 = 96 ;
+- 0 rouge de U₁ et 2 rouges de U₂ : C(3, 2) × C(2, 2) = 3 × 1 = 3.
+
+Ces cas sont deux à deux incompatibles : 36 + 96 + 3 = 135 résultats.
+
+**d)** Contraire : « aucune boule rouge », c'est-à-dire 2 blanches de U₁ et 2 blanches de U₂ : C(3, 2) × C(4, 2) = 3 × 6 = 18 résultats.
+Au moins une rouge : 315 − 18 = 297 résultats.
+
+**e)** Trois cas : 0 et 0 (18 résultats, question d), 1 et 1 (96 résultats, question c), 2 et 2 (6 résultats, question b).
+Total : 18 + 96 + 6 = 120 résultats.
+
+**2. a)** Un tirage est un arrangement de 3 boules parmi les 7 : A(7, 3) = 7 × 6 × 5 = 210 tirages.
+
+**b)** 4 choix pour la première boule (rouge), 3 pour la deuxième (blanche), 2 pour la troisième (blanche) : 4 × 3 × 2 = 24 tirages.
+
+**c)** La boule rouge peut être tirée en première, deuxième ou troisième position : 3 places. Pour chaque place, il y a 4 × 3 × 2 = 24 tirages (comme en b).
+Nombre de tirages : 3 × 24 = 72.
+
+### Corrigé — Partie B
+
+**1.** Un groupe est une partie à n éléments d'un ensemble de 2n élèves : il y en a C(2n, n).
+
+**2.** On choisit les k filles parmi les n filles : C(n, k) façons ; puis les n − k garçons parmi les n garçons : C(n, n − k) façons.
+Nombre de groupes : C(n, k) × C(n, n − k). Or C(n, n − k) = C(n, k), donc ce nombre est C(n, k)².
+
+**3.** Chaque groupe de n élèves contient un nombre k de filles, avec 0 ≤ k ≤ n, et un seul. On compte donc tous les groupes en ajoutant les nombres de groupes à 0, 1, …, n filles :
+C(n, 0)² + C(n, 1)² + … + C(n, n)² = C(2n, n) (d'après les questions 1 et 2).
+
+**4.** Pour n = 4 : C(4, 0), …, C(4, 4) valent 1, 4, 6, 4, 1, donc la somme vaut 1 + 16 + 36 + 16 + 1 = 70.
+Et C(8, 4) = (8 × 7 × 6 × 5) / (4 × 3 × 2 × 1) = 70. L'égalité est vérifiée.

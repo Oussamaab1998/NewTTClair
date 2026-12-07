@@ -1,11 +1,13 @@
 # 1ère année — Chapitre 5 : Somme de deux vecteurs - Vecteurs colinéaires
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé) ; exercice 2 = basic (nouveau en A5, remplace la traversée en barque, une histoire absente des devoirs) ; exercice 3 = hard (nouveau : point défini par 3 vec(MA) − vec(MB) − vec(MC) = 0, alignement).
+- Sources suivies : `docs/content/sources/1s.md`, chapitre 5 ; devoirs DC3-16b, DC3-17a, SG 412, DC4-15a, DC4-16b, DC4-17c, DS2-16a, SG 415 (identifiants de ce fichier).
 - Programme officiel (septembre 2005), 1ère année, p. 10–11, « Activités géométriques » : vecteurs, somme de deux vecteurs, opposé d'un vecteur, produit d'un vecteur par un réel ; montrer que trois points sont alignés, qu'un point est le milieu d'un segment, que deux droites sont parallèles, qu'un quadrilatère est un parallélogramme ; déterminer le centre de gravité d'un triangle. P. 14 : temps, grandeurs composées, rapports trigonométriques dans un triangle rectangle.
 - Manuel CNP, chapitre 5 (p. 69–80) : relation de Chasles vec(AB) + vec(BC) = vec(AC) ; règle du parallélogramme (pour A, B, C, D non alignés, ABDC est un parallélogramme ⟺ vec(AB) + vec(AC) = vec(AD)) ; vec(AB) + vec(BA) = 0 ; I est le milieu de [AB] ⟺ vec(IA) + vec(IB) = 0 ⟺ vec(AB) = 2 vec(AI) ; produit α vec(AB) défini par l'abscisse dans le repère (A, B) ; vecteurs colinéaires, de même sens (réel positif) ou de sens contraires (réel négatif) ; si vec(CD) = α vec(AB), avec α non nul, les droites (AB) et (CD) sont parallèles et CD = |α| × AB (la valeur absolue est illisible dans l'extraction du manuel). En situation : vec(MA) + vec(MB) = 2 vec(MI), vec(GA) + vec(GB) + vec(GC) = 0, somme de deux forces.
 - Outils autorisés : ce chapitre, les chapitres 1 à 4 (angles, théorème de Thalès et droite des milieux, rapports trigonométriques d'un angle aigu, Pythagore, vecteurs et translations) et les acquis du collège (parallélogramme, centre de gravité situé aux deux tiers de chaque médiane à partir du sommet). Pas de coordonnées (chapitre 6).
-- Notation : vec(AB) est le vecteur AB et AB la distance ; u, v, w désignent des vecteurs ; 0 est le vecteur nul ; « l'angle WAN » est l'angle géométrique de sommet A, mesuré en degrés.
-- Toutes les affirmations des corrigés sont vérifiées par `check_ch05.py` (chaque figure est placée dans un repère à l'intérieur du script ; calcul exact en fractions, valeurs approchées en flottants).
+- Notation : vec(AB) est le vecteur AB et AB la distance ; u, v, w désignent des vecteurs ; 0 est le vecteur nul ; « I = B*C » signifie que I est le milieu du segment [BC] (notation des devoirs de 1ère année).
+- Toutes les affirmations des corrigés sont vérifiées par `check_ch05.py` (chaque figure est placée dans un repère à l'intérieur du script ; calcul exact en fractions, sur des centaines de triangles tirés au hasard).
 
 ---
 
@@ -75,70 +77,83 @@ Les vecteurs vec(BG) et vec(BE) sont colinéaires : les points B, G et E sont al
 
 ---
 
-## Exercice 2 — Problème : traverser une rivière en barque
+## Exercice 2 — Relation de Chasles et règle du parallélogramme
 
-Une rivière a deux rives rectilignes et parallèles d et d', distantes de 120 m. Une barque part du point A de la rive d. On note H le point de d' tel que la droite (AH) soit perpendiculaire à d (H est « en face » de A).
-On admet que :
+1. A, B, C, D et M sont des points quelconques du plan. Simplifier :
 
-- en une minute, le moteur seul déplacerait la barque de 60 m perpendiculairement aux rives, de d vers d' ; ce déplacement est représenté par un vecteur u ;
-- en une minute, le courant seul déplacerait la barque de 45 m parallèlement aux rives ; ce déplacement est représenté par un vecteur v ;
-- le déplacement réel de la barque en une minute est représenté par le vecteur u + v, et il est le même pendant chaque minute.
+       u = vec(AB) + vec(CA) + vec(BC)      v = vec(MB) − vec(MA) + vec(BC)      w = vec(AB) − vec(CB) − vec(DC)
 
-1. On note P et Q les points tels que vec(AP) = u et vec(AQ) = v, et M1 la position de la barque au bout d'une minute : vec(AM1) = u + v.
-   a) Construire M1. Quelle est la nature du quadrilatère APM1Q ?
-   b) Calculer la distance AM1.
-2. On note M2 la position de la barque au bout de deux minutes : vec(M1M2) = u + v.
-   a) Montrer que vec(AM2) = 2 vec(AM1). En déduire que A, M1 et M2 sont alignés et que M1 est le milieu de [AM2].
-   b) Vérifier que P est le milieu de [AH]. À l'aide de la relation de Chasles, montrer que vec(HM2) = 2 v. En déduire que M2 est sur la rive d', puis calculer HM2 et AM2.
-   c) Calculer une mesure de l'angle HAM2, au dixième de degré près.
-3. Le pilote veut maintenant arriver exactement en H. Il oriente le moteur autrement : en une minute, le moteur seul déplace toujours la barque de 60 m, mais dans une direction qu'il choisit, représentée par un vecteur w ; le courant ne change pas. On note W le point tel que vec(AW) = w, et N l'image de W par la translation de vecteur v.
-   a) Montrer que vec(AN) = w + v.
-   b) La barque va en ligne droite vers H lorsque N est sur la demi-droite [AH). On suppose qu'il en est ainsi. Montrer que le triangle ANW est rectangle en N, puis calculer AN (valeur exacte, puis valeur approchée à 0.1 près).
-   c) Calculer une mesure de l'angle WAN au dixième de degré près. De quel côté de la droite (AH) faut-il orienter le moteur ?
-   d) On admet que la barque avance régulièrement sur [AH], de AN mètres par minute. Combien de temps dure cette traversée ? Donner la valeur exacte en minutes, puis une valeur approchée à la seconde près.
-4. Comparer les deux traversées : durée, longueur parcourue et point d'arrivée.
+2. ABC est un triangle. On construit les points D et E tels que
+
+       vec(AD) = vec(AB) + vec(AC)      et      vec(AE) = vec(AB) − vec(AC)
+
+   a) Quelle est la nature du quadrilatère ABDC ? Justifier.
+   b) Montrer que vec(AE) = vec(CB). En déduire que AEBC est un parallélogramme.
+   c) Montrer que vec(BD) = vec(AC) et que vec(BE) = vec(CA). En déduire que B = D*E.
+3. Montrer que vec(ED) = 2 vec(AC). En déduire que les droites (ED) et (AC) sont parallèles et que ED = 2 AC.
 
 ### Corrigé
 
-**1. a)** Les points A, P, Q ne sont pas alignés et vec(AM1) = vec(AP) + vec(AQ) : d'après la règle du parallélogramme, APM1Q est un parallélogramme. Son angle en A est droit (u est perpendiculaire aux rives, v leur est parallèle) : APM1Q est un rectangle.
-Construction : M1 est le point d'intersection de la parallèle à d passant par P et de la perpendiculaire à d passant par Q.
+**1.** On réordonne les termes pour enchaîner la relation de Chasles :
 
-**b)** Le triangle APM1 est rectangle en P, avec AP = 60 et PM1 = AQ = 45. D'après le théorème de Pythagore :
+- u = vec(AB) + vec(BC) + vec(CA) = vec(AC) + vec(CA) = vec(AA) = 0.
+- −vec(MA) = vec(AM), donc v = vec(AM) + vec(MB) + vec(BC) = vec(AB) + vec(BC) = vec(AC).
+- −vec(CB) = vec(BC) et −vec(DC) = vec(CD), donc w = vec(AB) + vec(BC) + vec(CD) = vec(AD).
 
-    AM1² = 60² + 45² = 3600 + 2025 = 5625,   donc AM1 = 75 m
+**2. a)** A, B, C ne sont pas alignés et vec(AB) + vec(AC) = vec(AD) : d'après la règle du parallélogramme, ABDC est un parallélogramme.
 
-**2. a)** D'après la relation de Chasles, vec(AM2) = vec(AM1) + vec(M1M2) = vec(AM1) + vec(AM1) = 2 vec(AM1).
-Les vecteurs vec(AM2) et vec(AM1) sont colinéaires : A, M1, M2 sont alignés. De plus vec(AM2) = 2 vec(AM1) équivaut à : M1 est le milieu de [AM2].
+**b)** vec(AE) = vec(AB) − vec(AC) = vec(AB) + vec(CA) = vec(CA) + vec(AB) = vec(CB).
+vec(AE) = vec(CB) et A, E, C ne sont pas alignés (sinon vec(CB) serait colinéaire à vec(AC), et A, B, C seraient alignés) : le quadrilatère AEBC est un parallélogramme.
 
-**b)** P est sur la perpendiculaire à d passant par A, c'est-à-dire sur (AH), du côté de d', avec AP = 60 = 120 / 2 = AH / 2 : P est le milieu de [AH].
-D'après la relation de Chasles, vec(HM2) = vec(HP) + vec(PM1) + vec(M1M2). Or vec(HP) = vec(PA) (P est le milieu de [AH]) et vec(M1M2) = vec(AM1) (les deux sont égaux à u + v), donc vec(HP) + vec(M1M2) = vec(PA) + vec(AM1) = vec(PM1). Ainsi vec(HM2) = vec(PM1) + vec(PM1) = 2 vec(PM1).
-Or vec(PM1) = vec(AQ) = v (rectangle APM1Q). Donc vec(HM2) = 2 v.
-Le vecteur v est parallèle aux rives : la droite (HM2) est la parallèle à d passant par H, c'est-à-dire la rive d'. Donc M2 est sur d' : au bout de deux minutes, la barque accoste.
-HM2 = 2 × 45 = 90 m et AM2 = 2 × AM1 = 150 m.
+**c)** ABDC est un parallélogramme : vec(BD) = vec(AC).
+AEBC est un parallélogramme : vec(EB) = vec(AC), donc vec(BE) = vec(CA).
+Ainsi vec(BD) + vec(BE) = vec(AC) + vec(CA) = 0 : B est le milieu de [DE], B = D*E.
 
-**c)** Le triangle AHM2 est rectangle en H : tan(angle HAM2) = HM2 / AH = 90 / 120 = 0.75, d'où angle HAM2 ≈ 36.9°.
+**3.** D'après la relation de Chasles et la question 2. c) :
 
-**3. a)** N est l'image de W par la translation de vecteur v, donc vec(WN) = v. D'après la relation de Chasles :
+    vec(ED) = vec(EB) + vec(BD) = vec(AC) + vec(AC) = 2 vec(AC)
 
-    vec(AN) = vec(AW) + vec(WN) = w + v
+Les vecteurs vec(ED) et vec(AC) sont colinéaires (avec le réel 2, non nul) : les droites (ED) et (AC) sont parallèles, et ED = 2 × AC.
 
-**b)** La droite (WN) est parallèle aux rives (car vec(WN) = v), et la droite (AN) = (AH) est perpendiculaire aux rives. Donc (WN) est perpendiculaire à (AN) : le triangle ANW est rectangle en N.
-On a AW = 60 (longueur de w) et WN = 45 (longueur de v). D'après le théorème de Pythagore :
+---
 
-    AN² = AW² − WN² = 3600 − 2025 = 1575,   donc AN = √1575 = 15√7 ≈ 39.7 m
+## Exercice 3 — Un point défini par une égalité vectorielle, alignement
 
-**c)** Dans le triangle ANW rectangle en N : sin(angle WAN) = WN / AW = 45 / 60 = 0.75, d'où angle WAN ≈ 48.6°.
-Comme vec(NW) est l'opposé de v, le point W est du côté de (AH) opposé à celui vers lequel pousse le courant : il faut orienter le moteur vers l'amont, en faisant un angle d'environ 48.6° avec (AH).
+ABC est un triangle. On note I = B*C.
 
-**d)** La barque doit parcourir AH = 120 m à raison de 15√7 m par minute. La durée est :
+1. Montrer que vec(AB) + vec(AC) = 2 vec(AI).
+2. Soit M le point tel que 3 vec(MA) − vec(MB) − vec(MC) = 0.
+   a) En utilisant la relation de Chasles, montrer que vec(MA) = vec(AB) + vec(AC).
+   b) En déduire que vec(AM) = −2 vec(AI). Construire M. Que peut-on dire des points A, I et M ?
+3. Soit D le point tel que vec(AD) = vec(AB) + vec(AC). Montrer que A = M*D.
+4. Soit E = A*B et F le point tel que vec(AF) = −(1/3) vec(AC).
+   a) Exprimer vec(ME) et vec(MF) en fonction de vec(AB) et de vec(AC).
+   b) En déduire que vec(ME) = (3/2) vec(MF), puis que les points M, E et F sont alignés.
 
-    120 / (15√7) = 8 / √7 = 8√7 / 7 ≈ 3.02 min
+### Corrigé
 
-soit environ 3 min 1 s.
+**1.** D'après la relation de Chasles :
 
-**4.**
+    vec(AB) + vec(AC) = vec(AI) + vec(IB) + vec(AI) + vec(IC) = 2 vec(AI) + (vec(IB) + vec(IC))
 
-- Première traversée (moteur perpendiculaire aux rives) : 2 minutes, 150 m parcourus, arrivée en M2, à 90 m de H vers l'aval.
-- Deuxième traversée (moteur orienté vers l'amont) : environ 3 min 1 s, 120 m parcourus, arrivée exactement en H.
+I est le milieu de [BC], donc vec(IB) + vec(IC) = 0. Ainsi vec(AB) + vec(AC) = 2 vec(AI).
 
-La deuxième traversée est plus courte en distance mais plus longue en temps : une partie de l'effort du moteur sert à compenser le courant.
+**2. a)** On écrit vec(MB) = vec(MA) + vec(AB) et vec(MC) = vec(MA) + vec(AC) :
+
+    3 vec(MA) − vec(MB) − vec(MC) = 3 vec(MA) − vec(MA) − vec(AB) − vec(MA) − vec(AC) = vec(MA) − vec(AB) − vec(AC)
+
+L'égalité de l'énoncé s'écrit donc vec(MA) − vec(AB) − vec(AC) = 0, c'est-à-dire vec(MA) = vec(AB) + vec(AC).
+
+**b)** D'après 1., vec(MA) = 2 vec(AI), donc vec(AM) = −vec(MA) = −2 vec(AI).
+Construction : on place M sur la droite (AI), du côté opposé à I par rapport à A, à la distance AM = 2 AI.
+Les vecteurs vec(AM) et vec(AI) sont colinéaires : les points A, I et M sont alignés (A est entre I et M).
+
+**3.** vec(AD) = vec(AB) + vec(AC) = vec(MA) (question 2. a)). Donc vec(MA) = vec(AD) : A est le milieu de [MD], A = M*D.
+
+**4. a)** E = A*B, donc vec(AE) = (1/2) vec(AB). D'après la relation de Chasles et 2. a) :
+
+    vec(ME) = vec(MA) + vec(AE) = vec(AB) + vec(AC) + (1/2) vec(AB) = (3/2) vec(AB) + vec(AC)
+    vec(MF) = vec(MA) + vec(AF) = vec(AB) + vec(AC) − (1/3) vec(AC) = vec(AB) + (2/3) vec(AC)
+
+**b)** (3/2) vec(MF) = (3/2) vec(AB) + (3/2) × (2/3) vec(AC) = (3/2) vec(AB) + vec(AC) = vec(ME).
+Les vecteurs vec(ME) et vec(MF) sont colinéaires et ont le point M en commun : les points M, E et F sont alignés.

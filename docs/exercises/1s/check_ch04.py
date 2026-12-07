@@ -2,8 +2,7 @@
 
 Each figure is placed in a coordinate system inside this script (the exercises
 themselves use no coordinates). Exact arithmetic with fractions; points of the
-form (x, s) stand for (x, s*sqrt(7)) when sqrt(7) is needed; floats only for
-the approximate lengths of the bridge problem."""
+form (x, s) stand for (x, s*sqrt(7)) when sqrt(7) is needed."""
 from fractions import Fraction as F
 import math, random
 
@@ -130,74 +129,42 @@ check(d2s(C, D) == 36 and lens(B, C, D, E) == 22, "BCDE : BC = 5, CD = 6, perime
 check(d2s(A, I) == 9 and d2s(Ip, B) == 9 and d2s(I, Ip) == 36, "rayon 3, II' = 6")
 check(d2s(A, E) == 144, "AE = 12")
 
-# ======================= Exercice 2 : le pont (unite : le metre)
-# d1 : y = 0 ; d2 : y = 20 ; A du cote de d1, B de l'autre cote de d2.
-A, B = (F(0), F(-45)), (F(80), F(35))
-H, K = (F(0), F(0)), (F(80), F(0))
-check(-A[1] == 45 and B[1] - 20 == 15, "A a 45 m de d1, B a 15 m de d2")
-check(d2(H, K) == 80 ** 2 and vec(A, H)[0] == 0 and vec(B, K)[0] == 0, "H, K projetes, HK = 80")
-u = (F(0), F(20))
-# 1. vec(MN) le meme pour toutes les positions ; MNN1M1 parallelogramme
-for _ in range(50):
-    m, m1 = rnd() * 5, rnd() * 5
-    M, N, M1, N1 = (m, F(0)), (m, F(20)), (m1, F(0)), (m1, F(20))
-    check(vec(M, N) == u and vec(M1, N1) == u, "vec(MN) = u")
-    if m != m1:
-        check(parallelogram(M, N, N1, M1), "MNN1M1 parallelogramme")
-# 2. A' = t(A)
-Ap = add(A, u)
-check(Ap == (0, -25), "A'(0, -25)")
-check(aligned(A, H, Ap) and 0 < -Ap[1] < 45, "A' sur [AH]")
-check(-Ap[1] == 25 and 20 - Ap[1] == 45, "A' a 25 m de d1 et 45 m de d2")
-for _ in range(100):
-    m = rnd() * 6
-    M, N = (m, F(0)), (m, F(20))
-    check(d2(A, M) == d2(Ap, N), "AM = A'N")
-# 3. inegalite triangulaire, A' et B de part et d'autre de d2
-check(Ap[1] < 20 < B[1], "A' et B de part et d'autre de d2")
-def L(m):
-    M, N = (F(m), F(0)), (F(m), F(20))
-    return math.sqrt(d2(A, M)) + math.sqrt(d2(M, N)) + math.sqrt(d2(N, B))
-grid = [k / 4 for k in range(-400, 801)]
-vals = [L(m) for m in grid]
-best = min(vals)
-check(math.isclose(best, 120) and grid[vals.index(best)] == 60, "minimum 120 atteint pour m = 60")
-check(all(v > 120 + 1e-9 for m, v in zip(grid, vals) if m != 60), "minimum atteint seulement en 60")
-# 4. calculs
-check(d2(Ap, B) == 100 ** 2 and exact_len(d2(Ap, B)) + exact_len(n2(u)) == 120, "A'B = 100, longueur minimale 100 + 20 = 120")
-P = (A[0], B[1])                                      # pied de la perpendiculaire a (AH) issue de B
-Q = (A[0], F(20))                                     # (AH) inter d2
-check(aligned(A, H, P) and dot(vec(P, B), vec(A, H)) == 0, "P sur (AH), (BP) perpendiculaire a (AH)")
-check(aligned(A, H, Q) and Q[1] == 20, "Q sur (AH) et sur d2")
-check(d2(Ap, P) == 60 ** 2 and d2(P, B) == 80 ** 2 and dot(vec(P, Ap), vec(P, B)) == 0, "A'P = 60, PB = 80, angle droit en P")
-check(d2(Ap, P) + d2(P, B) == d2(Ap, B), "Pythagore dans A'PB")
-s0 = (20 - Ap[1]) / (B[1] - Ap[1])                    # [A'B] inter d2
-check(0 < s0 < 1, "[A'B] coupe d2")
-N0 = add(Ap, mul(s0, vec(Ap, B)))
-check(N0 == (60, 20) and aligned(Ap, B, N0) and N0[1] == 20, "N0(60, 20) sur [A'B] et sur d2")
-check(det(vec(Q, N0), vec(P, B)) == 0, "(QN0) parallele a (PB)")
-ratio = exact_len(d2(Ap, Q)) / exact_len(d2(Ap, P))
-check(d2(Ap, Q) == 45 ** 2 and ratio == exact_len(d2(Q, N0)) / exact_len(d2(P, B)) and ratio * exact_len(d2(P, B)) == 60,
-      "Thales : A'Q / A'P = QN0 / PB, QN0 = 60")
-M0 = add(N0, mul(-1, u))                              # antecedent de N0 par t
-check(M0[1] == 0 and vec(M0, N0) == u and d2(H, M0) == 60 ** 2, "M0 sur d1, HM0 = 60")
-check(d2(M0, K) == 20 ** 2 and aligned(H, K, M0) and 0 < M0[0] < K[0], "M0 entre H et K, a 20 m de K")
-check(vec(H, M0) == vec(Q, N0), "HM0N0Q rectangle (vec(HM0) = vec(QN0))")
-Lmin = exact_len(d2(A, M0)) + exact_len(d2(M0, N0)) + exact_len(d2(N0, B))
-check(d2(A, M0) == 75 ** 2 and d2(N0, B) == 25 ** 2 and Lmin == 120 and math.isclose(L(M0[0]), 120), "AM0 = 75, N0B = 25, total 120")
-Kp = (B[0], F(20))                                    # point commun a (BK) et d2
-check(aligned(B, K, Kp), "K' sur (BK)")
-check(d2(H, P) == 35 ** 2 and d2(K, B) == 35 ** 2 and d2(P, B) == d2(H, K), "HPBK rectangle : HP = KB = 35, PB = HK")
-check(d2(Ap, H) == 25 ** 2 and exact_len(d2(Ap, H)) + exact_len(d2(H, P)) == exact_len(d2(Ap, P)), "A'P = A'H + HP = 25 + 35")
-check(d2(Q, Kp) == 80 ** 2 and d2(N0, Kp) == 20 ** 2 and d2(Kp, B) == 15 ** 2, "QK' = 80, N0K' = 20, K'B = 15")
-check(dot(vec(Kp, N0), vec(Kp, B)) == 0 and dot(vec(H, M0), vec(H, A)) == 0, "angles droits en K' et en H")
-check(exact_len(d2(Ap, Q)) + exact_len(d2(Q, P)) == exact_len(d2(Ap, P)), "Q sur [A'P]")
-check(exact_len(d2(Ap, N0)) + exact_len(d2(N0, B)) == exact_len(d2(Ap, B)), "N0 sur [A'B]")
-# 5. pont en face de A (M = H, N = Q)
-check(vec(H, Q) == u, "le pont [HQ] est une position possible")
-check(d2(Q, B) == 6625 == 25 * 265 and d2(Q, Kp) + d2(Kp, B) == d2(Q, B), "QB = sqrt(6625) = 5 sqrt(265)")
-LH = math.sqrt(d2(A, H)) + math.sqrt(d2(H, Q)) + math.sqrt(d2(Q, B))
-check(math.isclose(LH, L(0)) and math.isclose(LH, 65 + 5 * math.sqrt(265)), "trajet 45 + 20 + 5 sqrt(265)")
-check(round(math.sqrt(d2(Q, B)), 1) == 81.4 and round(LH, 1) == 146.4 and round(LH - float(Lmin), 1) == 26.4, "pont en H : 146.4 m, 26.4 m de plus")
+# ======================= Exercice 2 : parallelogramme et translation (A5 : remplace le probleme du pont)
+def tr(u, M): return add(M, u)
+for _ in range(300):
+    A, B, C = rpt(), rpt(), rpt()
+    if aligned(A, B, C):
+        continue
+    I = mid(A, C)
+    D = add(A, vec(B, C))
+    check(parallelogram(A, B, C, D) and same_vector(A, D, B, C), "ex2 1: ABCD parallelogramme")
+    check(mid(B, D) == I, "ex2 2: I = B*D")
+    E = add(C, vec(B, C))
+    check(mid(B, E) == C and vec(C, E) == vec(A, D), "ex2 3a: C = B*E, vec(CE) = vec(AD)")
+    check(not aligned(A, D, C) and parallelogram(A, D, E, C) and vec(A, C) == vec(D, E), "ex2 3b: ADEC parallelogramme, vec(AC) = vec(DE)")
+    u = vec(B, C)
+    check(tr(u, B) == C and tr(u, A) == D and tr(u, C) == E, "ex2 4a: t(B) = C, t(A) = D, t(C) = E")
+    check(d2(D, E) == d2(A, C) and d2(D, C) == d2(A, B) and d2(C, E) == d2(B, C), "ex2 4b: DCE image de ABC, DE = AC")
+
+# ======================= Exercice 3 : deux translations dans un parallelogramme
+for _ in range(300):
+    A, B, D = rpt(), rpt(), rpt()
+    if aligned(A, B, D):
+        continue
+    C = add(B, vec(A, D)); O = mid(A, C)
+    check(parallelogram(A, B, C, D) and O == mid(B, D), "ex3: ABCD parallelogramme de centre O")
+    E = tr(vec(A, B), B); Fp = tr(vec(A, D), D)
+    check(mid(A, E) == B and mid(A, Fp) == D, "ex3 1b: B = A*E, D = A*F")
+    check(vec(B, E) == vec(D, C) and not aligned(B, E, D) and parallelogram(B, E, C, D), "ex3 2a: BECD parallelogramme")
+    check(vec(D, Fp) == vec(B, C) and not aligned(D, Fp, B) and parallelogram(D, Fp, C, B), "ex3 2b: DFCB parallelogramme")
+    check(vec(E, C) == vec(B, D) == vec(C, Fp) and mid(E, Fp) == C, "ex3 2c: vec(EC) = vec(CF), C = E*F")
+    check(d2(O, C) == d2(O, A), "ex3 3a: C sur (Gamma)")
+    O1 = tr(vec(A, B), O)
+    check(tr(vec(A, B), A) == B and d2(O1, B) == d2(O, A), "ex3 3b: B sur (Gamma')")
+    check(tr(vec(A, B), D) == C and tr(vec(A, B), B) == E and O1 == mid(E, C), "ex3 3c: O' = E*C")
+    G = ((A[0] + E[0] + Fp[0]) / 3, (A[1] + E[1] + Fp[1]) / 3)
+    check(aligned(A, C, G) and vec(A, G) == mul(F(2, 3), vec(A, C)), "ex3 4a: G sur [AC], AG = 2/3 AC")
+    check(vec(C, G) == mul(F(2, 3), vec(C, O)), "ex3 4b: CG = 2/3 CO")
+    check(G == ((B[0] + C[0] + D[0]) / 3, (B[1] + C[1] + D[1]) / 3), "ex3 4c: G centre de gravite de BCD")
 
 print(f"all {ok} checks passed")

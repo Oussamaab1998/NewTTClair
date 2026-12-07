@@ -6,6 +6,8 @@
 - Outils autorisés : ce chapitre, les chapitres 1–2 du tome 2 (suites), le tome 1 (forme canonique, discriminant, signe d'un trinôme) et la 1ère année (Pythagore, fonctions affines, comparaison de racines carrées). Pas de limites, pas de dérivées : le sens de variation se lit sur le signe de f(a) − f(b).
 - Notation : 𝒞_f est la courbe de f ; AB est une longueur.
 - Toutes les valeurs sont vérifiées par `check_t2_ch03.py` (calcul exact en fractions).
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé) ; exercice 2 = basic (problème du carré, raccourci aux questions 1 à 3. a) : expression, sens de variation, minimum) ; exercice 3 = hard (nouveau : courbes de f(|x|) et de |f| à partir de 𝒞_f, nombre de solutions de g(x) = m, comme dans les devoirs).
+- Sources suivies : `docs/content/sources/2s-sc.md`, chapitre 12 ; devoirs DC5-08, DC6-14, DS2-14, DS2-16, DS3-13a, DS3-14 (identifiants de ce fichier).
 
 ---
 
@@ -108,7 +110,7 @@ S = [−2, 2].
 
 ---
 
-## Exercice 2 — Problème : un carré dans un carré
+## Exercice 2 — Un carré dans un carré
 
 ABCD est un carré de côté 6 cm. Pour un réel x de [0, 6], on place :
 
@@ -127,21 +129,6 @@ On admet que MNPQ est un carré (pour x = 0 et x = 6, c'est le carré ABCD lui-m
 
    b) En déduire le sens de variation de S sur [0, 3] et sur [3, 6]. Résumer les variations de S dans un tableau.
 3. a) Montrer que pour tout réel x, S(x) − 18 = 2(x − 3)². En déduire le minimum de S sur [0, 6]. Quelle est alors la position des points M, N, P et Q ? Comparer l'aire de MNPQ à celle de ABCD.
-   b) Montrer que S(x) ≤ 36 pour tout x de [0, 6]. Quel est le maximum de S sur [0, 6] et pour quelles valeurs de x est-il atteint ?
-4. Le plan est muni d'un repère orthogonal. On note 𝒞_S et 𝒞_T les courbes représentatives de S et de T sur [0, 6].
-   a) Recopier et compléter le tableau de valeurs suivant :
-
-       x     | 0 | 1 | 2 | 3 | 4 | 5 | 6
-       S(x)  |   |   |   |   |   |   |
-       T(x)  |   |   |   |   |   |   |
-
-   b) Étudier le signe de S(x) − T(x) sur [0, 6]. En déduire la position relative de 𝒞_S et 𝒞_T.
-   c) Traduire ce résultat par une phrase portant sur les aires.
-5. a) Pour quelles valeurs de x l'aire de MNPQ est-elle égale à 20 cm² ?
-   b) Pour quelles valeurs de x l'aire de MNPQ est-elle au plus égale à 20 cm² ? Interpréter graphiquement.
-6. On note p(x) le périmètre du carré MNPQ.
-   a) Exprimer p(x) à l'aide de S(x).
-   b) Montrer que p est décroissante sur [0, 3] et croissante sur [3, 6]. En déduire le plus petit périmètre possible.
 
 ### Corrigé
 
@@ -174,33 +161,90 @@ Avec S(0) = 36, S(3) = 18 − 36 + 36 = 18 et S(6) = 72 − 72 + 36 = 36 :
 Donc S(x) − 18 = 2(x − 3)² ≥ 0, soit S(x) ≥ 18 = S(3), avec égalité seulement pour x = 3.
 Le minimum de S sur [0, 6] est 18 cm², atteint pour x = 3. Alors AM = BN = CP = DQ = 3 : M, N, P et Q sont les milieux des côtés [AB], [BC], [CD] et [DA]. L'aire de MNPQ est 18 = 36/2 : c'est la moitié de l'aire de ABCD.
 
-**b)** S(x) − 36 = 2x² − 12x = 2x(x − 6). Pour 0 ≤ x ≤ 6 : x ≥ 0 et x − 6 ≤ 0, donc S(x) − 36 ≤ 0, soit S(x) ≤ 36.
-S(x) = 36 ⟺ x = 0 ou x = 6. Le maximum de S sur [0, 6] est 36 cm², atteint pour x = 0 et pour x = 6 (MNPQ est alors le carré ABCD).
+---
 
-**4. a)**
+## Exercice 3 — Courbes de f(|x|) et de |f(x)|
 
-    x     |  0 |  1 |  2 |  3 |  4 |  5 |  6
-    S(x)  | 36 | 26 | 20 | 18 | 20 | 26 | 36
-    T(x)  |  0 | 10 | 16 | 18 | 16 | 10 |  0
+Le plan est muni d'un repère orthonormé (O, i, j). Soit f la fonction définie sur ℝ par
 
-**b)** S(x) − T(x) = 2x² − 12x + 36 − 12x + 2x² = 4x² − 24x + 36 = 4(x² − 6x + 9) = 4(x − 3)².
-Donc S(x) − T(x) ≥ 0 pour tout x de [0, 6], et S(x) − T(x) = 0 ⟺ x = 3.
-𝒞_S est au-dessus de 𝒞_T sur [0, 6] ; les deux courbes ont un seul point commun, le point de coordonnées (3, 18).
+    f(x) = x² − 4x + 3
 
-**c)** Quelle que soit la position de M, l'aire du carré MNPQ est au moins égale à la somme des aires des quatre triangles. Les deux aires ne sont égales (18 cm² chacune) que lorsque M, N, P et Q sont les milieux des côtés.
+et 𝒞_f sa courbe représentative.
 
-**5. a)** S(x) = 20 ⟺ 2x² − 12x + 16 = 0 ⟺ x² − 6x + 8 = 0.
-Discriminant : Δ = 36 − 32 = 4, donc deux racines : x = (6 − 2)/2 = 2 et x = (6 + 2)/2 = 4. Les deux appartiennent à [0, 6].
-L'aire de MNPQ vaut 20 cm² pour x = 2 et pour x = 4.
+1. a) Vérifier que pour tout réel x, f(x) = (x − 2)² − 1.
+   b) Montrer que pour tous réels a et b : f(a) − f(b) = (a − b)(a + b − 4). En déduire le sens de variation de f sur ]−∞, 2] et sur [2, +∞[, puis dresser son tableau de variation.
+   c) Résoudre dans ℝ les équations f(x) = 0 et f(x) = 3. Tracer 𝒞_f.
+2. Soit g la fonction définie sur ℝ par g(x) = x² − 4|x| + 3, et 𝒞_g sa courbe.
+   a) Montrer que g est paire.
+   b) Vérifier que g(x) = f(x) pour tout x ≥ 0. Expliquer comment construire 𝒞_g à partir de 𝒞_f, puis tracer 𝒞_g.
+   c) Dresser le tableau de variation de g sur ℝ.
+   d) Discuter, suivant les valeurs du réel m, le nombre de solutions dans ℝ de l'équation g(x) = m.
+3. Soit h la fonction définie sur ℝ par h(x) = |f(x)|, et 𝒞_h sa courbe.
+   a) Étudier le signe de f(x). En déduire h(x) en fonction de f(x) suivant les valeurs de x, puis expliquer comment construire 𝒞_h à partir de 𝒞_f.
+   b) Dresser le tableau de variation de h sur ℝ.
+   c) Résoudre dans ℝ l'équation h(x) = 1.
+   d) Discuter, suivant les valeurs du réel m, le nombre de solutions dans ℝ de l'équation h(x) = m.
+   e) La fonction h est-elle paire ? Justifier.
 
-**b)** S(x) − 20 = 2(x − 2)(x − 4). Ce trinôme (coefficient 2 > 0) est négatif ou nul entre ses racines : S(x) ≤ 20 ⟺ 2 ≤ x ≤ 4.
-L'aire de MNPQ est au plus 20 cm² pour x ∈ [2, 4]. Graphiquement : ce sont les abscisses des points de 𝒞_S situés sur ou sous la droite d'équation y = 20, qui coupe 𝒞_S aux points (2, 20) et (4, 20).
+### Corrigé
 
-**6. a)** Le côté du carré MNPQ est MQ = √(S(x)), donc p(x) = 4√(S(x)).
+**1. a)** (x − 2)² − 1 = x² − 4x + 4 − 1 = x² − 4x + 3 = f(x).
 
-**b)** On rappelle que si 0 ≤ u ≤ v alors √u ≤ √v (car v − u = (√v − √u)(√v + √u)).
+**b)** f(a) − f(b) = (a² − b²) − 4(a − b) = (a − b)(a + b) − 4(a − b) = (a − b)(a + b − 4).
 
-- Si 0 ≤ a ≤ b ≤ 3 : S est décroissante sur [0, 3], donc S(b) ≤ S(a), avec S(b) ≥ 18 > 0. Donc √(S(b)) ≤ √(S(a)) et p(b) ≤ p(a) : p est décroissante sur [0, 3].
-- Si 3 ≤ a ≤ b ≤ 6 : S est croissante sur [3, 6], donc 0 < S(a) ≤ S(b), d'où p(a) ≤ p(b) : p est croissante sur [3, 6].
+- Si a ≤ b ≤ 2 : a − b ≤ 0 et a + b − 4 ≤ 0, donc f(a) − f(b) ≥ 0 : f est décroissante sur ]−∞, 2].
+- Si 2 ≤ a ≤ b : a − b ≤ 0 et a + b − 4 ≥ 0, donc f(a) − f(b) ≤ 0 : f est croissante sur [2, +∞[.
 
-Le plus petit périmètre est p(3) = 4√18 = 4 × 3√2 = 12√2 cm ≈ 16.97 cm (pour x = 0 ou x = 6, le périmètre vaut 24 cm).
+f(2) = −1 :
+
+    x     | −∞              2               +∞
+    f(x)  |         ↘       −1      ↗
+
+**c)** f(x) = 0 ⟺ (x − 2)² = 1 ⟺ x − 2 = 1 ou x − 2 = −1 ⟺ x = 3 ou x = 1.
+f(x) = 3 ⟺ x² − 4x = 0 ⟺ x(x − 4) = 0 ⟺ x = 0 ou x = 4.
+𝒞_f est la parabole de sommet S(2, −1), qui coupe l'axe des abscisses en (1, 0) et (3, 0) et passe par (0, 3) et (4, 3).
+
+**2. a)** Pour tout réel x, −x ∈ ℝ et |−x| = |x|, donc g(−x) = (−x)² − 4|−x| + 3 = x² − 4|x| + 3 = g(x) : g est paire.
+
+**b)** Si x ≥ 0, |x| = x, donc g(x) = x² − 4x + 3 = f(x).
+Construction : on garde la partie de 𝒞_f située dans le demi-plan x ≥ 0, puis on la complète par sa symétrique par rapport à l'axe des ordonnées (g est paire, 𝒞_g est symétrique par rapport à cet axe).
+
+**c)** Sur [0, 2], g = f est décroissante ; sur [2, +∞[, g = f est croissante. Par symétrie (g paire), g est croissante sur [−2, 0] et décroissante sur ]−∞, −2]. g(0) = 3 et g(−2) = g(2) = −1 :
+
+    x     | −∞         −2           0           2          +∞
+    g(x)  |      ↘     −1     ↗     3     ↘     −1    ↗
+
+**d)** Les solutions de g(x) = m sont les abscisses des points d'intersection de 𝒞_g avec la droite d'équation y = m. D'après le tableau (et f(x) = m ⟺ (x − 2)² = 1 + m) :
+
+- si m < −1 : aucune solution ;
+- si m = −1 : deux solutions, −2 et 2 ;
+- si −1 < m < 3 : quatre solutions (deux dans ]0, +∞[ et leurs opposées) ;
+- si m = 3 : trois solutions, −4, 0 et 4 ;
+- si m > 3 : deux solutions (une positive, 2 + √(1 + m), et son opposée).
+
+**3. a)** f(x) = (x − 1)(x − 3) est un trinôme de racines 1 et 3, du signe de son coefficient 1 > 0 à l'extérieur des racines : f(x) ≥ 0 si x ∈ ]−∞, 1] ∪ [3, +∞[, et f(x) ≤ 0 si x ∈ [1, 3]. Donc
+
+- h(x) = f(x) si x ∈ ]−∞, 1] ∪ [3, +∞[ ;
+- h(x) = −f(x) si x ∈ [1, 3].
+
+Construction : on garde les parties de 𝒞_f situées au-dessus de l'axe des abscisses, et on remplace la partie située en dessous (pour x ∈ [1, 3]) par sa symétrique par rapport à l'axe des abscisses.
+
+**b)** Sur ]−∞, 1], h = f est décroissante ; sur [1, 2], h = −f est croissante (f y est décroissante) ; sur [2, 3], h = −f est décroissante ; sur [3, +∞[, h = f est croissante. h(1) = h(3) = 0 et h(2) = 1 :
+
+    x     | −∞          1           2           3          +∞
+    h(x)  |       ↘     0     ↗     1     ↘     0     ↗
+
+**c)** h(x) = 1 ⟺ f(x) = 1 ou f(x) = −1.
+f(x) = 1 ⟺ (x − 2)² = 2 ⟺ x = 2 − √2 ou x = 2 + √2.
+f(x) = −1 ⟺ (x − 2)² = 0 ⟺ x = 2.
+L'ensemble des solutions est {2 − √2, 2, 2 + √2}.
+
+**d)** Lecture du tableau (intersection de 𝒞_h avec la droite y = m) :
+
+- si m < 0 : aucune solution ;
+- si m = 0 : deux solutions, 1 et 3 ;
+- si 0 < m < 1 : quatre solutions ;
+- si m = 1 : trois solutions (question c)) ;
+- si m > 1 : deux solutions.
+
+**e)** h(−1) = |1 + 4 + 3| = 8 et h(1) = 0 : h(−1) ≠ h(1), donc h n'est pas paire.

@@ -1,6 +1,7 @@
 # 2ème Sciences — Tome 1, Chapitre 6 : Barycentre
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Sources (A5, D128, 2026-12-07) : `docs/content/sources/2s-sc.md`, chapitre 6 (types, niveaux et « Proposed 3 »). Niveaux : Ex1 difficile (gardé : ensembles de points) ; Ex2 devoir (gardé : concours et alignement) ; Ex3 base (nouveau : construction par associativité, puis deux ensembles ‖aMA + bMB + cMC‖ = k et = k‖…‖).
 - Programme 2005, p. 22 (activités géométriques) : barycentre de deux ou de trois points pondérés ; construire le barycentre de deux ou de trois points pondérés ; résoudre des problèmes d'alignement ou de concours en utilisant la notion de barycentre ; problèmes de construction et de lieux géométriques.
 - Manuel CNP (tome 1, p. 93–108) : barycentre G de (A, α) et (B, β) avec α + β ≠ 0, défini par α vec(GA) + β vec(GB) = 0, ou par vec(AG) = (β/(α + β)) vec(AB) ; G ∈ (AB), et G ∈ [AB] ⟺ α et β sont de même signe ; le barycentre ne change pas si l'on multiplie les coefficients par un même réel k ≠ 0 ; pour tout point M, α vec(MA) + β vec(MB) = (α + β) vec(MG) ; constructions (méthode des parallèles, du parallélogramme) ; barycentre de trois points (α + β + γ ≠ 0), α vec(MA) + β vec(MB) + γ vec(MC) = (α + β + γ) vec(MG), isobarycentre = centre de gravité ; barycentre partiel ; recherche d'ensembles de points. Lorsque la somme des coefficients est nulle, le vecteur obtenu ne dépend pas de M (activité 5).
 - Outils autorisés : ce chapitre, le chapitre 5 (calcul vectoriel, colinéarité, repère cartésien, déterminant, norme) et les acquis de 1ère (médiatrice, cercle, Thalès).
@@ -166,3 +167,41 @@ Comme 2 − 1 = 1 ≠ 0, L est le barycentre de (B, 2) et (C, −1).
 - vec(BG)(−2/3, 1/6) et vec(BJ)(−1, 1/4) : det = (−2/3) × (1/4) − (−1) × (1/6) = −1/6 + 1/6 = 0, donc G ∈ (BJ).
 - vec(CG)(1/3, −5/6) et vec(CK)(2/5, −1) : det = (1/3) × (−1) − (2/5) × (−5/6) = −1/3 + 1/3 = 0, donc G ∈ (CK).
 - vec(JK)(2/5, −1/4) et vec(JL)(2, −5/4) : det = (2/5) × (−5/4) − 2 × (−1/4) = −1/2 + 1/2 = 0, donc J, K et L sont alignés (et vec(JL) = 5 vec(JK)).
+
+---
+
+## Exercice 3 — Construire un barycentre, puis deux ensembles de points (niveau de base)
+
+Soit ABC un triangle. On note O le milieu de [AB].
+
+1. Construire le point G₁, barycentre des points pondérés (A, 1) et (B, 3). Exprimer vec(AG₁) en fonction de vec(AB).
+2. Soit G le barycentre des points pondérés (A, 1), (B, 3) et (C, 2).
+   a) Montrer que G est le barycentre des points pondérés (G₁, 4) et (C, 2).
+   b) En déduire que vec(G₁G) = (1/3) vec(G₁C), puis construire G.
+3. Montrer que pour tout point M du plan : vec(MA) + 3 vec(MB) + 2 vec(MC) = 6 vec(MG).
+4. Déterminer et construire :
+   a) l'ensemble E₁ des points M du plan tels que ‖vec(MA) + 3 vec(MB) + 2 vec(MC)‖ = 12 ;
+   b) l'ensemble E₂ des points M du plan tels que ‖vec(MA) + 3 vec(MB) + 2 vec(MC)‖ = 3 ‖vec(MA) + vec(MB)‖.
+
+### Corrigé
+
+**1.** 1 + 3 = 4 ≠ 0, donc G₁ existe et vec(AG₁) = (3/4) vec(AB) : G₁ est le point de [AB] tel que AG₁ = (3/4)AB.
+
+**2. a)** Par associativité (barycentre partiel) : G₁ est le barycentre de (A, 1) et (B, 3), avec 1 + 3 = 4 ≠ 0 ; on peut remplacer (A, 1) et (B, 3) par (G₁, 4). Donc G est le barycentre de (G₁, 4) et (C, 2).
+
+**b)** vec(G₁G) = (2/(4 + 2)) vec(G₁C) = (1/3) vec(G₁C) : G est sur le segment [G₁C], au tiers à partir de G₁.
+
+**3.** On introduit G par la relation de Chasles :
+
+    vec(MA) + 3 vec(MB) + 2 vec(MC) = 6 vec(MG) + (vec(GA) + 3 vec(GB) + 2 vec(GC)) = 6 vec(MG)
+
+car vec(GA) + 3 vec(GB) + 2 vec(GC) = 0 (définition de G).
+
+**4. a)** ‖vec(MA) + 3 vec(MB) + 2 vec(MC)‖ = 12 ⟺ ‖6 vec(MG)‖ = 12 ⟺ MG = 2.
+E₁ est le cercle de centre G et de rayon 2.
+
+**b)** O est le milieu de [AB], donc vec(MA) + vec(MB) = 2 vec(MO). La condition devient
+
+    6 MG = 3 × 2 MO ⟺ MG = MO
+
+E₂ est la médiatrice du segment [GO]. (G ≠ O, car G n'est pas sur la droite (AB) : sinon vec(G₁G) = (1/3) vec(G₁C) placerait C sur (AB).)

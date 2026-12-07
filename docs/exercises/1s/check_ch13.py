@@ -94,7 +94,7 @@ for x in grid + rats:
 check([n for n in range(-100, 101) if E(F(n)) <= 0] == [-2], "4e : n = -2")
 check(E(F(-2)) == 0 and E(F(-1)) == 1, "4e controle")
 
-# ---------- Exercice 2 : tarifs
+# ---------- Exercice 2 : tarifs (basic, raccourci en A5)
 A = lambda x: 4 * F(x)
 B = lambda x: 30 + F(5, 2) * x
 C = lambda x: F(120)
@@ -105,35 +105,28 @@ for x in xs:
     check((A(x) < B(x)) == (x < 20), "2a : A < B <=> x < 20")
     check((A(x) == B(x)) == (x == 20), "2a : A = B <=> x = 20")
     check((B(x) < C(x)) == (x < 36), "2b : B < C <=> x < 36")
-    check((B(x) == C(x)) == (x == 36), "2b : B = C <=> x = 36")
-    check((A(x) < C(x)) == (x < 30), "2b : A < C <=> x < 30")
-check(A(20) == B(20) == 80 and B(36) == C(36) == 120 and A(36) == 144, "valeurs aux egalites")
-# solution sets in N (x natural number; xs covers 0..399, far beyond every bound)
+check(A(20) == B(20) == 80, "A(20) = B(20) = 80")
 check([x for x in xs if A(x) < B(x)] == list(range(0, 20)), "2a : S = {0, 1, ..., 19}")
 check([x for x in xs if B(x) < C(x)] == list(range(0, 36)), "2b : S = {0, 1, ..., 35}")
-check([x for x in xs if A(x) < C(x)] == list(range(0, 30)), "2b : S = {0, 1, ..., 29}")
+check(max(x for x in xs if A(x) <= 100) == 25, "3 : 25 entrees avec A")
+check(max(x for x in xs if B(x) <= 100) == 28, "3 : 28 entrees avec B")
+check(C(0) > 100, "3 : C impossible")
 
-def cheapest(x):
-    prices = {"A": A(x), "B": B(x), "C": C(x)}
-    m = min(prices.values())
-    return "".join(k for k in "ABC" if prices[k] == m)
-
-def claimed(x):
-    if x <= 19: return "A"
-    if x == 20: return "AB"
-    if x <= 35: return "B"
-    if x == 36: return "BC"
-    return "C"
-
-for x in xs:
-    check(cheapest(x) == claimed(x), "3 : tableau du tarif le moins cher")
-# budget 100 D
-check(max(x for x in xs if A(x) <= 100) == 25, "4 : 25 entrees avec A")
-check(max(x for x in xs if B(x) <= 100) == 28, "4 : 28 entrees avec B")
-check(C(0) > 100, "4 : C impossible")
-# average price with B
-for x in range(1, 1000):
-    check((B(x) / x <= 3) == (x >= 60), "5 : B(x)/x <= 3 <=> x >= 60")
-check(B(60) == 180 and B(60) / 60 == 3, "5 : controle 180/60 = 3")
-
+# ---------- Exercice 3 (hard)
+g = sorted({F(k, d) for d in (1, 2, 3, 4, 6) for k in range(-15 * d, 15 * d + 1)})
+check([x for x in g if abs(2 * x - 5) <= 3] == [x for x in g if 1 <= x <= 4], "|2x - 5| <= 3 : [1, 4]")
+check([x for x in g if abs(x + 1) > 2] == [x for x in g if x < -3 or x > 1], "|x + 1| > 2")
+for x in rats:
+    check((3 * x - 2) ** 2 - (x + 4) ** 2 == (2 * x - 6) * (4 * x + 2), "factorisation (2x - 6)(4x + 2)")
+check([x for x in g if (3 * x - 2) ** 2 <= (x + 4) ** 2] == [x for x in g if F(-1, 2) <= x <= 3], "S = [-1/2, 3]")
+for x in rats:
+    if x != -2:
+        check((x - 1) / (x + 2) - 2 == (-x - 5) / (x + 2), "quotient reduit")
+check([x for x in g if x != -2 and (x - 1) / (x + 2) >= 2] == [x for x in g if -5 <= x < -2], "S = [-5, -2[")
+check((-F(-6) - 5) / (F(-6) + 2) < 0 and (-F(-3) - 5) / (F(-3) + 2) > 0 and (-F(0) - 5) / F(2) < 0, "signes du tableau")
+for x in rats:
+    check((x + 4) * (x - 3) == x * x + x - 12 and (x - 1) ** 2 == x * x - 2 * x + 1, "aires developpees")
+xa = F(13, 3)
+check(xa > 3 and (xa + 4) * (xa - 3) == (xa - 1) ** 2 == F(100, 9), "x = 13/3, aire 100/9")
+check([x for x in g if x > 3 and (x + 4) * (x - 3) > (x - 1) ** 2] == [x for x in g if x > F(13, 3)], "S = ]13/3, +inf[")
 print(f"all {ok} checks passed")

@@ -1,12 +1,13 @@
 # 2ème Sciences — Tome 1, Chapitre 4 : Arithmétique
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Sources (A5, D128, 2026-12-07) : `docs/content/sources/2s-sc.md`, chapitre 4 (types, niveaux et « Proposed 3 »). Niveaux : Ex1 devoir (gardé) ; Ex2 base (nouveau, remplace « Codes à trois chiffres » : le dénombrement n'apparaît dans aucun des 10 devoirs lus) ; Ex3 difficile (nouveau : « d divise 17 », n⁵ − n divisible par 10, restes imposés).
 - Programme 2005, p. 19 (activités numériques) : critères de divisibilité ; déterminer le reste de la division euclidienne d'un entier par 2, 3, 4, 5, 8, 9, 11, 25 et décider de sa divisibilité ; dénombrement (principe additif et arbres de choix) ; dénombrer les éléments d'un ensemble fini ; modéliser des situations faisant appel à la divisibilité et au dénombrement.
 - Manuel CNP (tome 1, p. 55–66) : division euclidienne a = bq + r avec 0 ≤ r < b (existence et unicité admises) ; si n divise x et y, alors n divise px, x + y et x − y (x ≥ y) ; critères par 2 et 5 (chiffre des unités), par 4 et 25 (nombre formé par les deux derniers chiffres), par 8 (trois derniers chiffres, pour un entier ≥ 100), par 3 et 9 (somme des chiffres), par 11 (d = S₁ − S₂, où S₁ est la somme des chiffres de rang impair et S₂ celle des chiffres de rang pair, comptés de droite à gauche ; si d < 0, on remplace d par d + 11p, p étant le plus petit entier naturel tel que d + 11p ≥ 0). Chaque critère donne aussi le reste.
-- Dénombrement : le manuel n'a pas de section dédiée ; seul l'exercice p. 62 (« Développer ses compétences ») utilise un arbre de choix selon les restes. Le principe additif et les arbres de choix sont des acquis de 1ère (programme p. 8) repris au programme de 2ème (p. 19) ; l'exercice 2 rappelle le principe additif.
+- Dénombrement : le manuel n'a pas de section dédiée ; seul l'exercice p. 62 (« Développer ses compétences ») utilise un arbre de choix selon les restes. Le principe additif et les arbres de choix sont des acquis de 1ère (programme p. 8) repris au programme de 2ème (p. 19) ; les devoirs de 2ème lus (docs/content/sources/2s-sc.md, chapitre 4) n'en ont aucun : il n'y a donc plus d'exercice de dénombrement ici (A5, 2026-12-07) ; l'arbre de choix sert seulement à une preuve par restes (exercice 1, question 4).
 - Outils autorisés : ce chapitre et les acquis de 1ère (décomposition en facteurs premiers, PGCD, PPCM, nombres premiers entre eux, cardinal d'un ensemble fini).
 - Notation : un entier écrit avec des lettres, comme 6a3b, est le nombre dont les chiffres sont, de gauche à droite, 6, a, 3 et b ; card(E) est le nombre d'éléments d'un ensemble fini E.
-- Toutes les valeurs sont vérifiées par `check_t1_ch04.py` (calcul exact, et énumération complète avec itertools pour les dénombrements).
+- Toutes les valeurs sont vérifiées par `check_t1_ch04.py` (calcul exact, et vérification exhaustive sur des milliers d'entiers).
 
 ---
 
@@ -19,7 +20,7 @@
 
    par 2, 5, 4, 25, 8, 3, 9 et 11.
 2. a) Déterminer les valeurs possibles du chiffre c pour que l'entier 4c17 ait pour reste 3 dans la division euclidienne par 9.
-   b) Déterminer les chiffres a et b pour que l'entier 6a3b soit divisible à la fois par 4 et par 11.
+   b) Déterminer les couples (a ; b) de chiffres pour que l'entier 6a3b soit divisible à la fois par 4 et par 11.
 3. Soit n un entier naturel. On pose
 
        x = n + 3     et     y = 2n + 1
@@ -112,90 +113,82 @@ D'après le b), une somme de deux carrés d'entiers naturels n'a jamais 3 pour r
 
 ---
 
-## Exercice 2 — Codes à trois chiffres : arbres de choix, principe additif et divisibilité
+## Exercice 2 — Chiffres inconnus, restes, divisibilité (niveau de base)
 
-La cantine d'un lycée attribue à chaque élève un code : c'est un nombre de trois chiffres deux à deux distincts, choisis parmi 1, 2, 3, 4 et 5 (par exemple 352 ou 241, mais pas 335 ni 207). On note E l'ensemble de tous ces codes.
-
-On rappelle le principe additif : si A et B sont deux parties disjointes d'un ensemble fini, alors card(A ∪ B) = card(A) + card(B).
-
-1. a) À l'aide d'un arbre de choix (chiffre des centaines, puis chiffre des dizaines, puis chiffre des unités), montrer que card(E) = 60.
-   b) Combien de codes de E sont supérieurs à 400 ?
-2. On note A₂ l'ensemble des codes de E divisibles par 2 et A₅ l'ensemble des codes de E divisibles par 5.
-   a) Calculer card(A₂) et card(A₅).
-   b) Expliquer pourquoi A₂ et A₅ sont disjoints. En déduire le nombre de codes divisibles par 2 ou par 5, puis le nombre de codes qui ne sont divisibles ni par 2 ni par 5.
-3. a) Écrire toutes les parties à trois éléments de l'ensemble {1, 2, 3, 4, 5}, avec la somme de leurs éléments.
-   b) En déduire le nombre de codes de E divisibles par 3, puis le nombre de codes de E divisibles par 9.
-4. a) Écrire la liste des nombres de deux chiffres distincts, choisis parmi 1, 2, 3, 4 et 5, qui sont divisibles par 4. En déduire le nombre de codes de E divisibles par 4.
-   b) Combien de codes de E sont divisibles par 25 ?
-5. a) Écrire la liste des codes de E divisibles à la fois par 3 et par 4.
-   b) En déduire le nombre de codes de E divisibles par 3 ou par 4. (On pourra séparer les codes divisibles par 3 et les codes divisibles par 4 mais pas par 3.)
-6. Soit n un code de E, de chiffres x (centaines), y (dizaines) et z (unités).
-   a) Montrer que n est divisible par 11 si et seulement si y = x + z.
-   b) En déduire la liste des codes de E divisibles par 11.
+1. Déterminer les couples (a ; b) de chiffres pour que l'entier 5a6b soit divisible à la fois par 5 et par 9.
+2. Sans effectuer de division, déterminer le reste de la division euclidienne de 2347 par 9, puis par 4.
+3. a) Montrer que pour tout entier naturel n, n² + 5n + 9 = (n + 2)(n + 3) + 3.
+   b) En déduire les entiers naturels n pour lesquels n + 2 divise n² + 5n + 9.
+4. Montrer que pour tout entier naturel n, le produit n(n + 1) est pair.
 
 ### Corrigé
 
-**1. a)** L'arbre de choix a trois niveaux :
+**1.** 5a6b est divisible par 5 si et seulement si son chiffre des unités est 0 ou 5 : b = 0 ou b = 5.
+Il est divisible par 9 si et seulement si la somme de ses chiffres 5 + a + 6 + b = 11 + a + b est divisible par 9.
 
-- chiffre des centaines : 5 branches (1, 2, 3, 4 ou 5) ;
-- de chaque branche partent 4 branches pour le chiffre des dizaines (les 4 chiffres non encore utilisés) ;
-- de chacune de ces branches partent 3 branches pour le chiffre des unités.
+- b = 0 : 11 + a est un multiple de 9 avec 0 ≤ a ≤ 9, donc 11 + a = 18 et a = 7 : l'entier 5760.
+- b = 5 : 16 + a est un multiple de 9, donc 16 + a = 18 et a = 2 : l'entier 5265.
 
-Chaque code correspond à un chemin de l'arbre et un seul. Le nombre de chemins est 5 × 4 × 3 = 60, donc card(E) = 60.
+Les solutions sont (a, b) = (7, 0) et (a, b) = (2, 5).
 
-**b)** Un code qui commence par 1, 2 ou 3 est inférieur à 400. Un code qui commence par 4 ou 5 est supérieur à 400 (le plus petit est 412).
-Codes commençant par 4 : il reste 4 choix pour les dizaines puis 3 pour les unités, soit 4 × 3 = 12 codes. De même, 12 codes commencent par 5.
-Ces deux ensembles sont disjoints ; par le principe additif, 12 + 12 = 24 codes sont supérieurs à 400.
+**2.** 2 + 3 + 4 + 7 = 16 et 16 = 9 + 7 : le reste de la division de 2347 par 9 est 7.
+Le reste de la division par 4 est celui du nombre formé par les deux derniers chiffres : 47 = 4 × 11 + 3, le reste est 3.
 
-**2. a)** Un code est divisible par 2 si et seulement si son chiffre des unités est pair, donc égal à 2 ou à 4. On construit l'arbre en commençant par les unités : 2 choix pour les unités, puis 4 pour les centaines, puis 3 pour les dizaines. card(A₂) = 2 × 4 × 3 = 24.
-Un code est divisible par 5 si et seulement si son chiffre des unités est 0 ou 5, donc 5 ici (le chiffre 0 n'est pas utilisé). card(A₅) = 1 × 4 × 3 = 12.
+**3. a)** (n + 2)(n + 3) + 3 = n² + 5n + 6 + 3 = n² + 5n + 9.
 
-**b)** Un code de A₂ ∩ A₅ aurait un chiffre des unités à la fois pair et égal à 0 ou 5, donc égal à 0 : c'est impossible. A₂ et A₅ sont disjoints.
-Par le principe additif : card(A₂ ∪ A₅) = 24 + 12 = 36 codes sont divisibles par 2 ou par 5.
-E est la réunion disjointe de A₂ ∪ A₅ et de l'ensemble des codes divisibles ni par 2 ni par 5. Ces derniers sont donc 60 − 36 = 24. (Contrôle : ce sont les codes terminés par 1 ou 3, soit 2 × 4 × 3 = 24.)
+**b)** n + 2 divise (n + 2)(n + 3). Donc n + 2 divise n² + 5n + 9 si et seulement si n + 2 divise la différence n² + 5n + 9 − (n + 2)(n + 3) = 3.
+Les diviseurs de 3 sont 1 et 3, et n + 2 ≥ 2, donc n + 2 = 3, soit n = 1.
+Contrôle : pour n = 1, n² + 5n + 9 = 15 = 3 × 5. Seul n = 1 convient.
 
-**3. a)** Les dix parties à trois éléments et leurs sommes :
+**4.** Si n est pair, n(n + 1) est pair. Si n est impair, n + 1 est pair, donc n(n + 1) est pair. Dans les deux cas n(n + 1) est pair : c'est le produit de deux entiers consécutifs.
 
-    {1, 2, 3} : 6     {1, 2, 4} : 7     {1, 2, 5} : 8     {1, 3, 4} : 8     {1, 3, 5} : 9
-    {1, 4, 5} : 10    {2, 3, 4} : 9     {2, 3, 5} : 10    {2, 4, 5} : 11    {3, 4, 5} : 12
+---
 
-**b)** Un code est divisible par 3 si et seulement si la somme de ses chiffres est divisible par 3. Ses trois chiffres forment donc l'une des parties {1, 2, 3}, {1, 3, 5}, {2, 3, 4} ou {3, 4, 5} (sommes 6, 9, 9 et 12).
-Avec les trois chiffres d'une partie donnée, un arbre de choix donne 3 × 2 × 1 = 6 codes. Les codes obtenus à partir de parties différentes sont différents ; par le principe additif, il y a 6 + 6 + 6 + 6 = 24 codes divisibles par 3.
-Divisibilité par 9 : la somme des chiffres doit être 9 ou 18 ; seules les parties {1, 3, 5} et {2, 3, 4} conviennent (somme 9). Il y a 6 + 6 = 12 codes divisibles par 9.
+## Exercice 3 — Un diviseur de 17, n⁵ − n, restes imposés (niveau difficile)
 
-**4. a)** Les multiples de 4 compris entre 12 et 54 sont 12, 16, 20, 24, 28, 32, 36, 40, 44, 48 et 52. On élimine ceux qui contiennent un chiffre autre que 1, 2, 3, 4, 5 (16, 20, 28, 36, 40, 48) et 44 (chiffres égaux). Il reste :
+1. Soit n un entier naturel. On pose a = 3n + 5 et b = 5n + 14.
+   a) Montrer que tout diviseur commun de a et de b divise 17. En déduire les valeurs possibles de PGCD(a, b).
+   b) Montrer que PGCD(a, b) = 17 si et seulement si n = 17k + 4, avec k entier naturel.
+   c) Calculer PGCD(a, b) pour n = 4 et pour n = 5.
+2. Soit n un entier naturel.
+   a) Vérifier que n⁵ − n = (n − 1)n(n + 1)(n² + 1).
+   b) Montrer que n⁵ − n est divisible par 2.
+   c) En distinguant les restes possibles de n dans la division euclidienne par 5, montrer que n⁵ − n est divisible par 5.
+   d) En déduire que n⁵ − n est divisible par 10. Que peut-on dire du chiffre des unités de n⁵ et de celui de n ?
+3. On cherche les entiers naturels n dont les restes dans les divisions euclidiennes par 3, par 4 et par 5 sont respectivement 2, 3 et 4.
+   a) Montrer que n est solution si et seulement si n + 1 est divisible par 3, par 4 et par 5.
+   b) En déduire que les solutions sont les entiers n = 60k − 1, avec k entier naturel non nul. Quelle est la plus petite solution ?
+   c) Donner les solutions comprises entre 100 et 300.
 
-    12     24     32     52
+### Corrigé
 
-Un code est divisible par 4 si et seulement si le nombre formé par ses deux derniers chiffres l'est, c'est-à-dire s'il se termine par 12, 24, 32 ou 52. Pour chacune de ces 4 fins, il reste 3 choix pour le chiffre des centaines. Il y a 4 × 3 = 12 codes divisibles par 4.
+**1. a)** Si d divise a et b, alors d divise 5a − 3b = 15n + 25 − 15n − 42 = −17, donc d divise 17. Comme 17 est premier, PGCD(a, b) = 1 ou PGCD(a, b) = 17.
 
-**b)** Un code est divisible par 25 si et seulement si ses deux derniers chiffres forment 00, 25, 50 ou 75. Seule la fin 25 est possible ici, et le chiffre des centaines vaut alors 1, 3 ou 4. Il y a 3 codes divisibles par 25 : 125, 325 et 425.
+**b)** PGCD(a, b) = 17 ⟺ 17 divise a et 17 divise b.
+Si 17 divise a = 3n + 5, alors 17 divise 6a = 18n + 30 = 17(n + 2) + (n − 4), donc 17 divise n − 4 = 6a − 17(n + 2). Comme n est un entier naturel, n − 4 ≥ −4 ; or aucun multiple de 17 n'est compris entre −4 et −1 : n − 4 est donc un multiple positif ou nul de 17, n − 4 = 17k avec k entier naturel, soit n = 17k + 4.
+Réciproquement, si n = 17k + 4 : a = 51k + 17 = 17(3k + 1) et b = 85k + 34 = 17(5k + 2), donc 17 divise a et b et PGCD(a, b) = 17.
 
-**5. a)** On part des 4 fins possibles pour la divisibilité par 4, puis on choisit le chiffre des centaines x pour que la somme des chiffres soit divisible par 3 :
+**c)** n = 4 : a = 17, b = 34, PGCD = 17. n = 5 : a = 20, b = 39 ; 5 ≠ 17k + 4, donc PGCD = 1 (en effet 20 = 2² × 5 et 39 = 3 × 13).
 
-- fin 12 : x ∈ {3, 4, 5} et 3 + x divisible par 3 donne x = 3 : 312.
-- fin 24 : x ∈ {1, 3, 5} et 6 + x divisible par 3 donne x = 3 : 324.
-- fin 32 : x ∈ {1, 4, 5} et 5 + x divisible par 3 donne x = 1 ou x = 4 : 132 et 432.
-- fin 52 : x ∈ {1, 3, 4} et 7 + x vaut 8, 10 ou 11 : aucun code.
+**2. a)** n⁵ − n = n(n⁴ − 1) = n(n² − 1)(n² + 1) = (n − 1)n(n + 1)(n² + 1).
 
-Les codes divisibles par 3 et par 4 sont 132, 312, 324 et 432 (4 codes).
+**b)** n(n + 1) est le produit de deux entiers consécutifs, donc il est pair ; il divise n⁵ − n, donc n⁵ − n est pair.
 
-**b)** L'ensemble des codes divisibles par 3 ou par 4 est la réunion disjointe de l'ensemble des codes divisibles par 3 (24 codes) et de l'ensemble des codes divisibles par 4 mais pas par 3 (12 − 4 = 8 codes).
-Par le principe additif, il y a 24 + 8 = 32 codes divisibles par 3 ou par 4.
+**c)** On note r le reste de n dans la division par 5 : n = 5q + r.
 
-**6. a)** De droite à gauche, z est de rang 1, y de rang 2 et x de rang 3. Donc S₁ = x + z, S₂ = y et d = x + z − y.
-Les trois chiffres sont distincts et compris entre 1 et 5, donc d ≥ 1 + 2 − 5 = −2 et d ≤ 5 + 4 − 1 = 8.
+- r = 0 : 5 divise n.
+- r = 1 : n − 1 = 5q, 5 divise n − 1.
+- r = 4 : n + 1 = 5q + 5, 5 divise n + 1.
+- r = 2 : n² + 1 = 25q² + 20q + 5 = 5(5q² + 4q + 1).
+- r = 3 : n² + 1 = 25q² + 30q + 10 = 5(5q² + 6q + 2).
 
-- Si d ≥ 0 : 0 ≤ d ≤ 8, et d est divisible par 11 seulement si d = 0.
-- Si d < 0 : d = −1 ou d = −2, donc p = 1 et d + 11 vaut 10 ou 9 : il n'est pas divisible par 11.
+Dans tous les cas un des facteurs est divisible par 5, donc 5 divise n⁵ − n.
 
-Donc n est divisible par 11 si et seulement si d = 0, c'est-à-dire y = x + z.
+**d)** n⁵ − n est divisible par 2 et par 5, qui sont premiers entre eux, donc par 10. Ainsi n⁵ − n se termine par 0 : n⁵ et n ont le même chiffre des unités.
 
-**b)** Il faut x + z ≤ 5 avec x ≠ z. Le chiffre y = x + z est alors automatiquement différent de x et de z (il est plus grand que chacun d'eux). Les parties {x, z} possibles sont :
+**3. a)** Si n = 3q + 2, alors n + 1 = 3(q + 1). De même n = 4q' + 3 donne n + 1 = 4(q' + 1), et n = 5q'' + 4 donne n + 1 = 5(q'' + 1).
+Réciproquement, si n + 1 = 3m avec m ≥ 1, alors n = 3(m − 1) + 2 et 0 ≤ 2 < 3 : le reste de n par 3 est 2 ; de même par 4 et par 5.
 
-- {1, 2}, avec y = 3 : 132 et 231 ;
-- {1, 3}, avec y = 4 : 143 et 341 ;
-- {1, 4}, avec y = 5 : 154 et 451 ;
-- {2, 3}, avec y = 5 : 253 et 352.
+**b)** n + 1 est un multiple commun de 3, 4 et 5, donc un multiple de PPCM(3, 4, 5) = 60 (car 3, 4 et 5 sont premiers entre eux deux à deux). Comme n + 1 ≥ 1 : n + 1 = 60k avec k ≥ 1, soit n = 60k − 1. La plus petite solution est 59 (59 = 3 × 19 + 2 = 4 × 14 + 3 = 5 × 11 + 4).
 
-Il y a 4 × 2 = 8 codes divisibles par 11. Contrôle : 132 = 11 × 12, 231 = 11 × 21, 143 = 11 × 13, 341 = 11 × 31, 154 = 11 × 14, 451 = 11 × 41, 253 = 11 × 23, 352 = 11 × 32.
+**c)** 100 ≤ 60k − 1 ≤ 300 ⟺ 101 ≤ 60k ≤ 301 ⟺ k ∈ {2, 3, 4, 5} : n ∈ {119, 179, 239, 299}.

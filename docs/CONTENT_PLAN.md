@@ -1,0 +1,126 @@
+# Content plan: 3 exercises per chapter, every class (D128)
+
+Owner's direction, 2026-12-06:
+- List 3 exercises for every chapter of every class.
+- See what the app can and cannot do for them.
+- Build the missing engine pieces and components.
+- Then build all of those exercises.
+- More exercises come later, as needed.
+
+Exercises are shared between sections wherever the programme allows it. Every list is checked against what Tunisian teachers really give: the séries and devoirs available online for that class and section.
+
+Each step says who does it, what comes out of it, and when it is done. **You:** marks a step where the owner reads, answers or approves. Steps are ticked here as they finish.
+
+## The size of it
+
+| Year | Chapter slots (all sections) | Different chapters | Chapters in two sections or more |
+|---|---|---|---|
+| 1ère | 16 | 16 | none (one class) |
+| 2ème | 19 | 19 | none (one programme for Sciences and Info) |
+| 3ème | 77 (M 23, Sc. exp 20, Tech 19, Info 15) | 42 | 19 |
+| Bac | 66 (M 19, Sc. exp 17, Tech 16, Info 14) | 33 | 16 |
+| **Total** | **178** | **110** | |
+
+- At 3 per slot, that is 534 exercises with no sharing. With sharing it is about 300 (A1, `docs/content/SHARING.md`).
+- Sharing has limits. The same chapter title can be deeper in Maths than in Sc. exp. A shared exercise must stay inside the programme of every section it is tagged for.
+- Playable today: 33 exercises in 16 chapter slots (3ème Sc. exp, Bac Maths, Bac Sc. exp).
+- Already written as exercise lists, not yet built:
+  - 1ère: 32 exercises (2 per chapter);
+  - 2ème Sc.: 38 exercises;
+  - 3ème Sc. exp: 40 exercises.
+  - Their gap map: `docs/exercises/COMPONENTS_NEEDED.md`.
+- Bac Maths: 18 papers noted in `docs/bac/maths`, with their own capability plan (`CAPABILITIES_PLAN.md`).
+
+## Rules for every exercise in this plan
+
+1. **Follow the Tunisian way of teaching.** Before writing a chapter's exercises, read what is given for that chapter in that class and section:
+   - the CNP textbook and the official programme (`curriculumMap.json` → `sources`, sigmaths.net);
+   - séries and devoirs (contrôle, synthèse) on devoir.tn, sigmaths.net and tadris.tn, for that class and section;
+   - for the Bac, the official papers.
+
+   Write down which ones were read (title and link) in the chapter's file.
+2. **Our own text.** Online séries and devoirs show the question types, the order, the notation and the level. Our exercises are written by us, never copied. A bac exercise keeps the official statement, but its explanation is ours.
+3. **The 3 exercises of a chapter cover its question types.** One basic, one classic devoir, one bac-style (or end-of-term style below the Bac), and together they cover every question type the séries and devoirs ask in that chapter. If the 3 cannot cover them all, the gap map lists the question types left out, so the engine is built for them anyway.
+4. **Shared first.** An exercise is written once and tagged for every section whose programme contains all of it. A section gets its own exercise only where its programme differs.
+5. **Every answer is checked by a script** (`check_*.py`, as in the existing lists), and later by the engine (hard rule 1).
+6. **`reviewed: false`** until a Tunisian maths teacher reads it.
+
+## Phase A: the lists (exercises on paper, nothing in the app yet)
+
+| Step | What | Who | Done when |
+|---|---|---|---|
+| A1 | **Chapter-sharing table.** For each year, which chapters of which sections share a programme, and where Maths goes further. Built from `curriculumMap.json` and the programmes. | me | one table per year in `docs/content/SHARING.md` (done) |
+| A2 | **You:** read the sharing table (10 minutes); say if a pair should not share. | owner | yes, or corrections |
+| A3 | **Sources per chapter.** For every chapter, a short list of séries and devoirs found online for that class and section (title, link, question types seen). Also collect the bac papers 2022–2026 of SE, ST and SI (the M papers are in `docs/bac/maths`), and settle the «To check» list of `SHARING.md`. | parallel sessions, one per class | a sources section in each chapter file |
+| A4 | **Write the missing exercises, by topic, not by class.** For each topic of `SHARING.md`, the 3 per chapter by its filling rule: shared exercises written once and tagged for every section in the share, plus each deeper section's own one. Bac year: 2 shared + 1 from each section's own bac paper per chapter (our own where a chapter has no bac exercise, such as coniques). With check scripts. | parallel sessions, one per year and family of topics (for example 3ème analysis, 3ème geometry, Bac analysis…) | `docs/exercises/<year>/<topic>.md`, every `check_*.py` passes |
+| A5 | **Top up the existing lists** to 3 per chapter (1ère and 2ème have 2 per chapter), with the same online check as A3. | parallel sessions | 3 per chapter everywhere |
+| A6 | **One question per exercise is checked by an independent solver** (another session solves from the statement alone), as was done for 1ère. | sessions | no wrong answer left |
+| A7 | **You:** read one chapter per class (about 6 chapters). Do they feel like real Tunisian devoirs? | owner | yes, or what to change |
+
+## Phase B: the gap map (what the app can and cannot do)
+
+| Step | What | Who | Done when |
+|---|---|---|---|
+| B1 | **Question types.** Every question of every exercise gets a type ("limit at a point", "sign table", "vector equality", "Bézout equation", …) and the line/component it needs. Same format as `docs/exercises/component_maps/`. | parallel sessions | one map per class |
+| B2 | **Merge into one list of missing pieces** (engine modules, line templates, components), each with the number of exercises and chapters it unlocks. | me | `docs/content/MISSING_PIECES.md`, ranked |
+| B3 | **Build order.** Pieces in the order that unlocks the most chapters, each with a pilot exercise. Pieces that need new screens are marked "mockup first". | me | an order table in the same file |
+| B4 | **You:** approve the list and the order. | owner | yes, or a new order |
+
+Expected (to be confirmed by B2), from the existing maps and the Bac Maths plan:
+- functions given by the exercise;
+- intervals and sign tables;
+- sequences;
+- integrals;
+- vectors and plane geometry (GeometryCanvas);
+- space geometry;
+- complex numbers;
+- arithmetic;
+- statistics.
+
+## Phase C: build the missing pieces (rolling, one piece at a time)
+
+For each piece, in the B3 order:
+
+| Step | What | Who | Done when |
+|---|---|---|---|
+| C1 | **Mockup**, only for a piece with a new screen (GeometryCanvas, for example). | me | a canvas link |
+| C2 | **You:** say yes to the mockup. | owner | yes |
+| C3 | **Build the piece** with its tests (engine first, then lines, then the component), like D126. | one session | tests green, `npm run check` green |
+| C4 | **Pilot exercise** built on it, from stage 0 to stage 5 of `docs/NEW_EXERCISE.md`, then checked on the simulator. | one writer session + me | the pilot plays end to end |
+| C5 | **Its batch starts** (phase D) while the next piece is built. | | |
+
+Pieces do not wait for each other unless one needs another (the transformations need complex numbers, for example).
+
+## Phase D: build the exercises (batches, behind each piece)
+
+| Step | What | Who | Done when |
+|---|---|---|---|
+| D1 | **A batch** = every exercise that the finished pieces now make fully buildable. One writer session per exercise (as in wave 1), stages 0 to 4. | writer sessions | each one «ready to register» |
+| D2 | **Register, one at a time**, and do the simulator pass. | me | registered, Ready, sim-checked |
+| D3 | **Shared exercise:** tagged for all its sections in `curriculumMap.json`; it shows in each class. | me | it appears in every class it belongs to |
+| D4 | **Full check, log, commit.** One commit per batch. | me, commit on your word | committed |
+| D5 | **You:** play 2 or 3 exercises of the batch (15 minutes). | owner | yes, or bugs sent back |
+
+## Phase E: before launch
+
+| Step | What | Who |
+|---|---|---|
+| E1 | Teacher reading of the derja and of the exercises (start as early as phase A: it is slow). | owner finds the teacher |
+| E2 | Each class shows only chapters that have exercises; the others show «Bientôt». | me |
+| E3 | The launch list (accounts, payment codes, the AI server, privacy pages, store accounts): see `launch-and-pricing-plan`. | owner + me |
+
+## Where we are
+
+- [x] A1 sharing table: `docs/content/SHARING.md` (2026-12-06)
+- [x] A2 owner reads it: filling rule and sharing table OK; the 11 faded chapters get 1 exercise each, built last (2026-12-06)
+- [x] A3 sources per chapter: `docs/content/sources/` (10 classes, about 500 documents) + corrections in SHARING.md (2026-12-06)
+- [x] A4 + A5 (2026-12-07): 14 writers, `python3 -I tools/content/coverage.py --run` = 178/178 slots, 0 errors, every check script passes. 332 index entries (254 own, 41 real bac exercises, 37 app exercises), 34 new bac transcriptions in `docs/bac/sciences-*`. Brief `docs/content/A4_BRIEF.md`, split `A4_UNITS.json`, indexes `docs/exercises/index/`. Owner questions: `docs/content/A4_QUESTIONS.md`.
+- [x] A5 done with A4 (above)
+- [x] A6 (2026-12-07): 8 units re-solved from the statements alone (the other 6 had been during A4/A5) and the 34 bac transcriptions read against the PDF pages. 1 wrong value (a drawing hint), 0 transcription errors that change an answer; 37 fixes applied by the writers (`docs/content/a6/FIXES.md`, reports in `docs/content/a6/`). `coverage.py --run` = 178/178, 0 errors; 336 index entries. READMEs of `docs/exercises/` now generated by `tools/content/list.py`. New owner questions ★5 and ★6 in `docs/content/A4_QUESTIONS.md`.
+- [ ] A7 owner reads one chapter per class
+- [ ] B1 question types per class
+- [ ] B2 missing pieces, ranked
+- [ ] B3 build order
+- [ ] B4 owner approves
+- [ ] C/D pieces and batches (one line each, added after B4)
+- [ ] E launch

@@ -47,67 +47,17 @@ def positions(data):
 
 r2 = lambda t: round(float(t), 2)
 
-# ================= Exercice 1 : notes de 35 eleves =================
-X = [4, 6, 8, 9, 10, 11, 12, 14, 16, 18]
-n = [1, 3, 4, 5, 7, 5, 4, 3, 2, 1]
-N = sum(n)
-check(N == 35, "N = 35")
-check(max(n) == 7 and X[n.index(7)] == 10, "mode 10")
-check(sum(c * v for v, c in zip(X, n)) == 364, "somme n_i x_i = 364")
-m = mean(X, n)
-check(m == F(52, 5), "moyenne 10.4")
-check(sum(c * v * v for v, c in zip(X, n)) == 4090, "somme n_i x_i^2 = 4090")
-V = var(X, n)
-check(V == F(4090, 35) - F(52, 5) ** 2 and V == var_def(X, n), "variance (deux formules)")
-check(V == F(6088, 700) and round(float(F(4090, 35)), 3) == 116.857, "V = 60.88/7, 4090/35 ~ 116.857")
-check(round(float(V), 3) == 8.697, "V ~ 8.697")
-s = math.sqrt(V)
-check(round(s, 2) == 2.95 and round(s, 3) == 2.949, "sigma ~ 2.949")
-cum = [sum(n[:i + 1]) for i in range(len(n))]
-check(cum == [1, 4, 8, 13, 20, 25, 29, 32, 34, 35], "effectifs cumules")
-data = expand(X, n)
-Q1, Me, Q3 = positions(data)
-check((N // 4 + 1, N // 2 + 1, 3 * N // 4 + 1) == (9, 18, 27), "rangs 9, 18, 27")
-check((Q1, Me, Q3) == (9, 10, 12), "Q1 = 9, Me = 10, Q3 = 12")
-check(Q3 - Q1 == 3, "ecart interquartile 3")
-check(min(data) == 4 and max(data) == 18, "min 4, max 18")
-check(sum(1 for t in data if Q1 <= t <= Q3) == 21, "21 notes dans [Q1, Q3]")
-le = lambda v: sum(1 for t in data if t <= v)
-ge = lambda v: sum(1 for t in data if t >= v)
-check((le(Q1), ge(Q1), le(Me), ge(Me), le(Q3), ge(Q3)) == (13, 27, 20, 22, 29, 10), "comptages <= et >=")
-check(4 * le(Q1) >= N and 4 * ge(Q1) >= 3 * N and 2 * le(Me) >= N and 2 * ge(Me) >= N
-      and 4 * le(Q3) >= 3 * N and 4 * ge(Q3) >= N, "definition par les pourcentages (25 %, 50 %, 75 %)")
-check([r2(100 * F(c, N)) for c in (13, 27, 20, 22, 29, 10)] == [37.14, 77.14, 57.14, 62.86, 82.86, 28.57], "pourcentages")
-# intervalles [m - k s, m + k s]
-check((r2(float(m) - s), r2(float(m) + s)) == (7.45, 13.35), "[m - s, m + s]")
-check((r2(float(m) - 2 * s), r2(float(m) + 2 * s)) == (4.50, 16.30), "[m - 2s, m + 2s]")
-check((r2(float(m) - 3 * s), r2(float(m) + 3 * s)) == (1.55, 19.25), "[m - 3s, m + 3s]")
-c1 = sum(1 for t in data if float(m) - s <= t <= float(m) + s)
-c2 = sum(1 for t in data if float(m) - 2 * s <= t <= float(m) + 2 * s)
-c3 = sum(1 for t in data if float(m) - 3 * s <= t <= float(m) + 3 * s)
-check((c1, c2, c3) == (25, 33, 35), "effectifs 25, 33, 35")
-check((r2(100 * F(c1, N)), r2(100 * F(c2, N)), r2(100 * F(c3, N))) == (71.43, 94.29, 100.0), "pourcentages")
-# harmonisation y = 0.8 x + 4
-a, b = F(4, 5), 4
-h = lambda t: a * t + b
-check(h(20) == 20 and h(0) == 4 and h(4) == F(36, 5) and h(18) == F(92, 5), "y(20) = 20, y(4) = 7.2, y(18) = 18.4")
-Y = [h(t) for t in X]
-check(mean(Y, n) == a * m + b == F(308, 25), "nouvelle moyenne 12.32")
-check(var(Y, n) == a * a * V, "nouvelle variance")
-check(round(math.sqrt(var(Y, n)), 2) == 2.36 and round(0.8 * s, 3) == 2.359, "nouvel ecart-type ~ 2.36")
-dY = expand(Y, n)
-q1y, mey, q3y = positions(dY)
-check((q1y, mey, q3y) == (h(Q1), h(Me), h(Q3)) == (F(56, 5), 12, F(68, 5)), "Q1' = 11.2, Me' = 12, Q3' = 13.6")
-check(q3y - q1y == F(12, 5), "nouvel ecart interquartile 2.4")
-ge10 = sum(1 for t in data if t >= 10)
-ge10y = sum(1 for t in dY if t >= 10)
-check((ge10, ge10y) == (22, 31), "22 puis 31 notes >= 10")
-check(all((h(t) >= 10) == (t >= F(15, 2)) for t in X), "y >= 10 <=> x >= 7.5")
-check((r2(100 * F(22, 35)), r2(100 * F(31, 35))) == (62.86, 88.57), "62.86 % puis 88.57 %")
-# ecarts reduits
-zA = (13 - float(m)) / s
-zB = (14 - 11.5) / 3.2
-check(round(zA, 2) == 0.88 and zB == 0.78125 and zA > zB, "Ali 0.88 > Sami 0.78")
+# ================= Exercice 1 : croissance d'une plante =================
+x1 = [1, 2, 3, 4, 5, 6]
+y1 = [14, 17, 23, 26, 29, 35]
+one = [1] * 6
+check(mean(x1, one) == F(7, 2) and sum(v * v for v in x1) == 91, "x moyen 3.5, somme des carres 91")
+check(var(x1, one) == F(35, 12) == var_def(x1, one), "V(x) = 35/12")
+check(round(math.sqrt(F(35, 12)), 2) == 1.71, "sigma_x ~ 1.71")
+check(sum(y1) == 144 and mean(y1, one) == 24, "y moyen 24")
+b1 = 24 - 4 * F(7, 2)
+check(b1 == 10, "b = 10")
+check(4 * 8 + b1 == 42 and (50 - b1) / 4 == 10, "estimations 42 cm et semaine 10")
 
 # ================= Exercice 2 Partie A : tableau a deux entrees (50 eleves) =================
 xs = [0, 2, 4, 6]          # heures de sport par semaine
@@ -175,5 +125,34 @@ check(G == ((G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2), "G milieu de [G1G2] (part
 check(slope * F(9, 2) + icpt == 2325, "estimation pour 4.5 h : 2325 m")
 xe = (2500 - icpt) / slope
 check(xe == F(143, 24) and round(float(xe), 2) == 5.96, "2500 m <=> x ~ 5.96 h")
+
+
+# ================= Exercice 3 : consommation d'eau (Mayer) =================
+x3 = list(range(1, 11))
+y3 = [52, 55, 57, 61, 62, 66, 69, 70, 74, 77]
+check(sum(x3) == 55 and sum(y3) == 643, "sommes 55 et 643")
+G3 = (F(sum(x3), 10), F(sum(y3), 10))
+check(G3 == (F(11, 2), F(643, 10)), "G(5.5, 64.3)")
+g1 = (F(sum(x3[:5]), 5), F(sum(y3[:5]), 5))
+g2 = (F(sum(x3[5:]), 5), F(sum(y3[5:]), 5))
+check(sum(y3[:5]) == 287 and sum(y3[5:]) == 356, "sommes 287 et 356")
+check(g1 == (3, F(574, 10)) and g2 == (8, F(712, 10)), "G1(3, 57.4), G2(8, 71.2)")
+a3 = (g2[1] - g1[1]) / (g2[0] - g1[0])
+b3 = g1[1] - a3 * g1[0]
+check(a3 == F(276, 100) and b3 == F(4912, 100), "y = 2.76 x + 49.12")
+check(a3 * G3[0] + b3 == G3[1] and a3 * F(11, 2) == F(1518, 100), "G sur la droite (15.18 + 49.12)")
+fit = [a3 * x + b3 for x in x3]
+check(fit[:5] == [F(5188, 100), F(5464, 100), F(5740, 100), F(6016, 100), F(6292, 100)], "valeurs ajustees 1..5")
+e = [y - f for y, f in zip(y3, fit)]
+check(e[:5] == [F(12, 100), F(36, 100), F(-40, 100), F(84, 100), F(-92, 100)], "ecarts 1..5")
+check(e[5:] == [F(32, 100), F(56, 100), F(-120, 100), F(4, 100), F(28, 100)], "ecarts 6..10")
+check(sum(e[:5]) == 0 and sum(e[5:]) == 0, "sommes des ecarts nulles")
+far = max(range(10), key=lambda i: abs(e[i]))
+check(x3[far] == 8 and 2014 + 8 == 2022 and abs(e[far]) == F(12, 10), "ecart maximal en 2022")
+check(a3 * 12 + b3 == F(8224, 100) and a3 * 12 == F(3312, 100), "estimation 2026 : 82.24")
+check((90 - b3) == F(4088, 100) and round(float((90 - b3) / a3), 2) == 14.81, "x > 14.81")
+first = min(x for x in range(1, 100) if a3 * x + b3 > 90)
+check(first == 15 and 2014 + first == 2029, "a partir de 2029")
+check(a3 * 14 + b3 == F(8776, 100) and a3 * 15 + b3 == F(9052, 100), "87.76 et 90.52")
 
 print(f"all {ok} checks passed")

@@ -5,6 +5,9 @@
 - Manuel CNP : définition u·v = OA × OB × cos(angle AOB) (angle géométrique), propriétés, formule d'Al-Kashi, produit scalaire et projection orthogonale, expression analytique xx' + yy' dans une base orthonormée, lignes de niveau (AM·AB = k, MA·MB = k, MA² − MB² = k), théorème de la médiane, hauteurs d'un triangle.
 - Notation : vec(AB) est le vecteur AB et AB la distance ; AB·AC est le produit scalaire des vecteurs vec(AB) et vec(AC) ; × est le produit de deux nombres.
 - Outils autorisés : ce chapitre et les acquis antérieurs (vecteurs, repères, équations de droites, cosinus d'un angle aigu, valeurs pour π/6, π/4, π/3). Pas d'angles orientés ni de trigonométrie des réels (chapitres 2 et 3).
+- Créneaux (A5, D128) : `3s-se.produit-scalaire-dans-le-plan`, et aussi `3s-m.produit-scalaire-dans-le-plan`, `3s-st.produit-scalaire-dans-le-plan`, `3s-si.produit-scalaire` (SHARING.md T9 : SHARE ALL ; A3 : l'Info traite aussi les lignes de niveau). Les trois exercices n'utilisent ni angle orienté ni trigonométrie des réels, et conviennent donc aux quatre sections quel que soit l'ordre de leurs chapitres.
+- Niveaux (A5) : Exercice 1 « devoir » (gardé), Exercice 2 « hard » (gardé), Exercice 3 « basic » (nouveau : QCM avec justification + orthocentre par AB·AM = k).
+- Sources suivies (`docs/content/sources/`) : 3s-se psp (« QCM of 4 plus the orthocentre exercise », sg:159), 3s-m psp (orthocentre via AB·AM, sg:372 ; lignes de niveau 9/9 DC1), 3s-st PS (QCM u·v = v·w), 3s-si PS (lignes de niveau, médiane).
 - Toutes les valeurs sont vérifiées par `check_t2_ch01.py` (calcul exact : fractions et nombres de la forme a + b√3).
 
 ---
@@ -187,3 +190,67 @@ C'est normal : les angles AKH et ALH sont droits (K et L sont des pieds de haute
 
 **c)** vec(AM) = (x + 3, y + 1) et vec(AB) = (8, 0), donc AM·AB = 8(x + 3).
 AM·AB = 56 ⟺ x + 3 = 7 ⟺ x = 4. C'est la droite d'équation x = 4, qui passe par C(4, 6), K(4, −1) et H(4, 0) : c'est la hauteur du triangle ABC issue de C.
+
+---
+
+## Exercice 3 — QCM et orthocentre
+
+### Partie A — QCM
+
+Pour chaque question, une seule des trois réponses proposées est exacte. Indiquer laquelle, en justifiant.
+
+1. u et v sont deux vecteurs tels que ‖u‖ = 2, ‖v‖ = 3 et u·v = −3. L'angle géométrique des vecteurs u et v mesure :
+   a) π/3      b) 2π/3      c) 5π/6
+2. Avec les mêmes vecteurs, ‖u + v‖ est égal à :
+   a) 1      b) √7      c) √13
+3. Le plan est muni d'un repère orthonormé. On donne A(1, 2), B(3, −1) et C(4, 4). Le triangle ABC est :
+   a) rectangle en A      b) rectangle en B      c) équilatéral
+4. u, v et w sont trois vecteurs, u non nul, tels que u·v = u·w. Alors :
+   a) v = w      b) u est orthogonal à v − w      c) v est orthogonal à w
+
+### Partie B — Orthocentre d'un triangle
+
+ABC est un triangle tel que AB = 4, AC = 3 et l'angle géométrique BAC mesure π/3.
+
+1. a) Calculer AB·AC.
+   b) Calculer la distance BC.
+2. Soit Δ₁ l'ensemble des points M du plan tels que AB·AM = 6.
+   a) Vérifier que C appartient à Δ₁.
+   b) Montrer que M ∈ Δ₁ ⟺ AB·CM = 0. En déduire que Δ₁ est la hauteur du triangle ABC issue de C.
+   c) On note K le pied de cette hauteur. Calculer AK.
+3. Soit Δ₂ l'ensemble des points M du plan tels que AC·AM = 6. Montrer que Δ₂ est la hauteur du triangle ABC issue de B.
+4. Les droites Δ₁ et Δ₂ se coupent en un point H.
+   a) Justifier que AB·AH = 6 et AC·AH = 6.
+   b) En déduire que AH·BC = 0. Que peut-on dire des trois hauteurs du triangle ABC ?
+
+### Corrigé
+
+**Partie A**
+
+1. **Réponse b).** Soit θ l'angle géométrique de u et v. u·v = ‖u‖ × ‖v‖ × cos θ, donc cos θ = −3/6 = −1/2 < 0 : θ est obtus. L'angle de u et −v est π − θ, et u·(−v) = 3, donc cos(π − θ) = 3/6 = 1/2 ; π − θ est aigu, donc π − θ = π/3 et θ = 2π/3.
+2. **Réponse b).** ‖u + v‖² = ‖u‖² + 2 u·v + ‖v‖² = 4 − 6 + 9 = 7, donc ‖u + v‖ = √7.
+3. **Réponse a).** vec(AB) = (2, −3) et vec(AC) = (3, 2), donc AB·AC = 6 − 6 = 0 : (AB) ⟂ (AC), le triangle est rectangle en A. (Il n'est pas équilatéral : AB² = 13 mais BC² = 1 + 25 = 26 ; il n'est pas rectangle en B : BA·BC = (−2)(1) + (3)(5) = 13 ≠ 0.)
+4. **Réponse b).** u·v = u·w ⟺ u·v − u·w = 0 ⟺ u·(v − w) = 0 : u est orthogonal à v − w. La réponse a) est fausse : avec u = (1, 0), v = (0, 1) et w = (0, 2), on a u·v = u·w = 0 mais v ≠ w ; la réponse c) aussi : v·w = 2 ≠ 0.
+
+**Partie B**
+
+**1. a)** AB·AC = AB × AC × cos(π/3) = 4 × 3 × 1/2 = 6.
+
+**b)** BC² = AB² + AC² − 2 AB·AC = 16 + 9 − 12 = 13, donc BC = √13.
+
+**2. a)** AB·AC = 6 (question 1. a)), donc C ∈ Δ₁.
+
+**b)** AB·AM = AB·(vec(AC) + vec(CM)) = AB·AC + AB·CM = 6 + AB·CM. Donc
+
+    M ∈ Δ₁ ⟺ AB·AM = 6 ⟺ AB·CM = 0
+
+Δ₁ est donc l'ensemble des points M tels que vec(CM) = 0 ou (CM) ⟂ (AB) : c'est la droite passant par C et perpendiculaire à (AB), c'est-à-dire la hauteur issue de C.
+
+**c)** K est le projeté orthogonal de C sur (AB), donc AB·AK = AB·AC = 6. Comme 6 > 0, vec(AK) et vec(AB) ont le même sens : AB × AK = 6, donc AK = 6/4 = 3/2.
+
+**3.** De même, AC·AM = AC·AB + AC·BM = 6 + AC·BM, donc M ∈ Δ₂ ⟺ AC·BM = 0 : Δ₂ est la droite passant par B et perpendiculaire à (AC), c'est-à-dire la hauteur issue de B.
+
+**4. a)** H ∈ Δ₁, donc AB·AH = 6 ; H ∈ Δ₂, donc AC·AH = 6.
+
+**b)** vec(BC) = vec(AC) − vec(AB), donc AH·BC = AH·AC − AH·AB = 6 − 6 = 0. Donc (AH) ⟂ (BC) : H est aussi sur la hauteur issue de A. Les trois hauteurs du triangle ABC sont concourantes en H, l'orthocentre du triangle.
+

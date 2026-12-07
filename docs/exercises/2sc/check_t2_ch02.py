@@ -119,56 +119,53 @@ check(2 ** 12 == 4096 and 2 ** 13 == 8192, "2^12, 2^13")
 check(round(float(V[12]), 4) == 0.0195 and round(float(V[13]), 4) == 0.0098, "V12, V13 arrondis")
 
 # ================= Exercice 2 =================
-# Partie A : year-by-year simulation
-aA = [F(5000)]; bB = [F(5000)]
-for n in range(300):
-    aA.append(aA[-1] + F(6, 100) * 5000)
-    bB.append(bB[-1] + F(5, 100) * bB[-1])
-check((aA[1], aA[2], bB[1], bB[2]) == (5300, 5600, 5250, F(55125, 10)), "a1, a2, b1, b2")
-check(all(aA[n] == 5000 + 300 * n for n in range(301)), "a_n = 5000 + 300n")
-check(all(bB[n] == 5000 * F(105, 100) ** n for n in range(301)), "b_n = 5000 * 1.05^n")
-table_a = [5300, 5600, 5900, 6200, 6500, 6800, 7100, 7400, 7700, 8000]
-table_b = ["5250", "5512.5", "5788.125", "6077.531", "6381.408", "6700.478", "7035.502", "7387.277", "7756.641", "8144.473"]
-check([aA[n] for n in range(1, 11)] == table_a, "tableau a_n")
-check([r3(bB[n]) for n in range(1, 11)] == [F(s) for s in table_b], "tableau b_n arrondi au millime")
-# no rounding tie in the table (the millime rounding is unambiguous)
-check(all((bB[n] * 1000) % 1 != F(1, 2) for n in range(1, 11)), "pas de cas d'egalite d'arrondi")
-check(aA[5] > bB[5] and r3(aA[5] - bB[5]) == F("118.592"), "5 ans : A, 118.592 de plus")
-check(aA[10] < bB[10] and r3(bB[10] - aA[10]) == F("144.473"), "10 ans : B, 144.473 de plus")
-check(next(n for n in range(1, 301) if bB[n] > aA[n]) == 9, "plus petite duree 9 ans")
-check(all(aA[n] > bB[n] for n in range(1, 9)) and aA[8] == 7400 and bB[9] > aA[9], "a_n > b_n pour n <= 8")
-check(all(bB[n] > 6000 for n in range(4, 301)) and bB[3] < 6000, "b_n > 6000 <=> n >= 4")
-check(all((bB[n + 1] - aA[n + 1]) > (bB[n] - aA[n]) for n in range(4, 300)), "ecart croissant pour n >= 4")
-check(all(bB[n] > aA[n] for n in range(9, 301)), "B reste meilleure apres 9 ans")
+U = [F(1)]
+for n in range(400):
+    U.append(F(1, 2) * U[-1] + 3)
+check(U[1] == F(7, 2) and U[2] == F(19, 4) and U[3] == F(43, 8), "U1, U2, U3")
+check(U[1] - U[0] == F(5, 2) and U[2] - U[1] == F(5, 4), "differences 5/2, 5/4 : pas arithmetique")
+check(U[1] / U[0] == F(7, 2) and U[2] / U[1] == F(19, 14) and not is_geom(U[:3]), "quotients 7/2, 19/14 : pas geometrique")
+for c in [F(random.randint(-90, 90), random.randint(1, 7)) for _ in range(200)] + [F(-6)]:
+    V = [u + c for u in U]
+    check(all(V[n + 1] == F(1, 2) * V[n] + 3 + c / 2 for n in range(400)), "V_{n+1} = V_n/2 + 3 + c/2")
+    check(all(V[n + 1] == F(1, 2) * V[n] for n in range(400)) == (c == -6), "geometrique de raison 1/2 <=> c = -6")
+V = [u - 6 for u in U]
+check(V[0] == -5 and all(V[n] == -5 * F(1, 2) ** n and U[n] == 6 - 5 * F(1, 2) ** n for n in range(401)), "V_n, U_n")
+check(all(u < 6 for u in U), "U_n < 6")
+check(next(n for n in range(401) if 6 - U[n] < F(1, 100)) == 9 and 2 ** 8 == 256 and 2 ** 9 == 512, "n = 9")
+check(round(5 / 256, 4) == 0.0195 and round(5 / 512, 4) == 0.0098, "5/256, 5/512")
+s = t_ = 0
+for n in range(400):
+    s += V[n]; t_ += U[n]
+    check(s == -10 + 5 * F(1, 2) ** n and s == geo_sum(F(-5), F(1, 2), n + 1), "S_n")
+    check(t_ == 6 * n - 4 + 5 * F(1, 2) ** n, "T_n")
+check(sum(U[:4]) == F(117, 8) and F(8 + 28 + 38 + 43, 8) == F(117, 8), "T3 = 117/8")
 
-# Partie B : simulate the account year by year
-cap = F(0)
-deposits = []
-for year in range(2026, 2036):
-    cap += 600                      # versement du 1er janvier
-    deposits.append(year)
-    if year < 2035:
-        cap *= F(105, 100)          # interets ajoutes a la fin de l'annee
-check(len(deposits) == 10, "10 versements")
-C_formula = 600 * sum(F(105, 100) ** k for k in range(10))
-check(cap == C_formula, "C = 600 (1 + 1.05 + ... + 1.05^9)")
-check(all(2035 - (2026 + k) == 9 - k for k in range(10)), "duree 9 - k")
-# value of each deposit separately
-for k in range(10):
-    v = F(600)
-    for year in range(2026 + k, 2035):
-        v *= F(105, 100)
-    check(v == 600 * F(105, 100) ** (9 - k), "valeur du versement k")
-check(C_formula == 600 * geo_sum(F(1), F(105, 100), 10) == 12000 * (F(105, 100) ** 10 - 1), "C = 12000 (1.05^10 - 1)")
-check(r3(cap) == F("7546.736") and r3(cap - 6000) == F("1546.736"), "C ~ 7546.736, interets ~ 1546.736")
-# 5. annual amount for 10000
-coef = 20 * (F(105, 100) ** 10 - 1)
-check(coef == geo_sum(F(1), F(105, 100), 10), "coefficient = somme geometrique")
-check(round(float(coef), 6) == 12.577893, "coefficient ~ 12.577893")
-xmin = 10000 / coef
-check(r3(xmin) == F("795.046"), "x >= 795.046")
-check(795 * coef < 10000 <= 796 * coef, "795 ne suffit pas, 796 suffit")
-check(r3(795 * coef) == F("9999.425") and r3(796 * coef) == F("10012.002"), "capitaux avec 795 et 796")
+# ================= Exercice 3 =================
+W = [F(3)]
+for n in range(300):
+    W.append((4 * W[-1] - 2) / (W[-1] + 1))
+check(W[1] == F(5, 2) and W[2] == F(16, 7), "U1 = 5/2, U2 = 16/7")
+check(all(w > 2 for w in W), "U_n > 2 (admis, verifie)")
+check(W[1] - W[0] == F(-1, 2) and W[2] - W[1] == F(-3, 14), "pas arithmetique")
+check(W[1] / W[0] == F(5, 6) and W[2] / W[1] == F(32, 35) and not is_geom(W[:3]), "pas geometrique")
+for u in W[:300]:
+    nx = (4 * u - 2) / (u + 1)
+    check(nx - 2 == 2 * (u - 2) / (u + 1) and nx - 1 == 3 * (u - 1) / (u + 1), "U_{n+1} - 2, U_{n+1} - 1")
+Vh = [(w - 2) / (w - 1) for w in W]
+check(Vh[0] == F(1, 2) and all(Vh[n + 1] == F(2, 3) * Vh[n] for n in range(300)), "V geometrique q = 2/3, V0 = 1/2")
+check(all(Vh[n] == F(1, 2) * F(2, 3) ** n and 0 < Vh[n] <= F(1, 2) for n in range(301)), "V_n, 0 < V_n <= 1/2")
+check(all(W[n] == (2 - Vh[n]) / (1 - Vh[n]) for n in range(301)), "U_n = (2 - V_n)/(1 - V_n)")
+check(all(W[n] == F(4 * 3 ** n - 2 ** n, 2 * 3 ** n - 2 ** n) for n in range(301)), "U_n en fonction de n")
+check(F(36 - 4, 18 - 4) == F(16, 7), "n = 2")
+s = 0
+for n in range(300):
+    s += Vh[n]
+    check(s == F(3, 2) * (1 - F(2, 3) ** (n + 1)) and s < F(3, 2), "S_n < 3/2")
+check(all(W[n] - 2 == Vh[n] / (1 - Vh[n]) for n in range(301)), "U_n - 2 = V_n/(1 - V_n)")
+check(all(W[n + 1] < W[n] for n in range(300)), "U_n - 2 diminue")
+check(next(n for n in range(301) if W[n] - 2 < F(1, 100)) == 10, "plus petit n : 10")
+check(round(float(W[9] - 2), 4) == 0.0132 and round(float(W[10] - 2), 4) == 0.0087, "U9 - 2, U10 - 2")
 
 # ================= text hygiene of the exercise file =================
 md = os.path.join(os.path.dirname(os.path.abspath(__file__)), "T2_CH02_SUITES_GEOMETRIQUES.md")

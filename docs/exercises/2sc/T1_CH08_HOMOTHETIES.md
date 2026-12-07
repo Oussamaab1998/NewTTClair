@@ -1,6 +1,7 @@
 # 2ème Sciences — Tome 1, Chapitre 8 : Homothéties
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Sources (A5, D128, 2026-12-07) : `docs/content/sources/2s-sc.md`, chapitre 8 (types, niveaux et « Proposed 3 »). Niveaux : Ex1 difficile (gardé) ; Ex2 base (nouveau, remplace « Deux cercles tangents », type non trouvé dans les devoirs) ; Ex3 devoir (nouveau : application M ↦ M' définie par vec(MM') = 2 vec(MA) + 3 vec(MB), lieux de points).
 - Programme 2005, p. 22 (activités géométriques) : homothétie. Aptitudes : construire l'image d'un point par une homothétie, reconnaître l'image d'une figure, reconnaître qu'une application du plan est une homothétie ; résoudre des problèmes d'alignement, de concours, de construction et de lieux géométriques en utilisant les propriétés d'une homothétie.
 - Manuel CNP (tome 1, chapitre 8, p. 129–147) : homothétie de centre I et de rapport k (k réel non nul) : h(I, k)(M) = M' ⟺ vec(IM') = k vec(IM) ; un point, son image et le centre sont alignés ; propriété caractéristique vec(M'N') = k vec(MN), d'où (MN) // (M'N') et M'N' = |k| MN ; l'image d'une droite est une droite qui lui est parallèle, celle d'un cercle de centre O et de rayon R est le cercle de centre h(O) et de rayon |k| R ; le périmètre d'un polygone est multiplié par |k| et son aire par k² ; une homothétie conserve l'alignement, le milieu, le barycentre, les angles, le parallélisme, l'orthogonalité et le contact ; configuration du trapèze, cercles homothétiques et tangentes communes à deux cercles (activité 27), problèmes de lieux et de construction.
 - Outils autorisés : ce chapitre, les chapitres 5 à 7 (calcul vectoriel, barycentre, translations) et les acquis de 1ère année (Thalès, Pythagore, tangente perpendiculaire au rayon, angle inscrit dans un demi-cercle, cas d'égalité MA + MB = AB). Pas de rotation (chapitre 9). Les figures sont décrites en mots, sans repère.
@@ -83,70 +84,68 @@ Autre méthode : la tangente T à 𝒞 en A a pour image par h une droite parall
 
 ---
 
-## Exercice 2 — Deux cercles tangents : centres d'homothétie, alignement, tangentes communes
+## Exercice 2 — Rapport d'une homothétie, images d'un triangle (niveau de base)
 
-Soit 𝒞 le cercle de centre O et de rayon 3 et 𝒞' le cercle de centre O' et de rayon 1, avec OO' = 4.
+Soit ABC un triangle. On note I le milieu de [BC] et D le point tel que vec(AD) = (3/2) vec(AB).
 
-1. a) Montrer que 𝒞 et 𝒞' ont un seul point commun T, situé sur le segment [OO'], que l'on précisera. On note Δ_T la droite perpendiculaire à (OO') en T : justifier que Δ_T est tangente à 𝒞 et à 𝒞' en T.
-   b) On note h₁ l'homothétie de centre T et de rapport −1/3. Montrer que h₁(O) = O', puis que h₁(𝒞) = 𝒞'.
-2. Soit Δ une droite passant par T, distincte de (OO') et de Δ_T. Elle recoupe 𝒞 en M et 𝒞' en M'.
-   a) Montrer que h₁(M) = M'.
-   b) En déduire que les droites (OM) et (O'M') sont parallèles et que TM' = TM/3.
-   c) Montrer que la tangente à 𝒞 en M et la tangente à 𝒞' en M' sont parallèles.
-3. On note Ω le point tel que vec(ΩO') = (1/3) vec(ΩO) et h₂ l'homothétie de centre Ω et de rapport 1/3.
-   a) Montrer que Ω est le barycentre des points pondérés (O, −1) et (O', 3). Calculer OΩ et O'Ω, puis construire Ω.
-   b) Montrer que h₂(𝒞) = 𝒞'.
-   c) On reprend les points M et M' du 2. et on note M'' le point de 𝒞' diamétralement opposé à M'. Montrer que h₂(M) = M''. En déduire que les points Ω, M et M'' sont alignés.
-4. a) Construire les deux points P₁ et P₂ de 𝒞 tels que les droites (ΩP₁) et (ΩP₂) soient tangentes à 𝒞. On note P l'un de ces deux points. Calculer ΩP.
-   b) On note P' = h₂(P). Montrer que P' appartient à 𝒞' et que la droite (ΩP) est tangente à 𝒞' en P'.
-   c) Calculer ΩP' et PP'.
-5. Les droites Δ_T et (ΩP) se coupent en un point K.
-   a) Montrer que KP = KT et KT = KP'. En déduire que K est le milieu de [PP'].
-   b) Calculer KT. En donner une valeur approchée à 10⁻² près.
+1. a) Montrer que D est l'image de B par une homothétie h de centre A dont on précisera le rapport.
+   b) Construire le point E = h(C). Montrer que les droites (DE) et (BC) sont parallèles et que DE = (3/2) BC.
+2. a) Déterminer l'image de la droite (BC) par h.
+   b) On note J = h(I). Montrer que J est le milieu de [DE] et que les points A, I et J sont alignés.
+3. Soit h' l'homothétie de centre I qui transforme B en C. Déterminer son rapport. Que représente h' ?
+4. Exprimer l'aire du triangle ADE en fonction de l'aire 𝒜 du triangle ABC.
 
 ### Corrigé
 
-**1. a)** Soit T le point du segment [OO'] tel que OT = 3 ; alors O'T = 4 − 3 = 1. Donc T ∈ 𝒞 et T ∈ 𝒞'.
-Si un point N est sur les deux cercles, alors ON + NO' = 3 + 1 = 4 = OO'. L'égalité ON + NO' = OO' signifie que N est sur le segment [OO'] ; comme ON = 3, N = T. Le seul point commun est T.
-Δ_T est perpendiculaire en T au rayon [OT] de 𝒞 : elle est tangente à 𝒞 en T. Elle est aussi perpendiculaire en T au rayon [O'T] de 𝒞' : elle est tangente à 𝒞' en T.
+**1. a)** vec(AD) = (3/2) vec(AB) : D est l'image de B par l'homothétie h de centre A et de rapport 3/2.
 
-**b)** T est entre O et O', donc vec(TO) et vec(TO') sont de sens contraires ; TO = 3 et TO' = 1. Ainsi vec(TO') = −(1/3) vec(TO) : h₁(O) = O'.
-L'image de 𝒞 par h₁ est le cercle de centre h₁(O) = O' et de rayon |−1/3| × 3 = 1 : h₁(𝒞) = 𝒞'.
+**b)** E = h(C) est le point tel que vec(AE) = (3/2) vec(AC). Par la propriété caractéristique, vec(DE) = (3/2) vec(BC) : les vecteurs sont colinéaires, donc (DE) ∥ (BC), et DE = (3/2) BC.
 
-**2. a)** M est sur 𝒞 et M ≠ T. Le point h₁(M) est sur h₁(𝒞) = 𝒞', et sur la droite (TM) = Δ (un point, son image et le centre sont alignés). De plus h₁(M) ≠ T, car h₁(T) = T et M ≠ T. Or Δ coupe 𝒞' en exactement deux points, T et M'. Donc h₁(M) = M'.
+**2. a)** L'image de la droite (BC) est la droite passant par h(B) = D et h(C) = E : c'est la droite (DE), parallèle à (BC).
 
-**b)** h₁(O) = O' et h₁(M) = M', donc vec(O'M') = −(1/3) vec(OM) : les droites (OM) et (O'M') sont parallèles. De même vec(TM') = −(1/3) vec(TM), donc TM' = TM/3.
+**b)** Une homothétie conserve le milieu : I est le milieu de [BC], donc J = h(I) est le milieu de [DE].
+Un point, son image et le centre sont alignés : A, I et J = h(I) sont alignés.
 
-**c)** La tangente à 𝒞 en M est perpendiculaire à (OM) ; la tangente à 𝒞' en M' est perpendiculaire à (O'M'). Comme (OM) // (O'M'), ces deux tangentes sont parallèles. (On peut aussi dire : h₁ transforme la tangente à 𝒞 en M en une droite qui lui est parallèle et qui, par conservation du contact, est tangente à 𝒞' en M'.)
+**3.** I est le milieu de [BC], donc vec(IC) = −vec(IB) : h' est l'homothétie de centre I et de rapport −1, c'est-à-dire la symétrie centrale de centre I.
 
-**3. a)** vec(ΩO') = (1/3) vec(ΩO) ⟺ 3 vec(ΩO') − vec(ΩO) = 0 ⟺ (−1) vec(ΩO) + 3 vec(ΩO') = 0. Comme −1 + 3 = 2 ≠ 0, Ω est le barycentre de (O, −1) et (O', 3). Alors
+**4.** Une homothétie de rapport k multiplie les aires par k². Le triangle ADE est l'image de ABC par h, donc son aire est (3/2)² 𝒜 = (9/4) 𝒜.
 
-    vec(OΩ) = 3 / (−1 + 3) × vec(OO') = (3/2) vec(OO')
+---
 
-Donc OΩ = 6 et O'Ω = 6 − 4 = 2 : Ω est sur la demi-droite [OO'), au-delà de O'. Construction : on reporte O'Ω = 2 à partir de O', du côté opposé à O.
+## Exercice 3 — Application définie par une relation vectorielle, lieux géométriques (niveau devoir)
 
-**b)** Par définition de Ω, h₂(O) = O'. L'image de 𝒞 par h₂ est le cercle de centre O' et de rayon (1/3) × 3 = 1 : h₂(𝒞) = 𝒞'.
+Soit [AB] un segment de longueur 4 et O son milieu. On note G le barycentre des points pondérés (A, 2) et (B, 3).
 
-**c)** Soit N = h₂(M). Comme h₂(O) = O', la propriété caractéristique donne vec(O'N) = (1/3) vec(OM). D'après le 2. b), vec(O'M') = −(1/3) vec(OM). Donc vec(O'N) = −vec(O'M') : O' est le milieu de [M'N], c'est-à-dire N = M''.
-h₂(M) = M'' : le centre Ω, le point M et son image M'' sont alignés.
+1. a) Calculer AG et construire G.
+   b) Montrer que pour tout point M du plan, 2 vec(MA) + 3 vec(MB) = 5 vec(MG).
+2. Soit f l'application du plan qui à tout point M associe le point M' tel que
 
-**4. a)** La droite (ΩP) est tangente à 𝒞 en P si et seulement si (ΩP) ⟂ (OP), c'est-à-dire si et seulement si l'angle OPΩ est droit, donc si et seulement si P est sur le cercle de diamètre [OΩ].
-Le milieu de [OΩ] est T (car OT = 3 = OΩ/2) : le cercle de diamètre [OΩ] est le cercle de centre T et de rayon 3. Ce cercle et 𝒞 ont le même rayon 3 : un point commun est équidistant de O et de T, donc sur la médiatrice de [OT]. Cette médiatrice passe par le milieu de [OT], à la distance 3/2 < 3 de O : elle coupe 𝒞 en deux points P₁ et P₂, symétriques par rapport à (OO'), qui sont aussi à la distance 3 de T. Les points cherchés sont donc P₁ et P₂.
-Construction : on trace la médiatrice de [OT] (ou le cercle de centre T et de rayon 3) ; elle coupe 𝒞 en P₁ et P₂.
-Le triangle OPΩ est rectangle en P : ΩP² = OΩ² − OP² = 36 − 9 = 27, donc ΩP = √27 = 3√3.
+       vec(MM') = 2 vec(MA) + 3 vec(MB)
 
-**b)** P' = h₂(P) est sur h₂(𝒞) = 𝒞'.
-La droite (ΩP) passe par le centre Ω : son image par h₂ est une droite parallèle à (ΩP) passant par h₂(Ω) = Ω, c'est-à-dire (ΩP) elle-même. h₂ conserve le contact : (ΩP), tangente à 𝒞 en P, a pour image une droite tangente à h₂(𝒞) = 𝒞' en h₂(P) = P'. Donc (ΩP) est tangente à 𝒞' en P'.
+   a) Montrer que vec(GM') = −4 vec(GM). En déduire que f est une homothétie dont on précisera le centre et le rapport.
+   b) Construire A' = f(A) et B' = f(B). Calculer AA', BB' et A'B'.
+3. Soit 𝒞 le cercle de centre A et de rayon 1. Déterminer l'ensemble des points M' lorsque M décrit 𝒞.
+4. Soit Γ le cercle de diamètre [AB]. À tout point M de Γ, on associe le point N tel que vec(AN) = 3 vec(AM).
+   a) Montrer que N est l'image de M par une homothétie dont on précisera le centre et le rapport.
+   b) En déduire l'ensemble des points N lorsque M décrit Γ. Préciser son centre et son rayon.
 
-**c)** vec(ΩP') = (1/3) vec(ΩP), donc ΩP' = 3√3/3 = √3 et P' appartient au segment [ΩP]. Ainsi PP' = ΩP − ΩP' = 3√3 − √3 = 2√3.
-Contrôle : le triangle ΩP'O' est rectangle en P', donc ΩP'² = ΩO'² − O'P'² = 4 − 1 = 3.
+### Corrigé
 
-**5. a)** Les droites Δ_T et (ΩP) sont bien sécantes : sinon (ΩP) serait perpendiculaire à (OO') en Ω, et le triangle OPΩ aurait deux angles droits (en P et en Ω).
-(KT) est tangente à 𝒞 en T et (KP) est tangente à 𝒞 en P. Les triangles KTO et KPO sont rectangles en T et en P, donc
+**1. a)** 2 + 3 = 5 ≠ 0 et vec(AG) = (3/5) vec(AB), donc AG = (3/5) × 4 = 12/5 : G est sur [AB], à 12/5 de A.
 
-    KT² = KO² − OT² = KO² − 9     et     KP² = KO² − OP² = KO² − 9
+**b)** Par la relation de Chasles, 2 vec(MA) + 3 vec(MB) = 5 vec(MG) + (2 vec(GA) + 3 vec(GB)) = 5 vec(MG), car 2 vec(GA) + 3 vec(GB) = 0.
 
-D'où KT = KP. De même (KT) et (KP') sont tangentes à 𝒞' en T et en P' : KT² = KO'² − 1 = KP'², d'où KT = KP'.
-Ainsi KP = KP' ; comme K est sur la droite (PP') et que P ≠ P', K est le milieu de [PP'].
+**2. a)** vec(MM') = 5 vec(MG), donc vec(GM') = vec(GM) + vec(MM') = vec(GM) + 5 vec(MG) = vec(GM) − 5 vec(GM) = −4 vec(GM).
+Ainsi f(M) = M' ⟺ vec(GM') = −4 vec(GM) : f est l'homothétie de centre G et de rapport −4.
 
-**b)** KT = KP = PP'/2 = √3 ≈ 1.73.
+**b)** vec(GA') = −4 vec(GA) et vec(GB') = −4 vec(GB).
+Sur la droite (AB), on prend l'abscisse 0 pour A et 4 pour B ; G a pour abscisse 12/5.
+A' : 12/5 − 4(0 − 12/5) = 12/5 + 48/5 = 12 ; B' : 12/5 − 4(4 − 12/5) = 12/5 − 32/5 = −4.
+Donc A' est sur la demi-droite [AB), au-delà de B, avec AA' = 12, et B' est sur la demi-droite opposée à [AB), avec BB' = 8.
+A'B' = |−4| × AB = 16 (contrôle : 12 − (−4) = 16).
+
+**3.** L'image d'un cercle de centre A et de rayon 1 par une homothétie de rapport −4 est le cercle de centre f(A) = A' et de rayon |−4| × 1 = 4. Quand M décrit 𝒞, M' décrit le cercle de centre A' et de rayon 4.
+
+**4. a)** vec(AN) = 3 vec(AM) : N est l'image de M par l'homothétie de centre A et de rapport 3.
+
+**b)** Γ a pour centre O et pour rayon 2. Son image par h(A, 3) est le cercle de centre O' et de rayon 3 × 2 = 6, où vec(AO') = 3 vec(AO) = (3/2) vec(AB) : O' est sur [AB), avec AO' = 6. Quand M décrit Γ, N décrit ce cercle (il passe par A, image de A, et par le point B₁ tel que vec(AB₁) = 3 vec(AB)).

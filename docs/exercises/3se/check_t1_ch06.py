@@ -151,28 +151,70 @@ check(all(p(up[i]) < p(up[i + 1]) for i in range(len(up) - 1)), "p strictement c
 check(all(p(down[i]) > p(down[i + 1]) for i in range(len(down) - 1)), "p strictement decroissante sur [1, 2sqrt3[")
 check(all(p(x) > 8 * math.sqrt(3) for x in fine) and all(p(x) > 24 for x in up), "p entre ses valeurs aux bornes")
 check((2 * 1, 12 - 1) == (2, 11), "dimensions 2 x 11")
-# S(x) = 22
-check(1 + 44 == 45, "discriminant 45")
-s5 = math.sqrt(5)
-x1 = (3 * s5 - 1) / 2
-check(math.isclose(S(x1), 22) and S(F(1)) == 22, "S(1) = S(x1) = 22")
-check(0 < x1 < r3 and 2 < x1 and round(x1, 3) == 2.854, "x1 dans ]2, 2sqrt3[")
-check((-1 - 3 * s5) / 2 < 0, "racine negative rejetee")
-check(45 < 49 + 8 * math.sqrt(3), "45 < 49 + 8sqrt3")
-# exact arithmetic in Q(sqrt5): numbers (u, v) = u + v sqrt5
-def m5(a, b):
-    return (a[0] * b[0] + 5 * a[1] * b[1], a[0] * b[1] + a[1] * b[0])
-X1 = (F(-1, 2), F(3, 2))
-check(m5(X1, X1) == (F(23, 2), F(-3, 2)), "x1^2 = (23 - 3sqrt5)/2")
-height = (12 - F(23, 2), F(3, 2))
-check(height == (F(1, 2), F(3, 2)), "hauteur (1 + 3sqrt5)/2")
-width = (2 * X1[0], 2 * X1[1])
-check(width == (F(-1), F(3)), "largeur 3sqrt5 - 1")
-check(m5(width, height) == (F(22), F(0)), "aire = 22 exactement")
-check(round(3 * s5 - 1, 3) == 5.708 and round((1 + 3 * s5) / 2, 3) == 3.854, "valeurs approchees")
-# approximation affine en 2
-check(24 - 6 * 2 ** 2 == 0, "S'(2) = 0")
-check(S(F(41, 20)) == F(3196975, 100000), "S(2.05) = 31.96975")
-check(round(32 - float(S(F(41, 20))), 2) == 0.03, "erreur ~ 0.03")
+# ---------- Ex3 : f(x) = (x^2 + 3)/(x - 1)
+f3 = lambda x: (x * x + 3) / (x - 1)
+d3 = lambda x: (x - 3) * (x + 1) / (x - 1) ** 2
+for x in rats + grid:
+    if x == 1:
+        continue
+    check((2 * x * (x - 1) - (x * x + 3)) == x * x - 2 * x - 3 == (x - 3) * (x + 1), "Ex3 numerateur de f'")
+    check(close(numder(lambda t: (t * t + 3) / (t - 1), float(x)), float(d3(x)), 1e-4) or abs(x - 1) < F(1, 4), "Ex3 f' numerique")
+    if x > 1:
+        check(f3(x) >= 6 and (x * x + 3 - 6 * (x - 1) == (x - 3) ** 2), "Ex3 f >= 6 sur ]1,+inf[")
+check(f3(F(-1)) == -2 and f3(F(3)) == 6 and f3(F(0)) == -3 and d3(F(0)) == -3, "Ex3 f(-1), f(3), f(0), f'(0)")
+check(f3(F(2)) == 7 and d3(F(2)) == -3, "Ex3 B(2,7), pente -3")
+# f'(a) = -3 <=> 4a(a-2) = 0
+for a in rats + grid:
+    if a != 1:
+        check((d3(a) == -3) == (a in (0, 2)), "Ex3 f'(a) = -3 seulement en 0 et 2")
+        check((a * a - 2 * a - 3 + 3 * (a - 1) ** 2) == 4 * a * (a - 2), "Ex3 4a(a-2)")
+check(all(-3 * x + 13 == d3(F(2)) * (x - 2) + 7 for x in grid), "Ex3 T' : y = -3x + 13")
+check(all(-3 * x - 3 == d3(F(0)) * x + f3(F(0)) for x in grid), "Ex3 T : y = -3x - 3")
+left = [x for x in grid if x < 1]
+check(all(f3(x) <= -2 for x in left), "Ex3 max local -2 sur ]-inf,1[")
+check(f3(F(1) - F(1, 10 ** 6)) < -10 ** 5 and f3(F(1) + F(1, 10 ** 6)) > 10 ** 5, "Ex3 limites en 1")
+check(f3(F(-10 ** 6)) < -10 ** 5 and f3(F(10 ** 6)) > 10 ** 5, "Ex3 limites a l'infini")
+for x in grid:
+    if x != 1 and x not in (-1, 3):
+        s = d3(x)
+        check((s > 0) == (x < -1 or x > 3), "Ex3 signe de f'")
+
+# ---------- Ex4 : f(x) = (ax + b)/(x^2 + 1), a = 4, b = -3
+def f4g(a, b):
+    return lambda x: (a * x + b) / (x * x + 1)
+def d4g(a, b):
+    return lambda x: (-a * x * x - 2 * b * x + a) / (x * x + 1) ** 2
+for a, b in [(F(4), F(-3)), (F(2), F(5)), (F(-1), F(7, 3))]:
+    for x in rats[:60]:
+        check(close(numder(lambda t: (float(a) * t + float(b)) / (t * t + 1), float(x)), float(d4g(a, b)(x))), "Ex4 formule de f' generale")
+# Q1 : if (ax+b) vanishes at -1/2 and 2 then a = b = 0
+check(F(2) - F(-1, 2) == F(5, 2), "Ex4 Q1 : (5/2) a = 0")
+f4, d4 = f4g(F(4), F(-3)), d4g(F(4), F(-3))
+check(f4(F(0)) == -3 and d4(F(0)) == 4, "Ex4 f(0) = b = -3, f'(0) = a = 4")
+check(f4(F(2)) == 1 and f4(F(-1, 2)) == -4, "Ex4 f(2) = 1, f(-1/2) = -4")
+check(d4(F(2)) == 0 and d4(F(-1, 2)) == 0, "Ex4 f' nul en -1/2 et 2")
+for x in rats + grid:
+    check(-4 * x * x + 6 * x + 4 == -2 * (2 * x + 1) * (x - 2), "Ex4 -2(2x+1)(x-2)")
+    check(d4(x) == -2 * (2 * x + 1) * (x - 2) / (x * x + 1) ** 2, "Ex4 f' factorisee")
+    check(f4(x) - 1 == -(x - 2) ** 2 / (x * x + 1), "Ex4 f - 1")
+    check(f4(x) + 4 == (2 * x + 1) ** 2 / (x * x + 1), "Ex4 f + 4")
+    check(f4(x) - (4 * x - 3) == -x * x * (4 * x - 3) / (x * x + 1), "Ex4 f - T")
+    check(-4 <= f4(x) <= 1, "Ex4 -4 <= f <= 1")
+    if x not in (0, F(3, 4)):
+        check((f4(x) > 4 * x - 3) == (x < F(3, 4)), "Ex4 position par rapport a T")
+    if x not in (F(-1, 2), 2):
+        check((d4(x) > 0) == (F(-1, 2) < x < 2), "Ex4 signe de f'")
+check(f4(F(3, 4)) == 0 and all(f4(x) != 0 for x in grid if x != F(3, 4)), "Ex4 f(x) = 0 <=> x = 3/4")
+check(abs(f4(F(10 ** 6))) < F(1, 10 ** 5) and abs(f4(F(-10 ** 6))) < F(1, 10 ** 5), "Ex4 limite 0 a l'infini")
+check(f4(F(-10 ** 6)) < 0 and f4(F(10 ** 6)) > 0, "Ex4 signe aux bornes : 0- en -inf, 0+ en +inf")
+# number of solutions of f(x) = m : (x^2+1) m = ax + b  <=>  m x^2 - 4x + (m + 3) = 0
+def nsol(m):
+    if m == 0:
+        return 1
+    D = 16 - 4 * m * (m + 3)
+    return 0 if D < 0 else (1 if D == 0 else 2)
+for m in [F(k, 8) for k in range(-60, 30)]:
+    want = 0 if (m < -4 or m > 1) else (1 if m in (-4, 0, 1) else 2)
+    check(nsol(m) == want, f"Ex4 nombre de solutions pour m = {m}")
 
 print(f"all {ok} checks passed")

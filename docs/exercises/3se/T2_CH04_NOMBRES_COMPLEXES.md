@@ -5,6 +5,9 @@
 - Manuel CNP (p. 70–87) : écriture algébrique, puissances de i, inverse, propriétés du conjugué, équation z² = α avec α réel non nul, MN = |z_N − z_M|, écriture trigonométrique, module et argument d'un produit et d'un quotient. Le manuel ne fait ni forme exponentielle, ni formule de Moivre, ni équation du second degré générale, ni racines n-ièmes : les corrigés n'en utilisent pas. Les angles des triangles ne sont pas obtenus par des arguments : l'angle droit vient de la réciproque de Pythagore.
 - Outils autorisés : ce chapitre, les chapitres 1 à 3 du tome 2 (produit scalaire dans le plan, angles orientés, trigonométrie) et la géométrie analytique du plan des années précédentes.
 - Notation : z̄ désigne le conjugué de z ; le plan complexe est muni d'un repère orthonormé direct (O, u, v) ; vec(AB) désigne le vecteur AB, et AB la distance de A à B (AB = |z_B − z_A|).
+- Créneaux (A5, D128) : `3s-se.nombres-complexes`, et aussi `3s-m.nombres-complexes` et `3s-st.nombres-complexes` (SHARING.md T12 : SHARE ALL M/SE/ST). Aucun exercice n'utilise de rotation (absente en Sc. exp et en Sc. techniques) ni de forme exponentielle. En Sc. techniques, la forme trigonométrique r(cos θ + i sin θ) se note aussi [r ; θ].
+- Niveaux (A5) : Exercices 1 et 2 « devoir » (gardés), Exercice 3 « basic » (nouveau : vrai/faux avec justification), Exercice 4 « hard » (nouveau : ensembles de points définis par z′ = (z − 2i)/(z + 1)).
+- Sources suivies (`docs/content/sources/`) : 3s-st CX (« basic : vrai/faux ; hard : ensembles »), 3s-se cpx (z′ = f(z) réel ou imaginaire, ensembles |z − a| = |z − b|, 3/8 et 5/8), 3s-m cpx (z′ = f(z) réel / imaginaire 3/8, formes trigonométriques et cos(π/12) 7/8).
 - Toutes les valeurs sont vérifiées par `check_t2_ch04.py` (calcul exact dans ℚ(√3) et ℚ(√3)[i], arguments et valeurs décimales en flottants avec tolérance).
 
 ---
@@ -187,3 +190,101 @@ Les quatre points appartiennent à F : F est le cercle circonscrit au carré ABD
     M ∈ F ⟺ 9 + (2y − 5)² = 10 ⟺ (2y − 5)² = 1 ⟺ 2y − 5 = 1 ou 2y − 5 = −1 ⟺ y = 3 ou y = 2
 
 La valeur y = 3 donne le point C. Le second point est K(0, 2), d'affixe z_K = 2i.
+
+---
+
+## Exercice 3 — Vrai ou faux, puis formes trigonométriques
+
+### Partie A — Vrai ou faux
+
+Répondre par « vrai » ou « faux », en justifiant.
+
+1. Le conjugué de (2 − i)/(1 + i) est (1 + 3i)/2.
+2. |(3 + 4i)(1 − i)| = 5√2.
+3. −π/3 est un argument de −1 + i√3.
+4. Pour tout nombre complexe z, z + z̄ est un réel.
+5. i²⁰²⁷ = i.
+
+### Partie B
+
+On considère les nombres complexes a = √3 + i et b = 1 − i.
+
+1. Déterminer le module et un argument de a et de b, puis écrire a et b sous forme trigonométrique.
+2. En déduire le module et un argument de ab et de a/b.
+3. a) Écrire a² sous forme algébrique.
+   b) Retrouver ce résultat à l'aide du module et d'un argument de a².
+
+### Corrigé
+
+**Partie A**
+
+1. **Vrai.** (2 − i)/(1 + i) = (2 − i)(1 − i)/((1 + i)(1 − i)) = (2 − 2i − i + i²)/2 = (1 − 3i)/2, dont le conjugué est (1 + 3i)/2.
+2. **Vrai.** Le module d'un produit est le produit des modules : |3 + 4i| = √(9 + 16) = 5 et |1 − i| = √2, donc le module vaut 5√2.
+3. **Faux.** |−1 + i√3| = √(1 + 3) = 2, et si θ est un argument, cos θ = −1/2 et sin θ = √3/2 : θ ≡ 2π/3 [2π]. Or −π/3 n'est pas congru à 2π/3 modulo 2π (sin(−π/3) = −√3/2 < 0).
+4. **Vrai.** Avec z = x + iy (x et y réels), z + z̄ = (x + iy) + (x − iy) = 2x, qui est réel.
+5. **Faux.** 2027 = 4 × 506 + 3 et i⁴ = 1, donc i²⁰²⁷ = i³ = −i ≠ i.
+
+**Partie B**
+
+**1.** |a| = √(3 + 1) = 2 ; cos θ = √3/2 et sin θ = 1/2, donc arg(a) ≡ π/6 [2π] et a = 2(cos(π/6) + i sin(π/6)).
+|b| = √(1 + 1) = √2 ; cos θ = 1/√2 = √2/2 et sin θ = −√2/2, donc arg(b) ≡ −π/4 [2π] et b = √2(cos(−π/4) + i sin(−π/4)).
+
+**2.** |ab| = |a| × |b| = 2√2 et arg(ab) ≡ arg(a) + arg(b) ≡ π/6 − π/4 ≡ −π/12 [2π].
+|a/b| = |a| / |b| = 2/√2 = √2 et arg(a/b) ≡ arg(a) − arg(b) ≡ π/6 + π/4 ≡ 5π/12 [2π].
+
+**3. a)** a² = (√3 + i)² = 3 + 2√3 i + i² = 2 + 2√3 i.
+
+**b)** |a²| = |a|² = 4 et arg(a²) ≡ 2 arg(a) ≡ π/3 [2π], donc a² = 4(cos(π/3) + i sin(π/3)) = 4(1/2 + i√3/2) = 2 + 2√3 i.
+
+---
+
+## Exercice 4 — Ensembles de points définis par un quotient
+
+Le plan complexe est muni d'un repère orthonormé direct (O, u, v). On note A et B les points d'affixes respectives −1 et 2i. À tout point M d'affixe z ≠ −1, on associe le nombre complexe
+
+    z′ = (z − 2i) / (z + 1)
+
+1. Calculer z′ pour z = i, puis pour z = 2i.
+2. On pose z = x + iy, avec x et y réels et (x, y) ≠ (−1, 0). Montrer que
+
+       z′ = (x² + y² + x − 2y)/((x + 1)² + y²) + i (y − 2x − 2)/((x + 1)² + y²)
+
+3. Déterminer l'ensemble E₁ des points M tels que z′ soit réel. Vérifier que B appartient à E₁ et donner une description géométrique de E₁.
+4. Déterminer l'ensemble E₂ des points M tels que la partie réelle de z′ soit nulle. Montrer que E₂ est le cercle de diamètre [AB], privé du point A.
+5. a) Montrer que |z′| = 1 ⟺ MA = MB.
+   b) En déduire l'ensemble E₃ des points M tels que |z′| = 1, et en donner une équation cartésienne.
+6. a) Résoudre, pour z ≠ −1, les équations z′ = i et z′ = −i.
+   b) Vérifier que les points P et Q obtenus appartiennent à E₂ et à E₃.
+
+### Corrigé
+
+**1.** Pour z = i : z′ = (i − 2i)/(i + 1) = −i/(1 + i) = −i(1 − i)/2 = (−i + i²)/2 = −1/2 − i/2.
+Pour z = 2i : z′ = 0/(2i + 1) = 0.
+
+**2.** z′ = (x + i(y − 2))/((x + 1) + iy). On multiplie le numérateur et le dénominateur par le conjugué (x + 1) − iy du dénominateur :
+
+    (x + i(y − 2))((x + 1) − iy) = x(x + 1) + y(y − 2) + i[(y − 2)(x + 1) − xy] = (x² + y² + x − 2y) + i(y − 2x − 2)
+
+et ((x + 1) + iy)((x + 1) − iy) = (x + 1)² + y². D'où l'écriture demandée.
+
+**3.** z′ est réel ⟺ sa partie imaginaire est nulle ⟺ y − 2x − 2 = 0, avec M ≠ A.
+E₁ est la droite d'équation y = 2x + 2 privée du point A. Elle passe par A(−1, 0) (0 = −2 + 2) et par B(0, 2) (2 = 0 + 2) : E₁ est la droite (AB) privée du point A. (On retrouve z′ = 0 pour M = B.)
+
+**4.** Re(z′) = 0 ⟺ x² + y² + x − 2y = 0, avec M ≠ A. Or
+
+    x² + y² + x − 2y = 0 ⟺ (x + 1/2)² + (y − 1)² = 1/4 + 1 = 5/4
+
+C'est le cercle de centre Ω(−1/2, 1) et de rayon √5/2. Ω est le milieu de [AB] (((−1 + 0)/2, (0 + 2)/2)) et AB = |2i + 1| = √5, donc le rayon vaut AB/2 : c'est le cercle de diamètre [AB]. A est sur ce cercle mais doit être exclu : E₂ est le cercle de diamètre [AB] privé de A.
+
+**5. a)** Pour z ≠ −1 : |z′| = |z − 2i| / |z + 1| = MB / MA. Donc |z′| = 1 ⟺ MB = MA.
+
+**b)** E₃ est l'ensemble des points équidistants de A et de B (A lui-même n'y est pas, puisque AB ≠ 0) : c'est la médiatrice de [AB].
+Équation : MA² = MB² ⟺ (x + 1)² + y² = x² + (y − 2)² ⟺ 2x + 1 = −4y + 4 ⟺ 2x + 4y − 3 = 0.
+
+**6. a)** z′ = i ⟺ z − 2i = i(z + 1) ⟺ z(1 − i) = 3i ⟺ z = 3i/(1 − i) = 3i(1 + i)/2 = −3/2 + (3/2)i. On note P ce point ; z_P ≠ −1.
+z′ = −i ⟺ z − 2i = −i(z + 1) ⟺ z(1 + i) = i ⟺ z = i/(1 + i) = i(1 − i)/2 = 1/2 + (1/2)i. On note Q ce point ; z_Q ≠ −1.
+
+**b)** Pour P et Q, z′ = ±i a une partie réelle nulle et un module égal à 1 : P et Q appartiennent à E₂ et à E₃.
+Vérification avec les équations : pour P(−3/2, 3/2), x² + y² + x − 2y = 9/4 + 9/4 − 3/2 − 3 = 0 et 2x + 4y − 3 = −3 + 6 − 3 = 0 ; pour Q(1/2, 1/2), 1/4 + 1/4 + 1/2 − 1 = 0 et 1 + 2 − 3 = 0.
+(La médiatrice E₃ passe par le centre Ω du cercle : elle le coupe en deux points diamétralement opposés, P et Q.)
+

@@ -125,4 +125,22 @@ check(mid(B, D) == Om and det(vec(A, Om), AC) == 0, "(AC) = (A Omega) is the med
 check(mid(A, B) == I, "(DI) is the median from D in ABD")
 check(vec(A, K) == mul(F(2, 3), vec(A, Om)) and vec(A, K) == mul(F(1, 3), AC), "AK = 2/3 A Omega = 1/3 AC")
 
+# ---------- Ex3 (A5) : base, A(1,2), B(4,3), C(2,5)
+A, B, C = (1, 2), (4, 3), (2, 5)
+AB, AC = vec(A, B), vec(A, C)
+check(AB == (3, 1) and AC == (1, 3), "1a components")
+check(det(AB, AC) == 8, "1b det = 8, base")
+D = pt(C, AB)
+check(D == (5, 6) and vec(A, B) == vec(C, D) and mid(A, D) == mid(B, C) == (3, 4), "1c D(5, 6)")
+check(coords(pt(A, (5, 7)), A, AB, AC) == (1, 2) and add(AB, mul(2, AC)) == (5, 7), "2 w = AB + 2AC")
+check(n2(AB) == 10 == n2(AC), "3a AB = AC = sqrt10")
+check(AB[0] * AC[0] + AB[1] * AC[1] == 6, "3a not right in A")
+I = mid(B, C)
+check(I == (3, 4) and vec(A, I) == (2, 2) and vec(B, C) == (-2, 2) and ortho(vec(A, I), vec(B, C)), "3b AI orthogonal to BC")
+ms = [F(k, 10) for k in range(-100, 101)]
+check([m for m in ms if det((m, 2), (3, m - 1)) == 0] == [-2, 3], "4a m = -2 or 3")
+check(all(det((m, 2), (3, m - 1)) == m * m - m - 6 for m in ms), "4a det = m^2 - m - 6")
+check(mul(F(-3, 2), (-2, 2)) == (3, -3), "4a m = -2: v = -3/2 u")
+check([m for m in ms if ortho((m, 2), (3, m - 1))] == [F(2, 5)], "4b m = 2/5")
+
 print(f"all {ok} checks passed")

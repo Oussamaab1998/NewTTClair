@@ -58,39 +58,36 @@ for x in rats:
     check(h(x) - g(x) == 7, "h - g constante non nulle : pas de solution")
 check(hc == c and hd != d, "meme coefficient, ordonnees a l'origine differentes")
 
-# ---------- Exercice 2
-d1 = lambda t: 60 * t
-check(d1(F(2)) == 120 and [t for t in grid if d1(t) == 120] == [F(2)], "camion en B a t = 2 (10 h)")
-p, q = affine_through((F(1, 2), F(120)), (F(3, 2), F(30)))
-check(p == -90 and q == 165, "d2(t) = -90t + 165")
-d2 = lambda t: p * t + q
-check(d2(F(1, 2)) == 120 and d2(F(3, 2)) == 30, "d2(0.5) = 120, d2(1.5) = 30")
-check(120 - 30 == 90, "90 km en une heure")
-check(F(165, 90) == F(11, 6) and d2(F(11, 6)) == 0, "arrivee en A a t = 11/6")
-check(F(11, 6) * 60 == 110, "11/6 h = 1 h 50 min -> 9 h 50")
-check(d1(F(1)) == 60 and d2(F(1)) == 75 and d2(F(1)) - d1(F(1)) == 15, "a 9 h : 60, 75, 15 km")
-# graph (6 cm per hour, 1 cm per 10 km)
-check(F(2) * 6 == 12 and F(120) / 10 == 12, "extremite (2, 120) -> 12 cm, 12 cm")
-check(F(1, 2) * 6 == 3 and F(11, 6) * 6 == 11, "segment de d2 : de 3 cm a 11 cm")
-check(d2(F(1)) == 75 and d2(F(3, 2)) == 30 and d1(F(1)) == 60, "points des segments")
-# meeting, scanned minute by minute on [0.5, 11/6]
-minutes = range(30, 111)
-meet = [m for m in minutes if d1(F(m, 60)) == d2(F(m, 60))]
-check(meet == [66], "rencontre a t = 66 min = 1.1 h (9 h 06)")
-check(F(165, 150) == F(11, 10) and F(1, 2) <= F(11, 10) <= F(11, 6), "t = 1.1 dans l'intervalle")
-check(d1(F(11, 10)) == 66 and d2(F(11, 10)) == 66 and 120 - 66 == 54, "66 km de A, 54 km de B")
-# distance between the vehicles
-for t in grid + rats:
-    if F(1, 2) <= t <= F(11, 6):
-        gap = abs(d1(t) - d2(t))
-        if t <= F(11, 10):
-            check(d2(t) - d1(t) == 165 - 150 * t and d2(t) >= d1(t), "avant : 165 - 150t >= 0")
-        if t >= F(11, 10):
-            check(d1(t) - d2(t) == 150 * t - 165 and d1(t) >= d2(t), "apres : 150t - 165 >= 0")
-        check((gap <= 30) == (F(9, 10) <= t <= F(13, 10)), "ecart <= 30 <=> 0.9 <= t <= 1.3")
-close = [m for m in minutes if abs(d1(F(m, 60)) - d2(F(m, 60))) <= 30]
-check(close == list(range(54, 79)), "de 54 min a 78 min apres 8 h (8 h 54 -> 9 h 18)")
-check(78 - 54 == 24 and F(13, 10) - F(9, 10) == F(2, 5), "duree 24 min = 0.4 h")
-check(d1(F(9, 10)) == 54 and d2(F(9, 10)) == 84 and d1(F(13, 10)) == 78 and d2(F(13, 10)) == 48, "controles 0.9 et 1.3")
+# ---------- Exercice 2 (basic)
+a2, b2 = affine_through((F(1), F(3)), (F(3), F(-1)))
+check((a2, b2) == (-2, 5), "f(x) = -2x + 5")
+f2 = lambda x: a2 * x + b2
+check(f2(F(-2)) == 9, "f(-2) = 9")
+check([x for x in grid if f2(x) == 0] == [F(5, 2)] and [x for x in grid if f2(x) == 7] == [-1], "antecedents 5/2 et -1")
+check(f2(F(4)) == -3 and f2(F(-1)) == 7 != 6, "M sur D, N non")
+g2 = lambda x: x - 1
+check([x for x in grid if f2(x) == g2(x)] == [2] and g2(F(2)) == 1, "E(2, 1)")
+check([x for x in grid if f2(x) >= g2(x)] == [x for x in grid if x <= 2], "f >= g <=> x <= 2")
+check(g2(F(1)) == 0 and g2(F(3)) == 2 and g2(F(0)) == -1, "points de Delta")
 
+# ---------- Exercice 3 (hard)
+f3 = lambda x: 2 * x - 4
+g3 = lambda x: -x + 5
+check([x for x in grid if f3(x) == 0] == [2] and [x for x in grid if g3(x) == 0] == [5], "A(2, 0), R(5, 0)")
+check([x for x in grid if f3(x) == g3(x)] == [3] and f3(F(3)) == 2, "H(3, 2)")
+Ax, Rx, Hx, Hy = F(2), F(5), F(3), F(2)
+area = abs((Rx - Ax) * (Hy - 0) - (Hx - Ax) * (0 - 0)) / 2
+check(area == 3 and (Rx - Ax) * Hy / 2 == 3, "aire AHR = 3")
+check([x for x in grid if f3(x) >= g3(x)] == [x for x in grid if x >= 3], "f >= g <=> x >= 3")
+for m in rats:
+    check(f3(m + 1) == 2 * m - 2 != 2 * m, "N jamais sur D")
+    check(2 * (m + 1) - 2 == 2 * m, "N sur y = 2x - 2")
+h = lambda m, x: (m - 2) * x + 3 * m - 1
+check([m for m in grid if 3 * m - 1 == 0] == [F(1, 3)] and all(h(F(1, 3), x) == F(-5, 3) * x for x in rats), "m = 1/3 lineaire")
+check(all(h(F(2), x) == 5 for x in rats), "m = 2 constante 5")
+for m in rats:
+    check(h(m, F(-3)) == 5, "toutes les D_m passent par E(-3, 5)")
+check(all(h(F(4), x) == 2 * x + 11 for x in rats) and h(F(4), F(-3)) == 5, "m = 4 : 2x + 11")
+check([m for m in grid if h(m, F(3)) == 2] == [F(3, 2)], "m = 3/2")
+check(all(h(F(3, 2), x) == F(-1, 2) * x + F(7, 2) for x in rats), "h = -x/2 + 7/2")
 print(f"all {ok} checks passed")

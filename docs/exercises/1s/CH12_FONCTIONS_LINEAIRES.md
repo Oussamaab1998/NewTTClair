@@ -1,9 +1,11 @@
 # 1ère année — Chapitre 12 : Fonctions linéaires
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé tel quel ; il utilise des décimaux et f(x + x') = f(x) + f(x'), que les devoirs lus n'ont pas) ; exercice 2 = basic (raccourci en A5 : l'histoire de pourcentages garde seulement coefficient, image, antécédent et composition ; la facture, le graphique et l'économie sont retirés) ; exercice 3 = hard (nouveau en A5 : point à paramètre M(3m, 4 − m), inéquation (x + 3)f(x) ≤ 0, coefficient √2).
+- Sources suivies : `docs/content/sources/1s.md`, chapitre 12 ; devoirs DC4-15a, DC4-17b, SG 413, SG 384, DC6-21 (identifiants de ce fichier). Énoncés et nombres sont les nôtres.
 - Programme officiel (septembre 2005), 1ère année, p. 9, « Activités algébriques » : fonctions linéaires ; déterminer l'expression d'une fonction linéaire connaissant l'image d'un réel ; modéliser des situations réelles menant à des fonctions linéaires. P. 13, « Activités dans un repère » : représentation graphique d'une fonction linéaire ; déterminer son expression à partir de sa représentation graphique. P. 8 : pourcentages, proportionnalité.
 - Manuel CNP, chapitre 12 (p. 185–196) : f : x ↦ ax, a est le coefficient de f, f(x) est l'image de x, x est un antécédent de f(x) ; f(0) = 0, f(1) = a et f(x + x') = f(x) + f(x') pour tous réels x et x'. On admet que la représentation graphique de f dans un repère (O, I, J) est la droite d'équation y = ax, qui passe par O et par le point A(1, a). Hausses et baisses en pourcentage traduites par des fonctions linéaires.
-- Outils autorisés : ce chapitre, les chapitres 9 à 11 (calcul dans ℝ, pourcentages, calcul algébrique) et les coordonnées d'un point dans un repère (chapitre 6). Pas de fonctions affines (chapitre 14). Un antécédent s'obtient en divisant par le coefficient (non nul), comme dans le manuel.
+- Outils autorisés : ce chapitre, les chapitres 9 à 11 (calcul dans ℝ, pourcentages, calcul algébrique) et les coordonnées d'un point dans un repère (chapitre 6). Pas de fonctions affines (chapitre 14). Un antécédent s'obtient en divisant par le coefficient (non nul), comme dans le manuel. L'inéquation de l'exercice 3 (question 4) se résout avec la règle des signes d'un produit (chapitre 10), sans tableau de signe.
 - Notation : repère (O, I, J) ; f : x ↦ ax ; prix en dinars (D) ; point décimal (0.5).
 - Toutes les valeurs sont vérifiées par `check_ch12.py` (calcul exact en fractions).
 
@@ -64,21 +66,14 @@ Q appartient à (OP) si et seulement si son ordonnée est h(3) = 2.5 × 3 = 7.5.
 
 ## Exercice 2 — Hausse puis remise : enchaîner des pourcentages
 
-Un magasin d'électroménager augmente tous ses prix de 8 % en janvier. En juillet, il accorde une remise de 25 % sur les prix de janvier.
+Un magasin augmente tous ses prix de 8 % en janvier. En juillet, il accorde une remise de 25 % sur les prix de janvier.
 Pour un article, on note x son prix (en dinars) avant la hausse, f(x) son prix en janvier et h(x) son prix en juillet.
 
 1. a) Montrer que f(x) = 1.08x. Quelle est la nature de la fonction f ?
    b) Un réfrigérateur coûtait 850 D avant la hausse. Calculer son prix en janvier.
    c) En janvier, un four coûte 432 D. Quel était son prix avant la hausse ?
-   d) En janvier, un client achète ce réfrigérateur et ce four. Montrer que le montant de sa facture est f(1250), puis calculer ce montant de deux manières.
 2. a) Montrer que h(x) = 0.81x.
    b) Un vendeur affirme : « Avec +8 % puis −25 %, le prix de juillet est inférieur de 17 % au prix d'avant la hausse. » A-t-il raison ? Quel pourcentage de baisse faut-il annoncer ?
-3. Le plan est muni d'un repère (O, I, J) dans lequel 1 cm représente 100 D sur chacun des deux axes.
-   a) Représenter les fonctions f et h pour les prix x compris entre 0 et 1000.
-   b) Lire sur le graphique, puis calculer, le prix avant la hausse d'un article payé 648 D en juillet.
-4. Pour un article de prix x avant la hausse, on note e(x) = f(x) − h(x) l'économie réalisée en l'achetant en juillet plutôt qu'en janvier.
-   a) Montrer que e est une fonction linéaire et donner son coefficient.
-   b) Pour quel prix x (avant la hausse) l'économie est-elle de 81 D ?
 
 ### Corrigé
 
@@ -90,13 +85,6 @@ f est la fonction linéaire de coefficient 1.08.
 
 **c)** On cherche l'antécédent de 432 par f : 1.08x = 432, soit x = 432 / 1.08 = 400. Le four coûtait 400 D.
 
-**d)** La facture est f(850) + f(400). Comme f est linéaire, f(850) + f(400) = f(850 + 400) = f(1250).
-
-- Première manière : 918 + 432 = 1350.
-- Deuxième manière : f(1250) = 1.08 × 1250 = 1350.
-
-La facture est de 1350 D.
-
 **2. a)** Une remise de 25 % sur un prix y donne y − 0.25y = 0.75y. Ici y est le prix de janvier f(x) = 1.08x, donc :
 h(x) = 0.75 × 1.08x = 0.81x.
 
@@ -104,14 +92,52 @@ h(x) = 0.75 × 1.08x = 0.81x.
 Le vendeur a tort : la remise de 25 % porte sur le prix de janvier, qui est déjà augmenté, et non sur le prix x. On ne peut pas additionner les deux pourcentages.
 Exemple : un article à 100 D coûte 108 D en janvier et 0.75 × 108 = 81 D en juillet, soit 19 D de moins que 100 D.
 
-**3. a)** Pour 0 ≤ x ≤ 1000, la représentation de f est le segment qui joint O au point (1000, 1080), c'est-à-dire au point situé à 10 cm sur l'axe des abscisses et 10.8 cm sur l'axe des ordonnées ; il passe par (500, 540).
-La représentation de h est le segment qui joint O au point (1000, 810) ; il passe par (500, 405).
-Pour x > 0, 0.81x < 1.08x : le segment de h est situé sous celui de f.
+---
 
-**b)** Graphiquement : la droite horizontale d'ordonnée 648 (à 6.48 cm) coupe le segment de h au point d'abscisse 800 (à 8 cm).
-Par le calcul : 0.81x = 648, soit x = 648 / 0.81 = 800. L'article coûtait 800 D avant la hausse.
+## Exercice 3 — Un paramètre, une inéquation, deux droites
 
-**4. a)** e(x) = 1.08x − 0.81x = 0.27x. e est la fonction linéaire de coefficient 0.27.
+Le plan est muni d'un repère (O, I, J). Soit f la fonction linéaire dont la représentation graphique Δ passe par le point A(−3, 2).
 
-**b)** 0.27x = 81, soit x = 81 / 0.27 = 300. Contrôle : f(300) = 324 et h(300) = 243, et 324 − 243 = 81.
-L'économie est de 81 D pour un article qui coûtait 300 D avant la hausse.
+1. a) Déterminer f(x) pour tout réel x.
+   b) Les points B(6, −4) et C(4.5, 3) appartiennent-ils à Δ ?
+2. Soit m un réel. Déterminer m pour que le point M(3m, 4 − m) appartienne à Δ. Préciser alors les coordonnées de M.
+3. Déterminer le point N de Δ dont l'abscisse est égale à l'ordonnée augmentée de 5.
+4. Résoudre dans ℝ l'inéquation (x + 3) × f(x) ≤ 0.
+5. Soit g la fonction linéaire telle que g(√2) = 2. On note Δ' sa représentation graphique.
+   a) Montrer que g(x) = √2 x pour tout réel x.
+   b) Calculer g(√8), puis l'antécédent de 1 par g (sans radical au dénominateur).
+   c) Montrer que O est le seul point commun aux droites Δ et Δ'.
+
+### Corrigé
+
+**1. a)** f est linéaire : f(x) = ax. A appartient à Δ, donc f(−3) = 2, soit −3a = 2 et a = −2/3.
+Pour tout réel x : f(x) = −(2/3)x.
+
+**b)** f(6) = −(2/3) × 6 = −4 : B appartient à Δ.
+f(4.5) = −(2/3) × 4.5 = −3 et −3 ≠ 3 : C n'appartient pas à Δ.
+
+**2.** M appartient à Δ si et seulement si son ordonnée est l'image de son abscisse : 4 − m = f(3m) = −(2/3) × 3m = −2m.
+4 − m = −2m équivaut à m = −4. Alors M(−12, 8). Contrôle : f(−12) = 8.
+
+**3.** N(x, y) appartient à Δ, donc y = −(2/3)x ; de plus x = y + 5. Donc x = −(2/3)x + 5, soit (5/3)x = 5, soit x = 3, puis y = −2.
+N(3, −2). Contrôle : 3 = −2 + 5.
+
+**4.** (x + 3) × f(x) = −(2/3) × x(x + 3). On multiplie les deux membres de l'inéquation par −3/2, réel négatif : le sens change.
+
+    (x + 3) × f(x) ≤ 0  ⟺  x(x + 3) ≥ 0
+
+Un produit de deux réels est positif ou nul si et seulement si les deux facteurs sont de même signe, ou si l'un d'eux est nul.
+
+- x ≥ 0 et x + 3 ≥ 0 : c'est x ≥ 0.
+- x ≤ 0 et x + 3 ≤ 0 : c'est x ≤ −3.
+- Si −3 < x < 0 : x < 0 et x + 3 > 0, le produit est strictement négatif.
+
+S = ]−∞, −3] ∪ [0, +∞[.
+
+**5. a)** g(x) = cx avec g(√2) = 2, soit c√2 = 2, donc c = 2/√2 = 2√2/2 = √2. Pour tout réel x : g(x) = √2 x.
+
+**b)** g(√8) = √2 × √8 = √16 = 4.
+L'antécédent de 1 est le réel x tel que √2 x = 1, soit x = 1/√2 = √2/2.
+
+**c)** Un point (x, y) est commun à Δ et Δ' si et seulement si y = −(2/3)x et y = √2 x. Alors √2 x + (2/3)x = 0, soit (√2 + 2/3)x = 0. Comme √2 + 2/3 > 0, x = 0, puis y = 0.
+Le seul point commun est O.

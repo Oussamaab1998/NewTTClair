@@ -1,9 +1,11 @@
 # 1ère année — Chapitre 15 : Systèmes de deux équations à deux inconnues
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = basic (gardé : méthodes de résolution et interprétation graphique, une question par méthode) ; exercice 2 = devoir (gardé : prix et mélanges, le problème concret des devoirs) ; exercice 3 = hard (nouveau en A5 : un système, puis trois systèmes « déduits » en |x|, y², 1/(x − 1), √y et x ± y, et un paramètre m).
+- Sources suivies : `docs/content/sources/1s.md`, chapitre 15 ; devoirs DC4-16b, DC5-15a, DC6-14, DS2-16b, DS2-17a, DS3-13, DS3-14a, SG 394 (identifiants de ce fichier). Le type « en déduire un second système » est dans 7 papiers sur 18. Énoncés et nombres sont les nôtres.
 - Programme officiel (septembre 2005), 1ère année, p. 9, « Activités algébriques » : systèmes linéaires de deux équations à deux inconnues réelles ; les résoudre ; modéliser des situations réelles ; problèmes d'optimisation. P. 13, « Activités dans un repère » : déterminer graphiquement le point d'intersection éventuel de deux droites.
 - Manuel CNP, chapitre 15 (p. 227–240) : équation du premier degré à deux inconnues ax + by + c = 0 (a et b non tous les deux nuls), dont les solutions sont des couples (x, y) ; système de deux équations ; résoudre un système, c'est trouver, s'ils existent, tous les couples qui vérifient les deux égalités à la fois ; méthode par substitution ; méthode par élimination (multiplier les équations par des nombres bien choisis puis les additionner) ; utilisation d'un graphique (intersection de deux droites, système sans solution) ; problèmes de prix et de mélanges.
-- Outils autorisés : ce chapitre, les équations du premier degré (chapitre 13), les fonctions affines et la droite d'équation y = ax + b (chapitre 14), le repère et le résultat du chapitre 6 « deux fonctions affines de même coefficient ont des représentations graphiques parallèles ». Pas de déterminant (programme de 2ème année).
+- Outils autorisés : ce chapitre, la valeur absolue et la racine carrée (chapitre 10), les équations du premier degré (chapitre 13), les fonctions affines et la droite d'équation y = ax + b (chapitre 14), le repère et le résultat du chapitre 6 « deux fonctions affines de même coefficient ont des représentations graphiques parallèles ». Pas de déterminant (programme de 2ème année).
 - Notation : repère (O, I, J) (le manuel écrit aussi (O, OI, OJ) dans ce chapitre) ; les systèmes sont nommés (Σ1), (Σ2)… et S désigne l'ensemble des solutions, formé de couples (x, y) ; prix en dinars (D) ; point décimal (0.5).
 - Toutes les valeurs sont vérifiées par `check_ch15.py` (calcul exact en fractions, énumération des couples d'entiers).
 
@@ -142,3 +144,45 @@ Le système a une solution (−3, 12), mais un volume ne peut pas être négatif
 - 0.3x + 0.6y = 0.6(x + y) − 0.3x = 5.4 − 0.3x ≤ 5.4.
 
 La quantité de jus est comprise entre 2.7 litres, soit 30 % de 9 litres (atteint avec la boisson P seule, y = 0), et 5.4 litres, soit 60 % de 9 litres (atteint avec la boisson Q seule, x = 0). Un mélange de P et de Q contient toujours entre 30 % et 60 % de jus : 40 % est possible, 70 % ne l'est pas.
+
+---
+
+## Exercice 3 — Résoudre un système, puis en déduire d'autres systèmes
+
+1. Résoudre dans ℝ × ℝ le système
+
+       (Σ)    2x + 3y = 13
+              3x − 2y = 0
+
+2. En déduire les solutions dans ℝ × ℝ de chacun des systèmes suivants.
+
+       (Σ1)   2|x| + 3y² = 13            (Σ2)   2/(x − 1) + 3√y = 13           (Σ3)   2(x + y) + 3(x − y) = 13
+              3|x| − 2y² = 0                    3/(x − 1) − 2√y = 0                    3(x + y) − 2(x − y) = 0
+
+   (Pour (Σ2), on cherche x ≠ 1 et y ≥ 0.)
+3. Soit m un réel. On considère le système (Tm) : 2x + 3y = 13 et mx − 2y = 0.
+   a) Montrer que (Tm) équivaut à : y = (m/2)x et (m/2 + 2/3)x = 13/3.
+   b) Pour quelle valeur de m le système (Tm) n'a-t-il pas de solution ? Interpréter graphiquement.
+
+### Corrigé
+
+**1.** On multiplie la première équation par 2 et la seconde par 3 : 4x + 6y = 26 et 9x − 6y = 0. En additionnant : 13x = 26, donc x = 2. Puis 3 × 2 − 2y = 0, soit y = 3.
+Contrôle : 2 × 2 + 3 × 3 = 13 et 3 × 2 − 2 × 3 = 0. S = {(2, 3)}.
+
+**2.** Dans chaque cas, on pose X et Y pour retrouver le système (Σ) : le couple (X, Y) vérifie (Σ), qui a une seule solution, donc X = 2 et Y = 3.
+
+- (Σ1) : X = |x| et Y = y². Alors |x| = 2 et y² = 3, soit x = 2 ou x = −2, et y = √3 ou y = −√3.
+  S = {(2, √3) ; (2, −√3) ; (−2, √3) ; (−2, −√3)}.
+- (Σ2) : X = 1/(x − 1) et Y = √y. Alors 1/(x − 1) = 2, soit x − 1 = 1/2, donc x = 3/2 ; et √y = 3, donc y = 9.
+  Contrôle : 2/(1/2) + 3 × 3 = 4 + 9 = 13 et 3/(1/2) − 2 × 3 = 6 − 6 = 0. S = {(3/2, 9)}.
+- (Σ3) : X = x + y et Y = x − y. Alors x + y = 2 et x − y = 3. En additionnant : 2x = 5, donc x = 5/2 ; puis y = 2 − 5/2 = −1/2.
+  Contrôle : 2 × 2 + 3 × 3 = 13 et 3 × 2 − 2 × 3 = 0, avec x + y = 5/2 − 1/2 = 2 et x − y = 5/2 + 1/2 = 3. S = {(5/2, −1/2)}.
+
+**3. a)** La seconde équation mx − 2y = 0 équivaut à y = (m/2)x. On remplace y dans la première : 2x + 3(m/2)x = 13, soit, en divisant par 3, (2/3)x + (m/2)x = 13/3, soit (m/2 + 2/3)x = 13/3. Chaque étape (remplacer y par (m/2)x, diviser par 3) se fait dans les deux sens : c'est une équivalence.
+
+**b)**
+
+- Si m/2 + 2/3 ≠ 0, l'équation (m/2 + 2/3)x = 13/3 donne une seule valeur de x, puis y = (m/2)x : le système a une seule solution.
+- Si m/2 + 2/3 = 0, c'est-à-dire m = −4/3, cette équation s'écrit 0 × x = 13/3, ce qui est impossible : le système n'a pas de solution.
+
+Pour m = −4/3 : 2x + 3y = 13 équivaut à y = −(2/3)x + 13/3 et −(4/3)x − 2y = 0 équivaut à y = −(2/3)x. Les deux droites ont le même coefficient directeur −2/3 : elles sont parallèles, et distinctes (elles coupent (OJ) en (0, 13/3) et en O). Elles n'ont aucun point commun.

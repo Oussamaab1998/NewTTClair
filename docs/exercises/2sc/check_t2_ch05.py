@@ -230,4 +230,28 @@ check(math.isclose(degD, 180 - 60 - degB) and round(180 - 60 - round(degB, 1), 1
 check(count_roots(lambda t: math.cos(t) + s3 / 2, 0, pi) == 1 and count_roots(lambda t: math.sin(t) - s3 / 2, 0, pi) == 2,
       "one point of abscissa -sqrt3/2, two of ordinate sqrt3/2")
 
+
+# ================= Exercice 3 =================
+ca3 = -F(4, 5); sa3 = F(3, 5)
+check(ca3 ** 2 + sa3 ** 2 == 1 and ca3 <= 0 and sa3 / ca3 == F(-3, 4), "cos a = -4/5, tan a = -3/4")
+a3 = pi - math.asin(0.6)
+check(pi / 2 <= a3 <= pi and close(math.cos(a3), -0.8) and close(math.tan(a3), -0.75), "a dans [pi/2, pi]")
+check(close(math.sin(pi / 7) - math.sin(6 * pi / 7) + math.cos(pi / 3), 0.5), "A = 1/2")
+check(close(math.cos(pi / 8) ** 2 + math.cos(3 * pi / 8) ** 2, 1), "B = 1")
+for k in range(0, 101):
+    x = (pi / 2) * k / 100
+    check(close(math.cos(pi - x) + math.sin(pi / 2 - x) + math.sin(pi - x), math.sin(x)), "E(x) = sin x")
+check(9 - 8 == 1 and 2 * F(1, 2) ** 2 - 3 * F(1, 2) + 1 == 0 and 2 - 3 + 1 == 0, "racines 1/2 et 1")
+sols = [pi / 6, pi / 2, 5 * pi / 6]
+for x in sols:
+    check(close(2 * math.sin(x) ** 2 - 3 * math.sin(x) + 1, 0), "solution de 2 sin^2 x - 3 sin x + 1 = 0")
+grid3 = [pi * k / 3600 for k in range(3601)]
+vals = [2 * math.sin(x) ** 2 - 3 * math.sin(x) + 1 for x in grid3]
+zeros = [x for x, v in zip(grid3, vals) if abs(v) < 1e-6]
+check(all(any(abs(x - s) < 2e-3 for s in sols) for x in zeros), "pas d'autre solution dans [0, pi]")
+check(all(any(abs(x - s) < 2e-3 for x in zeros) for s in sols), "chaque solution est retrouvee sur la grille")
+bc2 = 16 + 36 - 2 * 4 * 6 * F(1, 2)
+check(bc2 == 28 and close(math.sqrt(28), 2 * math.sqrt(7)) and round(math.sqrt(28), 2) == 5.29, "BC = 2 sqrt7")
+check(close(0.5 * 4 * 6 * math.sin(pi / 3), 6 * math.sqrt(3)) and round(6 * math.sqrt(3), 2) == 10.39, "aire 6 sqrt3")
+
 print(f"all {ok} checks passed")

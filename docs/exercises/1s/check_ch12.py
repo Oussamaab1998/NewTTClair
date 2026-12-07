@@ -1,6 +1,6 @@
 """Checks every value used in CH12_FONCTIONS_LINEAIRES.md (1ère année, fonctions linéaires)."""
 from fractions import Fraction as F
-import random
+import math, random
 
 random.seed(12)
 ok = 0
@@ -67,14 +67,12 @@ check(on_line(k, O) and on_line(k, P), "h passe par O et P")
 check(k * 3 == F(15, 2) and not on_line(k, Q), "h(3) = 7.5, Q pas sur (OP)")
 check(not collinear(O, P, Q), "O, P, Q non alignes (determinant)")
 
-# ---------- Exercice 2
+# ---------- Exercice 2 (basic, raccourci en A5)
 f2 = lambda x: x + F(8, 100) * x
 for x in rats:
     check(f2(x) == F(108, 100) * x, "f(x) = 1.08x")
 check(f2(F(850)) == 918, "f(850) = 918")
 check(F(432) / F(108, 100) == 400 and f2(F(400)) == 432, "four : 400 D")
-check(f2(F(850)) + f2(F(400)) == f2(F(1250)), "f(850) + f(400) = f(1250)")
-check(F(918) + F(432) == 1350 and F(108, 100) * 1250 == 1350, "facture 1350 D (deux manieres)")
 rem = lambda y: y - F(25, 100) * y
 h = lambda x: rem(f2(x))
 for x in rats:
@@ -83,17 +81,25 @@ check(F(75, 100) * F(108, 100) == F(81, 100), "0.75 x 1.08 = 0.81")
 check(1 - F(81, 100) == F(19, 100), "baisse de 19 %")
 check(F(81, 100) != 1 - F(17, 100), "pas 17 %")
 check(f2(F(100)) == 108 and h(F(100)) == 81, "exemple 100 -> 108 -> 81")
-# graph
-check(f2(F(1000)) == 1080 and f2(F(500)) == 540, "segment de f : (1000, 1080), (500, 540)")
-check(h(F(1000)) == 810 and h(F(500)) == 405, "segment de h : (1000, 810), (500, 405)")
-check(f2(F(1000)) / 100 == F(108, 10) and F(1000) / 100 == 10, "extremite du segment de f : (10 cm, 10.8 cm)")
-check(h(F(800)) / 100 == F(648, 100) and F(800) / 100 == 8, "lecture : (8 cm, 6.48 cm) sur le segment de h")
-check(all(h(x) < f2(x) for x in grid if x > 0), "h sous f pour x > 0")
-check(F(648) / F(81, 100) == 800 and h(F(800)) == 648, "648 D en juillet <-> 800 D")
-# saving e(x)
-for x in rats:
-    check(f2(x) - h(x) == F(27, 100) * x, "e(x) = 0.27x")
-check(F(81) / F(27, 100) == 300, "e(x) = 81 <=> x = 300")
-check(f2(F(300)) == 324 and h(F(300)) == 243 and 324 - 243 == 81, "controle 324 - 243 = 81")
 
+# ---------- Exercice 3 (hard)
+a3 = F(2) / F(-3)
+check(a3 == F(-2, 3), "coefficient -2/3")
+f3 = lambda x: a3 * x
+check(f3(F(6)) == -4 and f3(F(9, 2)) == -3 != 3, "B sur Delta, C non")
+ms = [m for m in grid if f3(3 * m) == 4 - m]
+check(ms == [-4] and (3 * F(-4), 4 - F(-4)) == (-12, 8) and f3(F(-12)) == 8, "m = -4, M(-12, 8)")
+grid3 = sorted({F(k, 3) for k in range(-300, 301)})
+Ns = [x for x in grid3 if x == f3(x) + 5]
+check(Ns == [3] and f3(F(3)) == -2, "N(3, -2)")
+for x in rats:
+    check((x + 3) * f3(x) == F(-2, 3) * x * (x + 3), "(x + 3) f(x) = -2/3 x(x + 3)")
+sol = [x for x in grid3 if (x + 3) * f3(x) <= 0]
+check(sol == [x for x in grid3 if x <= -3 or x >= 0], "S = ]-inf, -3] U [0, +inf[")
+# g(x) = sqrt2 x : coefficient c with c sqrt2 = 2 <=> c = sqrt2 (c^2 = 2, c > 0)
+s2 = math.sqrt(2)
+check(abs(2 / s2 - s2) < 1e-12 and F(2) ** 2 / 2 == 2, "2/sqrt2 = sqrt2")
+check(2 * 8 == 16 == 4 ** 2, "g(sqrt8) = sqrt16 = 4")
+check(abs(s2 * (s2 / 2) - 1) < 1e-12, "antecedent de 1 : sqrt2/2")
+check(s2 + 2 / 3 > 0, "sqrt2 + 2/3 > 0 : seul point commun O")
 print(f"all {ok} checks passed")

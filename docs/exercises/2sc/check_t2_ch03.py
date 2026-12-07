@@ -110,34 +110,56 @@ for x in rats + xs:
     check(S(x) - 18 == 2 * (x - 3) ** 2, "S(x) - 18 = 2(x-3)^2")
 check(min(S(x) for x in xs) == 18 and [x for x in xs if S(x) == 18] == [F(3)], "min S = 18 at 3")
 check(2 * S(F(3)) == shoelace(A, B, C, D), "S(3) = half of the area of ABCD")
-check(all(S(x) <= 36 for x in xs) and [x for x in xs if S(x) == 36] == [F(0), F(6)], "max S = 36 at 0 and 6")
-for x in rats:
-    check((S(x) <= 36) == (0 <= x <= 6) and S(x) - 36 == 2 * x * (x - 6), "S(x) <= 36 <=> 2x(x-6) <= 0")
-check([S(F(k)) for k in range(7)] == [36, 26, 20, 18, 20, 26, 36], "table S")
-check([T(F(k)) for k in range(7)] == [0, 10, 16, 18, 16, 10, 0], "table T")
-for x in rats + xs:
-    check(S(x) - T(x) == 4 * (x - 3) ** 2, "S - T = 4(x-3)^2")
-check(all(S(x) >= T(x) for x in xs) and [x for x in xs if S(x) == T(x)] == [F(3)], "C_S above C_T, contact at 3")
-check(S(F(3)) == T(F(3)) == 18, "common point (3, 18)")
-# 5. S(x) = 20 and S(x) <= 20
-# coefficients of (S(x) - 20)/2 = x^2 - 6x + 8, read off the function S
-q = lambda x: (S(x) - 20) / 2
-qc = q(F(0)); qa = (q(F(1)) + q(F(-1)) - 2 * qc) / 2; qb = (q(F(1)) - q(F(-1))) / 2
-check(all(q(x) == qa * x * x + qb * x + qc for x in rats) and (qa, qb, qc) == (1, -6, 8), "(S(x) - 20)/2 = x^2 - 6x + 8")
-dq = qb * qb - 4 * qa * qc
-check(dq == 4 and math.isqrt(int(dq)) ** 2 == dq, "discriminant 36 - 32 = 4")
-check(((-qb - 2) / (2 * qa), (-qb + 2) / (2 * qa)) == (2, 4), "roots (6 - 2)/2 = 2 and (6 + 2)/2 = 4")
-for x in rats + xs:
-    check(S(x) - 20 == 2 * (x - 2) * (x - 4), "S(x) - 20 = 2(x-2)(x-4)")
-check([x for x in xs if S(x) == 20] == [F(2), F(4)], "S(x) = 20 <=> x in {2, 4}")
-check(all((S(x) <= 20) == (2 <= x <= 4) for x in xs), "S(x) <= 20 <=> x in [2, 4]")
-# 6. perimeter p(x) = 4 sqrt(S(x))
-p = lambda x: 4 * math.sqrt(S(x))
-fx = [k / 100 for k in range(0, 601)]
-lf = [x for x in fx if x <= 3]; rf = [x for x in fx if x >= 3]
-check(all(p(lf[i]) > p(lf[i + 1]) for i in range(len(lf) - 1)), "p decroissante sur [0,3]")
-check(all(p(rf[i]) < p(rf[i + 1]) for i in range(len(rf) - 1)), "p croissante sur [3,6]")
-check(math.isclose(p(3), 12 * math.sqrt(2)) and round(p(3), 2) == 16.97 and p(0) == 24 and p(6) == 24, "p(3) = 12 sqrt2 ~ 16.97, p(0) = 24")
-check(S(F(3)) == 3 ** 2 * 2, "S(3) = 18 = 3^2 * 2, so sqrt(S(3)) = 3 sqrt2 and p(3) = 12 sqrt2")
+
+# ---------- Ex3 : f(x) = x^2 - 4x + 3, g(x) = f(|x|), h(x) = |f(x)|
+f3 = lambda x: x * x - 4 * x + 3
+g3 = lambda x: x * x - 4 * abs(x) + 3
+h3 = lambda x: abs(f3(x))
+grid = [F(k, 16) for k in range(-160, 161)]
+for x in rats + grid:
+    check(f3(x) == (x - 2) ** 2 - 1 and f3(x) == (x - 1) * (x - 3), "f(x) = (x-2)^2 - 1 = (x-1)(x-3)")
+    check(g3(-x) == g3(x), "g paire")
+    if x >= 0:
+        check(g3(x) == f3(x), "g = f sur [0, +inf[")
+    check(h3(x) == (f3(x) if (x <= 1 or x >= 3) else -f3(x)), "h = f ou -f")
+for a_ in rats[:50]:
+    for b_ in rats[50:100]:
+        check(f3(a_) - f3(b_) == (a_ - b_) * (a_ + b_ - 4), "f(a) - f(b)")
+def mono(fn, lo, hi, inc):
+    pts = [x for x in grid if lo <= x <= hi]
+    return all((fn(pts[i]) < fn(pts[i + 1])) == inc and fn(pts[i]) != fn(pts[i + 1]) for i in range(len(pts) - 1))
+check(mono(f3, -10, 2, False) and mono(f3, 2, 10, True) and f3(F(2)) == -1, "variations de f")
+check([x for x in grid if f3(x) == 0] == [1, 3] and [x for x in grid if f3(x) == 3] == [0, 4], "f = 0, f = 3")
+check(mono(g3, -10, -2, False) and mono(g3, -2, 0, True) and mono(g3, 0, 2, False) and mono(g3, 2, 10, True), "variations de g")
+check(g3(F(0)) == 3 and g3(F(2)) == g3(F(-2)) == -1, "g(0) = 3, g(+-2) = -1")
+check(mono(h3, -10, 1, False) and mono(h3, 1, 2, True) and mono(h3, 2, 3, False) and mono(h3, 3, 10, True), "variations de h")
+check(h3(F(1)) == h3(F(3)) == 0 and h3(F(2)) == 1, "h(1) = h(3) = 0, h(2) = 1")
+
+def roots_quadratic_shift(m):
+    """real roots of (x - 2)^2 = 1 + m, as floats (exact when 1 + m is 0)"""
+    d = 1 + m
+    if d < 0: return []
+    if d == 0: return [2.0]
+    s = math.sqrt(d)
+    return [2 - s, 2 + s]
+def n_g(m):
+    pos = [r for r in roots_quadratic_shift(m) if r >= 0]     # g = f on x >= 0
+    if m == 3:
+        pos = [0.0, 4.0]                                      # exact roots of x^2 - 4x = 0
+    return len({round(v, 9) for r in pos for v in (r, -r)})
+def n_h(m):
+    if m < 0: return 0
+    sols = set(round(r, 9) for r in roots_quadratic_shift(m)) | set(round(r, 9) for r in roots_quadratic_shift(-m))
+    return len(sols)
+expect_g = lambda m: 0 if m < -1 else 2 if m == -1 else 4 if m < 3 else 3 if m == 3 else 2
+expect_h = lambda m: 0 if m < 0 else 2 if m == 0 else 4 if m < 1 else 3 if m == 1 else 2
+ms = [F(k, 8) for k in range(-40, 81)]
+for m in ms:
+    check(n_g(m) == expect_g(m), f"nombre de solutions de g(x) = {m}")
+    check(n_h(m) == expect_h(m), f"nombre de solutions de h(x) = {m}")
+check(g3(F(-4)) == g3(F(0)) == g3(F(4)) == 3, "g(x) = 3 : -4, 0, 4")
+r1, r2 = 2 - math.sqrt(2), 2 + math.sqrt(2)
+check(abs(h3(r1) - 1) < 1e-12 and abs(h3(r2) - 1) < 1e-12 and h3(F(2)) == 1, "h(x) = 1 : 2 - sqrt2, 2, 2 + sqrt2")
+check(h3(F(-1)) == 8 and h3(F(1)) == 0, "h non paire")
 
 print(f"all {ok} checks passed")

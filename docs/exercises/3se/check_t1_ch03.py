@@ -127,4 +127,30 @@ check(all(g(pts[i]) > g(pts[i + 1]) for i in range(len(pts) - 1)), "g decreasing
 check(sum(1 for i in range(len(pts) - 1) if (g(pts[i]) - 2) * (g(pts[i + 1]) - 2) <= 0) in (1, 2), "one root of g = 2 on ]1,+inf[")
 check(all((F(x) + 2 == 2) == (x == 0) for x in grid if x < 1), "x + 2 = 2 only at 0")
 
+
+# ---------- Ex3 (A5 2026-12-07) : feuille de limites
+for x in rats + grid:
+    if x not in (3, -3):
+        check((x * x - 2 * x - 3) / (x * x - 9) == (x + 1) / (x + 3), "simplification a)")
+    if x != -2:
+        check((x ** 3 + 8) / (x + 2) == x * x - 2 * x + 4, "simplification b)")
+    if x > 1:
+        check((x * x + x - 2) / abs(x - 1) == x + 2, "d) a droite")
+    if x < 1:
+        check((x * x + x - 2) / abs(x - 1) == -(x + 2), "d) a gauche")
+check(F(3 + 1, 3 + 3) == F(2, 3) and F(4 + 4 + 4) == 12, "limites a) 2/3 et b) 12")
+for x in [5 + e for e in near(0)]:
+    check(close((math.sqrt(x + 4) - 3) / (x - 5), 1 / (math.sqrt(x + 4) + 3), 1e-6), "conjugue c)")
+    check(abs((math.sqrt(x + 4) - 3) / (x - 5) - 1 / 6) < 1e-3, "c) -> 1/6")
+check(1 + 2 == 3 and -(1 + 2) == -3, "d) limites a droite 3 et a gauche -3")
+
+# ---------- Ex4 : f(x) = (x-4)/(sqrt x - 2) si x > 4, m x - 8 si x <= 4
+for x in [4 + e for e in near(0) if e > 0] + [4.5, 9.0, 16.0, 25.0, 100.0]:
+    check(close((x - 4) / (math.sqrt(x) - 2), math.sqrt(x) + 2, 1e-6), "f(x) = sqrt x + 2 pour x > 4")
+check(math.sqrt(4) + 2 == 4, "lim a droite en 4 = 4")
+for m in range(-6, 7):
+    check(((4 * m - 8) == 4) == (m == 3), "continuite en 4 <=> m = 3")
+check(4 * 1 - 8 == -4, "m = 1 : f(4) = -4")
+check(math.sqrt(25) + 2 == 7 and 3 * 5 - 8 == 7 and not (5 <= 4), "f(x) = 7 : x = 25 seulement")
+
 print(f"all {ok} checks passed")

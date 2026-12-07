@@ -6,6 +6,11 @@
 - Outils autorisés : chapitres 1 à 4 (pas de dérivées : aucun sens de variation n'est étudié ici).
 - Notation : lim(x→+∞) f(x), lim(x→−∞) f(x), lim(x→a⁺) f(x) et lim(x→a⁻) f(x) (limites à droite et à gauche en a).
 - Toutes les valeurs sont vérifiées par `check_t1_ch04.py` (calcul exact en fractions ; contrôle numérique pour les limites et les racines carrées).
+- Fichier A4/A5 (D128, unité `3s-analyse-a`, 2026-12-07). Cases : `3s-se.limites-et-asymptotes`, `3s-m.limites-et-asymptotes` ; les exercices 3, 4 et 5 servent aussi `3s-st.notion-de-limite` et `3s-si.limites-continuite`, l'exercice 1 sert aussi `3s-si.limites-continuite` (programme : Maths p. 9, Sc. exp p. 17, Sc. tech p. 24, Sc. info p. 29).
+- Niveaux (A5) : Exercice 1 = devoir (exercice de l'application `3s-se-asymptotes-ex1`) ; Exercice 2 = difficile (exercice de l'application `3s-se-asymptotes-ex2`) ; Exercice 3 = devoir (lecture graphique) ; Exercice 4 = de base ; Exercice 5 = difficile.
+- Exercice 2 : l'histoire « voiture–antenne » n'apparaît dans aucun devoir lu (sources 3s-se, asy). Il reste ici parce que l'application le joue déjà ; les exercices 3 à 5 donnent la forme des devoirs. Le garder dans l'application est une décision du propriétaire.
+- Sources suivies (`docs/content/sources/3s-*.md`, chapitre asy / LI / LC) : limites et asymptotes lues sur une courbe, avec des composées comme 1/f(x), 1/(f(x) − 2), f(x)/x (3s-m 6/15, 3s-se 4/8, 3s-st 9/20, 3s-si 7/15) ; limites aux bornes et interprétation (tous) ; fonction définie par morceaux avec √, asymptotes différentes en −∞ et en +∞, f(x)/x (3s-m 5/15, 3s-st « difficile », 3s-si « difficile »).
+- Sc. tech : l'asymptote oblique y est toujours donnée (« montrer que la droite … est une asymptote ») ou se lit sur la figure (A3).
 
 ---
 
@@ -187,3 +192,148 @@ Interprétation : dès que la voiture a dépassé le point d'abscisse 18.95, sa 
 
 **b)** 25 > 18.95, donc d'après le a) et le 4. a) : 0 < d(25) − (25 + 1) < 0.1, soit 26 < d(25) < 26.1.
 (Pour information, d(25) = √680 ≈ 26.077.)
+
+---
+
+## Exercice 3 — Limites et asymptotes lues sur une courbe
+
+La courbe 𝒞 ci-dessous (à rendre avec la copie) est celle d'une fonction f définie sur ℝ \ {1}.
+
+*Figure de l'annexe (pour l'enseignant ; l'expression n'est pas donnée à l'élève) : f(x) = 2 + 1/(x − 1) pour x < 1 et f(x) = x + 2 + 1/(x − 1) pour x > 1. Sont tracées les droites D₁ : x = 1, D₂ : y = 2 (pour x < 1) et D₃ : y = x + 2 (pour x > 1), et les points A(0, 1), B(1/2, 0), C(2, 5). La courbe est sous D₂ sur ]−∞, 1[, au-dessus de D₃ sur ]1, +∞[ ; elle décroît sur ]−∞, 1[ et sur ]1, 2], croît sur [2, +∞[.*
+
+1. Par lecture graphique, donner :
+   a) lim(x→−∞) f(x), lim(x→1⁻) f(x), lim(x→1⁺) f(x) et lim(x→+∞) f(x) ;
+   b) les équations des asymptotes à 𝒞 ;
+   c) lim(x→+∞) (f(x) − (x + 2)) et lim(x→+∞) f(x)/x.
+2. En déduire :
+   a) lim(x→+∞) 1/f(x) et lim(x→1⁻) 1/f(x) ;
+   b) lim(x→−∞) 1/(f(x) − 2) ;
+   c) lim(x→−∞) f(x)/x et lim(x→−∞) x·f(x).
+3. Préciser la position de 𝒞 par rapport à D₂ sur ]−∞, 1[ et par rapport à D₃ sur ]1, +∞[.
+4. Discuter, suivant les valeurs du réel m, le nombre de solutions de l'équation f(x) = m.
+5. Déterminer l'ensemble de définition de la fonction g : x ↦ 1/f(x).
+
+### Corrigé
+
+**1. a)** lim(x→−∞) f(x) = 2 ; lim(x→1⁻) f(x) = −∞ ; lim(x→1⁺) f(x) = +∞ ; lim(x→+∞) f(x) = +∞.
+
+**b)** D₁ : x = 1 est une asymptote verticale ; D₂ : y = 2 est une asymptote horizontale au voisinage de −∞ ; D₃ : y = x + 2 est une asymptote oblique au voisinage de +∞.
+
+**c)** D₃ est asymptote au voisinage de +∞, donc lim(x→+∞) (f(x) − (x + 2)) = 0.
+Pour x > 0 : f(x)/x = (f(x) − (x + 2))/x + 1 + 2/x. Quand x tend vers +∞, (f(x) − (x + 2)) tend vers 0 et 1/x aussi, donc lim(x→+∞) f(x)/x = 1 (c'est le coefficient directeur de D₃).
+
+**2. a)** lim(x→+∞) f(x) = +∞, donc lim(x→+∞) 1/f(x) = 0. lim(x→1⁻) f(x) = −∞, donc lim(x→1⁻) 1/f(x) = 0.
+
+**b)** lim(x→−∞) (f(x) − 2) = 0, et 𝒞 est sous D₂ : f(x) − 2 < 0. Donc f(x) − 2 tend vers 0 en restant négatif, et lim(x→−∞) 1/(f(x) − 2) = −∞.
+
+**c)** lim(x→−∞) f(x) = 2 et lim(x→−∞) x = −∞, donc lim(x→−∞) f(x)/x = 0 (2 divisé par un nombre qui tend vers −∞) et lim(x→−∞) x·f(x) = −∞ (produit d'une limite −∞ par une limite 2 > 0).
+
+**3.** Sur ]−∞, 1[, 𝒞 est au-dessous de D₂ ; sur ]1, +∞[, 𝒞 est au-dessus de D₃.
+
+**4.** Sur ]−∞, 1[, f décroît de 2 (non atteint) à −∞ : elle prend une fois chaque valeur de ]−∞, 2[. Sur ]1, +∞[, f décroît de +∞ à 5 (atteint en 2) puis croît de 5 à +∞.
+
+- m < 2 : une solution (dans ]−∞, 1[) ;
+- 2 ≤ m < 5 : aucune solution ;
+- m = 5 : une solution (x = 2) ;
+- m > 5 : deux solutions (une dans ]1, 2[, une dans ]2, +∞[).
+
+**5.** g(x) existe ⟺ x ≠ 1 et f(x) ≠ 0. D'après le 4. (cas m = 0 < 2), f s'annule une seule fois, en x = 1/2 (point B). D_g = ℝ \ {1/2 ; 1}.
+
+---
+
+## Exercice 4 — Limites aux bornes et asymptotes
+
+1. Calculer les limites suivantes.
+   a) lim(x→+∞) (−3x³ + x − 4)
+   b) lim(x→−∞) (2x² − x + 1) / (x² + 3)
+   c) lim(x→+∞) (x + 5) / (x² − 1)
+   d) lim(x→−2⁻) (3x − 1) / (x + 2) et lim(x→−2⁺) (3x − 1) / (x + 2)
+   e) lim(x→+∞) (√(x² + 1) − x)
+2. Interpréter graphiquement les résultats du 1. b), c) et d).
+3. Soit f la fonction définie sur ℝ \ {3} par f(x) = (2x − 1) / (x − 3), et 𝒞 sa courbe.
+   a) Calculer les limites de f en −∞, en +∞, à gauche et à droite en 3. En déduire les asymptotes à 𝒞.
+   b) Montrer que pour tout x ≠ 3 : f(x) − 2 = 5 / (x − 3). En déduire la position de 𝒞 par rapport à son asymptote horizontale.
+
+### Corrigé
+
+**1. a)** Un polynôme a, en l'infini, la limite de son terme de plus haut degré : lim(x→+∞) (−3x³) = −∞.
+
+**b)** Une fonction rationnelle a, en l'infini, la limite du quotient de ses termes de plus haut degré : lim(x→−∞) 2x²/x² = 2.
+
+**c)** lim(x→+∞) x/x² = lim(x→+∞) 1/x = 0.
+
+**d)** lim(x→−2) (3x − 1) = −7 < 0.
+
+- Pour x < −2 : x + 2 < 0, donc x + 2 tend vers 0 en restant négatif : lim(x→−2⁻) (3x − 1)/(x + 2) = +∞.
+- Pour x > −2 : x + 2 > 0 : lim(x→−2⁺) (3x − 1)/(x + 2) = −∞.
+
+**e)** Pour tout réel x, √(x² + 1) + x > 0 (car √(x² + 1) > |x|). Avec la quantité conjuguée :
+
+    √(x² + 1) − x = (x² + 1 − x²) / (√(x² + 1) + x) = 1 / (√(x² + 1) + x)
+
+lim(x→+∞) (√(x² + 1) + x) = +∞, donc la limite vaut 0.
+
+**2.** b) La droite y = 2 est une asymptote horizontale (au voisinage de −∞) à la courbe de x ↦ (2x² − x + 1)/(x² + 3).
+c) L'axe des abscisses (y = 0) est une asymptote horizontale (au voisinage de +∞) à la courbe de x ↦ (x + 5)/(x² − 1).
+d) La droite x = −2 est une asymptote verticale à la courbe de x ↦ (3x − 1)/(x + 2).
+
+**3. a)** En ±∞ : lim f(x) = lim 2x/x = 2. En 3 : lim(x→3) (2x − 1) = 5 > 0 ; x − 3 < 0 pour x < 3 et x − 3 > 0 pour x > 3, donc lim(x→3⁻) f(x) = −∞ et lim(x→3⁺) f(x) = +∞.
+La droite y = 2 est une asymptote horizontale à 𝒞 (au voisinage de −∞ et de +∞) ; la droite x = 3 est une asymptote verticale.
+
+**b)** f(x) − 2 = (2x − 1 − 2(x − 3)) / (x − 3) = 5 / (x − 3).
+Pour x > 3, f(x) − 2 > 0 : 𝒞 est au-dessus de la droite y = 2 ; pour x < 3, 𝒞 est au-dessous.
+
+---
+
+## Exercice 5 — Une fonction définie par morceaux : deux asymptotes obliques
+
+Soit f la fonction définie sur ℝ par
+
+    f(x) = x + 1 + 2 / (x − 1)       si x ≤ 0
+    f(x) = √(x² + 2x + 4) − 3        si x > 0
+
+On note 𝒞 sa courbe dans un repère orthonormé.
+
+1. a) Calculer f(0), lim(x→0⁻) f(x) et lim(x→0⁺) f(x).
+   b) f admet-elle une limite en 0 ? Que peut-on dire de la courbe au point d'abscisse 0 ?
+2. a) Calculer lim(x→−∞) f(x).
+   b) Montrer que la droite Δ : y = x + 1 est une asymptote à 𝒞 au voisinage de −∞, et préciser la position de 𝒞 par rapport à Δ sur ]−∞, 0].
+3. a) Calculer lim(x→+∞) f(x).
+   b) Montrer que pour tout x > 0 : f(x) − (x − 2) = 3 / (√(x² + 2x + 4) + x + 1).
+   c) En déduire que la droite Δ′ : y = x − 2 est une asymptote à 𝒞 au voisinage de +∞, et préciser la position de 𝒞 par rapport à Δ′.
+4. a) Calculer lim(x→+∞) f(x)/x et lim(x→+∞) (f(x) − x), puis lim(x→−∞) f(x)/x et lim(x→−∞) (f(x) − x).
+   b) Comparer avec les asymptotes Δ et Δ′.
+5. Résoudre dans ℝ l'équation f(x) = 0.
+
+### Corrigé
+
+**1. a)** f(0) = 0 + 1 + 2/(0 − 1) = −1. Pour x ≤ 0, f coïncide avec la fonction rationnelle x ↦ x + 1 + 2/(x − 1), définie en 0 : lim(x→0⁻) f(x) = 0 + 1 − 2 = −1.
+Pour x > 0, f coïncide avec x ↦ √(x² + 2x + 4) − 3, et x² + 2x + 4 tend vers 4 > 0 quand x tend vers 0 : lim(x→0⁺) f(x) = √4 − 3 = −1.
+
+**b)** Les limites à gauche et à droite en 0 sont égales (à −1) : f admet la limite −1 en 0, égale à f(0). La courbe se trace sans lever le crayon au point (0, −1) : les deux morceaux se raccordent (f est continue en 0).
+
+**2. a)** lim(x→−∞) (x + 1) = −∞ et lim(x→−∞) 2/(x − 1) = 0, donc lim(x→−∞) f(x) = −∞.
+
+**b)** Pour x ≤ 0 : f(x) − (x + 1) = 2/(x − 1), qui tend vers 0 quand x tend vers −∞ : Δ est une asymptote à 𝒞 au voisinage de −∞.
+Pour x ≤ 0, x − 1 < 0, donc f(x) − (x + 1) < 0 : 𝒞 est au-dessous de Δ sur ]−∞, 0].
+
+**3. a)** lim(x→+∞) (x² + 2x + 4) = +∞, donc lim(x→+∞) √(x² + 2x + 4) = +∞ et lim(x→+∞) f(x) = +∞.
+
+**b)** Pour x > 0 : f(x) − (x − 2) = √(x² + 2x + 4) − (x + 1), et √(x² + 2x + 4) + x + 1 > 0. Avec la quantité conjuguée :
+
+    √(x² + 2x + 4) − (x + 1) = (x² + 2x + 4 − (x + 1)²) / (√(x² + 2x + 4) + x + 1) = 3 / (√(x² + 2x + 4) + x + 1)
+
+**c)** Le dénominateur tend vers +∞ quand x tend vers +∞, donc lim(x→+∞) (f(x) − (x − 2)) = 0 : Δ′ est une asymptote à 𝒞 au voisinage de +∞.
+Pour x > 0, 3 / (√(x² + 2x + 4) + x + 1) > 0 : 𝒞 est au-dessus de Δ′ sur ]0, +∞[.
+
+**4. a)** En +∞ : f(x) − x = (f(x) − (x − 2)) − 2, qui tend vers −2 ; et f(x)/x = 1 + (f(x) − x)/x, qui tend vers 1 + 0 = 1.
+En −∞ : f(x) − x = 1 + 2/(x − 1), qui tend vers 1 ; et f(x)/x = 1 + (f(x) − x)/x, qui tend vers 1.
+
+**b)** On retrouve les coefficients des asymptotes : en +∞, f(x)/x → 1 et f(x) − x → −2 (Δ′ : y = x − 2) ; en −∞, f(x)/x → 1 et f(x) − x → 1 (Δ : y = x + 1). Les deux asymptotes sont parallèles, mais distinctes.
+
+**5.**
+
+- Pour x ≤ 0 : f(x) = 0 ⟺ (x + 1)(x − 1) + 2 = 0 (car x − 1 ≠ 0) ⟺ x² + 1 = 0 : impossible.
+- Pour x > 0 : f(x) = 0 ⟺ √(x² + 2x + 4) = 3 ⟺ x² + 2x + 4 = 9 (les deux membres sont positifs) ⟺ x² + 2x − 5 = 0. Le discriminant vaut 4 + 20 = 24, donc x = −1 + √6 ou x = −1 − √6. Seul −1 + √6 ≈ 1.449 est strictement positif.
+
+S = {−1 + √6}.

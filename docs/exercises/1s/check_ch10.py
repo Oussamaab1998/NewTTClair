@@ -118,51 +118,49 @@ check(all(F(3, 2) <= 5 - 2 * x <= 3 for x in inside), "encadrement 5 - 2x")
 check(all(abs(x - 2) == 2 - x for x in inside), "|x - 2| = 2 - x")
 check(min(abs(x - 2) for x in inside) == F(1, 4) and max(abs(x - 2) for x in inside) == 1, "|x - 2| in [1/4, 1]")
 
-# ================= Exercice 2 =================
-L0, l0 = F(15), F(10)
-for _ in range(200):
-    k = F(random.randint(1, 400), random.randint(1, 50))
-    check(2 * (k * L0 + k * l0) == k * 2 * (L0 + l0) == 50 * k, "perimetre x k")
-    check((k * L0) * (k * l0) == k * k * 150, "aire x k^2")
-check(2 * (L0 + l0) == 50 and L0 * l0 == 150, "photo : P = 50, aire = 150")
-k = F("1.6")
-check((k * l0, k * L0) == (16, 24) and 2 * (16 + 24) == 80 == 50 * k, "k = 1.6 : 16 x 24, P = 80")
-check(16 * 24 == 384 == 150 * k * k and k * k == F("2.56"), "aire 384 = 150 x 2.56")
-check((F(384) - 150) / 150 == F("1.56"), "augmentation de 156 %")
-# poster k = sqrt2
-check(150 * 2 == 300 and (10 * r2) * (15 * r2) == 300, "poster : aire 300 = (10 sqrt2)(15 sqrt2)")
-check(2 * (10 * r2 + 15 * r2) == Q(0, 50, 2), "perimetre 50 sqrt2")
-l2, h2 = F("1.414"), F("1.415")
-check(l2 * l2 < 2 < h2 * h2 and l2 * l2 == F("1.999396") and h2 * h2 == F("2.002225"), "1.414 < sqrt2 < 1.415")
-check(10 * l2 == F("14.14") and 10 * h2 == F("14.15"), "14.14 < 10 sqrt2 < 14.15")
-check(15 * l2 == F("21.21") and 15 * h2 == F("21.225"), "21.21 < 15 sqrt2 < 21.225")
-check(50 * l2 == F("70.7") and 50 * h2 == F("70.75"), "70.7 < 50 sqrt2 < 70.75")
-check(F("14.14") < 10 * r2 < F("14.15") and F("21.21") < 15 * r2 < F("21.225") and F("70.7") < 50 * r2 < F("70.75"), "encadrements exacts")
-check(F("70.6") <= 50 * r2 <= F("70.8"), "70.7 valeur approchee du perimetre a 10^-1 pres")
-# cadre 14.2 x 21.22
-check(10 * r2 < F("14.15") < F("14.2"), "largeur : 10 sqrt2 < 14.2")
-check(F("21.21") < F("21.22") < F("21.225"), "21.22 dans l'encadrement : on ne peut pas conclure")
-check((15 * r2) * (15 * r2) == 450 and F("21.22") ** 2 == F("450.2884"), "450 et 21.22^2 = 450.2884")
-check(15 * r2 < F("21.22"), "15 sqrt2 < 21.22 : le poster entre")
-check(math.isclose(15 * math.sqrt(2), 21.2132, abs_tol=1e-4), "15 sqrt2 ~ 21.2132")
-check(F("21.22") - F("0.01") < 15 * r2, "marge 21.22 - 15 sqrt2 < 0.01 cm (moins d'un dixieme de mm)")
-check(F(234, 150) == F("1.56"), "234/150 = 1.56")
-# vignette k = 4/15
-k = F(4, 15)
-check(k * 15 == 4 and k * 10 == F(8, 3), "vignette 8/3 x 4")
-check(150 * k * k == F(32, 3) == F(8, 3) * 4, "aire vignette 32/3")
-check(k * k == F(16, 225), "rapport des aires 16/225")
-check(round(float(F(8, 3)), 2) == 2.67 and round(float(F(32, 3)), 2) == 10.67, "arrondis 2.67 et 10.67")
-check(F(7105, 100000) <= F(16, 225) < F(7115, 100000), "16/225 ~ 7.11 %")
-check(F(16, 225) * 100 == F(64, 9), "16/225 = (64/9) %")
-# pixels
-n = 2400 * 3600 * 3
-check(2400 * 3600 == 8640000 and n == 25920000 == F("2.592") * 10 ** 7, "25 920 000 = 2.592 x 10^7 octets")
-check(round(2.592) == 3, "ordre de grandeur 3 x 10^7")
-c = F(15, 3600)
-check(c == F(10, 2400) == F(1, 240), "cote d'un pixel 1/240 cm")
-check(F(415, 100000) <= c < F(425, 100000) and (c * 10 ** 6) // 1 == 4166, "1/240 = 0.0041666...")
-check(F(4165, 10 ** 6) <= c < F(4175, 10 ** 6), "arrondi au cent-millieme 0.00417")
-check(F(417, 10 ** 5) == F("4.17") * F(1, 1000), "0.00417 = 4.17 x 10^-3")
+# ================= Exercice 2 (basic) =================
+check(F(2) ** 3 * F(4) ** -2 * 8 / F(2) ** -1 == 8, "A = 8")
+check(F(12, 10000) * 5 * 10 ** 5 == 600 and F(600) / (3 * F(1, 100)) == 2 * 10 ** 4, "B = 2 x 10^4")
+check(Q(0, 1, 2) * Q(0, 1, 2) == 2, "sqrt2^2")
+s50, s8, s18 = Q(0, 5, 2), Q(0, 2, 2), Q(0, 3, 2)
+check(s50 * s50 == 50 and s8 * s8 == 8 and s18 * s18 == 18 and s50.sign() > 0 and s8.sign() > 0 and s18.sign() > 0, "sqrt50, sqrt8, sqrt18")
+check(s50 - 3 * s8 + s18 == Q(0, 2, 2), "C = 2 sqrt2")
+check((r2 + 1) * (r2 - 1) == 1 and 3 / (r2 + 1) == 3 * r2 - 3, "D = 3 sqrt2 - 3")
+r5 = Q(0, 1, 5)
+check(Q(0, 3, 5) * Q(0, 3, 5) == 45 and Q(0, 5, 2) * Q(0, 5, 2) == 50, "45 et 50")
+check(3 * Q(0, 1, 5).f() < 5 * r2.f() and (Q(0, 3, 5) * Q(0, 3, 5)) == 45 < 50, "3 sqrt5 < 5 sqrt2")
+check(abs(r2 - 2) + abs(3 - 2 * r2) == 5 - 3 * r2 and (3 - 2 * r2).sign() > 0 and (r2 - 2).sign() < 0, "E = 5 - 3 sqrt2")
+grid = [F(k, 4) for k in range(-40, 41)]
+check([x for x in grid if abs(x - 1) <= 3] == [x for x in grid if -2 <= x <= 4], "|x - 1| <= 3 <=> x dans [-2, 4]")
+vals = [2 * x + 1 for x in grid if -2 <= x <= 4]
+check(min(vals) == -3 and max(vals) == 9, "-3 <= 2x + 1 <= 9")
 
+# ================= Exercice 3 (hard) =================
+a, b = r5 + 2, r5 - 2
+check(a * b == 1, "ab = 1")
+def qpow(z, n):
+    r = Q(1, 0, 5)
+    for _ in range(n):
+        r = r * z
+    return r
+A = qpow(a, 2026) * qpow(b, 2025)
+check(A == a, "A = a = sqrt5 + 2")
+Bv = 1 / (qpow(a, 6) * qpow(b, 5))
+check(Bv == b, "B = b = sqrt5 - 2")
+check(a + b == Q(0, 2, 5) and a * a + b * b == 18 and a * a == Q(9, 4, 5) and b * b == Q(9, -4, 5), "a + b, a^2 + b^2")
+check(1 / a + 1 / b == Q(0, 2, 5), "1/a + 1/b = 2 sqrt5")
+check(a > 4 and a < 5 and b > 0 and b < F(1, 4), "4 < a < 5, 0 < b < 1/4")
+lo, hi = F(2236, 1000), F(2237, 1000)
+check(Q(lo, 0, 5) < r5 and r5 < Q(hi, 0, 5), "2.236 < sqrt5 < 2.237")
+check((lo - 2, hi - 2) == (F(236, 1000), F(237, 1000)), "0.236 < b < 0.237")
+check((9 + 4 * lo, 9 + 4 * hi) == (F(17944, 1000), F(17948, 1000)), "17.944 < a^2 < 17.948")
+check(Q(F(17944, 1000), 0, 5) < a * a and a * a < Q(F(17948, 1000), 0, 5), "a^2 dans l'encadrement")
+pos = [F(random.randint(1, 300), random.randint(1, 20)) for _ in range(150)]
+for x in pos[:75]:
+    for y in pos[75:]:
+        check(x / y + y / x - 2 == (x - y) ** 2 / (x * y), "x/y + y/x - 2 = (x - y)^2/(xy)")
+        check((x + y) * (1 / x + 1 / y) == 2 + x / y + y / x, "(x + y)(1/x + 1/y)")
+        check(1 / x + 1 / y >= 4 / (x + y), "1/x + 1/y >= 4/(x + y)")
+        check((1 / x + 1 / y == 4 / (x + y)) == (x == y), "egalite <=> x = y")
+check(a / b + b / a == 18 and a / b == a * a, "a/b + b/a = 18")
 print(f"all {ok} checks passed")

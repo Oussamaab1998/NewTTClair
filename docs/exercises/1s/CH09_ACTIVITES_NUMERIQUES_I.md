@@ -1,12 +1,14 @@
 # 1ère année — Chapitre 9 : Activités numériques I
 
 - reviewed: false (à faire relire par un professeur de mathématiques)
+- Niveaux (A5, décision D128) : exercice 1 = devoir (gardé) ; exercice 2 = basic (nouveau en A5 : vrai/faux avec justification, PGCD, PPCM, fraction, notation scientifique, arrondi ; il remplace l'ancienne histoire « la fête du lycée », qu'aucun devoir n'a) ; exercice 3 = hard (nouveau en A5 : chiffres inconnus 7x2y, entiers n tels que … soit un entier, puissances et PGCD).
+- Sources suivies : `docs/content/sources/1s.md`, chapitre 9 ; devoirs DC1-17a, DC1-18c, DC1-19a, DC1-21a, SG 410, DS1-20b (identifiants de ce fichier). Énoncés et nombres sont les nôtres.
 - Programme sept. 2005 (1ère année secondaire), p. 8, activités numériques : décomposition en facteurs premiers, PGCD, PPCM ; nombres premiers, nombres premiers entre eux ; cardinal d'un ensemble fini (principe additif, arbre de choix) ; forme irréductible d'une fraction ; convertir une fraction en pourcentage ou en nombre décimal ; distinguer un rationnel d'un décimal ; valeur approchée, arrondi.
 - Manuel CNP (partie 2, p. 133–152) : division euclidienne a = bq + r avec 0 ≤ r < b, « b divise a » si le reste est nul ; un nombre premier est un entier naturel différent de 1 qui a exactement deux diviseurs, 1 et lui-même ; décomposition en facteurs premiers et liste des diviseurs d'un entier ; PGCD et PPCM par la décomposition ; algorithme d'Euclide (admis : le PGCD est le dernier reste non nul) ; PPCM(a, b) × PGCD(a, b) = a × b ; entiers premiers entre eux (PGCD égal à 1) et fraction irréductible ; nombre décimal (de la forme a × 10ⁿ, a et n entiers relatifs) et rationnel non décimal étudié en posant la division (activité 19) ; a est une valeur approchée de b à 10ᵖ près si a − 10ᵖ ≤ b ≤ a + 10ᵖ ; règle de l'arrondi ; dénombrements par arbre de choix ; pourcentages.
-- Le manuel n'énonce ni l'unicité de la décomposition, ni le critère « carré / cube » sur les exposants, ni le principe additif : l'exercice 1 et l'exercice 2 les rappellent dans l'énoncé (« On admet », « On rappelle »).
+- Le manuel n'énonce ni l'unicité de la décomposition, ni le critère « carré / cube » sur les exposants : l'exercice 1 les rappelle dans l'énoncé (« On admet »).
 - Outils autorisés : ce chapitre et les acquis du collège (critères de divisibilité par 2, 3, 5 et 9, calcul sur les fractions, pourcentages). Pas de calcul sur les radicaux ni de règles de comparaison (chapitre 10), pas d'équations (chapitre 13).
 - Notation : PGCD(a, b) et PPCM(a, b) comme dans le manuel ; × désigne le produit de deux nombres.
-- Toutes les valeurs sont vérifiées par `check_ch09.py` (calcul exact en entiers et en fractions, énumération complète pour les dénombrements).
+- Toutes les valeurs sont vérifiées par `check_ch09.py` (calcul exact en entiers et en fractions, énumération complète des chiffres et des entiers n).
 
 ---
 
@@ -119,97 +121,126 @@ Le plus petit k' est 63, et 1176 × 63 = 42³.
 
 ---
 
-## Exercice 2 — La fête du lycée : PGCD, PPCM, dénombrement, pourcentages
+## Exercice 2 — Vrai ou faux, PGCD et PPCM, notation scientifique, arrondi
 
-Le club de mathématiques d'un lycée prépare la fête de fin d'année.
+1. Répondre par « vrai » ou « faux » en justifiant la réponse.
+   a) 91 est un nombre premier.
+   b) 2³ × 3 × 5 est un multiple de 12.
+   c) La fraction 51/85 est irréductible.
+   d) 7/40 est un nombre décimal.
+2. a) Décomposer 180 et 84 en produits de facteurs premiers.
+   b) En déduire PGCD(180, 84) et PPCM(180, 84).
+   c) Retrouver PGCD(180, 84) à l'aide de l'algorithme d'Euclide.
+   d) Rendre irréductible la fraction 84/180, puis calculer 1/84 + 1/180 et donner le résultat sous forme irréductible.
+3. a) Donner la notation scientifique des nombres A = 0.00036 × 5 × 10⁸ et B = 4500 × 10⁻⁷.
+   b) Poser la division de 22 par 7 jusqu'au quatrième chiffre après la virgule. Donner l'arrondi de 22/7 au centième, puis au millième.
 
-On admet que la décomposition d'un entier en produit de facteurs premiers est unique.
+### Corrigé
 
-On rappelle le principe additif : si A et B sont deux ensembles finis qui n'ont aucun élément commun, le nombre d'éléments de A ∪ B est égal au nombre d'éléments de A plus le nombre d'éléments de B.
+**1. a)** Faux : 91 = 7 × 13, donc 91 a d'autres diviseurs que 1 et lui-même (7 et 13).
 
-### Partie A — Les bouquets
+**b)** Vrai : 2³ × 3 × 5 = 120 = 12 × 10.
 
-Un fleuriste offre au club 252 roses et 180 tulipes. On veut composer des bouquets tous identiques (même nombre de roses et même nombre de tulipes dans chaque bouquet) en utilisant toutes les fleurs.
+**c)** Faux : 51 = 3 × 17 et 85 = 5 × 17, donc 17 divise le numérateur et le dénominateur. 51/85 = 3/5.
 
-1. Peut-on composer 24 bouquets ? 18 bouquets ? Justifier.
-2. a) Décomposer 252 et 180 en produits de facteurs premiers.
-   b) Quel est le plus grand nombre de bouquets que l'on peut composer ? Donner alors la composition d'un bouquet.
-3. a) Écrire la liste de tous les nombres de bouquets possibles (le cas d'un seul bouquet compris).
-   b) Retrouver le nombre de possibilités à l'aide d'un arbre de choix.
-
-### Partie B — La tombola
-
-Le club vend 500 tickets de tombola numérotés de 1 à 500. Un ticket dont le numéro est un multiple de 12 gagne un stylo ; un ticket dont le numéro est un multiple de 18 gagne un livre. Un même ticket peut gagner les deux lots.
-
-1. Effectuer la division euclidienne de 500 par 12, puis celle de 500 par 18. En déduire le nombre de tickets qui gagnent un stylo et le nombre de tickets qui gagnent un livre.
-2. a) Soit k un entier naturel non nul. Montrer que 18 × k est un multiple de 12 si et seulement si k est pair.
-   b) En déduire que les tickets qui gagnent les deux lots sont ceux dont le numéro est un multiple de 36. Vérifier que 36 = PPCM(12, 18).
-   c) Combien de tickets gagnent les deux lots ?
-3. Combien de tickets gagnent exactement un lot ? au moins un lot ? aucun lot ? Quel pourcentage des tickets est gagnant ?
-4. Le premier jour, le club vend les 2/5 des tickets ; le deuxième jour, il vend les 3/4 des tickets restants.
-   a) Quelle fraction des 500 tickets reste invendue ? Combien de tickets cela représente-t-il ? Exprimer cette fraction en pourcentage.
-   b) Un ticket est vendu 0.800 dinar. Calculer la recette de la tombola.
-
-### Corrigé — Partie A
-
-**1.** Si l'on compose n bouquets de r roses et t tulipes chacun, alors n × r = 252 et n × t = 180 : le nombre n de bouquets doit diviser 252 et 180.
-
-- 252 = 24 × 10 + 12 : le reste n'est pas nul, 24 ne divise pas 252. On ne peut pas composer 24 bouquets.
-- 252 = 18 × 14 et 180 = 18 × 10 : on peut composer 18 bouquets de 14 roses et 10 tulipes.
-
-**2. a)** 252 = 2² × 3² × 7 et 180 = 2² × 3² × 5.
-
-**b)** Le nombre de bouquets est un diviseur commun de 252 et 180. Le plus grand est PGCD(252, 180) = 2² × 3² = 36.
-252 = 36 × 7 et 180 = 36 × 5 : on peut composer au maximum 36 bouquets, chacun de 7 roses et 5 tulipes.
-
-**3. a)** Un diviseur de 252 = 2² × 3² × 7 s'écrit 2ᵃ × 3ᵇ × 7ᶜ avec a ∈ {0, 1, 2}, b ∈ {0, 1, 2} et c ∈ {0, 1}.
-Si c = 1, ce diviseur est un multiple de 7 ; il ne peut pas diviser 180, car 180 = 7 × 25 + 5 n'est pas divisible par 7. Donc c = 0.
-Inversement, tout nombre 2ᵃ × 3ᵇ avec a ≤ 2 et b ≤ 2 divise 252 = 2² × 3² × 7 et 180 = 2² × 3² × 5.
-Les diviseurs communs de 252 et 180 sont donc les nombres 2ᵃ × 3ᵇ, avec a et b dans {0, 1, 2} :
-
-    a \ b  |  0    1    2
-    0      |  1    3    9
-    1      |  2    6   18
-    2      |  4   12   36
-
-Les nombres de bouquets possibles sont 1, 2, 3, 4, 6, 9, 12, 18 et 36.
-
-**b)** Arbre de choix : au premier niveau, on choisit l'exposant a de 2 (3 branches : 0, 1 ou 2) ; de chaque branche partent 3 branches pour l'exposant b de 3. L'arbre a 3 × 3 = 9 chemins, et deux chemins différents donnent deux nombres différents (unicité de la décomposition). Il y a 9 nombres de bouquets possibles.
-
-### Corrigé — Partie B
-
-**1.** 500 = 12 × 41 + 8, avec 0 ≤ 8 < 12. Les multiples de 12 compris entre 1 et 500 sont 12 × 1, 12 × 2, …, 12 × 41 = 492 (car 12 × 42 = 504 > 500) : 41 tickets gagnent un stylo.
-500 = 18 × 27 + 14, avec 0 ≤ 14 < 18. Les multiples de 18 compris entre 1 et 500 sont 18 × 1, …, 18 × 27 = 486 : 27 tickets gagnent un livre.
+**d)** Vrai : 7/40 = (7 × 25)/(40 × 25) = 175/1000 = 0.175, qui s'écrit avec un nombre fini de chiffres après la virgule.
 
 **2. a)**
 
-- Si k est pair, k = 2j avec j entier naturel, et 18 × k = 36 × j = 12 × (3j) : c'est un multiple de 12.
-- Si k est impair, supposons que 18 × k = 12 × m avec m entier. En divisant par 6 : 3 × k = 2 × m, donc 3 × k serait pair. Or le produit de deux nombres impairs est impair : (2p + 1)(2q + 1) = 2(2pq + p + q) + 1. Comme 3 et k sont impairs, 3 × k est impair : c'est absurde. Donc 18 × k n'est pas un multiple de 12.
+    180 | 2          84 | 2
+     90 | 2          42 | 2
+     45 | 3          21 | 3
+     15 | 3           7 | 7
+      5 | 5           1
+      1
 
-Conclusion : 18 × k est un multiple de 12 si et seulement si k est pair.
+180 = 2² × 3² × 5 et 84 = 2² × 3 × 7.
 
-**b)** Un ticket de numéro n gagne les deux lots si et seulement si n est un multiple de 18 et de 12, c'est-à-dire n = 18 × k avec k pair (d'après le a)), soit n = 18 × 2j = 36 × j : n est un multiple de 36. Réciproquement, 36 × j = 18 × 2j = 12 × 3j est un multiple de 18 et de 12.
-12 = 2² × 3 et 18 = 2 × 3², donc PPCM(12, 18) = 2² × 3² = 36.
+**b)** PGCD(180, 84) = 2² × 3 = 12 (facteurs communs, plus petit exposant).
+PPCM(180, 84) = 2² × 3² × 5 × 7 = 1260 (tous les facteurs, plus grand exposant).
 
-**c)** 500 = 36 × 13 + 32 : les multiples de 36 entre 1 et 500 sont 36, 72, …, 36 × 13 = 468. 13 tickets gagnent les deux lots.
+**c)**
 
-**3.** On répartit les 500 tickets en quatre groupes sans élément commun :
+    180 = 2 × 84 + 12
+     84 = 7 × 12 + 0
 
-- les deux lots : 13 tickets ;
-- un stylo seulement : 41 − 13 = 28 tickets ;
-- un livre seulement : 27 − 13 = 14 tickets ;
-- aucun lot : les autres.
+Le dernier reste non nul est 12 : PGCD(180, 84) = 12.
 
-Exactement un lot : 28 + 14 = 42 tickets (principe additif).
-Au moins un lot : 13 + 42 = 55 tickets.
-Aucun lot : 500 − 55 = 445 tickets.
-Pourcentage de tickets gagnants : 55/500 = 11/100, soit 11 %.
+**d)** 84 = 12 × 7 et 180 = 12 × 15, donc 84/180 = 7/15 ; 7 et 15 = 3 × 5 n'ont aucun facteur premier commun, la fraction 7/15 est irréductible.
+On prend PPCM(84, 180) = 1260 comme dénominateur commun : 1260 = 84 × 15 = 180 × 7.
 
-**4. a)** Le premier jour : (2/5) × 500 = 200 tickets vendus ; il en reste 300. Le deuxième jour : (3/4) × 300 = 225 tickets vendus. Il reste 300 − 225 = 75 tickets invendus.
-En fractions du total : le deuxième jour, on vend les 3/4 des 3/5 restants, soit (3/4) × (3/5) = 9/20. La fraction invendue est
+    1/84 + 1/180 = 15/1260 + 7/1260 = 22/1260 = 11/630
 
-    1 − 2/5 − 9/20 = 20/20 − 8/20 − 9/20 = 3/20
+630 = 2 × 3² × 5 × 7 et 11 est un nombre premier qui ne figure pas dans cette décomposition : 11/630 est irréductible.
 
-Contrôle : (3/20) × 500 = 75 tickets. Et 3/20 = 15/100 = 15 %.
+**3. a)** A = 3.6 × 10⁻⁴ × 5 × 10⁸ = 18 × 10⁴ = 1.8 × 10⁵.
+B = 4.5 × 10³ × 10⁻⁷ = 4.5 × 10⁻⁴.
 
-**b)** On a vendu 500 − 75 = 425 tickets. La recette est 425 × 0.800 = 340 dinars.
+**b)**
+
+    22 = 7 × 3 + 1        partie entière : 3
+    10 = 7 × 1 + 3        1er chiffre : 1
+    30 = 7 × 4 + 2        2e chiffre  : 4
+    20 = 7 × 2 + 6        3e chiffre  : 2
+    60 = 7 × 8 + 4        4e chiffre  : 8
+
+22/7 = 3.1428…
+Au centième : on garde 3.14 ; le chiffre suivant est 2 (0, 1, 2, 3 ou 4) : l'arrondi est 3.14.
+Au millième : on garde 3.142 ; le chiffre suivant est 8 : on ajoute 1 au chiffre des millièmes, l'arrondi est 3.143.
+
+---
+
+## Exercice 3 — Chiffres inconnus, entiers n tels que …, puissances et PGCD
+
+1. On considère le nombre N de quatre chiffres qui s'écrit 7x2y, où x est le chiffre des centaines et y celui des unités.
+   a) Déterminer tous les couples de chiffres (x, y) pour lesquels N est divisible par 5 et par 9.
+   b) Décomposer en produits de facteurs premiers chacun des nombres N obtenus. Vérifier qu'ils sont tous divisibles par 45, puis calculer le PGCD de ces nombres.
+2. a) Soit n un entier naturel non nul. Montrer que (2n + 90)/n = 2 + 90/n. En déduire tous les entiers naturels non nuls n tels que (2n + 90)/n soit un entier.
+   b) Déterminer tous les entiers naturels n tels que (3n + 20)/(n + 2) soit un entier.
+3. Pour tout entier naturel n, on pose a = 7 × 2³ⁿ⁺¹ + 8ⁿ⁺¹.
+   a) Montrer que a = 22 × 8ⁿ. En déduire que a = 2³ⁿ⁺¹ × 11.
+   b) Décomposer 1320 en produit de facteurs premiers. Montrer que, pour tout entier n ≥ 1, PGCD(a, 1320) = 88. Que vaut ce PGCD pour n = 0 ?
+   c) Dans le cas n = 1, calculer a, PPCM(a, 1320), et rendre irréductible la fraction a/1320.
+
+### Corrigé
+
+**1. a)** N est divisible par 5 si et seulement si son chiffre des unités est 0 ou 5 : y = 0 ou y = 5.
+N est divisible par 9 si et seulement si la somme de ses chiffres 7 + x + 2 + y = 9 + x + y est un multiple de 9, c'est-à-dire si x + y est un multiple de 9. Comme x et y sont des chiffres, 0 ≤ x + y ≤ 18.
+
+- Si y = 0 : x + 0 est un multiple de 9, donc x = 0 ou x = 9.
+- Si y = 5 : x + 5 est un multiple de 9 et 5 ≤ x + 5 ≤ 14, donc x + 5 = 9, soit x = 4.
+
+Les couples sont (0, 0), (9, 0) et (4, 5) : N = 7020, N = 7920 ou N = 7425.
+
+**b)**
+
+    7020 = 2² × 3³ × 5 × 13
+    7920 = 2⁴ × 3² × 5 × 11
+    7425 = 3³ × 5² × 11
+
+Chaque décomposition contient au moins 3² et 5, donc chaque nombre est divisible par 3² × 5 = 45 (7020 = 45 × 156, 7920 = 45 × 176, 7425 = 45 × 165).
+Facteurs premiers communs aux trois nombres : 3 (plus petit exposant 2) et 5 (plus petit exposant 1) ; 2 manque dans 7425, 11 manque dans 7020 et 13 n'apparaît que dans 7020. Le PGCD des trois nombres est 3² × 5 = 45.
+
+**2. a)** (2n + 90)/n = 2n/n + 90/n = 2 + 90/n.
+Si 90/n est un entier, 2 + 90/n est un entier. Réciproquement, si 2 + 90/n = k avec k entier, alors 90/n = k − 2 est un entier. Donc (2n + 90)/n est un entier si et seulement si n divise 90.
+90 = 2 × 3² × 5 : ses diviseurs sont les nombres 2ᵃ × 3ᵇ × 5ᶜ avec a ∈ {0, 1}, b ∈ {0, 1, 2}, c ∈ {0, 1}, soit 2 × 3 × 2 = 12 diviseurs :
+
+    n ∈ {1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45, 90}
+
+**b)** 3n + 20 = 3(n + 2) + 14, donc (3n + 20)/(n + 2) = 3 + 14/(n + 2).
+Comme au a), c'est un entier si et seulement si n + 2 divise 14. Les diviseurs de 14 sont 1, 2, 7 et 14 ; comme n ≥ 0, n + 2 ≥ 2, donc n + 2 ∈ {2, 7, 14}, soit n ∈ {0, 5, 12}.
+Contrôle : 20/2 = 10, 35/7 = 5 et 56/14 = 4.
+
+**3. a)** 2³ⁿ⁺¹ = 2 × 2³ⁿ = 2 × (2³)ⁿ = 2 × 8ⁿ et 8ⁿ⁺¹ = 8 × 8ⁿ. Donc
+
+    a = 7 × 2 × 8ⁿ + 8 × 8ⁿ = 14 × 8ⁿ + 8 × 8ⁿ = 22 × 8ⁿ
+
+Puis a = 2 × 11 × 2³ⁿ = 2³ⁿ⁺¹ × 11.
+
+**b)** 1320 = 2³ × 3 × 5 × 11.
+Les facteurs premiers communs à a = 2³ⁿ⁺¹ × 11 et à 1320 sont 2 et 11. Si n ≥ 1, alors 3n + 1 ≥ 4 > 3 : le plus petit exposant de 2 est 3. Le plus petit exposant de 11 est 1. Donc PGCD(a, 1320) = 2³ × 11 = 88.
+Pour n = 0 : a = 2 × 11 = 22, qui divise 1320 (1320 = 22 × 60), donc PGCD(22, 1320) = 22.
+
+**c)** Pour n = 1 : a = 22 × 8 = 176 = 2⁴ × 11.
+PPCM(176, 1320) = 2⁴ × 3 × 5 × 11 = 2640. (Contrôle : PGCD × PPCM = 88 × 2640 = 232320 = 176 × 1320.)
+176/1320 = (88 × 2)/(88 × 15) = 2/15.

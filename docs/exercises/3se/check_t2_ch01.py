@@ -173,4 +173,35 @@ for _ in range(200):
     check(dot(vec(A, M), AB) == 8 * (M[0] + 3), "AM.AB = 8(x + 3)")
 check(C[0] == 4 and H[0] == 4, "line x = 4 is (CH)")
 
+# ---------- Ex3 Partie A : QCM
+check(F(-3, 2 * 3) == F(-1, 2) and math.isclose(math.acos(-0.5), 2 * math.pi / 3), "Q1: cos = -1/2, angle 2pi/3")
+check(4 + 2 * (-3) + 9 == 7, "Q2: |u+v|^2 = 7")
+A3, B3, C3 = (F(1), F(2)), (F(3), F(-1)), (F(4), F(4))
+check(dot(vec(A3, B3), vec(A3, C3)) == 0, "Q3: AB.AC = 0, right angle at A")
+check(n2(vec(A3, B3)) == 13 and n2(vec(B3, C3)) == 26 and dot(vec(B3, A3), vec(B3, C3)) == 13, "Q3: AB^2 = 13, BC^2 = 26, BA.BC = 13")
+u, v, w = (1, 0), (0, 1), (0, 2)
+check(dot(u, v) == dot(u, w) == 0 and v != w and dot(v, w) == 2, "Q4: counter-example to a) and c)")
+for _ in range(200):
+    uu, vv, ww = (rnd(), rnd()), (rnd(), rnd()), (rnd(), rnd())
+    check(dot(uu, vv) - dot(uu, ww) == dot(uu, (vv[0] - ww[0], vv[1] - ww[1])), "Q4: u.v - u.w = u.(v - w)")
+
+# ---------- Ex3 Partie B : AB = 4, AC = 3, angle pi/3.  Model A(0,0), B(4,0), C(3/2, 3sqrt3/2)
+A = (R3(0), R3(0)); B = (R3(4), R3(0)); C = (R3(F(3, 2)), R3(0, F(3, 2)))
+AB, AC, BC = vec(A, B), vec(A, C), vec(B, C)
+check(n2(AB) == 16 and n2(AC) == 9, "AB = 4, AC = 3")
+check(dot(AB, AC) == 6, "AB.AC = 6")
+check(math.isclose(math.acos(float(dot(AB, AC)) / 12), math.pi / 3), "angle BAC = pi/3")
+check(n2(BC) == 13 and 16 + 9 - 12 == 13, "BC^2 = 13")
+K = (R3(F(3, 2)), R3(0))
+check(dot(vec(K, C), AB) == 0 and n2(vec(A, K)) == F(9, 4), "K foot from C, AK = 3/2")
+# H = intersection : x = 3/2 and (3/2)x + (3sqrt3/2)y = 6  ->  y = 5sqrt3/6
+H = (R3(F(3, 2)), R3(0, F(5, 6)))
+check(dot(AB, vec(A, H)) == 6 and dot(AC, vec(A, H)) == 6, "H on Delta1 and Delta2")
+check(dot(vec(A, H), BC) == 0, "AH.BC = 0")
+check(dot(vec(B, H), AC) == 0 and dot(vec(C, H), AB) == 0, "H on the altitudes from B and C")
+for _ in range(200):
+    M = (R3(rnd()), R3(rnd(), rnd()))
+    check(dot(AB, vec(A, M)) == 6 + dot(AB, vec(C, M)), "AB.AM = 6 + AB.CM")
+    check(dot(AC, vec(A, M)) == 6 + dot(AC, vec(B, M)), "AC.AM = 6 + AC.BM")
+
 print(f"all {ok} checks passed")
