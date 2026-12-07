@@ -41,7 +41,9 @@ describe('the «Bac» tab', () => {
     expect(screen.getByText('Session principale 2026')).toBeTruthy();
     expect(screen.getByText('Durée : 4 h · Coefficient : 4')).toBeTruthy();
     expect(screen.getByText('Exercice 1 · 5,5 points')).toBeTruthy();
-    expect(screen.getAllByText('Bientôt')).toHaveLength(4);
+    // Exercise 4 (bac2026p-ex4, bac Maths wave 1) is built; the other three are not yet.
+    expect(screen.getAllByText('Bientôt')).toHaveLength(3);
+    expect(screen.getAllByText('Commencer')).toHaveLength(1);
     expect(actions(events)).toEqual(['paper:2026-principale']);
     expect(onAtRoot).toHaveBeenLastCalledWith(true);
   });

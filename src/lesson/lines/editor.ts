@@ -159,6 +159,7 @@ export const SYMBOLS = [
   // Written lines (worksheet keys only).
   'n',
   'k',
+  'm',
   ',',
   '=',
   '!',
@@ -1415,7 +1416,7 @@ function check(
       isSym(n, '!') &&
       !(
         isDigit(prev) ||
-        isSym(prev, 'n', 'k') ||
+        isSym(prev, 'n', 'k', 'm') ||
         prev?.k === 'group' ||
         prev?.k === 'hole'
       )

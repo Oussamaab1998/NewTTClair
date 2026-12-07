@@ -60,6 +60,14 @@ import {
   type SideRead,
   type Statement,
 } from './lineSides';
+import {
+  compareIntValues,
+  gridOf,
+  intValueAt,
+  type IntLetter,
+  type IntPoint,
+  type IntValue,
+} from './intLetters';
 
 /** The slips this judge names (`mut.<id>` in the analysis library). */
 export const RELATION_SLIPS = [
@@ -99,6 +107,19 @@ export interface EquivSpec extends Common {
   /** Statements that finish it (`x>e^(-1)`); the mirrored form counts too. */
   goals: readonly string[];
   on: Interval;
+  /**
+   * Whole-number letters instead of x (D126, src/method/intLetters.ts): the
+   * statements are read in n (and m, k) and each ⇔ keeps the points of their
+   * grid where it holds (`1-(4/5)^n>=99/100 ⇔ n>=21`), never a real
+   * interval (`on` only describes the domain then).
+   */
+  letters?: readonly IntLetter[];
+  /**
+   * With `letters`: the chain is also finished when this letter stands alone
+   * on one side and the other side is a number (`n ≥ ln(0,01)/ln(0,8)`,
+   * written any way: the ⇔ links already hold).
+   */
+  isolated?: IntLetter['name'];
 }
 
 export interface SignsSpec extends Common {
@@ -149,9 +170,18 @@ export type RelationVerdict =
 
 const squash = (s: string): string => s.replace(/\s+/g, '');
 
-function parseIn(expr: string, c: Common): Node {
+/** The letters a spec's lines are written with: x, or its whole-number letters. */
+const variablesOf = (c: Common & { letters?: readonly IntLetter[] }) =>
+  c.letters ? c.letters.map(l => l.name) : ['x'];
+
+function parseIn(
+  expr: string,
+  c: Common & { letters?: readonly IntLetter[] },
+): Node {
   const text = c.names ? substituteNames(expr, c.names) ?? expr : expr;
-  const p = parseExpression(text, { variables: ['x'] });
+  const p = c.letters
+    ? parseExpression(text, { variables: variablesOf(c), constants: [] })
+    : parseExpression(text, { variables: ['x'] });
   if (!p.ok) {
     throw new Error(`content expression does not read: ${expr}`);
   }
@@ -159,7 +189,10 @@ function parseIn(expr: string, c: Common): Node {
 }
 
 /** A content statement (`(1+ln(x))/x>0`) as an engine chain. */
-function chainOf(text: string, c: Common): Chain {
+function chainOf(
+  text: string,
+  c: Common & { letters?: readonly IntLetter[] },
+): Chain {
   const parts = splitLine(text);
   const s = parts?.statements[0];
   if (!parts || parts.statements.length !== 1 || !s) {
@@ -478,7 +511,36 @@ interface EquivState {
   last: Chain;
 }
 
+/** Does a parsed side use a letter? */
+function usesLetter(n: Node): boolean {
+  switch (n.type) {
+    case 'var':
+      return true;
+    case 'num':
+    case 'const':
+      return false;
+    case 'unary':
+    case 'call':
+      return usesLetter(n.arg);
+    case 'binary':
+      return usesLetter(n.left) || usesLetter(n.right);
+  }
+}
+
+/** One relation, the letter alone on one side, a number on the other. */
+function isolatedLetter(ch: Chain, letter: string): boolean {
+  if (ch.rels.length !== 1 || ch.rels[0] === '=') {
+    return false;
+  }
+  const [a, b] = ch.sides as [Node, Node];
+  const alone = (x: Node) => x.type === 'var' && x.name === letter;
+  return (alone(a) && !usesLetter(b)) || (alone(b) && !usesLetter(a));
+}
+
 function isGoal(ch: Chain, spec: EquivSpec): boolean {
+  if (spec.letters && spec.isolated && isolatedLetter(ch, spec.isolated)) {
+    return true;
+  }
   return spec.goals.some(text => {
     const g = chainOf(text, spec);
     const same = (a: Chain, b: Chain) =>
@@ -505,8 +567,9 @@ function stepEquiv(
   }
   const chains: Chain[] = [];
   for (const st of parts.statements) {
-    const read = readStatement(st, opts(spec));
-    const sides = read?.map(nodeOf);
+    const sides = spec.letters
+      ? st.sides.map(x => intSideOf(x, spec))
+      : readStatement(st, opts(spec))?.map(nodeOf);
     if (!sides || sides.some(s => s === null) || st.rels.length === 0) {
       return keep({ kind: 'unreadable' });
     }
@@ -516,18 +579,145 @@ function stepEquiv(
     chains.push({ sides: sides as Node[], rels: st.rels });
   }
   // His line goes on from his last statement (or the start): that junction is a ⇔ too.
-  const v = checkLinks(
-    [state.last, ...chains],
-    [IFF, ...parts.links],
-    spec.on,
-    spec,
-  );
+  const v = spec.letters
+    ? intLinks([state.last, ...chains], [IFF, ...parts.links], spec.letters)
+    : checkLinks([state.last, ...chains], [IFF, ...parts.links], spec.on, spec);
   if (v) {
     return keep(v);
   }
   const last = chains[chains.length - 1]!;
   const final = !parts.links.includes(IMPLIES) && isGoal(last, spec);
   return { verdict: { kind: 'accepted', final }, state: { last } };
+}
+
+// ---------------------------------------------------------------------------
+// ⇔ on whole numbers (D126): the truth of each statement at the points of
+// the letters' grid.
+
+/** A side of his line in the spec's whole-number letters, or null. */
+function intSideOf(text: string, spec: EquivSpec): Node | null {
+  const named = spec.names ? substituteNames(text, spec.names) ?? text : text;
+  const p = parseExpression(named, {
+    variables: variablesOf(spec),
+    constants: [],
+  });
+  return p.ok ? p.ast : null;
+}
+
+const GRIDS = new Map<string, IntPoint[]>();
+function intGrid(letters: readonly IntLetter[]): IntPoint[] {
+  const key = JSON.stringify(letters);
+  let g = GRIDS.get(key);
+  if (!g) {
+    g = gridOf(letters);
+    GRIDS.set(key, g);
+  }
+  return g;
+}
+
+interface IntTruth {
+  /** Does the statement hold at the point (null: a side is undefined there). */
+  holds: boolean | null;
+  /** Two of its sides are equal there (the boundary of a strict relation). */
+  touches: boolean;
+}
+
+function intTruthAt(ch: Chain, point: IntPoint): IntTruth {
+  const values: IntValue[] = ch.sides.map(s => intValueAt(s, point));
+  let holds: boolean | null = true;
+  let touches = false;
+  for (let i = 0; i < ch.rels.length; i++) {
+    const c = compareIntValues(values[i]!, values[i + 1]!);
+    if (c === null) {
+      return { holds: null, touches };
+    }
+    touches ||= c === 0;
+    const rel = ch.rels[i]!;
+    const ok =
+      rel === '='
+        ? c === 0
+        : rel === '<'
+        ? c < 0
+        : rel === '≤'
+        ? c <= 0
+        : rel === '>'
+        ? c > 0
+        : c >= 0;
+    if (!ok) {
+      holds = false;
+    }
+  }
+  return { holds, touches };
+}
+
+/** Fewer compared points than this: the engine cannot say. */
+const INT_MIN_POINTS = 5;
+
+/**
+ * The first link of a chain on whole numbers that does not hold, as a
+ * verdict; null when all hold. Named as on reals: the other direction kept
+ * (`ineq_direction`), strict for large at a point where two sides are equal
+ * (`ineq_strict`), an implication only (`iff_only_implies`), otherwise
+ * false somewhere.
+ */
+function intLinks(
+  chains: readonly Chain[],
+  links: readonly LinkSym[],
+  letters: readonly IntLetter[],
+): RelationVerdict | null {
+  const grid = intGrid(letters);
+  for (let i = 0; i < links.length; i++) {
+    let compared = 0;
+    let onlyP = 0;
+    let onlyQ = 0;
+    let differAway = 0;
+    let agreeAway = 0;
+    for (const point of grid) {
+      const p = intTruthAt(chains[i]!, point);
+      const q = intTruthAt(chains[i + 1]!, point);
+      if (p.holds === null || q.holds === null) {
+        continue;
+      }
+      compared++;
+      const boundary = p.touches || q.touches;
+      if (p.holds === q.holds) {
+        if (!boundary) {
+          agreeAway++;
+        }
+        continue;
+      }
+      if (p.holds) {
+        onlyP++;
+      } else {
+        onlyQ++;
+      }
+      if (!boundary) {
+        differAway++;
+      }
+    }
+    if (compared < INT_MIN_POINTS) {
+      return { kind: 'undetermined' };
+    }
+    if (onlyP + onlyQ === 0) {
+      continue;
+    }
+    const implies = links[i] === IMPLIES;
+    if (onlyP === 0 && implies) {
+      // p ⇒ q: every point where p holds, q holds.
+      continue;
+    }
+    if (differAway === 0) {
+      return { kind: 'wrong', slip: 'ineq_strict' };
+    }
+    if (agreeAway === 0) {
+      return { kind: 'wrong', slip: 'ineq_direction' };
+    }
+    if (onlyP === 0) {
+      return { kind: 'wrong', slip: 'iff_only_implies' };
+    }
+    return { kind: 'wrong', slip: 'ineq_false_somewhere' };
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------------------
@@ -882,6 +1072,7 @@ export function relationReveal(spec: RelationSpec): string {
 /** The content's own checks (the templates' build): does a statement hold, in the spec's words? */
 export const relationContent = {
   chainOf,
+  intLinks,
   parseIn,
   rootOf,
   equalOn,

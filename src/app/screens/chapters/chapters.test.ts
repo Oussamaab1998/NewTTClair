@@ -78,8 +78,16 @@ describe('chapter list', () => {
   });
 
   it('never offers an exercise that does not load', () => {
+    // Every exercise of the probabilités chapter fails to load (it has
+    // several since the bac Maths wave 1, 2026-12-04).
+    const proba = chapterList(
+      { year: '4s', section: 'mathematiques' },
+      new Set(),
+    )!.track.chapters.find(c => c.id === '4s-m.probabilites')!;
+    const probaIds = new Set(proba.exercises.map(x => x.id));
+    expect(probaIds.size).toBeGreaterThan(1);
     const broken = CATALOG.map(e =>
-      e.id === 'bac2022c-ex2'
+      probaIds.has(e.id)
         ? { ...e, result: { ok: false as const, errors: ['broken'] } }
         : e,
     );
@@ -89,7 +97,7 @@ describe('chapter list', () => {
       broken,
     )!;
     // The chapters whose exercises load, in programme order: never the
-    // probabilités chapter, whose one exercise is the broken one.
+    // probabilités chapter, whose exercises are all broken.
     const loading = new Set(broken.filter(e => e.result.ok).map(e => e.id));
     expect(list.available.map(r => r.chapter.id)).toEqual(
       list.track.chapters

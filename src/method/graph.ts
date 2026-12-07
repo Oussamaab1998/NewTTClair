@@ -130,6 +130,17 @@ export interface StepNotation {
    * reals (`ln(1)-1+1`, `chainOpts`): the calculator gets them.
    */
   reals?: boolean;
+  /**
+   * The whole-number letters of a line in n besides n itself (D126: k for
+   * P(X = k), m for 2024 C Ex3 part 2): their keys join n on the pad.
+   */
+  intLetters?: readonly string[];
+}
+
+/** The whole-number letters of a line node besides n (`[]` for none). */
+function otherIntLetters(n: GraphNode): string[] {
+  const letters = n.expr?.letters ?? (n.relation?.kind === 'equiv' ? n.relation.letters : undefined);
+  return (letters ?? []).map(l => l.name).filter(x => x !== 'n');
 }
 
 /** The notation a node's lines are written with, or null (no new keys). */
@@ -149,15 +160,17 @@ export function notationOf(n: GraphNode | undefined): StepNotation | null {
       ...(names.length > 0 && { names }),
     };
   }
+  const others = otherIntLetters(n);
   const r = n.relation;
   if (!r) {
-    return null;
+    return others.length > 0 ? { intLetters: others } : null;
   }
   const names = Object.keys(r.names ?? {});
   return {
     relations: true,
     ...(r.kind === 'alpha' && { alpha: true }),
     ...(names.length > 0 && { names }),
+    ...(others.length > 0 && { intLetters: others }),
   };
 }
 
@@ -199,12 +212,14 @@ export function graphNotationOf(g: Graph | undefined): StepNotation | null {
       ? { reals: true }
       : null;
   }
-  const union = (k: 'limitPoints' | 'names') => [
+  const union = (k: 'limitPoints' | 'names' | 'intLetters') => [
     ...new Set(all.flatMap(n => n[k] ?? [])),
   ];
   const limitPoints = union('limitPoints');
   const names = union('names');
+  const intLetters = union('intLetters');
   return {
+    ...(intLetters.length > 0 && { intLetters }),
     ...(all.some(n => n.limits) && { limits: true }),
     ...(all.some(n => n.relations) && { relations: true }),
     ...(all.some(n => n.alpha) && { alpha: true }),
@@ -225,6 +240,10 @@ export function lettersOfNode(n: GraphNode | undefined): 'x' | 'n' | null {
     return 'x';
   }
   const r = n.relation;
+  if (r?.kind === 'equiv' && r.letters) {
+    // A ⇔ chain on whole numbers (D126): written in n (and k, m).
+    return 'n';
+  }
   return r && (r.kind === 'claim' || r.kind === 'equiv') ? 'x' : null;
 }
 

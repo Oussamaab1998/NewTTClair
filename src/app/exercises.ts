@@ -194,6 +194,71 @@ export const CATALOG: readonly CatalogEntry[] = [
     () =>
       require('../content/exercises/3s-se-fonctions-trigo-ex1.misconceptions.json'),
   ),
+  entry(
+    'bac2026p-ex4',
+    () => require('../content/exercises/bac2026p-ex4.json'),
+    () => require('../content/exercises/bac2026p-ex4.misconceptions.json'),
+  ),
+  entry(
+    'bac2025p-ex4',
+    () => require('../content/exercises/bac2025p-ex4.json'),
+    () => require('../content/exercises/bac2025p-ex4.misconceptions.json'),
+  ),
+  entry(
+    'bac2026c-ex4',
+    () => require('../content/exercises/bac2026c-ex4.json'),
+    () => require('../content/exercises/bac2026c-ex4.misconceptions.json'),
+  ),
+  entry(
+    'bac2025c-ex2',
+    () => require('../content/exercises/bac2025c-ex2.json'),
+    () => require('../content/exercises/bac2025c-ex2.misconceptions.json'),
+  ),
+  entry(
+    'bac2024c-ex3',
+    () => require('../content/exercises/bac2024c-ex3.json'),
+    () => require('../content/exercises/bac2024c-ex3.misconceptions.json'),
+  ),
+  entry(
+    'bac2025c-ex1',
+    () => require('../content/exercises/bac2025c-ex1.json'),
+    () => require('../content/exercises/bac2025c-ex1.misconceptions.json'),
+  ),
+  entry(
+    'bac2026c-ex2',
+    () => require('../content/exercises/bac2026c-ex2.json'),
+    () => require('../content/exercises/bac2026c-ex2.misconceptions.json'),
+  ),
+  entry(
+    'bac2024c-ex4',
+    () => require('../content/exercises/bac2024c-ex4.json'),
+    () => require('../content/exercises/bac2024c-ex4.misconceptions.json'),
+  ),
+  entry(
+    'bac2024p-ex3',
+    () => require('../content/exercises/bac2024p-ex3.json'),
+    () => require('../content/exercises/bac2024p-ex3.misconceptions.json'),
+  ),
+  entry(
+    'bac2023c-ex3',
+    () => require('../content/exercises/bac2023c-ex3.json'),
+    () => require('../content/exercises/bac2023c-ex3.misconceptions.json'),
+  ),
+  entry(
+    'bac2023p-ex4',
+    () => require('../content/exercises/bac2023p-ex4.json'),
+    () => require('../content/exercises/bac2023p-ex4.misconceptions.json'),
+  ),
+  entry(
+    'bac2023c-ex2',
+    () => require('../content/exercises/bac2023c-ex2.json'),
+    () => require('../content/exercises/bac2023c-ex2.misconceptions.json'),
+  ),
+  entry(
+    'bac2022p-ex4',
+    () => require('../content/exercises/bac2022p-ex4.json'),
+    () => require('../content/exercises/bac2022p-ex4.misconceptions.json'),
+  ),
   // new-exercise: entries (npm run new-exercise -- <id> --register writes above)
 ];
 

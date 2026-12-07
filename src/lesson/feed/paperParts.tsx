@@ -125,11 +125,14 @@ export function ResultTag({
   return (
     <View style={styles.resultTag} testID={testID ?? `paper-result-${id}`}>
       <Text style={styles.resultMark}>{mark}</Text>
-      <RichView
-        rich={statement}
-        variant="paper"
-        color={theme.color.correct.text}
-      />
+      {/* A long result wraps inside the tag instead of pushing it off the screen. */}
+      <View style={styles.resultText}>
+        <RichView
+          rich={statement}
+          variant="paper"
+          color={theme.color.correct.text}
+        />
+      </View>
     </View>
   );
 }
@@ -224,7 +227,9 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.chip,
     paddingHorizontal: theme.space.md,
     direction: 'ltr',
+    maxWidth: '100%',
   },
+  resultText: { flexShrink: 1 },
   resultMark: {
     ...theme.font.body,
     fontFamily: theme.font.family.ui.bold,

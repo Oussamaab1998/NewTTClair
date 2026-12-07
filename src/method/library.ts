@@ -24,6 +24,9 @@ import './templatesLimit';
 import './templatesCount';
 import './templatesCountFormulas';
 import './templatesEvents';
+import './templatesUrnTree';
+import './templatesIntLines';
+import './templatesLawGiven';
 
 export const MUTATION_LIBRARIES: readonly unknown[][] = [
   baseLibrary,

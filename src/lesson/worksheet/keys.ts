@@ -59,6 +59,10 @@ export const NUMBER_COUNTING_ROW: readonly PadKey[] = ['!', 'choose'];
 /** A dénombrement count (3ème): factorials, C(n, k), A(n, k) and powers, numbers only. */
 export const FULL_COUNTING_ROW: readonly PadKey[] = ['!', 'choose', 'arrange', 'pow'];
 export const N_ROW: readonly PadKey[] = ['n', 'pow', 'choose'];
+/** The second whole-number letters a line in n may use (D126: P(X = k), 2024 C Ex3 in n and m). */
+const INT_LETTER_KEYS: readonly PadKey[] = ['k', 'm'];
+/** A ⇔ chain on whole numbers (the smallest n with ln, D126): the relations, no 0 key. */
+export const N_RELATION_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge', 'iff'];
 /** The third row of « f(x) » on a relation step. */
 export const RELATION_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge', 'iff', '0'];
 /** The third row of « f(x) » on a limit step. */
@@ -106,6 +110,8 @@ export interface PadOptions {
     limits?: boolean;
     /** A value line of an analysis question: e, powers and ln on the calculator. */
     reals?: boolean;
+    /** A line in n with more whole-number letters (k, m): their keys beside n. */
+    intLetters?: readonly string[];
   } | null;
 }
 
@@ -138,10 +144,26 @@ export function padLayers({
       },
     ];
   }
+  if (letters === 'n') {
+    // n, the question's other letters, powers, and C(n, k) (or ln on a ⇔ chain).
+    const more = INT_LETTER_KEYS.filter(k =>
+      (notation?.intLetters ?? []).includes(k as string),
+    );
+    const row: readonly PadKey[] =
+      more.length === 0 && !notation?.relations
+        ? N_ROW
+        : ['n', ...more, 'pow', notation?.relations ? 'ln' : 'choose'];
+    return [
+      {
+        id: 'calc',
+        rows: notation?.relations
+          ? [...CALC_ROWS, row, N_RELATION_ROW]
+          : [...CALC_ROWS, row],
+      },
+    ];
+  }
   const extra =
-    letters === 'n'
-      ? N_ROW
-      : notation?.reals && !letters
+    notation?.reals && !letters
       ? REAL_ROW
       : counting === 'full'
       ? FULL_COUNTING_ROW
@@ -168,6 +190,7 @@ export type A11yName =
   | 'right'
   | 'n'
   | 'k'
+  | 'm'
   | 'factorial'
   | 'choose'
   | 'arrange'
@@ -206,6 +229,7 @@ export const A11Y: Partial<Record<PadKey, A11yName>> = {
   right: 'right',
   n: 'n',
   k: 'k',
+  m: 'm',
   '!': 'factorial',
   choose: 'choose',
   arrange: 'arrange',

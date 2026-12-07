@@ -13,12 +13,12 @@
  *
  * Nothing is evaluated by the language: x is compared by numeric samples
  * (`checkEquivalence`, the old lesson's lines checker), n exactly at the
- * whole numbers 2 to 12 (`substituteSymbols` + the counting notation, as the
+ * whole numbers 2 to 12, or on the grid of its whole-number letters (n, k,
+ * m: src/method/intLetters.ts; the counting notation read with numbers, as the
  * AI's formula check does). Nothing here grades: it says what the line is.
  */
 import {
   checkEquivalence,
-  evaluateExact,
   locateDifference,
   missingParentheses,
   parseExpression,
@@ -26,19 +26,34 @@ import {
   type Difference,
   type Node,
 } from '../engine/expression';
-import {
-  normalizeCounting,
-  substituteSymbols,
-} from '../engine/expression/counting';
+import { normalizeCounting } from '../engine/expression/counting';
 import type { Fraction } from '../engine/rational';
 import { sameRat } from '../engine/rationalFormat';
+import {
+  DEFAULT_LETTERS,
+  gridOf,
+  readIntSide,
+  type IntLetter,
+  type IntPoint,
+} from './intLetters';
 
 export interface ExprSpec {
-  /** x: a real variable, compared by samples; n: a whole number of trials, compared exactly. */
+  /** x: a real variable, compared by samples; n: whole-number letters, compared exactly. */
   variable: 'x' | 'n';
+  /**
+   * 'n' only: the whole-number letters of the line and their bounds (D126,
+   * src/method/intLetters.ts): `[{ name: 'n', min: 1 }, { name: 'k', min: 0,
+   * max: 'n' }]` for P(X = k) in n and k. Absent: n alone, from 2 to 12.
+   */
+  letters?: readonly IntLetter[];
   /** What the step asks, written in the variable (f(−x), f′(x), P(Y = 1)): his first line equals it. */
   ref: string;
-  /** Written forms that finish the step ('n': any right formula does, see `finalWithout`). */
+  /**
+   * Written forms that finish the step. 'n': any right formula does (see
+   * `finalWithout`), unless goals are given: then the last side must be
+   * written as one of them (« Montrer que P(Y = k) = 8 (1/9)^k »; spaces and
+   * × do not count).
+   */
   goals: readonly string[];
   /**
    * 'n' only: a right side finishes the step only when none of these is in
@@ -128,30 +143,29 @@ const squash = (s: string): string => s.replace(/\s+/g, '');
 
 interface Side {
   text: string;
-  /** x: the parsed expression; n: values at the whole numbers. */
+  /** x: the parsed expression; n: values at the points of the whole-number grid. */
   ast?: Node;
   values?: (Fraction | null)[];
 }
 
-const NS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-
-function valueAtN(text: string, n: number): Fraction | null {
-  let s: string;
-  try {
-    s = substituteSymbols(text, { n });
-  } catch {
-    return null;
-  }
-  const c = normalizeCounting(s);
-  if (!c.ok) {
-    return null;
-  }
-  const p = parseExpression(c.text, { variables: [], constants: [] });
-  return p.ok ? evaluateExact(p.ast) : null;
-}
-
 /** C(…), A(…) or a "!": the counting keys' notation. */
 const COUNTING = /[CA]\s*\(|!/;
+
+const lettersOf = (spec: ExprSpec): readonly IntLetter[] =>
+  spec.letters ?? DEFAULT_LETTERS;
+
+/** The grid of a spec, built once per letters. */
+const GRIDS = new Map<string, IntPoint[]>();
+function gridFor(spec: ExprSpec): IntPoint[] {
+  const letters = lettersOf(spec);
+  const key = JSON.stringify(letters);
+  let g = GRIDS.get(key);
+  if (!g) {
+    g = gridOf(letters);
+    GRIDS.set(key, g);
+  }
+  return g;
+}
 
 function readSide(text: string, spec: ExprSpec): Side | null {
   if (text === '') {
@@ -171,22 +185,10 @@ function readSide(text: string, spec: ExprSpec): Side | null {
     const p = parseExpression(plain, { variables: ['x'] });
     return p.ok ? { text, ast: p.ast } : null;
   }
-  // Only the letter n (and C / A starting counting notation).
-  for (const m of text.matchAll(/[A-Za-z]+/g)) {
-    const after = text.slice(m.index + m[0].length).trimStart();
-    if (
-      m[0] !== 'n' &&
-      !((m[0] === 'C' || m[0] === 'A') && after.startsWith('('))
-    ) {
-      return null;
-    }
-  }
-  // 7n -> 7*n, n(n-1) -> n*(n-1), )n -> )*n, nC(n,1) -> n*C(n,1).
-  const explicit = text
-    .replace(/([0-9)])\s*(?=n(?![A-Za-z]))/g, '$1*')
-    .replace(/(?<![A-Za-z])n\s*(?=[0-9(]|[CA]\s*\()/g, 'n*');
-  const values = NS.map(n => valueAtN(explicit, n));
-  return values.some(v => v !== null) ? { text, values } : null;
+  // Only the question's whole-number letters (and C / A starting counting
+  // notation), read exactly at the points of the grid.
+  const read = readIntSide(text, lettersOf(spec), gridFor(spec));
+  return read ? { text, values: read.values.map(v => v.exact) } : null;
 }
 
 const options = (spec: ExprSpec) => {
@@ -210,7 +212,7 @@ function same(a: Side, b: Side, spec: ExprSpec): Same {
       : 'unknown';
   }
   let compared = 0;
-  for (let i = 0; i < NS.length; i++) {
+  for (let i = 0; i < a.values!.length; i++) {
     const x = a.values![i];
     const y = b.values![i];
     if (x === null || x === undefined || y === null || y === undefined) {
@@ -227,8 +229,14 @@ function same(a: Side, b: Side, spec: ExprSpec): Same {
 const isName = (text: string, spec: ExprSpec): boolean =>
   (spec.goalNames ?? []).some(g => squash(g) === squash(text));
 
+/** A writing without spaces and × (`8*(1/9)^k` is `8(1/9)^k`). */
+const bare = (s: string): string => s.replace(/[\s*×·]/g, '');
+
 function isGoalForm(side: Side, spec: ExprSpec): boolean {
   if (spec.variable === 'n') {
+    if (spec.goals.length > 0) {
+      return spec.goals.some(g => bare(g) === bare(side.text));
+    }
     return !(spec.finalWithout ?? []).some(t => side.text.includes(t));
   }
   return spec.goals.some(g => {

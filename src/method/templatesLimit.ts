@@ -128,9 +128,10 @@ function pointOf(args: Args): LimitSpec['point'] {
 }
 
 /** The point as the board prints it when content writes it with π (`"pi/2"` → π/2). */
+/** A point written with π or e is printed as written (π/2, e), never 1,5707… or 2,718… */
 function pointNameOf(args: Args): string | undefined {
   const v = args.at;
-  return typeof v === 'string' && v.includes('pi')
+  return typeof v === 'string' && /pi|\be\b/.test(v)
     ? constantPoint(v)?.text
     : undefined;
 }

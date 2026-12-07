@@ -1,0 +1,185 @@
+[
+  {
+    "id": "b23c2_draw_sizes_swapped",
+    "skillId": "probability-tree",
+    "description": "Takes the same second-level branch under A and under Ā, although three cards are drawn after A and two after Ā.",
+    "signature": "p(B/Ā) = p(B/A), or the two draw sizes swapped",
+    "title": "Prendre la même branche après A et après Ā",
+    "why": "Après A on tire trois cartes, après Ā seulement deux : ce sont deux tirages différents, donc deux branches différentes.",
+    "repairComponent": "ProbabilityTree",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قدّاش من "
+        },
+        {
+          "fr": "carte"
+        },
+        {
+          "ar": " نجبدو كي "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " صار؟ وقدّاش كي ما صارش؟"
+        }
+      ],
+      "simple": "Combien de cartes tire-t-on quand A a lieu ? Et quand il n'a pas lieu ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "les branches"
+        },
+        {
+          "ar": " تحت "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " وتحت "
+        },
+        {
+          "fr": "Ā"
+        },
+        {
+          "ar": " موش كيف كيف: ثلاثة "
+        },
+        {
+          "fr": "cartes"
+        },
+        {
+          "ar": " وزوز "
+        },
+        {
+          "fr": "cartes"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Les branches sous A et sous Ā ne sont pas pareilles : trois cartes et deux cartes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2023c-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b23c2_values_extra",
+    "skillId": "probability-law",
+    "description": "Lists 60 among the values of X, as if three green cards could be drawn; the box has only two.",
+    "signature": "X ∈ {0, 20, 40, 60}",
+    "title": "Ajouter une valeur impossible à X",
+    "why": "La boîte n'a que deux cartes vertes : on ne peut pas en tirer trois, donc la plus grande réduction vient de deux cartes vertes.",
+    "repairComponent": "ProbabilityTree",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قدّاش من "
+        },
+        {
+          "fr": "carte verte"
+        },
+        {
+          "ar": " فمّا في "
+        },
+        {
+          "fr": "la boîte"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Combien de cartes vertes y a-t-il dans la boîte ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la boîte"
+        },
+        {
+          "ar": " فيها زوز "
+        },
+        {
+          "fr": "cartes vertes"
+        },
+        {
+          "ar": " برك: "
+        },
+        {
+          "fr": "X"
+        },
+        {
+          "ar": " ما تفوتش أربعين."
+        }
+      ],
+      "simple": "La boîte n'a que deux cartes vertes : X ne dépasse pas quarante."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2023c-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b23c2_values_missing",
+    "skillId": "probability-law",
+    "description": "Forgets the value 40 (two green cards), thinking of one draw size only.",
+    "signature": "X ∈ {0, 20}",
+    "title": "Oublier une valeur de X",
+    "why": "Avec trois cartes comme avec deux, on peut tirer les deux cartes vertes : la réduction de deux cartes vertes est une valeur de X.",
+    "repairComponent": "ProbabilityTree",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نجمو نجبدو الزوز "
+        },
+        {
+          "fr": "cartes vertes"
+        },
+        {
+          "ar": " مع بعضهم؟"
+        }
+      ],
+      "simple": "Peut-on tirer les deux cartes vertes ensemble ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه، الزوز "
+        },
+        {
+          "fr": "vertes"
+        },
+        {
+          "ar": " نجمو يخرجو: هذا "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "، و "
+        },
+        {
+          "fr": "X"
+        },
+        {
+          "ar": " تساوي أربعين."
+        }
+      ],
+      "simple": "Oui, les deux vertes peuvent sortir : c'est B, et X vaut quarante."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2023c-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

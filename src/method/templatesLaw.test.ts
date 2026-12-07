@@ -66,6 +66,10 @@ describe('the four templates', () => {
       'num_moments',
       'num_repeat_law',
       'num_repeat_mean',
+      'num_law_event',
+      'num_conditional',
+      'num_repeat_rank',
+      'num_repeat_smallest',
     ]);
     expect(templateOf('num_same')!.cardKeys).toEqual(['total', 'fav', 'ratio']);
     expect(templateOf('num_at_least')!.cardKeys).toEqual([

@@ -69,6 +69,147 @@ Size is a rough guess in build sessions: S = 1, M = 2 to 3, L = 4 to 6, XL = 8 o
 |---|---|---|---|
 | C10 | **Probability additions** | Conditional probability and Bayes lines, independence (also with parameters n, m as in 2024 C), the rank of the first success (geometric law), « smallest n such that » with ln. | S |
 
+#### Probability pieces (D126), built 2026-12-04
+
+These are shared templates for the wave 1 probability writers. Every ask has 3 to 5 cards, as a method step needs; a test runs each one through the schema and the expander. All values come from the engine, and every content mistake throws when the graph is built. Tests: `src/method/d126Pieces.test.ts`. New slip words are in `methodMutations.law` and `methodMutations.draws` (`reviewed: false`).
+
+**Trees**
+
+- **`draw_tree`, `ask: "first"`**: the colour of the first ball. Cards `event` (a pick), `first` (node `first_r` or `first_b`) and `check` (node `first_sum`: the two branches of the first draw add up to 1, written as a sum; slips `colours_ratio`, `one_ball_for_colour`). Args are those of `draw_tree`, plus `event` (the paper's letter, default `B`). Accepted forms are the branch, 1 − the other colour, or the sum of the outcomes that start with that colour. Slips: `colours_ratio`, `one_ball_for_colour`, `one_path_only`. Example, 2026 C Ex2 1: `{ask:"first", value:0, reds:2, blacks:1, replacement:true, event:"B"}` gives 1/3.
+- **`tree_from_urn`**: one ball is marked (A), and the second draw (F) is a ball of the same kind.
+  - Args:
+    - `ask`: `branches`, `total` or `bayes`;
+    - `marked` and `others`: the ball counts;
+    - `putBack`: `after_a`, `after_na`, `always` or `never`;
+    - `events`: the paper's letters, default `["A","B"]`.
+  - Labels use the bac notation `p(B/A)` and `p(\overline{A} \cap B)`.
+  - Cards and nodes:
+    - `branches`: cards `first`, `after_a`, `after_na`, `tree`; nodes `a`, `f_given_a`, `f_given_na`.
+    - `total`: cards `a_and_f`, `na_and_f`, `f`.
+    - `bayes`: cards `which` (a pick), `formula` and `result`, node `a_given_f`.
+  - Slips:
+    - the urn: `colours_ratio`, `one_ball_for_colour`;
+    - putting balls back: `removal_assumed`, `replacement_assumed`, `colour_not_removed`, `total_not_reduced`, `marked_ball_removed`;
+    - paths: `adds_along_path`, `branch_for_path`, `first_branch_for_path`, `lower_branch_like_upper`;
+    - the total: `one_path_only`, `adds_branches_for_total`, `multiplies_paths`;
+    - Bayes: `condition_for_reverse`, `reverses_condition`, `intersection_for_conditional`, `quotient_upside_down`, `multiplies_instead_of_divides`.
+  - Example, 2024 C Ex3: `{marked:2, others:8, putBack:"after_a", ask:"bayes"}` gives p(A/B) = 9/49, from p(A) = 1/5, p(B/A) = 1/5, p(B/Ā) = 2/9 and p(B) = 49/225.
+  - Limit: B is always the same kind of ball as A.
+
+**Laws** (numbered-ball urn, args as in `num_law`: `balls`, `k`, `valueFn`)
+
+- **`num_law_event`**: an event of X read on its law.
+  - Args: `values` (the values of X in the event) and `label`.
+  - Cards: `compare` (a pick: where the bound, E(X) = −0,4, sits among the values on the line), `values` (a pick: which values are in the event), then `sum`, node `event`. The engine's `probability` cross-checks the result.
+  - Slips: `law_event_extra_value`, `law_event_missing_value`, `confuses_event_and_complement`.
+  - Example, 2025 C Ex1 2c: `{balls:[-1,-1,0,0,1], valueFn:"sum", values:[-2,-1], label:"p(X \\le E(X))"}` gives 1/2.
+- **`num_conditional`**: P(A/B) = P(A ∩ B)/P(B).
+  - Args:
+    - `event` and `given`: engine events;
+    - `reuseGiven`: true when P(B) was found earlier;
+    - `eventName` and `givenName`: the names shown in labels.
+  - Cards: `inter`, `given`, `quotient`.
+  - Slips: `event_for_intersection`, `multiplies_instead_of_divides`, `quotient_upside_down`, `reverses_condition`, `intersection_for_conditional`.
+  - Example, 2025 C Ex1 3: `{event:{id:"value_eq",args:{value:0}}, given:{id:"all_equal"}, reuseGiven:true, eventName:"(X = 0)", givenName:"M"}` gives 1/2.
+- **`num_repeat_mean`, `ask: "mean"`**: E(X) = np asked alone.
+  - Args: `p` (a line in n). Cards: `type` (a pick: binomial), `p` (node `p_trial`, one trial's success; slip `p_of_complement`) and `mean`, node `mean_n`. Example, 2026 C Ex2 2b: `{p:[8,9], ask:"mean"}` gives 8n/9.
+  - Slips: `variance_for_mean`, `swaps_success_failure`, `mean_of_one_trial_for_n`.
+
+**Lines in n**
+
+- **`num_repeat_law`, `k: "at_least_one"`**: computes qⁿ, then 1 − qⁿ.
+  - Args: `p`, `nMin` (default 1) and `label` (default `p_n`).
+  - Cards: `p`, `opposite` (a pick), `none` and `result`, nodes `p_trial`, `none_n` and `at_least_n`.
+  - Slips:
+    - on qⁿ: `swaps_success_failure`, `adds_instead_of_multiplies`;
+    - on 1 − qⁿ: `forgot_one_minus`, `complement_of_all`, `all_instead_of_at_least`, `exactly_instead_of_at_least`.
+  - Example, 2025 C Ex1 4a: `{p:[1,5], k:"at_least_one"}` gives 1 − (4/5)ⁿ.
+- **`num_repeat_smallest`**: the smallest n with 1 − qⁿ ≥ c.
+  - Args: `p`, `target` (c) and `nMin`.
+  - Cards:
+    - `inequation`: ⇔ lines down to qⁿ ≤ 1 − c;
+    - `flip`: a pick, because ln q < 0;
+    - `solve`: ⇔ lines with ln, until n stands alone;
+    - `smallest`: the whole-number answer.
+  - The answer comes from the engine call `smallestNAtLeastOnce {p, target, nMin?}`, exact with BigInt.
+  - The ⇔ lines are judged on whole numbers n: `n ≥ 20,6` counts.
+  - Slips:
+    - on the ⇔ lines: `ineq_direction` (sign not turned), `ineq_strict`, `iff_only_implies`, `ineq_false_somewhere`;
+    - on the answer: `smallest_n_rounds_down`.
+  - Example, 2025 C Ex1 4b: `{p:[1,5], target:[99,100], nMin:2}` gives n = 21.
+- **`num_repeat_law`, `k: "any"`**: P(X = k) = C(n,k)·pᵏ·qⁿ⁻ᵏ in both letters n and k.
+  - Args: `p` and `nMin`. Cards: `type` (a pick), `p`, `law`, node `law_any`.
+  - Slips: `forgets_count`, `failures_power_n`, `swaps_success_failure`, `law_n_for_count`.
+  - Example, 2026 C Ex2 N2: `{p:[8,9], k:"any"}`.
+- **`num_repeat_rank`**: the rank of the first success, qᵏ⁻¹·p.
+  - Args: `p`, `goal` (the printed form in k, for a « Montrer que ») and `label`.
+  - Cards: `meaning` (a pick), `p` (node `p_trial`; slip `p_of_complement`) and `rank`, node `rank_k`.
+  - Slips: `rank_k_failures`, `swaps_success_failure`, `rank_forgets_success`.
+  - Example, 2026 C Ex2 3b: `{p:[8,9], goal:"8*(1/9)^k"}`.
+
+**Two whole-number letters** (`src/method/intLetters.ts`)
+
+- **`int_lines`**: lines in n, k or m, checked on a grid of small whole values.
+  - Args:
+    - `letters`: one or two of `{name: n|k|m, min, max?}`. `max` can be a number or an earlier letter, as in k ≤ n.
+    - `cards`: some of `step1` to `step8`, in route order;
+    - `steps`, each either:
+      - `{card, kind:"line", label, ref, goals?, given?, knownWrong?:[{expr,id}]}`;
+      - `{card, kind:"equiv", start, goals, isolated?, label?}`.
+  - A card with no step is a pick. The last step is the result. A method step needs 3 to 5 plan cards, so give `cards` 3 to 5 keys.
+  - Slips: a line's `knownWrong`, plus the ⇔ slips listed under `num_repeat_smallest`.
+  - Example, 2024 C Ex3 part 2:
+    - `letters:[{name:"n",min:1},{name:"m",min:2}]`;
+    - step1 is a line with `ref:"(m+2)/(n+m+5)"`;
+    - step4 is an equiv from `2/(n+m+5)=(m+2)/(n+m+5)*5/(n+m+5)` to `2*n=3*m`.
+- **Line judges**: `ExprSpec.letters` and `EquivSpec.letters` (plus `isolated`) do the same check for any template.
+- **Pad**: the `k` and `m` keys appear beside n. On n ⇔ steps, the pad also shows ln and the keys < ≤ > ≥ ⇔.
+
+**Defaults changed from the writers' plans**
+
+- 2026 C Ex2 N2 uses `num_repeat_law {k:"any"}`, not a separate `num_repeat_law_k`.
+- 2025 C Ex1 N4 uses a new `num_repeat_smallest`, not `fn_equiv` in n.
+- 2024 C Ex3 part 2 is the generic `int_lines` with keys `step1` to `step8`.
+- Plan slip names mapped to existing ids:
+  - `replacement_ignored` → `removal_assumed`;
+  - `removal_ignored` → `replacement_assumed`;
+  - `bayes_reversed` → `condition_for_reverse`;
+  - `ab_for_a_given_b` → `intersection_for_conditional`;
+  - `total_forgets_path` → `one_path_only`.
+
+#### Probability pieces (D127), built 2026-12-04
+
+Two more shared pieces for 2023 C Ex2 (`docs/exercises/BAC2023C-EX2.md`, N1 and N2). Every ask has 3 to 5 cards. Tests: `src/method/d127Pieces.test.ts`, including the schema + expander check of every ask.
+
+**N1, `tree_from_urn` with given branches**: the same template, when the two stages are different experiments (a die, then cards).
+- Args:
+  - `branches: {a, bGivenA, bGivenNA}`: fractions `[n, d]`, in place of `marked`, `others` and `putBack` (giving both is refused);
+  - `reads` (optional): one line per branch, such as `{bGivenA: "C(2,2)*C(3,1)/C(5,3)", bGivenNA: "C(2,2)/C(5,2)"}`. The engine checks each line equals its branch. A branch with a reading needs that line written; its value alone is «unexplained». A branch without one is read as its value;
+  - `events`: as before, and the second may be an event of X: `["A", "(X = 0)"]` gives `p((X = 0)/A)`, `p(\overline{A} \cap (X = 0))` and `p(X = 0)`;
+  - `first: true` (optional): keeps the `first` card when p(A) is not an earlier answer.
+- Cards:
+  - `branches`: `after_a`, `after_na`, `tree` (with `first: true`: `first`, `after_a`, `after_na`, `tree`);
+  - `total`: `a_and_f`, `na_and_f`, `f`;
+  - `bayes`: `which`, `formula`, `result`.
+- Values come from the engine's `tree` call.
+- Slips:
+  - the D126 path, total and Bayes slips;
+  - on a given branch: `swap_numerator_denominator`;
+  - the urn slips (put back, removed) do not apply.
+- Example, 2023 C Ex2 1b: `{branches:{a:[5,9], bGivenA:[3,10], bGivenNA:[1,10]}, reads:{bGivenA:"C(2,2)*C(3,1)/C(5,3)", bGivenNA:"C(2,2)/C(5,2)"}, ask:"total"}` gives p(B) = 19/90. With `ask:"bayes"` it gives p(A/B) = 15/19.
+
+**N2, `law_given`**: the law of X when its probabilities come from earlier questions.
+- Args:
+  - `values`: the values of X, for example `[0, 20, 40]`;
+  - `known`: a list of `{value, p:[n,d]}` or `{value, input:"<input name>"}`. An `input` names a cross-question input of the method step; given both, the two must agree. Exactly one value is left, found by 1 minus the others;
+  - `variable`: default `X`;
+  - `ask`: `law` or `mean`.
+- Ask `law`: cards `values` (a pick), `reuse` (nodes `p_<v>`, the earlier answers written again), `others` (the last value, by 1 minus the known ones, reduced), `check` (node `sum`, the law adds up to 1).
+  - Slips: `confuses_event_and_complement` (1 − p for a known value; the known ones added instead of taken from 1) and `law_sum_not_one` (one known value left out of 1 − …, or a value left out of the sum).
+- Ask `mean`: cards `formula` (a pick: E(X) = Σ xᵢ p(X = xᵢ)), `products` (nodes `xp_<v>`, each xᵢ·p(X = xᵢ) that is not 0), `mean` (their sum, reduced). E(X) comes from the engine's `expectation`.
+  - Slips: `mean_of_values_unweighted` (the values averaged, or added without their p) and `mean_drops_signs` (when a value is negative).
+- Example, 2023 C Ex2 3b and 3c: `{values:[0,20,40], known:[{value:0, p:[17,90]}, {value:40, p:[19,90]}], ask:"law"}` gives p(X = 20) = 3/5. With `ask:"mean"` it gives E(X) = 184/9.
+
 ### Arithmetic (16 exercises, chapters divisibilité and Bézout)
 
 | # | Capability | What it does | Size |

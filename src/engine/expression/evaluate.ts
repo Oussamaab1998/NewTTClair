@@ -122,10 +122,21 @@ const rationalSystem: NumberSystem<Q.Fraction | null> = {
   call: () => null,
 };
 
-/** Exact value of a constant expression ("1 - 3/10" -> [7, 10]); null if not rational or too large. */
-export function evaluateExact(node: Node): Q.Fraction | null {
+/**
+ * Exact value of a constant expression ("1 - 3/10" -> [7, 10]); null if not
+ * rational or too large. `scope` gives whole-number letters their values (a
+ * line in n and k read at n = 5, k = 2); any other value reads as null.
+ */
+export function evaluateExact(
+  node: Node,
+  scope: Readonly<Record<string, number>> = {},
+): Q.Fraction | null {
   try {
-    return evaluateWith(node, rationalSystem, {});
+    const exact: Record<string, Q.Fraction | null> = {};
+    for (const [k, v] of Object.entries(scope)) {
+      exact[k] = Number.isSafeInteger(v) ? Q.frac(v) : null;
+    }
+    return evaluateWith(node, rationalSystem, exact);
   } catch (e) {
     if (e instanceof Q.EngineError || e instanceof MissingVariableError) {
       return null;

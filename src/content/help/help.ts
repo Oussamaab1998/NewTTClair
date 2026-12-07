@@ -24,6 +24,19 @@ import ex3sSeNombreDeriveEx2 from './3s-se-nombre-derive-ex2.json';
 import ex3sSeFonctionDeriveeEx1 from './3s-se-fonction-derivee-ex1.json';
 import ex3sSeEtudeFonctionsEx1 from './3s-se-etude-fonctions-ex1.json';
 import ex3sSeFonctionsTrigoEx1 from './3s-se-fonctions-trigo-ex1.json';
+import exBac2026pEx4 from './bac2026p-ex4.json';
+import exBac2025pEx4 from './bac2025p-ex4.json';
+import exBac2026cEx4 from './bac2026c-ex4.json';
+import exBac2025cEx2 from './bac2025c-ex2.json';
+import exBac2024cEx3 from './bac2024c-ex3.json';
+import exBac2025cEx1 from './bac2025c-ex1.json';
+import exBac2026cEx2 from './bac2026c-ex2.json';
+import exBac2024cEx4 from './bac2024c-ex4.json';
+import exBac2024pEx3 from './bac2024p-ex3.json';
+import exBac2023cEx3 from './bac2023c-ex3.json';
+import exBac2023pEx4 from './bac2023p-ex4.json';
+import exBac2023cEx2 from './bac2023c-ex2.json';
+import exBac2022pEx4 from './bac2022p-ex4.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import {
   HelpFileSchema,
@@ -54,6 +67,19 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   '3s-se-fonction-derivee-ex1': ex3sSeFonctionDeriveeEx1,
   '3s-se-etude-fonctions-ex1': ex3sSeEtudeFonctionsEx1,
   '3s-se-fonctions-trigo-ex1': ex3sSeFonctionsTrigoEx1,
+  'bac2026p-ex4': exBac2026pEx4,
+  'bac2025p-ex4': exBac2025pEx4,
+  'bac2026c-ex4': exBac2026cEx4,
+  'bac2025c-ex2': exBac2025cEx2,
+  'bac2024c-ex3': exBac2024cEx3,
+  'bac2025c-ex1': exBac2025cEx1,
+  'bac2026c-ex2': exBac2026cEx2,
+  'bac2024c-ex4': exBac2024cEx4,
+  'bac2024p-ex3': exBac2024pEx3,
+  'bac2023c-ex3': exBac2023cEx3,
+  'bac2023p-ex4': exBac2023pEx4,
+  'bac2023c-ex2': exBac2023cEx2,
+  'bac2022p-ex4': exBac2022pEx4,
   // new-exercise: sources
 };
 

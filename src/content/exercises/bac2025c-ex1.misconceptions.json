@@ -1,0 +1,98 @@
+[
+  {
+    "id": "lists_ball_values_not_sums",
+    "skillId": "random-variable-values",
+    "description": "Lists the numbers on the balls instead of the sums.",
+    "signature": "answers {-1, 0, 1} for the values of X",
+    "title": "Donner les numéros des boules au lieu des sommes",
+    "why": "X est la somme des deux numéros tirés. Ses valeurs sont les sommes possibles, pas les numéros.",
+    "repairComponent": "OutcomeSpace",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "X"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "la somme"
+        },
+        {
+          "ar": " متاع الرقمين: احسب "
+        },
+        {
+          "fr": "la somme"
+        },
+        {
+          "ar": " في كل "
+        },
+        {
+          "fr": "tirage"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "X est la somme des deux numéros : calcule la somme dans chaque tirage."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2025c-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "forgets_sum_zero",
+    "skillId": "random-variable-values",
+    "description": "Leaves out the value 0 of the sum (0 + 0 and −1 + 1).",
+    "signature": "answers {-2, -1, 1}",
+    "title": "Oublier la somme nulle",
+    "why": "Les deux boules zéro donnent une somme nulle, et une boule moins un avec la boule un aussi.",
+    "repairComponent": "OutcomeSpace",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الكورتين صفر يعطيو صفر، وناقص واحد مع واحد يعطي صفر زادة."
+        }
+      ],
+      "simple": "Les deux boules 0 donnent 0, et −1 avec 1 donne aussi 0."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2025c-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "forgets_opposite_pairs",
+    "skillId": "event-as-set",
+    "description": "Counts only {0 ; 0} for X = 0, forgetting −1 with 1.",
+    "signature": "answers 1 draw for X = 0",
+    "title": "Oublier −1 avec 1 dans la somme nulle",
+    "why": "Une somme nulle vient de deux numéros opposés aussi : chaque boule −1 avec la boule 1.",
+    "repairComponent": "OutcomeSpace",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ناقص واحد زائد واحد يعطي صفر: الـ "
+        },
+        {
+          "fr": "tirages"
+        },
+        {
+          "ar": " هاذوما يتحسبو زادة."
+        }
+      ],
+      "simple": "−1 plus 1 donne 0 : ces tirages comptent aussi."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2025c-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

@@ -93,7 +93,7 @@ export interface LimitSpec {
   names?: Readonly<Record<string, string>>;
   /** Where x goes: a number, +∞ or −∞; a finite point on both sides, or one. */
   point: number | '+inf' | '-inf';
-  /** The finite point as printed when content writes it with π (`π/2`); else the number. */
+  /** The finite point as printed when content writes it with π or e (`π/2`, `e`); else the number. */
   pointName?: string;
   side: 'both' | 'right' | 'left';
   /** The limit, confirmed by the engine when the graph is built. */

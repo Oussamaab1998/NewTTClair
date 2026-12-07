@@ -32,6 +32,19 @@ import ex3sSeNombreDeriveEx2 from '../../content/trips.3s-se-nombre-derive-ex2.j
 import ex3sSeFonctionDeriveeEx1 from '../../content/trips.3s-se-fonction-derivee-ex1.json';
 import ex3sSeEtudeFonctionsEx1 from '../../content/trips.3s-se-etude-fonctions-ex1.json';
 import ex3sSeFonctionsTrigoEx1 from '../../content/trips.3s-se-fonctions-trigo-ex1.json';
+import exBac2026pEx4 from '../../content/trips.bac2026p-ex4.json';
+import exBac2025pEx4 from '../../content/trips.bac2025p-ex4.json';
+import exBac2026cEx4 from '../../content/trips.bac2026c-ex4.json';
+import exBac2025cEx2 from '../../content/trips.bac2025c-ex2.json';
+import exBac2024cEx3 from '../../content/trips.bac2024c-ex3.json';
+import exBac2025cEx1 from '../../content/trips.bac2025c-ex1.json';
+import exBac2026cEx2 from '../../content/trips.bac2026c-ex2.json';
+import exBac2024cEx4 from '../../content/trips.bac2024c-ex4.json';
+import exBac2024pEx3 from '../../content/trips.bac2024p-ex3.json';
+import exBac2023cEx3 from '../../content/trips.bac2023c-ex3.json';
+import exBac2023pEx4 from '../../content/trips.bac2023p-ex4.json';
+import exBac2023cEx2 from '../../content/trips.bac2023c-ex2.json';
+import exBac2022pEx4 from '../../content/trips.bac2022p-ex4.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import type { QuestionCtx } from '../conductor/conductor';
 import type { ActOut, ConductorState, Reason } from '../conductor/types';
@@ -66,6 +79,19 @@ const SOURCES: readonly unknown[] = [
   ex3sSeFonctionDeriveeEx1,
   ex3sSeEtudeFonctionsEx1,
   ex3sSeFonctionsTrigoEx1,
+  exBac2026pEx4,
+  exBac2025pEx4,
+  exBac2026cEx4,
+  exBac2025cEx2,
+  exBac2024cEx3,
+  exBac2025cEx1,
+  exBac2026cEx2,
+  exBac2024cEx4,
+  exBac2024pEx3,
+  exBac2023cEx3,
+  exBac2023pEx4,
+  exBac2023cEx2,
+  exBac2022pEx4,
   // new-exercise: sources
 ];
 export const TRIP_FILE_ISSUES: string[] = [];

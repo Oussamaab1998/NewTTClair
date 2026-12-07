@@ -3,6 +3,7 @@
  * Content never carries answers: it names a function and JSON args, and the
  * engine computes the value. Every result is an exact fraction.
  */
+import { smallestNAtLeastOnce } from './atLeastOnce';
 import { constantPoint } from './constantPoint';
 import { z } from 'zod';
 
@@ -230,6 +231,27 @@ export const ENGINE_CALLS = {
           target: { type: 'E_at_least', value: frac(a.target[0], a.target[1]) },
           ...(a.nMin !== undefined && { nMin: a.nMin }),
         }),
+      ),
+  }),
+  /**
+   * The smallest whole n ≥ nMin with 1 − (1 − p)ⁿ ≥ target: « au moins une
+   * fois » in n trials reaching a probability (D126; 2025 C Ex1 4b: p = 1/5,
+   * target 99/100 gives 21). Exact on whole numbers (src/engine/atLeastOnce.ts),
+   * never through ln. Needs no experiment.
+   */
+  smallestNAtLeastOnce: def({
+    args: z.strictObject({
+      p: FractionArg,
+      target: FractionArg,
+      nMin: z.number().int().min(0).optional(),
+    }),
+    run: a =>
+      frac(
+        smallestNAtLeastOnce(
+          frac(a.p[0], a.p[1]),
+          frac(a.target[0], a.target[1]),
+          a.nMin ?? 1,
+        ),
       ),
   }),
   /**

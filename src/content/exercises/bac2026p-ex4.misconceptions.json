@@ -1,0 +1,497 @@
+[
+  {
+    "id": "b26p4_exp_minus_inf",
+    "skillId": "exp-limits",
+    "category": "math",
+    "description": "Thinks e^x grows at -infinity.",
+    "signature": "says e^x tends to +infinity at -infinity",
+    "title": "Se tromper de sens pour l'exponentielle en −∞",
+    "why": "En −∞, eˣ tend vers zéro : plus x diminue, plus eˣ est petit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "moins l'infini"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " تقرب للصفر."
+        }
+      ],
+      "simple": "En moins l'infini, l'exponentielle tend vers 0."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b26p4_root_of_zero",
+    "skillId": "exp-limits",
+    "category": "math",
+    "description": "Forgets the 1 under the square root: takes the limit of sqrt(1 + e^x) at -infinity as 0.",
+    "signature": "writes 0 for the limit of sqrt(1+e^x) at -infinity",
+    "title": "Oublier le nombre sous la racine",
+    "why": "Sous la racine, eˣ tend vers zéro mais le 1 reste : la limite est √1, pas zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " تقرب للصفر، أما الواحد يقعد تحت "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "L'exponentielle tend vers 0, mais le 1 reste sous la racine."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تحت "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " يقعد الواحد، و "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " متاعو واحد."
+        }
+      ],
+      "simple": "Sous la racine, il reste 1, et sa racine vaut 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26p4_asymptote_axes_swapped",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Swaps horizontal and vertical asymptotes.",
+    "signature": "writes x = 1 for a limit 1 at infinity",
+    "title": "Confondre asymptote horizontale et verticale",
+    "why": "Une limite égale à un nombre en l'infini donne une droite horizontale y = ce nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "l'infini"
+        },
+        {
+          "ar": " تحكي على الارتفاع: "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": " أفقية."
+        }
+      ],
+      "simple": "La limite en l'infini parle de la hauteur : la droite est horizontale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26p4_root_slows",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Thinks a square root of something growing tends to a finite number.",
+    "signature": "says sqrt(1+e^x) tends to a number at +infinity",
+    "title": "Croire que la racine arrête la croissance",
+    "why": "La racine grandit lentement, mais la racine d'un nombre qui tend vers +∞ tend vers +∞.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " تكبر بالشوية، أما ما توقفش."
+        }
+      ],
+      "simple": "La racine grandit lentement, mais elle ne s'arrête pas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26p4_infinite_limit_asymptote",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Gives a horizontal asymptote for an infinite limit.",
+    "signature": "writes a horizontal asymptote where the limit is +infinity",
+    "title": "Une asymptote horizontale pour une limite infinie",
+    "why": "Une asymptote horizontale vient seulement d'une limite finie.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "asymptote horizontale"
+        },
+        {
+          "ar": " تجي كان كي "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " عدد."
+        }
+      ],
+      "simple": "Une asymptote horizontale vient seulement quand la limite est un nombre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26p4_branch_direction",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Swaps the direction of the parabolic branch.",
+    "signature": "says direction (O, i) when f(x)/x tends to +infinity",
+    "title": "Se tromper de direction pour la branche parabolique",
+    "why": "f(x)/x → +∞ donne la direction de l'axe des ordonnées ; f(x)/x → zéro, celle de l'axe des abscisses.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي الكسر يكبر، الاتجاه متاع "
+        },
+        {
+          "fr": "l'axe des ordonnées"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Quand la fraction grandit, la direction est celle de l'axe des ordonnées."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26p4_oblique_from_ratio",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Concludes an oblique asymptote from an infinite f(x)/x.",
+    "signature": "writes an oblique asymptote when f(x)/x tends to +infinity",
+    "title": "Une asymptote oblique sans coefficient",
+    "why": "Une asymptote oblique demande que f(x)/x tende vers un nombre ; ici f(x)/x tend vers +∞.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "asymptote oblique"
+        },
+        {
+          "ar": " يلزمها الكسر يقرب لعدد."
+        }
+      ],
+      "simple": "Une asymptote oblique demande que la fraction tende vers un nombre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26p4_exp_can_vanish",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Thinks the derivative e^x/(2 sqrt(1+e^x)) vanishes or changes sign at 0.",
+    "signature": "puts a sign change of f prime at 0",
+    "title": "Croire que f′ s'annule",
+    "why": "eˣ est strictement positif pour tout réel x : f′ ne s'annule jamais et garde son signe.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " ما تولّيش صفر أبدا."
+        }
+      ],
+      "simple": "L'exponentielle ne vaut jamais 0."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26p4_sign_reversed",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Reads a positive derivative as decreasing.",
+    "signature": "writes f decreasing with f prime positive",
+    "title": "Inverser le sens de variation",
+    "why": "Une dérivée positive donne une fonction croissante : la flèche monte.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "positive"
+        },
+        {
+          "ar": ": السهم يطلع."
+        }
+      ],
+      "simple": "La dérivée est positive : la flèche monte."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26p4_asymptote_crossed",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Draws the curve crossing its asymptote y = 1.",
+    "signature": "draws the curve below y = 1",
+    "title": "Faire couper l'asymptote",
+    "why": "1 + eˣ > 1, donc f(x) > 1 : la courbe reste au-dessus de y = 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اللي تحت "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " أكبر من الواحد ديما."
+        }
+      ],
+      "simple": "Ce qu'il y a sous la racine est toujours plus grand que 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b26p4_root_exp_half",
+    "skillId": "exp-limits",
+    "category": "math",
+    "description": "Takes the square root of e^x as e^x.",
+    "signature": "writes sqrt(e^x) = e^x",
+    "title": "Oublier la moitié dans la racine de l'exponentielle",
+    "why": "La racine de l'exponentielle divise l'exposant par deux.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " تقسم "
+        },
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " على زوز."
+        }
+      ],
+      "simple": "La racine de l'exponentielle divise l'exposant par 2.",
+      "math": "\\sqrt{e^{x}} = e^{\\frac{x}{2}}"
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b26p4_ratio_zero",
+    "skillId": "exp-limits",
+    "category": "math",
+    "description": "Thinks x grows faster than the exponential.",
+    "signature": "writes 0 for the limit of e^(x/2)/x at +infinity",
+    "title": "Croire que x l'emporte sur l'exponentielle",
+    "why": "En +∞, l'exponentielle grandit plus vite que x : la fraction tend vers +∞.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'exponentielle"
+        },
+        {
+          "ar": " تكبر أسرع من "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "L'exponentielle grandit plus vite que x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b26p4_ratio_one",
+    "skillId": "exp-limits",
+    "category": "math",
+    "description": "Takes the forme indéterminée ∞/∞ as the value 1.",
+    "signature": "writes 1 for the limit of f(x)/x at +infinity",
+    "title": "Prendre ∞/∞ pour 1",
+    "why": "∞/∞ est une forme indéterminée, pas 1 : on change d'abord l'écriture.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "forme indéterminée"
+        },
+        {
+          "ar": " ماهيش واحد: نبدّلو "
+        },
+        {
+          "fr": "l'écriture"
+        },
+        {
+          "ar": " قبل."
+        }
+      ],
+      "simple": "Une forme indéterminée n'est pas 1 : on change d'abord l'écriture."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b26p4_sqrt_two_forgotten",
+    "skillId": "chain-rule-exp",
+    "category": "math",
+    "description": "Forgets the 2 in the derivative of a square root.",
+    "signature": "writes u'/sqrt(u)",
+    "title": "Oublier le deux dans la dérivée d'une racine",
+    "why": "La dérivée de √u est u′ sur deux fois √u : le deux est au dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " فيها زوز في المقام."
+        }
+      ],
+      "simple": "La dérivée de la racine a un 2 au dénominateur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b26p4_chain_forgotten",
+    "skillId": "chain-rule-exp",
+    "category": "math",
+    "description": "Forgets u' when deriving the square root of an expression.",
+    "signature": "writes 1/(2 sqrt(u))",
+    "title": "Oublier u′ dans la dérivée d'une racine",
+    "why": "Sous la racine il y a une expression u : on multiplie par u′.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نضربو في "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع اللي تحت "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On multiplie par la dérivée de ce qu'il y a sous la racine."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026p-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

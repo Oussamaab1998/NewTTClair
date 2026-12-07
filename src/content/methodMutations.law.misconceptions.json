@@ -826,5 +826,239 @@
    "source": "authored",
    "status": "ok"
   }
+ },
+ {
+  "id": "mut.law_event_extra_value",
+  "skillId": "event-as-set",
+  "category": "math",
+  "description": "A value of X outside the event is added in (0 counted in X ≤ −0,4, or the bound rounded to a whole value).",
+  "signature": "1/10 + 2/5 + 3/10 for P(X ≤ −0,4)",
+  "title": "Ajouter une valeur qui n’est pas dans l’événement",
+  "why": "On garde seulement les valeurs de X qui vérifient la condition. Compare chaque valeur à la borne avant de l’ajouter.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "كل قيمة زدتها، تحقّق الشرط؟ قارنها بالحدّ."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "زدت قيمة ما تحقّقش الشرط. نخذو كان القيم اللي تحقّق الشرط، وحدة وحدة."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-law-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.law_event_missing_value",
+  "skillId": "event-as-set",
+  "category": "math",
+  "description": "A value of X in the event is left out of the sum.",
+  "signature": "1/10 alone for P(X ≤ −0,4) = P(X = −2) + P(X = −1)",
+  "title": "Oublier une valeur de l’événement",
+  "why": "L’événement contient toutes les valeurs de X qui vérifient la condition : on ajoute la probabilité de chacune.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "فمّا قيمة أخرى تحقّق الشرط؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "نسيت قيمة تحقّق الشرط: نزيدو الاحتمال متاعها."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-law-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.event_for_intersection",
+  "skillId": "conditional-probability",
+  "category": "math",
+  "description": "P(A) used where P(A ∩ B) is needed: the condition is forgotten in the numerator.",
+  "signature": "3/10 ÷ 2/10 = 3/2 for P((X = 0)/M)",
+  "title": "Prendre P(A) au lieu de P(A ∩ B)",
+  "why": "Sachant B, on ne garde que les tirages où B est réalisé : au numérateur, c’est P(A ∩ B).",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "حسبت "
+    },
+    {
+     "fr": "les tirages"
+    },
+    {
+     "ar": " اللي فيهم الشرط زادة؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "نسيت الشرط: في "
+    },
+    {
+     "fr": "le numérateur"
+    },
+    {
+     "ar": " نحسبو "
+    },
+    {
+     "fr": "l'intersection"
+    },
+    {
+     "ar": "، موش "
+    },
+    {
+     "fr": "l'événement"
+    },
+    {
+     "ar": " وحدو."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-law-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.rank_k_failures",
+  "skillId": "binomial-law",
+  "category": "math",
+  "description": "k failures before the first success instead of k − 1.",
+  "signature": "(1/9)^k × 8/9 for P(Y = k)",
+  "title": "Compter k échecs avant le premier succès",
+  "why": "Le premier succès arrive à la k-ième épreuve : avant lui, il y a k − 1 épreuves, toutes des échecs.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "قبل "
+    },
+    {
+     "fr": "le premier succès"
+    },
+    {
+     "ar": "، قدّاش من مرّة فشلنا؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "قبل "
+    },
+    {
+     "fr": "le premier succès"
+    },
+    {
+     "ar": " عدد المرّات اللي فشلنا فيهم أقل بواحد من الرتبة متاعو."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-law-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.rank_forgets_success",
+  "skillId": "binomial-law",
+  "category": "math",
+  "description": "Only the failures before the first success are multiplied: the success itself is forgotten.",
+  "signature": "(1/9)^(k−1) for P(Y = k)",
+  "title": "Oublier le succès à la fin",
+  "why": "Y = k veut dire : des échecs, puis un succès à la k-ième épreuve. Sa probabilité p entre aussi dans le produit.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "في المرّة الأخيرة شنوّة صار؟ حسبتها؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "حسبت "
+    },
+    {
+     "fr": "les échecs"
+    },
+    {
+     "ar": "، أمّا نسيت "
+    },
+    {
+     "fr": "le succès"
+    },
+    {
+     "ar": " في الآخر: نضربو زادة في الاحتمال متاعو."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-law-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.smallest_n_rounds_down",
+  "skillId": "inequalities",
+  "category": "math",
+  "description": "The whole number just below the bound: the inequation does not hold there.",
+  "signature": "n = 20 for n ≥ 20,6",
+  "title": "Prendre l’entier sous la borne",
+  "why": "n doit vérifier l’inégalité. L’entier juste en dessous de la borne ne la vérifie pas : on prend l’entier juste au-dessus.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "العدد هذا يحقّق "
+    },
+    {
+     "fr": "l'inéquation"
+    },
+    {
+     "ar": "؟ جرّبو."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "العدد هذا تحت الحدّ، ما يحقّقش "
+    },
+    {
+     "fr": "l'inéquation"
+    },
+    {
+     "ar": ". نخذو أوّل عدد صحيح بعد الحدّ."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-law-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
  }
 ]

@@ -1,0 +1,762 @@
+[
+  {
+    "id": "b24c3_bayes_reversed",
+    "skillId": "reverse-conditional",
+    "description": "Gives p(B/A) when the question asks p(A/B) (the condition is the second ball).",
+    "signature": "answers p(B/A) for «sachant que la deuxième boule…»",
+    "title": "Confondre p(A/B) et p(B/A)",
+    "why": "Après « sachant que », c’est l’événement qu’on sait déjà. Ici on sait la deuxième boule : on cherche p(A/B), pas p(B/A).",
+    "repairComponent": "ProbabilityTree",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة اللي نعرفوه هوني؟ نعرفو الكورة الثانية: "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " هي اللي تجي بعد "
+        },
+        {
+          "fr": "sachant que"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Qu’est-ce qu’on sait déjà ici ? On sait la deuxième boule : c’est B qui vient après « sachant que »."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خذيت الشرط بالعكس. نعرفو الكورة الثانية، يعني الشرط هو "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": ":"
+        }
+      ],
+      "simple": "Tu as pris la condition à l’envers. On sait la deuxième boule, donc la condition est B :",
+      "math": "p(A/B)"
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_intersection_for_conditional",
+    "skillId": "reverse-conditional",
+    "description": "Gives p(A ∩ B) as the answer of p(A/B) (forgets to divide by p(B)).",
+    "signature": "answers p(A ∩ B) for p(A/B)",
+    "title": "Donner p(A ∩ B) au lieu de p(A/B)",
+    "why": "p(A ∩ B) est le chemin entier. Sachant B, on regarde seulement les cas où B arrive : on divise par p(B).",
+    "repairComponent": "PartWholeBar",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا "
+        },
+        {
+          "fr": "le chemin"
+        },
+        {
+          "ar": " الكل. كي نعرفو "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "، نشوفو كان الحالات اللي فيها "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": ": على شنوّة نقسمو؟"
+        }
+      ],
+      "simple": "Ça, c’est le chemin entier. Sachant B, on regarde seulement les cas où B arrive : par quoi on divise ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هذا "
+        },
+        {
+          "fr": "le chemin"
+        },
+        {
+          "ar": " الكل. كي نعرفو "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "، نقسمو على "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": ":"
+        }
+      ],
+      "simple": "Ça, c’est le chemin entier. Sachant B, on divise par la probabilité de B :",
+      "math": "p(A/B) = \\frac{p(A \\cap B)}{p(B)}"
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_put_back_ignored",
+    "skillId": "conditional-probability",
+    "description": "After a black ball numbered 1, keeps it out (9 balls) although the rule puts it back.",
+    "signature": "answers 2/9 or 1/9 for p(B/A)",
+    "title": "Oublier de remettre la boule quand la règle le dit",
+    "why": "Si la règle dit de remettre la boule, l’urne du deuxième tirage est l’urne du début, avec toutes ses boules.",
+    "repairComponent": "Urn",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عاود اقرا "
+        },
+        {
+          "fr": "la règle"
+        },
+        {
+          "ar": ": كورة كحلة عليها واحد، نرجعوها ولا لا؟ قدّاش من كورة في الصندوق وقتها؟"
+        }
+      ],
+      "simple": "Relis la règle : une boule noire numérotée un, on la remet ou pas ? Combien de boules dans l’urne alors ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الكورة الكحلة اللي عليها واحد نرجعوها: الصندوق يرجع كيف ما كان في الأوّل."
+        }
+      ],
+      "simple": "La boule noire numérotée un est remise : l’urne est comme au début."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_put_back_assumed",
+    "skillId": "conditional-probability",
+    "description": "After another ball (not black 1), keeps 10 balls although that ball is not put back.",
+    "signature": "answers 2/10 for p(B/Ā)",
+    "title": "Garder l’urne complète alors que la boule n’est pas remise",
+    "why": "Quand la première boule n’est pas remise, il reste une boule de moins pour le deuxième tirage.",
+    "repairComponent": "Urn",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وإلّا، الكورة الأولى ما نرجعوهاش: قدّاش من كورة تبقى في الصندوق؟"
+        }
+      ],
+      "simple": "Sinon, la première boule n’est pas remise : combien de boules restent dans l’urne ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الكورة الأولى ما ترجعش: تبقى كورة أقل في الصندوق."
+        }
+      ],
+      "simple": "La première boule n’est pas remise : il reste une boule de moins dans l’urne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_independence_sum",
+    "skillId": "conditional-probability",
+    "description": "Writes independence as p(E ∩ F) = p(E) + p(F), or p(E ∪ F) = p(E) × p(F).",
+    "signature": "picks a sum for the definition of independent events",
+    "title": "Écrire l’indépendance avec une somme",
+    "why": "E et F sont indépendants quand p(E ∩ F) = p(E) × p(F). C’est un produit, jamais une somme.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "événements indépendants"
+        },
+        {
+          "ar": ": نضربو "
+        },
+        {
+          "fr": "les probabilités"
+        },
+        {
+          "ar": " ولا نزيدوهم؟"
+        }
+      ],
+      "simple": "Pour deux événements indépendants, on multiplie ou on additionne les probabilités ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "indépendants"
+        },
+        {
+          "ar": " معناها نضربو، ما نزيدوش:"
+        }
+      ],
+      "simple": "Indépendants veut dire un produit, pas une somme :",
+      "math": "p(E \\cap F) = p(E) \\times p(F)"
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_number_one_one_colour",
+    "skillId": "probability-by-counting",
+    "description": "For F (numbered 1), counts only the black balls numbered 1 (2) or only the white ones (3).",
+    "signature": "answers 2/(n+m+5) or 3/(n+m+5) for p(F)",
+    "title": "Compter les boules numérotées 1 d’une seule couleur",
+    "why": "F est « la boule est numérotée 1 », quelle que soit sa couleur : on compte les blanches et les noires numérotées 1.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "F"
+        },
+        {
+          "ar": " هي كورة عليها واحد، مهما كان اللون. عدّيت الكور البيض والكحل الزوز؟"
+        }
+      ],
+      "simple": "F, c’est numérotée un, de n’importe quelle couleur. Tu as compté les deux couleurs ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّيت لون واحد. "
+        },
+        {
+          "fr": "F"
+        },
+        {
+          "ar": " تعدّ الكور البيض والكحل اللي عليهم واحد."
+        }
+      ],
+      "simple": "Tu as compté une seule couleur. F compte les blanches et les noires numérotées un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_k_from_zero",
+    "skillId": "probability-by-counting",
+    "description": "Starts the couples at k = 0 (n = 0, m = 0), forgetting n ≥ 2 and m ≥ 2.",
+    "signature": "lists (0, 0) among the couples",
+    "title": "Oublier les conditions de l’énoncé sur n et m",
+    "why": "L’énoncé fixe une plus petite valeur pour n et m : le couple nul n’est pas permis, k ne commence pas à zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عاود اقرا "
+        },
+        {
+          "fr": "l’énoncé"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": " ينجّمو يكونو صفر؟"
+        }
+      ],
+      "simple": "Relis l’énoncé : n et m peuvent être 0 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l’énoncé"
+        },
+        {
+          "ar": " ما يسمحش بالصفر:"
+        }
+      ],
+      "simple": "L’énoncé ne permet pas zéro :",
+      "math": "n \\geq 2,\\quad m \\geq 2"
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_bound_strict",
+    "skillId": "probability-by-counting",
+    "description": "Reads «au plus 30 boules» as fewer than 30 (strict), and drops the last couple.",
+    "signature": "lists only four couples, without (15, 10)",
+    "title": "Lire « au plus » comme « moins de »",
+    "why": "« Au plus » veut dire « inférieur ou égal » : la limite elle-même est permise, l’inégalité est large.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "au plus"
+        },
+        {
+          "ar": " ثلاثين: صندوق فيه ثلاثين كورة بالضبط مسموح ولا لا؟"
+        }
+      ],
+      "simple": "Au plus trente : une urne de trente boules exactement, c’est permis ou pas ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "au plus"
+        },
+        {
+          "ar": " ثلاثين معناها ثلاثين ولا أقل: ثلاثين كورة مسموحة."
+        }
+      ],
+      "simple": "Au plus trente veut dire trente ou moins : trente boules, c’est permis."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b24c3_total_forgets_ones",
+    "skillId": "probability-by-counting",
+    "description": "Counts only the n and m balls numbered 2 for the total (forgets the five numbered 1).",
+    "signature": "writes n + m for the number of balls",
+    "title": "Oublier les boules numérotées 1 dans le total",
+    "why": "Le total compte toutes les blanches et toutes les noires : les boules numérotées 1 comptent aussi.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدّيت الكور اللي عليهم واحد؟"
+        }
+      ],
+      "simple": "Tu as compté les boules numérotées un ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ناقصين الكور اللي عليهم واحد: ثلاثة بيض وزوز كحل."
+        }
+      ],
+      "simple": "Il manque les boules numérotées un : trois blanches et deux noires."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b24c3_colours_ratio_letters",
+    "skillId": "probability-by-counting",
+    "description": "Divides the black balls by the white balls instead of by all the balls.",
+    "signature": "writes (m + 2)/(n + 3) for p(E)",
+    "title": "Diviser par les boules de l’autre couleur",
+    "why": "Une probabilité se calcule sur toutes les boules : favorables sur total, pas sur l’autre couleur.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قسمت على شنوّة؟ المقام هو الكور الكل."
+        }
+      ],
+      "simple": "Tu as divisé par quoi ? Le dénominateur, c'est toutes les boules."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قسمت على البيض. نقسمو على الكور الكل."
+        }
+      ],
+      "simple": "Tu as divisé par les blanches. On divise par toutes les boules."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b24c3_number_one_one_colour",
+    "skillId": "probability-by-counting",
+    "description": "For F (numbered 1), counts the balls numbered 1 of one colour only.",
+    "signature": "writes 2/(n+m+5) or 3/(n+m+5) for p(F)",
+    "title": "Compter les boules numérotées 1 d’une seule couleur",
+    "why": "F est « la boule est numérotée 1 », quelle que soit sa couleur : on compte les blanches et les noires numérotées 1.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "F"
+        },
+        {
+          "ar": " هي كورة عليها واحد، مهما كان اللون. عدّيت الكور البيض والكحل الزوز؟"
+        }
+      ],
+      "simple": "F, c’est numérotée un, de n’importe quelle couleur. Tu as compté les deux couleurs ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّيت لون واحد. "
+        },
+        {
+          "fr": "F"
+        },
+        {
+          "ar": " تعدّ الكور البيض والكحل اللي عليهم واحد."
+        }
+      ],
+      "simple": "Tu as compté une seule couleur. F compte les blanches et les noires numérotées un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b24c3_union_for_inter",
+    "skillId": "probability-by-counting",
+    "description": "Counts the balls that are black OR numbered 1 (the union) for E ∩ F.",
+    "signature": "writes (m + 7)/(n + m + 5) for p(E ∩ F)",
+    "title": "Compter « ou » au lieu de « et »",
+    "why": "E ∩ F veut dire noire ET numérotée 1 : seulement les boules qui sont les deux à la fois.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "E ∩ F"
+        },
+        {
+          "ar": " معناها الزوز مع بعض: الكورة كحلة وعليها واحد."
+        }
+      ],
+      "simple": "E ∩ F, c'est « et » : la boule est noire et numérotée un à la fois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّيت "
+        },
+        {
+          "fr": "ou"
+        },
+        {
+          "ar": ". نخلّيو كان الكور الكحل اللي عليهم واحد."
+        }
+      ],
+      "simple": "Tu as compté « ou ». On garde seulement les boules noires numérotées un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b24c3_total_forgets_five",
+    "skillId": "probability-by-counting",
+    "description": "Writes n + m = 5k for the number of balls and forgets the five balls numbered 1.",
+    "signature": "writes 5k for n + m + 5",
+    "title": "Oublier les cinq boules numérotées 1 dans le total",
+    "why": "Le total compte aussi les boules numérotées 1 : elles restent dans l’urne quand on écrit n et m avec k.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "خلّيت الكور اللي عليهم واحد؟"
+        }
+      ],
+      "simple": "Tu as gardé les boules numérotées un ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ناقصين الخمسة كور اللي عليهم واحد."
+        }
+      ],
+      "simple": "Il manque les cinq boules numérotées un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_indep_incompatible",
+    "skillId": "conditional-probability",
+    "description": "Confuses independent events with incompatible events (p(E ∩ F) = 0).",
+    "signature": "picks p(E ∩ F) = 0 for independence",
+    "title": "Confondre indépendants et incompatibles",
+    "why": "Incompatibles : p(E ∩ F) est nul. Indépendants : p(E ∩ F) = p(E) × p(F). Ce n’est pas la même chose.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذي "
+        },
+        {
+          "fr": "incompatibles"
+        },
+        {
+          "ar": ". "
+        },
+        {
+          "fr": "indépendants"
+        },
+        {
+          "ar": " حاجة أخرى."
+        }
+      ],
+      "simple": "Ça, c'est « incompatibles ». Indépendants veut dire autre chose."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "indépendants"
+        },
+        {
+          "ar": " معناها "
+        },
+        {
+          "fr": "produit"
+        },
+        {
+          "ar": ":"
+        }
+      ],
+      "simple": "Indépendants veut dire un produit :",
+      "math": "p(E \\cap F) = p(E) \\times p(F)"
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_example_for_proof",
+    "skillId": "conditional-probability",
+    "description": "Thinks one example (n = 3, m = 2) proves a statement for every n and m.",
+    "signature": "picks one example as the proof of «si et seulement si»",
+    "title": "Prouver avec un seul exemple",
+    "why": "Un exemple ne prouve pas une propriété pour tous n et m. Il faut des équivalences valables pour tous.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "مثال واحد يمشي لهالأعداد. والأعداد الأخرى؟"
+        }
+      ],
+      "simple": "Un exemple marche pour ces nombres-là. Et pour tous les autres ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "مثال واحد ما يثبّت شي لكل "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": ": يلزم "
+        },
+        {
+          "fr": "les équivalences"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un exemple ne prouve rien pour tous n et m : il faut les équivalences."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_param_swapped",
+    "skillId": "probability-by-counting",
+    "description": "Swaps the multiples: n = 2k, m = 3k from 2n = 3m.",
+    "signature": "picks n = 2k, m = 3k",
+    "title": "Échanger les multiples dans l’égalité",
+    "why": "Si a·n = b·m, n est un multiple de b et m un multiple de a, avec le même k. On vérifie avec k = 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ثبّت بـ"
+        },
+        {
+          "fr": "k"
+        },
+        {
+          "ar": " يساوي واحد: "
+        },
+        {
+          "fr": "2n"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "3m"
+        },
+        {
+          "ar": " كيف كيف؟"
+        }
+      ],
+      "simple": "Vérifie avec k égal à un : 2n et 3m sont-ils égaux ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بدّلت "
+        },
+        {
+          "fr": "les multiples"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " مع ثلاثة، و "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": " مع زوز."
+        }
+      ],
+      "simple": "Les multiples sont échangés : n va avec trois, m avec deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b24c3_one_solution_only",
+    "skillId": "probability-by-counting",
+    "description": "Gives one couple (3, 2) as the only solution of 2n = 3m.",
+    "signature": "picks only n = 3, m = 2",
+    "title": "Donner une seule solution",
+    "why": "Une égalité comme a·n = b·m a une infinité de solutions entières, tous les multiples d’une solution. La limite de l’urne en garde quelques-unes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اضرب "
+        },
+        {
+          "fr": "le couple"
+        },
+        {
+          "ar": " في زوز: "
+        },
+        {
+          "fr": "l’égalité"
+        },
+        {
+          "ar": " مازالت صحيحة؟"
+        }
+      ],
+      "simple": "Multiplie ce couple par deux : l'égalité est-elle encore vraie ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "فما "
+        },
+        {
+          "fr": "couples"
+        },
+        {
+          "ar": " أخرين: "
+        },
+        {
+          "fr": "les multiples"
+        },
+        {
+          "ar": " الكل متاعو."
+        }
+      ],
+      "simple": "Il y a d'autres couples : tous les multiples de celui-là."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2024c-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

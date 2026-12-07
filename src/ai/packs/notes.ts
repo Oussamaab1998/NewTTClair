@@ -3868,4 +3868,1553 @@ export const TUTOR_NOTES: Readonly<
       ],
     },
   },
+  'bac2026p-ex4': {
+    b26p4_1a: {
+      hybridOnly: true,
+      route: [
+        'Limit of f(x) = √(1 + e^x) at -infinity. Form (card rewrite, a pick): e^x -> 0, so 1 + e^x -> 1; no forme indéterminée. Confusions: «a forme indéterminée» (not_indeterminate); e^x -> +infinity at -infinity.',
+        'Limit (card limit, a lim line): lim(x→-∞)sqrt(1+e^x)=1. Confusion: 0, the 1 under the root forgotten (b26p4_root_of_zero).',
+        'Meaning (card interpret, a pick): the line y = 1 is a horizontal asymptote at -infinity. Confusions: x = 1 (vertical), y = 0.',
+        'Never first: the value of the limit.',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits', 'limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model k(x) = √(9 + e^x) on [−6, 2] with an asymptote marker at 3, or k(x) = e^x on [−6, 2]; never f itself near −∞',
+        },
+      ],
+    },
+    b26p4_1b1: {
+      hybridOnly: true,
+      route: [
+        'Limit of f at +infinity. Form (card rewrite, a pick): 1 + e^x -> +infinity, both terms positive; no forme indéterminée. Confusion: «the root slows it down to a number» (b26p4_root_slows).',
+        'Limit (card limit, a lim line): lim(x→+∞)sqrt(1+e^x)=+∞.',
+        'Meaning (card interpret, a pick): the values grow without bound; the shape on the right is read with f(x)/x at the next question. Confusion: a horizontal asymptote for an infinite limit.',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits', 'limit-at-infinity'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model k(x) = √x on [0, 16] with an hline it crosses, or k(x) = √(3 + e^x)',
+        },
+      ],
+    },
+    b26p4_1b2: {
+      hybridOnly: true,
+      route: [
+        'f(x)/x at +infinity is «∞/∞», a forme indéterminée. Transform first (card rewrite, a lim line): for x > 0, √(1 + e^x) = e^(x/2)√(e^(-x) + 1), so f(x)/x = (e^(x/2)/x)√(e^(-x)+1). Confusion: √(e^x) = e^x (b26p4_root_exp_half).',
+        'Then read (card limit): e^(x/2)/x = ½·e^X/X with X = x/2 -> +infinity, and the root -> 1: +∞. Confusions: 0 («x wins», b26p4_ratio_zero), 1 (∞/∞ taken as 1).',
+        'Meaning (card interpret, a pick): with lim f = +∞, a branche parabolique of direction (O, j). Confusions: direction (O, i); an oblique asymptote.',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits', 'limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'models: k(x) = √(e^x) on [−1, 5] (the root halves the exponent), k(x) = e^x/x on [0.5, 6] (e^x beats x), k(x) = x² on [0, 4] (vertical-direction branch)',
+        },
+      ],
+    },
+    b26p4_2a1: {
+      hybridOnly: true,
+      route: [
+        'f′(x), the first step of the table (the paper does not print it). Rule (card rule, a pick): (√u)′ = u′/(2√u) with u(x) = 1 + e^x > 0.',
+        'Small calculation (card inner, a line): u′(x) = e^x. Confusion: 1 + e^x, the constant kept (constant_derivative_kept).',
+        'Full calculation (card derive, a «given» line): the substitution first, (0+e^x)/(2√(1+e^x)), then f′(x) = e^x/(2√(1+e^x)). Confusions: e^x/√(1+e^x) (b26p4_sqrt_two_forgotten), 1/(2√(1+e^x)) (b26p4_chain_forgotten).',
+      ],
+      notationAfter: null,
+      skills: ['chain-rule-exp', 'derivative-meaning'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model k(x) = √x at x0 = 4 or 1, or k(x) = √(x² + 3) at x0 = 1 or 2',
+        },
+      ],
+    },
+    b26p4_2a2: {
+      hybridOnly: true,
+      route: [
+        'Table of f, all picks. Sign (card sign): e^x > 0 and 2√(1 + e^x) > 0, so f′(x) > 0 on ℝ. Confusion: f′(0) = 0 (b26p4_exp_can_vanish).',
+        'Ends (card ends): 1 at −∞ (question 1.a), +∞ at +∞ (question 1.b). Confusions: swapped ends (lim_wrong_point); 0 at −∞.',
+        'Table (card table): one rising arrow from 1 to +∞, no value in the middle, no minimum.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['chain-rule-exp'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model k(x) = e^x on [−5, 2] (always above the axis), or k(x) = √(9 + e^x) on [−6, 4] (one rising arrow between its limits)',
+        },
+      ],
+    },
+    b26p4_2b: {
+      hybridOnly: true,
+      route: [
+        'Drawing Γ, all picks. Asymptote (card asym): y = 1 at −∞ only; Γ is above it since 1 + e^x > 1. Confusions: on both sides; x = 0.',
+        'Branch (card branch): a branche parabolique of direction (O, j) at +∞. Confusions: an oblique asymptote; direction (O, i).',
+        'Curve (card curve): always rising, through (0 ; √2) since e^0 = 1. Confusions: crossing y = 1; f(0) = 1 (exp_zero_is_zero). Then the plot of Γ.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['exp-limits'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'f itself (expr:sqrt(1+e^x)) on [−6, 3] with the asymptote y = 1 and the point at 0, only after the last card; in help, the model k(x) = √(9 + e^x) with its asymptote at 3, and k(x) = x² for the branch',
+        },
+      ],
+    },
+  },
+  'bac2025p-ex4': {
+    b25p4I1: {
+      hybridOnly: true,
+      route: [
+        'Limit of f(x) = ln x/(1 − ln x) at e⁻. Form (card rewrite, a pick): ln x → 1 and 1 − ln x → 0⁺ before e (ln x < 1 there), so 1/0⁺; no forme indéterminée. Confusions: «a forme indéterminée» (not_indeterminate); 0⁻ in the denominator, so −∞ (inf_sign).',
+        'Limit (card limit, a lim line): lim(x→e⁻) f(x) = +∞.',
+        'Meaning (card interpret, a pick): the line x = e is a vertical asymptote of ζ. Confusions: a horizontal line; «at +∞».',
+        'Never first: the value of the limit.',
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'asymptote-interpretation'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model g(x) = 3/(2 − x) with a vline at x = 2 (the pole), or ln x with an hline at y = 1 to show ln x < 1 before e; never f itself near e',
+        },
+      ],
+    },
+    b25p4I2a: {
+      hybridOnly: true,
+      route: [
+        'Continuity of f at 0 to the right. Idea (card idea, a pick): continuous means lim at 0⁺ = f(0) = −1 (given), not «f(0) exists» (b25p4_value_is_enough).',
+        'Rewrite (card rewrite, a line): ∞/∞, so divide numerator and denominator by ln x (x in ]0, 1[): f(x) = 1/(1/ln x − 1). Confusion: 1/(1 − 1/ln x) (b25p4_split_order).',
+        'Conclude (card conclude, a pick): 1/ln x → 0, so the limit is −1 = f(0). Confusions: −∞ (inf_sign); «∞/∞ = 1» (fi_as_value).',
+        'Never first: the rewritten form.',
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'algebraic-fractions'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model h(x) = 1/ln x near 0⁺ with an hline at y = 0 (it goes to 0 slowly), or ln x near 0; never f itself near 0',
+        },
+      ],
+    },
+    b25p4I2b: {
+      hybridOnly: true,
+      route: [
+        'Rate at 0⁺. Rewrite (card rewrite, a lim line): f(x) + 1 = 1/(1 − ln x), so (f(x) + 1)/x = 1/(x − x ln x); expanding removes the 0 × ∞ in x(1 − ln x).',
+        'Limit (card limit): x ln x → 0 (course limit), so x − x ln x → 0⁺ and the limit is +∞.',
+        'Meaning (card interpret, a pick): f is not dérivable à droite en 0; ζ has a demi-tangente verticale at (0 ; −1). Confusions: a vertical asymptote (f has a value at 0); a horizontal tangent.',
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'derivative-meaning'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model h(x) = x ln x near 0⁺ with an hline at y = 0, or g(x) = √x for a vertical half-tangent; never f itself near 0',
+        },
+      ],
+    },
+    b25p4I3a: {
+      hybridOnly: true,
+      route: [
+        'f′ by the quotient rule (card rule, a pick): (u′v − uv′)/v², u = ln x, v = 1 − ln x. Confusions: a plus in the rule (quotient_sign); u′/v′.',
+        'u′ (card inner, a line): 1/x; v′ = −1/x.',
+        'f′ (card derive, a line): numerator (1/x)(1 − ln x) + (ln x)/x = 1/x, ln x cancels; f′(x) = 1/(x(1 − ln x)²). Confusion: the denominator not squared (den_not_squared).',
+      ],
+      notationAfter: null,
+      skills: ['quotient-rule', 'derivative-meaning'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model g = ln x (slope 1/x) or g = ln x/(3 + ln x); never f itself',
+        },
+      ],
+    },
+    b25p4I3b: {
+      hybridOnly: true,
+      route: [
+        'Sign of f′ (card sign, a pick): f′ > 0 on ]0, e[ (x > 0, a square). Confusions: a sign change, so an extremum (extremum_without_sign_change); negative (sign_arrow_mismatch).',
+        'Ends (card ends, a pick): f(0) = −1 (closed, continuous, question 2.a) and +∞ at e⁻ (question 1). Confusions: −∞ at 0; the ends swapped (inf_sign).',
+        'Table (card table, a pick): strictly increasing from −1 to +∞, no extremum.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model derivative 1/(x(x + 1)²) with colorBySign, or a model g(x) = 1/(2 − x) + 2 with a point at 0 and a vline at 2 for the closed and open ends',
+        },
+      ],
+    },
+    b25p4I5b: {
+      hybridOnly: true,
+      route: [
+        'Drawing ζ, all picks. Asymptote and start (card asym): x = e vertical asymptote, demi-tangente verticale at (0 ; −1). Confusions: a horizontal asymptote; the curve from the origin.',
+        'Axis point (card axis): f(x) = 0 ⇔ ln x = 0 ⇔ x = 1, the point (1 ; 0). Confusions: x = e; the origin.',
+        'Curve (card curve): increasing everywhere, from (0 ; −1) up along x = e. Confusions: decreasing; flattening. Then the plot of ζ.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'f itself (expr:ln(x)/(1-ln(x))) with the point at 1 and a vline at e, only after the last card; in help, a model g(x) = √x/(2 − x), or g(x) = ln x − 2 for «f(x) = 0 ⇔ numerator = 0»',
+        },
+      ],
+    },
+  },
+  'bac2022p-ex4': {
+    b22p4A1a: {
+      hybridOnly: true,
+      route: [
+        'Limit of f(x) = 1/ln x at +∞. Terms (card rewrite, a pick): ln x → +∞ while the numerator stays 1, so 1 over a huge number; no forme indéterminée. Confusions: the ∞ of ln x copied (b22p4_ln_inf_kept); «1/∞ is indeterminate» (not_indeterminate).',
+        'Limit (card limit, a lim line): lim(x→+∞) 1/ln x = 0.',
+        'Meaning (card interpret, a pick): the line y = 0 (the x-axis) is a horizontal asymptote of (C) at +∞. Confusion: a vertical asymptote.',
+        'Never first: the value of the limit.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['ln-limits'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'ln x (named g) passing a horizontal line y = 3, or a model g(x) = 2 + 3/x with an hline at y = 2; never f itself, never y = 0',
+        },
+      ],
+    },
+    b22p4A1b: {
+      hybridOnly: true,
+      route: [
+        'Limit of f at 1 to the right. Terms (card rewrite, a pick): ln 1 = 0 and ln x > 0 for x > 1, so 1/0⁺. Confusions: 0⁻ in the denominator, so −∞ (inf_sign); «0/0».',
+        'Limit (card limit, a lim line): lim(x→1⁺) 1/ln x = +∞.',
+        'Meaning (card interpret, a pick): the line x = 1 is a vertical asymptote of (C). Confusion: x = 0 (the official correction says x = 0; it is wrong, b22p4_asymptote_x0).',
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'asymptote-interpretation'],
+      prerequisites: ['ln-limits'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'ln x near 1 with a point at 1 and an hline at y = 0, or a model g(x) = 3/(x − 2) with a vline at x = 2; never f itself near 1',
+        },
+      ],
+    },
+    b22p4A2a: {
+      hybridOnly: true,
+      route: [
+        'f′ by the rule of an inverse (card rule, a pick): f = 1/v with v = ln x, (1/v)′ = −v′/v². Confusions: the minus forgotten (b22p4_inverse_sign); 1/v′ (b22p4_inverse_of_derivative).',
+        'v′ (card inner, a line): 1/x.',
+        'f′ (card derive, a line): −(1/x)/(ln x)² = −1/(x ln²x). Confusions: v′ forgotten, −1/ln²x (b22p4_inner_forgotten); the denominator not squared (den_not_squared).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'algebraic-fractions'],
+      prerequisites: ['ln-derivative'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model h(x) = 1/(x + 1) (negative slope), or ln x at 3 and 5 (slope 1/x); never f itself',
+        },
+      ],
+    },
+    b22p4A2b: {
+      hybridOnly: true,
+      route: [
+        'Sign of f′ (card sign, a pick): x > 0 and ln²x > 0 on ]1, +∞[, the minus in front makes f′ < 0. Confusions: f′ > 0 (sign_arrow_mismatch); a sign change, so an extremum (extremum_without_sign_change).',
+        'Ends (card ends, a pick): +∞ at 1⁺ and 0 at +∞ (question 1). Confusion: f(1) = 0 written as a value (f is not defined at 1).',
+        'Table (card table, a pick): strictly decreasing on ]1, +∞[, double bar at 1. Confusion: the table from 0 (the official correction does this; it is wrong, b22p4_table_from_zero).',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model derivative −2/(x + 1)² with colorBySign, or a decreasing model 1 + 2/(x − 2) between its asymptotes x = 2 and y = 1',
+        },
+      ],
+    },
+    b22p4A2c: {
+      hybridOnly: true,
+      route: [
+        'Drawing (C), all picks. Asymptotes (card symmetry): x = 1 and y = 0. Confusions: x = 0; one asymptote only.',
+        'Position (card asymptote): f > 0, so (C) stays above the x-axis and never cuts it; f(e) = 1/ln e = 1 gives the point (e ; 1). Confusion: a cut at (e ; 0).',
+        'Curve (card top): comes down from +∞ along x = 1, through (e ; 1), towards the x-axis. Then the plot of (C).',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'f itself (expr:1/ln(x)) with the point at e, only after the last card; in help, a model 1 + 2/(x − 2) with a point at 4',
+        },
+      ],
+    },
+    b22p4A3: {
+      hybridOnly: true,
+      route: [
+        'f(x) = x has one solution α on ]1, +∞[, and α < e. Set g(x) = f(x) − x = 1/ln x − x. Sense of g (card sign, a pick): strictly decreasing, a sum of two decreasing functions (f by 2.b, and −x). Confusion: g increasing (b22p4_sum_monotone).',
+        'Ends of g (card ends, a pick): +∞ at 1⁺, −∞ at +∞ (0 − ∞ is not indeterminate).',
+        'Proof chain (card table): g continuous, strictly decreasing, a bijection of ]1, +∞[ onto ℝ, so 0 has one antecedent α. Confusion: the TVI alone for uniqueness (proof.tvi_for_unique). Then g(e) = 1 − e < 0 = g(α) and g decreasing give α < e. Confusion: the order reversed, α > e (b22p4_alpha_side).',
+        'Never shown as a fact: the value of α.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'writing-conclusion'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model h(x) = 3/x − x or k(x) = 2/(x − 2) − x with colorBySign and an hline at y = 0; never g or f itself',
+        },
+      ],
+    },
+  },
+  'bac2023p-ex4': {
+    b23p4A1a: {
+      hybridOnly: true,
+      route: [
+        'Continuity of f(x) = √x(1 − ln x), f(0) = 0, at 0 to the right. Idea (card idea, a pick): continuous means lim at 0⁺ = f(0). Confusion: «f(0) is defined is enough» (b23p4_value_is_enough).',
+        'Rewrite (card rewrite, a line): ln x = 2 ln √x, so f(x) = √x − 2√x ln √x. Confusions: 2√x ln x, the 2 kept (b23p4_ln_sqrt_double); √x ln √x, the 2 lost (b23p4_ln_sqrt_half).',
+        'Conclude (card conclude, a pick): X ln X → 0 with X = √x → 0⁺, so the limit is 0 = f(0). Confusions: +∞ because ln x → −∞; «0 × anything = 0» (fi_as_value).',
+        'Never first: the rewritten form.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'forme-indeterminee'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model h(x) = x ln x near 0⁺ with an hline at y = 0 (the course limit X ln X → 0); never f itself near 0',
+        },
+      ],
+    },
+    b23p4A1b: {
+      hybridOnly: true,
+      route: [
+        'Rate at 0⁺. Rewrite (card rewrite, a lim line): f(x)/x = (1 − ln x)/√x (√x/x = 1/√x).',
+        'Limit (card limit): 1 − ln x → +∞ and √x → 0⁺, so +∞.',
+        'Meaning (card interpret, a pick): f is not dérivable à droite en 0; ξ has a demi-tangente verticale at O. Confusions: a vertical asymptote x = 0 (f has a value at 0); a horizontal tangent.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'algebraic-fractions', 'derivative-meaning'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model g(x) = √(x − 1) + 2 with a point at 1: a vertical half-tangent at its start; never f itself near 0',
+        },
+      ],
+    },
+    b23p4A2a: {
+      hybridOnly: true,
+      route: [
+        'Limit at +∞. Form (card rewrite, a pick): √x → +∞ and 1 − ln x → −∞, (+∞) × (−∞), no forme indéterminée. Confusions: «∞ × ∞ is indeterminate»; both to +∞.',
+        'Limit (card limit, a lim line): lim(x→+∞) f(x) = −∞.',
+        'Meaning (card interpret, a pick): an infinite limit, no horizontal asymptote; the next question studies f(x)/x for the branch. Confusions: «y = −∞»; «x = +∞».',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model g(x) = 3 − ln x on a wide window: it goes down slowly without a floor; never f itself',
+        },
+      ],
+    },
+    b23p4A2b: {
+      hybridOnly: true,
+      route: [
+        'Branch at +∞. Idea (card idea, a pick): f → −∞, so f(x)/x tells the direction of the curve. Confusions: «f(x)/x is f′» ; «it gives a vertical asymptote».',
+        'Rewrite (card rewrite, a line): f(x)/x = 1/√x − 2 ln √x/√x (ln x = 2 ln √x again). Confusion: the 2 lost (b23p4_ln_sqrt_half).',
+        'Conclude (card conclude, a pick): ln X/X → 0 with X = √x, so the limit is 0: branche parabolique de direction (O, i). Confusions: a horizontal asymptote y = 0 (b23p4_ratio_as_asymptote); direction (O, j) (b23p4_branch_axis_swapped).',
+        'Never first: the rewritten form.',
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'asymptote-interpretation'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'ln x next to ln x/x (models named g and h) on a wide window: g grows forever, h goes to 0; never f itself',
+        },
+      ],
+    },
+    b23p4A3a: {
+      hybridOnly: true,
+      route: [
+        'f′ by the product rule (card rule, a pick): (uv)′ = u′v + uv′, u = √x, v = 1 − ln x. Confusions: u′v′ (b23p4_product_rule); u′v − uv′.',
+        'v′ (card inner, a line): −1/x. Confusion: +1/x (b23p4_v_sign).',
+        'f′ (card derive, a line): (1/(2√x))(1 − ln x) − √x/x = (1 − ln x − 2)/(2√x), so f′(x) = −(1 + ln x)/(2√x). Confusions: (3 − ln x)/(2√x) from the wrong sign of v′ (b23p4_v_sign); u′ × v′ (b23p4_product_as_product).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'algebraic-fractions'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a product model g(x) = x(2 − ln x) at a point, its slope from the product rule; never f itself',
+        },
+      ],
+    },
+    b23p4A3b: {
+      hybridOnly: true,
+      route: [
+        'Sign of f′ (card sign, a pick): 2√x > 0, so the sign of −(1 + ln x): positive before 1/e, negative after. Confusions: always negative «because of the minus» (sign_arrow_mismatch); the change at x = 1.',
+        'Top (card top, a pick): f(1/e) = (1/√e)(1 + 1) = 2/√e (ln(1/e) = −1). Confusions: 0 «where f′ = 0»; ln(1/e) = 1 (b23p4_ln_inverse_sign).',
+        'Ends (card ends, a pick): f(0) = 0 and −∞ at +∞ (question 2.a). Confusions: +∞; 0.',
+        'Table (card table, a pick): increasing from 0 to 2/√e, then decreasing to −∞. Confusion: a minimum (extremum_without_sign_change).',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model 2 + ln x with colorBySign (it changes sign at 1/e²), or a model x(1 − ln x) for the top of a table; never f itself',
+        },
+      ],
+    },
+    b23p4A4a: {
+      hybridOnly: true,
+      route: [
+        'Tangent T at I(e, 0). Values (card idea, a pick): f(e) = 0 and f′(e) = −(1 + 1)/(2√e) = −1/√e (ln e = 1). Confusions: ln e = 0, slope −1/(2√e) (b23p4_ln_e_zero); f(e) = √e.',
+        'Rewrite (card rewrite, a line): y = f′(e)(x − e) + f(e) = −(x − e)/√e. Confusion: a plus sign (tangent_sign).',
+        'Conclude (card conclude, a pick): this is the equation in the question. Confusions: f(e) and f′(e) swapped in the formula (b23p4_tangent_formula); a rising tangent.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'exp-rules'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model g(x) = √x at x0 = 4 (point and slope put in the formula); never f itself',
+        },
+      ],
+    },
+    b23p4A4b: {
+      hybridOnly: true,
+      route: [
+        'Position of ξ and T on [e, +∞[, all picks. Difference (card rewrite): φ(x) = f(x) + (x − e)/√e, φ′(x) = f′(x) + 1/√e. Confusions: f minus T written with a minus (common_denominator_sign); the sign of f alone.',
+        'Compare (card compare): the table of f′ (from question 3.a) shows f′(x) ≥ −1/√e, its minimum at e, so φ′ ≥ 0 and 0 only at e. Confusions: f′ < 0 so φ′ < 0 (b23p4_increasing_means_positive); f′ → 0 at +∞.',
+        'Conclude (card conclude): φ increases from φ(e) = 0, so φ ≥ 0: ξ is above T on [e, +∞[. Confusion: only one side checked (b23p4_sign_one_side).',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'inequalities'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model (x − 2)² − 3, or x³/8 − 1, with a point where it is 0: a function that increases from 0 stays ≥ 0; never f itself',
+        },
+      ],
+    },
+    b23p4A5b: {
+      hybridOnly: true,
+      route: [
+        'Drawing ξ, all picks. Lines (card lines): T through I(e, 0), and the demi-tangente verticale at O. Confusions: an asymptote x = 0; a horizontal tangent at O.',
+        'Points (card points): O, the top (1/e ; 2/√e) and I(e ; 0) on the x-axis. Confusions: the top at x = 1; I at x = 1.',
+        'Curve (card curve): up from O to the top, then down, crossing at e under T on the left and above after, with the branche parabolique (O, i). Then the plot of ξ with T.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'asymptote-interpretation'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'f itself (expr:sqrt(x)*(1-ln(x))) at x0 = e, only after the last card; in help, a model 4 − (x − 2)² with its top',
+        },
+      ],
+    },
+  },
+  'bac2026c-ex4': {
+    b26c4_1a1: {
+      hybridOnly: true,
+      route: [
+        'Verify f(x) = ln(1 + 1/x) − 1/x on ]0, +infinity[, with f(x) = ln(x + 1) − ln x − 1/x. Rule (card idea, a pick): ln a − ln b = ln(a/b). Confusions: ln(a − b), which gives f = −1/x (b26c4_ln_of_difference).',
+        'Rewrite (card rewrite, a line): ln(x+1)-ln(x)-1/x=ln((x+1)/x)-1/x=ln(1+1/x)-1/x; the last −1/x is untouched. Confusion: (x + 1)/x read as 1 + x (b26c4_fraction_split).',
+        'Conclude (card conclude, a pick): true for every x > 0 (x + 1 > 0 and x > 0). Confusion: «for every real x».',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'writing-domain-check'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the ln curve (expr:ln(x), named h) with points at 2, 3 and 6, heights ln 6 − ln 2 = ln 3; never f itself',
+        },
+      ],
+    },
+    b26c4_1a2: {
+      hybridOnly: true,
+      route: [
+        'Limit of f at +infinity. Form (card rewrite, a lim line): the first form is (+infinity) − (+infinity), a forme indéterminée; use the verified form ln(1 + 1/x) − 1/x.',
+        'Limit (card limit, a line): 1/x -> 0, so ln(1 + 1/x) -> ln 1 = 0; the limit is 0. Confusion: 1, ln 1 taken as 1 (b26c4_ln_one_is_one).',
+        'Meaning (card interpret, a pick): the line y = 0 is a horizontal asymptote at +infinity. Confusions: x = 0 (vertical); «a zero limit means no asymptote».',
+        'Never first: the value of the limit.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'writing-interpretation'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model h(x) = ln(1 + 7/x) + 4 with an asymptote marker at y = 4; never y = 0, never f itself',
+        },
+      ],
+    },
+    b26c4_1b: {
+      hybridOnly: true,
+      route: [
+        'Show lim f = −infinity at 0+ (given). Form (card rewrite, a lim line): ln(x + 1) -> 0, −ln x -> +infinity and −1/x -> −infinity, a forme indéterminée; write −ln x − 1/x = −(1 + x ln x)/x, so f(x) = ln(x + 1) − (1 + x ln x)/x.',
+        'Limit (card limit, a line): x ln x -> 0 (cours), so 1 + x ln x -> 1 and (1 + x ln x)/x -> +infinity; the limit is −infinity. Confusions: x ln x -> −infinity (b26c4_xlnx_minf); the sign of the infinity lost (inf_sign).',
+        'Meaning (card interpret, a pick): the line x = 0 is a vertical asymptote. Confusions: y = 0; «Cf cuts the y-axis».',
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'writing-interpretation'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the curve of h(x) = x ln x on [0.01, 1.5] for x ln x -> 0; for the asymptote, a model 1/(x − 2)² near 2; never f itself',
+        },
+      ],
+    },
+    b26c4_2a: {
+      hybridOnly: true,
+      route: [
+        'Show f′(x) = 1/(x²(x + 1)) (given). Rules (card rule, a pick): f is a sum; (ln u)′ = u′/u, (ln x)′ = 1/x, (1/x)′ = −1/x².',
+        'Inner (card inner, a line): (ln(x + 1))′ = 1/(x + 1). Confusion: 1/x, the inside forgotten (b26c4_ln_inside_forgotten).',
+        'Derive (card derive, a line): 1/(x+1)-1/x+1/x^2, then one denominator x²(x + 1) with every product expanded: (x^2-x^2-x+x+1)/(x^2(x+1))=1/(x^2(x+1)). Confusion: −1/x² for (−1/x)′ (b26c4_inverse_derivative_sign).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'chain-rule-exp'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model h(x) = ln(x + 3) at x0 = 0 (slope 1/3); never f itself',
+        },
+      ],
+    },
+    b26c4_2b: {
+      hybridOnly: true,
+      route: [
+        'Variation table of f, all picks. Sign (card sign): x² > 0 and x + 1 > 0 on ]0, +infinity[, so f′ > 0. Confusion: a sign change at −1, outside the domain.',
+        'Ends (card ends): −infinity at 0+ (1.b) and 0 at +infinity (1.a). Confusion: the ends swapped.',
+        'Table (card table): f strictly increasing from −infinity to 0, so f(x) < 0 for every x > 0; 0 is a limit, not a maximum. Confusion: 0 taken as a maximum.',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'variation-table'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a positive model derivative 5/(x(x + 4)) with colorBySign, or an increasing model 2 − 1/x under its asymptote y = 2',
+        },
+      ],
+    },
+    b26c4_3a: {
+      hybridOnly: true,
+      route: [
+        'Position of Cf and Cg, g(x) = −1/x. Difference (card rewrite, a line): f(x) − g(x) = f(x) + 1/x = ln(x + 1) − ln x = ln(1 + 1/x). Confusion: −g written −1/x, giving ln(1 + 1/x) − 2/x (b26c4_minus_g_sign).',
+        'Compare (card compare, a line): 1 + 1/x > 1, so ln(1 + 1/x) > 0.',
+        'Conclude (card conclude, a pick): Cf is above Cg on ]0, +infinity[, no crossing. Confusions: a positive difference read as «below»; a crossing point.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-conclusion'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the ln curve with a point at 1 (ln > 0 after 1), or a model difference ln(1 + 4/x) above the axis',
+        },
+      ],
+    },
+    b26c4_3b: {
+      hybridOnly: true,
+      route: [
+        'Drawing Cf with Cg, all picks. Asymptotes (card asym): x = 0 and y = 0 (at +infinity). Confusions: only one; an oblique asymptote.',
+        'Position (card pos): Cf below the x-axis (f < 0) and above Cg (3.a). Confusions: Cf on the axis; Cf below Cg.',
+        'Curve (card curve): increasing from −infinity to 0, through (1 ; ln 2 − 1 ≈ −0.31). Confusions: Cf cutting the x-axis; decreasing. Then the plot of f.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'f itself with the asymptote marker y = 0 and the point at 1, only after the last card; while he picks, a model h(x) = 2 − 1/(x − 1) with asymptote y = 2',
+        },
+      ],
+    },
+  },
+  'bac2025c-ex2': {
+    b25c2I1a: {
+      hybridOnly: true,
+      route: [
+        'Limit of f(x) = x e^x/(1 + x) at −1 on the right. Form (card rewrite, a pick): the numerator x e^x -> −1/e < 0, the denominator 1 + x -> 0⁺ because x > −1. Confusions: 0⁻ for the denominator (pole_side_wrong); replacing x by −1 (value_at_pole).',
+        'Limit (card limit, a lim line): negative over a small positive gives lim(x→-1⁺)f(x)=-∞.',
+        'Meaning (card interpret, a pick): the line x = −1 is a vertical asymptote. Confusions: a horizontal asymptote (asymptote_axes_swapped); the curve cutting the line.',
+        'Never first: the value of the limit.',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits', 'limit-at-a-point', 'asymptotes'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model k(x) = (x − 5)/(x − 2) on [2.05, 5], diving near 2⁺; never f itself near −1',
+        },
+      ],
+    },
+    b25c2I1b1: {
+      hybridOnly: true,
+      route: [
+        'Limit of f at +infinity: «∞/∞», a forme indéterminée. Transform first (card rewrite, a lim line): divide top and bottom by x, f(x) = e^x/(1/x + 1).',
+        'Then read (card limit): e^x -> +infinity and 1/x + 1 -> 1, so +∞. Confusions: 1 («∞/∞ = 1», fi_ratio_one), the forme indéterminée written as the value (fi_as_value).',
+        'Meaning (card interpret, a pick): no horizontal asymptote, the shape on the right is read with f(x)/x next. Confusions: a horizontal asymptote for an infinite limit (infinite_limit_asymptote); an oblique asymptote with no proof (oblique_without_proof).',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits', 'forme-indeterminee', 'limit-at-infinity'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model u(x) = e^x on [0, 4], outgrowing every line; never f itself',
+        },
+      ],
+    },
+    b25c2I1b2: {
+      hybridOnly: true,
+      route: [
+        'f(x)/x at +infinity simplifies to e^x/(1 + x), still «∞/∞». Transform (card rewrite, a lim line): divide by x, (e^x/x)/(1/x + 1).',
+        'Then read (card limit): e^x/x -> +infinity (croissances comparées) and 1/x + 1 -> 1, so +∞. Confusions: e^x/x -> 0 (exp_over_x_zero); 1 (fi_ratio_one).',
+        'Meaning (card interpret, a pick): with lim f = +∞, a branche parabolique of direction (O, j). Confusions: direction (O, i) (parabolic_axis_swapped); an oblique asymptote.',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits', 'forme-indeterminee', 'limit-at-infinity'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'models: u(x) = e^x/x on [0.5, 6] (e^x beats x), h(x) = e^x/4 on [0, 5] (a vertical-direction branch)',
+        },
+      ],
+    },
+    b25c2I2a: {
+      hybridOnly: true,
+      route: [
+        'f′(x), printed by the paper. Rule (card rule, a pick): the quotient rule, u = x e^x (itself a product) and v = 1 + x. Confusions: u′/v′ (quotient_rule_apart); f seen as a product (quotient_as_product).',
+        'Small calculation (card inner, a line): u′(x) = (x + 1)e^x. Confusion: e^x alone (product_rule_apart).',
+        'Full calculation (card derive, a «given» line): ((x+1)e^x(1+x) − x e^x·1)/(1+x)², e^x in factor, then the printed form. The printed forms alone are a copy, not credited. Confusions: + in the numerator (quotient_sign); the denominator not squared (den_not_squared).',
+      ],
+      notationAfter: null,
+      skills: ['quotient-rule', 'derivative-meaning', 'exp-rules'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'k(x) = e^x on [−3, 2] with a point at 0 (slope = value): the exponential is its own derivative',
+        },
+      ],
+    },
+    b25c2I2b: {
+      hybridOnly: true,
+      route: [
+        'Sign (card sign, a pick): e^x > 0 and (1 + x)² > 0, so f′ has the sign of x² + x + 1, whose discriminant is −3 < 0 with a > 0: f′ > 0. Confusions: the trinôme has roots (trinome_no_roots); the sign of x read (sign_of_x_read).',
+        'Ends (card ends, a pick): −∞ at −1⁺ (question 1.a) and +∞ at +infinity (1.b). Confusions: the ends swapped (lim_wrong_point); a value written at −1 (value_at_pole).',
+        'Table (card table, a pick): one rising arrow from −∞ to +∞, a double bar at −1. Confusions: a falling arrow (sign_arrow_reversed); a minimum without a sign change.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'derivative-meaning'],
+      prerequisites: ['quotient-rule'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'models: p(x) = x² + 2x + 3 on [−4, 2] with colorBySign (always above the axis), k(x) = x − 1/(x − 2) on [2.1, 7] (rising from −∞ to +∞)',
+        },
+      ],
+    },
+    b25c2I3a: {
+      hybridOnly: true,
+      route: [
+        'Slope (card slope, a line): f′(0) = (0 + 0 + 1)e^0/(1 + 0)² = 1. Confusion: e^0 = 0 (exp_zero_is_zero).',
+        'Value (card value, a line): f(0) = 0·e^0/(1 + 0) = 0.',
+        'Line (card line): y = 1(x − 0) + 0 = x. Confusion: y = x + 1, slope and value swapped (tangent_value_slope_swapped).',
+        'Meaning (card conclude, a pick): T passes through the origin. Confusions: horizontal (tangent_value_as_slope); vertical (tangent_axis_swapped).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['quotient-rule'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model k(x) = (x + 1)e^x on [−3, 1] with a point at 0 (its own tangent y = 2x + 1); never f itself',
+        },
+      ],
+    },
+    b25c2I3b: {
+      hybridOnly: true,
+      route: [
+        'Study (card rewrite, a pick): g(x) = e^x − 1 − x, g′(x) = e^x − 1, negative then positive, so g has its minimum g(0) = 0. Confusions: a maximum (sign_arrow_reversed); one value for every x (one_value_for_all).',
+        'Compare (card compare, a line): e^x = (e^x − 1 − x) + 1 + x ≥ 0 + 1 + x = 1 + x.',
+        'Conclude (card conclude, a pick): true for every real x, with equality at 0. Confusions: only for x ≥ 0 (claim_domain_shrunk); a strict sign (ineq_strict).',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'variation-table', 'exp-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model h(x) = x² − 2x + 1 on [−1, 3] (minimum 0 at 1), or g(x) = e^x − 1 − x on [−2, 2], the function the question defines, never with the inequality drawn',
+        },
+      ],
+    },
+    b25c2I3c: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (card rewrite, a pick): f(x) − x = x(e^x − 1 − x)/(1 + x); the bracket is ≥ 0 (3.b) and 1 + x > 0 on ]−1, +∞[, so the sign is the sign of x. Confusions: the factor x forgotten (factor_sign_forgotten); the denominator read negative (den_sign_read).',
+        'Solve (card solve, a chain of ⇔): f(x)−x>0 ⇔ x>0. Known engine limit: the factored middle link x(e^x−1−x)/(1+x)>0 is not accepted on the board yet; f(x)−x>0⇔x>0 is.',
+        'Conclude (card conclude, a pick): ζ below T on ]−1, 0[, above on ]0, +∞[, they meet at O. Confusion: above and below swapped (position_reversed).',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'sign-of-product'],
+      prerequisites: ['exp-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model u(x) = x²/(x + 1) − x on [−0.8, 4] with colorBySign (the difference for an own k and y = x)',
+        },
+      ],
+    },
+  },
+  'bac2024c-ex3': {
+    /*
+     * Bac Maths, contrôle 2024, Ex3 (docs/exercises/BAC2024C-EX3.md). Urn of
+     * 10 balls: white 1, 1, 1, 2, 2 and black 1, 1, 2, 2, 2. A = the first
+     * ball is black and numbered 1, B = the second is. The ball goes back
+     * only after A. Part 2: (n + 3) whites (three numbered 1) and (m + 2)
+     * blacks (two numbered 1), E = black, F = numbered 1. Help examples use
+     * a model urn of 6 balls (2 red put back, 4 white not), never these numbers.
+     */
+    'b24c3-1a': {
+      hybridOnly: true,
+      route: [
+        'p(A) (card first, a line): A needs the colour AND the number, 2 balls out of 10. Confusion: counting every black ball.',
+        'p(B/A) (card after_a, a line): after A the ball goes back, the second draw sees the full urn, so p(B/A) = p(A). Confusion: removing a ball anyway (b24c3_put_back_ignored).',
+        'p(B/Ā) (card after_na, a line): after Ā the ball stays out, one ball fewer, and the 2 black 1s are all still there (2 out of 9). Confusion: putting it back (b24c3_put_back_assumed).',
+        'Tree (card tree, a pick): each number on its branch, a conditional on the branch leaving its condition. Confusion: a column of the tree summed to 1.',
+      ],
+      notationAfter: null,
+      skills: ['probability-by-counting', 'conditional-probability', 'probability-tree'],
+      prerequisites: ['equiprobability', 'fractions-simplify'],
+      components: [
+        {
+          name: 'Urn',
+          when: 'the model urn of 6 balls (2 red, 4 white), read-only; 5 balls after a white is drawn',
+        },
+        {
+          name: 'ProbabilityTree',
+          when: 'the model tree (1/3, 1/3, 2/5) for placing the numbers; never the exercise tree filled',
+        },
+      ],
+    },
+    'b24c3-1b': {
+      hybridOnly: true,
+      route: [
+        'Path A then B (card a_and_f, a line): multiply its two branches, p(A) × p(B/A). Confusions: adding along a path; p(A) × p(B).',
+        'Path Ā then B (card na_and_f, a line): p(Ā) = 1 − p(A), times p(B/Ā). Confusion: p(B/A) on this path.',
+        'Sum (card f, a line): B comes by one path or the other, the two add. «Montrer que»: the calculation is written, the value is given. Confusion: one path only.',
+      ],
+      notationAfter: null,
+      skills: ['probability-tree', 'total-probability'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'ProbabilityTree',
+          when: 'the model tree with both paths to B marked (1/9 + 4/15 = 17/45)',
+        },
+      ],
+    },
+    'b24c3-1c': {
+      hybridOnly: true,
+      route: [
+        'Which (card which, a pick): «Sachant que la deuxième…» puts B to the right of the bar, against the order of the tree. Confusions: p(B/A) (b24c3_bayes_reversed); p(A ∩ B) (b24c3_intersection_for_conditional).',
+        'Formula (card formula, a pick): p(A/B) = p(A ∩ B)/p(B). Confusions: dividing by p(A); the fraction upside down.',
+        'Result (card result, a line): 1.b gives both numbers; divide by a fraction = multiply by its inverse. A result above 1 means the fraction is upside down.',
+      ],
+      notationAfter: null,
+      skills: ['reverse-conditional', 'conditional-probability'],
+      prerequisites: ['total-probability', 'fractions-operations'],
+      components: [
+        {
+          name: 'ProbabilityTree',
+          when: 'the model tree with both paths to B marked: the top path over both (5/17)',
+        },
+      ],
+    },
+    'b24c3-2a': {
+      hybridOnly: true,
+      route: [
+        'Total (card step1, a line in n and m): n + m + 5, the five balls numbered 1 count too. Confusion: n + m.',
+        'p(E) (card step2): (m + 2)/(n + m + 5). Confusions: blacks over whites; simplifying a sum.',
+        'p(F) (card step3): 5/(n + m + 5), number 1 of both colours. Confusion: the 1s of one colour only.',
+      ],
+      notationAfter: null,
+      skills: ['probability-by-counting', 'event-as-set'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'EventAreaModel',
+          when: 'a 12-ball model (E 4, F 3, both 1) with word labels; never the letters of the exercise',
+        },
+      ],
+    },
+    'b24c3-2b': {
+      hybridOnly: true,
+      route: [
+        'p(E ∩ F) (card step1, a line): black AND numbered 1, 2/(n + m + 5). Confusion: «or» instead of «and».',
+        'Definition (card step2, a pick): independent means p(E ∩ F) = p(E) × p(F). Confusions: a sum; independent read as incompatible.',
+        'Equation (card step3, a chain of ⇔): same denominators, multiply by (n + m + 5)², down to 2n = 3m; each step reversible.',
+        'Conclusion (card step4, a pick): «si et seulement si» needs both directions, which the ⇔ chain gives. Confusions: one numeric example as a proof; «donc» only.',
+      ],
+      notationAfter: null,
+      skills: ['conditional-probability', 'algebraic-fractions'],
+      prerequisites: ['distributivity', 'writing-conclusion'],
+      components: [
+        {
+          name: 'EventAreaModel',
+          when: 'the 12-ball model with probabilities: 1/3 × 1/4 = 1/12, the overlap equals the product',
+        },
+      ],
+    },
+    'b24c3-2c': {
+      hybridOnly: true,
+      route: [
+        'Parameter (card step1, a pick): 2n = 3m with 2 and 3 coprime gives n = 3k, m = 2k. Confusions: n = 2k (swapped); one couple only.',
+        'Total (card step2, a line in k): 3k + 2k + 5 = 5k + 5. Confusion: 5k (the five balls numbered 1 forgotten).',
+        'Bound (card step3, a chain of ⇔): «au plus 30» is ≤, 5k + 5 ≤ 30 ⇔ k ≤ 5.',
+        'List (card step4, a pick): k from 1 (n ≥ 2 and m ≥ 2) to 5: (3, 2), (6, 4), (9, 6), (12, 8), (15, 10). Confusions: k from 0; a strict bound.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'listing-systematically'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model b = 3a/4 with points at a = 4, 8, 12 (multiples) for the parameter; a model t = 7k + 3 with an hline at 24 for the bound',
+        },
+      ],
+    },
+  },
+  'bac2025c-ex1': {
+    /*
+     * Bac Maths, contrôle 2025, Ex1 (docs/exercises/BAC2025C-EX1.md). Urn of
+     * 5 balls numbered −1, −1, 0, 0, 1; two drawn at once. M = same number on
+     * both, X = the sum of the numbers. Part 2: the draw repeated n times with
+     * the balls put back. Help examples use model urns and laws (6, 6, 6, 8…;
+     * −3, 0, 2, 5; p = 1/4 with 0,98), never these numbers.
+     */
+    b25c1Q1: {
+      hybridOnly: true,
+      route: [
+        'Total (card total, a line): C(5,2) = 10 equally likely draws. Confusion: 5 × 2 (n_times_k).',
+        'M (card fav, a line): −1 and 0 are each on two balls, C(2,2) + C(2,2) = 2; the 1 is on one ball only, so it gives nothing.',
+        'Why (card p_why, a pick): the 1 cannot be drawn twice. Confusion: counting the pair {1 ; 1} (ball_drawn_twice).',
+        'Ratio (card ratio, a line): 2/10 = 1/5 = 0,2. The given 0,2 must come out of the calculation, never be copied.',
+      ],
+      notationAfter: null,
+      skills: ['sample-space', 'simultaneous-draw', 'counting-pairs', 'equiprobability', 'probability-by-counting'],
+      prerequisites: ['combinations-count', 'fractions-simplify'],
+      components: [
+        {
+          name: 'OutcomeSpace',
+          when: 'event all_equal, colorBy event, on a model urn (6, 6, 6, 8, 8, 8, 8, 11), never ours',
+        },
+        { name: 'Urn', when: 'to show that a number on one ball only gives no pair' },
+      ],
+    },
+    b25c1Q2a: {
+      hybridOnly: true,
+      route: [
+        'Values (card values, a pick): −2, −1, 0, 1; 2 is impossible (one ball carries 1). Confusion: the ball numbers instead of the sums (lists_ball_values_not_sums).',
+        'Each probability (card others, four lines): −2 from {−1 ; −1} (1/10), −1 from −1 with each 0 (4/10), 1 from each 0 with the 1 (2/10).',
+        'Zero (card p_zero, a pick): three draws, {0 ; 0} and each −1 with the 1 (3/10). Confusions: forgetting the opposite pairs (forgets_opposite_pairs); merging the two −1 balls (merges_identical_balls).',
+        'Check (card check, a line): the four probabilities add to 1.',
+      ],
+      notationAfter: null,
+      skills: ['random-variable-values', 'random-variable-law', 'law-sum-one'],
+      prerequisites: ['probability-by-counting', 'fractions-operations'],
+      components: [
+        { name: 'OutcomeSpace', when: 'valueFn sum, colorBy value, on the model urn −3, 2, 4, 4' },
+        { name: 'LawChart', when: 'a model law, to see the bars add to 1' },
+      ],
+    },
+    b25c1Q2b: {
+      hybridOnly: true,
+      route: [
+        'E(X) (card mean, a line): Σ xᵢ pᵢ = −2/5. Confusion: dropping the minus signs (mean_drops_signs).',
+        'E(X²) (card square, a line): Σ xᵢ² pᵢ = 1; the square of a negative value is positive (square_keeps_sign).',
+        'V(X) (card var, a line): E(X²) − (E(X))² = 1 − 4/25 = 21/25. Confusion: E(X)² − E(X²) (variance_reversed).',
+        'Sign (card p_sign, a pick): a variance is never negative, even with E(X) < 0.',
+      ],
+      notationAfter: null,
+      skills: ['expectation', 'variance'],
+      prerequisites: ['fractions-operations', 'sign-of-product'],
+      components: [{ name: 'LawChart', when: 'a model law (values and heights); for the sign of V, a law with negative values only' }],
+    },
+    b25c1Q2c: {
+      hybridOnly: true,
+      route: [
+        'Compare (card compare, a pick): E(X) = −0,4 lies between −1 and 0. Confusion: rounding it to 0 (law_event_extra_value).',
+        'Values (card values, a pick): the event holds −2 and −1 only. Confusions: adding 0 (law_event_extra_value); forgetting −2 (law_event_missing_value); the values above E(X) (confuses_event_and_complement).',
+        'Sum (card sum, a line): 1/10 + 2/5 = 1/2. The opposite side, 3/10 + 1/5, also makes 1/2 by chance: the engine judges the terms, not only the number.',
+      ],
+      notationAfter: null,
+      skills: ['random-variable-law', 'expectation'],
+      prerequisites: ['inequalities', 'fractions-operations'],
+      components: [{ name: 'LawChart', when: 'a model law (−3, 0, 2, 5) with the bound placed among the bars' }],
+    },
+    b25c1Q3: {
+      hybridOnly: true,
+      route: [
+        'Intersection (card inter, a line): a zero sum with two equal numbers is only {0 ; 0}: 1/10. Confusion: dividing by M already (intersection_for_conditional).',
+        'Condition (card given, a line): P(M) = 1/5 from question 1, reused.',
+        'Formula (card p_cond, a pick): P(A/B) = P(A ∩ B)/P(B).',
+        'Quotient (card quotient, a line): (1/10)/(1/5) = 1/2. Confusions: dividing by P(X = 0) (reverses_condition); the fraction upside down. Counting inside M (2 draws, one of sum 0) gives the same 1/2.',
+      ],
+      notationAfter: null,
+      skills: ['conditional-probability'],
+      prerequisites: ['event-as-set', 'fractions-operations'],
+      components: [
+        { name: 'EventAreaModel', when: 'two model events A, B (counts 1, 2, 4, 5) with the intersection, then the conditional overlay' },
+      ],
+    },
+    b25c1Q4a: {
+      hybridOnly: true,
+      route: [
+        'p (card p, a line): each repetition is the draw again with the balls put back; the success is M, p = 1/5.',
+        'Opposite (card opposite, a pick): «au moins une fois» is the opposite of «jamais». Confusions: «une seule fois» (exactly_instead_of_at_least); «toujours» (complement_of_all).',
+        'Jamais (card none, a line): (4/5)^n, the failure n times. Confusion: (1/5)^n.',
+        'Result (card result, a line): p_n = 1 − (4/5)^n, n stays a letter. Confusion: stopping at (4/5)^n (forgot_one_minus).',
+      ],
+      notationAfter: null,
+      skills: ['complement-event', 'independent-trials'],
+      prerequisites: ['powers-rules', 'complement-event'],
+      components: [
+        { name: 'EventAreaModel', when: '«jamais» and its complement «au moins 1» on model counts' },
+        { name: 'FunctionPlot', when: 'a model (3/4)^x falling and 1 − (3/4)^x rising, never (4/5)^x' },
+      ],
+    },
+    b25c1Q4b: {
+      hybridOnly: true,
+      route: [
+        'Inequation (card inequation, a line): 1 − (4/5)^n ≥ 0,99 ⇔ (4/5)^n ≤ 0,01; the sense turns when moving the minus. Confusion: (4/5)^n ≥ 0,01 (ineq_direction).',
+        'Sign (card flip, a pick): ln 0,8 < 0 because 0,8 < 1, so dividing by it turns the sense.',
+        'Solve (card solve, lines): n ln(4/5) ≤ ln(1/100), then n ≥ ln(1/100)/ln(4/5) ≈ 20,6. Confusion: keeping ≤ after dividing (ineq_direction).',
+        'Smallest (card smallest, a line): n = 21, the integer after the bound. Check: 0,8^20 ≈ 0,0115 > 0,01 and 0,8^21 ≈ 0,0092 ≤ 0,01. Confusion: 20 (smallest_n_rounds_down).',
+      ],
+      notationAfter: null,
+      skills: ['inequation-ln', 'independent-trials'],
+      prerequisites: ['inequalities', 'powers-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'ln x for the sign below 1; a model 1 − (3/4)^x crossing its bound 0,98 at n = 14' },
+      ],
+    },
+  },
+  'bac2026c-ex2': {
+    /*
+     * Bac Maths, contrôle 2026, Ex2 (docs/exercises/BAC2026C-EX2.md). Urn of
+     * 3 balls: 2 white (B), 1 black (N); two balls drawn one after the other
+     * with replacement. A = «au moins une boule blanche», B = «la première
+     * boule est noire». Then the experiment repeated n times: X = number of
+     * times A happens, Y = the rank of the first A (0 if never). Question 4
+     * is «Bientôt». Help examples use a model urn 2 red / 5 white and a
+     * success 2/7 over 3 trials, never these numbers.
+     */
+    b26c2q1a: {
+      hybridOnly: true,
+      route: [
+        'Contrary (card opposite, a pick): Ā = «aucune boule blanche» = {NN}, one issue only. Confusions: {BB} taken as the contrary, «exactement une» for «au moins une».',
+        'None (card none, a line): P(NN) = (1/3) × (1/3) = 1/9, the draws are independent (the ball is put back).',
+        'Result (card result, a line): P(A) = 1 − P(NN) = 8/9. Confusion: stopping at 1/9 (the 1 − forgotten).',
+      ],
+      notationAfter: null,
+      skills: ['complement-event', 'au-moins-un', 'probability-tree'],
+      prerequisites: ['fractions-operations', 'event-as-set'],
+      components: [
+        { name: 'ProbabilityTree', when: 'two levels B 2/3, N 1/3, the NN path marked; on a model urn (2 red, 5 white) for a new example' },
+        { name: 'ComplementView', when: 'A and Ā together fill all the issues (after the contrary is picked)' },
+      ],
+    },
+    b26c2q1b: {
+      hybridOnly: true,
+      route: [
+        'Issues (card event, a pick): B = {NB ; NN}, only the first draw decides. Confusion: B taken as {NN} only.',
+        'First (card first, a line): P(B) = 1/3, the first branch N (1 ball out of 3). Confusions: 1/9 (NN only), 1/2 (black over white).',
+        'Check (card check, a line): the two first branches add to 1, 2/3 + 1/3 = 1.',
+        'Say «la boule blanche» and «l\'événement B» in full: the tree letter B (blanche) and the event B share a letter.',
+      ],
+      notationAfter: null,
+      skills: ['probability-tree', 'complement-event'],
+      prerequisites: ['fractions-operations', 'event-as-set'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the two-level tree of the urn, the N branch and its two paths NB, NN marked' },
+      ],
+    },
+    b26c2q2a: {
+      hybridOnly: true,
+      route: [
+        'Type (card type, a pick): n identical independent trials (balls put back), success A, X counts the successes, so X suit la loi binomiale. Confusions: dependent trials, X read as a rank.',
+        'p (card p, a line): p = P(A) = 8/9, carried from question 1.',
+        'Law (card law, a line in n and k): P(X = k) = C(n,k) (8/9)^k (1/9)^(n−k), k = 0…n. Confusions: C(n,k) forgotten, the failure raised to n, success and failure swapped.',
+      ],
+      notationAfter: null,
+      skills: ['binomial-law', 'powers-rules'],
+      prerequisites: ['combinations-count', 'powers-rules'],
+      components: [
+        { name: 'ProbabilityTree', when: 'a three-level S / S̄ tree, the paths with two successes marked (model p = 2/7)' },
+        { name: 'SlotsPattern', when: 'n = 4 slots, k = 2 marked: why C(n,k) counts the places of the successes' },
+      ],
+    },
+    b26c2q2b: {
+      hybridOnly: true,
+      route: [
+        'Formula (card type, a pick): X ~ B(n, p) so E(X) = n p. Confusions: p alone (one trial), n p (1 − p) (that is the variance).',
+        'p (card p, a line): p = 8/9 from question 1.',
+        'Mean (card mean, a line): E(X) = n × 8/9 = 8n/9; n stays a letter.',
+      ],
+      notationAfter: null,
+      skills: ['binomial-mean'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'a three-level S / S̄ tree on a model p: each trial adds p to the mean' },
+      ],
+    },
+    b26c2q3a: {
+      hybridOnly: true,
+      route: [
+        'Meaning (card type, a pick): Y = 0 means A never happens in the n trials. Confusion: reading Y as a count of successes.',
+        'p (card p, a line): P(A) = 8/9, so one failure is 1/9.',
+        'Law (card law, a line in n): P(Y = 0) = (1/9)^n, the n independent failures multiply. Confusion: (8/9)^n (success and failure swapped).',
+      ],
+      notationAfter: null,
+      skills: ['binomial-law', 'complement-event', 'powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        { name: 'ProbabilityTree', when: 'a three-level S / S̄ tree, the all-S̄ path marked (own numbers, never 8/9 or 1/9 as an answer)' },
+      ],
+    },
+    b26c2q3b: {
+      hybridOnly: true,
+      route: [
+        'Meaning (card meaning, a pick): Y = k means A fails at the k − 1 first trials and happens at the k-th. Confusions: k failures, A happening k times.',
+        'p (card p, a line): P(A) = 8/9, failure 1/9.',
+        'Rank (card rank, two lines): first (1/9)^(k−1) × 8/9, then the printed form 8 (1/9)^k (8/9 = 8 × 1/9, then group the powers). The printed form alone, before the product, is not credited. Confusions: (1/9)^k × 8/9 (k failures), the final success forgotten.',
+      ],
+      notationAfter: null,
+      skills: ['binomial-law', 'powers-rules'],
+      prerequisites: ['powers-rules', 'fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'a three-level S / S̄ tree, the path S̄ S̄ S marked (model p = 2/7)' },
+      ],
+    },
+  },
+  'bac2023c-ex2': {
+    /*
+     * Bac Maths, contrôle 2023, Ex2 (docs/exercises/BAC2023C-EX2.md). A die
+     * with faces −2, −2, 1, 1, 1, 1 thrown twice; A = «le produit est
+     * positif». Then cards drawn simultaneously from a box of 2 green and 3
+     * red: 3 cards if A, 2 if Ā. B = «deux cartes vertes». X = the discount,
+     * 20 dinars per green card. Paper 1.b is two app questions (b23c2q1b1 the
+     * branches, b23c2q1b2 the total). Help examples use a model tree
+     * p(A) = 3/8 then a box of 4 green and 3 red, and a law Y on 0, 5, 10
+     * (2/7, 4/7, 1/7), never these numbers.
+     */
+    b23c2q1a: {
+      hybridOnly: true,
+      route: [
+        'Issues (card event, a pick): A = {PP ; NN}, the two faces of the same sign (P = face 1, N = face −2). Confusions: only PP (forgets (−2) × (−2) = 4 > 0), the mixed paths {PN ; NP} (the contrary).',
+        'Paths (card paths, a line): p(PP) = (4/6)² = 4/9 and p(NN) = (2/6)² = 1/9, the two throws are independent.',
+        'Add (card add, a line): p(A) = 4/9 + 1/9 = 5/9 (the two issues cannot happen together). Confusion: adding along a path instead of multiplying.',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'probability-tree'],
+      prerequisites: ['fractions-operations', 'event-as-set'],
+      components: [
+        { name: 'ProbabilityTree', when: 'two throws, branches 2/3 (P) and 1/3 (N), the paths PP and NN marked; for a new example a bag of tokens 3 and −1 with the negative-product paths marked' },
+      ],
+    },
+    b23c2q1b1: {
+      hybridOnly: true,
+      route: [
+        'Branch after A (card after_a, a line): three cards drawn together, p(B/A) = C(2,2) × C(3,1) / C(5,3) = 3/10. Confusion: forgetting the red card C(3,1).',
+        'Branch after Ā (card after_na, a line): only two cards, p(B/Ā) = C(2,2) / C(5,2) = 1/10. Confusion: the draw sizes swapped (3 cards under Ā).',
+        'Tree (card tree, a pick): the branches of ONE node add to 1 (p(B̄/A) = 7/10, p(B̄/Ā) = 9/10). Confusion: the two B branches adding to 1 (a column, not a node).',
+      ],
+      notationAfter: null,
+      skills: ['probability-tree', 'combinations-count', 'simultaneous-draw'],
+      prerequisites: ['fractions-operations', 'conditional-probability'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree p(A) = 3/8, box of 4 green and 3 red: the branch under A, then under Ā, then the two branches of node A marked' },
+      ],
+    },
+    b23c2q1b2: {
+      hybridOnly: true,
+      route: [
+        'Path A then B (card a_and_f, a line): p(A ∩ B) = 5/9 × 3/10 = 1/6.',
+        'Path Ā then B (card na_and_f, a line): p(Ā ∩ B) = 4/9 × 1/10 = 2/45. Confusion: the branch under A reused under Ā.',
+        'Total (card f, a line): p(B) = 1/6 + 2/45 = 19/90 (the value the paper gives). Confusions: one path only, adding the branches without the first level.',
+      ],
+      notationAfter: null,
+      skills: ['total-probability', 'probability-tree'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree, the path A–E marked, then Ā–E, then both' },
+      ],
+    },
+    b23c2q2: {
+      hybridOnly: true,
+      route: [
+        'Which (card which, a pick): «on a obtenu deux cartes vertes» is known, so it goes after the bar: p(A/B). Confusions: p(B/A), p(A ∩ B).',
+        'Formula (card formula, a pick): p(A/B) = p(A ∩ B) / p(B). Confusions: dividing by p(A), the quotient upside down.',
+        'Result (card result, a line): (1/6) / (19/90) = 15/19.',
+      ],
+      notationAfter: null,
+      skills: ['reverse-conditional', 'conditional-probability'],
+      prerequisites: ['fractions-operations', 'total-probability'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree, both paths to E marked (the denominator), then the path through A (the numerator)' },
+      ],
+    },
+    b23c2q3a: {
+      hybridOnly: true,
+      route: [
+        'Path A then (X = 0) (card a_and_f, a line): no green card among three, C(3,3)/C(5,3) = 1/10, so 5/9 × 1/10 = 1/18.',
+        'Path Ā then (X = 0) (card na_and_f, a line): no green among two, C(3,2)/C(5,2) = 3/10, so 4/9 × 3/10 = 2/15. Note the sizes swap compared with B.',
+        'Total (card f, a line): p(X = 0) = 1/18 + 2/15 = 17/90 (the paper\'s value). Confusion: 1 − p(B) taken as p(X = 0).',
+      ],
+      notationAfter: null,
+      skills: ['total-probability', 'combinations-count', 'simultaneous-draw'],
+      prerequisites: ['fractions-operations', 'probability-tree'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree p(A) = 2/7 with (Y = 0) leaves (1/35, 1/7), each path marked then both' },
+      ],
+    },
+    b23c2q3b: {
+      hybridOnly: true,
+      route: [
+        'Values (card values, a pick): X ∈ {0 ; 20 ; 40}; 60 is impossible (only two green cards). Confusions: 60 added, 40 missing.',
+        'Reuse (card reuse, lines): p(X = 0) = 17/90 from 3.a and p(X = 40) = p(B) = 19/90 from 1.b.',
+        'Others (card others, a line): p(X = 20) = 1 − 17/90 − 19/90 = 3/5. Nice check: p(X = 20/A) = p(X = 20/Ā) = 3/5.',
+        'Check (card check, a line): 17/90 + 3/5 + 19/90 = 1.',
+      ],
+      notationAfter: null,
+      skills: ['random-variable-law', 'law-sum-one'],
+      prerequisites: ['fractions-operations', 'total-probability'],
+      components: [
+        { name: 'LawChart', when: 'the model law Y on 0, 5, 10 with 2/7, 4/7, 1/7: the known columns, then the missing one' },
+      ],
+    },
+    b23c2q3c: {
+      hybridOnly: true,
+      route: [
+        'Formula (card formula, a pick): E(X) = Σ xᵢ p(X = xᵢ). Confusions: the plain average of the values (20), the sum of the probabilities.',
+        'Products (card products, lines): 20 × 3/5 = 12 and 40 × 19/90 = 76/9; the value 0 adds nothing.',
+        'Mean (card mean, a line): E(X) = 12 + 76/9 = 184/9 ≈ 20,44 dinars, between 0 and 40.',
+      ],
+      notationAfter: null,
+      skills: ['expectation', 'random-variable-law'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'LawChart', when: 'the model law Y with its formula, E(Y) = 30/7, leaning toward the tallest column' },
+      ],
+    },
+  },
+  'bac2024c-ex4': {
+    /*
+     * Bac Maths 2024 contrôle, Ex4 Partie A (docs/exercises/BAC2024C-EX4.md).
+     * f(x) = e^(1 − √x) on [0, +∞[, f(0) = e, limit 0 at +∞, f(1) = 1,
+     * bijection onto J = ]0, e], f⁻¹(x) = (1 − ln x)². 5.b, 5.c and Partie B
+     * are «soon». Hybrid lesson only; the engine computes and judges every value.
+     */
+    b24c4_1a: {
+      hybridOnly: true,
+      route: [
+        'Limit of f at +infinity. Exponent (card rewrite, a pick): 1 − √x -> −infinity, and e^X -> 0 when X -> −infinity.',
+        'Limit (card limit, a line): lim(x→+∞)f(x)=0. Confusion: −infinity (b24c4_exp_minf).',
+        'Meaning (card interpret, a pick): y = 0 is an asymptote to (C) at +infinity. Confusion: an asymptote at 0.',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model exponential with its horizontal asymptote marker (never y = 0, never f)' },
+      ],
+    },
+    b24c4_1b: {
+      hybridOnly: true,
+      route: [
+        'Rate at 0⁺, 0/0. Rewrite (card rewrite, a lim line): e^(1−√x) − e = e(e^(−√x) − 1), divided by x as e·[(e^(−√x) − 1)/(−√x)]·(−1/√x); the known rate needs its own brackets.',
+        'Limit (card limit, a lim line): the bracket -> 1 (eʰ − 1)/h with h = −√x, −e/√x -> −infinity; the limit is −infinity. Confusions: +infinity (b24c4_inf_sign); 0 (b24c4_fi_as_zero); the bracket -> 0 (b24c4_taux_lemma_zero).',
+        'Meaning (card interpret, a pick): f is not derivable at 0 on the right; (C) has a vertical half-tangent at A(0 ; e). Confusion: a vertical asymptote.',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'SecantToTangent', when: 'chords of a √-like model curve getting steep near its first point' },
+      ],
+    },
+    b24c4_2a: {
+      hybridOnly: true,
+      route: [
+        'f′(x) for x > 0. Rule (card rule, a pick): (eᵘ)′ = u′eᵘ.',
+        'Inner (card inner, a line): (1 − √x)′ = −1/(2√x). Confusions: −1/√x (b24c4_sqrt_derivative); +1/(2√x) (b24c4_inner_sign).',
+        'Derive (card derive, a line): a calculation ending at the target, -1/(2sqrt(x))*e^(1-sqrt(x))=-e^(1-sqrt(x))/(2sqrt(x)); the final form alone is not credited. Confusion: e^(1−√x), the chain rule forgotten (b24c4_chain_forgotten).',
+      ],
+      notationAfter: null,
+      skills: ['chain-rule-exp'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'TangentSlope', when: 'a model e^(2 − x/3), its tangent slope negative everywhere' },
+      ],
+    },
+    b24c4_2b: {
+      hybridOnly: true,
+      route: [
+        'All picks. Sign (card sign): eᵘ > 0 and 2√x > 0, so f′(x) < 0 on ]0, +infinity[. Confusion: f′ zero somewhere.',
+        'End (card ends): f is continuous at 0, so 0 is kept in the interval. Confusion: f derivable at 0.',
+        'Conclusion (card table): f is strictly decreasing on [0, +infinity[.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'a decreasing model curve (3 − √x), never f' },
+      ],
+    },
+    b24c4_2c: {
+      hybridOnly: true,
+      route: [
+        'g(x) = f(x) − x. Sense (card sign, a pick): g is strictly decreasing, a sum of two strictly decreasing functions. Confusion: increasing «two minus signs» (b24c4_sum_monotone).',
+        'Value (card top, a line): e^(1-1)-1=0, so g(1) = 0. Confusion: e⁰ taken as e (b24c4_exp_zero_is_e; the board cannot read a line equal to e − 1, so this slip shows only in words).',
+        'Proof chain (card table): g continuous; strictly decreasing (2.b, an.somme-monotones); g(1) = 0; so 1 is the unique solution (an.solution-unique or an.monotone-ordre). Trap: the TVI alone (proof.tvi_for_unique).',
+      ],
+      notationAfter: null,
+      skills: ['ivt-encadrement', 'writing-conclusion'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'a decreasing model 3 − x − √x colored by sign, crossing the axis once' },
+      ],
+    },
+    b24c4_3a: {
+      hybridOnly: true,
+      route: [
+        'All picks. Sign (card sign): f′ < 0 on ]0, +infinity[ (2.a).',
+        'Ends (card ends): f(0) = e and the limit 0 at +infinity (1.a). Confusion: f(0) = 1 (b24c4_f0_is_one).',
+        'Table (card table): x from 0 to +infinity, f from e down to 0. Confusion: 0 written as a minimum reached (b24c4_limit_as_min).',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'a decreasing model with both ends marked' },
+      ],
+    },
+    b24c4_3b: {
+      hybridOnly: true,
+      route: [
+        'Drawing (C). Asymptote (card asym, a pick): y = 0 at +infinity.',
+        'Point (card top, a line): e^(1-1)=1, so (1 ; 1) is on (C) and on y = x (2.c). Confusion: f(1) = e.',
+        'Shape (card shape, a pick): vertical half-tangent at A(0 ; e), decreasing, above the x-axis. Then the plot of f.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'f itself with the asymptote y = 0 and the points at 0 and 1, only after the last card' },
+      ],
+    },
+    b24c4_4a: {
+      hybridOnly: true,
+      route: [
+        'Bijection. Conditions (card sign, a pick): continuous and strictly monotone. Confusions: derivable (b24c4_derivable_at_zero); positive (b24c4_bijection_conditions).',
+        'J (card ends, a pick): J = ]0, e], open at 0 because 0 is only a limit. Confusions: [0, e] (b24c4_limit_bound_closed); [0, +infinity[ (b24c4_j_is_domain).',
+        'Proof chain (card table): f continuous; strictly decreasing (2.b); bijection onto ]0, e] (an.bijection, 1.a). Trap: the TVI alone.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'writing-conclusion'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'a decreasing model 3/(x + 1) + 1 whose images fill ]1, 4]' },
+      ],
+    },
+    b24c4_4b: {
+      hybridOnly: true,
+      route: [
+        'Drawing (C′), all picks. Mirror (card sym): (C′) is the image of (C) by the symmetry about y = x. Confusion: an axis as mirror (b24c4_wrong_mirror).',
+        'Asymptote (card asym): x = 0 for (C′). Confusion: y = 0 kept (b24c4_asymptote_not_swapped).',
+        'Points (card pts): B(1 ; 1) stays; A′(e ; 0) with a horizontal half-tangent. Confusion: vertical kept (b24c4_tangent_not_swapped). Then the plot of (1 − ln x)².',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'the pairs e^x / ln x and x² / √x as one-curve models (no y = x mirror component exists)' },
+      ],
+    },
+    b24c4_5a: {
+      hybridOnly: true,
+      route: [
+        'f⁻¹(x) = (1 − ln x)² on J. Sign (card rewrite, a pick): √y ≥ 0, so squaring √y = 1 − ln x needs 1 − ln x ≥ 0. Confusion: no condition (b24c4_sqrt_condition_missing).',
+        'Condition (card solve, a ⇔ line): 1-ln(x)≥0⇔ln(x)≤1⇔x≤e, true on J = ]0, e].',
+        'Proof chain ⇔ (card conclude): f(y) = x ⇔ 1 − √y = ln x ⇔ √y = 1 − ln x ⇔ y = (1 − ln x)². Confusions: f⁻¹ = 1/f (b24c4_inverse_as_one_over); a = e^x for e^a = x (b24c4_ln_exp_swapped); 1 − (ln x)² (b24c4_square_split).',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'writing-conclusion'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'ln x under the line y = 1 up to e, and x² to show the square loses the sign' },
+      ],
+    },
+  },
+  'bac2024p-ex3': {
+    b24p3A1a1: {
+      hybridOnly: true,
+      route: [
+        'f(x) = x − (x − 1) ln(x + 1) on ]−1, +∞[, limit at +∞ (given). Rewrite (card rewrite, a lim line): (+∞) − (+∞) is a forme indéterminée, so factor x out: f(x) = x(1 − (1 − 1/x) ln(x + 1)). Confusion: «(+∞) − (+∞) = 0» (fi_as_value).',
+        'Limit (card limit, a line): 1 − 1/x → 1 and ln(x + 1) → +∞, so the bracket → −∞ and x × (−∞) = −∞. Confusion: the sign of the infinity (inf_sign).',
+        'Meaning (card interpret, a pick): too early to interpret; an infinite limit at +∞ alone gives no shape, the limit of f(x)/x is needed (next question). Confusion: a horizontal or vertical asymptote (interpretation_misplaced).',
+        'Never first: the value of the limit (it is written in the question; the calculation is what counts).',
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'limit-at-infinity'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model g(x) = 2x − x ln x (rises a little, then falls without bound), never f itself' },
+      ],
+    },
+    b24p3A1a2: {
+      hybridOnly: true,
+      route: [
+        'Limit of f(x)/x at +∞. Rewrite (card rewrite, a lim line): divide each term by x: f(x)/x = 1 − (1 − 1/x) ln(x + 1); the ln is not divided. Confusion: «f(x)/x = 1 because x/x» (b24p3_ratio_one).',
+        'Limit (card limit, a line): 1 − (+∞) = −∞.',
+        'Meaning (card interpret, a pick): f → −∞ and f(x)/x → −∞, so (C) has a branche parabolique de direction (O, j⃗), the y-axis. Confusions: the x-axis (b24p3_parabolic_axis_swap); an oblique asymptote (interpretation_misplaced). Then the plot of f.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['forme-indeterminee'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model h(x) = x − x²/4: a parabola whose slope grows without bound (y-axis direction), never f before the last card' },
+      ],
+    },
+    b24p3A1b: {
+      hybridOnly: true,
+      route: [
+        'Limit at −1⁺ and the asymptote. Form (card rewrite, a pick): x + 1 → 0⁺ so ln(x + 1) → −∞, and x − 1 → −2: the product (x − 1) ln(x + 1) → +∞; no forme indéterminée. Confusion: «0 × ∞» (not_indeterminate).',
+        'Limit (card limit, a lim line): lim(x→−1⁺) f(x) = −1 − (+∞) = −∞. Confusion: +∞, the minus before the product forgotten (inf_sign).',
+        'Meaning (card interpret, a pick): the line x = −1 is a vertical asymptote of (C). Confusion: horizontal (interpretation_misplaced).',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'ln x near 0⁺ with an hline at y = 0, or a model g(x) = 1 + (x − 2) ln x near 0⁺ (vertical asymptote x = 0)' },
+      ],
+    },
+    b24p3A2: {
+      hybridOnly: true,
+      route: [
+        'f′(x) = 2/(x + 1) − ln(x + 1) (given). Rule (card rule, a pick): the second term (x − 1) ln(x + 1) is a product: (uv)′ = u′v + uv′. Confusion: derivative of each factor, multiplied (b24p3_product_rule_apart).',
+        'Product (card inner, a line): v′(x) = ln(x + 1) + (x − 1)/(x + 1).',
+        'Derivative (card derive, a line from 1 − v′(x) to the given form): the minus applies to both terms; 1 − (x − 1)/(x + 1) = 2/(x + 1). Confusion: 1 − ln(x + 1) + (x − 1)/(x + 1) (b24p3_minus_bracket).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['quotient-rule'],
+      components: [
+        { name: 'TangentSlope', when: 'a model g(x) = x ln x at x = 2 (slope ln x + 1, the two terms of the product rule)' },
+        { name: 'FunctionPlot', when: 'a model h(x) = x − x ln x, top at 1 where h′(x) = −ln x is 0' },
+      ],
+    },
+    b24p3A3a: {
+      hybridOnly: true,
+      route: [
+        'Unique α with f′(α) = 0 and 1,3 < α < 1,4; f′ is strictly decreasing from +∞ to −∞ (given table). Signs (card signs, a line written out, f′(1,3) is not readable): 2/(1,4+1)−ln(1,4+1) < 0 < 2/(1,3+1)−ln(1,3+1) (≈ −0,042 and ≈ 0,037).',
+        'Encadrement (card frame, a line): 1,3 < α < 1,4.',
+        'Proof chain (card tvi, after the frame): f′ continuous on ]−1, +∞[; strictly decreasing (the given table); so a bijection onto ℝ and a unique solution; signs; so the encadrement. Confusion: the TVI alone for uniqueness (proof.tvi_for_unique).',
+      ],
+      notationAfter: null,
+      skills: ['ivt-encadrement'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model k(x) = 2 − x − ln x with an hline at y = 0 and points at 1,5 and 1,6 (the sign changes between them)' },
+      ],
+    },
+    b24p3A3b: {
+      hybridOnly: true,
+      route: [
+        'Sign of f′(x), read with no calculation. Table (card table, a pick): f′ strictly decreasing on ]−1, +∞[.',
+        'Zero (card ends, a pick): f′(α) = 0 (question 3.a), and only there.',
+        'Sign (card sign, a pick): f′ > 0 on ]−1, α[, f′ < 0 on ]α, +∞[. Confusions: «decreasing, so negative» (b24p3_sign_without_alpha); signs swapped (sign_arrow_mismatch).',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product'],
+      prerequisites: ['ivt-encadrement'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model m(x) = 1 − x − ln x with colorBySign and a point at its zero x = 1' },
+      ],
+    },
+    b24p3A3c: {
+      hybridOnly: true,
+      route: [
+        'Table of f, with f(0) and f(1). Arrows (card sign, a pick): f increases on ]−1, α], decreases on [α, +∞[. Confusion: the arrow of f′ copied (sign_arrow_mismatch).',
+        'Value (card top, a line): f(1) = 1 − (1 − 1) ln 2 = 1; the factor 1 − 1 = 0 kills the ln.',
+        'Ends (card ends, a pick): −∞ at −1⁺ and at +∞ (question 1), f(0) = 0.',
+        'Table (card table, a pick): −∞ ↗ f(α) ↘ −∞, with 0 and 1 on the rising arrow (1 < 1,3 < α). Confusion: an extremum without a sign change (extremum_without_sign_change).',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model h(x) = 2x − x ln x with a point at its top e (rises, maximum, falls)' },
+      ],
+    },
+    b24p3A4: {
+      hybridOnly: true,
+      route: [
+        'Sketch of (C) with α = 1,35. Lines (card asym, a pick): asymptote x = −1, branche parabolique (O, j⃗) at +∞.',
+        'Points (card points, a pick): (0 ; 0), (1 ; 1) and the top (α ; f(α)), f(α) ≈ 1,05.',
+        'Curve (card curve, a pick): up from −∞ near x = −1, through O and (1 ; 1), top at α, then down steeply. Confusion: a curve that misses O (b24p3_curve_misses_point). Then the plot of f.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model g(x) = 1 + (x − 2) ln x (vertical asymptote x = 0, point (1 ; 1)); f itself only after the last card' },
+      ],
+    },
+  },
+  'bac2023c-ex3': {
+    b23c3_1: {
+      hybridOnly: true,
+      route: [
+        'f(x) = e^(−1/(x + 1)) for x > −1 and f(−1) = 0; show f is continuous at −1 from the right. Form (card rewrite, a pick): as x -> −1+, x + 1 -> 0+, so −1/(x + 1) -> −infinity; no forme indéterminée.',
+        'Limit (card limit, a line): e^X -> 0 as X -> −infinity, so the limit is 0. Confusions: the side lost, x + 1 -> 0− giving +infinity (b23c3_side_sign); e^0 = 1 taken as the limit (b23c3_exp_zero_as_limit).',
+        'Meaning (card interpret, a pick): the limit equals f(−1) = 0, so f is continuous at −1 from the right.',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits', 'writing-conclusion'],
+      prerequisites: ['forme-indeterminee'],
+      components: [
+        { name: 'FunctionPlot', when: 'the curve of e^x (expr:e^(x), named h) going to 0 at −infinity; never f itself' },
+      ],
+    },
+    b23c3_2: {
+      hybridOnly: true,
+      route: [
+        'Show lim f(x)/(x + 1) = 0 as x -> −1+ (given), then interpret. All picks: the change of variable cannot be written as a line on the board.',
+        'Form (card rewrite, a pick): put X = 1/(x + 1); X -> +infinity and f(x)/(x + 1) = X e^(−X). Confusions: e^(−X)/X (b23c3_change_var_wrong); 0/0 = 0 (b23c3_zero_over_zero).',
+        'Limit (card limit, a pick): X e^(−X) = X/e^X -> 0 (croissances comparées). Confusions: +infinity (b23c3_x_wins); 0 × infinity = 0 (b23c3_fi_product_zero).',
+        'Meaning (card interpret, a pick): f(x)/(x + 1) = (f(x) − f(−1))/(x − (−1)), so f is right-differentiable at −1 with f′d(−1) = 0: a horizontal half-tangent at (−1 ; 0). Confusions: an asymptote y = 0; a vertical half-tangent.',
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'derivative-meaning'],
+      prerequisites: ['exp-limits'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model x²e^(−x) going to 0 at +infinity (croissances comparées); never f itself' },
+        { name: 'TangentSlope', when: 'expr:x^2+3x at x0 = 0: the rate of change becomes the slope of the tangent' },
+      ],
+    },
+    b23c3_3a: {
+      hybridOnly: true,
+      route: [
+        'Show f′(x) = f(x)/(x + 1)² on ]−1, +infinity[ (given). Rule (card rule, a pick): (e^u)′ = u′e^u with u = −1/(x + 1).',
+        'Inner (card inner, a line): u′ = 1/(x + 1)², positive. Confusion: −1/(x + 1)², which gives −f(x)/(x + 1)² (b23c3_inner_sign).',
+        'Derive (card derive, a line): 1/(x+1)^2*e^(-1/(x+1)) = e^(-1/(x+1))/(x+1)^2 = f(x)/(x + 1)². Confusion: the factor e^u forgotten (b23c3_eu_factor_forgotten).',
+      ],
+      notationAfter: null,
+      skills: ['chain-rule-exp', 'algebraic-fractions'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'TangentSlope', when: 'a model k(x) = 3e^(−2/x) on ]0, +infinity[: the slope stays positive; never f itself' },
+      ],
+    },
+    b23c3_3b: {
+      hybridOnly: true,
+      route: [
+        'Variation table of f. Sign (card sign, a pick): f(x) > 0 and (x + 1)² > 0, so f′(x) > 0 on ]−1, +infinity[; no sign change.',
+        'Ends (card ends, a pick): f(−1) = 0 and the limit 1 at +infinity (computed in 4.a). Confusion: 1 taken as a maximum reached.',
+        'Table (card table, a pick): f strictly increasing on [−1, +infinity[, from 0 to 1.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model k(x) = 3e^(−2/x) increasing under its asymptote marker y = 3; never f itself' },
+      ],
+    },
+    b23c3_4a: {
+      hybridOnly: true,
+      route: [
+        'Show f is a bijection from [−1, +infinity[ onto J = [0, 1[. Form (card rewrite, a pick): −1/(x + 1) -> 0 at +infinity, no forme indéterminée.',
+        'Limit (card limit, a line): f -> e^0 = 1. Confusions: 0 (b23c3_exp_zero_is_zero); +infinity (b23c3_exp_always_inf).',
+        'Proof chain (card interpret): continuous on [−1, +infinity[ (question 1 + usual functions); strictly increasing (question 3.b); f(−1) = 0 and the limit 1; so a bijection onto [0, 1[, closed at 0 (a value), open at 1 (a limit). Confusions: the TVI alone gives uniqueness (b23c3_tvi_gives_unique); J closed at 1.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'writing-conclusion'],
+      prerequisites: ['exp-limits'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model k(x) = 2 + e^(−x) on [0, +infinity[ with the asymptote marker y = 2 and its point at 0: J = ]2, 3]; never f itself' },
+      ],
+    },
+    b23c3_4b: {
+      hybridOnly: true,
+      route: [
+        'Show f(x) = x has a unique solution α, and 0,4 < α < 0,6. Uniqueness (card tvi, a pick): on [−1, 0[, f(x) ≥ 0 > x, no solution; on [0, +infinity[, g(x) = f(x) − x has g′ = f′ − 1 < 0 (f′ = f/(x + 1)² < 1), so g is strictly decreasing. Confusions: the sign change alone gives uniqueness (b23c3_tvi_gives_unique); g varies like f (b23c3_g_same_variation).',
+        'Signs (card signs, a line): g(0,4) ≈ 0,0895 > 0 and g(0,6) ≈ −0,0647 < 0 (the calculator).',
+        'Frame (card frame, a line): 0,4 < α < 0,6.',
+        'Conclude (card conclude, a pick): one solution α, between 0,4 and 0,6. Confusions: α exact, α = 0,5 (b23c3_alpha_exact); the bounds taken as solutions (b23c3_bounds_as_solutions). α ≈ 0,5173 is the engine value, never given as exact.',
+      ],
+      notationAfter: null,
+      skills: ['ivt-encadrement', 'sign-of-product'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model k(x) = x³ + 2x − 5 with points at 1 and 2: it crosses the x-axis once between them; never g itself' },
+      ],
+    },
+    b23c3_5: {
+      hybridOnly: true,
+      route: [
+        'Draw ζ and ζ′, the curve of f⁻¹. Symmetry (card sym, a pick): ζ′ is the reflection of ζ in the line y = x (orthonormal frame). Confusions: the x-axis (b23c3_reciprocal_axis); f⁻¹ read as 1/f (b23c3_reciprocal_as_inverse).',
+        'Asymptote (card asym, a pick): the horizontal asymptote y = 1 of ζ becomes the vertical asymptote x = 1 of ζ′. Confusions: the same line kept (b23c3_asymptote_not_reflected); no asymptote (b23c3_asymptote_lost).',
+        'Point (card point, a pick): (−1 ; 0) with a horizontal half-tangent becomes (0 ; −1) with a vertical half-tangent. ζ and ζ′ meet on y = x at the point of abscissa α.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'derivative-meaning'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model x² with its point (2 ; 4), or 3 − e^(−x) under its asymptote marker y = 3: a point (a ; b) goes to (b ; a)' },
+        { name: 'TangentSlope', when: 'expr:(x-1)^2+2 at x0 = 1: a horizontal tangent that the reflection makes vertical' },
+      ],
+    },
+  },
 };

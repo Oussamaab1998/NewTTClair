@@ -62,6 +62,17 @@ describe('templates with a point written with π', () => {
       final: true,
     });
   });
+  it('fn_limit_lines: a point written e is printed e, never 2,718…', () => {
+    const g = build('fn_limit_lines', {
+      expr: '1/(1-ln(x))',
+      at: 'e',
+      side: 'left',
+      value: '+inf',
+    });
+    const spec = g.nodes[0]!.limit as LimitSpec;
+    expect(limHead(spec)).toBe('lim(x→e⁻)');
+    expect(g.nodes[0]!.label).not.toMatch(/2[.,]71/);
+  });
   it('fn_variation: the top line is labelled f(π/6)', () => {
     const g = build('fn_variation', { expr: '2cos(2x-pi/3)', at: 'pi/6', top: [2, 1] });
     expect(g.nodes[0]!.label).toBe('f(π/6)');

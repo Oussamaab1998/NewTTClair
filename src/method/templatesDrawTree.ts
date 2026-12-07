@@ -17,7 +17,12 @@
  * - `at_least_one` (`value`: the colour asked, 0 or 1): cards `opposite` (a
  *   pick), `none` (the issue with no ball of that colour), `result` (1 minus it);
  * - `second` (`value`): the second ball of that colour. Cards `event` (a
- *   pick), `add` (the two issues that end with it), `compare` (a pick).
+ *   pick), `add` (the two issues that end with it), `compare` (a pick);
+ * - `first` (`value`, D126): the first ball of that colour (« B : la première
+ *   boule tirée est noire »). Cards `event` (a pick: B is read on the first
+ *   level only), `first` (its branch, read on the urn; the two issues that
+ *   start with it, added, are right too), `check` (the two branches of the
+ *   first draw add up to 1: his branch is checked against the other one).
  *
  * The urn is the question's experiment (two draws in order, with or without
  * replacement), or `reds`, `blacks`, `replacement` in the arguments (the
@@ -62,6 +67,7 @@ export const DRAW_TREE_ASKS = [
   'same',
   'at_least_one',
   'second',
+  'first',
 ] as const;
 export type DrawTreeAsk = (typeof DRAW_TREE_ASKS)[number];
 
@@ -286,6 +292,8 @@ export function drawTreeCards(
       return ['opposite', 'none', 'result'];
     case 'second':
       return ['event', 'add', 'compare'];
+    case 'first':
+      return ['event', 'first', 'check'];
   }
 }
 
@@ -613,6 +621,42 @@ function build(args: Args, ctx: GraphCtx): Built {
       },
       [p({ id: 'any_value', args: { value } })],
     );
+  } else if (a === 'first') {
+    const k: keyof Reading = value === 1 ? 'first_r' : 'first_b';
+    const other: keyof Reading = value === 1 ? 'first_b' : 'first_r';
+    const startsAsked = issues.filter(i => i.first === k);
+    push(
+      {
+        id: k,
+        card: 'first',
+        role: 'result',
+        bareOk: true,
+        value: branchValue[k],
+        forms: [
+          ...W(k),
+          ...W(other).map(x => `1-${o(x)}`),
+          ...sumForms(startsAsked),
+        ],
+        label: `p(${labelArg(args, 'B')})`,
+        nameKey: 'treeNode.first',
+      },
+      [p(at(1, value))],
+    );
+    // The check: the two branches of the first draw, added, give 1.
+    push(
+      {
+        id: 'first_sum',
+        card: 'check',
+        bareOk: false,
+        proof: true,
+        value: ONE,
+        forms: W('first_r').flatMap(x =>
+          W('first_b').flatMap(y => [`${o(x)}+${o(y)}`, `${o(y)}+${o(x)}`]),
+        ),
+        nameKey: 'treeNode.first_sum',
+      },
+      [],
+    );
   } else {
     for (const i of endsAsked) {
       issueNode(i, 'add', { main: false });
@@ -673,8 +717,18 @@ function build(args: Args, ctx: GraphCtx): Built {
         const [c, d] = nd.id === 'first_r' ? [r, b] : [b, r];
         add2('colours_ratio', [`${c}/${d}`]);
         add2('one_ball_for_colour', [`1/${n}`]);
+        if (a === 'first') {
+          // The issue with both balls of that colour, for the first ball alone.
+          add2('one_path_only', [
+            s(issue(nd.id === 'first_r' ? 'rr' : 'bb').value),
+          ]);
+        }
         break;
       }
+      case 'first_sum':
+        add2('colours_ratio', [`${r}/${b}+${b}/${r}`]);
+        add2('one_ball_for_colour', [`1/${n}+1/${n}`]);
+        break;
       case 'second_r':
       case 'second_b': {
         const red = nd.id === 'second_r';

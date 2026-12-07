@@ -240,9 +240,9 @@ function sideLatex(part: string): string {
   if (plain.ok) {
     return toLatex(plain.ast);
   }
-  // A line with a letter (f(−x), a formula in n): x, n and e are read.
-  if (/[xne]/.test(part) && !/[CA]\s*\(/.test(part)) {
-    const lettered = parseExpression(part, { variables: ['x', 'n'] });
+  // A line with a letter (f(−x), a formula in n, k or m): x, n, k, m and e are read.
+  if (/[xnekm]/.test(part) && !/[CA]\s*\(/.test(part)) {
+    const lettered = parseExpression(part, { variables: ['x', 'n', 'k', 'm'] });
     if (lettered.ok) {
       return toLatex(lettered.ast);
     }
@@ -263,7 +263,7 @@ function sideLatex(part: string): string {
     return part.trim();
   }
   const p = parseExpression(r.text, {
-    variables: [...held.keys(), 'n', 'x'],
+    variables: [...held.keys(), 'n', 'x', 'k', 'm'],
     constants: [],
   });
   if (!p.ok) {
@@ -358,7 +358,7 @@ function relationSideLatex(side: string): string {
   }
   text = text.split(INF).join('W').split(ALPHA).join('Y');
   const p = parseExpression(text, {
-    variables: ['x', 'n', 'W', 'Y', ...held.keys()],
+    variables: ['x', 'n', 'k', 'm', 'W', 'Y', ...held.keys()],
   });
   if (!p.ok) {
     return t;

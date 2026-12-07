@@ -28,8 +28,12 @@
  *
  * Domain code, like the urn, binomial and tree templates.
  */
+import { smallestNAtLeastOnce } from '../engine/atLeastOnce';
+import { runEngineCall, type Experiment } from '../engine/calls';
 import { evaluateExact, parseExpression } from '../engine/expression';
 import {
+  EventSpecSchema,
+  type EventSpec,
   enumerateOutcomes,
   expectation,
   law,
@@ -39,9 +43,24 @@ import {
   type LawRow,
   type ValueFn,
 } from '../engine/probability';
-import { choose, EngineError, frac, sub, type Fraction } from '../engine/rational';
-import { sameRat } from '../engine/rationalFormat';
+import {
+  add,
+  choose,
+  div,
+  EngineError,
+  frac,
+  mul,
+  pow,
+  sub,
+  type Fraction,
+} from '../engine/rational';
+import { ratToDecimal, sameRat } from '../engine/rationalFormat';
+import type { ExprSpec } from './exprLine';
 import { chooseForms, type Graph, type GraphNode, type RawMutation } from './graph';
+import type { IntLetter } from './intLetters';
+import { lineLatex } from './lineChain';
+import { IFF } from './lineSides';
+import { relationContent, type EquivSpec } from './relationLine';
 import { registerTemplate, type Args, type Template } from './templates';
 
 const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
@@ -737,6 +756,12 @@ function termInN(k: number, p: Fraction, q: Fraction): string {
 }
 
 function buildRepeatLaw(args: Args): Graph {
+  if (args.k === 'at_least_one') {
+    return buildRepeatAtLeastOne(args);
+  }
+  if (args.k === 'any') {
+    return buildRepeatLawAny(args);
+  }
   const p = fractionArg(args, 'p');
   const q = sub(ONE, p);
   const k = args.k === undefined ? 1 : intArg(args, 'k');
@@ -788,6 +813,37 @@ function buildRepeatLaw(args: Args): Graph {
 function buildRepeatMean(args: Args): Graph {
   const p = fractionArg(args, 'p');
   const q = sub(ONE, p);
+  if (args.ask === 'mean') {
+    // D126: « l'espérance de X en fonction de n », asked alone (2026 C Ex2 2b):
+    // cards `type` (a pick: binomial), `p` (one trial's success), `mean` (n p).
+    return graphOf(
+      'num_repeat_mean',
+      ['type', 'p', 'mean'],
+      [
+        pTrialNode(p),
+        exprNode(
+          'mean_n',
+          'mean',
+          'result',
+          {
+            variable: 'n',
+            ref: `n*${fx(p)}`,
+            goals: [],
+            knownWrong: [
+              { expr: `n*${fx(p)}*${fx(q)}`, id: 'variance_for_mean' },
+              { expr: `n*${fx(q)}`, id: 'swaps_success_failure' },
+              { expr: s(p), id: 'mean_of_one_trial_for_n' },
+            ],
+          },
+          'E(X)',
+        ),
+      ],
+      [pOfComplement(q)],
+    );
+  }
+  if (args.ask !== undefined) {
+    throw new EngineError('num_repeat_mean: ask is "mean" or absent');
+  }
   const target = fractionArg(args, 'target');
   const bound = frac(target[0] * p[1], target[1] * p[0]);
   const nMin = args.nMin === undefined ? 1 : intArg(args, 'nMin');
@@ -865,6 +921,547 @@ function buildRepeatMean(args: Args): Graph {
 }
 
 // ---------------------------------------------------------------------------
+// D126, the probability pieces of bac wave 1 (docs/bac/maths/CAPABILITIES_PLAN.md,
+// « Probability pieces (D126) »).
+
+/** A probability strictly between 0 and 1 (a trial that can succeed and fail). */
+function properFraction(args: Args, key: string, what: string): Fraction {
+  const v = fractionArg(args, key);
+  if (!(v[0] > 0 && v[0] < v[1])) {
+    throw new EngineError(`${what}: ${key} must be strictly between 0 and 1`);
+  }
+  return v;
+}
+
+/** A label as the exam writes it (LaTeX), or the fallback. */
+function labelArg(args: Args, key: string, fallback: string): string {
+  const v = args[key];
+  if (v === undefined) {
+    return fallback;
+  }
+  if (typeof v !== 'string' || v.trim() === '' || v.length > 60) {
+    throw new EngineError(`${key} is a short LaTeX label`);
+  }
+  return v;
+}
+
+/** A value as it may be written: the fraction, and its decimal when it has one (`1/100`, `0,01`). */
+const writingsOf = (v: Fraction): string[] =>
+  unique([s(v), ...(v[1] !== 1 ? [ratToDecimal(v)] : [])].filter(
+    (x): x is string => x !== null,
+  ));
+
+// num_law_event: an event of X read on its law (2025 C Ex1 2c, P(X ≤ E(X))):
+// where the bound sits among the values of X (a pick, card `compare`: E(X) =
+// −0,4 placed on the line), which values are in the event (a pick, card
+// `values`), then the sum of their probabilities (card `sum`). `values` are
+// the values of X in the event.
+
+function intList(args: Args, key: string): number[] {
+  const v = args[key];
+  if (
+    !Array.isArray(v) ||
+    v.length === 0 ||
+    !v.every(x => typeof x === 'number' && Number.isInteger(x))
+  ) {
+    throw new EngineError(`${key} must be a list of whole numbers`);
+  }
+  if (new Set(v).size !== v.length) {
+    throw new EngineError(`${key} lists a value twice`);
+  }
+  return [...(v as number[])].sort((a, b) => a - b);
+}
+
+const experimentOf = (d: Data): Experiment => ({
+  urn: d.balls,
+  draw: 'simultaneous',
+  k: d.k,
+});
+
+function engineValue(
+  what: string,
+  fn: string,
+  callArgs: unknown,
+  d: Data,
+): Fraction {
+  const r = runEngineCall({ fn, args: callArgs }, { experiment: experimentOf(d) });
+  if (!r.ok) {
+    throw new EngineError(`${what}: ${r.error}`);
+  }
+  return r.value;
+}
+
+function buildLawEvent(args: Args): Graph {
+  const d = dataOf(args);
+  const fn = valueFnOf(args);
+  const rows = lawOf(d, fn);
+  const values = intList(args, 'values');
+  for (const v of values) {
+    if (!rows.some(r => r.value === v)) {
+      throw new EngineError(`num_law_event: X never takes the value ${v}`);
+    }
+  }
+  if (values.length === rows.length) {
+    throw new EngineError('num_law_event: the event holds every value of X');
+  }
+  const inside = rows.filter(r => values.includes(r.value));
+  const outside = rows.filter(r => !values.includes(r.value));
+  const sumOf = (rs: readonly LawRow[]): Fraction =>
+    rs.reduce<Fraction>((a, r) => add(a, r.p), [0, 1]);
+  const value = sumOf(inside);
+  const eq = (v: number): EventSpec => ({ id: 'value_eq', args: { value: v } });
+  const event: EventSpec =
+    values.length === 1
+      ? eq(values[0]!)
+      : { id: 'or', args: { events: values.map(eq) } };
+  // Two roads, one number: the law's rows, and the draws counted again.
+  const counted = engineValue(
+    'num_law_event',
+    'probability',
+    { event, valueFn: fn },
+    d,
+  );
+  if (!sameRat(counted, value)) {
+    throw new EngineError('num_law_event: the law and the draws disagree');
+  }
+  const written = (rs: readonly LawRow[]) => rs.map(r => s(r.p)).join('+');
+  const nodes: GraphNode[] = [
+    {
+      id: 'event',
+      planCard: 'sum',
+      role: 'result',
+      unit: 'ratio',
+      value,
+      forms: unique([
+        written(inside),
+        inside.map(r => `${r.outcomes.length}/${d.total}`).join('+'),
+        `(${inside.map(r => r.outcomes.length).join('+')})/${d.total}`,
+        `1-(${written(outside)})`,
+      ]),
+      bareOk: false,
+      inputs: [],
+      shape: { kind: 'product', of: [] },
+      main: true,
+      proof: true,
+      reduced: true,
+      label: labelArg(args, 'label', 'p(X \\in A)'),
+    },
+  ];
+  const roads: RawMutation[] = [];
+  // A value next to the event taken in (« 0 ≤ −0,4 », −0,4 rounded to 0).
+  const lo = inside[0]!.value;
+  const hi = inside[inside.length - 1]!.value;
+  const below = [...outside].reverse().find(r => r.value < lo);
+  const above = outside.find(r => r.value > hi);
+  for (const r of [above, below]) {
+    if (r) {
+      const more = [...inside, r].sort((a, b) => a.value - b.value);
+      roads.push({
+        id: 'law_event_extra_value',
+        nodeId: 'event',
+        expr: written(more),
+      });
+    }
+  }
+  // A value of the event left out.
+  if (inside.length >= 2) {
+    for (const r of inside) {
+      roads.push({
+        id: 'law_event_missing_value',
+        nodeId: 'event',
+        expr: written(inside.filter(x => x !== r)),
+      });
+    }
+  }
+  // The other values: the opposite event.
+  roads.push({
+    id: 'confuses_event_and_complement',
+    nodeId: 'event',
+    expr: written(outside),
+  });
+  return graphOf('num_law_event', ['compare', 'values', 'sum'], nodes, roads);
+}
+
+// num_conditional: P(A/B) = P(A ∩ B)/P(B) on the numbered-ball urn (2025 C
+// Ex1 3, P((X = 0)/M)): cards `inter` (P(A ∩ B), read on the draws), `given`
+// (P(B), an earlier result read again with `reuseGiven`), `quotient`.
+
+function eventArg(args: Args, key: string): EventSpec {
+  const r = EventSpecSchema.safeParse(args[key]);
+  if (!r.success) {
+    throw new EngineError(`num_conditional: ${key} must be an event`);
+  }
+  return r.data;
+}
+
+function buildConditional(args: Args): Graph {
+  const d = dataOf(args);
+  const fn = valueFnOf(args);
+  const event = eventArg(args, 'event');
+  const given = eventArg(args, 'given');
+  const both: EventSpec = { id: 'and', args: { events: [event, given] } };
+  const cnt = (e: EventSpec) =>
+    engineValue('num_conditional', 'count', { event: e, valueFn: fn }, d)[0];
+  const total = engineValue('num_conditional', 'outcomeCount', {}, d)[0];
+  const cBoth = cnt(both);
+  const cGiven = cnt(given);
+  const cEvent = cnt(event);
+  if (cBoth === 0 || cGiven === cBoth) {
+    throw new EngineError(
+      'num_conditional: the events must meet, and the given one must hold elsewhere too',
+    );
+  }
+  const pBoth = frac(cBoth, total);
+  const pGiven = frac(cGiven, total);
+  const pEvent = frac(cEvent, total);
+  const result = engineValue(
+    'num_conditional',
+    'probability',
+    { event, valueFn: fn, given },
+    d,
+  );
+  if (!sameRat(result, div(pBoth, pGiven))) {
+    throw new EngineError('num_conditional: the formula and the draws disagree');
+  }
+  const A = labelArg(args, 'eventName', 'A');
+  const B = labelArg(args, 'givenName', 'B');
+  const reuse = args.reuseGiven === true;
+  const nodes: GraphNode[] = [
+    {
+      id: 'inter',
+      planCard: 'inter',
+      role: 'part',
+      unit: 'ratio',
+      value: pBoth,
+      forms: unique([`${cBoth}/${total}`, s(pBoth)]),
+      // The draws of A ∩ B, listed: the count over the total is the reasoning.
+      bareOk: true,
+      inputs: [],
+      shape: { kind: 'ratio', num: 'fav', den: 'total' },
+      main: true,
+      label: `p(${A} \\cap ${B})`,
+    },
+    {
+      id: 'given',
+      planCard: 'given',
+      role: 'part',
+      unit: 'ratio',
+      value: pGiven,
+      forms: unique([`${cGiven}/${total}`, s(pGiven)]),
+      bareOk: reuse,
+      inputs: [],
+      shape: { kind: 'ratio', num: 'fav', den: 'total' },
+      main: true,
+      label: `p(${B})`,
+    },
+    {
+      id: 'quotient',
+      planCard: 'quotient',
+      role: 'result',
+      unit: 'ratio',
+      value: result,
+      forms: unique([
+        `${fx(pBoth)}/${fx(pGiven)}`,
+        `(${cBoth}/${total})/(${cGiven}/${total})`,
+        `${cBoth}/${cGiven}`,
+        s(result),
+      ]),
+      bareOk: false,
+      inputs: ['inter', 'given'],
+      shape: { kind: 'ratio', num: 'inter', den: 'given' },
+      main: true,
+      proof: true,
+      reduced: true,
+      label: `p(${A}/${B})`,
+    },
+  ];
+  const roads: RawMutation[] = [
+    // P(A) for P(A ∩ B): the event without the condition.
+    { id: 'event_for_intersection', nodeId: 'inter', expr: `${cEvent}/${total}` },
+    { id: 'multiplies_instead_of_divides', nodeId: 'quotient', expr: `${fx(pBoth)}*${fx(pGiven)}` },
+    { id: 'event_for_intersection', nodeId: 'quotient', expr: `${fx(pEvent)}/${fx(pGiven)}` },
+    { id: 'quotient_upside_down', nodeId: 'quotient', expr: `${fx(pGiven)}/${fx(pBoth)}` },
+    // P(B/A): divided by the wrong event.
+    { id: 'reverses_condition', nodeId: 'quotient', expr: `${fx(pBoth)}/${fx(pEvent)}` },
+    { id: 'intersection_for_conditional', nodeId: 'quotient', expr: s(pBoth) },
+  ];
+  return graphOf('num_conditional', ['inter', 'given', 'quotient'], nodes, roads);
+}
+
+// num_repeat_law, k: "at_least_one" (2025 C Ex1 4a, p_n = 1 − (4/5)ⁿ):
+// cards `p` (one trial, an earlier result), `opposite` (a pick: « au moins
+// une fois » is the opposite of « jamais »), `none` (qⁿ, a line in n),
+// `result` (1 − qⁿ, a line in n).
+
+/** Card `p`: the success probability of one trial, read on an earlier result (the failure's is the slip). */
+function pTrialNode(p: Fraction): GraphNode {
+  return {
+    id: 'p_trial',
+    planCard: 'p',
+    role: 'part',
+    unit: 'ratio',
+    value: p,
+    forms: [s(p)],
+    bareOk: true,
+    inputs: [],
+    shape: { kind: 'ratio', num: 'fav', den: 'total' },
+    main: true,
+    label: 'p',
+  };
+}
+const pOfComplement = (q: Fraction): RawMutation => ({
+  id: 'p_of_complement',
+  nodeId: 'p_trial',
+  expr: s(q),
+});
+
+function buildRepeatAtLeastOne(args: Args): Graph {
+  const p = properFraction(args, 'p', 'num_repeat_law');
+  const q = sub(ONE, p);
+  const label = labelArg(args, 'label', 'p_n');
+  const nodes: GraphNode[] = [
+    pTrialNode(p),
+    exprNode(
+      'none_n',
+      'none',
+      'part',
+      {
+        variable: 'n',
+        ref: `${fx(q)}^n`,
+        goals: [],
+        knownWrong: [
+          { expr: `${fx(p)}^n`, id: 'swaps_success_failure' },
+          { expr: `n*${fx(q)}`, id: 'adds_instead_of_multiplies' },
+        ],
+      },
+      `1-${label}`,
+    ),
+    exprNode(
+      'at_least_n',
+      'result',
+      'result',
+      {
+        variable: 'n',
+        ref: `1-${fx(q)}^n`,
+        goals: [],
+        knownWrong: [
+          { expr: `${fx(q)}^n`, id: 'forgot_one_minus' },
+          { expr: `1-${fx(p)}^n`, id: 'complement_of_all' },
+          { expr: `${fx(p)}^n`, id: 'all_instead_of_at_least' },
+          { expr: `n*${fx(p)}`, id: 'adds_instead_of_multiplies' },
+          { expr: `n*${fx(p)}*${fx(q)}^(n-1)`, id: 'exactly_instead_of_at_least' },
+        ],
+      },
+      label,
+    ),
+  ];
+  return graphOf(
+    'num_repeat_law',
+    ['p', 'opposite', 'none', 'result'],
+    nodes,
+    [pOfComplement(q)],
+  );
+}
+
+// num_repeat_law, k: "any" (2026 C Ex2 2a, « la loi de X en fonction de
+// n »): P(X = k) = C(n,k) p^k q^(n−k), a line in two whole-number letters,
+// checked for 1 ≤ n ≤ 8 (from nMin) and 0 ≤ k ≤ n. Cards `type`, `p`, `law`.
+
+function buildRepeatLawAny(args: Args): Graph {
+  const p = properFraction(args, 'p', 'num_repeat_law');
+  const q = sub(ONE, p);
+  const nMin = args.nMin === undefined ? 1 : intArg(args, 'nMin');
+  const letters: IntLetter[] = [
+    { name: 'n', min: nMin },
+    { name: 'k', min: 0, max: 'n' },
+  ];
+  // The law sums to 1 for each n of the grid (an engine check of the formula).
+  for (let n = nMin; n <= nMin + 7; n++) {
+    let total: Fraction = [0, 1];
+    for (let k = 0; k <= n; k++) {
+      total = add(total, mul(frac(choose(n, k)), mul(pow(p, k), pow(q, n - k))));
+    }
+    if (!sameRat(total, ONE)) {
+      throw new EngineError('num_repeat_law: the law does not sum to 1');
+    }
+  }
+  const P = fx(p);
+  const Q = fx(q);
+  return graphOf(
+    'num_repeat_law',
+    ['type', 'p', 'law'],
+    [
+      pTrialNode(p),
+      exprNode(
+        'law_any',
+        'law',
+        'result',
+        {
+          variable: 'n',
+          letters,
+          ref: `C(n,k)*${P}^k*${Q}^(n-k)`,
+          goals: [],
+          knownWrong: [
+            { expr: `${P}^k*${Q}^(n-k)`, id: 'forgets_count' },
+            { expr: `C(n,k)*${P}^k*${Q}^n`, id: 'failures_power_n' },
+            { expr: `C(n,k)*${Q}^k*${P}^(n-k)`, id: 'swaps_success_failure' },
+            { expr: `n*${P}^k*${Q}^(n-k)`, id: 'law_n_for_count' },
+          ],
+        },
+        labelArg(args, 'label', 'P(X = k)'),
+      ),
+    ],
+    [pOfComplement(q)],
+  );
+}
+
+// num_repeat_rank: the rank of the first success (2026 C Ex2 3b): Y = k
+// when the first k − 1 trials fail and the k-th succeeds, P(Y = k) =
+// q^(k−1) p, a line in k (1 ≤ k ≤ 11). `goal`: the form the paper prints
+// (« Montrer que P(Y = k) = 8 (1/9)^k »), then reached only after the
+// calculation. Cards `meaning` (a pick), `p` (one trial's success), `rank`.
+
+function buildRepeatRank(args: Args): Graph {
+  const p = properFraction(args, 'p', 'num_repeat_rank');
+  const q = sub(ONE, p);
+  const letters: IntLetter[] = [{ name: 'k', min: 1 }];
+  const goal = args.goal;
+  if (goal !== undefined && (typeof goal !== 'string' || goal.trim() === '')) {
+    throw new EngineError('num_repeat_rank: goal is the printed form, in k');
+  }
+  const P = fx(p);
+  const Q = fx(q);
+  const spec: ExprSpec = {
+    variable: 'n',
+    letters,
+    ref: `${Q}^(k-1)*${P}`,
+    goals: goal === undefined ? [] : [goal],
+    ...(goal !== undefined && { given: true }),
+    knownWrong: [
+      { expr: `${Q}^k*${P}`, id: 'rank_k_failures' },
+      { expr: `${P}^(k-1)*${Q}`, id: 'swaps_success_failure' },
+      { expr: `${Q}^(k-1)`, id: 'rank_forgets_success' },
+    ],
+  };
+  return graphOf(
+    'num_repeat_rank',
+    ['meaning', 'p', 'rank'],
+    [
+      pTrialNode(p),
+      exprNode('rank_k', 'rank', 'result', spec, labelArg(args, 'label', 'P(Y = k)')),
+    ],
+    [pOfComplement(q)],
+  );
+}
+
+// num_repeat_smallest: the smallest n with 1 − qⁿ ≥ c, solved with ln (2025
+// C Ex1 4b). Cards `inequation` (⇔ lines to qⁿ ≤ 1 − c), `flip` (a pick:
+// ln q < 0, so dividing by it turns the inequality), `solve` (⇔ lines with
+// ln until n stands alone), `smallest` (the whole number, an engine value).
+// The ⇔ lines are judged on whole numbers n (`EquivSpec.letters`), so
+// n ≥ 20,6 is a right line on the way, and n ≤ … is the sign not turned.
+
+const IFF_LINKS = [IFF] as const;
+
+function equivNode(id: string, card: string, spec: EquivSpec): GraphNode {
+  for (const g of spec.goals) {
+    const v = relationContent.intLinks(
+      [relationContent.chainOf(spec.start, spec), relationContent.chainOf(g, spec)],
+      IFF_LINKS,
+      spec.letters!,
+    );
+    if (v) {
+      throw new EngineError(
+        `num_repeat_smallest: ${g} does not have the whole solutions of ${spec.start}`,
+      );
+    }
+  }
+  return {
+    id,
+    planCard: card,
+    role: 'part',
+    unit: 'ratio',
+    value: NO_VALUE,
+    forms: [],
+    bareOk: false,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    label: lineLatex(spec.start),
+    nameKey: 'relationNode.equiv',
+    relation: spec,
+  };
+}
+
+function buildRepeatSmallest(args: Args): Graph {
+  const p = properFraction(args, 'p', 'num_repeat_smallest');
+  const c = properFraction(args, 'target', 'num_repeat_smallest');
+  const nMin = args.nMin === undefined ? 1 : intArg(args, 'nMin');
+  const q = sub(ONE, p);
+  const rest = sub(ONE, c);
+  const answer = smallestNAtLeastOnce(p, c, nMin);
+  if (answer > 150) {
+    throw new EngineError(
+      `num_repeat_smallest: n = ${answer} is too large to check on whole numbers (at most 150)`,
+    );
+  }
+  const letters: IntLetter[] = [
+    { name: 'n', min: nMin, max: Math.max(2 * answer + 10, nMin + 20) },
+  ];
+  const on = { from: nMin, to: Infinity, fromOpen: false, toOpen: true };
+  const qs = writingsOf(q);
+  const ds = writingsOf(rest);
+  const start = `1-(${qs[0]})^n>=${s(c)}`;
+  const inequation: EquivSpec = {
+    kind: 'equiv',
+    start,
+    goals: qs.flatMap(x => ds.map(y => `(${x})^n<=${y}`)),
+    on,
+    letters,
+  };
+  const solveStart = `(${qs[0]})^n<=${ds[0]}`;
+  const solve: EquivSpec = {
+    kind: 'equiv',
+    start: solveStart,
+    goals: qs.flatMap(x => ds.map(y => `n>=ln(${y})/ln(${x})`)),
+    on,
+    letters,
+    isolated: 'n',
+  };
+  const nodes: GraphNode[] = [
+    equivNode('inequation', 'inequation', inequation),
+    equivNode('solve', 'solve', solve),
+    {
+      id: 'smallest',
+      planCard: 'smallest',
+      role: 'result',
+      unit: 'count',
+      value: frac(answer),
+      forms: [String(answer)],
+      // The first whole number past the bound: the bound is his line before.
+      bareOk: true,
+      inputs: ['solve'],
+      shape: { kind: 'product', of: [] },
+      main: true,
+      label: 'n',
+    },
+  ];
+  const roads: RawMutation[] =
+    answer - 1 >= nMin
+      ? [{ id: 'smallest_n_rounds_down', nodeId: 'smallest', expr: String(answer - 1) }]
+      : [];
+  return {
+    ...graphOf(
+      'num_repeat_smallest',
+      ['inequation', 'flip', 'solve', 'smallest'],
+      nodes,
+      roads,
+    ),
+    vars: { n: frac(answer), p, q, c },
+  };
+}
+
+// ---------------------------------------------------------------------------
 
 /** Built once per arguments: the graph is read on every act, and never changed. */
 const CACHE = new Map<string, Graph>();
@@ -894,6 +1491,10 @@ export const LAW_TEMPLATE_IDS = [
   'num_moments',
   'num_repeat_law',
   'num_repeat_mean',
+  'num_law_event',
+  'num_conditional',
+  'num_repeat_rank',
+  'num_repeat_smallest',
 ] as const;
 
 registerTemplate(template('num_same', ['total', 'fav', 'ratio'], buildSame));
@@ -905,8 +1506,32 @@ registerTemplate(
 );
 registerTemplate(template('num_moments', ['mean', 'square', 'var'], buildMoments));
 registerTemplate(
-  template('num_repeat_law', ['type', 'p', 'law'], buildRepeatLaw),
+  template(
+    'num_repeat_law',
+    ['type', 'p', 'law', 'opposite', 'none', 'result'],
+    buildRepeatLaw,
+  ),
 );
 registerTemplate(
-  template('num_repeat_mean', ['mean', 'bound', 'smallest'], buildRepeatMean),
+  template(
+    'num_repeat_mean',
+    ['type', 'p', 'mean', 'bound', 'smallest'],
+    buildRepeatMean,
+  ),
+);
+registerTemplate(
+  template('num_law_event', ['compare', 'values', 'sum'], buildLawEvent),
+);
+registerTemplate(
+  template('num_conditional', ['inter', 'given', 'quotient'], buildConditional),
+);
+registerTemplate(
+  template('num_repeat_rank', ['meaning', 'p', 'rank'], buildRepeatRank),
+);
+registerTemplate(
+  template(
+    'num_repeat_smallest',
+    ['inequation', 'flip', 'solve', 'smallest'],
+    buildRepeatSmallest,
+  ),
 );
