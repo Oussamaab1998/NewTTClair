@@ -1,0 +1,216 @@
+[
+  {
+    "id": "pm2_level_mixed",
+    "skillId": "probability-tree",
+    "description": "Takes a second-level branch (R̄ under E) for a first-level branch (Ē), mixing the die and the balls.",
+    "signature": "p(R̄/E) = p(Ē)",
+    "title": "Mélanger les deux niveaux de l'arbre",
+    "why": "Le premier niveau parle du dé, le second des boules. Sous E, la branche R̄ complète la branche R : c'est un moins p(R/E).",
+    "repairComponent": "ProbabilityTree",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Ē"
+        },
+        {
+          "ar": " يحكي على شنوّة؟ و "
+        },
+        {
+          "fr": "R̄"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Ē parle de quoi ? Et R̄ ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "Ē"
+        },
+        {
+          "ar": " يحكي على "
+        },
+        {
+          "fr": "le dé"
+        },
+        {
+          "ar": "، و "
+        },
+        {
+          "fr": "R̄"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "les boules"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Ē parle du dé, et R̄ des boules."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pm2_same_colour_is_red",
+    "skillId": "conditional-probability",
+    "description": "Reads M (same colour) as R or its complement, forgetting the two black balls.",
+    "signature": "M̄ = R̄",
+    "title": "Oublier les deux noires dans « même couleur »",
+    "why": "« Même couleur » veut dire deux rouges ou deux noires. Deux noires sont dans M, mais aussi dans R̄ : M̄ n'est pas R̄.",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "noires"
+        },
+        {
+          "ar": ": من "
+        },
+        {
+          "fr": "M"
+        },
+        {
+          "ar": " ولا لا؟"
+        }
+      ],
+      "simple": "Deux noires : dans M ou pas ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "noires"
+        },
+        {
+          "ar": " من نفس "
+        },
+        {
+          "fr": "la couleur"
+        },
+        {
+          "ar": ": من "
+        },
+        {
+          "fr": "M"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Deux noires ont la même couleur : elles sont dans M."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pm2_incompatible_for_independent",
+    "skillId": "conditional-probability",
+    "description": "Confuses independent events with incompatible events (empty intersection).",
+    "signature": "indépendants = incompatibles",
+    "title": "Confondre indépendants et incompatibles",
+    "why": "Incompatibles veut dire que les événements n'arrivent jamais ensemble. Indépendants veut dire que l'intersection est égale au produit : ce n'est pas la même chose.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "p(E ∩ M)"
+        },
+        {
+          "ar": " صفر ولا لا؟"
+        }
+      ],
+      "simple": "p(E ∩ M) est-elle nulle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "موش صفر: "
+        },
+        {
+          "fr": "E"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "M"
+        },
+        {
+          "ar": " موش "
+        },
+        {
+          "fr": "incompatibles"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Elle n'est pas nulle : E et M ne sont pas incompatibles."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pm2_equal_read_as_dependent",
+    "skillId": "conditional-probability",
+    "description": "Finds p(E ∩ M) equal to p(E) × p(M) but concludes that the events are not independent.",
+    "signature": "égaux donc dépendants",
+    "title": "Lire l'égalité à l'envers",
+    "why": "La définition dit : indépendants quand l'intersection est égale au produit. Une égalité trouvée prouve donc l'indépendance.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la définition"
+        },
+        {
+          "ar": " شنوّة تقول؟"
+        }
+      ],
+      "simple": "Que dit la définition ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كيف كيف معناها "
+        },
+        {
+          "fr": "indépendants"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Égaux veut dire indépendants."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

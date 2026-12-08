@@ -59,6 +59,9 @@ import ex4sDerivabiliteEx2 from './4s-derivabilite-ex2.json';
 import ex3sEtudeEx4 from './3s-etude-ex4.json';
 import ex3sNombreDeriveEx5 from './3s-nombre-derive-ex5.json';
 import ex4sExpEx2 from './4s-exp-ex2.json';
+import ex4sPrimitivesEx1 from './4s-primitives-ex1.json';
+import ex4sSuitesEx1 from './4s-suites-ex1.json';
+import ex4sProbabilitesEx2 from './4s-probabilites-ex2.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import {
   HelpFileSchema,
@@ -124,6 +127,9 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   '3s-etude-ex4': ex3sEtudeEx4,
   '3s-nombre-derive-ex5': ex3sNombreDeriveEx5,
   '4s-exp-ex2': ex4sExpEx2,
+  '4s-primitives-ex1': ex4sPrimitivesEx1,
+  '4s-suites-ex1': ex4sSuitesEx1,
+  '4s-probabilites-ex2': ex4sProbabilitesEx2,
   // new-exercise: sources
 };
 

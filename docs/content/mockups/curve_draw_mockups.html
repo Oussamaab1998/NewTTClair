@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>curve_draw: three mockups (pack C)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1100px; font-size: 14px; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 54px; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 4px; font-size: 15px; line-height: 1.4; }
+  .q b { font-weight: 600; }
+  .tutor { margin: 6px 16px 8px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 14px; direction: rtl; text-align: right; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #998; font-size: 11px; }
+  .math { direction: ltr; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; text-align: center; padding: 2px 0 6px; }
+  svg { display: block; margin: 0 auto; }
+  .bar { display: flex; gap: 8px; padding: 8px 16px 16px; }
+  .btn { flex: 1; text-align: center; padding: 11px 0; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1.5px solid #2f5ea8; color: #2f5ea8; background: #fff; }
+  .btn.main { background: #2f5ea8; color: #fff; }
+  .fb { margin: 0 16px 6px; padding: 8px 10px; border-radius: 10px; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .fb.no { background: #fbe9e4; color: #9a3412; }
+  .fb .ic { font-weight: 700; font-size: 16px; width: 20px; text-align: center; }
+  .chip { display: inline-block; padding: 3px 8px; border-radius: 8px; background: #fff; border: 1px solid #ccc; font-size: 13px; margin: 0 4px 4px 0; }
+  .chip.ok { border-color: #2e8b47; color: #1f6b33; }
+  .chip.no { border-color: #c2410c; color: #9a3412; }
+  .chips { padding: 0 16px 4px; }
+  .note { font-size: 12px; color: #666; margin-top: 10px; line-height: 1.45; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<h1>« Placer sur le graphique »: three options for one step on the board (curve_draw, not built)</h1>
+<p class="lead">The same question in each option: f(x) = x² − 2x on the paper's grid (1 unit = 1 square). «Placer les points A(3, f(3)) et B(−1, f(−1)), puis tracer la tangente T à (C) au point d'abscisse 2.» The engine computes the targets (A(3, 3), B(−1, 3), T: y = 2x − 4). A placed point counts as right when it is within half a grid step of its target. Feedback uses a shape and a word, never colour alone. The derja lines are drafts: <b>reviewed: false</b>.</p>
+
+<div class="row">
+
+<!-- ========== A ========== -->
+<div class="opt">
+  <h2>A. Tap a grid node</h2>
+  <p class="why">The simplest one. He taps a crossing and the point snaps to it. He taps it again to remove it. «Vérifier» checks every point at once. It fits points with whole or half coordinates, which covers most bac questions.</p>
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 3a</span><span>2 / 3 placés</span></div>
+    <div class="q">Place <b>A(3 ; f(3))</b> et <b>B(−1 ; f(−1))</b> sur le repère.</div>
+    <div class="tutor">احسب <span dir="ltr">f(3)</span> قبل، وبعد انقر على النقطة في الشبكة.<small>derja draft, reviewed: false</small></div>
+    <svg width="343" height="300" viewBox="-4.5 -2.5 9 7.5" preserveAspectRatio="xMidYMid meet">
+      <g transform="scale(1,-1) translate(0,-2.5)">
+        <!-- grid -->
+        <g stroke="#d7dbe3" stroke-width="0.02">
+          <line x1="-4" y1="-2" x2="-4" y2="5"/><line x1="-3" y1="-2" x2="-3" y2="5"/><line x1="-2" y1="-2" x2="-2" y2="5"/><line x1="-1" y1="-2" x2="-1" y2="5"/><line x1="1" y1="-2" x2="1" y2="5"/><line x1="2" y1="-2" x2="2" y2="5"/><line x1="3" y1="-2" x2="3" y2="5"/><line x1="4" y1="-2" x2="4" y2="5"/>
+          <line x1="-4.5" y1="-2" x2="4.5" y2="-2"/><line x1="-4.5" y1="-1" x2="4.5" y2="-1"/><line x1="-4.5" y1="1" x2="4.5" y2="1"/><line x1="-4.5" y1="2" x2="4.5" y2="2"/><line x1="-4.5" y1="3" x2="4.5" y2="3"/><line x1="-4.5" y1="4" x2="4.5" y2="4"/>
+        </g>
+        <g stroke="#333" stroke-width="0.035"><line x1="-4.5" y1="0" x2="4.5" y2="0"/><line x1="0" y1="-2.4" x2="0" y2="5"/></g>
+        <!-- curve x^2-2x -->
+        <path d="M -1.45 5 Q 1 -7.005 3.45 5" fill="none" stroke="#2f5ea8" stroke-width="0.05"/>
+        <!-- placed A right -->
+        <circle cx="3" cy="3" r="0.17" fill="#2e8b47"/>
+        <!-- placed B wrong at (-1,1) -->
+        <rect x="-1.16" y="0.84" width="0.32" height="0.32" fill="#c2410c"/>
+        <!-- tap halo -->
+        <circle cx="-1" cy="1" r="0.42" fill="none" stroke="#c2410c" stroke-width="0.03" stroke-dasharray="0.08 0.06"/>
+      </g>
+      <g font-size="0.32" fill="#333" font-family="serif">
+        <text x="3.15" y="-0.6">A ✓</text><text x="-0.95" y="1.4">B ✗</text>
+        <text x="1" y="2.85">1</text><text x="0.1" y="1.45">1</text><text x="-0.3" y="2.85">O</text>
+      </g>
+    </svg>
+    <div class="chips"><span class="chip ok">✓ A(3 ; 3)</span><span class="chip no">✗ B(−1 ; 1)</span></div>
+    <div class="fb no"><span class="ic">✗</span><span>B: l'abscisse est bonne, l'ordonnée non. Calcule f(−1).</span></div>
+    <div class="bar"><div class="btn">Effacer B</div><div class="btn main">Vérifier</div></div>
+  </div>
+</div>
+
+<!-- ========== B ========== -->
+<div class="opt">
+  <h2>B. Drag on the curve, with a readout</h2>
+  <p class="why">The point slides along (C) and the coordinates show as it moves. When the question asks for a point ON the curve, he cannot leave it. The same board works for reading: «lis la solution de f(x) = 3». The check is the same half step, so a point that is nearly there still counts.</p>
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 3a</span><span>Point sur (C)</span></div>
+    <div class="q">Fais glisser le point sur (C) jusqu'au point d'abscisse <b>3</b>.</div>
+    <div class="tutor">حرّك النقطة على المنحنى، وشوف الإحداثيات تحت.<small>derja draft, reviewed: false</small></div>
+    <svg width="343" height="300" viewBox="-4.5 -2.5 9 7.5" preserveAspectRatio="xMidYMid meet">
+      <g transform="scale(1,-1) translate(0,-2.5)">
+        <g stroke="#d7dbe3" stroke-width="0.02">
+          <line x1="-4" y1="-2" x2="-4" y2="5"/><line x1="-3" y1="-2" x2="-3" y2="5"/><line x1="-2" y1="-2" x2="-2" y2="5"/><line x1="-1" y1="-2" x2="-1" y2="5"/><line x1="1" y1="-2" x2="1" y2="5"/><line x1="2" y1="-2" x2="2" y2="5"/><line x1="3" y1="-2" x2="3" y2="5"/><line x1="4" y1="-2" x2="4" y2="5"/>
+          <line x1="-4.5" y1="-2" x2="4.5" y2="-2"/><line x1="-4.5" y1="-1" x2="4.5" y2="-1"/><line x1="-4.5" y1="1" x2="4.5" y2="1"/><line x1="-4.5" y1="2" x2="4.5" y2="2"/><line x1="-4.5" y1="3" x2="4.5" y2="3"/><line x1="-4.5" y1="4" x2="4.5" y2="4"/>
+        </g>
+        <g stroke="#333" stroke-width="0.035"><line x1="-4.5" y1="0" x2="4.5" y2="0"/><line x1="0" y1="-2.4" x2="0" y2="5"/></g>
+        <path d="M -1.45 5 Q 1 -7.005 3.45 5" fill="none" stroke="#2f5ea8" stroke-width="0.05"/>
+        <!-- guides from the dragged point (2.8, 2.24) -->
+        <g stroke="#7a6a3a" stroke-width="0.025" stroke-dasharray="0.1 0.07">
+          <line x1="2.8" y1="2.24" x2="2.8" y2="0"/><line x1="2.8" y1="2.24" x2="0" y2="2.24"/>
+        </g>
+        <circle cx="2.8" cy="2.24" r="0.26" fill="#fff" stroke="#2f5ea8" stroke-width="0.06"/>
+        <circle cx="2.8" cy="2.24" r="0.1" fill="#2f5ea8"/>
+      </g>
+      <g font-size="0.3" fill="#333" font-family="serif">
+        <text x="1" y="2.85">1</text><text x="0.1" y="1.45">1</text><text x="-0.3" y="2.85">O</text>
+      </g>
+    </svg>
+    <div class="math">x = 2,8 &nbsp;&nbsp; y = 2,24</div>
+    <div class="fb ok"><span class="ic">○</span><span>Encore un peu à droite: vise x = 3.</span></div>
+    <div class="bar"><div class="btn main">C'est ce point</div></div>
+  </div>
+</div>
+
+<!-- ========== C ========== -->
+<div class="opt">
+  <h2>C. A tangent in two steps</h2>
+  <p class="why">This covers lines: first the point of contact, as in A, then the slope as «avance de 1, monte de 2». The app draws the line through them. The paper builds a tangent the same way, so this teaches the gesture he will make on the copy.</p>
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 3b</span><span>Étape 2 / 2</span></div>
+    <div class="q">Trace <b>T</b>, la tangente à (C) au point d'abscisse 2.</div>
+    <div class="tutor">النقطة صحيحة. توّا قول قداش تطلع كي تمشي خطوة لليمين.<small>derja draft, reviewed: false</small></div>
+    <div class="math">f′(2) = 2</div>
+    <svg width="343" height="270" viewBox="-4.5 -2.5 9 7" preserveAspectRatio="xMidYMid meet">
+      <g transform="scale(1,-1) translate(0,-2)">
+        <g stroke="#d7dbe3" stroke-width="0.02">
+          <line x1="-4" y1="-2" x2="-4" y2="4.5"/><line x1="-3" y1="-2" x2="-3" y2="4.5"/><line x1="-2" y1="-2" x2="-2" y2="4.5"/><line x1="-1" y1="-2" x2="-1" y2="4.5"/><line x1="1" y1="-2" x2="1" y2="4.5"/><line x1="2" y1="-2" x2="2" y2="4.5"/><line x1="3" y1="-2" x2="3" y2="4.5"/><line x1="4" y1="-2" x2="4" y2="4.5"/>
+          <line x1="-4.5" y1="-2" x2="4.5" y2="-2"/><line x1="-4.5" y1="-1" x2="4.5" y2="-1"/><line x1="-4.5" y1="1" x2="4.5" y2="1"/><line x1="-4.5" y1="2" x2="4.5" y2="2"/><line x1="-4.5" y1="3" x2="4.5" y2="3"/><line x1="-4.5" y1="4" x2="4.5" y2="4"/>
+        </g>
+        <g stroke="#333" stroke-width="0.035"><line x1="-4.5" y1="0" x2="4.5" y2="0"/><line x1="0" y1="-2.4" x2="0" y2="4.5"/></g>
+        <path d="M -1.2 3.84 Q 1 -5.84 3.2 3.84" fill="none" stroke="#2f5ea8" stroke-width="0.05" opacity="0.8"/>
+        <!-- contact point -->
+        <circle cx="2" cy="0" r="0.17" fill="#2e8b47"/>
+        <!-- step arrows: avance 1, monte 2 -->
+        <g stroke="#7a6a3a" stroke-width="0.05" fill="none">
+          <line x1="2" y1="0" x2="3" y2="0"/><line x1="3" y1="0" x2="3" y2="2"/>
+        </g>
+        <circle cx="3" cy="2" r="0.14" fill="#fff" stroke="#7a6a3a" stroke-width="0.05"/>
+        <!-- resulting line y = 2x - 4 -->
+        <line x1="0.25" y1="-3.5" x2="4.25" y2="4.5" stroke="#2e8b47" stroke-width="0.04" stroke-dasharray="0.15 0.08"/>
+      </g>
+      <g font-size="0.3" fill="#333" font-family="serif">
+        <text x="2.15" y="2.4">✓ (2 ; 0)</text>
+        <text x="2.2" y="2.55" font-size="0.26" fill="#7a6a3a" dy="0.25">avance 1</text>
+        <text x="3.15" y="1.2" font-size="0.26" fill="#7a6a3a">monte 2</text>
+        <text x="-0.3" y="2.35">O</text>
+      </g>
+    </svg>
+    <div class="chips"><span class="chip">avance <b>1</b> ▾</span><span class="chip">monte <b>2</b> ▾</span></div>
+    <div class="fb ok"><span class="ic">✓</span><span>T: y = 2x − 4. La droite touche (C) en un seul point.</span></div>
+    <div class="bar"><div class="btn">Recommencer</div><div class="btn main">Valider T</div></div>
+  </div>
+</div>
+
+</div>
+
+<div class="note"><b>Common to the three options:</b>
+<ul>
+  <li>The targets come from the engine (<code>evaluateReal</code> for a point, fn_tangent's numbers for a line, <code>fn_equiv</code> for an intersection). The tolerance is half a grid step.</li>
+  <li>Each placement and each check is an event that holds the target, the placed value and the verdict. A replay redraws the stored points and lines.</li>
+  <li>Feedback names the coordinate that is off and does not give the value away. After the third «Vérifier», the help ladder shows the target.</li>
+  <li>My suggestion: A and C together (tap for points, two steps for lines). B is only for a point that must stay on the curve and for reading.</li>
+</ul></div>
+</body>
+</html>

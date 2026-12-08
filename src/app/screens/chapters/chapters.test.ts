@@ -52,19 +52,21 @@ describe('chapter list', () => {
     const row = (id: string) => list.available.find(r => r.chapter.id === id);
     const finite = row('4s-se.probabilites-ensemble-fini');
     const variables = row('4s-se.variables-aleatoires');
+    // Other exercises join this chapter as content grows (D128): check the
+    // two bac papers this test is about, and count the total from the rows.
+    const BAC = ['bac2022c-sc-ex2', 'bac2022p-sc-ex2'];
     expect(
-      finite!.exercises.map(x => [
-        x.entry.id,
-        x.parts,
-        x.partial,
-        x.state,
-        x.next,
-      ]),
+      finite!.exercises
+        .filter(x => BAC.includes(x.entry.id))
+        .map(x => [x.entry.id, x.parts, x.partial, x.state, x.next]),
     ).toEqual([
       ['bac2022c-sc-ex2', ['1', '2'], true, 'started', '2'],
       ['bac2022p-sc-ex2', ['t1', 't2', 't3', 't4'], false, 'new', 't1'],
     ]);
-    expect([finite!.doneParts, finite!.totalParts]).toEqual([1, 6]);
+    expect([finite!.doneParts, finite!.totalParts]).toEqual([
+      1,
+      finite!.exercises.reduce((n, x) => n + x.parts.length, 0),
+    ]);
     expect(
       variables!.exercises.map(x => [x.parts, x.done, x.state, x.next]),
     ).toEqual([[['3a', '3b'], ['3a'], 'started', '3b']]);

@@ -9216,4 +9216,463 @@ export const TUTOR_NOTES: Readonly<
       ],
     },
   },
+  '4s-primitives-ex1': {
+    pr11a: {
+      hybridOnly: true,
+      route: [
+        'Find a primitive F of f(x) = 3x² − 4x + 1 on ℝ. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.',
+        'Term by term: xⁿ gives xⁿ⁺¹/(n+1), so F(x) = x³ − 2x² + x. Confusions: the power raised without dividing, 3x³ − 4x² + x (pr1_power_no_divide); the derivative written instead, 6x − 4 (pr1_derive_instead).',
+        'Never first: the primitive itself.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'powers-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model primitive W(x) = x⁴ + 3x² − 2x (name W): the slope read at x is w(x), «a primitive is a function whose slope is f»; never F of the exercise',
+        },
+      ],
+    },
+    pr11b: {
+      hybridOnly: true,
+      route: [
+        'Find a primitive G of g(x) = (2x + 1)(x² + x + 3)³ on ℝ. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.',
+        'u = x² + x + 3, u′ = 2x + 1 in front, so G(x) = (x² + x + 3)⁴/4. Confusions: the 1/4 lost (pr1_lost_quarter); u′ kept in the answer (pr1_kept_uprime). Suggest deriving the answer back.',
+        'Never first: the primitive itself.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'powers-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model W(x) = (x² + 4)⁵/5: find u inside the power, u′ in front, then u⁴/4; never G of the exercise',
+        },
+      ],
+    },
+    pr11c: {
+      hybridOnly: true,
+      route: [
+        'Find a primitive H of h(x) = 1/(x − 2)² on ]2 ; +∞[. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.',
+        'u′/u² with u = x − 2 gives −1/u, so H(x) = −1/(x − 2). The interval comes from the zero of the denominator. Confusions: the minus lost, 1/(x − 2) (pr1_sign_inverse); the power rule pushed the wrong way, −1/(3(x − 2)³) (pr1_power_no_divide).',
+        'Never first: the primitive itself.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model W(x) = −1/(3x + 1) on [0 ; 3]: W climbs, so its slope (the function) is positive; never H of the exercise',
+        },
+      ],
+    },
+    pr11d: {
+      hybridOnly: true,
+      route: [
+        'Find a primitive P of p(x) = x/√(x² + 5) on ℝ. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.',
+        'u′/(2√u) gives √u; u′ = 2x and the numerator x is half of it, which the 2 of the rule absorbs: P(x) = √(x² + 5). Confusions: 2√(x² + 5) (pr1_sqrt_double); √(x² + 5)/2 (pr1_sqrt_half).',
+        'Never first: the primitive itself.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model W(x) = √(x² + 7): the half of u′ that the rule absorbs; never P of the exercise',
+        },
+      ],
+    },
+    pr11e: {
+      hybridOnly: true,
+      route: [
+        'Find a primitive Q of q(x) = (x + 1)/(x² + 2x + 3)² on ℝ. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.',
+        'u = x² + 2x + 3 = (x + 1)² + 2 > 0, u′ = 2(x + 1): the numerator is half of u′, so Q(x) = −1/(2(x² + 2x + 3)). Confusions: the 1/2 lost (pr1_lost_half); the minus lost (pr1_sign_inverse).',
+        'Never first: the primitive itself.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model W(x) = −1/(2(x² + 4x + 7)): the numerator is half of u′ and the 1/2 stays; never Q of the exercise',
+        },
+      ],
+    },
+    pr11f: {
+      hybridOnly: true,
+      route: [
+        'Find a primitive R of r(x) = 1/√x + 2/x³ on ]0 ; +∞[. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.',
+        'Term by term: 1/√x gives 2√x; 2/x³ = 2x⁻³ gives 2x⁻²/(−2) = −1/x². R(x) = 2√x − 1/x². Confusions: the sign of the second term (pr1_sign_inverse); √x/2 for the first (pr1_sqrt_half).',
+        'Never first: the primitive itself.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'powers-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model W(x) = 8√x − 2/x³ on [0.8 ; 4], term by term; never R of the exercise',
+        },
+      ],
+    },
+    pr12: {
+      hybridOnly: true,
+      route: [
+        'Find the primitive G of g (from 1.b) with G(−1) = 0. Family (card form, a pick): every primitive is (x² + x + 3)⁴/4 + k. Write (card primitive, a line): G(x) = (x² + x + 3)⁴/4 + k. Confusion: the 1/4 lost, (x² + x + 3)⁴ + k (pr1_lost_quarter).',
+        'Constant (card constant, the value alone): G(−1) = 3⁴/4 + k = 0, so k = −81/4. Result (card result, a line): G(x) = (x² + x + 3)⁴/4 − 81/4. Confusions: k = +81/4 (pr1_constant_sign); the condition written on g instead of G; the first primitive kept as the answer. Conclude (card conclude, a pick): one primitive takes 0 at −1.',
+        'Never first: k or G.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model primitive (x² + 2)⁴/4 with its point at 0 (value 4), then the same curve moved down by 4 (marker point at 0, value 0): the condition picks one curve of the family; never G of the exercise',
+        },
+      ],
+    },
+    pr13a: {
+      hybridOnly: true,
+      route: [
+        'Show that g(x) = (x − 1)√(2x + 1) has g′ = f, f(x) = 3x/√(2x + 1), on ]−1/2 ; +∞[. Rule (card rule, a pick): the product (uv)′ = u′v + uv′.',
+        'Inner (card inner, a line): (√(2x + 1))′ = 1/√(2x + 1). Derive (card derive, a line): g′(x) = √(2x + 1) + (x − 1)/√(2x + 1), then everything over √(2x + 1): 3x/√(2x + 1). «Montrer que» means the calculation, not the result copied. Confusions: (√(2x + 1))′ = 1/(2√(2x + 1)), u′ = 2 lost (pr1_sqrt_inner); (uv)′ = u′v′ (pr1_product_as_product).',
+        'Never first: the final g′.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model (x + 1)√x (name w): the product rule seen as two slopes',
+        },
+        {
+          name: 'FunctionPlot',
+          when: '√(3x + 5), the root and its u′; never g of the exercise',
+        },
+      ],
+    },
+    pr13b: {
+      hybridOnly: true,
+      route: [
+        'Find the primitive F of f with F(0) = 0. Known (card form, a pick): g is a primitive of f (3.a), so F(x) = g(x) + k.',
+        'Constant (card constant, the value alone): g(0) = −1, so k = 1. Result (card result, a line): F(x) = (x − 1)√(2x + 1) + 1. Confusions: k = −1 (pr1_constant_sign); F = g although g(0) is not 0; k added to f. Conclude (card conclude, a pick): one primitive takes 0 at 0.',
+        'Never first: k or F.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model W(x) = (x + 3)√(x + 1) (value 3 at 0) and W − 3 (value 0 at 0), marker point at 0; never F of the exercise',
+        },
+      ],
+    },
+  },
+  '4s-probabilites-ex2': {
+    /*
+     * 4ème, probabilités (docs/exercises/4S-PROBABILITES-EX2.md). A balanced
+     * die chooses the urn: 1 or 2 → U₁ (3 red, 2 black), else U₂ (2 red,
+     * 3 black); two balls drawn at once. E = «U₁ chosen», R = «two red»,
+     * M = «same colour». Part 4: the game repeated n times, balls put back.
+     * Help examples use a model die of eight faces, a model urn (5 red,
+     * 3 black), trees 2/9, 5/8, 3/8 and 2/7, 4/9, and p = 3/8; never ours.
+     */
+    pm2q1a: {
+      hybridOnly: true,
+      route: [
+        'First (card first, a line): p(E) = 2/6 = 1/3, read on the die (the value alone counts). Not A (card not_a, a line): p(Ē) = 1 − 1/3 = 2/3.',
+        'Branches (cards after_a and after_na, lines, read in each urn): p(R/E) = C(3,2)/C(5,2) = 3/10, p(R/Ē) = C(2,2)/C(5,2) = 1/10. Confusion: the urn not fixed, both urns counted together (pm2_level_mixed).',
+        'Tree (card tree, a pick): the branches of one node add up to 1, so R̄ gets 7/10 and 9/10. Confusions: the two R branches summed (sums_a_column); Ē read as R̄ (pm2_level_mixed). Question 1.b is this tree.',
+        'Never first: the whole tree.',
+      ],
+      notationAfter: null,
+      skills: ['equiprobability', 'simultaneous-draw', 'combinations-count', 'probability-tree', 'complement-event'],
+      prerequisites: ['probability-by-counting', 'fractions-simplify'],
+      components: [
+        { name: 'EventAreaModel', when: 'the faces of a model die of eight faces, A = 1, 2, 3' },
+        { name: 'Urn', when: 'a model urn of 5 red and 3 black, to see two drawn at once' },
+        { name: 'ProbabilityTree', when: 'the model tree 2/9, 5/8, 3/8, the two branches of one node marked' },
+      ],
+    },
+    pm2q1c: {
+      hybridOnly: true,
+      route: [
+        'Paths (cards a_and_f and na_and_f, lines): p(E ∩ R) = 1/3 × 3/10 = 1/10, p(Ē ∩ R) = 2/3 × 1/10 = 1/15. Confusions: adding along a path (adds_along_path); the branch given as the path (branch_for_path); the upper branch used after Ē.',
+        'Total (card f, a line): p(R) = 1/10 + 1/15 = 1/6. Confusions: one path only; the two branches added.',
+        'Never first: p(R).',
+      ],
+      notationAfter: null,
+      skills: ['probability-tree', 'total-probability'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree 2/9, 5/8, 3/8, one path marked, then both' },
+      ],
+    },
+    pm2q2: {
+      hybridOnly: true,
+      route: [
+        'Which (card which, a pick): we know R, so p(E/R). Confusions: p(R/E) read from the tree (condition_for_reverse); the intersection (intersection_for_conditional).',
+        'Formula (card formula, a pick): p(E ∩ R)/p(R). Confusions: divided by p(E); the quotient upside down.',
+        'Result (card result, a line): (1/10)/(1/6) = 3/5.',
+        'Never first: 3/5.',
+      ],
+      notationAfter: null,
+      skills: ['reverse-conditional', 'conditional-probability'],
+      prerequisites: ['total-probability', 'fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree, the B branches marked: we walk it backwards' },
+      ],
+    },
+    pm2q3a: {
+      hybridOnly: true,
+      route: [
+        'Branches (cards after_a and after_na, lines): M is two red or two black, so (C(3,2) + C(2,2))/C(5,2) = 2/5 in U₁, and the same 2/5 in U₂. Confusion: M read as «two red» (pm2_same_colour_is_red).',
+        'Tree (card tree, a pick): M̄ = 1 − M at each node.',
+        'Never first: the tree.',
+      ],
+      notationAfter: null,
+      skills: ['simultaneous-draw', 'combinations-count', 'probability-tree'],
+      prerequisites: ['probability-by-counting'],
+      components: [
+        { name: 'Urn', when: 'the model urn of 5 red and 3 black' },
+        { name: 'EventAreaModel', when: 'the model pairs split into 2 red, 2 black and mixed' },
+      ],
+    },
+    pm2q3b1: {
+      hybridOnly: true,
+      route: [
+        'Paths (cards a_and_f and na_and_f, lines): 1/3 × 2/5 = 2/15 and 2/3 × 2/5 = 4/15. Total (card f, a line): p(M) = 2/5.',
+        'Never first: p(M).',
+      ],
+      notationAfter: null,
+      skills: ['probability-tree', 'total-probability'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree, the two paths marked' },
+      ],
+    },
+    pm2q3b2: {
+      hybridOnly: true,
+      route: [
+        'Intersection (card a_and_f, a line): p(E ∩ M) = 2/15. Product (card product, a line): p(E) × p(M) = 1/3 × 2/5 = 2/15. Here p(M/E) = p(M), so both lines look the same; the product must use p(M) (independence_conditional_product).',
+        'Compare (card compare, a pick): the two numbers are equal. Confusions: the sum a + b (adds_along_path); the branch alone (branch_for_path).',
+        'Conclude (card conclude, a pick): E and M are indépendants. Confusions: «incompatibles» (pm2_incompatible_for_independent); equal read as dependent (pm2_equal_read_as_dependent).',
+        'Never first: the conclusion.',
+      ],
+      notationAfter: null,
+      skills: ['conditional-probability', 'probability-tree'],
+      prerequisites: ['total-probability', 'fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model independent tree 2/7, 4/9, 4/9: equal B branches under both nodes' },
+        { name: 'EventAreaModel', when: 'a model A ∩ B not empty: independent is not incompatible' },
+      ],
+    },
+    pm2q3c: {
+      hybridOnly: true,
+      route: [
+        'Which and formula (picks): p(E/M) = p(E ∩ M)/p(M). Result (card result, a line): (2/15)/(2/5) = 1/3.',
+        'Verdict (card p_verdict, a pick): «vrai», with the calculation. Confusions: p(M/E) (condition_for_reverse); the intersection (intersection_for_conditional). Link to 3.b: independent, so p(E/M) = p(E).',
+        'Never first: «vrai» without the calculation.',
+      ],
+      notationAfter: null,
+      skills: ['reverse-conditional', 'conditional-probability'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model independent tree 2/7, 4/9' },
+      ],
+    },
+    pm2q4a: {
+      hybridOnly: true,
+      route: [
+        'p (card p, a line): each épreuve gives R with p(R) = 1/6 (balls put back, die thrown again).',
+        'Opposite (card opposite, a pick): «au moins une fois» through «aucune fois». Confusions: exactly once (exactly_instead_of_at_least); every time (complement_of_all).',
+        'None (card none, a line): (5/6)ⁿ. Result (card result, a line): pₙ = 1 − (5/6)ⁿ. Confusion: n × p.',
+        'Never first: pₙ.',
+      ],
+      notationAfter: null,
+      skills: ['independent-trials', 'complement-event'],
+      prerequisites: ['total-probability'],
+      components: [
+        { name: 'EventAreaModel', when: 'a model «aucune / au moins une»' },
+        { name: 'FunctionPlot', when: 'the model (5/8)^x going down to 0; never (5/6)^x' },
+      ],
+    },
+    pm2q4b: {
+      hybridOnly: true,
+      route: [
+        'Inequation (card inequation, a line): 1 − (5/6)ⁿ ≥ 9/10 ⇔ (5/6)ⁿ ≤ 1/10.',
+        'Flip (card flip, a pick): ln(5/6) < 0, so dividing by it changes the sense. Confusion: the sense kept (ineq_direction).',
+        'Solve (card solve, a line): n ln(5/6) ≤ ln(1/10), so n ≥ ln(1/10)/ln(5/6) ≈ 12,6. Smallest (card smallest, a line): n = 13. Confusion: the nearest integer when it is below the bound.',
+        'Never first: 13.',
+      ],
+      notationAfter: null,
+      skills: ['independent-trials', 'inequation-ln'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model (5/8)^x under a bound; ln below the axis before 1' },
+      ],
+    },
+  },
+  '4s-suites-ex1': {
+    su2Q1a: {
+      hybridOnly: true,
+      route: [
+        'Compute u₁ and u₂ for u₀ = 3, uₙ₊₁ = (uₙ + 4)/(uₙ + 1). Rule (card rule, a pick): the term after is the formula applied to the term before (n = 0 gives u₁ from u₀).',
+        'u₁ (card u1, a line such as u(1) = (3 + 4)/(3 + 1) = 7/4), then u₂ from u₁ (card u2, a line with 7/4 replaced in). Confusions: the +1 of the numerator lost; u₂ computed from u₀ again; the index read as the value (su2_index_for_term).',
+        'Never first: the values u₁ or u₂.',
+      ],
+      notationAfter: null,
+      skills: ['fractions-operations', 'order-of-operations'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model h(x) = (4x + 1)/(x + 4) with a point at x = 3, so h(3) reads as the next term; never the f of the exercise',
+        },
+      ],
+    },
+    su2Q1b: {
+      hybridOnly: true,
+      route: [
+        'Show uₙ > 0 for every n, by récurrence. Initialisation (card init, a line): u₀ = 3 > 0.',
+        'Hérédité (card hered, a line): if uₙ > 0 then uₙ + 4 > 0 and uₙ + 1 > 0, so uₙ₊₁ = (uₙ + 4)/(uₙ + 1) > 0. Conclusion (card conclude, a pick). Confusions: «u₀ > 0 so all» with no hérédité (su2_init_only); the hypothesis used on uₙ₊₁; the conclusion with no initialisation (su2_heredity_only).',
+        'Never first: the hérédité line.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-conclusion'],
+      prerequisites: ['inequalities'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the model h(x) = (4x + 1)/(x + 4) on ]0, 8], staying above the x-axis (positive in, positive out); never the f of the exercise',
+        },
+      ],
+    },
+    su2Q2a: {
+      hybridOnly: true,
+      route: [
+        'Show vₙ = (uₙ − 2)/(uₙ + 2) is geometric and give v₀. Exists (card exists, a pick): uₙ + 2 ≠ 0 because uₙ > 0 (1.b).',
+        'Relation (card relation, a line): write vₙ₊₁ with uₙ₊₁, replace uₙ₊₁ by its formula, simplify the double fraction until (−1/3)vₙ appears. First term (card first, a line): v₀ = (3 − 2)/(3 + 2) = 1/5. Confusions: the sign of the ratio lost, (1/3)vₙ (su2_ratio_sign); checking one n only (su2_check_one_n).',
+        'Never first: the ratio −1/3.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'fractions-simplify'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model 5(1/2)ˣ with points at 0, 1, 2, 3 (each term is the one before times the ratio); never vₙ of the exercise',
+        },
+      ],
+    },
+    su2Q2b: {
+      hybridOnly: true,
+      route: [
+        'Write vₙ in terms of n. Formula (card formula, a pick): vₙ = v₀ qⁿ, n as the exponent.',
+        'General term (card general, a line): vₙ = (1/5)(−1/3)ⁿ. Check (card check, a line): v₁ = (1/5)(−1/3) = −1/15. Confusions: qⁿ⁺¹ (su2_power_shift); (−1/3)ⁿ written −(1/3)ⁿ; the arithmetic formula (su2_arith_for_geo).',
+        'Never first: the general term.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the model 5(1/2)ˣ with its points at 0, 1, 2, 3; never vₙ of the exercise',
+        },
+      ],
+    },
+    su2Q2c1: {
+      hybridOnly: true,
+      route: [
+        'Show uₙ = 2(1 + vₙ)/(1 − vₙ). Plan (card plan, a pick): start from the side with vₙ and replace vₙ by (uₙ − 2)/(uₙ + 2).',
+        'The line (card line): 2(1 + vₙ)/(1 − vₙ) = (2(uₙ + 2) + 2(uₙ − 2))/((uₙ + 2) − (uₙ − 2)) = uₙ. It is credited only when written from the vₙ side. Denominator (card den, a pick): 1 − vₙ ≠ 0. Confusions: the printed identity copied with no work; a lim used here.',
+        'Never first: the simplified numerator 4uₙ.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'NumericTwin',
+          when: 'the help identity on a = 2, 3, 5, 9 (a check by numbers, not a proof); never the identity of the exercise',
+        },
+      ],
+    },
+    su2Q2c2: {
+      hybridOnly: true,
+      route: [
+        'Deduce lim uₙ. Fact (card fact, a pick): |−1/3| < 1 so (−1/3)ⁿ → 0.',
+        'lim vₙ (card limv, a lim line): lim vₙ = 0. lim uₙ (card limu, a lim line written with the 0s: 2(1 + 0)/(1 − 0) = 2). Confusions: a negative ratio read as going to −∞ (su2_negative_ratio_minus_inf); «alternating, so no limit» (su2_alternating_no_limit).',
+        'Never first: the limit 2.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model (1/2)ˣ going down to its asymptote 0, then 10(1 − (1/2)^{x+1}) settling at 10; never uₙ or vₙ of the exercise',
+        },
+      ],
+    },
+    su2Q3a: {
+      hybridOnly: true,
+      route: [
+        'Show Sₙ = v₀ + … + vₙ = (3/20)(1 − (−1/3)ⁿ⁺¹). Count (card count, a pick): n + 1 terms, q ≠ 1. Formula (card formula, a pick): first term × (1 − q^{number of terms})/(1 − q).',
+        'The line (card sum): Sₙ = (1/5)(1 − (−1/3)ⁿ⁺¹)/(4/3) = (3/20)(1 − (−1/3)ⁿ⁺¹). Confusions: qⁿ instead of qⁿ⁺¹ (su2_sum_count); the arithmetic sum (su2_arith_sum_for_geo); a formula for q = 1 (su2_sum_q_one).',
+        'Never first: the closed form.',
+      ],
+      notationAfter: null,
+      skills: ['fractions-operations', 'powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model 10(1 − (1/2)^{x+1}) with points at 0, 1, 2 climbing to its asymptote 10 (partial sums of a plain geometric model); never Sₙ of the exercise',
+        },
+      ],
+    },
+    su2Q3b: {
+      hybridOnly: true,
+      route: [
+        'Find lim Sₙ. Fact (card fact, a pick): |−1/3| < 1.',
+        'Power (card limp, a lim line): lim (−1/3)ⁿ⁺¹ = 0. Sum (card lims, a lim line): (3/20)(1 − 0) = 3/20. Confusion: lim Sₙ = 0, the terms going to 0 read as the sum (su2_sum_limit_zero).',
+        'Never first: the limit 3/20.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model (1/2)ˣ going to 0, then 10(1 − (1/2)^{x+1}) settling at 10; never Sₙ of the exercise',
+        },
+      ],
+    },
+    su2Q4: {
+      hybridOnly: true,
+      route: [
+        'Find the first n with |vₙ| < 10⁻⁴, with no ln. Absolute value (card abs, a line): |vₙ| = (1/5)(1/3)ⁿ.',
+        'Solve (card solve, a ⇔ chain on whole n): (1/5)(1/3)ⁿ < 1/10000 ⇔ 3ⁿ > 2000 ⇔ n ≥ 7, since 3⁶ = 729 and 3⁷ = 2187. Rank (card rank, a pick). Confusions: the sign kept inside |vₙ| (su2_abs_kept_sign); the inequality not reversed on inverting; n = 6 (su2_threshold_off_by_one).',
+        'Never first: n = 7.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model 3ˣ on [0, 5.5] crossing the line 100 between 4 and 5; never vₙ of the exercise',
+        },
+      ],
+    },
+  },
 };

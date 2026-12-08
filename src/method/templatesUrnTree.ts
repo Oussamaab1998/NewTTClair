@@ -36,6 +36,12 @@
  * engine's `tree` call; the urn's slips (put back, removed) do not apply.
  * The second event may be an event of X (`events: ["A", "(X = 0)"]`).
  *
+ * Pack M (`tpl.law_general`): the ask `independence`, cards `a_and_f`
+ * (p(A ∩ B), the path), `product` (p(A) × p(B), node `a_times_f`), then
+ * `compare` and `conclude` (picks: `count_claim` cards on the named values
+ * m = p(A ∩ B) and q = p(A) × p(B), so the loader checks the authored truth
+ * against src/engine/independence.ts).
+ *
  * Pack 0 (0.10): `notA: true` puts a `not_a` card after `first` on the ask
  * `branches` (p(Ā) = 1 − p(A), computed; it needs `first`). Read on an urn
  * it is a count over the total; given (D127) he writes 1 − p(A).
@@ -46,7 +52,8 @@ import { runEngineCall } from '../engine/calls';
 import { evaluateExact, parseExpression } from '../engine/expression';
 import { normalizeCounting } from '../engine/expression/counting';
 import { EngineError, add, frac, type Fraction } from '../engine/rational';
-import { sameRat } from '../engine/rationalFormat';
+import { ratToDecimal, sameRat } from '../engine/rationalFormat';
+import { independence } from '../engine/independence';
 import { solveTwoEventTree, type TwoEventTree } from '../engine/tree';
 import type { Graph, GraphNode, RawMutation } from './graph';
 import { coincidences } from './templatesTree';
@@ -54,7 +61,7 @@ import { registerTemplate, type Args, type Template } from './templates';
 
 const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
 
-export const URN_TREE_ASKS = ['branches', 'total', 'bayes'] as const;
+export const URN_TREE_ASKS = ['branches', 'total', 'bayes', 'independence'] as const;
 export type UrnTreeAsk = (typeof URN_TREE_ASKS)[number];
 export const PUT_BACK = ['after_a', 'after_na', 'always', 'never'] as const;
 export type PutBack = (typeof PUT_BACK)[number];
@@ -63,6 +70,7 @@ const CARDS: Record<UrnTreeAsk, readonly string[]> = {
   branches: ['first', 'not_a', 'after_a', 'after_na', 'tree'],
   total: ['a_and_f', 'na_and_f', 'f'],
   bayes: ['which', 'formula', 'result'],
+  independence: ['a_and_f', 'product', 'compare', 'conclude'],
 };
 
 const s = (v: Fraction): string =>
@@ -387,6 +395,7 @@ function build(args: Args): Built {
   const a = ask as UrnTreeAsk;
   const src = args.branches !== undefined ? givenSource(args) : urnSource(args);
   const { t, urn: u } = src;
+  const indep = independence(t.a, t.f, t.a_and_f);
   const withNotA = notAArg(args, src.withFirst);
   const [A, Bev] = eventsArg(args);
   const B = Bev.inside;
@@ -477,6 +486,29 @@ function build(args: Args): Built {
       ],
       { result: true, inputs: ['a_and_f', 'na_and_f'] },
     );
+  } else if (a === 'independence') {
+    // Pack M (`tpl.law_general`): p(A ∩ B) by the path, then p(A) × p(B);
+    // the comparison and the conclusion are picks whose claims the engine
+    // checks on the named values i = p(A ∩ B) and q = p(A) × p(B).
+    node('a_and_f', 'a_and_f', products(src.first, src.afterA), {});
+    nodes.push({
+      id: 'a_times_f',
+      planCard: 'product',
+      role: 'result',
+      unit: 'ratio',
+      value: indep.product,
+      forms: unique([
+        `${o(s(t.a))}*${o(s(t.f))}`,
+        `${o(s(t.f))}*${o(s(t.a))}`,
+        ...products(src.first, [s(t.f)]),
+      ]),
+      bareOk: false,
+      inputs: [],
+      shape: { kind: 'product', of: [] },
+      main: true,
+      proof: true,
+      label: `p(${A}) \\times p(${Bev.alone})`,
+    });
   } else {
     node(
       'a_given_f',
@@ -559,6 +591,18 @@ function build(args: Args): Built {
         add2('adds_branches_for_total', [`${V('f_given_a')}+${V('f_given_na')}`]);
         add2('multiplies_paths', [`${V('a_and_f')}*${V('na_and_f')}`]);
         break;
+      case 'a_times_f': {
+        // As fractions and as the decimals the paper prints (0,7 × 0,04).
+        const D = (q: keyof TwoEventTree) => ratToDecimal(t[q]);
+        const both = (x: keyof TwoEventTree, y: keyof TwoEventTree, op: string) => [
+          `${V(x)}${op}${V(y)}`,
+          ...(D(x) !== null && D(y) !== null ? [`${D(x)!}${op}${D(y)!}`] : []),
+        ];
+        add2('adds_along_path', both('a', 'f', '+'));
+        // p(A) × p(B/A): the path again, not the product of the two events.
+        add2('independence_conditional_product', both('a', 'f_given_a', '*'));
+        break;
+      }
       case 'a_given_f':
         add2('condition_for_reverse', [s(t.f_given_a)]);
         add2('reverses_condition', [`${V('a_and_f')}/${V('a')}`]);
@@ -586,7 +630,10 @@ function build(args: Args): Built {
       }
       const r = { id, nodeId: nd.id, expr };
       all.push(r);
-      if (sameRat(v, nd.value) || kept.some(k => sameRat(k, v))) {
+      // The product of an independence test keeps a slip's second writing
+      // (its decimals, 0,7 × 0,04): one slip, two ways it is written.
+      const again = nd.id === 'a_times_f' && mine.some(m => m.id === id && sameRat(valueOf(m.expr)!, v));
+      if (sameRat(v, nd.value) || (kept.some(k => sameRat(k, v)) && !again)) {
         continue;
       }
       kept.push(v);
@@ -601,6 +648,8 @@ function build(args: Args): Built {
       ? [t.a, t.not_a]
       : a === 'total'
       ? [t.a, t.not_a, t.f_given_a, t.f_given_na, t.a_and_f, t.na_and_f]
+      : a === 'independence'
+      ? [t.a, t.not_a, t.f_given_a, t.f_given_na, t.f]
       : [t.a, t.not_a, t.f_given_a, t.f_given_na, t.a_and_f, t.na_and_f, t.f];
   const graph: Graph = {
     spec: SPEC,
@@ -624,6 +673,7 @@ function build(args: Args): Built {
       v: t.f_given_na,
       ...(a === 'total' && { b: t.f }),
       ...(a === 'bayes' && { b: t.a_given_f }),
+      ...(a === 'independence' && { b: t.f, m: t.a_and_f, q: indep.product }),
     },
     mutate: nd => slips.get(nd.id) ?? [],
     traps: nd => {

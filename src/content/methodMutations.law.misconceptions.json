@@ -1,1064 +1,1575 @@
 [
- {
-  "id": "mut.merges_identical_balls",
-  "skillId": "counting-pairs",
-  "category": "math",
-  "description": "The two balls carrying the same number are counted as one ball, so the total is counted on fewer balls.",
-  "signature": "C(4,2) = 6 for the draws of two balls among −1, 0, 0, 1, 2",
-  "title": "Compter deux boules pareilles comme une seule",
-  "why": "Deux boules qui portent le même numéro restent deux boules différentes.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "حسبت الكورتين اللي عليهم صفر كورة وحدة؟ الصندوق فيه قدّاش من كورة؟"
+  {
+    "id": "mut.merges_identical_balls",
+    "skillId": "counting-pairs",
+    "category": "math",
+    "description": "The two balls carrying the same number are counted as one ball, so the total is counted on fewer balls.",
+    "signature": "C(4,2) = 6 for the draws of two balls among −1, 0, 0, 1, 2",
+    "title": "Compter deux boules pareilles comme une seule",
+    "why": "Deux boules qui portent le même numéro restent deux boules différentes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حسبت الكورتين اللي عليهم صفر كورة وحدة؟ الصندوق فيه قدّاش من كورة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "طريقة العدّ صحيحة. أما الكورتين اللي عليهم صفر هوما زوز كور مختلفين: عاود العدّ على الكور الكل."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
     }
-   ]
   },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "طريقة العدّ صحيحة. أما الكورتين اللي عليهم صفر هوما زوز كور مختلفين: عاود العدّ على الكور الكل."
+  {
+    "id": "mut.counts_balls_not_draws",
+    "skillId": "counting-pairs",
+    "category": "math",
+    "description": "The balls that make the event are counted instead of the draws (a draw is two balls together).",
+    "signature": "2 for the draws whose two numbers are equal; 3 for the draws with no ball 0",
+    "title": "Compter les boules au lieu des tirages",
+    "why": "Un tirage, c’est deux boules ensemble. On compte les tirages qui réalisent l’événement.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا عدد الكور ولا عدد التيراجات؟ التيراج فيه زوز كور مع بعض."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لقيت الكور الصحاح. أما المطلوب عدد "
+        },
+        {
+          "fr": "les tirages"
+        },
+        {
+          "ar": ": كل تيراج زوز كور مع بعض."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
     }
-   ]
   },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
+  {
+    "id": "mut.ball_drawn_twice",
+    "skillId": "simultaneous-draw",
+    "category": "math",
+    "description": "Each number is paired with itself, as if one ball could be drawn twice.",
+    "signature": "4 draws with the same number (one per number on the balls)",
+    "title": "Tirer deux fois la même boule",
+    "why": "Les deux boules sont tirées en même temps : une boule ne peut pas être prise deux fois.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الكورة الوحدة تنجّم تطلع مرتين في نفس "
+        },
+        {
+          "fr": "le tirage"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "فكرة نفس الرقم صحيحة. أما الكورة ما تتجبدش مرتين: شنوّة الرقم اللي مكتوب على زوز كور؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.counts_balls_not_pairs",
+    "skillId": "probability-by-counting",
+    "category": "math",
+    "description": "The probability is computed over the balls instead of over the draws (the real session: 3 balls over 5 balls).",
+    "signature": "3/5 for p(not B); 2/5 for p(A); 1/5 for one value of X",
+    "title": "Calculer sur les boules au lieu des tirages",
+    "why": "La probabilité se calcule sur tous les tirages possibles, pas sur le nombre de boules.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قسمت على عدد الكور؟ "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "les tirages"
+        },
+        {
+          "ar": " اللي تعجب على "
+        },
+        {
+          "fr": "les tirages"
+        },
+        {
+          "ar": " الكل."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قسمت على عدد الكور. الكسر لازم يكون تيراجات على تيراجات: فوق وتحت نعدّو تيراجات."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.misses_double_draw",
+    "skillId": "au-moins-un",
+    "category": "math",
+    "description": "Counting « au moins un » directly, the draw where both balls carry the number is forgotten.",
+    "signature": "6/10 for p(B): one ball 0 and one other, without the draw {0 ; 0}",
+    "title": "Oublier le tirage où les deux boules comptent",
+    "why": "« Au moins un » compte aussi le tirage où les deux boules portent ce numéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدّيت "
+        },
+        {
+          "fr": "les tirages"
+        },
+        {
+          "ar": " اللي فيها صفر واحد برك؟ "
+        },
+        {
+          "fr": "au moins un"
+        },
+        {
+          "ar": " يضمّ زادة اللي فيه زوز."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "les tirages"
+        },
+        {
+          "ar": " اللي فيها صفر واحد صحاح. أما "
+        },
+        {
+          "fr": "au moins un"
+        },
+        {
+          "ar": " يضمّ زادة "
+        },
+        {
+          "fr": "le tirage"
+        },
+        {
+          "ar": " اللي فيه الكورتين صفر."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.complement_partial_event",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "The opposite of « au moins un » is taken as « exactly one », so the wrong count is subtracted from 1.",
+    "signature": "1 − 6/10 for p(B)",
+    "title": "Prendre « un seul » comme contraire de « au moins un »",
+    "why": "Le contraire de « au moins un » est « aucun ». On fait 1 moins la probabilité de « aucun ».",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عكس "
+        },
+        {
+          "fr": "au moins un"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "aucun"
+        },
+        {
+          "ar": ": هذا اللي طرحتو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الطرح من الواحد صحيح. أما العكس هو "
+        },
+        {
+          "fr": "les tirages"
+        },
+        {
+          "ar": " اللي ما فيهاش حتى صفر: شنوّة طرحت؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.confuses_event_and_complement",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "For {X = 0} the probability of the opposite event (no ball 0) is given.",
+    "signature": "p(X = 0) = 3/10",
+    "title": "Donner la probabilité de l’événement contraire",
+    "why": "On demande l’événement lui-même. Son contraire donne 1 moins le bon résultat.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا احتمال إنّو "
+        },
+        {
+          "fr": "le produit"
+        },
+        {
+          "ar": " صفر، ولا احتمال العكس؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العدد هذا هو احتمال إنّو ما فماش حتى صفر. "
+        },
+        {
+          "fr": "le produit"
+        },
+        {
+          "ar": " يولّي صفر وقتاش؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.law_sum_not_one",
+    "skillId": "law-sum-one",
+    "category": "math",
+    "description": "A value of X is missing from the law, so the probabilities do not add up to 1.",
+    "signature": "1/10 + 1/10 + 7/10 = 9/10",
+    "title": "Oublier une valeur dans la loi",
+    "why": "La somme des probabilités d’une loi fait toujours 1. Si elle ne fait pas 1, une valeur manque.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المجموع ما عطاش واحد: نقصت قيمة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الجمع صحيح، أما المجموع لازم يعطي واحد. شوف "
+        },
+        {
+          "fr": "les valeurs"
+        },
+        {
+          "ar": " الكل: وحدة ناقصة؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.mean_of_values_unweighted",
+    "skillId": "expectation",
+    "category": "math",
+    "description": "E(X) is computed as the plain average of the values, as if they were equally likely.",
+    "signature": "(−2 − 1 + 0 + 2)/4",
+    "title": "Faire la moyenne des valeurs sans les probabilités",
+    "why": "L’espérance, c’est la somme de chaque valeur multipliée par sa probabilité.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حسبت معدّل "
+        },
+        {
+          "fr": "les valeurs"
+        },
+        {
+          "ar": " كأنهم عندهم نفس "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "les valeurs"
+        },
+        {
+          "ar": " صحاح. أما كل قيمة تتضرب في "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " متاعها: الصفر يطلع برشا أكثر من غيرو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.mean_drops_signs",
+    "skillId": "expectation",
+    "category": "math",
+    "description": "The negative values are taken as positive in E(X).",
+    "signature": "2·1/10 + 1·1/10 + 2·1/10",
+    "title": "Oublier le signe moins dans l’espérance",
+    "why": "Une valeur négative reste négative dans le calcul de l’espérance.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "les valeurs négatives"
+        },
+        {
+          "ar": "، وين مشى "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": " متاعها؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الضرب في الاحتمالات صحيح. أما "
+        },
+        {
+          "fr": "la valeur négative"
+        },
+        {
+          "ar": " تقعد "
+        },
+        {
+          "fr": "négative"
+        },
+        {
+          "ar": ": شوف "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": " متاع كل قيمة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.square_of_mean",
+    "skillId": "variance",
+    "category": "math",
+    "description": "E(X)² is given for E(X²).",
+    "signature": "(−1/10)² for E(X²)",
+    "title": "Prendre le carré de l’espérance au lieu de l’espérance du carré",
+    "why": "On élève chaque valeur au carré, puis on fait l’espérance. Ce n’est pas le carré de l’espérance.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا مربّع المتوسّط، ولا متوسّط "
+        },
+        {
+          "fr": "les carrés"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " في بلاصة أخرى: نربّعو كل قيمة قبل، ومن بعد نضربو في "
+        },
+        {
+          "fr": "la probabilité"
+        },
+        {
+          "ar": " متاعها."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.square_keeps_sign",
+    "skillId": "variance",
+    "category": "math",
+    "description": "The square of a negative value is written negative in E(X²).",
+    "signature": "−4·1/10 − 1·1/10 + 4·1/10",
+    "title": "Garder le signe moins dans un carré",
+    "why": "Un carré est toujours positif, même pour une valeur négative.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "مربّع عدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": " يطلع "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الطريقة صحيحة. أما مربّع العدد السالب موجب: شوف "
+        },
+        {
+          "fr": "les valeurs négatives"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.variance_forgets_square",
+    "skillId": "variance",
+    "category": "math",
+    "description": "V(X) = E(X²) − E(X): the mean is subtracted instead of its square.",
+    "signature": "9/10 − (−1/10)",
+    "title": "Oublier le carré de l’espérance dans la variance",
+    "why": "On enlève le carré de l’espérance, pas l’espérance elle-même.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "طرحت المتوسّط ولا مربّعو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بديت بالعدد الصحيح. أما نطرحو مربّع المتوسّط، موش المتوسّط."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.variance_adds_square",
+    "skillId": "variance",
+    "category": "math",
+    "description": "The square of the mean is added instead of subtracted.",
+    "signature": "9/10 + 1/100",
+    "title": "Ajouter le carré de l’espérance au lieu de l’enlever",
+    "why": "La variance, c’est l’espérance du carré moins le carré de l’espérance.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "مربّع المتوسّط، زدتو ولا طرحتو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "مربّع المتوسّط صحيح. أما في القاعدة نطرحوه."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.variance_reversed",
+    "skillId": "variance",
+    "category": "math",
+    "description": "E(X)² − E(X²): the two terms the other way round, a negative variance.",
+    "signature": "1/100 − 9/10",
+    "title": "Écrire la variance à l’envers",
+    "why": "Une variance n’est jamais négative. On fait l’espérance du carré moins le carré de l’espérance.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التبعثر ينجّم يطلع "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العددين صحاح. أما الترتيب مقلوب: شنوّة نطرحو من شنوّة؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.forgets_count",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "One sequence's probability given for P(Y = k): the count of sequences is forgotten.",
+    "signature": "(7/10)·(3/10)^(n−1) for P(Y = 1)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا احتمال تسلسل واحد برك؟ النجاح ينجّم يجي في أي مرّة."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "احتمال التسلسل الواحد صحيح. أما النجاح ينجّم يجي في أي مرّة من المرّات: قدّاش من تسلسل؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.failures_power_n",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "The failures raised to n instead of n − k.",
+    "signature": "n·(7/10)·(3/10)^n",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قدّاش من مرّة ما نجحش؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "النجاح والفشل في بلاصتهم. أما الفشل يجي في المرّات الكل ناقص مرّات النجاح: شنوّة "
+        },
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.swaps_success_failure",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "The probability of success and of failure exchanged.",
+    "signature": "n·(3/10)·(7/10)^(n−1); n·3/10 for E(Y)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة احتمال النجاح في المرّة الوحدة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الشكل صحيح، أما بدّلت احتمال النجاح باحتمال الفشل: شنوّة "
+        },
+        {
+          "fr": "l'événement"
+        },
+        {
+          "ar": " اللي نعدّوه؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.p_of_complement",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "The probability of one trial taken from the opposite event (no ball 0).",
+    "signature": "p = 3/10",
+    "title": "Prendre p de l’événement contraire",
+    "why": "p est la probabilité du succès d’une épreuve, pas celle de son contraire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا احتمال "
+        },
+        {
+          "fr": "l'événement"
+        },
+        {
+          "ar": " ولا احتمال العكس؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هذا احتمال إنّو ما فماش حتى صفر. النجاح هو على الأقل صفر واحد: شنوّة احتمالو؟"
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.variance_for_mean",
+    "skillId": "binomial-mean",
+    "category": "math",
+    "description": "n·p·q, the variance, given for the mean E(Y) = n·p.",
+    "signature": "n·(7/10)·(3/10)",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا المتوسّط ولا التبعثر؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هذا هو التبعثر. المتوسّط هو عدد المرّات ضرب احتمال النجاح."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.solve_multiplies",
+    "skillId": "fractions-operations",
+    "category": "math",
+    "description": "n·p ≥ 5 solved by multiplying 5 by p instead of dividing.",
+    "signature": "5 × 7/10",
+    "title": "Multiplier au lieu de diviser pour trouver n",
+    "why": "Pour isoler n, on divise les deux côtés par p.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش نلقاو العدد، نضربو ولا نقسمو؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العددين صحاح. أما باش نفكّو العدد من الضرب، نقسمو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rounds_down",
+    "skillId": "binomial-mean",
+    "category": "math",
+    "description": "The whole number below the bound: its mean is under the target.",
+    "signature": "7 for n ≥ 50/7",
+    "title": "Arrondir n vers le bas",
+    "why": "n doit vérifier l’inégalité. L’entier juste en dessous est trop petit : on prend l’entier juste au-dessus.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد هذا يعطي متوسّط يوصل للمطلوب؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هذا العدد تحت الحدّ: المتوسّط متاعو ما يوصلش. نخذو أوّل عدد صحيح بعد الحدّ."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.2.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.law_event_extra_value",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "A value of X outside the event is added in (0 counted in X ≤ −0,4, or the bound rounded to a whole value).",
+    "signature": "1/10 + 2/5 + 3/10 for P(X ≤ −0,4)",
+    "title": "Ajouter une valeur qui n’est pas dans l’événement",
+    "why": "On garde seulement les valeurs de X qui vérifient la condition. Compare chaque valeur à la borne avant de l’ajouter.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كل قيمة زدتها، تحقّق الشرط؟ قارنها بالحدّ."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "زدت قيمة ما تحقّقش الشرط. نخذو كان القيم اللي تحقّق الشرط، وحدة وحدة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.3.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.law_event_missing_value",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "A value of X in the event is left out of the sum.",
+    "signature": "1/10 alone for P(X ≤ −0,4) = P(X = −2) + P(X = −1)",
+    "title": "Oublier une valeur de l’événement",
+    "why": "L’événement contient toutes les valeurs de X qui vérifient la condition : on ajoute la probabilité de chacune.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فمّا قيمة أخرى تحقّق الشرط؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نسيت قيمة تحقّق الشرط: نزيدو الاحتمال متاعها."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.3.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.event_for_intersection",
+    "skillId": "conditional-probability",
+    "category": "math",
+    "description": "P(A) used where P(A ∩ B) is needed: the condition is forgotten in the numerator.",
+    "signature": "3/10 ÷ 2/10 = 3/2 for P((X = 0)/M)",
+    "title": "Prendre P(A) au lieu de P(A ∩ B)",
+    "why": "Sachant B, on ne garde que les tirages où B est réalisé : au numérateur, c’est P(A ∩ B).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حسبت "
+        },
+        {
+          "fr": "les tirages"
+        },
+        {
+          "ar": " اللي فيهم الشرط زادة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نسيت الشرط: في "
+        },
+        {
+          "fr": "le numérateur"
+        },
+        {
+          "ar": " نحسبو "
+        },
+        {
+          "fr": "l'intersection"
+        },
+        {
+          "ar": "، موش "
+        },
+        {
+          "fr": "l'événement"
+        },
+        {
+          "ar": " وحدو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.3.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rank_k_failures",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "k failures before the first success instead of k − 1.",
+    "signature": "(1/9)^k × 8/9 for P(Y = k)",
+    "title": "Compter k échecs avant le premier succès",
+    "why": "Le premier succès arrive à la k-ième épreuve : avant lui, il y a k − 1 épreuves, toutes des échecs.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قبل "
+        },
+        {
+          "fr": "le premier succès"
+        },
+        {
+          "ar": "، قدّاش من مرّة فشلنا؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قبل "
+        },
+        {
+          "fr": "le premier succès"
+        },
+        {
+          "ar": " عدد المرّات اللي فشلنا فيهم أقل بواحد من الرتبة متاعو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.3.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rank_forgets_success",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Only the failures before the first success are multiplied: the success itself is forgotten.",
+    "signature": "(1/9)^(k−1) for P(Y = k)",
+    "title": "Oublier le succès à la fin",
+    "why": "Y = k veut dire : des échecs, puis un succès à la k-ième épreuve. Sa probabilité p entre aussi dans le produit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في المرّة الأخيرة شنوّة صار؟ حسبتها؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "حسبت "
+        },
+        {
+          "fr": "les échecs"
+        },
+        {
+          "ar": "، أمّا نسيت "
+        },
+        {
+          "fr": "le succès"
+        },
+        {
+          "ar": " في الآخر: نضربو زادة في الاحتمال متاعو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.3.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.smallest_n_rounds_down",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "The whole number just below the bound: the inequation does not hold there.",
+    "signature": "n = 20 for n ≥ 20,6",
+    "title": "Prendre l’entier sous la borne",
+    "why": "n doit vérifier l’inégalité. L’entier juste en dessous de la borne ne la vérifie pas : on prend l’entier juste au-dessus.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد هذا يحقّق "
+        },
+        {
+          "fr": "l'inéquation"
+        },
+        {
+          "ar": "؟ جرّبو."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العدد هذا تحت الحدّ، ما يحقّقش "
+        },
+        {
+          "fr": "l'inéquation"
+        },
+        {
+          "ar": ". نخذو أوّل عدد صحيح بعد الحدّ."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-0.3.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.independence_conditional_product",
+    "skillId": "conditional-probability",
+    "category": "math",
+    "description": "p(A) × p(B/A) written for p(A) × p(B): the path again, not the product of the two events.",
+    "signature": "0,7 × 0,04 for p(A) × p(D) when p(D) = 0,046",
+    "title": "Prendre p(B/A) au lieu de p(B)",
+    "why": "Pour tester l'indépendance, on multiplie p(A) par p(B), la probabilité de B seul, pas par p(B/A).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ضربت في "
+        },
+        {
+          "fr": "p(B/A)"
+        },
+        {
+          "ar": " ولا في "
+        },
+        {
+          "fr": "p(B)"
+        },
+        {
+          "ar": "؟ شوف اللي ضربت فيه."
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الضرب هذا هو "
+        },
+        {
+          "fr": "p(A ∩ B)"
+        },
+        {
+          "ar": " مرّة أخرى. باش نجرّبو "
+        },
+        {
+          "fr": "l'indépendance"
+        },
+        {
+          "ar": " نضربو "
+        },
+        {
+          "fr": "p(A)"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "p(B)"
+        },
+        {
+          "ar": " وحدها."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.stake_forgotten",
+    "skillId": "expectation",
+    "category": "math",
+    "description": "The gain is the sum received only: the stake paid is not taken away.",
+    "signature": "X = 5 × 2 = 10 for a stake of 3",
+    "title": "Oublier la mise",
+    "why": "Le gain algébrique est ce qu'on reçoit moins ce qu'on a payé pour jouer.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اللاعب خلّص باش يلعب: وين نقصت "
+        },
+        {
+          "fr": "la mise"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هذا اللي ياخذو برك. "
+        },
+        {
+          "fr": "le gain"
+        },
+        {
+          "ar": " هو اللي ياخذو ناقص "
+        },
+        {
+          "fr": "la mise"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.stake_added",
+    "skillId": "expectation",
+    "category": "math",
+    "description": "The stake is added to the sum received instead of taken away.",
+    "signature": "X = 5 × 1 + 3 = 8 for a stake of 3",
+    "title": "Ajouter la mise au lieu de la retirer",
+    "why": "La mise est payée par le joueur : elle se retire de ce qu'il reçoit.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la mise"
+        },
+        {
+          "ar": " زدتها ولا نقصتها؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la mise"
+        },
+        {
+          "ar": " يخلّصها اللاعب: تتنقص، ما تتزادش."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.two_urns_merged",
+    "skillId": "multiplication-principle",
+    "category": "math",
+    "description": "The two urns are taken as one urn of all the balls, all drawn from it.",
+    "signature": "C(13,4) for two balls from each of two urns of 7 and 6",
+    "title": "Mélanger les deux urnes",
+    "why": "Chaque urne a son tirage : on compte les tirages de chaque urne, puis on les multiplie.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الكور جايين من زوز "
+        },
+        {
+          "fr": "urnes"
+        },
+        {
+          "ar": " وللا من وحدة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "urne"
+        },
+        {
+          "ar": " عندها "
+        },
+        {
+          "fr": "tirage"
+        },
+        {
+          "ar": " وحدها. نحسبو كل وحدة، ومن بعد نضربو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.two_urns_reds_only",
+    "skillId": "multiplication-principle",
+    "category": "math",
+    "description": "In a case, the red balls are chosen but the other balls drawn from the urn are not.",
+    "signature": "C(4,1) × C(2,1) for one red from each urn, two balls drawn from each",
+    "title": "Oublier les autres boules d'un cas",
+    "why": "Dans chaque urne on tire toutes ses boules : les rouges du cas et les autres, à choisir aussi.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في كل "
+        },
+        {
+          "fr": "urne"
+        },
+        {
+          "ar": " تجبد قدّاش من كورة؟ وين الكور الأخرين؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اخترت الحمر برك. الكور الأخرين اللي تجبدو مع الحمر لازم تختارهم زادة، وتضربهم."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.independence_assumed",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "p(A ∩ B) taken as p(A) × p(B) without knowing that A and B are independent.",
+    "signature": "9/21 × 9/21 for p(A ∩ B)",
+    "title": "Multiplier sans savoir l'indépendance",
+    "why": "p(A ∩ B) = p(A) × p(B) seulement quand A et B sont indépendants ; sinon on compte A ∩ B.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "علاش ضربت؟ "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "B indépendants"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الضرب يصلح كان "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "B indépendants"
+        },
+        {
+          "ar": ". هنا نحسبو التيراجات اللي فيهم الزوز."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.uniform_divides_by_end",
+    "skillId": "probability-by-counting",
+    "category": "math",
+    "description": "For the uniform law on [a, b], the length is divided by b instead of b − a.",
+    "signature": "(8 − 5)/10 on [5, 10]",
+    "title": "Diviser par b au lieu de b − a",
+    "why": "Pour la loi uniforme sur [a, b], on divise la longueur de l'intervalle par la longueur b − a.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قسمت على شنوّة؟ طول "
+        },
+        {
+          "fr": "[a, b]"
+        },
+        {
+          "ar": " قدّاش؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو على طول "
+        },
+        {
+          "fr": "l'intervalle [a, b]"
+        },
+        {
+          "ar": " الكل، موش على آخرو."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.uniform_wrong_side",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "The length of the other side of the bound is taken: p(X ≤ c) for p(X ≥ c).",
+    "signature": "4/6 for p(T > 4) on [0, 6]",
+    "title": "Prendre le mauvais côté",
+    "why": "p(X ≥ c) mesure l'intervalle de c à b, pas celui de a à c.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الطول اللي خذيتو من أنا جيهة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خذيت الجيهة الأخرى. "
+        },
+        {
+          "fr": "p(X ≥ c)"
+        },
+        {
+          "ar": " هي من "
+        },
+        {
+          "fr": "c"
+        },
+        {
+          "ar": " حتّى "
+        },
+        {
+          "fr": "b"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.conditional_ignored",
+    "skillId": "conditional-probability",
+    "category": "math",
+    "description": "p(A) given for p(A/B): the condition is not used.",
+    "signature": "5/6 for p(T ≤ 5 / T ≥ 3)",
+    "title": "Oublier la condition",
+    "why": "Sachant B, on divise p(A ∩ B) par p(B) : la condition change la probabilité.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وين "
+        },
+        {
+          "fr": "la condition"
+        },
+        {
+          "ar": "؟ استعملتها؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هذا "
+        },
+        {
+          "fr": "p(A)"
+        },
+        {
+          "ar": " برك. "
+        },
+        {
+          "fr": "sachant B"
+        },
+        {
+          "ar": " نقسمو "
+        },
+        {
+          "fr": "p(A ∩ B)"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "p(B)"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.exponential_side_swapped",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "For the exponential law, e^(−λt) and 1 − e^(−λt) are swapped.",
+    "signature": "e^(−4λ) for p(D ≤ 4)",
+    "title": "Échanger p(X ≤ t) et p(X > t)",
+    "why": "Pour la loi exponentielle, p(X > t) = e^(−λt) et p(X ≤ t) = 1 − e^(−λt).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذي "
+        },
+        {
+          "fr": "p(X ≤ t)"
+        },
+        {
+          "ar": " وللا "
+        },
+        {
+          "fr": "p(X > t)"
+        },
+        {
+          "ar": "؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بدّلت الجيهتين: "
+        },
+        {
+          "fr": "p(X > t) = e^(−λt)"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "p(X ≤ t) = 1 − e^(−λt)"
+        },
+        {
+          "ar": "."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.uses_rounded_value",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "The rounded value of an earlier question is used in the next calculation, and the result moves.",
+    "signature": "12 × 6,213 rounded instead of 12 × the exact t",
+    "title": "Calculer avec une valeur arrondie",
+    "why": "On arrondit à la fin seulement : les calculs se font avec la valeur exacte.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حسبت بالقيمة الصحيحة وللا بالقيمة المقرّبة؟"
+        }
+      ]
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "التقريب يصير في الآخر برك. عاود بالقيمة الصحيحة."
+        }
+      ]
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-law-pack-m-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
   }
- },
- {
-  "id": "mut.counts_balls_not_draws",
-  "skillId": "counting-pairs",
-  "category": "math",
-  "description": "The balls that make the event are counted instead of the draws (a draw is two balls together).",
-  "signature": "2 for the draws whose two numbers are equal; 3 for the draws with no ball 0",
-  "title": "Compter les boules au lieu des tirages",
-  "why": "Un tirage, c’est deux boules ensemble. On compte les tirages qui réalisent l’événement.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "هذا عدد الكور ولا عدد التيراجات؟ التيراج فيه زوز كور مع بعض."
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "لقيت الكور الصحاح. أما المطلوب عدد "
-    },
-    {
-     "fr": "les tirages"
-    },
-    {
-     "ar": ": كل تيراج زوز كور مع بعض."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.ball_drawn_twice",
-  "skillId": "simultaneous-draw",
-  "category": "math",
-  "description": "Each number is paired with itself, as if one ball could be drawn twice.",
-  "signature": "4 draws with the same number (one per number on the balls)",
-  "title": "Tirer deux fois la même boule",
-  "why": "Les deux boules sont tirées en même temps : une boule ne peut pas être prise deux fois.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "الكورة الوحدة تنجّم تطلع مرتين في نفس "
-    },
-    {
-     "fr": "le tirage"
-    },
-    {
-     "ar": "؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "فكرة نفس الرقم صحيحة. أما الكورة ما تتجبدش مرتين: شنوّة الرقم اللي مكتوب على زوز كور؟"
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.counts_balls_not_pairs",
-  "skillId": "probability-by-counting",
-  "category": "math",
-  "description": "The probability is computed over the balls instead of over the draws (the real session: 3 balls over 5 balls).",
-  "signature": "3/5 for p(not B); 2/5 for p(A); 1/5 for one value of X",
-  "title": "Calculer sur les boules au lieu des tirages",
-  "why": "La probabilité se calcule sur tous les tirages possibles, pas sur le nombre de boules.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "قسمت على عدد الكور؟ "
-    },
-    {
-     "fr": "la probabilité"
-    },
-    {
-     "ar": " هي "
-    },
-    {
-     "fr": "les tirages"
-    },
-    {
-     "ar": " اللي تعجب على "
-    },
-    {
-     "fr": "les tirages"
-    },
-    {
-     "ar": " الكل."
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "قسمت على عدد الكور. الكسر لازم يكون تيراجات على تيراجات: فوق وتحت نعدّو تيراجات."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.misses_double_draw",
-  "skillId": "au-moins-un",
-  "category": "math",
-  "description": "Counting « au moins un » directly, the draw where both balls carry the number is forgotten.",
-  "signature": "6/10 for p(B): one ball 0 and one other, without the draw {0 ; 0}",
-  "title": "Oublier le tirage où les deux boules comptent",
-  "why": "« Au moins un » compte aussi le tirage où les deux boules portent ce numéro.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "عدّيت "
-    },
-    {
-     "fr": "les tirages"
-    },
-    {
-     "ar": " اللي فيها صفر واحد برك؟ "
-    },
-    {
-     "fr": "au moins un"
-    },
-    {
-     "ar": " يضمّ زادة اللي فيه زوز."
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "fr": "les tirages"
-    },
-    {
-     "ar": " اللي فيها صفر واحد صحاح. أما "
-    },
-    {
-     "fr": "au moins un"
-    },
-    {
-     "ar": " يضمّ زادة "
-    },
-    {
-     "fr": "le tirage"
-    },
-    {
-     "ar": " اللي فيه الكورتين صفر."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.complement_partial_event",
-  "skillId": "complement-event",
-  "category": "math",
-  "description": "The opposite of « au moins un » is taken as « exactly one », so the wrong count is subtracted from 1.",
-  "signature": "1 − 6/10 for p(B)",
-  "title": "Prendre « un seul » comme contraire de « au moins un »",
-  "why": "Le contraire de « au moins un » est « aucun ». On fait 1 moins la probabilité de « aucun ».",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "عكس "
-    },
-    {
-     "fr": "au moins un"
-    },
-    {
-     "ar": " هو "
-    },
-    {
-     "fr": "aucun"
-    },
-    {
-     "ar": ": هذا اللي طرحتو؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "الطرح من الواحد صحيح. أما العكس هو "
-    },
-    {
-     "fr": "les tirages"
-    },
-    {
-     "ar": " اللي ما فيهاش حتى صفر: شنوّة طرحت؟"
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.confuses_event_and_complement",
-  "skillId": "complement-event",
-  "category": "math",
-  "description": "For {X = 0} the probability of the opposite event (no ball 0) is given.",
-  "signature": "p(X = 0) = 3/10",
-  "title": "Donner la probabilité de l’événement contraire",
-  "why": "On demande l’événement lui-même. Son contraire donne 1 moins le bon résultat.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "هذا احتمال إنّو "
-    },
-    {
-     "fr": "le produit"
-    },
-    {
-     "ar": " صفر، ولا احتمال العكس؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "العدد هذا هو احتمال إنّو ما فماش حتى صفر. "
-    },
-    {
-     "fr": "le produit"
-    },
-    {
-     "ar": " يولّي صفر وقتاش؟"
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.law_sum_not_one",
-  "skillId": "law-sum-one",
-  "category": "math",
-  "description": "A value of X is missing from the law, so the probabilities do not add up to 1.",
-  "signature": "1/10 + 1/10 + 7/10 = 9/10",
-  "title": "Oublier une valeur dans la loi",
-  "why": "La somme des probabilités d’une loi fait toujours 1. Si elle ne fait pas 1, une valeur manque.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "المجموع ما عطاش واحد: نقصت قيمة؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "الجمع صحيح، أما المجموع لازم يعطي واحد. شوف "
-    },
-    {
-     "fr": "les valeurs"
-    },
-    {
-     "ar": " الكل: وحدة ناقصة؟"
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.mean_of_values_unweighted",
-  "skillId": "expectation",
-  "category": "math",
-  "description": "E(X) is computed as the plain average of the values, as if they were equally likely.",
-  "signature": "(−2 − 1 + 0 + 2)/4",
-  "title": "Faire la moyenne des valeurs sans les probabilités",
-  "why": "L’espérance, c’est la somme de chaque valeur multipliée par sa probabilité.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "حسبت معدّل "
-    },
-    {
-     "fr": "les valeurs"
-    },
-    {
-     "ar": " كأنهم عندهم نفس "
-    },
-    {
-     "fr": "la probabilité"
-    },
-    {
-     "ar": "؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "fr": "les valeurs"
-    },
-    {
-     "ar": " صحاح. أما كل قيمة تتضرب في "
-    },
-    {
-     "fr": "la probabilité"
-    },
-    {
-     "ar": " متاعها: الصفر يطلع برشا أكثر من غيرو."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.mean_drops_signs",
-  "skillId": "expectation",
-  "category": "math",
-  "description": "The negative values are taken as positive in E(X).",
-  "signature": "2·1/10 + 1·1/10 + 2·1/10",
-  "title": "Oublier le signe moins dans l’espérance",
-  "why": "Une valeur négative reste négative dans le calcul de l’espérance.",
-  "feedback": {
-   "ar": [
-    {
-     "fr": "les valeurs négatives"
-    },
-    {
-     "ar": "، وين مشى "
-    },
-    {
-     "fr": "le signe"
-    },
-    {
-     "ar": " متاعها؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "الضرب في الاحتمالات صحيح. أما "
-    },
-    {
-     "fr": "la valeur négative"
-    },
-    {
-     "ar": " تقعد "
-    },
-    {
-     "fr": "négative"
-    },
-    {
-     "ar": ": شوف "
-    },
-    {
-     "fr": "le signe"
-    },
-    {
-     "ar": " متاع كل قيمة."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.square_of_mean",
-  "skillId": "variance",
-  "category": "math",
-  "description": "E(X)² is given for E(X²).",
-  "signature": "(−1/10)² for E(X²)",
-  "title": "Prendre le carré de l’espérance au lieu de l’espérance du carré",
-  "why": "On élève chaque valeur au carré, puis on fait l’espérance. Ce n’est pas le carré de l’espérance.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "هذا مربّع المتوسّط، ولا متوسّط "
-    },
-    {
-     "fr": "les carrés"
-    },
-    {
-     "ar": "؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "fr": "le carré"
-    },
-    {
-     "ar": " في بلاصة أخرى: نربّعو كل قيمة قبل، ومن بعد نضربو في "
-    },
-    {
-     "fr": "la probabilité"
-    },
-    {
-     "ar": " متاعها."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.square_keeps_sign",
-  "skillId": "variance",
-  "category": "math",
-  "description": "The square of a negative value is written negative in E(X²).",
-  "signature": "−4·1/10 − 1·1/10 + 4·1/10",
-  "title": "Garder le signe moins dans un carré",
-  "why": "Un carré est toujours positif, même pour une valeur négative.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "مربّع عدد "
-    },
-    {
-     "fr": "négatif"
-    },
-    {
-     "ar": " يطلع "
-    },
-    {
-     "fr": "négatif"
-    },
-    {
-     "ar": "؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "الطريقة صحيحة. أما مربّع العدد السالب موجب: شوف "
-    },
-    {
-     "fr": "les valeurs négatives"
-    },
-    {
-     "ar": "."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.variance_forgets_square",
-  "skillId": "variance",
-  "category": "math",
-  "description": "V(X) = E(X²) − E(X): the mean is subtracted instead of its square.",
-  "signature": "9/10 − (−1/10)",
-  "title": "Oublier le carré de l’espérance dans la variance",
-  "why": "On enlève le carré de l’espérance, pas l’espérance elle-même.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "طرحت المتوسّط ولا مربّعو؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "بديت بالعدد الصحيح. أما نطرحو مربّع المتوسّط، موش المتوسّط."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.variance_adds_square",
-  "skillId": "variance",
-  "category": "math",
-  "description": "The square of the mean is added instead of subtracted.",
-  "signature": "9/10 + 1/100",
-  "title": "Ajouter le carré de l’espérance au lieu de l’enlever",
-  "why": "La variance, c’est l’espérance du carré moins le carré de l’espérance.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "مربّع المتوسّط، زدتو ولا طرحتو؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "مربّع المتوسّط صحيح. أما في القاعدة نطرحوه."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.variance_reversed",
-  "skillId": "variance",
-  "category": "math",
-  "description": "E(X)² − E(X²): the two terms the other way round, a negative variance.",
-  "signature": "1/100 − 9/10",
-  "title": "Écrire la variance à l’envers",
-  "why": "Une variance n’est jamais négative. On fait l’espérance du carré moins le carré de l’espérance.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "التبعثر ينجّم يطلع "
-    },
-    {
-     "fr": "négatif"
-    },
-    {
-     "ar": "؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "العددين صحاح. أما الترتيب مقلوب: شنوّة نطرحو من شنوّة؟"
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.1.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.forgets_count",
-  "skillId": "binomial-law",
-  "category": "math",
-  "description": "One sequence's probability given for P(Y = k): the count of sequences is forgotten.",
-  "signature": "(7/10)·(3/10)^(n−1) for P(Y = 1)",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "هذا احتمال تسلسل واحد برك؟ النجاح ينجّم يجي في أي مرّة."
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "احتمال التسلسل الواحد صحيح. أما النجاح ينجّم يجي في أي مرّة من المرّات: قدّاش من تسلسل؟"
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.2.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.failures_power_n",
-  "skillId": "binomial-law",
-  "category": "math",
-  "description": "The failures raised to n instead of n − k.",
-  "signature": "n·(7/10)·(3/10)^n",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "قدّاش من مرّة ما نجحش؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "النجاح والفشل في بلاصتهم. أما الفشل يجي في المرّات الكل ناقص مرّات النجاح: شنوّة "
-    },
-    {
-     "fr": "l'exposant"
-    },
-    {
-     "ar": "؟"
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.2.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.swaps_success_failure",
-  "skillId": "binomial-law",
-  "category": "math",
-  "description": "The probability of success and of failure exchanged.",
-  "signature": "n·(3/10)·(7/10)^(n−1); n·3/10 for E(Y)",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "شنوّة احتمال النجاح في المرّة الوحدة؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "الشكل صحيح، أما بدّلت احتمال النجاح باحتمال الفشل: شنوّة "
-    },
-    {
-     "fr": "l'événement"
-    },
-    {
-     "ar": " اللي نعدّوه؟"
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.2.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.p_of_complement",
-  "skillId": "complement-event",
-  "category": "math",
-  "description": "The probability of one trial taken from the opposite event (no ball 0).",
-  "signature": "p = 3/10",
-  "title": "Prendre p de l’événement contraire",
-  "why": "p est la probabilité du succès d’une épreuve, pas celle de son contraire.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "هذا احتمال "
-    },
-    {
-     "fr": "l'événement"
-    },
-    {
-     "ar": " ولا احتمال العكس؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "هذا احتمال إنّو ما فماش حتى صفر. النجاح هو على الأقل صفر واحد: شنوّة احتمالو؟"
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.2.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.variance_for_mean",
-  "skillId": "binomial-mean",
-  "category": "math",
-  "description": "n·p·q, the variance, given for the mean E(Y) = n·p.",
-  "signature": "n·(7/10)·(3/10)",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "هذا المتوسّط ولا التبعثر؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "هذا هو التبعثر. المتوسّط هو عدد المرّات ضرب احتمال النجاح."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.2.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.solve_multiplies",
-  "skillId": "fractions-operations",
-  "category": "math",
-  "description": "n·p ≥ 5 solved by multiplying 5 by p instead of dividing.",
-  "signature": "5 × 7/10",
-  "title": "Multiplier au lieu de diviser pour trouver n",
-  "why": "Pour isoler n, on divise les deux côtés par p.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "باش نلقاو العدد، نضربو ولا نقسمو؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "العددين صحاح. أما باش نفكّو العدد من الضرب، نقسمو."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.2.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.rounds_down",
-  "skillId": "binomial-mean",
-  "category": "math",
-  "description": "The whole number below the bound: its mean is under the target.",
-  "signature": "7 for n ≥ 50/7",
-  "title": "Arrondir n vers le bas",
-  "why": "n doit vérifier l’inégalité. L’entier juste en dessous est trop petit : on prend l’entier juste au-dessus.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "العدد هذا يعطي متوسّط يوصل للمطلوب؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "هذا العدد تحت الحدّ: المتوسّط متاعو ما يوصلش. نخذو أوّل عدد صحيح بعد الحدّ."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.2.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.law_event_extra_value",
-  "skillId": "event-as-set",
-  "category": "math",
-  "description": "A value of X outside the event is added in (0 counted in X ≤ −0,4, or the bound rounded to a whole value).",
-  "signature": "1/10 + 2/5 + 3/10 for P(X ≤ −0,4)",
-  "title": "Ajouter une valeur qui n’est pas dans l’événement",
-  "why": "On garde seulement les valeurs de X qui vérifient la condition. Compare chaque valeur à la borne avant de l’ajouter.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "كل قيمة زدتها، تحقّق الشرط؟ قارنها بالحدّ."
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "زدت قيمة ما تحقّقش الشرط. نخذو كان القيم اللي تحقّق الشرط، وحدة وحدة."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.3.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.law_event_missing_value",
-  "skillId": "event-as-set",
-  "category": "math",
-  "description": "A value of X in the event is left out of the sum.",
-  "signature": "1/10 alone for P(X ≤ −0,4) = P(X = −2) + P(X = −1)",
-  "title": "Oublier une valeur de l’événement",
-  "why": "L’événement contient toutes les valeurs de X qui vérifient la condition : on ajoute la probabilité de chacune.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "فمّا قيمة أخرى تحقّق الشرط؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "نسيت قيمة تحقّق الشرط: نزيدو الاحتمال متاعها."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.3.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.event_for_intersection",
-  "skillId": "conditional-probability",
-  "category": "math",
-  "description": "P(A) used where P(A ∩ B) is needed: the condition is forgotten in the numerator.",
-  "signature": "3/10 ÷ 2/10 = 3/2 for P((X = 0)/M)",
-  "title": "Prendre P(A) au lieu de P(A ∩ B)",
-  "why": "Sachant B, on ne garde que les tirages où B est réalisé : au numérateur, c’est P(A ∩ B).",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "حسبت "
-    },
-    {
-     "fr": "les tirages"
-    },
-    {
-     "ar": " اللي فيهم الشرط زادة؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "نسيت الشرط: في "
-    },
-    {
-     "fr": "le numérateur"
-    },
-    {
-     "ar": " نحسبو "
-    },
-    {
-     "fr": "l'intersection"
-    },
-    {
-     "ar": "، موش "
-    },
-    {
-     "fr": "l'événement"
-    },
-    {
-     "ar": " وحدو."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.3.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.rank_k_failures",
-  "skillId": "binomial-law",
-  "category": "math",
-  "description": "k failures before the first success instead of k − 1.",
-  "signature": "(1/9)^k × 8/9 for P(Y = k)",
-  "title": "Compter k échecs avant le premier succès",
-  "why": "Le premier succès arrive à la k-ième épreuve : avant lui, il y a k − 1 épreuves, toutes des échecs.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "قبل "
-    },
-    {
-     "fr": "le premier succès"
-    },
-    {
-     "ar": "، قدّاش من مرّة فشلنا؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "قبل "
-    },
-    {
-     "fr": "le premier succès"
-    },
-    {
-     "ar": " عدد المرّات اللي فشلنا فيهم أقل بواحد من الرتبة متاعو."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.3.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.rank_forgets_success",
-  "skillId": "binomial-law",
-  "category": "math",
-  "description": "Only the failures before the first success are multiplied: the success itself is forgotten.",
-  "signature": "(1/9)^(k−1) for P(Y = k)",
-  "title": "Oublier le succès à la fin",
-  "why": "Y = k veut dire : des échecs, puis un succès à la k-ième épreuve. Sa probabilité p entre aussi dans le produit.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "في المرّة الأخيرة شنوّة صار؟ حسبتها؟"
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "حسبت "
-    },
-    {
-     "fr": "les échecs"
-    },
-    {
-     "ar": "، أمّا نسيت "
-    },
-    {
-     "fr": "le succès"
-    },
-    {
-     "ar": " في الآخر: نضربو زادة في الاحتمال متاعو."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.3.0",
-   "source": "authored",
-   "status": "ok"
-  }
- },
- {
-  "id": "mut.smallest_n_rounds_down",
-  "skillId": "inequalities",
-  "category": "math",
-  "description": "The whole number just below the bound: the inequation does not hold there.",
-  "signature": "n = 20 for n ≥ 20,6",
-  "title": "Prendre l’entier sous la borne",
-  "why": "n doit vérifier l’inégalité. L’entier juste en dessous de la borne ne la vérifie pas : on prend l’entier juste au-dessus.",
-  "feedback": {
-   "ar": [
-    {
-     "ar": "العدد هذا يحقّق "
-    },
-    {
-     "fr": "l'inéquation"
-    },
-    {
-     "ar": "؟ جرّبو."
-    }
-   ]
-  },
-  "feedbackConfirmed": {
-   "ar": [
-    {
-     "ar": "العدد هذا تحت الحدّ، ما يحقّقش "
-    },
-    {
-     "fr": "l'inéquation"
-    },
-    {
-     "ar": ". نخذو أوّل عدد صحيح بعد الحدّ."
-    }
-   ]
-  },
-  "trust": {
-   "reviewed": false,
-   "contentVersion": "mut-law-0.3.0",
-   "source": "authored",
-   "status": "ok"
-  }
- }
 ]

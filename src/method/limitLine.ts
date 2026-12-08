@@ -55,6 +55,7 @@ import {
   type WrittenLimit,
 } from '../engine/limit';
 import * as Q from '../engine/rational';
+import { judgeSequenceLimit, type SeqLimitSpec } from './sequenceLimit';
 import {
   INF,
   NE,
@@ -140,6 +141,12 @@ export interface LimitSpec {
    * his letter's line).
    */
   letter?: { name: string; spec: LimitSpec };
+  /**
+   * Pack E (`line.limit_n`): a limit of a sequence as n → +∞, judged by the
+   * sequence judge (src/method/sequenceLimit.ts) on the engine's terms; the
+   * other fields only describe it (the reveal, the pad). Absent: off.
+   */
+  sequence?: SeqLimitSpec;
 }
 
 /** Words of a line that are never letters multiplied (lim, the functions). */
@@ -739,6 +746,9 @@ export function judgeLimitLine(
   raw: string,
   earlier: readonly string[] = [],
 ): LimitVerdict {
+  if (spec.sequence) {
+    return judgeSequenceLimit(spec.sequence, accepted, raw);
+  }
   const last = accepted[accepted.length - 1];
   if (last !== undefined && squash(last) === squash(raw)) {
     return { kind: 'unchanged' };

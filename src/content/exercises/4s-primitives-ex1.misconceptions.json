@@ -1,0 +1,816 @@
+[
+  {
+    "id": "mut.pr1_power_no_divide",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The power raised by one without dividing by the new power.",
+    "signature": "x² → x³ (no 1/3)",
+    "title": "Monter la puissance sans diviser",
+    "why": "Une primitive de xⁿ est xⁿ⁺¹/(n + 1) : on divise par la nouvelle puissance. Dérive ta réponse pour le voir.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ الجواب متاعك: ترجع "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Dérive ta réponse : retrouves-tu la fonction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي "
+        },
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " يطلع بواحد، نقسمو عليه."
+        }
+      ],
+      "simple": "Quand l'exposant monte de un, on divise par lui."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_derive_instead",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The derivative written instead of a primitive.",
+    "signature": "F = f′",
+    "title": "Dériver au lieu de chercher une primitive",
+    "why": "Une primitive F vérifie F′ = f : on cherche une fonction dont la dérivée est f, pas la dérivée de f.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع جوابك تعطي "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La dérivée de ta réponse redonne-t-elle la fonction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "une primitive"
+        },
+        {
+          "ar": " نشتقّوها نلقاو "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": ": هي العكس متاع "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On dérive une primitive pour retrouver la fonction : c'est l'inverse de la dérivée."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_lost_quarter",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The factor 1/(n + 1) lost in a primitive of u′uⁿ.",
+    "signature": "(x² + x + 3)⁴ instead of (x² + x + 3)⁴/4",
+    "title": "Oublier de diviser par la nouvelle puissance",
+    "why": "La dérivée de uⁿ⁺¹ est (n + 1)u′uⁿ : pour retrouver u′uⁿ, on divise par n + 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ جوابك: يطلع عدد زايد قدّام؟"
+        }
+      ],
+      "simple": "Dérive ta réponse : un nombre en trop apparaît-il devant ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي نشتقّو، "
+        },
+        {
+          "fr": "la puissance"
+        },
+        {
+          "ar": " تهبط قدّام: نقسمو عليها من الأوّل."
+        }
+      ],
+      "simple": "En dérivant, la puissance descend devant : on divise par elle dès le départ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_kept_uprime",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "u′ kept in front of the primitive of u′uⁿ.",
+    "signature": "(2x + 1)(x² + x + 3)⁴/4",
+    "title": "Garder u′ dans la primitive",
+    "why": "Dans u′uⁿ, le u′ disparaît dans la primitive : il revient tout seul quand on dérive uⁿ⁺¹.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "u'"
+        },
+        {
+          "ar": " تبقى في "
+        },
+        {
+          "fr": "la primitive"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "u′ reste-t-il dans la primitive ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "u'"
+        },
+        {
+          "ar": " ترجع وحدها كي نشتقّو، ما نكتبوهاش."
+        }
+      ],
+      "simple": "u′ revient seul quand on dérive : on ne l'écrit pas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_sign_inverse",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The minus sign of −1/u (or of −1/x²) lost.",
+    "signature": "1/(x − 2) instead of −1/(x − 2)",
+    "title": "Oublier le signe moins de −1/u",
+    "why": "La dérivée de 1/u est −u′/u² : une primitive de u′/u² est donc −1/u, avec le signe moins.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ "
+        },
+        {
+          "fr": "un sur u"
+        },
+        {
+          "ar": ": شنوّة "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": " اللي يطلع؟"
+        }
+      ],
+      "simple": "Dérive un sur u : quel signe apparaît ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "un sur u"
+        },
+        {
+          "ar": " فيها "
+        },
+        {
+          "fr": "moins"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "une primitive"
+        },
+        {
+          "ar": " زادة."
+        }
+      ],
+      "simple": "La dérivée de un sur u a un moins : la primitive aussi."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_sqrt_double",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Twice √u written for a primitive of u′/(2√u).",
+    "signature": "2√(x² + 5)",
+    "title": "Doubler la racine carrée",
+    "why": "La dérivée de √u est u′ divisé par deux fois √u : une primitive de cette forme est donc √u, sans facteur deux.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "u"
+        },
+        {
+          "ar": ": شنوّة يطلع؟"
+        }
+      ],
+      "simple": "Dérive la racine carrée de u : qu'obtiens-tu ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " فيها زوز في "
+        },
+        {
+          "fr": "le dénominateur"
+        },
+        {
+          "ar": ": ما نزيدوش زوز."
+        }
+      ],
+      "simple": "La dérivée de la racine a un deux au dénominateur : on n'ajoute pas de deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_sqrt_half",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Half of √u written instead of √u (or of 2√x).",
+    "signature": "√x/2 instead of 2√x",
+    "title": "Diviser la racine carrée au lieu de la multiplier",
+    "why": "Une primitive de 1/√x est le double de √x : la dérivée de √x est la moitié de 1/√x, et le double compense cette moitié.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ جوابك: تلقى "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " ولا ربعها؟"
+        }
+      ],
+      "simple": "Dérive ta réponse : retrouves-tu la fonction ou son quart ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نضربو في زوز، موش نقسمو."
+        }
+      ],
+      "simple": "On multiplie par deux, on ne divise pas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_lost_half",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The factor 1/2 lost when the numerator is only half of u′.",
+    "signature": "−1/(x² + 2x + 3)",
+    "title": "Oublier le facteur un demi",
+    "why": "Ici u′ vaut deux fois x + 1 : le numérateur x + 1 est la moitié de u′, donc la primitive garde le facteur un demi.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "احسب "
+        },
+        {
+          "fr": "u'"
+        },
+        {
+          "ar": ": هي "
+        },
+        {
+          "fr": "le numérateur"
+        },
+        {
+          "ar": " ولا زوز ضربو؟"
+        }
+      ],
+      "simple": "Calcule u′ : est-ce le numérateur ou deux fois lui ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le numérateur"
+        },
+        {
+          "ar": " نصّ "
+        },
+        {
+          "fr": "u'"
+        },
+        {
+          "ar": ": النصّ يبقى في "
+        },
+        {
+          "fr": "la primitive"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le numérateur est la moitié de u′ : le demi reste dans la primitive."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_constant_sign",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The constant k written with the wrong sign.",
+    "signature": "k = 81/4 instead of −81/4",
+    "title": "Se tromper de signe sur la constante",
+    "why": "On écrit la condition avec k et on résout : si la primitive sans k vaut a en ce point, a + k doit être nul, donc k = −a, de signe contraire à a.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عوّض في "
+        },
+        {
+          "fr": "la primitive"
+        },
+        {
+          "ar": ": تعطي صفر؟"
+        }
+      ],
+      "simple": "Remplace dans la primitive : obtiens-tu zéro ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اكتب الشرط بـ "
+        },
+        {
+          "fr": "k"
+        },
+        {
+          "ar": " وحلّو: "
+        },
+        {
+          "fr": "k"
+        },
+        {
+          "ar": " تجي بعكس "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Écris la condition avec k et résous : k vient avec le signe opposé."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_sqrt_inner",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The factor u′ = 2 lost in the derivative of √(2x + 1).",
+    "signature": "(√(2x + 1))′ = 1/(2√(2x + 1))",
+    "title": "Oublier u′ dans la dérivée de √u",
+    "why": "La dérivée de √u est u′ divisée par le double de √u. Ici u′ est le double de 1 : ce double se simplifie avec celui du dénominateur, il reste 1/√u.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "u'"
+        },
+        {
+          "ar": " قدّاش هنا؟"
+        }
+      ],
+      "simple": "Combien vaut u′ ici ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "u'"
+        },
+        {
+          "ar": " زوز: تتنحّى مع الزوز اللي في "
+        },
+        {
+          "fr": "le dénominateur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "u′ vaut deux : il se simplifie avec le deux du dénominateur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pr1_product_as_product",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The derivative of a product taken as the product of the derivatives.",
+    "signature": "(uv)′ = u′v′",
+    "title": "Dériver un produit facteur par facteur",
+    "why": "La dérivée d'un produit est u′v + uv′, pas u′v′.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "produit"
+        },
+        {
+          "ar": " قدّاش من "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " فيها؟"
+        }
+      ],
+      "simple": "Combien de termes dans la dérivée d'un produit ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "termes"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "u'v"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "uv'"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Deux termes : u′v et uv′."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pr1_unique",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "A primitive taken as the only one (the constant forgotten).",
+    "signature": "F est la seule primitive",
+    "title": "Croire qu'il y a une seule primitive",
+    "why": "Si F est une primitive de f, F + k en est une aussi pour tout réel k : sa dérivée est la même.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زيد عدد لـ "
+        },
+        {
+          "fr": "F"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " تتبدّل؟"
+        }
+      ],
+      "simple": "Ajoute un nombre à F : la dérivée change-t-elle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع عدد صفر: "
+        },
+        {
+          "fr": "F"
+        },
+        {
+          "ar": " زايد عدد هي زادة "
+        },
+        {
+          "fr": "primitive"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La dérivée d'un nombre est nulle : F plus un nombre est aussi une primitive."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pr1_primitive_vs_derivative",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Primitive and derivative swapped (F = f′, or F = f + k).",
+    "signature": "F = f′",
+    "title": "Confondre primitive et dérivée",
+    "why": "F est une primitive de f quand F′ = f : c'est F qu'on dérive, pour retrouver f.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون نشتقّو: "
+        },
+        {
+          "fr": "F"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Qui dérive-t-on : F ou f ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نشتقّو "
+        },
+        {
+          "fr": "F"
+        },
+        {
+          "ar": " باش نلقاو "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On dérive F pour retrouver f."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pr1_forget_constant",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The first primitive found taken as the one with the condition.",
+    "signature": "G = (x² + x + 3)⁴/4",
+    "title": "Oublier la constante avant la condition",
+    "why": "La primitive trouvée n'a aucune raison de vérifier la condition : on lui ajoute k, et la condition donne k.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب "
+        },
+        {
+          "fr": "la primitive"
+        },
+        {
+          "ar": " في العدد متاع الشرط: تعطي اللي يلزم؟"
+        }
+      ],
+      "simple": "Essaie la primitive au nombre de la condition : donne-t-elle ce qu'il faut ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نزيدو "
+        },
+        {
+          "fr": "k"
+        },
+        {
+          "ar": "، والشرط يعطيها."
+        }
+      ],
+      "simple": "On ajoute k, et la condition le donne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pr1_condition_on_f",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The condition written on f instead of on its primitive.",
+    "signature": "g(−1) = 0",
+    "title": "Écrire la condition sur f",
+    "why": "La condition « qui s'annule en a » porte sur la primitive : on l'écrit avec F, pas avec f.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الشرط على شكون: "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "la primitive"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La condition porte sur qui : la fonction ou la primitive ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الشرط على "
+        },
+        {
+          "fr": "la primitive"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La condition porte sur la primitive."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pr1_condition_swapped",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The point and the value of the condition swapped.",
+    "signature": "G(0) = −1 instead of G(−1) = 0",
+    "title": "Inverser le point et la valeur",
+    "why": "« Qui s'annule en a » veut dire que G vaut zéro au point a : a est le point, zéro est la valeur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اقرا الشرط: شنوّة العدد اللي نعوّضو بيه "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Relis la condition : par quel nombre remplace-t-on x ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يتعوّض بالعدد اللي بعد "
+        },
+        {
+          "fr": "en"
+        },
+        {
+          "ar": "، و "
+        },
+        {
+          "fr": "la valeur"
+        },
+        {
+          "ar": " صفر."
+        }
+      ],
+      "simple": "On remplace x par le nombre après « en », et la valeur est zéro."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-primitives-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

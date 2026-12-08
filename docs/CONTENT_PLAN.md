@@ -126,5 +126,9 @@ Pieces do not wait for each other unless one needs another (the transformations 
 - [x] C, pack A exact values (2026-12-07): exact lines, `fn_value`, `num_exact`, rounding, tan⁻¹ / log / E(x), `topExact`; 754 rows ok, 18 exercises buildable (MISSING_PIECES.md section 4)
 - [x] C, pack B1 letters and sets (2026-12-07): `letter_lines`, `num_claim`, β, `fn_equiv` `variable` / `constants` / `set: true`, `fn_limit_lines` `param` / `variable`, `src/engine/intervals.ts`; 830 rows ok, 22 exercises buildable (MISSING_PIECES.md section 4). Pilot `3s-aa-lim-4` not built yet
 - [x] C, pilot `4sab-ln-2` = app exercise `4s-ln-ex2` (2026-12-07): stage 0 approved («Yes, all four»), stages 1 to 4 «Ready», in the ln chapters of M, SE, ST and SI (first shared exercise: no `section`, D128 note in DECISIONS.md); `npm run check` green apart from the known timeouts. Left: stage 5 on the simulator, teacher reading
+- [x] D, batch D1 (2026-12-08): the B1 pilot `3s-limites-ex4` and 20 more exercises behind packs A and B1 (1ère 1, 3ème 17, Bac 3), all stage 4 «Ready», simulator spot-check with the AI off; log `docs/content/D_BATCH1.md`; committed 0b43e55 with Pack 0, A, B1. Left: owner plays 2 or 3 (D5), teacher reading, «Bientôt» généralités ex4 Q4
+- [ ] C, pack C analysis completion (pilot `4s-aa-pri-1` primitives; `curve_draw` mockup first)
+- [ ] C, pack M probability additions (pilot `4s-ps-proba-2`), started 2026-12-08 beside C and E (owner: «start 3 packs at once», all Opus high)
+- [ ] C, pack E sequences (pilot `4sab-sui-2`; `SequenceExplorer` mockup first), started 2026-12-08
 - [ ] C/D pieces and batches (one line each, added after B4)
 - [ ] E launch

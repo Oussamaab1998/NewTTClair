@@ -641,6 +641,11 @@ export const plot = {
   axisWidth: 1,
   guideWidth: 1,
   markerRadius: 5,
+  /** Grid placer (curve_draw): dashed guides to a placed point, the chosen chip's edge, the step value's width. */
+  placeGuideWidth: 2,
+  placeDash: '3 3',
+  chipOnBorder: 2,
+  stepValueMinWidth: 24,
   labelSize: 12,
   /** Dash pattern of guides and of the negative part of a sign-colored curve. */
   dash: '6 4',

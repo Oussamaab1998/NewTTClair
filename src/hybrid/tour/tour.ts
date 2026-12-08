@@ -67,6 +67,9 @@ import ex4sDerivabiliteEx2 from '../../content/trips.4s-derivabilite-ex2.json';
 import ex3sEtudeEx4 from '../../content/trips.3s-etude-ex4.json';
 import ex3sNombreDeriveEx5 from '../../content/trips.3s-nombre-derive-ex5.json';
 import ex4sExpEx2 from '../../content/trips.4s-exp-ex2.json';
+import ex4sPrimitivesEx1 from '../../content/trips.4s-primitives-ex1.json';
+import ex4sSuitesEx1 from '../../content/trips.4s-suites-ex1.json';
+import ex4sProbabilitesEx2 from '../../content/trips.4s-probabilites-ex2.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import type { QuestionCtx } from '../conductor/conductor';
 import type { ActOut, ConductorState, Reason } from '../conductor/types';
@@ -136,6 +139,9 @@ const SOURCES: readonly unknown[] = [
   ex3sEtudeEx4,
   ex3sNombreDeriveEx5,
   ex4sExpEx2,
+  ex4sPrimitivesEx1,
+  ex4sSuitesEx1,
+  ex4sProbabilitesEx2,
   // new-exercise: sources
 ];
 export const TRIP_FILE_ISSUES: string[] = [];

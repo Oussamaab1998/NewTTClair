@@ -26,6 +26,7 @@ import type { Rich } from '../content/schema';
 import type { ExprSpec } from './exprLine';
 import type { LimitSpec } from './limitLine';
 import type { RelationSpec } from './relationLine';
+import type { PlaceBoard, PlaceSpec } from './placeLine';
 
 export type Order = 'unordered' | 'ordered';
 /** A plan-card key of a template (the urn templates have total, fav, ratio). */
@@ -99,6 +100,12 @@ export interface GraphNode {
    * it (`notationOf`).
    */
   limit?: LimitSpec;
+  /**
+   * A placement step (pack C, `tpl.curve_draw`): he places points and lines
+   * on the paper's grid; his line is the placement (src/method/placeLine.ts),
+   * judged within half a grid step, never by value: `value` is 0.
+   */
+  place?: PlaceSpec;
 }
 
 /**
@@ -107,7 +114,10 @@ export interface GraphNode {
  * values skips the node.
  */
 export const isLineNode = (n: GraphNode): boolean =>
-  n.expr !== undefined || n.relation !== undefined || n.limit !== undefined;
+  n.expr !== undefined ||
+  n.relation !== undefined ||
+  n.limit !== undefined ||
+  n.place !== undefined;
 
 /** The keys a step's line needs beyond its letters (keys.ts `padLayers`). */
 export interface StepNotation {
@@ -157,6 +167,13 @@ export interface StepNotation {
   rootLetter?: string;
   /** A ⇔ chain that ends on a set (pack B1, `line.solution_set`): the set keys. */
   sets?: boolean;
+  /**
+   * Pack E (`line.sequence`): the sequence terms his lines may write, as
+   * chips (`u(n)`, `u(n+1)`, `v(n)`, `u(0)`); n then takes the x key's place.
+   */
+  terms?: readonly string[];
+  /** A placement step (pack C): the grid to place on, in place of the pad. */
+  place?: PlaceBoard;
 }
 
 export const MORE_FUNCTIONS = ['arctan', 'log', 'floor'] as const;
@@ -174,10 +191,39 @@ function otherIntLetters(n: GraphNode): string[] {
   return (letters ?? []).map(l => l.name).filter(x => x !== 'n');
 }
 
+/**
+ * A step with sequence terms (pack E): its own judge's keys, n in the x
+ * key's place, and the terms as chips; null for any other step.
+ */
+function sequenceNotation(n: GraphNode): StepNotation | null {
+  const tiles = n.expr?.terms?.tiles ?? n.relation?.terms?.tiles ?? n.limit?.sequence?.terms.tiles;
+  if (tiles === undefined) {
+    return null;
+  }
+  if (n.limit !== undefined) {
+    return { limits: true, realLetters: ['n'], terms: tiles };
+  }
+  if (n.expr?.exact === true) {
+    return { exact: true, terms: tiles };
+  }
+  const r = n.relation;
+  if (r?.kind === 'numbers') {
+    return { relations: true, exact: true, terms: tiles };
+  }
+  return {
+    ...(r && { relations: true }),
+    realLetters: ['n'],
+    terms: tiles,
+  };
+}
+
 /** The notation a node's lines are written with, or null (no new keys). */
 export function notationOf(n: GraphNode | undefined): StepNotation | null {
   if (!n) {
     return null;
+  }
+  if (n.place) {
+    return { place: n.place.board };
   }
   const fns = moreFunctionsOf(n);
   const base = notationOfJudge(n);
@@ -185,6 +231,10 @@ export function notationOf(n: GraphNode | undefined): StepNotation | null {
 }
 
 function notationOfJudge(n: GraphNode): StepNotation | null {
+  const seq = sequenceNotation(n);
+  if (seq) {
+    return seq;
+  }
   if (n.limit !== undefined) {
     const l = n.limit;
     const names = Object.keys(l.names ?? {});

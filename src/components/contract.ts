@@ -37,6 +37,8 @@ export const COMPONENT_NAMES = [
   'CurveCompare',
   'SequenceExplorer',
   'InverseMirror',
+  // Pack C (tpl.curve_draw): placing points and lines on the paper's grid.
+  'GridPlacer',
   // Generic primitives (COMPONENT_CATALOG.md)
   'ParameterPlayground',
   'PredictReveal',

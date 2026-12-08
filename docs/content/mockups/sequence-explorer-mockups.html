@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SequenceExplorer — 3 options (maquettes, Pack E)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #f4f1ea; margin: 0; padding: 24px; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #666; font-size: 13px; margin-bottom: 20px; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 360px; }
+  .opt h2 { font-size: 15px; margin: 0 0 6px; }
+  .opt p.note { font-size: 12px; color: #555; margin: 8px 2px; line-height: 1.4; }
+  .phone { width: 340px; background: #fffdf8; border-radius: 28px; border: 1px solid #ddd5c4; box-shadow: 0 4px 16px rgba(0,0,0,.08); padding: 16px 14px 18px; }
+  .card { background: #fff; border: 1px solid #e6dfd0; border-radius: 14px; padding: 12px; }
+  .q { font-size: 13px; color: #333; margin-bottom: 8px; }
+  .math { font-family: "Times New Roman", serif; font-style: italic; direction: ltr; }
+  .derja { direction: rtl; text-align: right; font-size: 14px; background: #f7f3ea; border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+  .derja .tag { font-size: 10px; color: #a57d2c; display: block; direction: ltr; text-align: left; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; direction: ltr; }
+  td, th { border: 1px solid #e6dfd0; padding: 3px 4px; text-align: center; }
+  th { background: #f7f3ea; font-weight: 600; }
+  .slider { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-top: 8px; direction: ltr; }
+  .slider input { flex: 1; }
+  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  .btn { flex: 1; text-align: center; border-radius: 10px; padding: 8px; font-size: 13px; border: 1px solid #2d6a4f; color: #2d6a4f; background: #fff; cursor: pointer; }
+  .btn.main { background: #2d6a4f; color: #fff; }
+  .choice { display: block; border: 1px solid #ddd; border-radius: 10px; padding: 6px 10px; margin: 5px 0; font-size: 13px; background: #fff; }
+  .step { border-left: 4px solid #2d6a4f; padding: 6px 10px; margin: 6px 0; background: #f2f8f4; border-radius: 0 10px 10px 0; font-size: 13px; }
+  .step.todo { border-color: #c9b98f; background: #faf7ef; color: #888; }
+  .sq { display: inline-block; width: 9px; height: 9px; margin-right: 4px; }
+</style>
+</head>
+<body>
+<h1>comp.SequenceExplorer — 3 options à choisir</h1>
+<div class="sub">Maquettes statiques sur le pilote 4sab-sui-2 : u₀ = 3, uₙ₊₁ = (uₙ + 4)/(uₙ + 1). Rien n'est construit. Les valeurs viennent du calcul (ici en JS, dans l'app : src/engine/sequences.ts). Le texte en derja est un brouillon, à relire par un enseignant.</div>
+
+<div class="row">
+
+<!-- ===================== A ===================== -->
+<div class="opt">
+  <h2>A · Les points (n, uₙ) et la bande ε</h2>
+  <div class="phone"><div class="card">
+    <div class="q">Bouge ε. À partir de quel rang tous les points restent dans la bande ?</div>
+    <svg id="svgA" viewBox="0 0 310 200" width="310" height="200"></svg>
+    <div class="slider"><span class="math">ε</span><input id="eps" type="range" min="1" max="40" value="20"><span id="epsv" class="math"></span></div>
+    <table id="tabA"></table>
+    <div class="derja"><span class="tag">derja — à relire</span>كل ما تصغّر الشريط، الرتبة تكبر، أما النقاط ديما يرجعو للداخل.</div>
+    <span class="choice">À partir de n = <b id="rankA">?</b> — je le tape</span>
+  </div></div>
+  <p class="note">Pour : la définition de la limite devient visible ; marche pour toutes les suites (explicites, sommes). Contre : un geste de plus (le curseur) ; le tableau prend de la place sur un petit écran.</p>
+</div>
+
+<!-- ===================== B ===================== -->
+<div class="opt">
+  <h2>B · La toile (escalier) sur y = f(x) et y = x</h2>
+  <div class="phone"><div class="card">
+    <div class="q">Appuie sur « Terme suivant » : où va le point ?</div>
+    <svg id="svgB" viewBox="0 0 310 230" width="310" height="230"></svg>
+    <div class="btns"><div class="btn" id="resetB">Revenir à u₀</div><div class="btn main" id="nextB">Terme suivant</div></div>
+    <div class="derja"><span class="tag">derja — à relire</span>شوف: النقطة تدور حول 2، مرة فوق مرة تحت.</div>
+    <span class="choice">Les termes tournent autour de <b>?</b> — je choisis : 1 · 2 · 3</span>
+  </div></div>
+  <p class="note">Pour : montre pourquoi uₙ n'est pas monotone ici et pourquoi la limite est le point fixe f(x) = x (question 2c / seq_limit). Contre : seulement pour uₙ₊₁ = f(uₙ) ; une lecture nouvelle pour beaucoup d'élèves.</p>
+</div>
+
+<!-- ===================== C ===================== -->
+<div class="opt">
+  <h2>C · La récurrence pas à pas (domino)</h2>
+  <div class="phone"><div class="card">
+    <div class="q">Montre que uₙ &gt; 0 pour tout n.</div>
+    <div class="step">Init. <span class="math">u₀ = 3 &gt; 0</span> ✓</div>
+    <div class="step">Hypothèse : <span class="math">uₖ &gt; 0</span> pour un k.</div>
+    <div class="step todo">Hérédité : <span class="math">uₖ₊₁ = (uₖ + 4)/(uₖ + 1)</span> … ?</div>
+    <svg id="svgC" viewBox="0 0 310 80" width="310" height="80"></svg>
+    <div class="slider"><span>uₖ =</span><input id="uk" type="range" min="1" max="60" value="10"><span id="ukv" class="math"></span></div>
+    <div class="derja"><span class="tag">derja — à relire</span>جرّب أي uₖ موجب: uₖ₊₁ يطلع ديما موجب. هذا هو الوراثة.</div>
+    <span class="choice">Pourquoi uₖ₊₁ &gt; 0 ? — je choisis : numérateur &gt; 0 et dénominateur &gt; 0 · …</span>
+  </div></div>
+  <p class="note">Pour : colle à la preuve (seq_induction : init, hérédité) que l'élève écrit ensuite au tableau ; le curseur fait « essayer » l'hypothèse. Contre : n'aide pas pour les limites ; proche de ce que le tableau fait déjà.</p>
+</div>
+
+</div>
+
+<p class="sub" style="margin-top:22px">Proposition : A en premier (sert à toutes les suites), B comme deuxième vue pour les suites récurrentes. Couleurs jamais seules : bande en pointillé + texte, points pleins/creux.</p>
+
+<script>
+const f = x => (x + 4) / (x + 1);
+const U = [3]; for (let i = 1; i <= 14; i++) U.push(f(U[i - 1]));
+const NS = 'http://www.w3.org/2000/svg';
+const el = (svg, name, attrs, text) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; svg.appendChild(e); return e; };
+
+// ---- A
+function drawA() {
+  const eps = Number(document.getElementById('eps').value) / 40;
+  document.getElementById('epsv').textContent = eps.toFixed(3);
+  const s = document.getElementById('svgA'); s.innerHTML = '';
+  const X = n => 30 + n * 19, Y = v => 180 - (v - 1) * 65;
+  el(s, 'line', { x1: 30, y1: 180, x2: 300, y2: 180, stroke: '#999' });
+  el(s, 'line', { x1: 30, y1: 10, x2: 30, y2: 180, stroke: '#999' });
+  el(s, 'rect', { x: 30, y: Y(2 + eps), width: 270, height: Y(2 - eps) - Y(2 + eps), fill: '#2d6a4f22', stroke: '#2d6a4f', 'stroke-dasharray': '4 3' });
+  el(s, 'line', { x1: 30, y1: Y(2), x2: 300, y2: Y(2), stroke: '#2d6a4f', 'stroke-width': 1 });
+  el(s, 'text', { x: 4, y: Y(2) + 4, 'font-size': 11 }, '2');
+  el(s, 'text', { x: 4, y: Y(3) + 4, 'font-size': 11 }, '3');
+  el(s, 'text', { x: 290, y: 195, 'font-size': 11 }, 'n');
+  let rank = 0; U.forEach((v, n) => { if (Math.abs(v - 2) >= eps) rank = n + 1; });
+  U.forEach((v, n) => {
+    const inside = Math.abs(v - 2) < eps;
+    el(s, 'circle', { cx: X(n), cy: Y(v), r: 4, fill: inside ? '#2d6a4f' : '#fff', stroke: inside ? '#2d6a4f' : '#b5462f', 'stroke-width': 2 });
+  });
+  document.getElementById('rankA').textContent = rank;
+  const t = document.getElementById('tabA');
+  t.innerHTML = '<tr><th>n</th>' + [0,1,2,3,4,5].map(n => `<td>${n}</td>`).join('') + '</tr><tr><th>uₙ</th>' + [0,1,2,3,4,5].map(n => `<td>${U[n].toFixed(3)}</td>`).join('') + '</tr>';
+}
+document.getElementById('eps').oninput = drawA; drawA();
+
+// ---- B
+let stepB = 0;
+function drawB() {
+  const s = document.getElementById('svgB'); s.innerHTML = '';
+  const X = x => 20 + (x - 0.5) * 95, Y = y => 215 - (y - 0.5) * 70;
+  el(s, 'line', { x1: 20, y1: 215, x2: 305, y2: 215, stroke: '#999' });
+  el(s, 'line', { x1: 20, y1: 5, x2: 20, y2: 215, stroke: '#999' });
+  el(s, 'line', { x1: X(0.5), y1: Y(0.5), x2: X(3.5), y2: Y(3.5), stroke: '#777', 'stroke-dasharray': '5 3' });
+  el(s, 'text', { x: X(3.1), y: Y(3.4), 'font-size': 11 }, 'y = x');
+  let d = ''; for (let x = 0.5; x <= 3.5; x += 0.05) d += (d ? 'L' : 'M') + X(x) + ' ' + Y(f(x));
+  el(s, 'path', { d, fill: 'none', stroke: '#2d6a4f', 'stroke-width': 2 });
+  el(s, 'text', { x: X(0.6), y: Y(3.3), 'font-size': 11, fill: '#2d6a4f' }, 'y = f(x)');
+  let p = 'M' + X(U[0]) + ' ' + Y(0.5);
+  for (let i = 0; i < stepB; i++) p += 'L' + X(U[i]) + ' ' + Y(U[i + 1]) + 'L' + X(U[i + 1]) + ' ' + Y(U[i + 1]);
+  el(s, 'path', { d: p, fill: 'none', stroke: '#b5462f', 'stroke-width': 1.5 });
+  for (let i = 0; i <= stepB; i++) { el(s, 'circle', { cx: X(U[i]), cy: 215, r: 3, fill: '#b5462f' }); }
+  el(s, 'text', { x: X(U[stepB]) - 8, y: 228, 'font-size': 10 }, 'u' + String(stepB).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c]).join(''));
+}
+document.getElementById('nextB').onclick = () => { stepB = Math.min(stepB + 1, 8); drawB(); };
+document.getElementById('resetB').onclick = () => { stepB = 0; drawB(); };
+drawB();
+
+// ---- C
+function drawC() {
+  const uk = Number(document.getElementById('uk').value) / 10;
+  const next = f(uk);
+  document.getElementById('ukv').textContent = uk.toFixed(1) + ' → uₖ₊₁ = ' + next.toFixed(3);
+  const s = document.getElementById('svgC'); s.innerHTML = '';
+  const X = v => 20 + v * 45;
+  el(s, 'line', { x1: 10, y1: 40, x2: 300, y2: 40, stroke: '#999' });
+  el(s, 'rect', { x: X(0), y: 30, width: 290 - X(0), height: 20, fill: '#2d6a4f18', stroke: '#2d6a4f', 'stroke-dasharray': '4 3' });
+  el(s, 'text', { x: X(0) - 4, y: 66, 'font-size': 11 }, '0');
+  el(s, 'text', { x: 230, y: 24, 'font-size': 11, fill: '#2d6a4f' }, 'zone uₙ > 0');
+  el(s, 'circle', { cx: X(uk), cy: 40, r: 5, fill: '#fff', stroke: '#555', 'stroke-width': 2 });
+  el(s, 'circle', { cx: X(next), cy: 40, r: 5, fill: '#2d6a4f' });
+  el(s, 'path', { d: `M${X(uk)} 34 Q ${(X(uk) + X(next)) / 2} 6 ${X(next)} 34`, fill: 'none', stroke: '#b5462f', 'marker-end': '' });
+  el(s, 'text', { x: X(uk) - 6, y: 66, 'font-size': 10 }, 'uₖ');
+  el(s, 'text', { x: X(next) - 8, y: 78, 'font-size': 10, fill: '#2d6a4f' }, 'uₖ₊₁');
+}
+document.getElementById('uk').oninput = drawC; drawC();
+</script>
+</body>
+</html>

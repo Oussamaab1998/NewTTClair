@@ -1,0 +1,668 @@
+[
+  {
+    "id": "su2_index_for_term",
+    "skillId": "order-of-operations",
+    "category": "math",
+    "description": "Replaces uₙ by the rank n instead of the term before.",
+    "signature": "u₁ = (1 + 4)/(1 + 1)",
+    "title": "Le rang pris pour le terme",
+    "why": "Dans la formule de uₙ₊₁, on remplace uₙ par le terme d'avant, pas par son rang.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " هو الرتبة، موش "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "n est le rang, pas le terme."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_term_shift",
+    "skillId": "order-of-operations",
+    "category": "math",
+    "description": "Uses the term being computed inside its own formula.",
+    "signature": "u₁ = (u₁ + 4)/(u₁ + 1)",
+    "title": "Le terme calculé avec lui-même",
+    "why": "Un terme se calcule avec celui d'avant : u₁ avec u₀, u₂ avec u₁.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " يتحسب بـ اللي قبلو."
+        }
+      ],
+      "simple": "Un terme se calcule avec celui d'avant."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_init_only",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Concludes a récurrence from the first term alone.",
+    "signature": "u₀ > 0 donc uₙ > 0",
+    "title": "La récurrence sans l'hérédité",
+    "why": "Le premier terme ne dit rien des suivants : il faut aussi montrer qu'on passe de n à n + 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم "
+        },
+        {
+          "fr": "l'hérédité"
+        },
+        {
+          "ar": " زادة."
+        }
+      ],
+      "simple": "Il faut aussi l'hérédité."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_heredity_only",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Concludes a récurrence from the heredity alone.",
+    "signature": "uₙ > 0 ⇒ uₙ₊₁ > 0 donc tous",
+    "title": "La récurrence sans l'initialisation",
+    "why": "L'hérédité fait passer de n à n + 1, mais il faut un premier terme vrai pour démarrer.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم "
+        },
+        {
+          "fr": "l'initialisation"
+        },
+        {
+          "ar": " زادة."
+        }
+      ],
+      "simple": "Il faut aussi l'initialisation."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_wrong_condition",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Writes the condition of the fraction on the wrong expression.",
+    "signature": "uₙ ≠ 2",
+    "title": "La condition sur le mauvais terme",
+    "why": "La fraction existe quand son dénominateur n'est pas nul : on regarde le bas, pas le haut.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نشوفو المقام: "
+        },
+        {
+          "fr": "uₙ + 2"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On regarde le dénominateur : uₙ + 2."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_no_condition",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Ignores whether the denominator can vanish.",
+    "signature": "pas de condition",
+    "title": "Le dénominateur oublié",
+    "why": "Une fraction n'a de sens que si son dénominateur n'est pas nul ; il faut le dire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المقام لازم موش صفر."
+        }
+      ],
+      "simple": "Le dénominateur ne doit pas être nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.su2_ratio_sign",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Loses the minus sign of the ratio.",
+    "signature": "vₙ₊₁ = (1/3)vₙ",
+    "title": "Le signe de la raison perdu",
+    "why": "Dans le calcul, le numérateur est l'opposé de celui de vₙ : le signe moins reste devant, la raison est négative.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "2 − uₙ"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "−(uₙ − 2)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "2 − uₙ vaut −(uₙ − 2)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_power_shift",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Writes the exponent n + 1 in vₙ = v₀ qⁿ.",
+    "signature": "vₙ = v₀ qⁿ⁺¹",
+    "title": "Un exposant de trop",
+    "why": "Au premier rang, vₙ doit redonner v₀ : l'exposant est n quand on part de v₀.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " صفر: لازم نلقاو "
+        },
+        {
+          "fr": "v₀"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Essaie n égal à zéro : on doit retrouver v₀."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_arith_for_geo",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Uses the arithmetic formula for a geometric sequence.",
+    "signature": "vₙ = v₀ + nq",
+    "title": "La formule arithmétique au lieu de la géométrique",
+    "why": "Une suite géométrique se multiplie par q à chaque rang : vₙ = v₀ × qⁿ.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "géométrique"
+        },
+        {
+          "ar": ": نضربو في "
+        },
+        {
+          "fr": "q"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Géométrique : on multiplie par q."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_limit_as_value",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Replaces uₙ by its limit to prove an identity true for every n.",
+    "signature": "uₙ = 2",
+    "title": "La limite à la place du terme",
+    "why": "Une égalité pour tout n se montre avec uₙ lui-même, pas avec sa limite.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "pour tout n"
+        },
+        {
+          "ar": ": نخدمو بـ "
+        },
+        {
+          "fr": "uₙ"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Pour tout n : on travaille avec uₙ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_check_one_n",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Checks the identity for one n only.",
+    "signature": "vrai pour n = 0",
+    "title": "Une seule valeur de n",
+    "why": "Vérifier pour une seule valeur de n ne prouve rien pour les autres : on calcule avec uₙ.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " واحد ما يكفيش."
+        }
+      ],
+      "simple": "Une seule valeur de n ne suffit pas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_sign_of_v",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Thinks vₙ is positive, though its ratio is negative.",
+    "signature": "vₙ > 0",
+    "title": "Le signe de vₙ",
+    "why": "Avec une raison négative, les termes changent de signe à chaque rang.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la raison négative"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": " يتبدّل."
+        }
+      ],
+      "simple": "Raison négative : le signe change."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_negative_ratio_minus_inf",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Thinks a negative ratio makes qⁿ go to −∞.",
+    "signature": "(−1/3)ⁿ → −∞",
+    "title": "Une raison négative lue comme −∞",
+    "why": "Quand q est entre −1 et 1, les puissances qⁿ deviennent de plus en plus petites en valeur : elles tendent vers zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "q"
+        },
+        {
+          "ar": " بين "
+        },
+        {
+          "fr": "−1"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "1"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "qⁿ"
+        },
+        {
+          "ar": " يمشي لصفر."
+        }
+      ],
+      "simple": "q entre −1 et 1 : qⁿ tend vers zéro."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_alternating_no_limit",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Thinks a sequence that changes sign has no limit.",
+    "signature": "pas de limite",
+    "title": "Changer de signe n'empêche pas la limite",
+    "why": "Les termes changent de signe, mais ils se rapprochent de zéro : la limite est zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يتبدّل "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": " أما يقرب لصفر."
+        }
+      ],
+      "simple": "Le signe change, mais il se rapproche de zéro."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.su2_sum_count",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Counts n terms instead of n + 1 in the geometric sum.",
+    "signature": "(3/20)(1 − (−1/3)ⁿ)",
+    "title": "Un terme oublié dans la somme",
+    "why": "De v₀ à vₙ il y a n + 1 termes : l'exposant dans la formule est n + 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "من "
+        },
+        {
+          "fr": "v₀"
+        },
+        {
+          "ar": " لـ "
+        },
+        {
+          "fr": "vₙ"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "n + 1 termes"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "De v₀ à vₙ : n + 1 termes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_sum_q_one",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Uses the sum formula for a ratio equal to 1.",
+    "signature": "Sₙ = (n + 1)v₀",
+    "title": "La formule de q = 1",
+    "why": "(n + 1)v₀ ne vaut que si tous les termes sont égaux, c'est-à-dire q = 1 ; ici la raison n'est pas 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هنا "
+        },
+        {
+          "fr": "q"
+        },
+        {
+          "ar": " موش واحد."
+        }
+      ],
+      "simple": "Ici q n'est pas égal à un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_arith_sum_for_geo",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Uses the arithmetic sum formula for a geometric sequence.",
+    "signature": "(v₀ + vₙ)(n + 1)/2",
+    "title": "La somme arithmétique au lieu de la géométrique",
+    "why": "La moyenne du premier et du dernier terme sert pour une suite arithmétique ; pour une géométrique, on utilise 1 − qⁿ⁺¹.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "géométrique"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "la formule"
+        },
+        {
+          "ar": " فيها "
+        },
+        {
+          "fr": "qⁿ⁺¹"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Géométrique : la formule a qⁿ⁺¹."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.su2_sum_limit_zero",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Reads the limit of the terms as the limit of the sum.",
+    "signature": "lim Sₙ = 0",
+    "title": "La limite des termes prise pour celle de la somme",
+    "why": "vₙ tend vers zéro, mais la somme Sₙ s'approche d'un autre nombre : on lit la formule de Sₙ.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نقراو "
+        },
+        {
+          "fr": "la formule"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "Sₙ"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On lit la formule de Sₙ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.su2_abs_kept_sign",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Keeps the minus sign inside a value absolute.",
+    "signature": "|vₙ| = (1/5)(−1/3)ⁿ",
+    "title": "La valeur absolue qui garde le signe",
+    "why": "La valeur absolue d'un nombre négatif est son opposé : elle enlève le signe.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la valeur absolue"
+        },
+        {
+          "ar": " تنحّي "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La valeur absolue enlève le signe."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_threshold_off_by_one",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Takes the last n that fails for the first that works.",
+    "signature": "n = 6",
+    "title": "Un rang trop tôt",
+    "why": "Le rang juste avant ne vérifie pas encore l'inégalité : on essaie la puissance à ce rang.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "3ⁿ"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Essaie n dans 3ⁿ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "su2_strict_reading",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Reads n ≥ 7 as n > 7.",
+    "signature": "n = 8",
+    "title": "Le seuil lu strictement",
+    "why": "« Supérieur ou égal » contient le nombre lui-même : le plus petit entier est ce nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "n ≥ 7"
+        },
+        {
+          "ar": " فيها سبعة."
+        }
+      ],
+      "simple": "n ≥ 7 contient sept."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-suites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

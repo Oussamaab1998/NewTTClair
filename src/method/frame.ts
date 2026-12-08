@@ -17,6 +17,7 @@ import {
   type PlanCardKey,
 } from './graph';
 import { judgeLimitLine, type LimitNoteCode } from './limitLine';
+import { judgePlaceLine, type PlaceCode } from './placeLine';
 import { judgeRelationLine } from './relationLine';
 import { evalChain, mismatchLine, type ChainFailure } from './lineChain';
 import {
@@ -107,6 +108,8 @@ export type LineOutcome =
       kind: 'expr_wrong';
       where?: 'numerator' | 'denominator' | 'both' | 'whole';
       parentheses?: 'numerator' | 'denominator';
+      /** A placement that is off (pack C): what is off, and the object (`B`, `(T)`). */
+      place?: { code: PlaceCode; label: string };
     }
   /**
    * A goal he knew before writing, reached with no calculation shown
@@ -181,6 +184,12 @@ export function evaluateLine(input: {
         input.accepted ?? [],
         input.raw,
       ),
+    };
+  }
+  if (lineNode?.place) {
+    return {
+      readback: null,
+      outcome: placeOutcome(lineNode, input.graph, input.credited, input.raw),
     };
   }
   if (lineNode?.limit) {
@@ -524,6 +533,24 @@ function limitOutcome(
             misconceptionId: `mut.${v.slip}`,
           }
         : { kind: 'expr_wrong', where: 'whole' };
+  }
+}
+
+/** A placement on the grid (pack C), as an outcome of the board. */
+function placeOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  raw: string,
+): LineOutcome {
+  const v = judgePlaceLine(node.place!, raw);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'right':
+      return creditOf(node, graph, credited);
+    case 'wrong':
+      return { kind: 'expr_wrong', where: 'whole', place: { code: v.code, label: v.label } };
   }
 }
 

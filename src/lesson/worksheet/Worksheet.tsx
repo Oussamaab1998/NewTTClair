@@ -958,6 +958,9 @@ const Pad = memo(function PadImpl({
             );
           })}
           <View style={styles.layerSpace} />
+          {/* «+» and «−» stay inside an exponent (x^(n+1)): → steps out of it.
+              The 123 layer has its own ← → row. */}
+          {layer.id !== 'digits' && key('right', false)}
           {key('back', false)}
         </View>
       )}

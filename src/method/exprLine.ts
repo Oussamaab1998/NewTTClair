@@ -28,10 +28,17 @@ import {
   type Node,
 } from '../engine/expression';
 import { normalizeCounting } from '../engine/expression/counting';
+import { differByConstant } from '../engine/primitive';
 import type { Fraction } from '../engine/rational';
 import { sameRat } from '../engine/rationalFormat';
 import { inInterval, type Interval } from '../engine/relation';
 import { substituteNames } from './lineSides';
+import {
+  expandTerms,
+  innerSpec,
+  judgeWithTerms,
+  type TermSpec,
+} from './sequenceTerms';
 import {
   constantNames,
   letterRange,
@@ -114,6 +121,23 @@ export interface ExprSpec {
    * the chain, and with the goal written in its form (not only its name).
    */
   given?: boolean;
+  /**
+   * 'x' only (pack C, `tpl.primitive`): the step asks for A primitive. His
+   * first line on the step is compared to `ref` up to a constant (the
+   * difference takes one value at every sample of the moving letter, the
+   * first of `vars` or x: src/engine/primitive.ts `differByConstant`); a
+   * constant letter he may write (k) is one of `vars`. The sides of one
+   * line, and a line after an accepted one, must still be equal. Every
+   * accepted line finishes the step: any primitive answers it. Absent: off.
+   */
+  upToConstant?: boolean;
+  /**
+   * Pack E (`line.sequence`): the step's sequence terms (`u(n)`, `u(n+1)`,
+   * `v(n)`, `u(0)`) and how they read (src/method/sequenceTerms.ts). `ref`,
+   * `goals` and `knownWrong` are then written with the terms; his line is
+   * judged with them put in. Absent: off.
+   */
+  terms?: TermSpec;
 }
 
 export type ExprVerdict =
@@ -321,7 +345,29 @@ const options = (spec: ExprSpec): EquivalenceOptions => {
 
 type Same = 'yes' | 'no' | 'unknown';
 
-function same(a: Side, b: Side, spec: ExprSpec): Same {
+/** Equal up to an additive constant in the moving letter (a primitive, `upToConstant`). */
+function sameUpToConstant(a: Side, b: Side, spec: ExprSpec): Same {
+  const o = options(spec);
+  const vars = o.variables ?? ['x'];
+  const moving = vars[0] ?? 'x';
+  const others: Record<string, readonly [number, number]> = {};
+  for (const v of vars.slice(1)) {
+    others[v] = o.ranges?.[v] ?? [-6, 6];
+  }
+  const r = differByConstant(a.ast!, b.ast!, {
+    variable: moving,
+    range: o.ranges?.[moving] ?? o.range ?? [-10, 10],
+    others,
+    ...(o.cases && { cases: o.cases }),
+    ...(o.skip && { skip: o.skip }),
+  });
+  return r.verdict;
+}
+
+function same(a: Side, b: Side, spec: ExprSpec, loose = false): Same {
+  if (loose && spec.upToConstant === true && spec.variable === 'x') {
+    return sameUpToConstant(a, b, spec);
+  }
   if (spec.variable === 'x') {
     const r = checkEquivalence(a.ast!, b.ast!, options(spec));
     return r.verdict === 'equivalent'
@@ -378,6 +424,10 @@ export function judgeExprLine(
   accepted: readonly string[],
   raw: string,
 ): ExprVerdict {
+  if (spec.terms) {
+    // Pack E: a line with sequence terms, read with them put in.
+    return judgeWithTerms(spec, accepted, raw, judgeExprLine);
+  }
   const texts = exprSides(raw, exprLetters(spec));
   if (texts.length === 0 || texts.some(t => t === '')) {
     return { kind: 'unreadable' };
@@ -406,7 +456,8 @@ export function judgeExprLine(
   let undetermined = false;
   for (let i = 0; i < sides.length; i++) {
     const before = i === 0 ? prev : sides[i - 1]!;
-    const r = same(sides[i]!, before, spec);
+    // A primitive (pack C): his first side against the question, up to a constant.
+    const r = same(sides[i]!, before, spec, i === 0 && accepted.length === 0);
     if (r === 'unknown') {
       undetermined = true;
       continue;
@@ -428,7 +479,9 @@ export function judgeExprLine(
       return { kind: 'mismatch', at: sides.length - 1 };
     }
   }
-  const reached = isGoalForm(sides[sides.length - 1]!, spec);
+  // Any accepted primitive answers « Déterminer une primitive » (pack C).
+  const reached =
+    spec.upToConstant === true || isGoalForm(sides[sides.length - 1]!, spec);
   const final = named || reached;
   if (final && spec.given) {
     // The goal is known: its name right after the start is no calculation,
@@ -458,7 +511,7 @@ function wrongLine(
 ): ExprVerdict {
   const slip = spec.knownWrong.find(w => {
     const k = readSide(w.expr, spec);
-    return k !== null && same(line, k, spec) === 'yes';
+    return k !== null && same(line, k, spec, true) === 'yes';
   })?.id;
   if (spec.variable === 'n') {
     return { kind: 'wrong', ...(slip && { slip }) };
@@ -492,7 +545,12 @@ function wrongLine(
 
 /** Does a written expression equal the spec's question at every sample (content checks)? */
 export function equalsRef(spec: ExprSpec, expr: string): boolean {
+  if (spec.terms) {
+    const t = spec.terms;
+    const e = expandTerms(expr, t);
+    return e !== null && equalsRef(innerSpec(spec, t), e);
+  }
   const a = readSide(expr, spec);
   const b = readSide(spec.ref, spec);
-  return a !== null && b !== null && same(a, b, spec) === 'yes';
+  return a !== null && b !== null && same(a, b, spec, true) === 'yes';
 }

@@ -35,6 +35,7 @@ import {
   infVariants,
   limVariants,
   nameTiles,
+  termTiles,
   pieceTiles,
   type Variant,
 } from '../../../lesson/worksheet/pieces';
@@ -130,7 +131,11 @@ export function LineEntry(p: LineEntryProps) {
   const notation = p.notation ?? null;
   const tiles = useMemo(() => {
     // The printed names first (f(x), f(□)): only where the step's judge reads them.
-    const names = nameTiles(notation?.names ?? [], p.letters);
+    // Pack E: a sequence step's terms (uₙ, uₙ₊₁, vₙ) come first, as chips.
+    const names = [
+      ...termTiles(notation?.terms ?? []),
+      ...nameTiles(notation?.names ?? [], p.letters),
+    ];
     const numbers = buildTiles(
       // Equal values are shown once (buildTiles), whichever list they are in.
       givens && givens.length > 0

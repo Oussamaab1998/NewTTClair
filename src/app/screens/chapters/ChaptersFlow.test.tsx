@@ -62,7 +62,8 @@ describe('chapter picker', () => {
     saveStudentClass(store, { year: '4s', section: 'sciences-experimentales' });
     await renderFlow({ store, doneRecord: doneRecord('bac2022c-sc-ex2/1') });
     const finite = screen.getByTestId('chapter-now-4s-se.probabilites-ensemble-fini');
-    expect(finite).toHaveTextContent(/1\/6/);
+    // 1 part done; the total grows as exercises join the chapter (D128).
+    expect(finite).toHaveTextContent(/›1\/\d+$/);
     expect(screen.getByTestId('chapter-row-4s-se.statistiques')).toHaveTextContent(/Bientôt/);
     expect(
       screen.getByTestId('chapter-row-4s-se.variables-aleatoires'),

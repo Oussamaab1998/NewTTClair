@@ -225,6 +225,10 @@ export const CATALOG_META: Partial<Record<ComponentName, CatalogMeta>> = {
     whenToUse: 'Graded task: build the tableau de variation. Lesson path only.',
     studentAction: 'Chooses signs and arrows.',
   },
+  GridPlacer: {
+    whenToUse: 'Graded task: place points and lines on the paper grid (tpl.curve_draw). Lesson path only.',
+    studentAction: 'Taps grid crossings; sets a line by avance / monte.',
+  },
   PredictReveal: {
     whenToUse:
       'Ask before telling: the student predicts first, then the inner component reveals the answer. Wraps one other component.',

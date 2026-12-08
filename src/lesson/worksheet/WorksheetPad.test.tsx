@@ -59,6 +59,22 @@ describe('Worksheet: the pad of a line with x', () => {
     // ⌫ is beside the layer chips: on every layer.
     expect(screen.getByTestId('worksheet-key-back')).toBeTruthy();
   });
+  it('→ beside ⌫ on « f(x) » steps out of an exponent: x³ − 2, not x^(3−2)', async () => {
+    const onSubmit = jest.fn();
+    await renderPad(onSubmit);
+    await key('x');
+    await key('pow');
+    await fireEvent.press(screen.getByTestId('worksheet-layer-digits'));
+    await key('3');
+    // On « 123 » the arrows are in its own row: one → key only.
+    expect(screen.getAllByTestId('worksheet-key-right')).toHaveLength(1);
+    await fireEvent.press(screen.getByTestId('worksheet-layer-fx'));
+    await key('right');
+    await key('-');
+    await key('2');
+    await submit();
+    expect(onSubmit.mock.calls[0]![0]).toBe('x^(3)-2');
+  });
   it('a line across layers: 2 ln(x) + 1 is sent as the parser reads it', async () => {
     const onSubmit = jest.fn();
     await renderPad(onSubmit);

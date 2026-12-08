@@ -21,6 +21,7 @@ import { PointOnCurve } from './analysis/PointOnCurve';
 import { SecantToTangent } from './analysis/SecantToTangent';
 import { TangentSlope } from './analysis/TangentSlope';
 import { VariationTableBuilder } from './analysis/VariationTableBuilder';
+import { GridPlacer } from './analysis/GridPlacer';
 import { ComplementView } from './probability/ComplementView';
 import { EventPicker } from './probability/EventPicker';
 import { LawBuilder } from './probability/LawBuilder';
@@ -73,6 +74,7 @@ export const VIEWS: Partial<Record<ComponentName, AnyView>> = {
   SecantToTangent: SecantToTangent as AnyView,
   TangentSlope: TangentSlope as AnyView,
   VariationTableBuilder: VariationTableBuilder as AnyView,
+  GridPlacer: GridPlacer as AnyView,
   PredictReveal: PredictReveal as AnyView,
   CompareTwo: CompareTwo as AnyView,
   ExampleGenerator: ExampleGenerator as AnyView,

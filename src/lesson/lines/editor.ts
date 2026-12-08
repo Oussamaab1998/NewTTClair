@@ -1398,6 +1398,10 @@ export const NAME_LETTERS: readonly string[] = [
   'h',
   'u',
   'v',
+  // Pack E (`line.sequence`): sequence terms wₙ and the sums Sₙ, written
+  // w(n), S(n) like a printed function (S alone stays the set's S).
+  'w',
+  'S',
   '\u03C6',
   '\u03C8',
 ];

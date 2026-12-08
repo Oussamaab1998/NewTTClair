@@ -41,7 +41,10 @@ import type { TFunction } from 'i18next';
 
 import type { StudentAct } from '../../../ai/checks/autoCheck';
 import { ComponentHost } from '../../../components/ComponentHost';
-import type { ComponentSpec } from '../../../components/contract';
+import type {
+  ComponentSpec,
+  JsonObject,
+} from '../../../components/contract';
 import type {
   MethodFrameStep,
   RepairStage,
@@ -847,6 +850,17 @@ function FrameInput(p: InputProps) {
     return [];
   }, [f, step.id]);
   const line = (raw: string) => p.onAct({ kind: 'line', raw });
+  // A placement step (pack C, tpl.curve_draw): the grid replaces the pad;
+  // «Vérifier» sends his placement as his line (the board judges it).
+  const placeKey = f.type === 'lines' ? f.key : null;
+  const board = placeKey === null ? undefined : p.notationOf?.(placeKey)?.place;
+  const placeSpec = useMemo<ComponentSpec | null>(
+    () =>
+      board
+        ? { component: 'GridPlacer', props: board as unknown as JsonObject }
+        : null,
+    [board],
+  );
   // On a small case his lines go under the case on his page, not under the step.
   const onCase = p.state.onCase !== null;
   const onTree =
@@ -924,6 +938,27 @@ function FrameInput(p: InputProps) {
         </View>
       );
     case 'lines':
+      if (placeSpec) {
+        return (
+          <View style={dim}>
+            <ComponentHost
+              key={step.id}
+              spec={placeSpec}
+              defaultInstanceId={`${step.id}.place`}
+              mode="interactive"
+              onEvent={e => {
+                if (
+                  e.name === 'submitted' &&
+                  typeof e.payload.placement === 'string'
+                ) {
+                  line(e.payload.placement);
+                }
+              }}
+              onError={() => {}}
+            />
+          </View>
+        );
+      }
       return <LineEntry active onLine={line} {...sheet(f.key, f.key)} />;
     case 'similar': {
       const off = p.similarLines.length === 0 || p.waiting;

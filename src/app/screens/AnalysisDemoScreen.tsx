@@ -126,6 +126,42 @@ const CASES: DemoCase[] = [
     replay: { showSolution: true },
   },
   {
+    // Pack C, tpl.curve_draw, mockup A: A(3, f(3)) and B(-1, f(-1)) on f(x) = x^2 - 2x.
+    title: 'GridPlacer A (task: place two points)',
+    spec: {
+      component: 'GridPlacer',
+      props: {
+        grid: { x: [-3, 4], y: [-2, 5] },
+        curves: [{ fn: 'expr:x^2-2*x', name: 'f' }],
+        objects: [
+          { id: 'A', label: 'A', kind: 'point' },
+          { id: 'B', label: 'B', kind: 'point' },
+        ],
+        targets: [
+          { kind: 'point', id: 'A', x: 3, y: 3 },
+          { kind: 'point', id: 'B', x: -1, y: 3 },
+        ],
+      },
+    },
+    replay: { snapshot: { placed: 'A(3;3) B(-1;1)' } },
+  },
+  {
+    // Mockup C: the tangent at 2, a point then avance 1, monte 2.
+    title: 'GridPlacer C (task: a tangent in two steps)',
+    spec: {
+      component: 'GridPlacer',
+      props: {
+        grid: { x: [-3, 4], y: [-2, 5] },
+        curves: [{ fn: 'expr:x^2-2*x', name: 'f' }],
+        objects: [{ id: 'T', label: '(T)', kind: 'line' }],
+        targets: [
+          { kind: 'line', id: 'T', slope: 2, through: { x: 2, y: 0 }, anchor: 'given' },
+        ],
+      },
+    },
+    replay: { snapshot: { placed: '(T):(2;0)(3;2)' } },
+  },
+  {
     title: 'PredictReveal (reveal: StepThrough)',
     spec: {
       component: 'PredictReveal',

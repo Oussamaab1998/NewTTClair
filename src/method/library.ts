@@ -23,12 +23,20 @@ import './templatesRelation';
 import './templatesLimit';
 import './templatesValue';
 import './templatesLetters';
+import './templatesCalculus';
+import './templatesCurve';
+import './templatesDraw';
 import './templatesCount';
 import './templatesCountFormulas';
 import './templatesEvents';
 import './templatesUrnTree';
 import './templatesIntLines';
 import './templatesLawGiven';
+// Pack M (docs/content/M_PACK_PLAN.md): two urns, two attributes, continuous laws.
+import './templatesTwoUrns';
+import './templatesContinuous';
+// Pack E: sequences (docs/content/E_PACK_PLAN.md).
+import './templatesSequence';
 
 export const MUTATION_LIBRARIES: readonly unknown[][] = [
   baseLibrary,

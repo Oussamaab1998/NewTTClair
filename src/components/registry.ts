@@ -52,6 +52,7 @@ import {
   TangentSlopePropsSchema,
   VariationTableBuilderPropsSchema,
 } from './analysis/schemas';
+import { GridPlacerPropsSchema } from './analysis/gridSchema';
 import {
   CompareTwoPropsSchema,
   ExampleGeneratorPropsSchema,
@@ -341,6 +342,15 @@ export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
     kind: 'task',
     weight: 'light',
     teaches: ['variation-table'],
+    usesExperiment: false,
+  }),
+  // Pack C (tpl.curve_draw): a graded placement on the paper's grid; the
+  // board step judges his line, a task use checks `targets` (engine values).
+  GridPlacer: entry({
+    schema: GridPlacerPropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: ['curve-reading'],
     usesExperiment: false,
   }),
   // Generic primitives (COMPONENT_CATALOG.md). Containers teach what their

@@ -311,6 +311,11 @@ export function replyForLine(
     parts.push({ kind: 'feedback', tone: 'warning', rich: text });
   } else if (o.kind === 'relation_wrong') {
     parts.push(note('warning', { kind: 'neutral', code: 'rel_false' }));
+  } else if (o.kind === 'expr_wrong' && o.place) {
+    // A placement: the object, and the coordinate or the part that is off.
+    parts.push(
+      note('warning', { kind: 'neutral', code: o.place.code, line: o.place.label }),
+    );
   } else if (o.kind === 'expr_wrong') {
     // A line with a letter: where it stops being equal (never the right line).
     parts.push(

@@ -10,7 +10,7 @@ import { REGISTRY } from '../../components/registry';
 import { propsOf } from '../../planner/llm/catalog';
 
 /** Drawn by the lesson from props it computes: never in the tutor's catalogue (the cached prompts stay byte-identical). */
-const LESSON_ONLY: readonly ComponentName[] = ['ProbabilityTree'];
+const LESSON_ONLY: readonly ComponentName[] = ['ProbabilityTree', 'GridPlacer'];
 
 export function aiComponentNames(): ComponentName[] {
   return (Object.keys(REGISTRY) as ComponentName[])

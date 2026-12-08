@@ -63,6 +63,7 @@ import {
   type SideRead,
   type Statement,
 } from './lineSides';
+import { expandTerms, type TermSpec } from './sequenceTerms';
 import {
   compareIntValues,
   gridOf,
@@ -99,6 +100,12 @@ interface Common {
    * with g(α) = 1, φ): read as numbers in every side.
    */
   constants?: Readonly<Record<string, number>>;
+  /**
+   * Pack E (`line.sequence`): the step's sequence terms, put in before his
+   * line is read (src/method/sequenceTerms.ts, «free»: uₙ is x on the
+   * claim's interval). The spec's own texts are already put in. Absent: off.
+   */
+  terms?: TermSpec;
 }
 
 export interface ClaimSpec extends Common {
@@ -1472,6 +1479,21 @@ export function judgeRelationLine(
   accepted: readonly string[],
   raw: string,
 ): RelationVerdict {
+  if (spec.terms) {
+    // Pack E: his sequence terms put in; then an ordinary relation line.
+    const t = spec.terms;
+    const line = expandTerms(raw, t);
+    if (line === null) {
+      return { kind: 'unreadable' };
+    }
+    const plain = { ...spec };
+    delete plain.terms;
+    return judgeRelationLine(
+      plain,
+      accepted.map(a => expandTerms(a, t) ?? a),
+      line,
+    );
+  }
   const last = accepted[accepted.length - 1];
   if (last !== undefined && squash(last) === squash(raw)) {
     return { kind: 'unchanged' };

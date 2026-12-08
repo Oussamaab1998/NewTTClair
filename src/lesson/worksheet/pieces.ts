@@ -247,6 +247,40 @@ export function nameTiles(
   );
 }
 
+/** Subscript characters of a term's index (ₙ ₊ ₋ ₀ … ₉), as escapes. */
+const SUBSCRIPT: Readonly<Record<string, string>> = {
+  n: '\u2099',
+  '+': '\u208A',
+  '-': '\u208B',
+  ...Object.fromEntries(
+    Array.from({ length: 10 }, (_, d) => [String(d), String.fromCharCode(0x2080 + d)]),
+  ),
+};
+
+/**
+ * The chips of a sequence step's terms (pack E, `line.sequence`): `u(n+1)`
+ * shown uₙ₊₁, a tap inserts the named group u(n+1), as the f(x) chip does.
+ * Only terms whose index is n ± a digit or a whole number.
+ */
+export function termTiles(terms: readonly string[]): Tile[] {
+  return terms.flatMap(t => {
+    const m = /^([A-Za-z])\(([n0-9+-]+)\)$/.exec(t);
+    if (!m) {
+      return [];
+    }
+    const name = m[1]!;
+    const index = m[2]!;
+    const body: Node[] = [...index].map(c => ({ k: 'sym', v: c }) as Node);
+    return [
+      {
+        text: `${name}${[...index].map(c => SUBSCRIPT[c] ?? c).join('')}`,
+        nodes: [{ k: 'group', name, body }],
+        source: 'piece' as const,
+      },
+    ];
+  });
+}
+
 const INF: Node = { k: 'sym', v: '\u221E' };
 const limAt = (at: Node[]): Node[] => [{ k: 'lim', at }];
 const digitsOf = (text: string): Node[] =>

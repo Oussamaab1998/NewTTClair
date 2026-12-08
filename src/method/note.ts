@@ -48,7 +48,18 @@ export type NeutralCode =
   /** A value given to a forme indéterminée: a form has no value. */
   | 'lim_fi_value'
   /** ∞ with no sign: «+∞ ولا −∞؟». */
-  | 'lim_inf_unsigned';
+  | 'lim_inf_unsigned'
+  /**
+   * A placement (pack C, `tpl.curve_draw`) that is off: the object is the
+   * note's `line`. The abscissa is off, the ordinate, both; a line's point,
+   * its direction; an object not placed.
+   */
+  | 'place_x'
+  | 'place_y'
+  | 'place_both'
+  | 'place_line_point'
+  | 'place_line_slope'
+  | 'place_missing';
 
 export type MethodNote =
   /** After the plan is ordered: "‹card› comes after ‹cards›, because it uses their results". */

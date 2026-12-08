@@ -14,6 +14,9 @@
  *   (a pick), the value whose event is an earlier result (`reuseValue`), the
  *   other values, and the check that the probabilities add up to 1;
  * - `num_moments`: E(X), E(X²) and V(X).
+ * Pack M (`tpl.law_general`): `num_law` takes `gain: {per, stake}` (X =
+ * per × value − stake, a game with a stake) and `ask: "values"` (the values
+ * of X as lines, « Montrer que X prend les valeurs −3, 2 et 7 »).
  *
  * Every value comes from the engine (`enumerateOutcomes`, `law`, the moments
  * of src/engine/probability.ts); a form is accepted only when it evaluates
@@ -603,19 +606,101 @@ function valueFnOf(args: Args): ValueFn {
   return f;
 }
 
-function lawOf(d: Data, fn: ValueFn): LawRow[] {
-  return law(fn, enumerateOutcomes(d.balls, 'simultaneous', d.k));
+function lawOf(d: Data, fn: ValueFn, gain: Gain | null = null): LawRow[] {
+  const rows = law(fn, enumerateOutcomes(d.balls, 'simultaneous', d.k));
+  return gain === null
+    ? rows
+    : rows
+        .map(r => ({ ...r, value: gain.per * r.value - gain.stake }))
+        .sort((a, b) => a.value - b.value);
+}
+
+/**
+ * Pack M (`tpl.law_general`): X is a gain, `per` for each unit of the value
+ * read on the draw (a red ball counted with `valueFn: "sum"` on balls 0 and
+ * 1) minus the `stake` paid: X = per × value − stake. Absent: X is the value.
+ */
+interface Gain {
+  per: number;
+  stake: number;
+}
+function gainOf(args: Args): Gain | null {
+  const g = args.gain;
+  if (g === undefined) {
+    return null;
+  }
+  const o = (g ?? {}) as Record<string, unknown>;
+  const per = o.per;
+  const stake = o.stake ?? 0;
+  if (
+    typeof per !== 'number' ||
+    !Number.isInteger(per) ||
+    per === 0 ||
+    typeof stake !== 'number' ||
+    !Number.isInteger(stake)
+  ) {
+    throw new EngineError('num_law: gain is { per: a whole number ≠ 0, stake?: a whole number }');
+  }
+  return { per, stake };
 }
 
 /** The values of X as a student lists them, in increasing order. */
 export function lawValues(args: Args): number[] {
   const d = dataOf(args);
-  return lawOf(d, valueFnOf(args)).map(r => r.value);
+  return lawOf(d, valueFnOf(args), gainOf(args)).map(r => r.value);
+}
+
+/**
+ * `ask: "values"` with a gain (« Montrer que les valeurs prises par X sont
+ * −3, 2 et 7 »): one line per value read on the draw, per × value − stake.
+ */
+function buildGainValues(args: Args, gain: Gain): Graph {
+  const d = dataOf(args);
+  const base = lawOf(d, valueFnOf(args));
+  const nodes: GraphNode[] = [];
+  const roads: RawMutation[] = [];
+  for (const r of base) {
+    const x = gain.per * r.value - gain.stake;
+    const id = `v${valueNodeId(x).slice(1)}`;
+    const times = [`${w(gain.per)}*${w(r.value)}`, `${w(r.value)}*${w(gain.per)}`];
+    nodes.push({
+      id,
+      planCard: 'values',
+      role: 'part',
+      unit: 'count',
+      value: frac(x),
+      forms: unique([
+        ...times.map(t => `${t}-${w(gain.stake)}`),
+        `${w(gain.per * r.value)}-${w(gain.stake)}`,
+      ]),
+      bareOk: false,
+      inputs: [],
+      shape: { kind: 'product', of: [] },
+      main: true,
+      proof: true,
+      label: `X`,
+    });
+    roads.push(
+      { id: 'stake_forgotten', nodeId: id, expr: times[0]! },
+      { id: 'stake_added', nodeId: id, expr: `${times[0]!}+${w(gain.stake)}` },
+    );
+  }
+  return graphOf('num_law', ['values'], nodes, roads);
 }
 
 function buildLaw(args: Args): Graph {
+  const gain = gainOf(args);
+  if (args.ask !== undefined && args.ask !== 'values') {
+    throw new EngineError('num_law: ask is "values" (with a gain) or absent (the law)');
+  }
+  if (args.ask === 'values') {
+    if (!gain) {
+      throw new EngineError('num_law: ask "values" needs a gain (the values are then lines)');
+    }
+    return buildGainValues(args, gain);
+  }
   const d = dataOf(args);
-  const rows = lawOf(d, valueFnOf(args));
+  const rows = lawOf(d, valueFnOf(args), gain);
   const reuse = args.reuseValue === undefined ? null : intArg(args, 'reuseValue');
   if (reuse !== null && !rows.some(r => r.value === reuse)) {
     throw new EngineError(`num_law: X never takes the value ${reuse}`);

@@ -236,12 +236,12 @@
   "q": "2a",
   "type": "reading.value_on_curve",
   "needs": [
-   "need:tpl.curve_read",
+   "have:tpl.curve_read",
    "have:comp.FunctionPlot",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "read f(0) = -3 on C1 and f'(0) = 4 on C2"
+  "status": "ok",
+  "note": "Pack C (curve_read). read f(0) = -3 on C1 and f'(0) = 4 on C2"
  },
  {
   "exercise": "3sab-fd-4",
@@ -376,12 +376,12 @@
   "q": "6",
   "type": "analysis.solutions_count_parameter",
   "needs": [
-   "need:tpl.curve_read",
+   "have:tpl.curve_read",
    "have:comp.FunctionPlot",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "f(x) = m by cases on m (HorizontalLineSweep)"
+  "status": "ok",
+  "note": "Pack C (curve_read). f(x) = m by cases on m (HorizontalLineSweep)"
  },
  {
   "exercise": "3sab-etu-2",
@@ -450,11 +450,10 @@
    "have:line.limit",
    "have:key.limit",
    "have:key.fx",
-   "have:key.functions",
-   "need:tpl.analysis_small"
+   "have:key.functions"
   ],
-  "status": "missing",
-  "note": "rate (f(x) - f(2))/(x - 2) -> +inf at 2+ by a lim line; demi-tangente verticale"
+  "status": "ok",
+  "note": "Pack C (narrowed: the rate is fn_limit_lines). rate (f(x) - f(2))/(x - 2) -> +inf at 2+ by a lim line; demi-tangente verticale"
  },
  {
   "exercise": "3sab-etu-2",
@@ -466,11 +465,10 @@
    "have:key.limit",
    "have:key.fx",
    "have:key.functions",
-   "need:tpl.analysis_small",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "by symmetry, or the rate at -4-"
+  "status": "ok",
+  "note": "Pack C (narrowed: the rate is fn_limit_lines). by symmetry, or the rate at -4-"
  },
  {
   "exercise": "3sab-etu-2",
@@ -702,7 +700,7 @@
   "q": "4b",
   "type": "analysis.solutions_count_parameter",
   "needs": [
-   "need:tpl.curve_read",
+   "have:tpl.curve_read",
    "have:comp.FunctionPlot",
    "have:generic.cards",
    "have:tpl.fn_equiv",
@@ -712,8 +710,8 @@
    "have:key.functions",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "cases m = -1 and m = 3 by fn_equiv on the factored forms; the other cases need the horizontal-line sweep"
+  "status": "ok",
+  "note": "Pack C (curve_read). cases m = -1 and m = 3 by fn_equiv on the factored forms; the other cases need the horizontal-line sweep"
  },
  {
   "exercise": "3sab-etu-3",
@@ -1195,12 +1193,12 @@
   "q": "5a",
   "type": "analysis.solutions_count_parameter",
   "needs": [
-   "need:tpl.curve_read",
+   "have:tpl.curve_read",
    "have:comp.FunctionPlot",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "on [0, π]"
+  "status": "ok",
+  "note": "Pack C (curve_read). on [0, π]"
  },
  {
   "exercise": "3sab-trf-4",
@@ -1247,11 +1245,12 @@
   "q": "6c",
   "type": "analysis.extension_by_continuity",
   "needs": [
-   "need:tpl.analysis_small",
+   "have:tpl.analysis_small",
    "have:generic.cards",
    "have:generic.inputs"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": "Pack C (analysis_small)"
  },
  {
   "exercise": "3sab-sui-1",
@@ -1297,11 +1296,11 @@
    "have:tpl.int_lines",
    "have:line.expr_n",
    "have:key.int_letters",
-   "need:line.sequence",
+   "have:line.sequence",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "the difference in n is an expr_n chain; starting from u_{n+1} - u_n needs indices"
+  "status": "ok",
+  "note": "the difference in n is an expr_n chain; starting from u_{n+1} - u_n needs indices | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-1",
@@ -1334,14 +1333,14 @@
   "q": "B1a",
   "type": "sequences.terms",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
-  "note": "v1 = 2/3, v2 = 14/11, v3 = 78/47"
+  "status": "ok",
+  "note": "v1 = 2/3, v2 = 14/11, v3 = 78/47 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-1",
@@ -1377,59 +1376,60 @@
   "needs": [
    "have:proof.induction",
    "have:proof.reasons",
-   "need:line.sequence",
-   "need:engine.sequences"
+   "have:line.sequence",
+   "have:engine.sequences"
   ],
-  "status": "missing",
-  "note": "0 <= v_n < 2"
+  "status": "ok",
+  "note": "0 <= v_n < 2 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-1",
   "q": "B3a",
   "type": "sequences.identity",
   "needs": [
-   "need:line.sequence"
+   "have:line.sequence"
   ],
-  "status": "missing",
-  "note": "v_{n+1} - v_n = (2 - v_n)(v_n + 1)/(v_n + 3): substitute the recurrence"
+  "status": "ok",
+  "note": "v_{n+1} - v_n = (2 - v_n)(v_n + 1)/(v_n + 3): substitute the recurrence | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-1",
   "q": "B3b",
   "type": "sequences.monotony",
   "needs": [
-   "need:tpl.sequence_study",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_study",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:generic.inputs"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": " | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-1",
   "q": "B4a",
   "type": "sequences.geometric_auxiliary",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences"
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences"
   ],
-  "status": "missing",
-  "note": "ratio 2/5, w0 = -2"
+  "status": "ok",
+  "note": "ratio 2/5, w0 = -2 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-1",
   "q": "B4b",
   "type": "sequences.general_term",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.expr_n",
    "have:key.int_letters"
   ],
-  "status": "missing",
-  "note": "w_n = -2(2/5)^n, then v_n = (2 + w_n)/(1 - w_n)"
+  "status": "ok",
+  "note": "w_n = -2(2/5)^n, then v_n = (2 + w_n)/(1 - w_n) | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-1",
@@ -1449,29 +1449,29 @@
   "q": "1a",
   "type": "sequences.terms",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
-  "note": "u1 = 4, u2 = 9, u3 = 16"
+  "status": "ok",
+  "note": "u1 = 4, u2 = 9, u3 = 16 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-2",
   "q": "1b",
   "type": "sequences.nature",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc",
    "have:generic.inputs",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "differences and quotients compared"
+  "status": "ok",
+  "note": "differences and quotients compared | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-2",
@@ -1490,13 +1490,13 @@
   "q": "3a",
   "type": "sequences.conjecture",
   "needs": [
-   "need:engine.sequences",
+   "have:engine.sequences",
    "have:line.expr_n",
    "have:key.int_letters",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "(n + 1)^2 typed as an expr_n line; checking it against the recurrence needs the sequence engine"
+  "status": "ok",
+  "note": "(n + 1)^2 typed as an expr_n line; checking it against the recurrence needs the sequence engine | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-2",
@@ -1517,13 +1517,13 @@
   "q": "4a",
   "type": "sequences.arithmetic",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
    "have:line.expr_n",
    "have:key.int_letters"
   ],
-  "status": "missing",
-  "note": "v_n = 2n + 3, v_{n+1} - v_n = 2, v0 = 3"
+  "status": "ok",
+  "note": "v_n = 2n + 3, v_{n+1} - v_n = 2, v0 = 3 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-2",
@@ -1557,13 +1557,13 @@
   "q": "1a",
   "type": "sequences.terms",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "u1 = √2, u2 = √(2 + √2)"
+  "status": "ok",
+  "note": "u1 = √2, u2 = √(2 + √2) | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-3",
@@ -1572,33 +1572,34 @@
   "needs": [
    "have:proof.induction",
    "have:proof.reasons",
-   "need:line.sequence",
-   "need:engine.sequences"
+   "have:line.sequence",
+   "have:engine.sequences"
   ],
-  "status": "missing",
-  "note": "defined and 0 <= u_n < 2"
+  "status": "ok",
+  "note": "defined and 0 <= u_n < 2 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-3",
   "q": "2a",
   "type": "sequences.identity",
   "needs": [
-   "need:line.sequence"
+   "have:line.sequence"
   ],
-  "status": "missing",
-  "note": "u_{n+1}^2 - u_n^2 = (2 - u_n)(1 + u_n)"
+  "status": "ok",
+  "note": "u_{n+1}^2 - u_n^2 = (2 - u_n)(1 + u_n) | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-3",
   "q": "2b",
   "type": "sequences.monotony",
   "needs": [
-   "need:tpl.sequence_study",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_study",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:generic.inputs"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": " | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-sui-3",
@@ -1703,10 +1704,10 @@
    "have:key.relations",
    "have:key.fx",
    "have:key.functions",
-   "need:line.limit_n"
+   "have:line.limit_n"
   ],
-  "status": "missing",
-  "note": "|w_n - 3| <= 5/(n + 1) holds for every real x >= 0, so fn_relation in x can play it; the comparison theorem for sequences is need:line.limit_n"
+  "status": "ok",
+  "note": "|w_n - 3| <= 5/(n + 1) holds for every real x >= 0, so fn_relation in x can play it; the comparison theorem for sequences is need:line.limit_n | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-1",
@@ -1728,34 +1729,34 @@
   "q": "3",
   "type": "sequences.limit",
   "needs": [
-   "need:line.limit_n"
+   "have:line.limit_n"
   ],
-  "status": "missing",
-  "note": "divide by 4^n, (3/4)^n and (1/4)^n -> 0 (no exp at 3ème, so not in x)"
+  "status": "ok",
+  "note": "divide by 4^n, (3/4)^n and (1/4)^n -> 0 (no exp at 3ème, so not in x) | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-1",
   "q": "4",
   "type": "sequences.limit_geometric",
   "needs": [
-   "need:line.limit_n"
+   "have:line.limit_n"
   ],
-  "status": "missing",
-  "note": "(5/4)^n, 3 + 2(-0.9)^n, (2/3)^n - (5/3)^n"
+  "status": "ok",
+  "note": "(5/4)^n, 3 + 2(-0.9)^n, (2/3)^n - (5/3)^n | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-2",
   "q": "1a",
   "type": "sequences.terms",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
-  "note": "u1 = 7/3, u2 = 25/13"
+  "status": "ok",
+  "note": "u1 = 7/3, u2 = 25/13 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-2",
@@ -1794,11 +1795,11 @@
   "needs": [
    "have:proof.induction",
    "have:proof.reasons",
-   "need:line.sequence",
-   "need:engine.sequences"
+   "have:line.sequence",
+   "have:engine.sequences"
   ],
-  "status": "missing",
-  "note": "1 <= u_n <= 3"
+  "status": "ok",
+  "note": "1 <= u_n <= 3 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-2",
@@ -1816,21 +1817,22 @@
   "q": "2a",
   "type": "sequences.identity",
   "needs": [
-   "need:line.sequence"
+   "have:line.sequence"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": " | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-2",
   "q": "2b",
   "type": "sequences.encadrement",
   "needs": [
-   "need:line.sequence",
+   "have:line.sequence",
    "have:proof.chain",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "|u_{n+1} - 2| <= (1/3)|u_n - 2| from u_n + 2 >= 3"
+  "status": "ok",
+  "note": "|u_{n+1} - 2| <= (1/3)|u_n - 2| from u_n + 2 >= 3 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-2",
@@ -1850,10 +1852,11 @@
   "q": "2d",
   "type": "sequences.limit_comparison",
   "needs": [
-   "need:line.limit_n",
-   "need:line.sequence"
+   "have:line.limit_n",
+   "have:line.sequence"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": " | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-2",
@@ -1887,75 +1890,77 @@
   "q": "3b",
   "type": "sequences.limit_comparison",
   "needs": [
-   "need:line.limit_n",
-   "need:line.sequence"
+   "have:line.limit_n",
+   "have:line.sequence"
   ],
-  "status": "missing",
-  "note": "S_n/n -> 2"
+  "status": "ok",
+  "note": "S_n/n -> 2 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-3",
   "q": "1a",
   "type": "sequences.terms",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
-  "note": "u1 = 7/2, u2 = 19/4"
+  "status": "ok",
+  "note": "u1 = 7/2, u2 = 19/4 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-3",
   "q": "1b",
   "type": "sequences.nature",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc",
    "have:generic.inputs",
    "have:generic.cards"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": " | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-3",
   "q": "2a",
   "type": "sequences.geometric_auxiliary",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences"
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences"
   ],
-  "status": "missing",
-  "note": "v_n = u_n - 6, ratio 1/2, v0 = -5"
+  "status": "ok",
+  "note": "v_n = u_n - 6, ratio 1/2, v0 = -5 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-3",
   "q": "2b",
   "type": "sequences.general_term",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.expr_n",
    "have:key.int_letters"
   ],
-  "status": "missing",
-  "note": "v_n = -5(1/2)^n, u_n = 6 - 5(1/2)^n"
+  "status": "ok",
+  "note": "v_n = -5(1/2)^n, u_n = 6 - 5(1/2)^n | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-3",
   "q": "2c",
   "type": "sequences.limit",
   "needs": [
-   "need:line.limit_n",
+   "have:line.limit_n",
    "have:generic.inputs"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": " | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-3",
@@ -1965,38 +1970,38 @@
    "have:tpl.int_lines",
    "have:line.expr_n",
    "have:key.int_letters",
-   "need:line.sequence",
+   "have:line.sequence",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "the difference 5(1/2)^{n+1} is an expr_n chain from the explicit u_n; u_{n+1} - u_n needs indices"
+  "status": "ok",
+  "note": "the difference 5(1/2)^{n+1} is an expr_n chain from the explicit u_n; u_{n+1} - u_n needs indices | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-3",
   "q": "4a",
   "type": "sequences.sum",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
-   "need:line.limit_n"
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
+   "have:line.limit_n"
   ],
-  "status": "missing",
-  "note": "S_n = -10(1 - (1/2)^{n+1}), lim -10"
+  "status": "ok",
+  "note": "S_n = -10(1 - (1/2)^{n+1}), lim -10 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-3",
   "q": "4b",
   "type": "sequences.sum",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
-   "need:line.limit_n",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
+   "have:line.limit_n",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "S'_n = S_n + 6(n + 1), lim +inf"
+  "status": "ok",
+  "note": "S'_n = S_n + 6(n + 1), lim +inf | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-lsu-3",
@@ -2142,10 +2147,10 @@
    "have:key.limit",
    "have:key.fx",
    "have:key.functions",
-   "need:tpl.analysis_small"
+   "have:tpl.analysis_small"
   ],
-  "status": "missing",
-  "note": "two one-sided lim lines (one per piece) and f(0) = 1; the junction is PiecewiseJoin"
+  "status": "ok",
+  "note": "Pack C (analysis_small). two one-sided lim lines (one per piece) and f(0) = 1; the junction is PiecewiseJoin"
  },
  {
   "exercise": "3sab-stsi-f-2",
@@ -2156,11 +2161,10 @@
    "have:line.limit",
    "have:key.limit",
    "have:key.fx",
-   "have:key.functions",
-   "need:tpl.analysis_small"
+   "have:key.functions"
   ],
-  "status": "missing",
-  "note": "rate at 0- = -1, f'g(0)"
+  "status": "ok",
+  "note": "Pack C (narrowed: the rate is fn_limit_lines). rate at 0- = -1, f'g(0)"
  },
  {
   "exercise": "3sab-stsi-f-2",
@@ -2173,25 +2177,24 @@
    "have:key.functions",
    "have:tpl.fn_limit_lines",
    "have:line.limit",
-   "have:key.limit",
-   "need:tpl.analysis_small"
+   "have:key.limit"
   ],
-  "status": "missing",
-  "note": "conjugate rewriting by fn_rewrite, then the rate at 0+ = 1/2"
+  "status": "ok",
+  "note": "Pack C (narrowed: the rate is fn_limit_lines). conjugate rewriting by fn_rewrite, then the rate at 0+ = 1/2"
  },
  {
   "exercise": "3sab-stsi-f-2",
   "q": "2c",
   "type": "analysis.half_tangents",
   "needs": [
-   "need:tpl.analysis_small",
+   "have:tpl.analysis_small",
    "have:line.expr_x",
    "have:key.fx",
    "have:generic.cards",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "point anguleux; y = -x + 1 (x <= 0) and y = x/2 + 1 (x >= 0)"
+  "status": "ok",
+  "note": "Pack C (analysis_small). point anguleux; y = -x + 1 (x <= 0) and y = x/2 + 1 (x >= 0)"
  },
  {
   "exercise": "3sab-stsi-f-2",
@@ -2331,10 +2334,10 @@
    "have:line.expr_x",
    "have:key.fx",
    "have:key.functions",
-   "need:tpl.analysis_small"
+   "have:tpl.analysis_small"
   ],
-  "status": "missing",
-  "note": "f''(x) = 6x by fn_derivative of f'; the inflection I(0, 2) is f'' and convexity"
+  "status": "ok",
+  "note": "Pack C (analysis_small). f''(x) = 6x by fn_derivative of f'; the inflection I(0, 2) is f'' and convexity"
  },
  {
   "exercise": "3sab-stsi-f-3",
@@ -2387,11 +2390,12 @@
   "q": "4b",
   "type": "analysis.solutions_count_parameter",
   "needs": [
-   "need:tpl.curve_read",
+   "have:tpl.curve_read",
    "have:comp.FunctionPlot",
    "have:generic.cards"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": "Pack C (curve_read)"
  },
  {
   "exercise": "3sab-stsi-f-3",
@@ -2530,11 +2534,12 @@
   "q": "5a",
   "type": "analysis.solutions_count_parameter",
   "needs": [
-   "need:tpl.curve_read",
+   "have:tpl.curve_read",
    "have:comp.FunctionPlot",
    "have:generic.cards"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": "Pack C (curve_read)"
  },
  {
   "exercise": "3sab-stsi-f-4",
@@ -2608,39 +2613,39 @@
   "type": "sequences.arithmetic",
   "needs": [
    "have:proof.true_false",
-   "need:tpl.sequence_basic",
+   "have:tpl.sequence_basic",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "true: 22 = 7 + 5r, r = 3 (a line in r)"
+  "status": "ok",
+  "note": "true: 22 = 7 + 5r, r = 3 (a line in r) | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-1",
   "q": "B1a",
   "type": "sequences.terms",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
-  "note": "U0 = 2, U20 = -58"
+  "status": "ok",
+  "note": "U0 = 2, U20 = -58 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-1",
   "q": "B1b",
   "type": "sequences.general_term",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:engine.sequences",
    "have:line.expr_n",
    "have:key.int_letters"
   ],
-  "status": "missing",
-  "note": "U_n = 2 - 3n"
+  "status": "ok",
+  "note": "U_n = 2 - 3n | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-1",
@@ -2661,118 +2666,119 @@
   "q": "B1d",
   "type": "sequences.sum",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
-  "note": "31 × (2 - 88)/2 = -1333"
+  "status": "ok",
+  "note": "31 × (2 - 88)/2 = -1333 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-1",
   "q": "B2a",
   "type": "sequences.general_term",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:engine.sequences",
    "have:line.expr_n",
    "have:key.int_letters",
    "have:line.real_value",
    "have:key.reals"
   ],
-  "status": "missing",
-  "note": "W_n = 2 × 3^n, W5 = 486"
+  "status": "ok",
+  "note": "W_n = 2 × 3^n, W5 = 486 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-1",
   "q": "B2b",
   "type": "sequences.sum",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.real_value",
    "have:key.reals"
   ],
-  "status": "missing",
-  "note": "2(1 - 3^6)/(1 - 3) = 728"
+  "status": "ok",
+  "note": "2(1 - 3^6)/(1 - 3) = 728 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-2",
   "q": "1a",
   "type": "sequences.terms",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
-  "note": "u1 = 1, u2 = 5/3, u3 = 21/11"
+  "status": "ok",
+  "note": "u1 = 1, u2 = 5/3, u3 = 21/11 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-2",
   "q": "1b",
   "type": "sequences.nature",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:engine.sequences",
    "have:line.calc",
    "have:key.calc",
    "have:generic.inputs",
    "have:generic.cards"
   ],
-  "status": "missing"
+  "status": "ok",
+  "note": " | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-2",
   "q": "2a",
   "type": "sequences.identity",
   "needs": [
-   "need:line.sequence"
+   "have:line.sequence"
   ],
-  "status": "missing",
-  "note": "two identities: substitute the recurrence"
+  "status": "ok",
+  "note": "two identities: substitute the recurrence | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-2",
   "q": "2b",
   "type": "sequences.geometric_auxiliary",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences"
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences"
   ],
-  "status": "missing",
-  "note": "ratio 1/4, v0 = -2"
+  "status": "ok",
+  "note": "ratio 1/4, v0 = -2 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-2",
   "q": "2c",
   "type": "sequences.general_term",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.expr_n",
    "have:key.int_letters"
   ],
-  "status": "missing",
-  "note": "v_n = -2(1/4)^n"
+  "status": "ok",
+  "note": "v_n = -2(1/4)^n | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-2",
   "q": "3a",
   "type": "sequences.identity",
   "needs": [
-   "need:line.sequence",
+   "have:line.sequence",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "v_n < 0 so v_n ≠ 1 (pick); u_n = (2 + v_n)/(1 - v_n) solved in the letters u_n, v_n"
+  "status": "ok",
+  "note": "v_n < 0 so v_n ≠ 1 (pick); u_n = (2 + v_n)/(1 - v_n) solved in the letters u_n, v_n | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-2",
@@ -2792,11 +2798,11 @@
   "q": "3c",
   "type": "sequences.limit",
   "needs": [
-   "need:line.limit_n",
+   "have:line.limit_n",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "lim u_n = 2"
+  "status": "ok",
+  "note": "lim u_n = 2 | Pack E (2026-12-08): flipped."
  },
  {
   "exercise": "3sab-stsi-s-2",
@@ -2840,12 +2846,12 @@
   "q": "5",
   "type": "sequences.sum",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
-   "need:line.limit_n"
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
+   "have:line.limit_n"
   ],
-  "status": "missing",
-  "note": "S_n = -(8/3)(1 - (1/4)^{n+1}), lim -8/3"
+  "status": "ok",
+  "note": "S_n = -(8/3)(1 - (1/4)^{n+1}), lim -8/3 | Pack E (2026-12-08): flipped."
  }
 ]
