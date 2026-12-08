@@ -1,0 +1,2854 @@
+[
+ {
+  "exercise": "1s-num1-1",
+  "q": "1",
+  "type": "arith.prime_factorisation",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "missing",
+  "note": "756 = 2² × 3³ × 7, 1176 = 2³ × 3 × 7²: the line reads the powers, the «product of primes» form and the ladder need integers_basic (FactorTree)"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "2a",
+  "type": "arith.gcd_lcm",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "PGCD = 84, PPCM = 10584 from the decompositions of 1"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "2b",
+  "type": "arith.gcd_lcm",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "84 × 10584 = 756 × 1176 = 889056"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "2c",
+  "type": "arith.euclid_gcd",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "Euclid ladder 1176 = 1 × 756 + 420 …, last non-zero remainder 84 (a ladder picture would be need:comp.ArithBoards EuclidLadder)"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "3a",
+  "type": "arith.irreducible_fraction",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "756/1176 = 9/14 by dividing by the PGCD; irreducible because PGCD(9, 14) = 1"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "3b.i",
+  "type": "algebra.fraction_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "5/756 + 1/1176 = 70/10584 + 9/10584 = 79/10584: line.calc checks the values, no template computes them from the data"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "3b.ii",
+  "type": "arith.irreducible_fraction",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "missing",
+  "note": "79 is divisible by none of 2, 3, 7: the claims are picked sentences until engine.arith; ar.premier-test / ar.pgcd cards may serve"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "4a",
+  "type": "algebra.decimal_expansion",
+  "needs": [
+   "need:num.long_division",
+   "need:engine.arith",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "digits and remainders of 9 ÷ 14, the remainder 6 comes back, so 9/14 is not decimal (conclusion a card)"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "4b",
+  "type": "algebra.decimal_expansion",
+  "needs": [
+   "need:num.long_division",
+   "need:engine.arith",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "rank 100: 99 = 6 × 16 + 3, third digit of the block 428571 → 8"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "4c",
+  "type": "algebra.approximation",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "0.63 ≤ 9/14 ≤ 0.65 (valeur approchée à 10⁻² près, two answers), arrondi au millième 0.643"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "5a",
+  "type": "arith.square_cube_factor",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "missing",
+  "note": "smallest k with 756k a square: exponents made even, k = 21, 756 × 21 = 126²"
+ },
+ {
+  "exercise": "1s-num1-1",
+  "q": "5b",
+  "type": "arith.square_cube_factor",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "missing",
+  "note": "smallest k′ with 1176k′ a cube: k′ = 63, 1176 × 63 = 42³"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "1a",
+  "type": "arith.prime_test",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.true_false",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "faux: 91 = 7 × 13"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "1b",
+  "type": "arith.divisibility",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.true_false",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "vrai: 2³ × 3 × 5 = 120 = 12 × 10"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "1c",
+  "type": "arith.irreducible_fraction",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.true_false",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "faux: 17 divides 51 and 85"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "1d",
+  "type": "algebra.decimal_or_not",
+  "needs": [
+   "need:tpl.numbers",
+   "have:proof.true_false",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "vrai: 7/40 = 175/1000 = 0.175; «decimal» as a property needs tpl.numbers"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "2a",
+  "type": "arith.prime_factorisation",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "missing"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "2b",
+  "type": "arith.gcd_lcm",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "PGCD 12, PPCM 1260"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "2c",
+  "type": "arith.euclid_gcd",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "2d.i",
+  "type": "arith.irreducible_fraction",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "84/180 = 7/15"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "2d.ii",
+  "type": "algebra.fraction_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "1/84 + 1/180 = 22/1260 = 11/630 with the PPCM as common denominator"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "3a",
+  "type": "algebra.scientific_notation",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "missing",
+  "note": "A = 1.8 × 10⁵, B = 4.5 × 10⁻⁴: real_value reads the powers of ten; the form a × 10ⁿ with 1 ≤ a < 10 needs tpl.numbers"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "3b.i",
+  "type": "algebra.decimal_expansion",
+  "needs": [
+   "need:num.long_division",
+   "need:engine.arith",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "22 ÷ 7 posed to the fourth digit: 3.1428"
+ },
+ {
+  "exercise": "1s-num1-2",
+  "q": "3b.ii",
+  "type": "algebra.approximation",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "arrondis 3.14 and 3.143"
+ },
+ {
+  "exercise": "1s-num1-3",
+  "q": "1a",
+  "type": "arith.divisibility",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.cases",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "criteria for 5 and 9 on 7x2y, cases y = 0 / y = 5; the three couples (0, 0), (9, 0), (4, 5) brute-forced by engine.arith"
+ },
+ {
+  "exercise": "1s-num1-3",
+  "q": "1b",
+  "type": "arith.gcd_lcm",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "decompose 7020, 7920, 7425; each divisible by 45; PGCD of three numbers = 45"
+ },
+ {
+  "exercise": "1s-num1-3",
+  "q": "2a.i",
+  "type": "algebra.rewrite_identity",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "ok",
+  "note": "(2n + 90)/n = 2 + 90/n printed: an int_lines line with goals + given"
+ },
+ {
+  "exercise": "1s-num1-3",
+  "q": "2a.ii",
+  "type": "arith.divisors_condition",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.equiv",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "(2n + 90)/n entier ⇔ n | 90: the 12 divisors of 90"
+ },
+ {
+  "exercise": "1s-num1-3",
+  "q": "2b.i",
+  "type": "algebra.rewrite_identity",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "ok",
+  "note": "(3n + 20)/(n + 2) = 3 + 14/(n + 2): the form is not printed, an int_lines line with a goal form (n ≥ 0)"
+ },
+ {
+  "exercise": "1s-num1-3",
+  "q": "2b.ii",
+  "type": "arith.divisors_condition",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.equiv",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "n + 2 | 14 and n + 2 ≥ 2: n ∈ {0, 5, 12}"
+ },
+ {
+  "exercise": "1s-num1-3",
+  "q": "3a",
+  "type": "algebra.rewrite_identity",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "ok",
+  "note": "7 × 2³ⁿ⁺¹ + 8ⁿ⁺¹ = 22 × 8ⁿ = 2³ⁿ⁺¹ × 11, printed; checked exactly on the grid of n"
+ },
+ {
+  "exercise": "1s-num1-3",
+  "q": "3b",
+  "type": "arith.gcd_lcm",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:proof.cases",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "1320 = 2³ × 3 × 5 × 11; PGCD(a, 1320) = 88 for n ≥ 1 and 22 for n = 0 (exponent 3n + 1 against 3)"
+ },
+ {
+  "exercise": "1s-num1-3",
+  "q": "3c",
+  "type": "arith.gcd_lcm",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "n = 1: a = 176, PPCM = 2640, a/1320 = 2/15"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "1a",
+  "type": "algebra.powers_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "missing",
+  "note": "A = 4: real_value reads the value, the rules of powers as steps need tpl.numbers"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "1b",
+  "type": "algebra.scientific_notation",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "missing",
+  "note": "B = 1.8 × 10⁶, ordre de grandeur 2 × 10⁶"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "2a",
+  "type": "algebra.radicals_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "√75 − 2√12 + √27 = 4√3"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "2b",
+  "type": "algebra.rationalise_denominator",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "(√3 − 1)(√3 + 1) = 2, then D = √3 + 1 (no √ key on value lines today)"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "2c",
+  "type": "algebra.compare_numbers",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "have:proof.chain",
+   "need:proof.reasons_lower"
+  ],
+  "status": "missing",
+  "note": "2√3 = √12 < √18 = 3√2"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "3a",
+  "type": "algebra.encadrement",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "have:proof.chain",
+   "need:proof.reasons_lower"
+  ],
+  "status": "missing",
+  "note": "1 < √3 < 2 (√ keeps the order), then 0 < a < 1"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "3b",
+  "type": "algebra.radicals_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "a² = (√3 − 1)² = 4 − 2√3, printed"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "3c",
+  "type": "algebra.order_ranking",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "have:proof.chain",
+   "need:proof.reasons_lower",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "a² < a < √a < 1/a for 0 < a < 1 (a − a² = a(1 − a), inverses)"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "3d",
+  "type": "algebra.compare_numbers",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "have:proof.chain",
+   "need:proof.reasons_lower",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "from 3c, then again by 5 = √25 < √27 = 3√3"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "4",
+  "type": "algebra.absolute_value_remove",
+  "needs": [
+   "need:tpl.absolute_value",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "|√3 − 2| + |1 − √3| = 2 − √3 + √3 − 1 = 1"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "5a",
+  "type": "algebra.encadrement",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "need:proof.reasons_lower"
+  ],
+  "status": "missing",
+  "note": "from 1.732 < √3 < 1.733: 0.732 < a < 0.733, then 0.534 < a² < 0.536 (× −2 turns the order)"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "5b",
+  "type": "algebra.approximation",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "need:proof.reasons_lower"
+  ],
+  "status": "missing",
+  "note": "1/a = (√3 + 1)/2, 1.366 < 1/a < 1.3665, valeur approchée à 10⁻³ près, arrondi 1.37"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "6a.i",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "−1 ≤ 2x − 3 ≤ 1/2 ⇔ 1 ≤ x ≤ 7/4 (one condition); «x ∈ [1, 7/4]» a pick (rule 16)"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "6a.ii",
+  "type": "drawing.interval_on_line",
+  "needs": [
+   "need:comp.IntervalBuilder"
+  ],
+  "status": "missing",
+  "note": "[1, 7/4] on a graduated line, closed ends"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "6b",
+  "type": "algebra.encadrement",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_relation lower). Was: 3/2 ≤ 5 − 2x ≤ 3 on [1, 7/4]: fn_relation takes one claim, a double inequality is extend (as the list says)"
+ },
+ {
+  "exercise": "1s-num2-1",
+  "q": "6c",
+  "type": "algebra.absolute_value_remove",
+  "needs": [
+   "need:tpl.absolute_value",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "missing",
+  "note": "|x − 2| = 2 − x on [1, 7/4] (fn_rewrite cannot: not true for every x), then 1/4 ≤ |x − 2| ≤ 1"
+ },
+ {
+  "exercise": "1s-num2-2",
+  "q": "1a",
+  "type": "algebra.powers_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "missing",
+  "note": "A = 8"
+ },
+ {
+  "exercise": "1s-num2-2",
+  "q": "1b",
+  "type": "algebra.scientific_notation",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "missing",
+  "note": "B = 2 × 10⁴"
+ },
+ {
+  "exercise": "1s-num2-2",
+  "q": "2a",
+  "type": "algebra.radicals_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "√50 − 3√8 + √18 = 2√2"
+ },
+ {
+  "exercise": "1s-num2-2",
+  "q": "2b",
+  "type": "algebra.rationalise_denominator",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "3/(√2 + 1) = 3√2 − 3"
+ },
+ {
+  "exercise": "1s-num2-2",
+  "q": "2c",
+  "type": "algebra.compare_numbers",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "have:proof.chain",
+   "need:proof.reasons_lower"
+  ],
+  "status": "missing",
+  "note": "3√5 = √45 < √50 = 5√2"
+ },
+ {
+  "exercise": "1s-num2-2",
+  "q": "3",
+  "type": "algebra.absolute_value_remove",
+  "needs": [
+   "need:tpl.absolute_value",
+   "have:line.exact_real",
+   "need:tpl.numbers"
+  ],
+  "status": "missing",
+  "note": "E = 5 − 3√2, after 2√2 < 3"
+ },
+ {
+  "exercise": "1s-num2-2",
+  "q": "4a.i",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_equiv reads abs, tested). Was: |x − 1| ≤ 3 ⇔ −2 ≤ x ≤ 4: the ⇔ chain must read |…| (abs is in the parser, never tried on a chain); the distance reading is tpl.absolute_value"
+ },
+ {
+  "exercise": "1s-num2-2",
+  "q": "4a.ii",
+  "type": "drawing.interval_on_line",
+  "needs": [
+   "need:comp.IntervalBuilder"
+  ],
+  "status": "missing",
+  "note": "[−2, 4] on a graduated line"
+ },
+ {
+  "exercise": "1s-num2-2",
+  "q": "4b",
+  "type": "algebra.encadrement",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_relation lower). Was: −3 ≤ 2x + 1 ≤ 9 on [−2, 4]: a double inequality on fn_relation"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "1a",
+  "type": "algebra.radicals_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "ab = (√5 + 2)(√5 − 2) = 1"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "1b",
+  "type": "algebra.powers_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "a²⁰²⁶ × b²⁰²⁵ = (ab)²⁰²⁵ × a = √5 + 2, B = 1/a = √5 − 2: exponents this large cannot be checked by evaluating, the rule (ab)ⁿ = aⁿbⁿ must be a step"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "1c",
+  "type": "algebra.radicals_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "a + b = 2√5, a² + b² = 18, 1/a + 1/b = 2√5"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "2a",
+  "type": "algebra.encadrement",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "have:proof.chain",
+   "need:proof.reasons_lower"
+  ],
+  "status": "missing",
+  "note": "4 < a < 5 from 2 < √5 < 3, then 0 < b < 1/4 by inverses"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "2b",
+  "type": "algebra.encadrement",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "need:proof.reasons_lower"
+  ],
+  "status": "missing",
+  "note": "0.236 < b < 0.237 and 17.944 < a² < 17.948 from 2.236 < √5 < 2.237"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "3a.i",
+  "type": "algebra.rewrite_identity",
+  "needs": [
+   "have:line.letters",
+   "have:tpl.fn_rewrite",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). x/y + y/x − 2 = (x − y)²/(xy): two real letters, x > 0 and y > 0"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "3a.ii",
+  "type": "algebra.inequality_proof",
+  "needs": [
+   "have:line.letters",
+   "have:proof.chain",
+   "need:proof.reasons_lower",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "square ≥ 0 and xy > 0, so x/y + y/x ≥ 2"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "3b.i",
+  "type": "algebra.rewrite_identity",
+  "needs": [
+   "have:line.letters",
+   "have:tpl.fn_rewrite",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). (x + y)(1/x + 1/y) = 2 + x/y + y/x"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "3b.ii",
+  "type": "algebra.inequality_proof",
+  "needs": [
+   "have:line.letters",
+   "have:proof.chain",
+   "have:proof.equiv",
+   "need:proof.reasons_lower",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "1/x + 1/y ≥ 4/(x + y), equality ⇔ x = y"
+ },
+ {
+  "exercise": "1s-num2-3",
+  "q": "3c",
+  "type": "algebra.radicals_calc",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "a/b + b/a = a² + b² = 18 ≥ 2, strict since a ≠ b"
+ },
+ {
+  "exercise": "1s-alg-1",
+  "q": "1a",
+  "type": "algebra.expand",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "3x² − 14x + 8: the developed form is the answer, not printed (fn_rewrite would print it as chips)"
+ },
+ {
+  "exercise": "1s-alg-1",
+  "q": "1b",
+  "type": "algebra.factor",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "a² − b² with a = 2x − 3, b = x + 1: (x − 4)(3x − 2)"
+ },
+ {
+  "exercise": "1s-alg-1",
+  "q": "2a",
+  "type": "algebra.expression_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.cards",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (exact lines, fn_value). Was: E(0), E(−1), E(4) with the best form (a card each); E(√2) = 14 − 14√2 is not a fraction"
+ },
+ {
+  "exercise": "1s-alg-1",
+  "q": "2b",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:line.solution_set",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:proof.cases",
+   "have:generic.inputs",
+   "have:key.sets"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (fn_equiv set: true). (x − 4)(3x − 2) = 0: x = 4 or x = 2/3 (two solutions: «ou»)"
+ },
+ {
+  "exercise": "1s-alg-1",
+  "q": "2c",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:line.solution_set",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "need:tpl.polynomial",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "E(x) = 8 ⇔ x(3x − 14) = 0: x = 0 or x = 14/3"
+ },
+ {
+  "exercise": "1s-alg-1",
+  "q": "3",
+  "type": "algebra.factor",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "F, G, H, K: (5x − 1)², common factor, a³ − b³, (a + b)³"
+ },
+ {
+  "exercise": "1s-alg-1",
+  "q": "4a",
+  "type": "algebra.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "ok",
+  "note": "(x + 1)³ − (x − 1)³ = 6x² + 2, printed"
+ },
+ {
+  "exercise": "1s-alg-1",
+  "q": "4b",
+  "type": "algebra.expression_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: 21³ − 19³ = 2402 (x = 20), 1001³ − 999³ = 6000002 (x = 1000)"
+ },
+ {
+  "exercise": "1s-alg-1",
+  "q": "5",
+  "type": "algebra.expression_value",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "missing",
+  "note": "1002², 998², 1002 × 998 by identités remarquables on numbers"
+ },
+ {
+  "exercise": "1s-alg-2",
+  "q": "1",
+  "type": "algebra.expand",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "(x − 3)², (2x + 1)(2x − 1), (x + 2)³"
+ },
+ {
+  "exercise": "1s-alg-2",
+  "q": "2",
+  "type": "algebra.factor",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "9x² − 16, x² + 10x + 25, common factor x + 1, x³ − 27"
+ },
+ {
+  "exercise": "1s-alg-2",
+  "q": "3a",
+  "type": "algebra.factor",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "(x − 2)² − 9 = (x − 5)(x + 1)"
+ },
+ {
+  "exercise": "1s-alg-2",
+  "q": "3b",
+  "type": "algebra.expand",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "x² − 4x − 5"
+ },
+ {
+  "exercise": "1s-alg-2",
+  "q": "3c",
+  "type": "algebra.expression_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.cards",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (exact lines, fn_value). Was: H(0) = −5, H(−1) = 0, H(√2) = −3 − 4√2"
+ },
+ {
+  "exercise": "1s-alg-3",
+  "q": "1a",
+  "type": "algebra.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "ok",
+  "note": "P(x) = (x² − 5)² − 16, printed"
+ },
+ {
+  "exercise": "1s-alg-3",
+  "q": "1b",
+  "type": "algebra.factor",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "(x − 3)(x − 1)(x + 1)(x + 3): the factored form is not printed"
+ },
+ {
+  "exercise": "1s-alg-3",
+  "q": "1c",
+  "type": "algebra.expression_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: N = P(2027) = 2024 × 2026 × 2028 × 2030, so 2024 divides N (a card)"
+ },
+ {
+  "exercise": "1s-alg-3",
+  "q": "2a",
+  "type": "algebra.factor",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "x³ − 8 = (x − 2)(x² + 2x + 4), x² − 4 = (x − 2)(x + 2)"
+ },
+ {
+  "exercise": "1s-alg-3",
+  "q": "2b",
+  "type": "algebra.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "F(x) = (x² + 2x + 4)/(x + 2) for x ≠ ±2, printed (exclusions 2 and −2)"
+ },
+ {
+  "exercise": "1s-alg-3",
+  "q": "2c",
+  "type": "algebra.expression_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.exact_real",
+   "need:tpl.numbers"
+  ],
+  "status": "missing",
+  "note": "F(√3) = (7 + 2√3)/(2 + √3) = 8 − 3√3, without radical in the denominator"
+ },
+ {
+  "exercise": "1s-alg-3",
+  "q": "3a",
+  "type": "algebra.symmetric_values",
+  "needs": [
+   "have:line.letters",
+   "have:line.relation_const",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines constants, num_claim; letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). a + b = 5, ab = 3: a² + b² = 19, (a − b)² = 13 (a and b are only known by their sum and product)"
+ },
+ {
+  "exercise": "1s-alg-3",
+  "q": "3b",
+  "type": "algebra.symmetric_values",
+  "needs": [
+   "have:line.letters",
+   "have:line.relation_const",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines constants, num_claim; letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). (a + b)³ developed, a³ + b³ = 80"
+ },
+ {
+  "exercise": "1s-alg-3",
+  "q": "3c",
+  "type": "algebra.symmetric_values",
+  "needs": [
+   "have:line.letters",
+   "have:line.relation_const",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines constants, num_claim; letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). a³ + b³ = (a + b)(a² − ab + b²) = 5 × 16 = 80"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "1a",
+  "type": "algebra.affine_from_values",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.letters",
+   "have:line.calc",
+   "have:key.calc",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "f(−4) = 6 ⇔ −4a = 6, a = −1.5 (the letter a, rule 18)"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "1b",
+  "type": "algebra.function_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(2) = −3, f(−1/3) = 0.5, f(0.8) = −1.2"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "1c",
+  "type": "algebra.antecedent",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "−1.5x = 9 ⇔ x = −6 and −1.5x = −2.25 ⇔ x = 1.5"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "2",
+  "type": "algebra.function_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(2.8) = f(2) + f(0.8) = −4.2 without the coefficient (the property f(x + x′) = f(x) + f(x′) a card)"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "3a",
+  "type": "algebra.affine_from_values",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.letters",
+   "have:line.calc",
+   "have:key.calc",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "g(5) = 2: g(x) = 0.4x"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "3b",
+  "type": "algebra.point_on_graph",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: g(−7.5) = −3: C ∈ Δ; g(12) = 4.8 ≠ 5: E ∉ Δ"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "4a",
+  "type": "drawing.line_graph",
+  "needs": [
+   "have:tpl.fn_sketch"
+  ],
+  "status": "ok",
+  "note": "rule 17: «Tracer D et Δ», the points come from 1 and 3; the drawing stays on paper"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "4b",
+  "type": "algebra.line_intersection",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "−1.5x = 0.4x ⇔ x = 0, so O is the only common point (a pick)"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "5a",
+  "type": "algebra.point_on_graph",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(−6) = 9, f(4) = −6: M and N on D, which passes through O"
+ },
+ {
+  "exercise": "1s-lin-1",
+  "q": "5b",
+  "type": "algebra.affine_from_values",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.letters",
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "h(x) = 2.5x, its graph is (OP); h(3) = 7.5 ≠ 7 so O, P, Q not aligned"
+ },
+ {
+  "exercise": "1s-lin-2",
+  "q": "1a",
+  "type": "algebra.percent_model",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "x + (8/100)x = 1.08x as a «Montrer que» rewriting; «linéaire de coefficient 1.08» a pick"
+ },
+ {
+  "exercise": "1s-lin-2",
+  "q": "1b",
+  "type": "algebra.function_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(850) = 918"
+ },
+ {
+  "exercise": "1s-lin-2",
+  "q": "1c",
+  "type": "algebra.antecedent",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "1.08x = 432 ⇔ x = 400"
+ },
+ {
+  "exercise": "1s-lin-2",
+  "q": "2a",
+  "type": "algebra.percent_model",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "ok",
+  "note": "h(x) = 0.75 × 1.08x = 0.81x, printed"
+ },
+ {
+  "exercise": "1s-lin-2",
+  "q": "2b",
+  "type": "algebra.percent_change",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "0.81 = 1 − 0.19: a fall of 19 %, not 17 %; percentages do not add (a card)"
+ },
+ {
+  "exercise": "1s-lin-3",
+  "q": "1a",
+  "type": "algebra.affine_from_values",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.letters",
+   "have:line.calc",
+   "have:key.calc",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "f(−3) = 2: f(x) = −(2/3)x"
+ },
+ {
+  "exercise": "1s-lin-3",
+  "q": "1b",
+  "type": "algebra.point_on_graph",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(6) = −4: B ∈ Δ; f(4.5) = −3 ≠ 3: C ∉ Δ"
+ },
+ {
+  "exercise": "1s-lin-3",
+  "q": "2",
+  "type": "algebra.parameter_value",
+  "needs": [
+   "have:line.letters",
+   "have:line.calc",
+   "have:key.calc",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). 4 − m = −2m ⇔ m = −4 (m a real letter alone), then M(−12, 8)"
+ },
+ {
+  "exercise": "1s-lin-3",
+  "q": "3",
+  "type": "algebra.line_intersection",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: x = −(2/3)x + 5 ⇔ x = 3, then y = f(3) = −2: N(3, −2)"
+ },
+ {
+  "exercise": "1s-lin-3",
+  "q": "4",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:line.solution_set",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:proof.cases",
+   "have:key.sets"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (fn_equiv set: true). (x + 3)f(x) ≤ 0 ⇔ x(x + 3) ≥ 0: S = ]−∞, −3] ∪ [0, +∞[ is a union"
+ },
+ {
+  "exercise": "1s-lin-3",
+  "q": "5a",
+  "type": "algebra.affine_from_values",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "c√2 = 2 ⇔ c = 2/√2 = √2"
+ },
+ {
+  "exercise": "1s-lin-3",
+  "q": "5b",
+  "type": "algebra.function_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.exact_real"
+  ],
+  "status": "ok",
+  "note": "Pack A (exact lines, fn_value). Was: g(√8) = 4; antecedent of 1: 1/√2 = √2/2"
+ },
+ {
+  "exercise": "1s-lin-3",
+  "q": "5c",
+  "type": "algebra.line_intersection",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_equiv reads a sqrt(2) coefficient, tested). Was: (√2 + 2/3)x = 0 ⇔ x = 0: √2 as a coefficient on a ⇔ chain, never tried"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "1a",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "one solution 28/3; «S = {28/3}» a pick (rule 16)"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "1b",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "×6 then x = −1/2"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "1c",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:line.solution_set",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:key.sets"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (fn_equiv set: true). 5x + 2 = 5x + 5 ⇔ 2 = 5: S = ∅, a chain with no goal form"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "2a",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:line.solution_set",
+   "need:tpl.polynomial",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "a² − b² = 0 ⇔ (2x − 6)(4x + 4) = 0: x = 3 or x = −1"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "2b",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:line.solution_set",
+   "need:tpl.polynomial",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "(2x − 3)² = 49: x = 5 or x = −2"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "2c",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:line.solution_set",
+   "need:tpl.absolute_value",
+   "need:tpl.polynomial",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "|a| = |b| ⇔ a² = b²: x = −4 or x = 3/2"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "3a",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "x ≥ −6 (÷ −2 turns the order); «S = [−6, +∞[» a pick"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "3b",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "×12 then x < 10/11"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "4a",
+  "type": "algebra.factor",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "(2x + 3)(x + 2), common factor 2x + 3"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "4b.i",
+  "type": "algebra.expand",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "2x² + 7x + 6"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "4b.ii",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:line.solution_set",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs",
+   "have:key.sets"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (fn_equiv set: true). E(x) = 6 ⇔ x(2x + 7) = 0: x = 0 or x = −7/2"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "4c",
+  "type": "algebra.sign_table",
+  "needs": [
+   "need:comp.TableBuilder",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "roots −2 and −3/2, two factor rows, the product row"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "4d",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "E(x) < 0 ⇔ −2 < x < −3/2 read from the table: one condition"
+ },
+ {
+  "exercise": "1s-eq-1",
+  "q": "4e",
+  "type": "algebra.integer_solutions",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.equiv_n",
+   "have:key.int_letters",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (int_lines negative min). Was: n relative integer with −2 ≤ n ≤ −3/2: n = −2; the grid of n must start below 0 (min −5?), never tried"
+ },
+ {
+  "exercise": "1s-eq-2",
+  "q": "1a",
+  "type": "algebra.model_expression",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_rewrite given: false). Was: A(x) = 4x, B(x) = 30 + 2.5x, C(x) = 120 are the answers: fn_rewrite with the formula as ref and target prints it as chips; needs a «not printed» option"
+ },
+ {
+  "exercise": "1s-eq-2",
+  "q": "1b",
+  "type": "algebra.function_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: A(15) = 60, B(15) = 67.5, C(15) = 120; cheapest a pick"
+ },
+ {
+  "exercise": "1s-eq-2",
+  "q": "2a",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "4x < 30 + 2.5x ⇔ x < 20, x entier: S = {0, …, 19} a pick; A(x) = B(x) ⇔ x = 20 a second chain"
+ },
+ {
+  "exercise": "1s-eq-2",
+  "q": "2b",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "30 + 2.5x < 120 ⇔ x < 36"
+ },
+ {
+  "exercise": "1s-eq-2",
+  "q": "3",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "4x ≤ 100 ⇔ x ≤ 25, 30 + 2.5x ≤ 100 ⇔ x ≤ 28, 120 > 100; tariff B a pick"
+ },
+ {
+  "exercise": "1s-eq-3",
+  "q": "1a",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_equiv reads abs, tested). Was: |2x − 5| ≤ 3 ⇔ 1 ≤ x ≤ 4: the ⇔ chain must read |…|, never tried"
+ },
+ {
+  "exercise": "1s-eq-3",
+  "q": "1b",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:line.solution_set",
+   "need:tpl.absolute_value",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "|x + 1| > 2: S = ]−∞, −3[ ∪ ]1, +∞[ is a union"
+ },
+ {
+  "exercise": "1s-eq-3",
+  "q": "2a",
+  "type": "algebra.factor",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "(2x − 6)(4x + 2)"
+ },
+ {
+  "exercise": "1s-eq-3",
+  "q": "2b",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "need:comp.TableBuilder",
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "(2x − 6)(4x + 2) ≤ 0 by a sign table: S = [−1/2, 3] (the final chain is fn_equiv, the table is the method)"
+ },
+ {
+  "exercise": "1s-eq-3",
+  "q": "3a",
+  "type": "algebra.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "ok",
+  "note": "(x − 1)/(x + 2) − 2 = (−x − 5)/(x + 2), printed, x ≠ −2"
+ },
+ {
+  "exercise": "1s-eq-3",
+  "q": "3b.i",
+  "type": "algebra.sign_table",
+  "needs": [
+   "need:comp.TableBuilder",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "sign table of a quotient, forbidden value −2 (‖)"
+ },
+ {
+  "exercise": "1s-eq-3",
+  "q": "3b.ii",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "(x − 1)/(x + 2) ≥ 2 ⇔ −5 ≤ x < −2: one condition, −2 excluded"
+ },
+ {
+  "exercise": "1s-eq-3",
+  "q": "4a",
+  "type": "algebra.equation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: (x + 4)(x − 3) = (x − 1)² ⇔ x = 13/3 on x > 3, then the area 100/9"
+ },
+ {
+  "exercise": "1s-eq-3",
+  "q": "4b",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "x² + x − 12 > x² − 2x + 1 ⇔ x > 13/3 on ]3, +∞["
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "1a",
+  "type": "algebra.affine_from_values",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.letters",
+   "have:line.calc",
+   "have:key.calc",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "a = (f(4) − f(−2))/(4 − (−2)) = −1.5, then 3 + b = 7: b = 4"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "1b",
+  "type": "algebra.function_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(6) = −5, f(1/3) = 3.5"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "1c",
+  "type": "algebra.antecedent",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "−1.5x + 4 = 10 ⇔ x = −4; = 0 ⇔ x = 8/3"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "1d",
+  "type": "algebra.function_value",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "f(103) − f(100) = a × 3 = −4.5 without computing f(100)"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "2",
+  "type": "algebra.affine_from_values",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.letters",
+   "have:line.calc",
+   "have:key.calc",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "g(x) = 2.5x − 4 from A(−2, −9), B(4, 6)"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "3a",
+  "type": "algebra.axis_intersection",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: D: (0, 4) and (8/3, 0); Δ: (0, −4) and (1.6, 0)"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "3b",
+  "type": "drawing.line_graph",
+  "needs": [
+   "have:tpl.fn_sketch"
+  ],
+  "status": "ok",
+  "note": "rule 17: the points of 3a; the drawing stays on paper"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "4a",
+  "type": "algebra.line_intersection",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: −1.5x + 4 = 2.5x − 4 ⇔ x = 2, then y = f(2) = 1: E(2, 1)"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "4b.i",
+  "type": "reading.graphical_solution",
+  "needs": [
+   "need:tpl.curve_draw",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "missing",
+  "note": "f(x) ≤ g(x) read on the drawing: D below Δ right of E"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "4b.ii",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "−1.5x + 4 ≤ 2.5x − 4 ⇔ x ≥ 2"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "5a",
+  "type": "algebra.affine_from_values",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "h(0) = 3, coefficient (8 − 3)/2 = 2.5"
+ },
+ {
+  "exercise": "1s-aff-1",
+  "q": "5b",
+  "type": "algebra.parallel_lines",
+  "needs": [
+   "have:line.solution_set",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.cards",
+   "have:generic.inputs",
+   "have:key.sets"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (fn_equiv set: true). h(x) = g(x) ⇔ 3 = −4: no solution (∅); same coefficient, parallel and distinct (picks)"
+ },
+ {
+  "exercise": "1s-aff-2",
+  "q": "1a",
+  "type": "algebra.affine_from_values",
+  "needs": [
+   "need:tpl.affine_function",
+   "have:line.letters",
+   "have:line.calc",
+   "have:key.calc",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "f(x) = −2x + 5"
+ },
+ {
+  "exercise": "1s-aff-2",
+  "q": "1b.i",
+  "type": "algebra.function_value",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(−2) = 9"
+ },
+ {
+  "exercise": "1s-aff-2",
+  "q": "1b.ii",
+  "type": "algebra.antecedent",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "−2x + 5 = 0 ⇔ x = 5/2; = 7 ⇔ x = −1"
+ },
+ {
+  "exercise": "1s-aff-2",
+  "q": "1c",
+  "type": "algebra.point_on_graph",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(4) = −3: M ∈ D; f(−1) = 7 ≠ 6: N ∉ D"
+ },
+ {
+  "exercise": "1s-aff-2",
+  "q": "1d",
+  "type": "drawing.line_graph",
+  "needs": [
+   "have:tpl.fn_sketch"
+  ],
+  "status": "ok",
+  "note": "rule 17"
+ },
+ {
+  "exercise": "1s-aff-2",
+  "q": "2a",
+  "type": "drawing.line_graph",
+  "needs": [
+   "have:tpl.fn_sketch"
+  ],
+  "status": "ok",
+  "note": "rule 17"
+ },
+ {
+  "exercise": "1s-aff-2",
+  "q": "2b",
+  "type": "algebra.line_intersection",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: −2x + 5 = x − 1 ⇔ x = 2, g(2) = 1: E(2, 1)"
+ },
+ {
+  "exercise": "1s-aff-2",
+  "q": "2c",
+  "type": "reading.graphical_solution",
+  "needs": [
+   "need:tpl.curve_draw",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "missing",
+  "note": "f(x) ≥ g(x) read on the drawing: S = ]−∞, 2]"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "1a",
+  "type": "algebra.axis_intersection",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "2x − 4 = 0 ⇔ x = 2: A(2, 0); −x + 5 = 0 ⇔ x = 5: R(5, 0)"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "1b",
+  "type": "algebra.line_intersection",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: 2x − 4 = −x + 5 ⇔ x = 3, f(3) = 2: H(3, 2)"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "1c.i",
+  "type": "drawing.line_graph",
+  "needs": [
+   "have:tpl.fn_sketch"
+  ],
+  "status": "ok",
+  "note": "rule 17"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "1c.ii",
+  "type": "geo2d.area",
+  "needs": [
+   "need:tpl.areas",
+   "need:engine.geo2d",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "triangle AHR: base AR = 3, height = ordinate of H = 2 (orthonormal), area 3"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "2.i",
+  "type": "reading.graphical_solution",
+  "needs": [
+   "need:tpl.curve_draw",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "missing",
+  "note": "f(x) ≥ g(x) read on the drawing"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "2.ii",
+  "type": "algebra.inequation_solve",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "2x − 4 ≥ −x + 5 ⇔ x ≥ 3"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "3a",
+  "type": "algebra.parameter_value",
+  "needs": [
+   "have:line.letters",
+   "have:line.solution_set",
+   "have:key.letters",
+   "have:key.sets"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (fn_equiv set: true; letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). 2m = 2(m + 1) − 4 ⇔ 0 = −2: no m (∅)"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "3b",
+  "type": "algebra.parametric_locus",
+  "needs": [
+   "have:line.param",
+   "need:tpl.affine_function",
+   "have:generic.cards",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "x = m + 1, y = 2m ⇒ y = 2x − 2: x and m in one line; parallel to D (a pick)"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "4a",
+  "type": "algebra.parameter_value",
+  "needs": [
+   "have:line.letters",
+   "have:line.param",
+   "need:tpl.affine_function",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "linear ⇔ 3m − 1 = 0, m = 1/3, h(x) = −(5/3)x; constant ⇔ m = 2, h(x) = 5"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "4b",
+  "type": "algebra.family_fixed_point",
+  "needs": [
+   "have:line.letters",
+   "need:tpl.affine_function",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "h_m(−3) = −3m + 6 + 3m − 1 = 5 for every m: a line in m alone"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "4c",
+  "type": "algebra.parallel_lines",
+  "needs": [
+   "have:line.letters",
+   "need:tpl.affine_function",
+   "have:proof.cases",
+   "have:generic.cards",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "same coefficient m − 2 = 2 ⇔ m = 4, and D_4 ≠ D"
+ },
+ {
+  "exercise": "1s-aff-3",
+  "q": "4d",
+  "type": "algebra.parameter_value",
+  "needs": [
+   "have:line.letters",
+   "have:line.param",
+   "need:tpl.affine_function",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "h_m(3) = 2 ⇔ 6m − 7 = 2, m = 3/2, h(x) = −(1/2)x + 7/2"
+ },
+ {
+  "exercise": "1s-sys-1",
+  "q": "1",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system"
+  ],
+  "status": "missing",
+  "note": "substitution: (2, −1)"
+ },
+ {
+  "exercise": "1s-sys-1",
+  "q": "2",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system"
+  ],
+  "status": "missing",
+  "note": "elimination: (2.5, −3)"
+ },
+ {
+  "exercise": "1s-sys-1",
+  "q": "3a",
+  "type": "algebra.system_equivalent",
+  "needs": [
+   "need:line.system"
+  ],
+  "status": "missing",
+  "note": "each equation × 6: 3x + 2y = 12 and 2x − 3y = −5"
+ },
+ {
+  "exercise": "1s-sys-1",
+  "q": "3b",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "(2, 3)"
+ },
+ {
+  "exercise": "1s-sys-1",
+  "q": "4a",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "0 = 7: no solution; two parallel distinct lines (a pick)"
+ },
+ {
+  "exercise": "1s-sys-1",
+  "q": "4b",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "second equation = 3 × first: infinitely many couples (x, −0.5x + 2), three examples, one line"
+ },
+ {
+  "exercise": "1s-sys-1",
+  "q": "5a",
+  "type": "reading.graph_intersection",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "need:tpl.curve_draw",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "missing",
+  "note": "draw D1, D2 and read K(2, 2)"
+ },
+ {
+  "exercise": "1s-sys-1",
+  "q": "5b",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "the system of K, solved to check the reading"
+ },
+ {
+  "exercise": "1s-sys-2",
+  "q": "1",
+  "type": "algebra.system_model",
+  "needs": [
+   "need:line.system"
+  ],
+  "status": "missing",
+  "note": "3x + 2y = 146, 5x + y = 115 written from the text, then x = 12, y = 55"
+ },
+ {
+  "exercise": "1s-sys-2",
+  "q": "2",
+  "type": "algebra.percent_change",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "55/5 = 11 D per litre against 12 D: the bidon is cheaper (proportionality)"
+ },
+ {
+  "exercise": "1s-sys-2",
+  "q": "3a",
+  "type": "arith.integer_couples",
+  "needs": [
+   "need:engine.arith",
+   "have:line.letters",
+   "have:generic.cards",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "b + 5n = 23 with b, n naturels: five couples (b is not an int letter)"
+ },
+ {
+  "exercise": "1s-sys-2",
+  "q": "3b",
+  "type": "algebra.optimise_integer",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.expr_n",
+   "have:key.int_letters",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "extend",
+  "note": "p = 12(23 − 5n) + 55n = 276 − 5n as an int_lines line in n (0 ≤ n ≤ 4); the least price 256 at n = 4 needs a second step with a constant ref"
+ },
+ {
+  "exercise": "1s-sys-2",
+  "q": "4a",
+  "type": "algebra.system_model",
+  "needs": [
+   "need:line.system"
+  ],
+  "status": "missing",
+  "note": "x + y = 9 and 0.3x + 0.6y = 3.6 from the percentages"
+ },
+ {
+  "exercise": "1s-sys-2",
+  "q": "4b",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "(6, 3): 6 L of P and 3 L of Q"
+ },
+ {
+  "exercise": "1s-sys-2",
+  "q": "5",
+  "type": "reading.graph_intersection",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "need:tpl.curve_draw",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "missing",
+  "note": "draw the two lines, read (6, 3); only x ≥ 0, y ≥ 0 makes sense"
+ },
+ {
+  "exercise": "1s-sys-2",
+  "q": "6a",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "(−3, 12): a negative volume, so the mix is impossible (a pick)"
+ },
+ {
+  "exercise": "1s-sys-2",
+  "q": "6b",
+  "type": "algebra.encadrement",
+  "needs": [
+   "new:line.letters_constraint",
+   "have:line.relation_const",
+   "have:proof.chain",
+   "need:proof.reasons_lower",
+   "have:generic.cards",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: two letters under x + y = 9. 2.7 ≤ 0.3x + 0.6y ≤ 5.4 when x, y ≥ 0 and x + y = 9: two letters under a constraint"
+ },
+ {
+  "exercise": "1s-sys-3",
+  "q": "1",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system"
+  ],
+  "status": "missing",
+  "note": "(2, 3)"
+ },
+ {
+  "exercise": "1s-sys-3",
+  "q": "2.i",
+  "type": "algebra.system_substitution",
+  "needs": [
+   "need:line.system",
+   "have:line.solution_set",
+   "have:line.exact_real",
+   "have:generic.inputs",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "(Σ1) X = |x|, Y = y²: four couples (±2, ±√3)"
+ },
+ {
+  "exercise": "1s-sys-3",
+  "q": "2.ii",
+  "type": "algebra.system_substitution",
+  "needs": [
+   "need:line.system",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "(Σ2) X = 1/(x − 1), Y = √y: (3/2, 9), with x ≠ 1, y ≥ 0"
+ },
+ {
+  "exercise": "1s-sys-3",
+  "q": "2.iii",
+  "type": "algebra.system_substitution",
+  "needs": [
+   "need:line.system",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "(Σ3) X = x + y, Y = x − y: (5/2, −1/2)"
+ },
+ {
+  "exercise": "1s-sys-3",
+  "q": "3a",
+  "type": "algebra.system_param",
+  "needs": [
+   "need:line.system",
+   "have:line.param",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "(Tm) ⇔ y = (m/2)x and (m/2 + 2/3)x = 13/3: x, y and m together"
+ },
+ {
+  "exercise": "1s-sys-3",
+  "q": "3b",
+  "type": "algebra.system_param",
+  "needs": [
+   "need:line.system",
+   "have:line.param",
+   "have:generic.cards",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "m = −4/3: 0 × x = 13/3, no solution; parallel distinct lines"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "1",
+  "type": "stats.frequency_table",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "fréquences (décimal and %) and fréquences cumulées croissantes"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "2a",
+  "type": "drawing.bar_chart",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "diagramme en bâtons, heights 4, 8, 10, 7, 6, 3, 2"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "2b",
+  "type": "stats.pie_angles",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "9° per student: 36°, 72°, 90°, 63°, 54°, 27°, 18°"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "3",
+  "type": "stats.parameters",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "mode 2 (unimodal), médiane 2, moyenne 2.5, étendue 6"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "4a",
+  "type": "stats.frequency_read",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "au plus 2 livres: 55 %"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "4b",
+  "type": "stats.frequency_read",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "au moins 4 livres: 27.5 %"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "4c",
+  "type": "stats.frequency_read",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "strictly above the mean 2.5: 18 students, 45 %"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "5",
+  "type": "stats.chance_compare",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "12 students (au plus 1) against 11 (au moins 4): equal chances per student, a pick"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "6a",
+  "type": "stats.parameters",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "41 values: mean 110/41 ≈ 2.68 (arrondi), median 2, étendue 10"
+ },
+ {
+  "exercise": "1s-info-1",
+  "q": "6b",
+  "type": "stats.interpretation",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "only the mean moved; the median describes the class better (cards on the values of 3 and 6a)"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "A1",
+  "type": "stats.frequency_table",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "centres, fréquences, fréquences cumulées of five classes"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "A2",
+  "type": "drawing.histogram",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "need:comp.StatsDistribution",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "unequal last class [40 ; 60[: height 1.5 cm, not 3 cm"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "A3",
+  "type": "stats.parameters",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "classe modale [10 ; 20[, mean with the centres = 24"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "A4a",
+  "type": "drawing.cumulative_curve",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "points (0 ; 0), (10 ; 0.16) … (60 ; 1) joined by segments"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "A4b",
+  "type": "stats.median_interpolation",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "need:comp.StatsDistribution",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "read about 22-23 on the curve, then 20 + 10 × 0.06/0.24 = 22.5; compare with the mean 24"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "A5a",
+  "type": "stats.frequency_read",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "moins de 30 min: 68 %; au moins 40 min: 12 %"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "A5b",
+  "type": "stats.cumulative_estimate",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "need:comp.StatsDistribution",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "F(15) = 0.30, F(35) = 0.78: about 48 %"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "B1",
+  "type": "stats.index_base100",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "coefficients 1.05 … 1.25 and indices 105 … 125 (base 100 in 2018)"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "B2",
+  "type": "algebra.percent_change",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "coefficient 1.25: +25 %"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "B3",
+  "type": "stats.index_base100",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "1000/888 ≈ 1.13 directly and 125/111 ≈ 1.13 with the indices: about +12.6 %"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "B4.i",
+  "type": "drawing.time_series",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "the chronological series as joined points"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "B4.ii",
+  "type": "algebra.percent_change",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "yearly increases +40, +48, +32, +40, +40 and their percentages (≈ 5.7 % in 2020, the largest both ways)"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "B5a",
+  "type": "algebra.percent_of",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "12 % of 1000 = 120 students, 3 buses of 50 (rounding up)"
+ },
+ {
+  "exercise": "1s-info-2",
+  "q": "B5b",
+  "type": "algebra.percent_of",
+  "needs": [
+   "need:tpl.numbers",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "12 % of 1040 ≈ 125 ≤ 150: the 3 buses still suffice"
+ }
+]

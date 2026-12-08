@@ -5,12 +5,16 @@
  * answer (`known`: p(X = 0) from 3a, p(X = 40) = p(B) from 1b), and the one
  * value left is found by 1 minus the others.
  *
- * One template, `law_given`, two asks:
+ * One template, `law_given`, three asks:
  * - `law`: cards `values` (a pick: the values X takes), `reuse` (the known
  *   probabilities, written again as they are), `others` (the last one, by 1
  *   minus the known ones), `check` (the sum of the law is 1);
  * - `mean`: cards `formula` (a pick: E(X) = Σ xᵢ p(X = xᵢ)), `products`
- *   (each xᵢ p(X = xᵢ) that is not 0), `mean` (their sum, reduced).
+ *   (each xᵢ p(X = xᵢ) that is not 0), `mean` (their sum, reduced);
+ * - `var` (Pack 0, 0.11): cards `formula` (a pick: V(X) = E(X²) − E(X)²),
+ *   `square` (E(X²) = Σ xᵢ² p(X = xᵢ), reduced), `var` (V(X), reduced;
+ *   E(X) is the earlier answer). The nodes and slips are those of
+ *   `num_moments`; σ is not asked (num_moments has no σ either).
  *
  * `known` is a list of `{value, p}` (the earlier answer as a fraction) or
  * `{value, input}` (the name of a cross-question input of the method step,
@@ -21,7 +25,7 @@
  *
  * Domain code, like the other law templates.
  */
-import { expectation } from '../engine/probability';
+import { expectation, secondMoment, variance } from '../engine/probability';
 import { evaluateExact, parseExpression } from '../engine/expression';
 import {
   EngineError,
@@ -39,11 +43,12 @@ import { registerTemplate, type Args, type GraphCtx, type Template } from './tem
 const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
 const ONE: Fraction = [1, 1];
 
-export const LAW_GIVEN_ASKS = ['law', 'mean'] as const;
+export const LAW_GIVEN_ASKS = ['law', 'mean', 'var'] as const;
 export type LawGivenAsk = (typeof LAW_GIVEN_ASKS)[number];
 const CARDS: Record<LawGivenAsk, readonly string[]> = {
   law: ['values', 'reuse', 'others', 'check'],
   mean: ['formula', 'products', 'mean'],
+  var: ['formula', 'square', 'var'],
 };
 
 const s = (v: Fraction): string =>
@@ -272,6 +277,63 @@ function buildMean(rows: readonly Row[], X: string): [GraphNode[], RawMutation[]
   return [nodes, roads];
 }
 
+function buildVar(rows: readonly Row[], X: string): [GraphNode[], RawMutation[]] {
+  const e = expectation(rows).fraction;
+  const e2 = secondMoment(rows).fraction;
+  const v = variance(rows).fraction;
+  const eSquared = mul(e, e);
+  if (!sameRat(v, sub(e2, eSquared))) {
+    throw new EngineError('law_given: the variance and E(X²) − E(X)² disagree');
+  }
+  const squares = (rs: readonly Row[], f: (x: number) => string) =>
+    rs.map(r => `${f(r.value)}*${o(r.p)}`).join('+');
+  const nonZero = rows.filter(r => r.value !== 0);
+  const nodes: GraphNode[] = [
+    part(
+      'square',
+      'square',
+      e2,
+      [
+        squares(rows, x => w(x * x)),
+        squares(nonZero, x => w(x * x)),
+        squares(rows, x => `${w(x)}^2`),
+        squares(nonZero, x => `${w(x)}^2`),
+      ],
+      { reduced: true, label: `E(${X}^2)` },
+    ),
+    part(
+      'var',
+      'var',
+      v,
+      [
+        `${o(e2)}-${o(e)}*${o(e)}`,
+        `${o(e2)}-${o(e)}^2`,
+        `${o(e2)}-${o(eSquared)}`,
+      ],
+      { result: true, reduced: true, label: `V(${X})`, inputs: ['square'] },
+    ),
+  ];
+  const roads: RawMutation[] = [
+    // The square of the mean for the mean of the squares.
+    { id: 'square_of_mean', nodeId: 'square', expr: `${o(e)}*${o(e)}` },
+    // E(X) subtracted instead of E(X)².
+    { id: 'variance_forgets_square', nodeId: 'var', expr: `${o(e2)}-${o(e)}` },
+    // E(X)² added.
+    { id: 'variance_adds_square', nodeId: 'var', expr: `${o(e2)}+${o(eSquared)}` },
+    // The two terms the other way round.
+    { id: 'variance_reversed', nodeId: 'var', expr: `${o(eSquared)}-${o(e2)}` },
+  ];
+  if (rows.some(r => r.value < 0)) {
+    // A negative value squared keeps its sign.
+    roads.push({
+      id: 'square_keeps_sign',
+      nodeId: 'square',
+      expr: squares(rows, x => w(x < 0 ? -(x * x) : x * x)),
+    });
+  }
+  return [nodes, roads];
+}
+
 function build(args: Args, ctx: GraphCtx): Graph {
   const ask = args.ask;
   if (!LAW_GIVEN_ASKS.includes(ask as LawGivenAsk)) {
@@ -283,7 +345,11 @@ function build(args: Args, ctx: GraphCtx): Graph {
   }
   const rows = lawOf(args, ctx);
   const [nodes, roads] =
-    ask === 'law' ? buildLaw(rows, X) : buildMean(rows, X);
+    ask === 'law'
+      ? buildLaw(rows, X)
+      : ask === 'mean'
+      ? buildMean(rows, X)
+      : buildVar(rows, X);
   // Every form is its node's value (two roads, one number).
   for (const nd of nodes) {
     for (const f of nd.forms) {
@@ -317,6 +383,8 @@ function build(args: Args, ctx: GraphCtx): Graph {
     nodes,
     template: 'law_given',
     cards: CARDS[ask as LawGivenAsk],
+    // E(X²) and E(X)² are squares: the board reads `(-3)^2` on this ask.
+    ...(ask === 'var' && { powers: true }),
     mutate: nd => slips.filter(r => r.nodeId === nd.id),
     ...(traps.length > 0 && {
       traps: (nd: GraphNode) => traps.filter(r => r.nodeId === nd.id),

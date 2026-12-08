@@ -8,7 +8,7 @@
 import type { PlanCardRef } from '../content/schema';
 import type { Fraction } from '../engine/rational';
 import { readback, type Readback } from './factorForm';
-import { exprSides, judgeExprLine } from './exprLine';
+import { exprLetters, exprSides, judgeExprLine } from './exprLine';
 import {
   chainOpts,
   isLineNode,
@@ -402,7 +402,7 @@ function exprOutcome(
     case 'skipped':
       return { kind: 'skipped', node, what: v.what };
     case 'mismatch': {
-      const sides = exprSides(raw);
+      const sides = exprSides(raw, exprLetters(node.expr!));
       const shown = sides
         .map((x, i) => (i === 0 ? x : `${i - 1 === v.at ? ' ≠ ' : ' = '}${x}`))
         .join('');

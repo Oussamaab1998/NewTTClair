@@ -11,11 +11,36 @@ export const FUNCTIONS = [
   'cos',
   'tan',
   'ln',
+  // Pack A (`key.more_functions`, `key.floor`): arctan (Bac Maths), log
+  // (log₁₀), and the partie entière E(x), written `floor(x)` and shown E(x).
+  'arctan',
+  'log',
+  'floor',
 ] as const;
 export type FnName = (typeof FUNCTIONS)[number];
 
 /** `i` is reserved for the complex module (not enabled yet). */
 export const CONSTANTS = ['pi', 'e'] as const;
+
+/**
+ * Greek letters a caller may name as variables (pack B1, `line.letters` and
+ * `line.relation_const`: α, β the constants of a TVI, λ, θ, μ the paper's
+ * letters, φ the golden ratio). π is a constant, never a variable. Escapes:
+ * α β γ δ θ λ μ φ ω.
+ */
+export const GREEK_LETTERS = [
+  '\u03B1',
+  '\u03B2',
+  '\u03B3',
+  '\u03B4',
+  '\u03B8',
+  '\u03BB',
+  '\u03BC',
+  '\u03C6',
+  '\u03C9',
+] as const;
+const isGreekLetter = (c: string): boolean =>
+  (GREEK_LETTERS as readonly string[]).includes(c);
 export type ConstName = (typeof CONSTANTS)[number];
 
 export type BinaryOp = '+' | '-' | '*' | '/' | '^';
@@ -109,7 +134,7 @@ function tokenize(input: string, opts: Required<ParseOptions>): Token[] {
       word: name,
       make: (index: number): Token => ({ kind: 'const', name, index }),
     })),
-    ...opts.variables.map(name => ({
+    ...opts.variables.filter(name => !isGreekLetter(name)).map(name => ({
       word: name,
       make: (index: number): Token => ({ kind: 'var', name, index }),
     })),
@@ -135,6 +160,10 @@ function tokenize(input: string, opts: Required<ParseOptions>): Token[] {
       i++;
     } else if (ch === PI_CHAR && opts.constants.includes('pi')) {
       tokens.push({ kind: 'const', name: 'pi', index: i });
+      i++;
+    } else if (isGreekLetter(ch) && opts.variables.includes(ch)) {
+      // A Greek letter the caller named (B1): one variable, never split.
+      tokens.push({ kind: 'var', name: ch, index: i });
       i++;
     } else if (LETTER.test(ch)) {
       // Split a run of letters into known names ("2ex" -> e, x); anything else is rejected.
@@ -338,7 +367,7 @@ export function parseExpression(
   };
   for (const v of opts.variables) {
     if (
-      !/^[A-Za-z]$/.test(v) ||
+      !(/^[A-Za-z]$/.test(v) || isGreekLetter(v)) ||
       (CONSTANTS as readonly string[]).includes(v) ||
       v === 'i'
     ) {

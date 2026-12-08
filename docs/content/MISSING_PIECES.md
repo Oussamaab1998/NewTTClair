@@ -1,0 +1,247 @@
+# Missing pieces and build order (D128, steps B2 and B3)
+
+Plan: `docs/CONTENT_PLAN.md`, phase B. Step B1 mapped every question of every exercise against the board as it is today. The 14 maps are in `docs/content/b1/`, and the capability list is `docs/content/B1_CAPABILITIES.md`. This file merges the maps into one list of missing pieces, groups the pieces into packs, and puts the packs in a build order. Each pack has a pilot exercise.
+
+Regenerate the numbers:
+- `python3 -I tools/content/gaps.py --write` checks the maps and writes `docs/content/b1/GAPS.json`.
+- `python3 -I tools/content/packs.py` prints the pack table below.
+- `python3 -I tools/content/packs.py --greedy` prints the order by unlocks per size.
+
+## 1. Where we stand
+
+| | |
+|---|---|
+| Questions mapped | 2866 in 299 exercises: every own and real-bac exercise of phase A. The 37 app exercises are already built. |
+| Status | 613 ok, 93 extend (a small fix to a piece we have), 2160 missing |
+| Buildable today | 13 exercises, every question `ok` or `extend` |
+| Missing pieces | 77: 6 engines, 14 line kinds, 2 keys, 1 number tool, 1 proof tool, 41 templates, 12 components |
+| Size of all of it | about 180 points. S = 1, M = 2.5, L = 5. One point is roughly one build session; this is a guess, to compare packs, not a schedule. |
+
+The pieces used most, by the number of exercises they block:
+
+| Piece | Exercises | Questions | What it is |
+|---|---|---|---|
+| `line.exact_real` | 124 | 368 | non-fraction exact values in lines: √, π, ln 2, e² |
+| `line.letters` | 112 | 262 | lines in letters other than x (a, b, y, t, θ) |
+| `proof.reasons_lower` | 73 | 394 | reason cards for 1ère to 3ème (Thalès, angles, parallels) |
+| `line.vector` | 66 | 363 | vectors: AB→, Chasles, coordinates, colinearity |
+| `engine.geo2d` | 63 | 541 | the plane-figure engine |
+| `comp.GeometryCanvas` | 57 | 85 | the figure on screen, with points the student acts on |
+| `line.solution_set` | 56 | 97 | S = {…}, intervals and unions, «x = a ou x = b» |
+| `tpl.geo_claims` | 53 | 207 | parallel, perpendicular, collinear… checked by the engine |
+
+Half of the bac-year exercises are blocked only by analysis pieces. Geometry blocks most of 1ère to 3ème.
+
+## 2. Pack 0: quick fixes to pieces we have (before any pack)
+
+These come from the 93 `extend` rows and from reading the code. Each is small. One of them was a bug. Started 2026-12-07, after your yes (B4).
+
+| # | Piece | Fix | Status |
+|---|---|---|---|
+| 0.1 | `fn_derivative`, `fn_tangent` | **Bug.** The load check of the derivative compared only at −2, −0.7, 0, 0.4 and 1.3. Where f is not defined (ln x at x ≤ 0), the NaN comparisons passed, so a wrong target could load silently. Now it compares at about 36 points where f is defined, and refuses when fewer than 4 remain. | **done.** One built exercise needed a fix: a similar question of bac2025c-ex2 had a pole at −2 that it did not name in `exclude`. Its derivative was right. |
+| 0.2 | expression lines | they sampled all of [−10, 10], even for a form true only on an interval | **done:** `on` (lines are sampled only there, enough points even on [1, 7/4]) |
+| 0.3 | `fn_relation` | a double inequality a ≤ f(x) ≤ b; an equality on an interval | **done:** `lower` + `lowerRel`, the second half on a new card `bound`; the equality is `fn_rewrite` with `on` |
+| 0.4 | `fn_variation` | a second extremum; a function defined in pieces | **done:** `top2`, `at2`, and `expr2` for the other piece, on a new card `top2`. This replaces question 3 of section 6: no card workaround needed. |
+| 0.5 | `fn_rewrite` | an `on` interval; a form that is not printed | **done:** `on`, `given: false` |
+| 0.6 | `fn_derivative` | the derivative's name: f″, (f⁻¹)′ | **done:** `derivative` |
+| 0.7 | `fn_encadrement`, keys | β, not only α | **done in pack B1** (2026-12-07): `fn_encadrement` takes `constant: "β"`; the β key replaces α on that step's pad; α stays the default |
+| 0.8 | `fn_tangent` | a tangent from given values, with no expression | **done** with 0.9: any g with those values, `hidden: true` |
+| 0.9 | analysis templates | they print their function; an annex curve needs a hidden one | **done:** `hidden: true` (fn_limit_lines, fn_tangent, fn_variation, fn_rewrite, fn_derivative) |
+| — | `fn_equiv` | three cases marked «never tried»: \|…\| on a chain, a √2 coefficient, an empty truth set | **already worked**; now tested |
+| 0.10 | `tree_complete`, `tree_reverse` | the letters A/F are fixed; an `events` argument, and a P(Ā) card | **done:** `events`, `notFirst`, `notSecond`; `notA: true` on `tree_from_urn`. The AI's tree notes now use the paper's letters too. |
+| 0.11 | `law_given` | a `var` ask | **done:** E(X²) then V(X), exact |
+| 0.12 | `int_lines`, `readLetters` | refuse a negative minimum (k ∈ ℤ); the grid runs only min to min + 10 | **done:** any whole min, a `max`; double inequalities in n already read |
+| 0.13 | counting templates | a subtraction card, a second «choose» step, Vandermonde, a ratio card, p(E) for a general event | **done:** `atLeastOneOf`, `ratio` (count_product), `chosen2`, `kind: "vandermonde"`, `when` (num_same). New step names in French and derja (not yet read by the teacher). |
+| 0.14 | `key.reals` | no √ or π key | in pack A |
+| 0.15 to 0.17 | `num_law`, `binomial`, `urn_*` | whole-number values only; fractional p only, n ≤ 150; two colours only | **dropped from Pack 0:** no mapped question needs them beyond what `need:tpl.law_general` and `need:tpl.count_two_urns` (pack M) already cover |
+
+**Result (2026-12-07):** 63 of the 93 `extend` rows are now `ok`, with «Pack 0 (…)» at the start of their note (613 → 676 ok). The 30 left need a piece of a pack: a plain value (`tpl.fn_value`, pack A), β (B1), a sequence or a polynomial step. Tests: `src/method/pack0Analysis.test.ts` and the Pack 0 tests in the tree, law, count and D126/D127 test files. `npm run check`: everything passes except the two ExamPaperScreen timeouts, which fail the same way before Pack 0.
+
+## 3. The packs, in the recommended order (B3)
+
+Each pack is the set of pieces that one family of exercises needs together. An exercise usually needs several pieces at once, so packs are ranked as a whole, not piece by piece.
+
+How to read the table:
+- **Size** is the pack's own size; **Size so far** adds up the packs before it.
+- **New** counts the exercises this pack makes fully buildable. **Ready** counts every own exercise buildable after the pack. **Bac year** is how many of the ready ones are Bac exercises (out of 100).
+- **Slots ≥ 1** and **Slots ≥ 3** count chapter slots (out of 178) with at least 1 or 3 playable exercises, the 37 app exercises included. Today: 44 and 10.
+
+| # | Pack | Size | Size so far | New | Ready | Bac year | Slots ≥ 1 | Slots ≥ 3 | Pilot | Mockup first |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **A exact values** | 8.5 | 8.5 | 6 | 19 | 3 | 54 | 12 | `4sab-ln-2` x² − 1 + ln x, oblique asymptote | — |
+| 2 | **B1 letters and sets** | 11 | 19.5 | 6 | 25 | 4 | 57 | 17 | `3s-aa-lim-4` piecewise continuity with √ | — |
+| 3 | **C analysis completion** | 13.5 | 33 | 24 | 49 | 19 | 70 | 41 | `4s-aa-pri-1` primitives | curve drawing (`curve_draw`) |
+| 4 | **M probability additions** | 5.5 | 38.5 | 7 | 56 | 24 | 73 | 49 | `4s-ps-proba-2` a die and two urns | — |
+| 5 | **E sequences** | 13.5 | 52 | 15 | 71 | 29 | 85 | 57 | `4sab-sui-2` homographic sequence | SequenceExplorer |
+| 6 | **D integrals** | 12.5 | 64.5 | 18 | 89 | 47 | 88 | 67 | `4sab-int-5` integrals without ln or exp | AreaUnderCurve |
+| 7 | **B2 algebra templates** | 16.5 | 81 | 31 | 120 | 53 | 97 | 81 | `2s-t1-ch02-1` the trinôme | TableBuilder, IntervalBuilder |
+| 8 | **F trigonometry** | 7.5 | 88.5 | 13 | 133 | 54 | 104 | 89 | `3s-gp-tr-6` sin a = 3/5 | TrigCircle |
+| 9 | **G plane geometry** | 28 | 116.5 | 40 | 173 | 55 | 116 | 108 | `1s-thales-2` two poles and two cables | GeometryCanvas, PointPlacer |
+| 10 | **H transformations** | 7.5 | 124 | 33 | 206 | 63 | 130 | 121 | `2s-t1-ch07-3` images of a point, a line, a circle | LocusTracer |
+| 11 | **J complex** | 15 | 139 | 17 | 223 | 76 | 139 | 131 | `4s-ct-cpx-1` second-degree equation, square | ComplexPlane |
+| 12 | **K arithmetic** | 16 | 155 | 23 | 246 | 84 | 148 | 141 | `3s-discret-ari-1` division, gcd, lcm | ArithBoards |
+| 13 | **I space** | 12.5 | 167.5 | 33 | 279 | 92 | 167 | 159 | `3s-esp-vec-1` true or false in a cube | SolidViewer |
+| 14 | **L statistics** | 8.5 | 176 | 14 | 293 | 97 | 176 | 165 | `4s-ps-stat-1` cloud, r, least squares | StatsDistribution |
+| 15 | **N matrices and logic** | 3.5 | 179.5 | 6 | 299 | 100 | 178 | 167 | `4s-ea-matrices-1` inverse, 3×3 system | — |
+
+Every pilot was checked: it becomes buildable exactly when its pack is done.
+
+«Mockup first» means a new screen. Per phase C (C1, C2), it gets a canvas and your yes before it is built. Those are 12 components plus the curve-drawing step.
+
+At the end, 11 slots still have fewer than 3 exercises. These are mostly the faded chapters, which get 1 exercise each by A2.
+
+### Why this order, and the other one
+
+- **Bac first (recommended).** Packs 1 to 6 are analysis, probability, sequences and integrals. By pack 6 (about 65 points, a third of the work), 47 of the 100 Bac-year exercises are ready, and 67 slots have 3 exercises. These are the classes people pay for (`launch-and-pricing-plan`), and the pieces reuse what the board already does well.
+- **Cheapest unlocks first** (`--greedy`): A, M, E, B1, C, B2, F, D, N, K, G, H, I, L, J. It reaches more exercises slightly earlier in 1ère to 3ème, but integrals and complex numbers come late, and those are the Bac Maths core.
+- Plane geometry (G) is the biggest pack (28 points), and it unlocks the most exercises (40, then 33 more with H). It is placed after the analysis packs because it needs the largest new screen.
+
+## 4. The pieces of each pack
+
+Size, then the exercises and questions that need the piece. The full description of each id is in `B1_CAPABILITIES.md`.
+
+**A exact values** (8.5)
+- `line.exact_real` (M; 124 ex, 368 q): exact non-fraction values in lines.
+- `tpl.fn_value` (S; 38, 61): a plain value step: f(a), f′(a), «G ∈ (T)».
+- `tpl.numbers` (S; 35, 106): radicals in simplest form, π, powers, scientific notation.
+- `line.rounded` (S; 9, 31): a checked approximation «à 10⁻³ près».
+- `key.more_functions` (S; 4, 6): arctan, ⁿ√, log₁₀.
+- `key.floor` (S; 2, 5): E(x).
+- `tpl.affine_approx` (S; 1, 1): f(a + h) ≈ f(a) + f′(a)h.
+
+**Pack A result (2026-12-07), built, not committed:**
+- Built: `line.exact_real` (an expr line with `exact: true`: no x, compared at 10⁻¹², the calculator pad + √ π e power ln), `tpl.fn_value` (template `fn_value`), `line.rounded` (`round` on `fn_value` / `num_exact`, card `approx`), `key.floor` and tan⁻¹ + log (`have:key.rare_functions`), the number part of `tpl.numbers` (template `num_exact`); `fn_variation` takes `topExact` / `top2Exact` and `fn_tangent` takes `at: "e"` and `valueExact`. Code in `src/method/templatesValue.ts`, tests in `src/method/packA.test.ts`.
+- Changed for the student: a `slopeExact` tangent step is now an exact line, so it gets the calculator with √ instead of the x pad (`3s-se-fonctions-trigo-ex1`, still Ready).
+- Left: `tpl.affine_approx` (its question also needs `line.letters`), arccos / arcsin (their questions need geometry, pack G), ⁿ√ (x^(1/n) works), scientific notation, percentages and encadrements of `tpl.numbers`, `round` inside the tree / law templates.
+- Maps: 754 rows ok (was 676), 5 rows `extend` with «Pack A: …» (claims with < between constants, rounding after a tree), buildable exercises 13 → 18 (extends aside). The pilot `4sab-ln-2` is fully ok.
+
+**B1 letters and sets** (11)
+- `line.letters` (S; 112, 262): lines in a, b, y, t, θ.
+- `line.solution_set` (M; 56, 97): S = {…}, intervals, unions.
+- `line.param` (L; 33, 65): x and a parameter together, fₙ(x), m.
+- `line.relation_const` (M; 9, 19): α with f(α) = α used inside lines.
+
+**Pack B1 result (2026-12-07), built, not committed:**
+- Built: `line.relation_const` (`letter_lines` `constants`: α the one zero of g on [a, b], φ by its value, or a and b by `cases` where every case must hold; new template `num_claim` for claims between numbers with no x; `fn_equiv` / `fn_relation` `constants`; β = `fn_encadrement` `constant`, Pack 0 item 0.7), `line.letters` (`letter_lines` `letters` with `on` and printed `names`; `fn_equiv` / `fn_relation` `variable`; `fn_limit_lines` `variable` for lim(λ→…), lim(h→0)), `line.solution_set` (`src/engine/intervals.ts`, `sameTruthSet` on «P ou Q», `fn_equiv` `set: true`: «x = a ou x = b», ∈, `S = …` with lists, intervals, ∪, ∅, ℝ, ℝ \ {…}, finished on a solved form), `line.param` (`letter_lines` with x and the parameter, `whole` letters, `derivativeOf`; `fn_limit_lines` `param: {name, values}`, judged at every value). Keys: the step's letters, the constants, β, and two set rows on a `set: true` step only. Code in `src/method/templatesLetters.ts`, `lineLetters.ts`, `src/engine/intervals.ts` and the line readers; tests in `src/method/packB1.test.ts` (42).
+- Changed for the student: nothing in the existing exercises (every new argument is optional; the wide suite is unchanged).
+- Left: capital letters as unknowns (`new:line.capital_letters`), claims in two letters under a constraint (`new:line.letters_constraint`), a parameter in the limit point x → n (`new:line.param_point`), sums of s terms written with «…» (`new:line.sum_terms`), the image of an interval f(I) (`new:line.image_interval`), φ(0) of an unknown φ (`new:line.unknown_function`), a limit with two parameters (3s-aa-lim-2 1a, `extend`), the domain line «D = ℝ \ {…}» (a pick, rule 16), a key for ℝ \ {…} (it reads, the rows are full).
+- Maps: 830 rows ok (was 754), 26 `extend` (was 30), buildable exercises 18 → 22 extends aside (3s-aa-lim-4, the pilot; 3s-aa-nd-4, 3s-aa-nd-5, 4sab-exp-1), 21 with no extend (was 15). 3s-aa-cont-5 and 3s-aa-lim-5 stay blocked by the constraint and the limit point; the other B1 exercises of the greedy order wait on `tpl.curve_read` or `tpl.analysis_small`.
+
+**C analysis completion** (13.5)
+- `tpl.curve_read` (M; 19, 47): graded reading of a given curve.
+- `tpl.analysis_small` (M; 15, 20): extension by continuity, continuity or derivability at a point. Narrow it: one-sided derivability is already played by `fn_limit_lines`.
+- `tpl.curve_draw` (M; 12, 14): «Tracer (C)» with placed key points. Mockup first.
+- `tpl.reciprocal` (M; 7, 23): f⁻¹, (f⁻¹)′, the symmetric curve.
+- `tpl.primitive` (S; 7, 19): a primitive, checked by F′ = f.
+- `tpl.diffeq` (M; 3, 10): y′ = ay + b, y″ + ω²y = 0.
+
+**M probability additions** (5.5)
+- `tpl.prob_continuous` (M; 4, 13): the uniform and exponential laws.
+- `tpl.law_general` (S; 3, 4): the law for a game, a die.
+- `tpl.count_two_urns` (S; 1, 5): draws from two urns.
+- `tpl.urn_two_attributes` (S; 1, 1): colour and number on one ball.
+
+**E sequences** (13.5)
+- `engine.sequences` (M; 24, 118): fills the stub.
+- `line.sequence` (M; 24, 127): uₙ, uₙ₊₁, Σ.
+- `tpl.sequence_basic` (S; 19, 87): arithmetic and geometric sequences.
+- `tpl.sequence_study` (M; 18, 31): monotony, bounds, limits, récurrence.
+- `line.limit_n` (M; 17, 32): lim as n → +∞.
+- `comp.SequenceExplorer` (M; 1, 1): mockup first. Only 1 exercise strictly needs it, so it can come after the pilot.
+
+**D integrals** (12.5)
+- `line.integral` (M; 23, 75): ∫ₐᵇ, the value by a primitive. `analysis.ts` already has an unused Simpson integral to check values.
+- `comp.AreaUnderCurve` (M; 18, 23): mockup first.
+- `tpl.ipp` (M; 11, 14): integration by parts.
+- `tpl.integral_bounds` (M; 9, 14): bounds, the mean value.
+- `tpl.integral_function` (M; 2, 10): F(x) = ∫ₐˣ f(t) dt.
+
+**B2 algebra templates** (16.5)
+- `tpl.polynomial` (M; 28, 65).
+- `line.system` (M; 26, 62).
+- `tpl.absolute_value` (S; 16, 24).
+- `comp.TableBuilder` (M; 7, 10): mockup first.
+- `tpl.variation_no_derivative` (M; 6, 9).
+- `tpl.affine_function` (S; 5, 15).
+- `tpl.ref_curves` (S; 3, 8).
+- `comp.IntervalBuilder` (M; 2, 2): mockup first.
+- `num.long_division` (S; 2, 3).
+
+**F trigonometry** (7.5)
+- `tpl.trig` (M; 31, 114).
+- `line.angle` (M; 22, 66).
+- `comp.TrigCircle` (M; 7, 12): mockup first.
+
+**G plane geometry** (28)
+- `engine.geo2d` (L; 63, 541).
+- `comp.GeometryCanvas` (L; 57, 85): mockup first.
+- `proof.reasons_lower` (M; 73, 394).
+- `line.vector` (M; 66, 363).
+- `tpl.geo_claims` (L; 53, 207).
+- `tpl.geo_values` (M; 39, 148).
+- `tpl.areas` (S; 35, 61).
+- `comp.PointPlacer` (S; 17, 21): mockup first.
+- `tpl.analytic_geometry` (M; 17, 111).
+- `tpl.barycentre` (S; 5, 27).
+
+**H transformations** (7.5)
+- `tpl.transformations` (M; 27, 173).
+- `comp.LocusTracer` (M; 15, 25): mockup first.
+- `tpl.conics` (M; 1, 6).
+
+**J complex** (15)
+- `engine.complex` (L; 17, 139).
+- `line.complex` (M; 17, 128).
+- `tpl.complex_geometry` (M; 16, 82).
+- `tpl.complex_equation` (M; 15, 57).
+- `comp.ComplexPlane` (M; 3, 3): mockup first.
+
+**K arithmetic** (16)
+- `engine.arith` (M; 24, 150).
+- `tpl.integers_basic` (S; 13, 57).
+- `tpl.residues` (M; 13, 39).
+- `line.congruence` (M; 8, 48).
+- `tpl.euclid_bezout` (M; 6, 20).
+- `comp.ArithBoards` (L; 5, 6): mockup first.
+
+**I space** (12.5)
+- `engine.space` (L; 33, 308).
+- `tpl.space` (M; 33, 300).
+- `comp.SolidViewer` (L; 20, 31): mockup first.
+
+**L statistics** (8.5)
+- `engine.stats` (M; 14, 84).
+- `comp.StatsDistribution` (M; 12, 23): mockup first.
+- `tpl.stats_two` (M; 9, 44).
+- `tpl.stats_one` (S; 7, 48).
+
+**N matrices and logic** (3.5)
+- `tpl.matrix` (M; 5, 23).
+- `tpl.logic` (S; 1, 8).
+
+Plumbing, not a question capability: the app has no subject tag for statistics, algebra or matrices (`EXERCISE_SUBJECTS`). It is added with the first pack that needs it (B2, L, N).
+
+## 5. Corrections to older plans
+
+- `docs/CAPABILITIES_PLAN.md`, «Where the app stands», predates phase 0. Today `subject` has six values and the proof chain is built (`src/proof/`, 229 reason cards).
+- `docs/exercises/COMPONENTS_NEEDED.md` says the analysis engine only knows functions listed in code. Templates now take `expr`.
+- D126/D127 (`WAVE1_BATCH.md`) match the code: most of C10 and part of C23 are built. The rest of C23 is `line.param` (pack B1).
+- `B1_CAPABILITIES.md` had `have:` entries that do less than they said. They are corrected there:
+  - `line.calc` has no √ or powers;
+  - `real_value` takes a fraction only;
+  - `fn_variation` needs a fraction at the top;
+  - `fn_tangent` needs f(a) to be a fraction;
+  - `fn_relation` handles one relation;
+  - `fn_encadrement` handles α only;
+  - `proof.reasons` covers Bac level only.
+
+## 6. Questions for you (B4)
+
+Each has a default; «OK» keeps it.
+
+1. **The order.** Bac first (section 3), or cheapest unlocks first? *Default: Bac first.*
+2. **Pack 0 before pack A,** with the `fn_derivative` bug fixed first? *Default: yes.*
+3. **A variation table with two extrema:** may the student pick it as a card, instead of building it, until TableBuilder exists? This makes 7 questions `ok` now. *Default: yes.* Answered 2026-12-07 (yes). Pack 0 went further: both extrema are now value lines (`top2`), and only the table stays a card.
+4. **Trigonometric equations in radians** (the solution sets with + 2kπ): may they stay picks (choose the right set) after the proof chain, until `line.angle` is built? *Default: yes.*
+5. **Rounding.** When the paper says «à 10⁻² près», should the student type the rounded value (checked by `line.rounded`), or is reading it on the calculator and picking it enough? *Default: type it (`line.rounded`, in pack A).*
+6. **Mockups.** The 13 new screens get a canvas before they are built, one at a time, in pack order. The first is the curve-drawing step (pack C). *Default: yes.*

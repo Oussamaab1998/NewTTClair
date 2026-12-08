@@ -666,3 +666,195 @@ describe('the spec of the content step (docs/exercises/3S-SE-DENOMBREMENT-EX2.md
     });
   });
 });
+
+// ---------------------------------------------------------------------------
+// Pack 0 (docs/content/MISSING_PIECES.md 0.13): the subtraction, a second
+// choice, the ratio. 3s-discret-den-3 (a code, ANANAS, a grid of 8 answers)
+// and 3s-discret-pro-3 (9 sweets: 4 mint, 3 lemon, 2 orange, drawn in order).
+
+describe('Pack 0: counting cards', () => {
+  const own = (template: string, args: Args): Graph =>
+    buildGraphFor({ template, args }, { inputs: {} });
+  const value = (g: Graph, id: string) =>
+    ratToString(g.nodes.find(n => n.id === id)!.value);
+  const callValue = (template: string, card: string, args: Args) => {
+    const call = templateOf(template)!.call!(card, args, { inputs: {} });
+    expect(call).not.toBeNull();
+    const r = runEngineCall(call!, {});
+    return r.ok ? ratToString(r.value) : r.error;
+  };
+  const slipsKnown = (g: Graph) => {
+    for (const c of [...mutationsFor(g).kept, ...(mutationsFor(g).traps ?? [])]) {
+      expect({ id: c.id, known: LIBRARY.has(`mut.${c.id}`) }).toEqual({ id: c.id, known: true });
+    }
+  };
+
+  describe('count_product atLeastOneOf: all minus none', () => {
+    const q1d = { mode: 'repeat', pool: 10, places: 4, atLeastOneOf: 1 };
+    const g = own('count_product', q1d);
+    const t = mutationsFor(g);
+
+    it('1d: 10^4 − 9^4 = 3439', () => {
+      expect(g.cards).toEqual(['kind', 'none', 'subtract']);
+      expect(value(g, 'none')).toBe('6561');
+      expect(value(g, 'result')).toBe('3439');
+      expect(callValue('count_product', 'none', q1d)).toBe('6561');
+      expect(callValue('count_product', 'subtract', q1d)).toBe('3439');
+      expect(judge(g, t, 'none', '9^4 = 6561')).toMatchObject({ kind: 'credit', completes: true });
+      expect(judge(g, t, 'subtract', '10^4 − 9^4 = 10000 − 6561 = 3439')).toMatchObject({
+        kind: 'credit',
+        completes: true,
+      });
+      expect(judge(g, t, 'subtract', '10^4 = 10000')).toMatchObject({ kind: 'support' });
+      expect(judge(g, t, 'subtract', '6561')).toMatchObject({ kind: 'mutation', id: 'forgot_to_subtract' });
+      expect(judge(g, t, 'subtract', '4 × 9^3 = 2916')).toMatchObject({
+        kind: 'mutation',
+        id: 'exactly_instead_of_at_least',
+      });
+      expect(judge(g, t, 'none', '4^9 = 262144')).toMatchObject({
+        kind: 'mutation',
+        id: 'base_exponent_swapped',
+      });
+      slipsKnown(g);
+    });
+
+    it('3c: 2^8 − 1 = 255, one grid with no « Vrai »', () => {
+      const q3c = { mode: 'repeat', pool: 2, places: 8, atLeastOneOf: 1 };
+      const g3 = own('count_product', q3c);
+      const t3 = mutationsFor(g3);
+      expect(value(g3, 'none')).toBe('1');
+      expect(value(g3, 'result')).toBe('255');
+      expect(judge(g3, t3, 'none', '1')).toMatchObject({ kind: 'credit', completes: true });
+      expect(judge(g3, t3, 'subtract', '256 − 1 = 255')).toMatchObject({
+        kind: 'credit',
+        completes: true,
+      });
+      expect(judge(g3, t3, 'subtract', '2^8 − 1 = 255')).toMatchObject({
+        kind: 'credit',
+        completes: true,
+      });
+      slipsKnown(g3);
+    });
+
+    it('also counts groups and lists: C(9,3) − C(5,3), A(10,4) − A(9,4)', () => {
+      expect(value(own('count_product', { mode: 'subset', pool: 9, places: 3, atLeastOneOf: 4 }), 'result')).toBe('74');
+      expect(value(own('count_product', { mode: 'arrangement', pool: 10, places: 4, atLeastOneOf: 1 }), 'result')).toBe(
+        String(5040 - 3024),
+      );
+    });
+
+    it('refuses what is not « au moins un »', () => {
+      expect(() => own('count_product', { ...q1d, atLeastOneOf: 10 })).toThrow();
+      expect(() => own('count_product', { mode: 'subset', pool: 5, places: 3, atLeastOneOf: 3 })).toThrow();
+      expect(() => own('count_product', { ...q1d, excluded: 1 })).toThrow();
+      expect(() => own('count_product', { ...q1d, atLeastOneOf: 0 })).toThrow();
+    });
+  });
+
+  describe('count_product ratio: a count over all the outcomes', () => {
+    const groups = { 1: 4, 2: 3, 3: 2 };
+    const q2b = {
+      mode: 'arrangement',
+      pool: 9,
+      places: 3,
+      groups,
+      first: [
+        { place: 1, value: 1 },
+        { place: 2, value: 2 },
+        { place: 3, value: 2 },
+      ],
+      ratio: true,
+    };
+    const q2d = { mode: 'arrangement', pool: 9, places: 3, groups, first: [{ place: 3, value: 3 }], ratio: true };
+
+    it('2b: p(E) = 24/504 = 1/21', () => {
+      const g = own('count_product', q2b);
+      const t = mutationsFor(g);
+      expect(g.cards).toEqual(['kind', 'first', 'product', 'ratio']);
+      expect(value(g, 'result')).toBe('24');
+      expect(value(g, 'ratio')).toBe('1/21');
+      expect(g.nodes.find(n => n.id === 'ratio')!.role).toBe('result');
+      expect(g.nodes.find(n => n.id === 'result')!.role).toBe('part');
+      expect(judge(g, t, 'ratio', '24/504 = 1/21')).toMatchObject({ kind: 'credit', completes: true });
+      expect(judge(g, t, 'ratio', '504/24 = 21')).toMatchObject({
+        kind: 'mutation',
+        id: 'swap_numerator_denominator',
+      });
+      expect(judge(g, t, 'ratio', '24/84 = 2/7')).toMatchObject({
+        kind: 'mutation',
+        id: 'ordered_instead_of_groups',
+      });
+      slipsKnown(g);
+    });
+
+    it('2d: p(G) = 112/504 = 2/9', () => {
+      const g = own('count_product', q2d);
+      const t = mutationsFor(g);
+      expect(g.cards).toEqual(['kind', 'first', 'rest', 'product', 'ratio']);
+      expect(value(g, 'result')).toBe('112');
+      expect(value(g, 'ratio')).toBe('2/9');
+      expect(judge(g, t, 'ratio', '112/504 = 2/9')).toMatchObject({ kind: 'credit', completes: true });
+      expect(judge(g, t, 'ratio', '9 × 8 × 7 = 504')).toMatchObject({ kind: 'support' });
+    });
+
+    it('3c: p(I) = 1 − 343/729 with atLeastOneOf', () => {
+      const g = own('count_product', { mode: 'repeat', pool: 9, places: 3, atLeastOneOf: 2, ratio: true });
+      const t = mutationsFor(g);
+      expect(g.cards).toEqual(['kind', 'none', 'subtract', 'ratio']);
+      expect(value(g, 'ratio')).toBe('386/729');
+      expect(judge(g, t, 'ratio', '1 − 343/729 = 386/729')).toMatchObject({ kind: 'credit', completes: true });
+      expect(judge(g, t, 'ratio', '343/729')).toMatchObject({ kind: 'mutation', id: 'forgot_one_minus' });
+      slipsKnown(g);
+    });
+
+    it('is absent by default, and refuses a ratio that is always 1', () => {
+      expect(own('count_product', { ...q2b, ratio: false }).cards).toEqual(['kind', 'first', 'product']);
+      expect(() => own('count_product', { mode: 'arrangement', pool: 9, places: 3, ratio: true })).toThrow();
+      expect(() => own('count_product', { ...q2b, ratio: 'yes' })).toThrow();
+    });
+  });
+
+  describe('count_choose_then_fill chosen2: ANANAS (2c)', () => {
+    const args = { places: 6, chosen: 3, chosen2: 2, fill: 1 };
+    const g = own('count_choose_then_fill', args);
+    const t = mutationsFor(g);
+
+    it('C(6,3) × C(3,2) × 1 = 60', () => {
+      expect(g.cards).toEqual(['choose', 'choose2', 'fill', 'product']);
+      expect(value(g, 'choose')).toBe('20');
+      expect(value(g, 'choose2')).toBe('3');
+      expect(value(g, 'fill')).toBe('1');
+      expect(value(g, 'result')).toBe('60');
+      expect(callValue('count_choose_then_fill', 'choose2', args)).toBe('3');
+      expect(callValue('count_choose_then_fill', 'product', args)).toBe('60');
+      expect(judge(g, t, 'choose2', 'C(3,2) = 3')).toMatchObject({ kind: 'credit', completes: true });
+      expect(judge(g, t, 'product', 'C(6,3) × C(3,2) = 20 × 3 = 60')).toMatchObject({
+        kind: 'credit',
+        completes: true,
+      });
+      expect(judge(g, t, 'product', '20 × 3 × 1 = 60')).toMatchObject({ kind: 'credit', completes: true });
+    });
+
+    it('names the slips of the second choice', () => {
+      expect(judge(g, t, 'choose2', 'C(6,2) = 15')).toMatchObject({ kind: 'mutation', id: 'rest_among_all' });
+      expect(judge(g, t, 'product', '6! = 720')).toMatchObject({
+        kind: 'mutation',
+        id: 'ordered_instead_of_groups',
+      });
+      expect(judge(g, t, 'product', '20 + 3 = 23')).toMatchObject({
+        kind: 'mutation',
+        id: 'add_instead_of_multiply',
+      });
+      slipsKnown(g);
+    });
+
+    it('leaves the one-choice questions as they were, and refuses no one left to fill', () => {
+      expect(own('count_choose_then_fill', { places: 10, chosen: 4, fill: 2 }).cards).toEqual([
+        'choose',
+        'fill',
+        'product',
+      ]);
+      expect(() => own('count_choose_then_fill', { places: 6, chosen: 3, chosen2: 3, fill: 1 })).toThrow();
+    });
+  });
+});

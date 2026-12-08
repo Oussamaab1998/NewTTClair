@@ -1,0 +1,1229 @@
+[
+  {
+    "id": "mut.conjugate_sign",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Keeps √x − 2 instead of √x + 2 after simplifying.",
+    "signature": "f(x) = √x − 2",
+    "title": "Garder le mauvais facteur",
+    "why": "Après la simplification, il reste le facteur qui n'est pas au dénominateur : celui avec le signe plus.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف أنهي "
+        },
+        {
+          "fr": "facteur"
+        },
+        {
+          "ar": " شطبناه، وأنهي واحد قعد."
+        }
+      ],
+      "simple": "Regarde quel facteur on a simplifié, et lequel est resté."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le facteur"
+        },
+        {
+          "ar": " اللي في المقام هو اللي يتشطب. اللي يقعد هو الآخر."
+        }
+      ],
+      "simple": "Le facteur du dénominateur est celui qu'on simplifie. Celui qui reste est l'autre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.fi_as_value",
+    "skillId": "forme-indeterminee",
+    "category": "math",
+    "description": "Reads 0/0 as the value 0.",
+    "signature": "lim = 0",
+    "title": "Lire zéro sur zéro comme zéro",
+    "why": "Zéro sur zéro est une forme indéterminée : il faut changer l'écriture avant de conclure.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "صفر على صفر موش عدد. بدّل "
+        },
+        {
+          "fr": "l'écriture"
+        },
+        {
+          "ar": " قبل."
+        }
+      ],
+      "simple": "0 sur 0 n'est pas un nombre. Change l'écriture d'abord."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "صفر على صفر "
+        },
+        {
+          "fr": "forme indéterminée"
+        },
+        {
+          "ar": ": نبدّلو "
+        },
+        {
+          "fr": "l'écriture"
+        },
+        {
+          "ar": " ومن بعد نعوّضو."
+        }
+      ],
+      "simple": "0 sur 0 est une forme indéterminée : on change l'écriture, puis on remplace."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.side_swapped",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Gives the right-hand limit for the left-hand one.",
+    "signature": "lim(x→4⁻) f(x) = 4",
+    "title": "Prendre la limite de l'autre côté",
+    "why": "À gauche, on utilise l'expression de gauche, pas le résultat trouvé à droite.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذي "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " من اليمين. من اليسار نستعملو "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " الأولى."
+        }
+      ],
+      "simple": "C'est la limite à droite. À gauche, on utilise la première expression."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل جهة عندها "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " متاعها."
+        }
+      ],
+      "simple": "Chaque côté a son expression."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "interpretation_misplaced",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Sees a vertical asymptote where the limit is a finite number.",
+    "signature": "x = 4 asymptote",
+    "title": "Voir une asymptote verticale pour une limite finie",
+    "why": "Une asymptote verticale vient d'une limite infinie ; une limite finie donne un point.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " عدد: ما فماش "
+        },
+        {
+          "fr": "asymptote verticale"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La limite est un nombre : il n'y a pas d'asymptote verticale."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "asymptote verticale"
+        },
+        {
+          "ar": " تجي كي "
+        },
+        {
+          "fr": "la limite infinie"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une asymptote verticale vient quand la limite est infinie."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "limit_is_value",
+    "skillId": "writing-interpretation",
+    "category": "math",
+    "description": "Takes the one-sided limit for the value f(4).",
+    "signature": "f(4) = 4",
+    "title": "Prendre la limite pour la valeur",
+    "why": "La limite dit où va la courbe ; la valeur au point se calcule avec l'expression du point.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "f(4)"
+        },
+        {
+          "ar": " تتحسب بـ "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " متاع أربعة."
+        }
+      ],
+      "simple": "f(4) se calcule avec l'expression de 4."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "la valeur"
+        },
+        {
+          "ar": " زوز حاجات مختلفة."
+        }
+      ],
+      "simple": "La limite et la valeur sont deux choses différentes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_num_condition",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "Asks the numerator, not the denominator, to be non-zero.",
+    "signature": "x − 4 ≠ 0",
+    "title": "Interdire le zéro du numérateur",
+    "why": "Une fraction se calcule quand son dénominateur n'est pas nul ; le numérateur peut valoir zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الشرط على المقام، موش على البسط."
+        }
+      ],
+      "simple": "La condition porte sur le dénominateur, pas sur le numérateur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كسر يتحسب كي المقام موش صفر."
+        }
+      ],
+      "simple": "Une fraction se calcule quand le dénominateur n'est pas nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_m_condition",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "Puts a condition on mx − 8, which has no fraction.",
+    "signature": "mx − 8 ≠ 0",
+    "title": "Une condition sur une expression sans fraction",
+    "why": "Une expression sans fraction ni racine se calcule pour tout réel.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " الأولى ما فيهاش كسر."
+        }
+      ],
+      "simple": "La première expression n'a pas de fraction."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما فماش شرط كي ما فماش كسر ولا "
+        },
+        {
+          "fr": "racine"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Pas de condition sans fraction ni racine."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_four_forbidden",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "Removes 4 from the domain though f(4) uses mx − 8.",
+    "signature": "Df = ℝ \\ {4}",
+    "title": "Interdire le point de raccord",
+    "why": "Au point de raccord, f prend l'expression dont la condition contient ce point.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في أربعة أنهي "
+        },
+        {
+          "fr": "expression"
+        },
+        {
+          "ar": " تخدم؟"
+        }
+      ],
+      "simple": "En 4, quelle expression s'applique ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في أربعة "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " تاخذ "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " الأولى."
+        }
+      ],
+      "simple": "En 4, f prend la première expression."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_root_everywhere",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "Applies the condition of the root to the whole real line.",
+    "signature": "Df = [0, +∞[ or √ continue sur ℝ",
+    "title": "Étendre la racine à tous les réels",
+    "why": "La racine ne concerne que l'expression où elle est écrite, et elle n'existe pas pour les négatifs.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " موجودة كان في "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " الثانية."
+        }
+      ],
+      "simple": "La racine n'est que dans la deuxième expression."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "expression"
+        },
+        {
+          "ar": " عندها "
+        },
+        {
+          "fr": "l'intervalle"
+        },
+        {
+          "ar": " متاعها."
+        }
+      ],
+      "simple": "Chaque expression a son intervalle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_square_x",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Factors x − 4 as (x − 2)(x + 2).",
+    "signature": "x − 4 = (x − 2)(x + 2)",
+    "title": "Factoriser comme avec un carré de x",
+    "why": "Le numérateur est une différence de carrés avec √x, pas avec x : ce produit redonne le carré de x moins le nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "انشر "
+        },
+        {
+          "fr": "(x − 2)(x + 2)"
+        },
+        {
+          "ar": ": تلقى "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Développe (x − 2)(x + 2) : tu trouves x au carré."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هنا نكتبو "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " كـ "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " متاعو."
+        }
+      ],
+      "simple": "Ici, on écrit x comme le carré de sa racine."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_cancel_terms",
+    "skillId": "fractions-simplify",
+    "category": "math",
+    "description": "Divides each term of the numerator separately.",
+    "signature": "x/√x − 4/2",
+    "title": "Diviser terme par terme",
+    "why": "On ne peut simplifier qu'un facteur commun au numérateur et au dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نشطبو كان "
+        },
+        {
+          "fr": "facteur"
+        },
+        {
+          "ar": "، موش حدّ."
+        }
+      ],
+      "simple": "On ne simplifie qu'un facteur, pas un terme."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نفكّكو البسط قبل ما نشطبو."
+        }
+      ],
+      "simple": "On factorise le numérateur avant de simplifier."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_identity_everywhere",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "Says √x + 2 equals f(x) for every real.",
+    "signature": "f(x) = √x + 2 sur ℝ",
+    "title": "Oublier l'intervalle de l'écriture",
+    "why": "L'écriture vient de l'expression d'après le point : elle n'est vraie que sur cet intervalle.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'écriture"
+        },
+        {
+          "ar": " صحيحة كان بعد أربعة."
+        }
+      ],
+      "simple": "L'écriture n'est vraie qu'après 4."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ديما نقولو وين "
+        },
+        {
+          "fr": "l'écriture"
+        },
+        {
+          "ar": " صحيحة."
+        }
+      ],
+      "simple": "On dit toujours où l'écriture est vraie."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_wrong_piece",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "Uses the expression of the other side of 4.",
+    "signature": "x ≤ 4 : f(x) = √x + 2",
+    "title": "Prendre l'expression de l'autre côté",
+    "why": "Chaque expression a sa condition : on prend celle dont la condition contient les x regardés.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف الشرط متاع كل "
+        },
+        {
+          "fr": "expression"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Regarde la condition de chaque expression."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "من اليسار "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " الأولى، من اليمين الثانية."
+        }
+      ],
+      "simple": "À gauche la première expression, à droite la deuxième."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_m_needed",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Thinks continuity on the left holds for one m only.",
+    "signature": "4m − 8 = 0",
+    "title": "Chercher un m pour la gauche",
+    "why": "À gauche, la limite et la valeur au point ont la même expression en m : elles sont égales pour tout m.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قارن "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " مع "
+        },
+        {
+          "fr": "f(4)"
+        },
+        {
+          "ar": ": نفس الحاجة."
+        }
+      ],
+      "simple": "Compare la limite avec f(4) : la même chose."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "من اليسار صحيحة لكل "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "À gauche, c'est vrai pour tout m."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_f4_missing",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Stops at the limit without comparing it with f(4).",
+    "signature": "la limite existe",
+    "title": "Oublier de comparer avec f(a)",
+    "why": "Continue à gauche veut dire : la limite à gauche est égale à f(a).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "احسب "
+        },
+        {
+          "fr": "f(4)"
+        },
+        {
+          "ar": " وقارن."
+        }
+      ],
+      "simple": "Calcule f(4) et compare."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " وحدها ما تكفيش."
+        }
+      ],
+      "simple": "La limite seule ne suffit pas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_value_enough",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Thinks a function defined at a point is continuous there.",
+    "signature": "f(4) existe",
+    "title": "Confondre définie et continue",
+    "why": "Une fonction peut être définie en un point sans y être continue : les limites doivent égaler la valeur.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "f(4)"
+        },
+        {
+          "ar": " موجودة، أما "
+        },
+        {
+          "fr": "les limites"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "f(4) existe, mais les limites ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": " تطلب "
+        },
+        {
+          "fr": "les limites"
+        },
+        {
+          "ar": " يساويو "
+        },
+        {
+          "fr": "la valeur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Continue demande que les limites égalent la valeur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_limits_zero",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Asks the limits to be 0 for continuity.",
+    "signature": "lim = 0",
+    "title": "Égaler les limites à zéro",
+    "why": "La continuité demande des limites égales à f(a), quelle que soit cette valeur.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": " ما تطلبش صفر."
+        }
+      ],
+      "simple": "Continue ne demande pas 0."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "les limites"
+        },
+        {
+          "ar": " يساويو "
+        },
+        {
+          "fr": "f(4)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Les limites égalent f(4)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_left_enough",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Concludes continuity from one side only.",
+    "signature": "continue à gauche donc continue",
+    "title": "Un seul côté suffit",
+    "why": "Continue en un point veut dire continue à gauche et continue à droite.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "واليمين؟"
+        }
+      ],
+      "simple": "Et la droite ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": " يعني الجهتين."
+        }
+      ],
+      "simple": "Continue veut dire les deux côtés."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_m_sign",
+    "skillId": "order-of-operations",
+    "category": "math",
+    "description": "Finds m = 1 by solving 4m − 8 = 4 wrongly.",
+    "signature": "m = 1",
+    "title": "Mal résoudre l'équation en m",
+    "why": "On ajoute le même nombre des deux côtés, puis on divise : on vérifie en remplaçant m.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عوّض "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "f(4)"
+        },
+        {
+          "ar": " وشوف."
+        }
+      ],
+      "simple": "Remplace m dans f(4) et regarde."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نزيدو نفس العدد للجهتين، ومن بعد نقسمو."
+        }
+      ],
+      "simple": "On ajoute le même nombre des deux côtés, puis on divise."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_m_kept",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Keeps the letter m when the question gives its value.",
+    "signature": "mx − 8 avec m = 1",
+    "title": "Garder la lettre m",
+    "why": "Quand la question donne m, on le remplace pour avoir des nombres.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السؤال يعطيك "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La question te donne m."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نعوّضو "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": " بـ "
+        },
+        {
+          "fr": "la valeur"
+        },
+        {
+          "ar": " متاعو."
+        }
+      ],
+      "simple": "On remplace m par sa valeur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_undefined",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "Says f is not defined at 4.",
+    "signature": "4 ∉ Df",
+    "title": "Croire que f n'existe pas au point",
+    "why": "Au point de raccord, f est définie par l'expression dont la condition contient ce point.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "f(4)"
+        },
+        {
+          "ar": " تتحسب بـ "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " الأولى."
+        }
+      ],
+      "simple": "f(4) se calcule avec la première expression."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المشكل موش في "
+        },
+        {
+          "fr": "f(4)"
+        },
+        {
+          "ar": ": المشكل في الجهتين."
+        }
+      ],
+      "simple": "Le problème n'est pas f(4) : c'est les deux côtés."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_pieces_need_limit",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Wants to compute a limit at every real to prove an affine function continuous.",
+    "signature": "lim en chaque réel",
+    "title": "Refaire ce que le cours donne",
+    "why": "Les fonctions affines, polynômes et la racine sont continues sur leur ensemble : c'est une règle du cours.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذي قاعدة متاع الدرس."
+        }
+      ],
+      "simple": "C'est une règle du cours."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "fonction affine continue"
+        },
+        {
+          "ar": " على الأعداد الكل."
+        }
+      ],
+      "simple": "Une fonction affine est continue sur tous les réels."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_frac_not_cont",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Thinks a fraction is never continuous.",
+    "signature": "fraction non continue",
+    "title": "Croire qu'une fraction n'est pas continue",
+    "why": "Une fraction de fonctions continues est continue là où le dénominateur n'est pas nul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الكسر "
+        },
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": " وين المقام موش صفر."
+        }
+      ],
+      "simple": "Une fraction est continue là où le dénominateur n'est pas nul."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "وزيد بعد أربعة "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " تساوي "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " زائد زوز."
+        }
+      ],
+      "simple": "Et après 4, f vaut la racine plus 2."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_four_forgotten",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Forgets to study the junction point 4.",
+    "signature": "continue sur les deux intervalles donc sur ℝ",
+    "title": "Oublier le point de raccord",
+    "why": "Le point où l'expression change se regarde à part : il n'est dans aucun des deux intervalles ouverts.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وأربعة؟"
+        }
+      ],
+      "simple": "Et 4 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " وين "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " تتبدّل نشوفوه وحدو."
+        }
+      ],
+      "simple": "Le point où l'expression change se regarde à part."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_piece_condition",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "Keeps a solution found with an expression outside its interval.",
+    "signature": "S = {5 ; 25}",
+    "title": "Garder une solution hors de son intervalle",
+    "why": "Une solution trouvée avec une expression ne compte que si elle est dans l'intervalle de cette expression.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحلّ هذا في "
+        },
+        {
+          "fr": "l'intervalle"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Cette solution est-elle dans l'intervalle de l'expression ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نخلّيو كان الحلول اللي في "
+        },
+        {
+          "fr": "l'intervalle"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On ne garde que les solutions de l'intervalle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_one_piece",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "Solves with one expression only.",
+    "signature": "seulement √x + 2 = 7",
+    "title": "Oublier une expression",
+    "why": "Une fonction à deux expressions se résout sur chaque intervalle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "و "
+        },
+        {
+          "fr": "l'expression"
+        },
+        {
+          "ar": " الأولى؟"
+        }
+      ],
+      "simple": "Et la première expression ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "intervalle"
+        },
+        {
+          "ar": " وحدو."
+        }
+      ],
+      "simple": "Chaque intervalle à part."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lm4_square_lost",
+    "skillId": "order-of-operations",
+    "category": "math",
+    "description": "From √x = 5 writes x = √5.",
+    "signature": "x = √5",
+    "title": "Prendre la racine au lieu du carré",
+    "why": "Si la racine de x vaut un nombre, x est le carré de ce nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " تساوي العدد: إذن "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " متاعو."
+        }
+      ],
+      "simple": "La racine de x vaut le nombre : donc x est son carré."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نربّعو باش نلقاو "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On élève au carré pour trouver x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

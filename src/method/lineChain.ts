@@ -12,6 +12,7 @@
 import { toRational } from '../engine/analysis';
 import { exactValue } from '../engine/exactValue';
 import {
+  GREEK_LETTERS,
   evaluateExact,
   evaluateReal,
   parseExpression,
@@ -227,6 +228,18 @@ export function mismatchLine(raw: string, mismatchAt: number): string {
     .join('');
 }
 
+/**
+ * The one-letter names a side may hold (pack B1): lowercase letters but e
+ * and i, and the Greek letters the parser reads (never π). The function
+ * names (ln, sqrt) still win: the parser reads the longest name first.
+ */
+function lettersIn(text: string): string[] {
+  const found = text.match(/[a-df-hj-z]|[\u03B1-\u03BF\u03C1-\u03C9]/g) ?? [];
+  return [...new Set(found)].filter(
+    c => /^[a-z]$/.test(c) || (GREEK_LETTERS as readonly string[]).includes(c),
+  );
+}
+
 /** Letters the parser reads as variables while a C( ), an A( ) or a "!" is held aside. */
 const HELD = ['Q', 'U', 'V', 'W', 'Y', 'Z', 'B', 'D', 'F', 'G', 'H', 'J'];
 
@@ -245,6 +258,16 @@ function sideLatex(part: string): string {
     const lettered = parseExpression(part, { variables: ['x', 'n', 'k', 'm'] });
     if (lettered.ok) {
       return toLatex(lettered.ast);
+    }
+  }
+  // Pack B1: a line in the paper's letters (a, b, t, λ) or on constants (α, φ).
+  if (!/[CA]\s*\(/.test(part)) {
+    const own = lettersIn(part);
+    if (own.length > 0) {
+      const lettered = parseExpression(part, { variables: own });
+      if (lettered.ok) {
+        return toLatex(lettered.ast);
+      }
     }
   }
   if (!COUNTING.test(part)) {
@@ -358,7 +381,12 @@ function relationSideLatex(side: string): string {
   }
   text = text.split(INF).join('W').split(ALPHA).join('Y');
   const p = parseExpression(text, {
-    variables: ['x', 'n', 'k', 'm', 'W', 'Y', ...held.keys()],
+    variables: [
+      ...new Set(['x', 'n', 'k', 'm', ...lettersIn(text)]),
+      'W',
+      'Y',
+      ...held.keys(),
+    ],
   });
   if (!p.ok) {
     return t;

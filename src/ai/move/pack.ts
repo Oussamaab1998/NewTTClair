@@ -16,7 +16,7 @@ import type { Rich } from '../../content/schema';
 import type { TreeQuantity } from '../../engine/tree';
 import type { QuestionCtx } from '../../hybrid/conductor/conductor';
 import type { Graph, GraphNode } from '../../method/graph';
-import { treeLabel } from '../../method/templatesTree';
+import { DEFAULT_TREE_LETTERS, treeLabel } from '../../method/templatesTree';
 import { propsOf } from '../../planner/llm/catalog';
 import { plain, type GraphRuntime } from '../checks/lines';
 import {
@@ -184,6 +184,7 @@ const TRAP_EXAMPLES = 3;
 
 /** The statement's branches are on the "not A" side (the labels of A and not A exchanged). */
 const swapped = (g: Graph): boolean =>
+  g.tree?.swap ??
   g.nodes.some(n => {
     const id = n.id as TreeQuantity;
     return (
@@ -218,22 +219,20 @@ function treeNodeLine(n: GraphNode, swap: boolean): string {
 export function treeBlock(rt: GraphRuntime): string[] {
   const g = rt.graph;
   const swap = swapped(g);
+  const letters = g.tree?.letters;
+  const label = (id: TreeQuantity) => treeLabel(id, swap, letters);
   const [a, fGivenA, f] = (g.givens ?? []).map(plain);
+  const L = letters ?? DEFAULT_TREE_LETTERS;
   const out = [
-    'Tree: two events, A or not A at the first level, then F or not F. The lesson draws it on his step card (the given values, the values he found, "?" for the rest, the branch of the step marked).',
+    `Tree: two events, ${L.a} or ${L.na} at the first level, then ${L.f} or ${L.nf}. The lesson draws it on his step card (the given values, the values he found, "?" for the rest, the branch of the step marked).`,
   ];
   if (a !== undefined && fGivenA !== undefined && f !== undefined) {
     out.push(
-      `- Given: ${treeLabel(
-        'a',
-        swap,
-      )} = ${a} (the first branch, drawn on top), ${treeLabel(
+      `- Given: ${label('a')} = ${a} (the first branch, drawn on top), ${label(
         'f_given_a',
-        swap,
-      )} = ${fGivenA} (the branch to F after it), ${treeLabel(
+      )} = ${fGivenA} (the branch to ${L.f} after it), ${label(
         'f',
-        swap,
-      )} = ${f} (the total of F: its two paths together). Two of them are printed only on the figure: they are numbers of the statement all the same.`,
+      )} = ${f} (the total of ${L.f}: its two paths together). Two of them are printed only on the figure: they are numbers of the statement all the same.`,
     );
   }
   out.push(

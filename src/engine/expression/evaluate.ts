@@ -81,6 +81,12 @@ export const realSystem: NumberSystem<number> = {
         return Math.tan(a);
       case 'ln':
         return a > 0 ? Math.log(a) : NaN;
+      case 'arctan':
+        return Math.atan(a);
+      case 'log':
+        return a > 0 ? Math.log10(a) : NaN;
+      case 'floor':
+        return Math.floor(a);
     }
   },
 };

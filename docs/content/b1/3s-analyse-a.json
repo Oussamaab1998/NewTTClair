@@ -1,0 +1,2298 @@
+[
+ {
+  "exercise": "3s-aa-gen-2",
+  "q": "1a",
+  "type": "analysis.functional_equation",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:generic.cards"
+  ],
+  "status": "extend",
+  "note": "f is unknown, so f(x) + 2f(-x) cannot be a line; workaround: the idea «apply the relation at -x» as a pick, then fn_rewrite on A(-x) down to (3x^2-4x+12)/(x^2+4)"
+ },
+ {
+  "exercise": "3s-aa-gen-2",
+  "q": "1b",
+  "type": "analysis.functional_equation",
+  "needs": [
+   "need:line.system",
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "solve the 2x2 system in the unknowns f(x) and f(-x) (2x(1) - (2)); the last simplification 3f(x) = 3(x+2)^2/(x^2+4) is fn_rewrite"
+ },
+ {
+  "exercise": "3s-aa-gen-2",
+  "q": "2a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-gen-2",
+  "q": "2b",
+  "type": "analysis.extremum",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "two fn_relation steps (f(x) >= 0, f(x) <= 2 from 2a), min f(-2) = 0 and max f(2) = 2 as fn_variation top lines (as 3s-se-generalites-ex1); «atteint seulement en» picked"
+ },
+ {
+  "exercise": "3s-aa-gen-2",
+  "q": "3a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-gen-2",
+  "q": "3b",
+  "type": "analysis.floor_by_cases",
+  "needs": [
+   "have:key.rare_functions",
+   "have:proof.cases",
+   "have:proof.reasons",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (E(x) key). Was: new:key.floor = the partie entière E(x) in the parser, the pad and the engine; the cases x < 0, x >= 0 (x != 2), x = 2 give E(f(x)) = 0, 1, 2"
+ },
+ {
+  "exercise": "3s-aa-gen-2",
+  "q": "3c",
+  "type": "analysis.domain",
+  "needs": [
+   "have:key.rare_functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (E(x) key). Was: D_k: E(f(x)) != 0 <=> x >= 0 needs E in lines; k(x) = 1 except k(2) = 1/2"
+ },
+ {
+  "exercise": "3s-aa-gen-2",
+  "q": "4a",
+  "type": "analysis.domain",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "f(x) - 1 >= 0 <=> 4x/(x^2+4) >= 0 <=> x >= 0 by fn_equiv, D_phi picked"
+ },
+ {
+  "exercise": "3s-aa-gen-2",
+  "q": "4b",
+  "type": "analysis.extremum",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "phi(x) <= 1 on [0, +inf[ by fn_relation (given, as 3s-se-generalites-ex1), phi(2) = 1 as the top line; phi >= 0 picked"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "1a",
+  "type": "reading.domain",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "D_f = [-2, 2] read on the annex curve (the expression x^3 - 3x is not given to the student)"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "1b",
+  "type": "reading.values",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "f(-1), f(1), f(2) and the antecedents of 2 read on the curve"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "2",
+  "type": "reading.symmetry",
+  "needs": [
+   "have:generic.cards",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok",
+  "note": "a conjecture (f impaire) picked from the figure: a sentence, no value"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "3",
+  "type": "reading.variation_table",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "table, max 2 at -1 and 2, min -2 at -2 and 1, all read"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "4",
+  "type": "reading.image_of_interval",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "f([-2, 0]), f([0, 1]), f([1, 2]) read; the intervals could be picks"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "5",
+  "type": "analysis.solutions_count_parameter",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "number of solutions of f(x) = m by cases on m (HorizontalLineSweep)"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "6a",
+  "type": "reading.equation_solutions",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards",
+   "have:line.solution_set",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "S = {-2 ; 0 ; 2}: intersections of the curve and y = x"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "6b",
+  "type": "reading.inequation_solutions",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards",
+   "have:line.solution_set",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "S = {-2} U [0, 2]: a union read on the curve"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "7",
+  "type": "analysis.domain",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards",
+   "have:line.solution_set",
+   "have:generic.inputs",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "D_h = [-2, -1[ U ]-1, 2[ from f(x) < 2 read on the curve"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "8a",
+  "type": "drawing.transformed_curve",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.picture",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok",
+  "note": "the rule for |f| is a card; the drawing is on paper (as rule 17), FunctionPlot can show abs(x^3-3x) after"
+ },
+ {
+  "exercise": "3s-aa-gen-3",
+  "q": "8b",
+  "type": "analysis.solutions_count_parameter",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "|f(x)| = 1 <=> f(x) = 1 ou f(x) = -1: six solutions from question 5"
+ },
+ {
+  "exercise": "3s-aa-gen-4",
+  "q": "1",
+  "type": "analysis.domain",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "two fn_equiv steps (4 - x >= 0 <=> x <= 4; x + 1 = 0 <=> x = -1, as 3s-se-etude-fonctions-ex1), the union answer is the QCM pick (rule 16)"
+ },
+ {
+  "exercise": "3s-aa-gen-4",
+  "q": "2",
+  "type": "analysis.parity",
+  "needs": [
+   "have:tpl.fn_parity",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-gen-4",
+  "q": "3",
+  "type": "analysis.extremum",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "q(x) = (x-2)^2 + 3 >= 3 by fn_relation with rewriteGoals (as 3s-se-asymptotes-ex2), q(2) = 3 as the top line"
+ },
+ {
+  "exercise": "3s-aa-gen-4",
+  "q": "4",
+  "type": "proof.monotony_order",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.reasons"
+  ],
+  "status": "ok",
+  "note": "an abstract decreasing f: the true statement is picked with the reason an.monotone-ordre; no value"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "1",
+  "type": "analysis.parity",
+  "needs": [
+   "have:tpl.fn_parity",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "2a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_rewrite on). Was: fn_rewrite has no interval arg: x|x| - 6x = x^2 - 6x only for x >= 0 (fn_rewrite checks every sample in [-10, 10]); needs an `on` like fn_relation"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "2b",
+  "type": "analysis.rate_of_change_identity",
+  "needs": [
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). (f(b) - f(a))/(b - a) = a + b - 6: a line in the two letters a and b"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "2c",
+  "type": "analysis.monotony_by_definition",
+  "needs": [
+   "new:line.letters_constraint",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: a claim in a and b under 0 <= a < b <= 3. claims «0 <= a < b <= 3 => a + b - 6 < 0» in letters a, b (no derivative at this point of the year)"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "3a",
+  "type": "analysis.variation_by_parity",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "reason an.parite; intervals picked"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "3b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "table picked (fn_variation, the sign card worded from 2c and parity, no f′ here), f(3) = -9 as the top line, f(-3) = 9 by oddness"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "4a",
+  "type": "analysis.extremum",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "fn_relation f(x) >= -9 on [0, +inf[ with rewriteGoals (x-3)^2 - 9 (its rewriting is checked on the interval), f(3) = -9 top line"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "4b.i",
+  "type": "analysis.inequality_for_all_x",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "4b.ii",
+  "type": "analysis.unbounded",
+  "needs": [
+   "new:line.capital_letters",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: capital letter M, a claim «for every M». for every M, x = |M| + 7 gives f(x) > M: claims in the letter M (no limits allowed in this chapter)"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "5",
+  "type": "algebra.equation_two_solutions",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:proof.cases",
+   "have:proof.reasons",
+   "have:line.solution_set",
+   "have:key.sets"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (fn_equiv set: true). three solutions: x^2 - 6x = 0 <=> x = 0 ou x = 6 on [0, +inf[ ends on two forms, then -6 by oddness; S = {-6 ; 0 ; 6}"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "6.i",
+  "type": "drawing.curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-gen-5",
+  "q": "6.ii",
+  "type": "analysis.solutions_count_parameter",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "number of solutions of f(x) = m by cases on m"
+ },
+ {
+  "exercise": "3s-aa-cont-2",
+  "q": "1",
+  "type": "analysis.continuity_set",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.reasons"
+  ],
+  "status": "ok",
+  "note": "reason an.continuite-usuelles"
+ },
+ {
+  "exercise": "3s-aa-cont-2",
+  "q": "2",
+  "type": "analysis.monotony_by_definition",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "ok",
+  "note": "sum of two strictly increasing functions (an.somme-monotones) as a proof chain with picked claims; the corrigé's b^3 - a^3 factorisation would need need:line.letters"
+ },
+ {
+  "exercise": "3s-aa-cont-2",
+  "q": "3a",
+  "type": "analysis.value_at_point",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: plain value f(a) at a point that is not an extremum: workaround fn_variation `at`/`top` as in 3s-se-continuite-ex1 (a clean step is need:tpl.fn_value); or the signs lines of fn_encadrement in 3b"
+ },
+ {
+  "exercise": "3s-aa-cont-2",
+  "q": "3b",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.relations",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "uniqueness on R from 2 as the closing pick"
+ },
+ {
+  "exercise": "3s-aa-cont-2",
+  "q": "4",
+  "type": "analysis.sign_from_monotony",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "reason an.signe-monotone-zero"
+ },
+ {
+  "exercise": "3s-aa-cont-2",
+  "q": "5a",
+  "type": "analysis.image_of_interval",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: the four end values f(0), f(1), f(-1), f(2) are plain values (fn_variation `at`/`top` workaround, or need:tpl.fn_value); f([0, 1]) = [-1, 1] and f([-1, 2]) = [-3, 9] picked"
+ },
+ {
+  "exercise": "3s-aa-cont-2",
+  "q": "5b",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.relations",
+   "have:key.calc",
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1: fn_encadrement constant: \"β\" (the β key replaces α); the paper uses f(x) = 4 with f(1) = 1, f(2) = 9 (g = x^3 + x - 5)"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "A1",
+  "type": "reading.continuity",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "continuity at 0 and at 1 read on the annex curve (jump at 1)"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "A2",
+  "type": "reading.image_of_interval",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "A3",
+  "type": "analysis.solutions_count_parameter",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "eight cases on m, piecewise curve with a jump"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "B1",
+  "type": "analysis.monotony_by_definition",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "ok",
+  "note": "sum of x^3 and 4x - 2 (an.somme-monotones), as cont-2 Q2"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "B2a",
+  "type": "analysis.value_at_point",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: plain value f(a) at a point that is not an extremum: workaround fn_variation `at`/`top` as in 3s-se-continuite-ex1 (a clean step is need:tpl.fn_value); h(0), h(1/2), h(1)"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "B2b",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.relations",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "interval [0, 1/2], printed 0 < alpha < 1/2"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "B3a",
+  "type": "analysis.root_relation",
+  "needs": [
+   "have:line.relation_const",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines constants, num_claim). alpha^3 + 4 alpha = 2 <=> alpha = 2/(alpha^2 + 4): lines on the constant alpha"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "B3b",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:line.relation_const",
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.relations",
+   "have:key.calc",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines constants, num_claim). from 0 < alpha < 1/2 to 8/17 < alpha < 1/2 through alpha = 2/(alpha^2+4); the approximation 0,47 at 0,03 is an encadrement line"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "B4",
+  "type": "analysis.sign_from_monotony",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "sign of h, D_k = [alpha, +inf[ picked, continuity of sqrt(h) by reasons"
+ },
+ {
+  "exercise": "3s-aa-cont-3",
+  "q": "C",
+  "type": "proof.intermediate_value",
+  "needs": [
+   "new:line.unknown_function",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: phi(0), phi(1) of an unknown phi as letters. abstract phi: y - phi(0) = 2(phi(1) - phi(0))/3 with phi(0), phi(1) as letters, then the TVI reason"
+ },
+ {
+  "exercise": "3s-aa-cont-4",
+  "q": "1",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "lim at 1 = 2 = f(1) after the factorisation goal x + 1"
+ },
+ {
+  "exercise": "3s-aa-cont-4",
+  "q": "2",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "two one-sided lim lines (side right / left, as 3s-se-limites-continuite-ex1), g(0) = 1 compared by a pick"
+ },
+ {
+  "exercise": "3s-aa-cont-4",
+  "q": "3",
+  "type": "analysis.continuity_set",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "x - 2 >= 0 and x - 5 = 0 by fn_equiv, the union [2, 5[ U ]5, +inf[ is the QCM pick (rule 16)"
+ },
+ {
+  "exercise": "3s-aa-cont-4",
+  "q": "4",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "each piece as its own one-sided lim line at 1 (as 3s-se-nombre-derive-ex2 Q1), k(1) = 2 compared by a pick"
+ },
+ {
+  "exercise": "3s-aa-cont-5",
+  "q": "1a",
+  "type": "analysis.rewrite_then_limit",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-cont-5",
+  "q": "1b",
+  "type": "analysis.continuity_parameter",
+  "needs": [
+   "have:line.param",
+   "have:line.letters",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters with x and the parameter, fn_limit_lines param; letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). lim(x->1-) (x^3 - 3x + m) = m - 2 (x and m in one line), then m - 2 = 1/4 <=> m = 9/4"
+ },
+ {
+  "exercise": "3s-aa-cont-5",
+  "q": "2a",
+  "type": "analysis.continuity_set",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-cont-5",
+  "q": "2b",
+  "type": "analysis.double_inequality",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_relation lower). Was: 0 < f(x) < 1/4 on ]1, +inf[: fn_relation takes one relation (two steps or a double claim)"
+ },
+ {
+  "exercise": "3s-aa-cont-5",
+  "q": "3a",
+  "type": "analysis.rate_of_change_identity",
+  "needs": [
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). f(b) - f(a) = (b - a)(a^2 + ab + b^2 - 3): an identity in a and b"
+ },
+ {
+  "exercise": "3s-aa-cont-5",
+  "q": "3b",
+  "type": "analysis.monotony_by_definition",
+  "needs": [
+   "new:line.letters_constraint",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: claims in a and b on an interval. signs of a^2 + ab + b^2 - 3 on ]-inf, -1] and [-1, 1]: claims in a and b"
+ },
+ {
+  "exercise": "3s-aa-cont-5",
+  "q": "3c",
+  "type": "analysis.value_at_point",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value for f(-3) and f(1)). Was: f(-1) = 17/4 is a top line, but f(-3) = -63/4 and f(1) = 1/4 are plain values (fn_variation `at`/`top` workaround, or need:tpl.fn_value); f(x) > 0 on [-1, 1] by fn_relation"
+ },
+ {
+  "exercise": "3s-aa-cont-5",
+  "q": "4a",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.relations",
+   "have:key.calc",
+   "have:proof.cases",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "fn_encadrement on [-3, -1] (printed -3 < alpha < -1), no root on [-1, 1] and ]1, +inf[ from 3c and 2b as cases"
+ },
+ {
+  "exercise": "3s-aa-cont-5",
+  "q": "4b",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.relations",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "interval [-2.1, -2], amplitude 1/10; f(-2.1) = -0.711 is a fraction /1000"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "1a",
+  "type": "analysis.parameters_from_conditions",
+  "needs": [
+   "have:line.param",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:key.letters"
+  ],
+  "status": "extend",
+  "note": "Pack B1: P(1) = 1 + a + b is letter_lines (letters a, b); the lim of (x − 1)f(x) has two parameters a and b and fn_limit_lines param takes one: the limit as a pick, or a param per letter. Was: lim (x - 1)f(x) = 0 and P(1) = 1 + a + b with a, b and x together; uniqueness of the limit as reason"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "1b",
+  "type": "analysis.parameters_from_conditions",
+  "needs": [
+   "have:line.param",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters with x and the parameter, fn_limit_lines param). x^2 + ax + b = (x - 1)(x + 1 + a) with b = -1 - a, L = a + 2"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "2",
+  "type": "algebra.system_from_relations",
+  "needs": [
+   "need:line.system",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "b = -1 - a and a + 2 = 3 give a = 1, b = -2; the converse lim = 3 is a lim line"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "3a",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "lim(x->1-) of (x^2 + x - 2)/(x - 1) = 3 = g(1)"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "3b",
+  "type": "analysis.rewrite_then_limit",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "3c",
+  "type": "analysis.continuity_parameter",
+  "needs": [
+   "have:line.param",
+   "have:line.letters",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters with x and the parameter, fn_limit_lines param; letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). lim(x->1+) g(x) = m/3 (x and m), then m/3 = 3 <=> m = 9"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "4a",
+  "type": "analysis.continuity_set",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "4b",
+  "type": "analysis.double_inequality",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_relation lower). Was: 0 < g(x) < 3 on ]1, +inf[: fn_relation takes one relation"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "4c",
+  "type": "analysis.extremum",
+  "needs": [
+   "have:proof.cases",
+   "have:proof.reasons",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "g(x) < 3 on ]-inf, 1[ (fn_relation), on ]1, +inf[ from 4b, g(1) = 3: cases then the max picked"
+ },
+ {
+  "exercise": "3s-aa-lim-2",
+  "q": "5",
+  "type": "algebra.equation_by_pieces",
+  "needs": [
+   "have:proof.cases",
+   "have:proof.reasons",
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "one fn_equiv per piece, each ends on one form (x = 0 on ]-inf, 1[, x = 29/2 on ]1, +inf[); S = {0 ; 14,5} picked (rule 16)"
+ },
+ {
+  "exercise": "3s-aa-lim-3",
+  "q": "1a",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-3",
+  "q": "1b",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-3",
+  "q": "1c",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-3",
+  "q": "1d",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "two one-sided lim lines with |x - 1|, «pas de limite» picked"
+ },
+ {
+  "exercise": "3s-aa-lim-3",
+  "q": "2",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "a = lim = 12 from 1b: the value is the limit already computed, the rule picked"
+ },
+ {
+  "exercise": "3s-aa-lim-4",
+  "q": "1",
+  "type": "analysis.domain",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "sqrt(x) - 2 > 0 on ]4, +inf[ by fn_relation, the conclusion picked"
+ },
+ {
+  "exercise": "3s-aa-lim-4",
+  "q": "2a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-4",
+  "q": "2b",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-4",
+  "q": "3a",
+  "type": "analysis.continuity_parameter",
+  "needs": [
+   "have:line.param",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.cards",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters with x and the parameter, fn_limit_lines param). lim(x->4-) (mx - 8) = 4m - 8 = f(4): x and m in one line"
+ },
+ {
+  "exercise": "3s-aa-lim-4",
+  "q": "3b",
+  "type": "analysis.continuity_parameter",
+  "needs": [
+   "have:line.param",
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters with x and the parameter, fn_limit_lines param; letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). 4m - 8 = 4 <=> m = 3"
+ },
+ {
+  "exercise": "3s-aa-lim-4",
+  "q": "3c",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "with m = 1 the left lim is a plain lim line (-4), compared with 4"
+ },
+ {
+  "exercise": "3s-aa-lim-4",
+  "q": "4a",
+  "type": "analysis.continuity_set",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-4",
+  "q": "4b",
+  "type": "algebra.equation_by_pieces",
+  "needs": [
+   "have:proof.cases",
+   "have:proof.reasons",
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "3x - 8 = 7 <=> x = 5, not in ]-inf, 4] (picked); sqrt(x) + 2 = 7 <=> x = 25; S = {25}"
+ },
+ {
+  "exercise": "3s-aa-lim-5",
+  "q": "1",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-5",
+  "q": "2a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-5",
+  "q": "2b.i",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-lim-5",
+  "q": "2b.ii",
+  "type": "analysis.continuity_parameter",
+  "needs": [
+   "have:line.param",
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters with x and the parameter, fn_limit_lines param; letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). lim(x->1-) (ax^2 + x - 2) = a - 1, then a - 1 = -1/4 <=> a = 3/4"
+ },
+ {
+  "exercise": "3s-aa-lim-5",
+  "q": "3a",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:key.rare_functions",
+   "new:line.param_point",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: the whole n is the limit point (x -> n). g(x) = x - E(x) on [n, n+1[ and [n-1, n[: E in lines, and x with a whole n in one lim line"
+ },
+ {
+  "exercise": "3s-aa-lim-5",
+  "q": "3b",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:key.rare_functions",
+   "new:line.param_point",
+   "have:proof.cases",
+   "have:proof.reasons"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: the whole n is the limit point (x -> n). h = g(g - 1) continuous at every integer n: one-sided lim lines in x and n"
+ },
+ {
+  "exercise": "3s-aa-lim-5",
+  "q": "3c",
+  "type": "analysis.double_inequality",
+  "needs": [
+   "have:key.rare_functions",
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). t = g(x) in [0, 1[: t(t - 1) = (t - 1/2)^2 - 1/4 in the letter t, -1/4 <= h <= 0, h(1/2) = -1/4"
+ },
+ {
+  "exercise": "3s-aa-asy-3",
+  "q": "1a",
+  "type": "reading.limits",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "four limits read on the annex curve (expression hidden)"
+ },
+ {
+  "exercise": "3s-aa-asy-3",
+  "q": "1b",
+  "type": "reading.asymptotes",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "x = 1, y = 2 at -inf, y = x + 2 at +inf"
+ },
+ {
+  "exercise": "3s-aa-asy-3",
+  "q": "1c",
+  "type": "reading.limits",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "lim (f(x) - (x + 2)) = 0 and lim f(x)/x = 1 from the asymptote"
+ },
+ {
+  "exercise": "3s-aa-asy-3",
+  "q": "2a",
+  "type": "analysis.limit_by_operations",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (hidden expr). Was: lim lines on 1/f(x) with the annex expression kept hidden as `expr` and the read limits as `lemmas`; the template prints its function (piece chips), so hiding it is a change"
+ },
+ {
+  "exercise": "3s-aa-asy-3",
+  "q": "2b",
+  "type": "analysis.limit_by_operations",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (hidden expr). Was: same as 2a; f(x) - 2 -> 0 from below (position read in 3)"
+ },
+ {
+  "exercise": "3s-aa-asy-3",
+  "q": "2c",
+  "type": "analysis.limit_by_operations",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (hidden expr). Was: same as 2a, bodies f(x)/x and x·f(x)"
+ },
+ {
+  "exercise": "3s-aa-asy-3",
+  "q": "3",
+  "type": "reading.relative_position",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing"
+ },
+ {
+  "exercise": "3s-aa-asy-3",
+  "q": "4",
+  "type": "analysis.solutions_count_parameter",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing"
+ },
+ {
+  "exercise": "3s-aa-asy-3",
+  "q": "5",
+  "type": "analysis.domain",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "f(x) = 0 only at x = 1/2 (point B, from 4); D_g = R \\ {1/2 ; 1} picked"
+ },
+ {
+  "exercise": "3s-aa-asy-4",
+  "q": "1a",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-4",
+  "q": "1b",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-4",
+  "q": "1c",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-4",
+  "q": "1d",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx"
+  ],
+  "status": "ok",
+  "note": "two one-sided lim lines at -2"
+ },
+ {
+  "exercise": "3s-aa-asy-4",
+  "q": "1e",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "conjugate goal 1/(sqrt(x^2+1)+x)"
+ },
+ {
+  "exercise": "3s-aa-asy-4",
+  "q": "2",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "interpretation picks of fn_limit_lines (horizontal, vertical)"
+ },
+ {
+  "exercise": "3s-aa-asy-4",
+  "q": "3a",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.cards"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-4",
+  "q": "3b",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) - 2 = 5/(x - 3) by fn_rewrite, its sign by fn_equiv (as 3s-se-asymptotes-ex1 B3b)"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "1a",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_variation",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value for f(0)). Was: the two one-sided limits are lim lines on each piece; f(0) = -1 is a plain value (fn_variation `at`/`top` workaround, or need:tpl.fn_value)"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "1b",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "2a",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "2b",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "body f(x) - (x + 1) -> 0, then 2/(x - 1) < 0 on ]-inf, 0] by fn_relation"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "3a",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "3b",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "the conjugate identity holds on R for the piece sqrt(x^2+2x+4) - 3, so fn_rewrite needs no interval"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "3c",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:generic.cards"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "4a",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "four lim lines with body f(x)/x and f(x) - x, each on its piece"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "4b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-5",
+  "q": "5",
+  "type": "algebra.equation_by_pieces",
+  "needs": [
+   "have:proof.cases",
+   "have:proof.reasons",
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "x <= 0: (x+1)(x-1) + 2 = 0 <=> x^2 + 1 = 0, «impossible» picked; x > 0: chain to x = -1 + sqrt(6) on ]0, +inf[ (one form); S picked"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "1",
+  "type": "analysis.inequality_for_all_x",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "fn_rewrite to (x + 1/2)^2 + 3/4, then sqrt(x^2+x+1) > abs(x + 1/2) on R by fn_relation"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "2a",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "2b",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "2c",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "3a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_rewrite on). Was: the form (1 + 1/x)/(-sqrt(1 + 1/x + 1/x^2) - 1) holds only for x < 0: fn_rewrite has no interval arg (it could be a goal of the lim lines of 3b, checked near -inf)"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "3b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "3c",
+  "type": "analysis.inequality_for_all_x",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "4a",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "body g(x)/x with g = x·f(x), branche parabolique (Oy) picked (as bac2024p-ex3)"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "4b",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "3s-aa-asy-6",
+  "q": "4c",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "body g(x) + x/2 -> -3/8, the oblique asymptote y = -x/2 - 3/8 picked"
+ },
+ {
+  "exercise": "3s-aa-nd-3",
+  "q": "1",
+  "type": "reading.tangent_slope",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "f(-1), f(0), f(2) and f′(-1), f′(1), f′(2) read from points and tangents"
+ },
+ {
+  "exercise": "3s-aa-nd-3",
+  "q": "2a",
+  "type": "reading.tangent_slope",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "f′_g(0) = 2 and f′_d(0) = -1 read from the two half-tangents"
+ },
+ {
+  "exercise": "3s-aa-nd-3",
+  "q": "2b",
+  "type": "analysis.derivability_at_point",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "not derivable, point anguleux: picks on the read values"
+ },
+ {
+  "exercise": "3s-aa-nd-3",
+  "q": "3",
+  "type": "analysis.half_tangents",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (hidden expr). Was: fn_tangent at 2 and per piece at 0 with the annex expressions kept hidden as `expr` (the student types the read values); the template prints its function, so hiding it is a change"
+ },
+ {
+  "exercise": "3s-aa-nd-3",
+  "q": "4a",
+  "type": "analysis.limit_from_derivative",
+  "needs": [
+   "have:line.letters",
+   "have:generic.cards",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). lim(h->0) (f(2+h) + 1)/h: a line in the letter h"
+ },
+ {
+  "exercise": "3s-aa-nd-3",
+  "q": "4b",
+  "type": "analysis.limit_from_derivative",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (hidden expr). Was: (f(x) + 2)/(x + 1) is the rate at -1: fn_limit_lines with body and the hidden annex expression (same change as 3)"
+ },
+ {
+  "exercise": "3s-aa-nd-3",
+  "q": "4c",
+  "type": "analysis.limit_from_derivative",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (hidden expr). Was: same as 4b, side right at 0"
+ },
+ {
+  "exercise": "3s-aa-nd-4",
+  "q": "1",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "lim(x->2-) on the polynomial piece = 0, lim(x->2+) on the root piece = 0 = f(2) (as 3s-se-nombre-derive-ex2 Q1)"
+ },
+ {
+  "exercise": "3s-aa-nd-4",
+  "q": "2a",
+  "type": "analysis.rate_of_change_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "the rate of the root piece down to (x + 2)/(sqrt(x^2+5) + 3): the conjugate identity holds for every x != 2"
+ },
+ {
+  "exercise": "3s-aa-nd-4",
+  "q": "2b",
+  "type": "analysis.one_sided_derivative",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "body (f(x) - f(2))/(x - 2), side right, value 2/3"
+ },
+ {
+  "exercise": "3s-aa-nd-4",
+  "q": "2c",
+  "type": "analysis.one_sided_derivative",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx"
+  ],
+  "status": "ok",
+  "note": "body on the polynomial piece, side left, goal x - 1, value 1"
+ },
+ {
+  "exercise": "3s-aa-nd-4",
+  "q": "2d",
+  "type": "analysis.half_tangents",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.reals",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "point anguleux picked; fn_tangent per piece at 2 (slopes 1 and 2/3, f(2) = 0), «x <= 2 / x >= 2» picked"
+ },
+ {
+  "exercise": "3s-aa-nd-4",
+  "q": "3a",
+  "type": "analysis.derivative_by_definition",
+  "needs": [
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). (f(a + h) - f(a))/h = 2a - 3 + h for a general a: lines in a and h"
+ },
+ {
+  "exercise": "3s-aa-nd-4",
+  "q": "3b",
+  "type": "analysis.tangent_parallel",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "f′(x) = 2x - 3 = -1 <=> x = 1 on ]-inf, 2[ by fn_equiv, then fn_tangent at 1 (y = -x + 1)"
+ },
+ {
+  "exercise": "3s-aa-nd-4",
+  "q": "4",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "goals: the rate of 2a times 1/(x + 2), value 1/6"
+ },
+ {
+  "exercise": "3s-aa-nd-5",
+  "q": "1",
+  "type": "analysis.domain",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:line.solution_set",
+   "have:key.sets"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (fn_equiv set: true). (x - 4)(x + 2) >= 0 <=> x <= -2 ou x >= 4: the chain cannot end on one form"
+ },
+ {
+  "exercise": "3s-aa-nd-5",
+  "q": "2",
+  "type": "analysis.symmetry_axis",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "2 - x in D_f picked, f(2 - x) down to f(x) by fn_rewrite (as the centre of symmetry of 3s-se-asymptotes-ex1)"
+ },
+ {
+  "exercise": "3s-aa-nd-5",
+  "q": "3a",
+  "type": "analysis.one_sided_derivative",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "in x: body (f(x) - f(4))/(x - 4), side right, value +inf (the corrigé's h is not imposed), vertical half-tangent picked"
+ },
+ {
+  "exercise": "3s-aa-nd-5",
+  "q": "3b",
+  "type": "analysis.one_sided_derivative",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "by the symmetry of 2, picked"
+ },
+ {
+  "exercise": "3s-aa-nd-5",
+  "q": "4",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:line.letters",
+   "have:tpl.fn_derivative",
+   "have:key.functions",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). f′(a) = (a - 1)/sqrt(a^2 - 2a - 8): the paper writes a; in x it is fn_derivative (ok)"
+ },
+ {
+  "exercise": "3s-aa-nd-5",
+  "q": "5a",
+  "type": "analysis.tangent_parallel",
+  "needs": [
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). f′(a) = 5/4 <=> a^2 - 2a - 24 = 0 (and a > 1): a ⇔ chain in a"
+ },
+ {
+  "exercise": "3s-aa-nd-5",
+  "q": "5b",
+  "type": "analysis.tangent_parallel",
+  "needs": [
+   "have:line.letters",
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.reals",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). a^2 - 2a - 24 = 0 <=> a = 6 on ]4, +inf[ in a; then fn_tangent at 6 (f(6) = 4, y = 5x/4 - 7/2) is have"
+ },
+ {
+  "exercise": "3s-aa-nd-5",
+  "q": "6a",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "value 5/4, as the rate at 6 or with the conjugate"
+ },
+ {
+  "exercise": "3s-aa-nd-5",
+  "q": "6b",
+  "type": "analysis.affine_approximation",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(6.02) ~ 4 + (5/4)(0.02) = 4.025: a value of the tangent at a point, computed by no template today"
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "1",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "lim(x->0-) sqrt(4 - 2x) = 2 = f(0); the right piece is defined at 0"
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "2a",
+  "type": "analysis.one_sided_derivative",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit"
+  ],
+  "status": "ok",
+  "note": "rate down to (x - 2)/(x + 1), side right, value -2"
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "2b",
+  "type": "analysis.one_sided_derivative",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit"
+  ],
+  "status": "ok",
+  "note": "conjugate down to -2/(sqrt(4 - 2x) + 2), side left, value -1/2"
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "2c",
+  "type": "analysis.half_tangents",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.reals",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "fn_tangent per piece at 0 (slopes -2 and -1/2, f(0) = 2), point anguleux picked"
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "3a",
+  "type": "algebra.coefficients_identification",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "extend",
+  "note": "a, b, c by identification: workaround fn_rewrite to x - 1 + 3/(x + 1) as 3s-se-asymptotes-ex1 B1 (identification itself is in need:tpl.polynomial)"
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "3b",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "lim +inf, body f(x) - (x - 1) -> 0, 3/(x + 1) > 0 on [0, +inf["
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "4a",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "lim -inf of sqrt(4 - 2x) and body f(x)/x with goal -sqrt(4/x^2 - 2/x)"
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "4b",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "branche parabolique (Ox) picked (as bac2024p-ex3)"
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "5a",
+  "type": "analysis.derivative_by_definition",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx"
+  ],
+  "status": "ok",
+  "note": "in x: body (f(x) - f(1))/(x - 1) at 1, value 1/4 (the corrigé's h is not imposed)"
+ },
+ {
+  "exercise": "3s-aa-nd-6",
+  "q": "5b",
+  "type": "analysis.tangent_equation",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "f(1) = 3/2, y = x/4 + 5/4"
+ }
+]

@@ -232,7 +232,7 @@ export function HomeScreen(p: HomeScreenProps) {
             <Text style={styles.classChange}>{t('chapters.change')}</Text>
           )}
         </Pressable>
-        <Hero hero={data.hero} catalog={catalog} {...p} />
+        <Hero hero={data.hero} catalog={catalog} cls={cls} {...p} />
         {account.gate && <AccessStrip onCode={p.onCode} />}
       </View>
       {chapters && (
@@ -471,10 +471,15 @@ function HeroProgress({ done, total }: { done: number; total: number }) {
 function Hero({
   hero,
   catalog,
+  cls,
   onOpen,
   onPaper,
   onList,
-}: { hero: HomeHero; catalog: readonly CatalogEntry[] } & HomeScreenProps) {
+}: {
+  hero: HomeHero;
+  catalog: readonly CatalogEntry[];
+  cls: StudentClass;
+} & HomeScreenProps) {
   const { t } = useTranslation();
   if (hero.kind === 'soon') {
     // His class has no exercise yet: never a bac exercise pushed on him; the
@@ -530,7 +535,8 @@ function Hero({
           section: t(`home.section.${exercise.section ?? 'mathematiques'}`),
           n: exercise.number,
         })
-      : `${t(`home.section.${exercise.section ?? 'mathematiques'}`)}${SEP}${t(
+      : // An exercise shared between sections (D128) has none: his own.
+        `${t(`home.section.${exercise.section ?? cls.section ?? 'mathematiques'}`)}${SEP}${t(
           'lesson.exerciseLabel',
           { n: exercise.number },
         )}`,

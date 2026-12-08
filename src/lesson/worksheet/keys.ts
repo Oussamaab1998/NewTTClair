@@ -63,6 +63,15 @@ export const N_ROW: readonly PadKey[] = ['n', 'pow', 'choose'];
 const INT_LETTER_KEYS: readonly PadKey[] = ['k', 'm'];
 /** A ⇔ chain on whole numbers (the smallest n with ln, D126): the relations, no 0 key. */
 export const N_RELATION_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge', 'iff'];
+/**
+ * A ⇔ chain that ends on a set (pack B1, `line.solution_set`): «ou», ∈, S,
+ * ∅, ℝ, ∞, then the brackets, braces, «;» and ∪, under the relations row.
+ * ℝ \ {…} reads but has no key (seven keys would not fit a row).
+ */
+export const SET_ROWS: PadRows = [
+  ['\u2228', '\u2208', 'S', '\u2205', '\u211D', 'inf'],
+  ['[', ']', '{', '}', ';', '\u222A'],
+];
 /** The third row of « f(x) » on a relation step. */
 export const RELATION_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge', 'iff', '0'];
 /** The third row of « f(x) » on a limit step. */
@@ -73,6 +82,8 @@ export const ENCADREMENT_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge', 'alph
 export const NUMBER_RELATION_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge'];
 /** A value line of an analysis question (no x): e, powers and ln, read as reals (`ln(1)-1+1`). */
 export const REAL_ROW: readonly PadKey[] = ['e', 'pow', 'ln'];
+/** An exact value (pack A, `line.exact_real`: 2 − 2 ln 2, 4√3, 27π): √ and π too. */
+export const EXACT_ROW: readonly PadKey[] = ['sqrt', '\u03C0', 'e', 'pow', 'ln'];
 
 /** An expression with x: its structure keys first, six keys a row (a 280 pt card). */
 const FX_ROWS: PadRows = [
@@ -112,8 +123,27 @@ export interface PadOptions {
     reals?: boolean;
     /** A line in n with more whole-number letters (k, m): their keys beside n. */
     intLetters?: readonly string[];
+    /** An exact value: √, π, e, powers and ln on the calculator. */
+    exact?: boolean;
+    /** The rarer functions of the step (arctan, log, E(x)): their own row. */
+    functions?: readonly ('arctan' | 'log' | 'floor')[];
+    /**
+     * Pack B1: the line's own letters (a, b, t, λ; x and m). The first one
+     * takes the x key's place; the others, with the constants, get a row.
+     */
+    realLetters?: readonly string[];
+    /** Pack B1: the exercise's constants (α, β, φ, a, b): their keys. */
+    constants?: readonly string[];
+    /** Pack B1: the encadrement's root when it is not α (β): its key replaces α. */
+    rootLetter?: string;
+    /** Pack B1: a ⇔ chain that may end on a set: SET_ROWS on « f(x) ». */
+    sets?: boolean;
   } | null;
 }
+
+/** The letter keys a pad adds (pack B1): written as the editor's symbols. */
+const letterKeys = (xs: readonly string[] | undefined): PadKey[] =>
+  (xs ?? []) as PadKey[];
 
 /** The layers of a line's pad; the first one shows first. */
 export function padLayers({
@@ -127,19 +157,45 @@ export function padLayers({
       : notation?.relations
       ? RELATION_ROW
       : null;
+    const more = notation?.functions ?? [];
+    // Pack B1: the paper's letters instead of x, the constants beside them.
+    const own = letterKeys(notation?.realLetters);
+    const first = own[0];
+    const rest = [
+      ...own.slice(1),
+      ...letterKeys(notation?.constants).filter(c => !own.includes(c)),
+    ];
+    const fx: PadRows =
+      first === undefined && rest.length === 0
+        ? FX_ROWS
+        : [
+            FX_ROWS[0]!.map(k => (k === 'x' && first !== undefined ? first : k)),
+            ...FX_ROWS.slice(1),
+            ...(rest.length > 0 ? [rest] : []),
+          ];
+    const sets = notation?.sets ? SET_ROWS : [];
     return [
-      { id: 'fx', rows: third ? [...FX_ROWS, third] : FX_ROWS },
+      { id: 'fx', rows: [...fx, ...(third ? [third] : []), ...sets] },
       { id: 'digits', rows: DIGIT_ROWS },
-      { id: 'fn', rows: FN_ROWS },
+      { id: 'fn', rows: more.length > 0 ? [...FN_ROWS, more] : FN_ROWS },
     ];
   }
   if (notation?.relations && !letters) {
+    const consts = letterKeys(notation.constants);
+    const root = notation.rootLetter;
     return [
       {
         id: 'calc',
         rows: [
           ...CALC_ROWS,
-          notation.alpha ? ENCADREMENT_ROW : NUMBER_RELATION_ROW,
+          notation.alpha
+            ? root !== undefined
+              ? ENCADREMENT_ROW.map(k => (k === 'alpha' ? (root as PadKey) : k))
+              : ENCADREMENT_ROW
+            : NUMBER_RELATION_ROW,
+          // A claim between numbers (pack B1): √, π, e, ln, and the constants.
+          ...(notation.exact ? [EXACT_ROW] : []),
+          ...(consts.length > 0 ? [consts] : []),
         ],
       },
     ];
@@ -163,7 +219,9 @@ export function padLayers({
     ];
   }
   const extra =
-    notation?.reals && !letters
+    notation?.exact && !letters
+      ? EXACT_ROW
+      : notation?.reals && !letters
       ? REAL_ROW
       : counting === 'full'
       ? FULL_COUNTING_ROW
@@ -172,7 +230,15 @@ export function padLayers({
       : counting
       ? COUNTING_ROW
       : null;
-  return [{ id: 'calc', rows: extra ? [...CALC_ROWS, extra] : CALC_ROWS }];
+  const more = notation?.functions ?? [];
+  const consts = letters ? [] : letterKeys(notation?.constants);
+  const rows = [
+    ...CALC_ROWS,
+    ...(extra ? [extra] : []),
+    // Lines on the exercise's constants (pack B1): α, φ, a and b as keys.
+    ...(consts.length > 0 ? [consts] : []),
+  ];
+  return [{ id: 'calc', rows: more.length > 0 ? [...rows, more] : rows }];
 }
 
 export type A11yName =
@@ -203,6 +269,9 @@ export type A11yName =
   | 'sin'
   | 'cos'
   | 'tan'
+  | 'arctan'
+  | 'log'
+  | 'floor'
   | 'pi'
   | 'lim'
   | 'lt'
@@ -211,7 +280,18 @@ export type A11yName =
   | 'ge'
   | 'iff'
   | 'inf'
-  | 'alpha';
+  | 'alpha'
+  | 'or'
+  | 'in'
+  | 'union'
+  | 'empty'
+  | 'reals'
+  | 'setS'
+  | 'braceOpen'
+  | 'braceClose'
+  | 'bracketOpen'
+  | 'bracketClose'
+  | 'semicolon';
 
 /** Spoken names of the keys that are not digits (i18n worksheet.key.*). */
 export const A11Y: Partial<Record<PadKey, A11yName>> = {
@@ -242,6 +322,9 @@ export const A11Y: Partial<Record<PadKey, A11yName>> = {
   sin: 'sin',
   cos: 'cos',
   tan: 'tan',
+  arctan: 'arctan',
+  log: 'log',
+  floor: 'floor',
   '\u03C0': 'pi',
   lim: 'lim',
   lt: 'lt',
@@ -251,6 +334,17 @@ export const A11Y: Partial<Record<PadKey, A11yName>> = {
   iff: 'iff',
   inf: 'inf',
   alpha: 'alpha',
+  '\u2228': 'or',
+  '\u2208': 'in',
+  '\u222A': 'union',
+  '\u2205': 'empty',
+  '\u211D': 'reals',
+  S: 'setS',
+  '{': 'braceOpen',
+  '}': 'braceClose',
+  '[': 'bracketOpen',
+  ']': 'bracketClose',
+  ';': 'semicolon',
 };
 
 export const a11yName = (k: PadKey): A11yName | null => A11Y[k] ?? null;

@@ -18,6 +18,27 @@ export interface EquivalenceOptions {
   seed?: number;
   /** Sample points to ignore (e.g. too close to a singularity). */
   skip?: (scope: Record<string, number>) => boolean;
+  /**
+   * Where the random points are drawn (default [−10, 10]): a line that holds
+   * only on an interval (`on`, src/method/exprLine.ts) is sampled there.
+   */
+  range?: readonly [number, number];
+  /**
+   * A sample range per letter (pack B1, lines in a, b, λ…: λ > 0 is drawn
+   * on its own interval); a letter not named here uses `range`.
+   */
+  ranges?: Readonly<Record<string, readonly [number, number]>>;
+  /**
+   * Letters that take whole values only (`line.param`: xˢ − 1 with s whole),
+   * from min to max: their samples are whole numbers of that range.
+   */
+  whole?: Readonly<Record<string, readonly [number, number]>>;
+  /**
+   * The values of the exercise's constants (`line.relation_const`: α the zero
+   * of g, a and b known by their sum and product), one record per case: every
+   * sample is read in every case, so a line holds only when it holds in all.
+   */
+  cases?: readonly Readonly<Record<string, number>>[];
 }
 
 export type EquivalenceResult =
@@ -50,26 +71,49 @@ export function rng(seed: number): () => number {
 }
 /* eslint-enable no-bitwise */
 
+interface Draw {
+  range: readonly [number, number];
+  ranges?: Readonly<Record<string, readonly [number, number]>>;
+  whole?: Readonly<Record<string, readonly [number, number]>>;
+}
+
 function samplePoints(
   variables: readonly string[],
   randomCount: number,
   seed: number,
+  draw: Draw = { range: [-10, 10] },
 ): Record<string, number>[] {
   const points: Record<string, number>[] = [];
+  const wholeOf = (v: string) => draw.whole?.[v];
   NICE_POINTS.forEach((_, i) => {
     // Offset per variable so x and y do not always take the same value.
     points.push(
       Object.fromEntries(
-        variables.map((v, k) => [
-          v,
-          NICE_POINTS[(i + 3 * k) % NICE_POINTS.length]!,
-        ]),
+        variables.map((v, k) => {
+          const w = wholeOf(v);
+          if (w) {
+            const span = w[1] - w[0] + 1;
+            return [v, w[0] + ((i + 3 * k) % span)];
+          }
+          return [v, NICE_POINTS[(i + 3 * k) % NICE_POINTS.length]!];
+        }),
       ),
     );
   });
   const next = rng(seed);
   for (let i = 0; i < randomCount; i++) {
-    points.push(Object.fromEntries(variables.map(v => [v, -10 + 20 * next()])));
+    points.push(
+      Object.fromEntries(
+        variables.map(v => {
+          const w = wholeOf(v);
+          if (w) {
+            return [v, w[0] + Math.floor((w[1] - w[0] + 1) * next())];
+          }
+          const [lo, hi] = draw.ranges?.[v] ?? draw.range;
+          return [v, lo + (hi - lo) * next()];
+        }),
+      ),
+    );
   }
   return points;
 }
@@ -87,6 +131,10 @@ export function checkEquivalence(
     minPoints = 6,
     seed = 20221,
     skip,
+    range = [-10, 10],
+    ranges,
+    whole,
+    cases,
   } = options;
 
   // Two constant rationals: compare exactly (0.3333333333 is not 1/3).
@@ -103,26 +151,35 @@ export function checkEquivalence(
 
   let checked = 0;
   let domainDiffers = false;
-  for (const scope of samplePoints(variables, randomSamples, seed)) {
-    if (skip?.(scope)) {
+  const draw: Draw = {
+    range,
+    ...(ranges && { ranges }),
+    ...(whole && { whole }),
+  };
+  const each = cases && cases.length > 0 ? cases : [{}];
+  for (const point of samplePoints(variables, randomSamples, seed, draw)) {
+    if (skip?.(point)) {
       continue;
     }
-    const va = evaluateReal(a, scope);
-    const vb = evaluateReal(b, scope);
-    const fa = Number.isFinite(va);
-    const fb = Number.isFinite(vb);
-    if (fa !== fb) {
-      domainDiffers = true;
-    }
-    if (!fa || !fb) {
-      continue;
-    }
-    checked++;
-    if (
-      Math.abs(va - vb) >
-      absTol + relTol * Math.max(Math.abs(va), Math.abs(vb))
-    ) {
-      return { verdict: 'different', counterexample: { scope, a: va, b: vb } };
+    for (const c of each) {
+      const scope = { ...point, ...c };
+      const va = evaluateReal(a, scope);
+      const vb = evaluateReal(b, scope);
+      const fa = Number.isFinite(va);
+      const fb = Number.isFinite(vb);
+      if (fa !== fb) {
+        domainDiffers = true;
+      }
+      if (!fa || !fb) {
+        continue;
+      }
+      checked++;
+      if (
+        Math.abs(va - vb) >
+        absTol + relTol * Math.max(Math.abs(va), Math.abs(vb))
+      ) {
+        return { verdict: 'different', counterexample: { scope, a: va, b: vb } };
+      }
     }
   }
   return checked < minPoints

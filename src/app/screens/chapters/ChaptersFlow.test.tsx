@@ -6,6 +6,7 @@ import { AccountProvider } from '../../../account/AccountProvider';
 import { fakeAccountService } from '../../../account/fakeService';
 import { saveAccount } from '../../../account/state';
 import { memoryStore } from '../../../storage/kv';
+import { chapterList } from './chapters';
 import { ChaptersFlow } from './ChaptersFlow';
 import { saveStudentClass } from './studentClass';
 
@@ -46,7 +47,14 @@ describe('chapter picker', () => {
       /Bac · Sciences expérimentales/,
     );
     expect(screen.getByTestId('tile-total')).toHaveTextContent(/17/);
-    expect(screen.getByTestId('tile-available')).toHaveTextContent(/2/);
+    // Its chapters with an exercise, counted from the catalog (D128 adds more).
+    const available = chapterList(
+      { year: '4s', section: 'sciences-experimentales' },
+      new Set(),
+    )!.available.length;
+    expect(screen.getByTestId('tile-available')).toHaveTextContent(
+      new RegExp(`\\b${available}\\b`),
+    );
   });
 
   it('chapters with exercises first; the others say «Bientôt»', async () => {
@@ -102,13 +110,14 @@ describe('chapter picker', () => {
     expect(screen.getByTestId('chapter-soon')).toBeOnTheScreen();
   });
 
+  // 2ème Sciences has no exercise yet (1ère got its first one in D128).
   it('a class with no exercises yet gets the honest card, not an empty list', async () => {
     const store = memoryStore();
-    saveStudentClass(store, { year: '1s', section: null });
+    saveStudentClass(store, { year: '2s', section: 'sciences' });
     await renderFlow({ store });
     expect(screen.getByTestId('chapters-empty')).toBeOnTheScreen();
-    expect(screen.getByTestId('chapters-change-class')).toHaveTextContent(/1ère année/);
-    expect(screen.getByTestId('chapter-row-1s.fonctions-affines')).toHaveTextContent(/Bientôt/);
+    expect(screen.getByTestId('chapters-change-class')).toHaveTextContent(/2ème/);
+    expect(screen.getByTestId('chapter-row-2s-sc.calcul-dans-r')).toHaveTextContent(/Bientôt/);
   });
 
   it('«Changer» opens the picker on the current class; back keeps it', async () => {

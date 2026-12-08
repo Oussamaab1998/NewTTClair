@@ -441,7 +441,9 @@ function relationNodeLine(n: GraphNode): string {
         )}; each ⇔ must keep the same solutions`
       : r.kind === 'signs'
       ? `the sign of the function at the bounds of the encadrement, relations on numbers`
-      : `the encadrement of α between two numbers, amplitude ${r.amplitude[0]}/${r.amplitude[1]}`;
+      : r.kind === 'numbers'
+      ? `a claim between numbers (${r.claim}): chains of numbers joined by = < ≤ > ≥, each link checked`
+      : `the encadrement of ${r.constant ?? 'α'} between two numbers, amplitude ${r.amplitude[0]}/${r.amplitude[1]}`;
   return `- ${n.id}: relation lines, ${what}. Plan card: ${n.planCard}. The engine checks every relation.`;
 }
 

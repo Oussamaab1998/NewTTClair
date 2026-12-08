@@ -43,11 +43,14 @@ function relationSlipsOf(r: RelationSpec | undefined): string[] {
         'ineq_strict',
         'iff_only_implies',
         'ineq_false_somewhere',
+        ...(r.set ? ['set_outside_domain'] : []),
       ];
     case 'signs':
       return [];
     case 'alpha':
       return ['alpha_outside'];
+    case 'numbers':
+      return [];
   }
 }
 

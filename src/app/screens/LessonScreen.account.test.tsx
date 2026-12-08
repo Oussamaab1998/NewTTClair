@@ -18,7 +18,7 @@ import '../../i18n';
 import i18n from '../../i18n';
 import { AccountProvider } from '../../account/AccountProvider';
 import { fakeAccountService } from '../../account/fakeService';
-import { ACCOUNT_KEY, saveAccount } from '../../account/state';
+import { ACCOUNT_KEY, guestState, saveAccount } from '../../account/state';
 import { createDoneRecord } from '../../state/doneParts';
 import { appStore } from '../../storage/appStore';
 import { memoryStore } from '../../storage/kv';
@@ -73,7 +73,8 @@ jest.mock('./account/AccountFlow', () => {
         button('mock-errors', p.onErrors),
         button('mock-class', p.onChangeClass),
         button('mock-signed-in', p.onSignedIn),
-        button('mock-open-ex2', () => p.onOpenExercise?.('bac2022c-ex2')),
+        // An exercise of his class (Bac Sc. exp.), open to a guest.
+        button('mock-open-ex2', () => p.onOpenExercise?.('bac2022c-sc-ex2')),
       ),
   };
 });
@@ -184,6 +185,21 @@ describe('the home with the lock on', () => {
 });
 
 describe('a locked exercise in the list', () => {
+  // The server's open list for his class names the three open here, so the
+  // test does not move each time D128 adds an exercise to the class.
+  beforeEach(() =>
+    saveAccount(appStore(), {
+      ...guestState(),
+      open: {
+        '4s:sciences-experimentales': [
+          '4s-ln-ex2',
+          'bac2022c-sc-ex2',
+          'bac2022p-sc-ex2',
+        ],
+      },
+    }),
+  );
+
   it('shows its lock; a tap opens the code screen for it, never the lesson', async () => {
     await renderApp();
     const card = screen.getByTestId('exercise-bac2022c-ex4');
@@ -205,9 +221,11 @@ describe('a locked exercise in the list', () => {
 
   it('an open card has no lock and opens its lesson as before', async () => {
     await renderApp();
-    expect(screen.queryByTestId('lock-bac2022c-ex2')).toBeNull();
+    // His class's 3 (the server's list above) are open; the Maths papers
+    // are not.
     expect(screen.queryByTestId('lock-bac2022c-sc-ex2')).toBeNull();
-    await fireEvent.press(screen.getByTestId('resume-bac2022c-ex2'));
+    expect(screen.getByTestId('lock-bac2022c-ex2')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('resume-bac2022c-sc-ex2'));
     expect(screen.getByTestId('lesson-screen')).toBeOnTheScreen();
   });
 
@@ -216,7 +234,8 @@ describe('a locked exercise in the list', () => {
     await fireEvent.press(screen.getByTestId('resume-bac2022c-ex4'));
     await fireEvent.press(screen.getByTestId('mock-open-ex2'));
     expect(screen.getByTestId('lesson-screen')).toBeOnTheScreen();
-    expect(screen.getByTestId('lesson-part')).toHaveTextContent('1.b');
+    // Nothing done yet: bac2022c-sc-ex2 opens at its first part, «1».
+    expect(screen.getByTestId('lesson-part')).toHaveTextContent(/^1$/);
   });
 
   it('a locked exercise asked at launch (`-devPart`) opens the code screen', async () => {

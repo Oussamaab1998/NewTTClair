@@ -468,3 +468,89 @@ describe('a similar question: the value alone counts (no help, no road asked)', 
     );
   });
 });
+
+describe('Pack 0: the paper\'s letters (events, notFirst, notSecond)', () => {
+  const label = (g: Graph, id: string) => g.nodes.find(n => n.id === id)!.label;
+
+  it('4s-ps-proba-1 q1: chains A and B, D defective', () => {
+    const g = graphOf('tree_complete', {
+      pA: [7, 10],
+      pFgA: [4, 100],
+      pFgNotA: [6, 100],
+      events: ['A', 'D'],
+      notFirst: 'B',
+    });
+    expect(label(g, 'not_a')).toBe('p(B)');
+    expect(label(g, 'f_given_na')).toBe('p(D/B)');
+    expect(label(g, 'nf_given_a')).toBe('p(\\overline{D}/A)');
+    expect(label(g, 'nf_given_na')).toBe('p(\\overline{D}/B)');
+    expect(g.nodes.find(n => n.id === 'not_a')!.value).toEqual(frac(3, 10));
+    expect(g.nodes.find(n => n.id === 'nf_given_a')!.value).toEqual(frac(24, 25));
+    expect(g.nodes.find(n => n.id === 'nf_given_na')!.value).toEqual(frac(47, 50));
+  });
+
+  it('4s-ps-proba-2 q1b: E and R', () => {
+    const g = graphOf('tree_complete', {
+      pA: [1, 3],
+      pFgA: [3, 10],
+      pFgNotA: [1, 10],
+      events: ['E', 'R'],
+    });
+    expect(label(g, 'not_a')).toBe('p(\\overline{E})');
+    expect(label(g, 'f_given_na')).toBe('p(R/\\overline{E})');
+    expect(label(g, 'nf_given_na')).toBe('p(\\overline{R}/\\overline{E})');
+    expect(g.nodes.find(n => n.id === 'nf_given_na')!.value).toEqual(frac(9, 10));
+  });
+
+  it('4s-ps-bac-st-2023c-3 q3: p(A/B̄) = 5/17 by tree_reverse on the other side', () => {
+    const g = graphOf('tree_reverse', {
+      pA: [3, 4],
+      pFgA: [13, 25],
+      pFgNotA: [2, 5],
+      swap: true,
+      events: ['A', 'B'],
+    });
+    const result = g.nodes.find(n => n.role === 'result')!;
+    expect(result.label).toBe('p(A/\\overline{B})');
+    expect(result.value).toEqual(frac(5, 17));
+    expect(label(g, 'not_f')).toBe('p(\\overline{B})');
+    expect(label(g, 'na_and_nf')).toBe('p(A \\cap \\overline{B})');
+    expect(judge(g, 'na_given_nf', '(3/20)/(51/100) = 5/17', {
+      credited: ['not_f', 'na_and_nf'],
+    })).toMatchObject({ kind: 'credit', completes: true });
+  });
+
+  it('the graph carries its side and letters, for the AI pack\'s tree notes', () => {
+    const g = graphOf('tree_reverse', {
+      pA: [3, 4],
+      pFgA: [13, 25],
+      pFgNotA: [2, 5],
+      swap: true,
+      events: ['A', 'B'],
+    });
+    expect(g.tree).toEqual({
+      swap: true,
+      letters: { a: 'A', na: '\\overline{A}', f: 'B', nf: '\\overline{B}' },
+    });
+  });
+
+  it('every label is as before without the arguments', () => {
+    const plain = graphOf('tree_complete');
+    const same = graphOf('tree_complete', { ...EXAM, events: ['A', 'F'] });
+    expect(same.nodes.map(n => n.label)).toEqual(plain.nodes.map(n => n.label));
+    expect(treeLabel('f_given_na')).toBe('p(F/\\overline{A})');
+  });
+
+  it('refuses letters that are not the paper\'s two letters, or repeat', () => {
+    for (const bad of [
+      { events: ['A'] },
+      { events: ['A', 'A'] },
+      { events: ['a', 'D'] },
+      { events: ['A', 'D'], notFirst: 'D' },
+      { events: ['A', 'D'], notSecond: 'not D' },
+      { notFirst: 3 },
+    ]) {
+      expect(() => graphOf('tree_complete', { ...EXAM, ...bad })).toThrow();
+    }
+  });
+});

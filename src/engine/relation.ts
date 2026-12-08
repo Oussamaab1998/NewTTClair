@@ -38,6 +38,7 @@ import { evaluateReal, toString, type Node } from './expression';
 import { rng } from './expression/equivalence';
 import { evaluateWith, type NumberSystem } from './expression/evaluate';
 import { exactValue } from './exactValue';
+import { partsOf, type Truth } from './intervals';
 import { EngineError, compare, type Fraction } from './rational';
 
 export type Rel = '=' | '<' | '≤' | '>' | '≥';
@@ -62,6 +63,32 @@ export interface RelationOptions {
   variable?: string;
   /** Points near which samples are skipped (within 10⁻³). */
   exclude?: readonly number[];
+  /**
+   * The exercise's constants by name (pack B1, `line.relation_const`: α the
+   * zero of g, φ the golden ratio), bound at every point read.
+   */
+  constants?: Readonly<Record<string, number>>;
+}
+
+/**
+ * The constants of the claim or ⇔ being checked: set for the time of one
+ * check (`withConstants`), read by `valueAt`. The checks are synchronous.
+ */
+let CONSTANTS: Readonly<Record<string, readonly [number, number]>> = {};
+
+function withConstants<T>(opts: RelationOptions, f: () => T): T {
+  const before = CONSTANTS;
+  CONSTANTS = Object.fromEntries(
+    Object.entries(opts.constants ?? {}).map(([k, v]) => [
+      k,
+      [v, Math.abs(v) * 4 * EPS] as const,
+    ]),
+  );
+  try {
+    return f();
+  } finally {
+    CONSTANTS = before;
+  }
 }
 
 /** The equality of two sides on I: the relative tolerance of exprLine's samples. */
@@ -168,6 +195,16 @@ const ERR: NumberSystem<Val> = {
         const c = Math.cos(a);
         return ok(Math.tan(a), e / (c * c));
       }
+      case 'arctan':
+        return ok(Math.atan(a), e / (1 + a * a));
+      case 'log':
+        return a > 0 ? ok(Math.log10(a), e / (a * Math.LN10)) : [NaN, 0];
+      case 'floor':
+        if (Math.abs(a - Math.round(a)) <= e) {
+          // The floats cannot say which side of a whole number it is.
+          throw new Unreliable();
+        }
+        return ok(Math.floor(a), 0);
     }
   },
 };
@@ -179,7 +216,7 @@ const ERR: NumberSystem<Val> = {
  */
 function valueAt(node: Node, variable: string, x: number): Val | null {
   try {
-    return evaluateWith<Val>(node, ERR, { [variable]: [x, 0] });
+    return evaluateWith<Val>(node, ERR, { ...CONSTANTS, [variable]: [x, 0] });
   } catch (e) {
     if (e instanceof Unreliable) {
       return null;
@@ -414,7 +451,7 @@ function memo<T>(key: string, f: () => T): T {
 const keyOf = (I: Interval, opts: RelationOptions) =>
   `${I.from},${I.to},${I.fromOpen},${I.toOpen}|${opts.variable ?? 'x'}|${(
     opts.exclude ?? []
-  ).join(',')}`;
+  ).join(',')}|${JSON.stringify(opts.constants ?? {})}`;
 
 /**
  * Does `left rel right` hold for every x of I (where both sides are
@@ -430,7 +467,7 @@ export function holdsOn(
 ): ClaimVerdict {
   return memo(
     `h|${toString(left)}|${rel}|${toString(right)}|${keyOf(I, opts)}`,
-    () => holdsOnNow(left, rel, right, I, opts),
+    () => withConstants(opts, () => holdsOnNow(left, rel, right, I, opts)),
   );
 }
 
@@ -593,6 +630,46 @@ function truthAt(
   return out === false ? false : noise ? null : true;
 }
 
+/**
+ * A disjunction «P ou Q» (pack B1, a solution set): true where one part is
+ * true; null when no part is true and the floats cannot say for one;
+ * undefined when every part is undefined.
+ */
+function anyTruthAt(
+  t: Truth,
+  variable: string,
+  x: number,
+  atBoundary = false,
+): boolean | undefined | null {
+  let out: boolean | undefined | null;
+  for (const c of partsOf(t)) {
+    const v = truthAt(c, variable, x, atBoundary);
+    if (v === true) {
+      return true;
+    }
+    if (v === null) {
+      out = null;
+    } else if (v === false && out === undefined) {
+      out = false;
+    }
+  }
+  return out;
+}
+
+function anyExactTruthAt(t: Truth, variable: string, q: Fraction): boolean | null {
+  let out: boolean | null = false;
+  for (const c of partsOf(t)) {
+    const v = exactTruthAt(c, variable, q);
+    if (v === true) {
+      return true;
+    }
+    if (v === null) {
+      out = null;
+    }
+  }
+  return out;
+}
+
 /** Exact truth at a rational point, when every side reads exactly there. */
 function exactTruthAt(c: Chain, variable: string, q: Fraction): boolean | null {
   const v = c.sides.map(s => exactValue(s, { [variable]: q }));
@@ -731,32 +808,35 @@ function boundaries(
  * are skipped.
  */
 export function sameTruthSet(
-  P: Chain,
-  Q: Chain,
+  P: Truth,
+  Q: Truth,
   D: Interval,
   opts: RelationOptions = {},
 ): TruthVerdict {
-  const chainKey = (c: Chain) =>
-    c.sides
-      .map((n, i) => `${i > 0 ? c.rels[i - 1] : ''}${toString(n)}`)
-      .join('');
+  const chainKey = (t: Truth) =>
+    partsOf(t)
+      .map(c =>
+        c.sides
+          .map((n, i) => `${i > 0 ? c.rels[i - 1] : ''}${toString(n)}`)
+          .join(''),
+      )
+      .join('\u2228');
   return memo(`t|${chainKey(P)}|${chainKey(Q)}|${keyOf(D, opts)}`, () =>
-    sameTruthSetNow(P, Q, D, opts),
+    withConstants(opts, () => sameTruthSetNow(P, Q, D, opts)),
   );
 }
 
 function sameTruthSetNow(
-  P: Chain,
-  Q: Chain,
+  P: Truth,
+  Q: Truth,
   D: Interval,
   opts: RelationOptions,
 ): TruthVerdict {
   const variable = opts.variable ?? 'x';
   const { ordered, sorted } = samples(D, opts.exclude ?? []);
-  const raw = [
-    ...boundaries(P, variable, sorted),
-    ...boundaries(Q, variable, sorted),
-  ];
+  const raw = [...partsOf(P), ...partsOf(Q)].flatMap(c =>
+    boundaries(c, variable, sorted),
+  );
   // Each boundary point once, exact when it is a rational.
   const bounds: { x: number; exact: Fraction | null }[] = [];
   for (const b of raw) {
@@ -780,12 +860,12 @@ function sameTruthSetNow(
     let p: boolean | undefined | null = null;
     let q: boolean | undefined | null = null;
     if (exact) {
-      p = exactTruthAt(P, variable, exact);
-      q = exactTruthAt(Q, variable, exact);
+      p = anyExactTruthAt(P, variable, exact);
+      q = anyExactTruthAt(Q, variable, exact);
     }
     const edge = exact !== null || bounds.some(b => b.x === x);
-    p ??= truthAt(P, variable, x, edge);
-    q ??= truthAt(Q, variable, x, edge);
+    p ??= anyTruthAt(P, variable, x, edge);
+    q ??= anyTruthAt(Q, variable, x, edge);
     if (p === null || q === null || (p === undefined && q === undefined)) {
       return null;
     }
@@ -851,6 +931,7 @@ export function numbersRelate(
   a: Node,
   rel: Rel,
   b: Node,
+  constants: Readonly<Record<string, number>> = {},
 ): boolean | 'undetermined' {
   const qa = exactValue(a);
   const qb = exactValue(b);
@@ -861,8 +942,8 @@ export function numbersRelate(
       // Past the safe integers: the floats below.
     }
   }
-  const va = evaluateReal(a);
-  const vb = evaluateReal(b);
+  const va = realOr(a, constants);
+  const vb = realOr(b, constants);
   if (!Number.isFinite(va) || !Number.isFinite(vb)) {
     return 'undetermined';
   }
@@ -871,6 +952,15 @@ export function numbersRelate(
     return 'undetermined';
   }
   return satisfies(rel, d, 0) === true;
+}
+
+/** The value of a number with the constants bound (NaN when it reads none). */
+function realOr(n: Node, constants: Readonly<Record<string, number>>): number {
+  try {
+    return evaluateReal(n, constants);
+  } catch {
+    return Number.NaN;
+  }
 }
 
 // ---------------------------------------------------------------------------

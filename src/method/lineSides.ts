@@ -29,6 +29,7 @@ import {
   type Form,
   type XReal,
 } from '../engine/extendedReal';
+import { OR, SET_IN, hasSetNotation } from '../engine/intervals';
 import type { Fraction } from '../engine/rational';
 import type { Rel } from '../engine/relation';
 
@@ -66,7 +67,9 @@ export function normalizeLine(raw: string): string {
     .replace(/[=]>|\u27F9/g, IMPLIES)
     .replace(/->/g, TO)
     .replace(/<=|\u2A7D/g, LE)
-    .replace(/>=|\u2A7E/g, GE);
+    .replace(/>=|\u2A7E/g, GE)
+    // «ou» typed or spoken between two statements (pack B1): the ∨ symbol.
+    .replace(/\s+ou\s+/g, ` ${OR} `);
 }
 
 /** Does the line use the new notation (a relation, ⇔, ∞, α, lim)? */
@@ -114,6 +117,64 @@ export interface Statement {
   text: string;
   sides: string[];
   rels: Rel[];
+  /**
+   * Pack B1 (`line.solution_set`): the statement in set notation, «P ou Q»,
+   * «x ∈ [−3 ; 1]», «S = {−6 ; 6}». Only a step that reads sets looks at it;
+   * every other judge reads `sides` as before (where set notation does not read).
+   */
+  set?: SetForm;
+}
+
+export type SetForm =
+  | { kind: 'or'; parts: Statement[] }
+  /** «x ∈ set»: the letter as written, the set's text. */
+  | { kind: 'in'; letter: string; set: string }
+  /** «S = set». */
+  | { kind: 'eq'; set: string };
+
+/** The set form of a statement, when it is written in set notation. */
+function setFormOf(part: string): SetForm | undefined {
+  if (!hasSetNotation(part)) {
+    return undefined;
+  }
+  const ors = splitTop(part, [OR]);
+  if (ors && ors.parts.length > 1) {
+    const parts: Statement[] = [];
+    for (const p of ors.parts) {
+      const st = statementOf(p);
+      if (!st) {
+        return undefined;
+      }
+      parts.push(st);
+    }
+    return { kind: 'or', parts };
+  }
+  const t = part.trim();
+  const inAt = t.indexOf(SET_IN);
+  if (inAt > 0) {
+    return { kind: 'in', letter: t.slice(0, inAt).trim(), set: t.slice(inAt + 1).trim() };
+  }
+  const eq = /^S\s*=(.+)$/.exec(t);
+  return eq ? { kind: 'eq', set: eq[1]!.trim() } : undefined;
+}
+
+/** One statement: its sides and relations (null when a side is empty or a parenthesis does not pair). */
+function statementOf(part: string): Statement | null {
+  const s = splitTop(part, RELATIONS);
+  const set = setFormOf(part);
+  if (!s) {
+    return set ? { text: part.trim(), sides: [part.trim()], rels: [], set } : null;
+  }
+  const sides = s.parts.map(x => x.trim());
+  if (sides.some(x => x === '')) {
+    return set ? { text: part.trim(), sides: [part.trim()], rels: [], set } : null;
+  }
+  return {
+    text: part.trim(),
+    sides,
+    rels: s.seps as Rel[],
+    ...(set && { set }),
+  };
 }
 
 export interface LineParts {
@@ -132,15 +193,11 @@ export function splitLine(raw: string): LineParts | null {
   }
   const statements: Statement[] = [];
   for (const part of top.parts) {
-    const s = splitTop(part, RELATIONS);
-    if (!s) {
+    const st = statementOf(part);
+    if (!st) {
       return null;
     }
-    const sides = s.parts.map(x => x.trim());
-    if (sides.some(x => x === '')) {
-      return null;
-    }
-    statements.push({ text: part.trim(), sides, rels: s.seps as Rel[] });
+    statements.push(st);
   }
   return { statements, links: top.seps as LinkSym[] };
 }
@@ -190,7 +247,20 @@ export interface ReadOptions {
   names?: Readonly<Record<string, string>>;
   /** α may be written alone as a side (an encadrement step). */
   alpha?: boolean;
+  /**
+   * The encadrement's letter when it is not α (pack B1: β, Pack 0 item 0.7):
+   * with `alpha`, that letter alone is the side.
+   */
+  alphaName?: string;
+  /**
+   * The exercise's constants by letter (pack B1, `line.relation_const`): a
+   * side that uses them and no variable is a value, read with them.
+   */
+  constants?: Readonly<Record<string, number>>;
 }
+
+/** The Greek letters a line may hold (parse.ts GREEK_LETTERS), as one class. */
+const GREEK = /[\u03B1-\u03C9]/;
 
 const squash = (s: string): string => s.replace(/\s+/g, '');
 
@@ -263,12 +333,16 @@ function readPlain(text: string, opts: ReadOptions): SideRead | null {
     // The held letter (and the pad never writes one); an arrow outside a lim head.
     return null;
   }
-  const named = opts.names ? substituteNames(text, opts.names, variable) : text;
+  // A printed name's expression is in x, whatever the line's letter (pack B1).
+  const named = opts.names ? substituteNames(text, opts.names, 'x') : text;
   if (named === null) {
     return null;
   }
   const held = named.split(INF).join(INF_LETTER);
-  const p = parseExpression(held, { variables: [variable, INF_LETTER] });
+  const constants = opts.constants ?? {};
+  const p = parseExpression(held, {
+    variables: [variable, INF_LETTER, ...Object.keys(constants)],
+  });
   if (!p.ok) {
     return null;
   }
@@ -277,7 +351,11 @@ function readPlain(text: string, opts: ReadOptions): SideRead | null {
   if (usesX) {
     return usesInf ? null : { kind: 'expr', text, ast: p.ast };
   }
-  const value = evaluateExtended(p.ast, usesInf ? INF_SCOPE : {});
+  const scope: Record<string, XReal> = usesInf ? { ...INF_SCOPE } : {};
+  for (const [k, v] of Object.entries(constants)) {
+    scope[k] = { k: 'num', v, exact: null };
+  }
+  const value = evaluateExtended(p.ast, scope);
   return value.k === 'form'
     ? { kind: 'form', text, ast: p.ast, form: value.form }
     : { kind: 'value', text, ast: p.ast, value };
@@ -325,10 +403,26 @@ export function readSide(
   if (t === '') {
     return null;
   }
-  if (squash(t) === ALPHA) {
-    return opts.alpha ? { kind: 'alpha', text: t } : null;
+  const alphaName = opts.alphaName ?? ALPHA;
+  const isConstant = Object.hasOwn(opts.constants ?? {}, squash(t));
+  if (!isConstant && (squash(t) === alphaName || squash(t) === ALPHA)) {
+    return opts.alpha && squash(t) === alphaName ? { kind: 'alpha', text: t } : null;
   }
-  if (t.includes(ALPHA)) {
+  if (t.includes(alphaName) && !Object.hasOwn(opts.constants ?? {}, alphaName)) {
+    return null;
+  }
+  if (
+    GREEK.test(t) &&
+    [...t].some(
+      c =>
+        GREEK.test(c) &&
+        c !== '\u03C0' &&
+        c !== opts.variable &&
+        !Object.hasOwn(opts.constants ?? {}, c) &&
+        !Object.hasOwn(opts.names ?? {}, c),
+    )
+  ) {
+    // A Greek letter the step does not name: nothing to read (never «right»).
     return null;
   }
   const lim = /^lim\s*\(/.exec(t);

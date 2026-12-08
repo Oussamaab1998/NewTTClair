@@ -36,6 +36,10 @@
  * engine's `tree` call; the urn's slips (put back, removed) do not apply.
  * The second event may be an event of X (`events: ["A", "(X = 0)"]`).
  *
+ * Pack 0 (0.10): `notA: true` puts a `not_a` card after `first` on the ask
+ * `branches` (p(Ā) = 1 − p(A), computed; it needs `first`). Read on an urn
+ * it is a count over the total; given (D127) he writes 1 − p(A).
+ *
  * Domain code, like the other tree templates.
  */
 import { runEngineCall } from '../engine/calls';
@@ -56,7 +60,7 @@ export const PUT_BACK = ['after_a', 'after_na', 'always', 'never'] as const;
 export type PutBack = (typeof PUT_BACK)[number];
 
 const CARDS: Record<UrnTreeAsk, readonly string[]> = {
-  branches: ['first', 'after_a', 'after_na', 'tree'],
+  branches: ['first', 'not_a', 'after_a', 'after_na', 'tree'],
   total: ['a_and_f', 'na_and_f', 'f'],
   bayes: ['which', 'formula', 'result'],
 };
@@ -246,6 +250,23 @@ interface Source {
   withFirst: boolean;
 }
 
+/** `notA: true`: the `not_a` card after `first` (Pack 0). */
+function notAArg(args: Args, withFirst: boolean): boolean {
+  const v = args.notA;
+  if (v === undefined) {
+    return false;
+  }
+  if (typeof v !== 'boolean') {
+    throw new EngineError('tree_from_urn: notA is true or false');
+  }
+  if (v && (args.ask !== 'branches' || !withFirst)) {
+    throw new EngineError(
+      'tree_from_urn: notA is a card of the ask branches, after first (first: true with given branches)',
+    );
+  }
+  return v;
+}
+
 function fractionOf(v: unknown, what: string): Fraction {
   if (
     !Array.isArray(v) ||
@@ -366,11 +387,13 @@ function build(args: Args): Built {
   const a = ask as UrnTreeAsk;
   const src = args.branches !== undefined ? givenSource(args) : urnSource(args);
   const { t, urn: u } = src;
+  const withNotA = notAArg(args, src.withFirst);
   const [A, Bev] = eventsArg(args);
   const B = Bev.inside;
   const NA = `\\overline{${A}}`;
   const labels: Record<string, string> = {
     a: `p(${A})`,
+    not_a: `p(${NA})`,
     f_given_a: `p(${B}/${A})`,
     f_given_na: `p(${B}/${NA})`,
     a_and_f: `p(${A} \\cap ${B})`,
@@ -417,6 +440,15 @@ function build(args: Args): Built {
       node('a', 'first', [...src.first, ...src.notA.map(x => `1-${o(x)}`)], {
         read: true,
       });
+    }
+    if (withNotA) {
+      // Read on the urn: the other balls over all; given: 1 − p(A), written.
+      node(
+        'not_a',
+        'not_a',
+        [...src.notA, ...src.first.map(x => `1-${o(x)}`)],
+        { read: u !== undefined },
+      );
     }
     node('f_given_a', 'after_a', src.afterA, { read: true });
     node('f_given_na', 'after_na', src.afterNA, { read: true, result: true });
@@ -507,6 +539,10 @@ function build(args: Args): Built {
         break;
     }
     switch (nd.id) {
+      case 'not_a':
+        add2('complement_forgotten', [s(t.a)]);
+        add2('inverts_instead_of_complement', [`1/${V('a')}`]);
+        break;
       case 'a_and_f':
         add2('adds_along_path', [`${V('a')}+${V('f_given_a')}`]);
         add2('branch_for_path', [s(t.f_given_a)]);
@@ -572,8 +608,10 @@ function build(args: Args): Built {
     nodes,
     template: 'tree_from_urn',
     cards:
-      a === 'branches' && !src.withFirst
-        ? CARDS.branches.filter(c => c !== 'first')
+      a === 'branches'
+        ? CARDS.branches.filter(
+            c => (c !== 'first' || src.withFirst) && (c !== 'not_a' || withNotA),
+          )
         : CARDS[a],
     domain: 'tree',
     // A branch read as a combination line (D127 `reads`) is written with C(n, k):

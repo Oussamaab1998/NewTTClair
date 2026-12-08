@@ -36,10 +36,14 @@ import {
   limHead,
   limitAtOf,
   limitContent,
+  renameLetter,
+  substituteParam,
+  usesLetter,
   wrapped,
   type LimitSpec,
   type ValueText,
 } from './limitLine';
+import { LINE_LETTERS } from './lineLetters';
 import { lineLatex } from './lineChain';
 import { substituteNames } from './lineSides';
 import { registerTemplate, type Args, type Template } from './templates';
@@ -237,11 +241,188 @@ function limitNode(
 
 /** The node label, as the exam writes it: lim_{x→+∞} f(x) (a sum in brackets). */
 const labelOf = (
-  spec: Pick<LimitSpec, 'point' | 'side' | 'pointName'>,
+  spec: Pick<LimitSpec, 'point' | 'side' | 'pointName' | 'letter'>,
   body: string,
 ): string => lineLatex(`${limHead(spec)}${wrapped(body)}`);
 
+// ---------------------------------------------------------------------------
+// A parameter (pack B1, `line.param`): lim(x→4⁻) (mx − 8) = 4m − 8.
+
+/** Values of a parameter when content gives none: away from 0 and ±1, both signs. */
+const PARAM_VALUES = ['2', '3', '-3'] as const;
+
+/** `param: { name: "m", values: [2, 3, -3] }`, or null. */
+function paramArg(args: Args): { name: string; values: string[] } | null {
+  const v = args.param;
+  if (v === undefined) {
+    return null;
+  }
+  const o = (v ?? {}) as Record<string, unknown>;
+  const name = o.name;
+  if (typeof name !== 'string' || name === 'x' || !LINE_LETTERS.includes(name)) {
+    throw new EngineError(
+      `template argument param.name must be one of the pad's letters but x (${LINE_LETTERS.join(' ')})`,
+    );
+  }
+  const raw = o.values === undefined ? [...PARAM_VALUES] : o.values;
+  if (
+    !Array.isArray(raw) ||
+    raw.length < 2 ||
+    !raw.every(x => (typeof x === 'number' && Number.isFinite(x)) || typeof x === 'string')
+  ) {
+    throw new EngineError('template argument param.values must be two numbers or more');
+  }
+  const values = raw.map(x => String(x));
+  for (const x of values) {
+    const p = parseExpression(x, { variables: [] });
+    if (!p.ok) {
+      throw new EngineError(`template argument param.values: ${x} is not a number`);
+    }
+  }
+  return { name, values };
+}
+
+/** Every text of the arguments with the parameter replaced by a value (the function's name kept). */
+function argsAt(v: unknown, name: string, value: string, key = ''): unknown {
+  if (typeof v === 'string') {
+    return key === 'name' ? v : substituteParam(v, name, value);
+  }
+  if (Array.isArray(v)) {
+    return v.map(x => argsAt(x, name, value));
+  }
+  if (v !== null && typeof v === 'object') {
+    return Object.fromEntries(
+      Object.entries(v).map(([k, x]) => [k, argsAt(x, name, value, k)]),
+    );
+  }
+  return v;
+}
+
+/** `variable: "λ"`: the paper's letter under lim, when it is not x (pack B1). */
+function variableArg(args: Args): string | null {
+  const v = args.variable;
+  if (v === undefined || v === 'x') {
+    return null;
+  }
+  if (typeof v !== 'string' || !LINE_LETTERS.includes(v)) {
+    throw new EngineError(
+      `template argument variable must be one of the pad's letters (${LINE_LETTERS.join(' ')})`,
+    );
+  }
+  if (paramArg(args)?.name === v) {
+    throw new EngineError('template argument variable and param name the same letter');
+  }
+  return v;
+}
+
+/** Every text of the arguments with a letter renamed (the function's name kept). */
+function argsRenamed(v: unknown, from: string, to: string, key = ''): unknown {
+  if (typeof v === 'string') {
+    return key === 'name' ? v : renameLetter(v, from, to);
+  }
+  if (Array.isArray(v)) {
+    return v.map(x => argsRenamed(x, from, to));
+  }
+  if (v !== null && typeof v === 'object') {
+    return Object.fromEntries(
+      Object.entries(v).map(([k, x]) => [k, argsRenamed(x, from, to, k)]),
+    );
+  }
+  return v;
+}
+
 function buildLimitLines(args: Args): Graph {
+  const letter = variableArg(args);
+  if (!letter) {
+    return buildInX(args);
+  }
+  const rest: Args = Object.fromEntries(
+    Object.entries(args).filter(([k]) => k !== 'variable'),
+  );
+  if (Object.values(rest).some(v => typeof v === 'string' && usesLetter(v, 'x'))) {
+    throw new EngineError(`fn_limit_lines: a limit in ${letter} writes x`);
+  }
+  // The same limit in x, confirmed by the engine; printed in the letter.
+  const inX = buildInX(argsRenamed(rest, letter, 'x') as Args);
+  const expr = str(args, 'expr');
+  const names = namesOf(args, expr);
+  const name = names ? Object.keys(names)[0]! : undefined;
+  const body =
+    typeof args.body === 'string' && args.body.trim() !== ''
+      ? args.body.trim()
+      : name
+      ? `${name}(${letter})`
+      : expr;
+  return {
+    ...inX,
+    nodes: inX.nodes.map(n => {
+      const spec = n.limit!;
+      const printed: LimitSpec = {
+        ...spec,
+        body,
+        goals: strs(args, 'goals'),
+        letter: { name: letter, spec },
+      };
+      return { ...n, limit: printed, label: labelOf(printed, body) };
+    }),
+  };
+}
+
+function buildInX(args: Args): Graph {
+  const param = paramArg(args);
+  if (!param) {
+    return buildOne(args);
+  }
+  const rest: Args = Object.fromEntries(
+    Object.entries(args).filter(([k]) => k !== 'param'),
+  );
+  // One graph per value, each confirmed by the limit engine.
+  const cases = param.values.map(v => {
+    try {
+      return buildOne(argsAt(rest, param.name, v) as Args);
+    } catch (e) {
+      throw new EngineError(
+        `fn_limit_lines at ${param.name} = ${v}: ${(e as Error).message}`,
+      );
+    }
+  });
+  const ids = (g: Graph) => g.nodes.map(n => n.id).join(',');
+  if (cases.some(g => ids(g) !== ids(cases[0]!))) {
+    throw new EngineError(
+      `fn_limit_lines: the values of ${param.name} do not give the same steps (a forme indéterminée for some only): choose param.values`,
+    );
+  }
+  const expr = str(args, 'expr');
+  const names = namesOf(args, expr);
+  const name = names ? Object.keys(names)[0]! : undefined;
+  const body =
+    typeof args.body === 'string' && args.body.trim() !== ''
+      ? args.body.trim()
+      : name
+      ? `${name}(x)`
+      : expr;
+  const base = cases[0]!;
+  return {
+    ...base,
+    nodes: base.nodes.map((n, i) => {
+      const spec = n.limit!;
+      const printed: LimitSpec = {
+        ...spec,
+        body,
+        value: valueArg(args),
+        goals: strs(args, 'goals'),
+        param: {
+          name: param.name,
+          values: param.values,
+          cases: cases.map(g => g.nodes[i]!.limit!),
+        },
+      };
+      return { ...n, limit: printed, label: labelOf(spec, body) };
+    }),
+  };
+}
+
+function buildOne(args: Args): Graph {
   const expr = str(args, 'expr');
   const names = namesOf(args, expr);
   readsIn(expr, undefined, 'fn_limit_lines expr');
@@ -432,7 +613,12 @@ const fnLimitLines: Template = {
     if (!graph) {
       const built = buildLimitLines(args);
       // The function's definition is printed in the statement: piece chips.
-      graph = { ...built, printed: [str(args, 'expr')] };
+      // `hidden: true` (Pack 0 fix 0.9): f is only drawn (an annex curve),
+      // its formula checks his lines but is never offered as chips.
+      graph = {
+        ...built,
+        printed: args.hidden === true ? [] : [str(args, 'expr')],
+      };
       CACHE.set(key, graph);
     }
     return graph;

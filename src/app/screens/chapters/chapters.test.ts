@@ -1,5 +1,6 @@
 import { memoryStore } from '../../../storage/kv';
 import { partKey } from '../../../state/doneParts';
+import { CURRICULUM } from '../../../content/curriculum';
 import { CATALOG } from '../../exercises';
 import { chapterList, chapterRow, startFilter } from './chapters';
 import {
@@ -12,16 +13,27 @@ const done = (...keys: [string, string][]) =>
   new Set(keys.map(([e, q]) => partKey(e, q)));
 
 describe('chapter list', () => {
-  it('Bac Sc. exp.: two chapters with exercises, the programme by domain in book order', () => {
+  it('Bac Sc. exp.: the chapters with exercises, the programme by domain in book order', () => {
     const list = chapterList(
       { year: '4s', section: 'sciences-experimentales' },
       new Set(),
     )!;
     expect(list.track.id).toBe('4s-se');
-    expect(list.available.map(r => r.chapter.id)).toEqual([
-      '4s-se.probabilites-ensemble-fini',
-      '4s-se.variables-aleatoires',
-    ]);
+    // Every chapter of the track that has an exercise (D128 adds shared
+    // ones batch after batch), the bac papers' chapters among them.
+    const withExercises = list.track.chapters
+      .filter(c => c.exercises.length > 0)
+      .map(c => c.id);
+    expect([...list.available.map(r => r.chapter.id)].sort()).toEqual(
+      [...withExercises].sort(),
+    );
+    expect(list.available.map(r => r.chapter.id)).toEqual(
+      expect.arrayContaining([
+        '4s-se.fonction-logarithme',
+        '4s-se.probabilites-ensemble-fini',
+        '4s-se.variables-aleatoires',
+      ]),
+    );
     expect(list.groups.map(g => [g.domain, g.rows.length])).toEqual([
       ['analysis', 9],
       ['sequences', 1],
@@ -37,7 +49,9 @@ describe('chapter list', () => {
       { year: '4s', section: 'sciences-experimentales' },
       done(['bac2022c-sc-ex2', '1'], ['bac2022c-sc-ex2', '3a']),
     )!;
-    const [finite, variables] = list.available;
+    const row = (id: string) => list.available.find(r => r.chapter.id === id);
+    const finite = row('4s-se.probabilites-ensemble-fini');
+    const variables = row('4s-se.variables-aleatoires');
     expect(
       finite!.exercises.map(x => [
         x.entry.id,
@@ -65,15 +79,17 @@ describe('chapter list', () => {
   });
 
   it('classes without exercises yet: the programme only', () => {
-    for (const cls of [
-      { year: '1s', section: null },
-      { year: '2s', section: 'technologies-informatique' },
-      { year: '3s', section: 'mathematiques' },
-      { year: '4s', section: 'sciences-informatique' },
-    ] as const) {
-      const list = chapterList(cls, new Set())!;
-      expect([list.track.id, list.available]).toEqual([list.track.id, []]);
-      expect(list.groups.length).toBeGreaterThan(3);
+    // Found from the curriculum: D128 fills classes one by one.
+    const empty = CURRICULUM.tracks.filter(t =>
+      t.chapters.every(c => c.exercises.length === 0),
+    );
+    expect(empty.length).toBeGreaterThan(0);
+    for (const t of empty) {
+      for (const section of t.sections.length ? t.sections : [null]) {
+        const list = chapterList({ year: t.year, section }, new Set())!;
+        expect([list.track.id, list.available]).toEqual([list.track.id, []]);
+        expect(list.groups.length).toBeGreaterThan(3);
+      }
     }
   });
 

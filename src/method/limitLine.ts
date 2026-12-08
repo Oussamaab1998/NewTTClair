@@ -119,6 +119,94 @@ export interface LimitSpec {
   exclude?: readonly number[];
   /** Nodes whose accepted lines are work for this one (the value after its rewriting). */
   workFrom?: readonly string[];
+  /**
+   * Pack B1 (`line.param`): a parameter in the limit (`lim(x→4⁻) (mx − 8) =
+   * 4m − 8`). `body`, `goals` and `value` are then as printed, with the
+   * letter; `cases` are the same spec at each value of the letter, each
+   * confirmed by the limit engine when the graph was built. His line is
+   * judged in every case with the letter replaced by the value: right only
+   * when right in all of them.
+   */
+  param?: {
+    name: string;
+    values: readonly string[];
+    cases: readonly LimitSpec[];
+  };
+  /**
+   * Pack B1 (`line.letters`): the paper's letter under lim when it is not x
+   * (`lim(λ→+∞) A(λ)`, `lim(h→0)`). `body` and `goals` are then as printed,
+   * in the letter; `spec` is the same limit in x, confirmed by the engine.
+   * His line is read with the letter renamed x (a line that writes x is not
+   * his letter's line).
+   */
+  letter?: { name: string; spec: LimitSpec };
+}
+
+/** Words of a line that are never letters multiplied (lim, the functions). */
+const WORDS = new Set([
+  'lim',
+  'ln',
+  'log',
+  'exp',
+  'sqrt',
+  'abs',
+  'sin',
+  'cos',
+  'tan',
+  'arctan',
+  'floor',
+]);
+
+/** Each letter of a text mapped, the words before «(» (lim, sqrt, tan…) kept whole. */
+function mapLetters(text: string, f: (letter: string) => string): string {
+  return text.replace(
+    /(lim|ln|log|exp|sqrt|abs|sin|cos|tan|arctan|floor)(?=\()|[A-Za-z\u03B1-\u03C9]/g,
+    t => (WORDS.has(t) ? t : f(t)),
+  );
+}
+
+/**
+ * A text with the parameter's letter replaced by a value, in brackets
+ * (`4m` → `4(3)`, `mx` → `(3)x`); lim and the function names are kept.
+ */
+export function substituteParam(text: string, name: string, value: string): string {
+  return mapLetters(text, c => (c === name ? `(${value})` : c));
+}
+
+/** A text with one letter renamed (`λln(λ)` → `xln(x)`); the words are kept. */
+export function renameLetter(text: string, from: string, to: string): string {
+  return mapLetters(text, c => (c === from ? to : c));
+}
+
+/** Does the text use the letter outside the words (a line in λ that writes x)? */
+export const usesLetter = (text: string, name: string): boolean => {
+  let found = false;
+  mapLetters(text, c => {
+    found ||= c === name;
+    return c;
+  });
+  return found;
+};
+
+/**
+ * The verdicts of a line at each value of the parameter, as one: the same
+ * verdict everywhere is that verdict; otherwise an unreadable line is
+ * unreadable, then the first wrong one (right for some values only is wrong),
+ * then the first other one; lines accepted everywhere end the step only when
+ * they end it in every case.
+ */
+function oneVerdict(vs: readonly LimitVerdict[]): LimitVerdict {
+  const first = vs[0]!;
+  if (vs.every(v => JSON.stringify(v) === JSON.stringify(first))) {
+    return first;
+  }
+  const by = (k: LimitVerdict['kind']) => vs.find(v => v.kind === k);
+  const other = by('unreadable') ?? by('wrong') ?? vs.find(v => v.kind !== 'accepted');
+  if (other) {
+    return other;
+  }
+  const accepted = vs as readonly Extract<LimitVerdict, { kind: 'accepted' }>[];
+  return { ...accepted[0]!, final: accepted.every(v => v.final) };
 }
 
 export type LimitNoteCode = 'same_limit' | 'fi_value' | 'inf_unsigned';
@@ -658,6 +746,23 @@ export function judgeLimitLine(
   if (splitLine(raw) === null) {
     return { kind: 'unreadable' };
   }
+  const letter = spec.letter;
+  if (letter) {
+    if (usesLetter(raw, 'x')) {
+      return { kind: 'unreadable' };
+    }
+    const inX = (t: string) => renameLetter(t, letter.name, 'x');
+    return judgeLimitLine(letter.spec, accepted.map(inX), inX(raw), earlier.map(inX));
+  }
+  const param = spec.param;
+  if (param) {
+    return oneVerdict(
+      param.cases.map((c, i) => {
+        const at = (t: string) => substituteParam(t, param.name, param.values[i]!);
+        return judgeLimitLine(c, accepted.map(at), at(raw), earlier.map(at));
+      }),
+    );
+  }
   let state: State = {
     prev: contentAst(spec.ref, spec.names),
     worked: false,
@@ -726,9 +831,9 @@ export const valueText = (v: ValueText): string =>
 
 /** The lim head of the step (`lim(x→+∞)`). */
 export const limHead = (
-  spec: Pick<LimitSpec, 'point' | 'side' | 'pointName'>,
+  spec: Pick<LimitSpec, 'point' | 'side' | 'pointName'> & { letter?: { name: string } },
 ): string =>
-  `lim(x${TO}${pointText(spec)})`;
+  `lim(${spec.letter?.name ?? 'x'}${TO}${pointText(spec)})`;
 
 /** A sign at depth 0: the body is a sum (or a negation) as written. */
 export function isSumText(e: string): boolean {

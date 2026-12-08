@@ -175,6 +175,42 @@ export const SYMBOLS = [
   '\u03B1',
   '\u207A',
   '\u207B',
+  // Pack B1 (`line.letters`, `line.param`, `line.relation_const`): the
+  // paper's letters and the constants' Greek names, one key each, shown
+  // only on a step that writes them (keys.ts).
+  'a',
+  'b',
+  'c',
+  'd',
+  'h',
+  'p',
+  'q',
+  'r',
+  's',
+  'y',
+  'z',
+  '\u03B2',
+  '\u03B3',
+  '\u03B4',
+  '\u03B8',
+  '\u03BB',
+  '\u03BC',
+  '\u03C6',
+  '\u03C9',
+  // Pack B1 (`line.solution_set`): sets as the books write them, on a step
+  // that reads sets only (keys.ts SET_ROWS). ∨ is «ou» (drawn «ou»).
+  '\u2228',
+  '\u2208',
+  '\u222A',
+  '\u2205',
+  '\u211D',
+  'S',
+  '{',
+  '}',
+  '[',
+  ']',
+  ';',
+  '\\',
 ] as const;
 export type Sym = (typeof SYMBOLS)[number];
 
@@ -183,7 +219,18 @@ export type Sym = (typeof SYMBOLS)[number];
  * it (`ln(x)`, `sqrt(x)`, `abs(x)`, `sin(x)`). The parser reads every product
  * a student writes with them (`2ln(x)`, `xln(x)`, `ln(x)(1+x)`).
  */
-export const FN_KEYS = ['ln', 'sqrt', 'abs', 'sin', 'cos', 'tan'] as const;
+export const FN_KEYS = [
+  'ln',
+  'sqrt',
+  'abs',
+  'sin',
+  'cos',
+  'tan',
+  // Pack A: shown only where the step's function uses them (keys.ts).
+  'arctan',
+  'log',
+  'floor',
+] as const;
 export type Fn = (typeof FN_KEYS)[number];
 export const isFnKey = (k: unknown): k is Fn =>
   typeof k === 'string' && (FN_KEYS as readonly string[]).includes(k);
@@ -331,8 +378,28 @@ const EDGES: readonly string[] = ['=', ...RELATION_SYMS];
 const isEdgeKey = (key: unknown): boolean =>
   typeof key === 'string' && EDGES.includes(key);
 
+/**
+ * The separators of set notation (pack B1): «ou», ∈, ∪, braces, brackets,
+ * «;», \. Plain symbols, but a term never reaches past one (the fraction
+ * key after 1 in «[0 ; 1» takes 1 alone), and a line is split at them when
+ * it is read back.
+ */
+export const SET_SEPS: readonly string[] = [
+  '\u2228',
+  '\u2208',
+  '\u222A',
+  '{',
+  '}',
+  '[',
+  ']',
+  ';',
+  '\\',
+];
+/** Atoms of set notation held aside when a line is read back: ∅, ℝ, S. */
+const SET_ATOMS: readonly string[] = ['\u2205', '\u211D', 'S'];
+
 /** A term goes back to the last + or − of its slot, or to the "=" (or relation) of its side. */
-const TERM_EDGE = ['+', '-', ...EDGES];
+const TERM_EDGE = ['+', '-', ...EDGES, ...SET_SEPS];
 
 /** A lim starts its side: a term or a wrap never reaches back past it. */
 const isLim = (n: Node | undefined) => n?.k === 'lim';
@@ -395,10 +462,10 @@ function trimSigns(
 ): [number, number] {
   let f = from;
   let t = to;
-  while (f < t && (isSym(slot[f], '+', '*', ...EDGES) || isLim(slot[f]))) {
+  while (f < t && (isSym(slot[f], '+', '*', ...EDGES, ...SET_SEPS) || isLim(slot[f]))) {
     f += 1;
   }
-  while (t > f && isSym(slot[t - 1], '+', '-', '*', ...EDGES)) {
+  while (t > f && isSym(slot[t - 1], '+', '-', '*', ...EDGES, ...SET_SEPS)) {
     t -= 1;
   }
   return [f, t];
@@ -413,13 +480,13 @@ function sideOf(
   let start = from;
   while (
     start > 0 &&
-    !isSym(slot[start - 1], ...EDGES) &&
+    !isSym(slot[start - 1], ...EDGES, ...SET_SEPS) &&
     !isLim(slot[start - 1])
   ) {
     start -= 1;
   }
   let end = to;
-  while (end < slot.length && !isSym(slot[end], ...EDGES)) {
+  while (end < slot.length && !isSym(slot[end], ...EDGES, ...SET_SEPS)) {
     end += 1;
   }
   return [start, end];
@@ -765,7 +832,10 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
     case 'abs':
     case 'sin':
     case 'cos':
-    case 'tan': {
+    case 'tan':
+    case 'arctan':
+    case 'log':
+    case 'floor': {
       if (!writable(root, path)) {
         return s;
       }
@@ -1158,9 +1228,10 @@ export function toLine(nodes: readonly Node[]): string {
           const bottom = oneAtom(n.den) ? den : `(${den})`;
           const alone =
             (i === 0 ||
-              isSym(nodes[i - 1], '+', '-', ...EDGES) ||
+              isSym(nodes[i - 1], '+', '-', ...EDGES, ...SET_SEPS) ||
               isLim(nodes[i - 1])) &&
-            (i === nodes.length - 1 || isSym(nodes[i + 1], '+', '-', ...EDGES));
+            (i === nodes.length - 1 ||
+              isSym(nodes[i + 1], '+', '-', ...EDGES, ...SET_SEPS));
           return alone ? `${top}/${bottom}` : `(${top}/${bottom})`;
         }
         case 'pow':
@@ -1380,7 +1451,8 @@ function check(
     const inAt = path[path.length - 1]?.slot === 'at';
     const op = isSym(n, ...OPERATORS);
     const eq = isSym(n, ...EDGES);
-    const sideStart = i === 0 || isSym(prev, ...EDGES) || isLim(prev);
+    const sideStart =
+      i === 0 || isSym(prev, ...EDGES, ...SET_SEPS) || isLim(prev);
     // « = +∞ »: the + is the sign of the infinity, as a − may be (UX test B4).
     const infSign = isSym(n, '+') && isSym(nodes[i + 1], '∞');
     if (written && eq && path.length > 0) {
@@ -1512,14 +1584,20 @@ function fromLine(src: string, variables: readonly string[]): Node[] | null {
   for (let i = 0; i < src.length; i += 1) {
     const c = src[i]!;
     depth += c === '(' ? 1 : c === ')' ? -1 : 0;
-    if (depth === 0 && EDGES.includes(c)) {
+    if (depth === 0 && (EDGES.includes(c) || SET_SEPS.includes(c))) {
       sides.push({ text: src.slice(start, i), edge: c });
       start = i + 1;
     }
   }
   sides.push({ text: src.slice(start), edge: null });
-  for (const { text, edge } of sides) {
-    const nodes = fromSide(text, variables, parts);
+  for (let k = 0; k < sides.length; k += 1) {
+    const { text, edge } = sides[k]!;
+    // Set notation (pack B1): nothing between two of its separators («]∪[»).
+    const besideSet =
+      (edge !== null && SET_SEPS.includes(edge)) ||
+      (k > 0 && SET_SEPS.includes(sides[k - 1]!.edge ?? ''));
+    const nodes =
+      besideSet && text.trim() === '' ? [] : fromSide(text, variables, parts);
     if (!nodes) {
       return null;
     }
@@ -1573,7 +1651,7 @@ function fromSide(
   }
   while (i < side.length) {
     const c = side[i]!;
-    if (c === '\u221E' || c === '\u03B1') {
+    if (c === '\u221E' || c === '\u03B1' || SET_ATOMS.includes(c)) {
       const name = hold([{ k: 'sym', v: c }]);
       if (!name) {
         return null;

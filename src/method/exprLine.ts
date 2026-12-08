@@ -19,6 +19,7 @@
  */
 import {
   checkEquivalence,
+  type EquivalenceOptions,
   locateDifference,
   missingParentheses,
   parseExpression,
@@ -29,6 +30,14 @@ import {
 import { normalizeCounting } from '../engine/expression/counting';
 import type { Fraction } from '../engine/rational';
 import { sameRat } from '../engine/rationalFormat';
+import { inInterval, type Interval } from '../engine/relation';
+import { substituteNames } from './lineSides';
+import {
+  constantNames,
+  letterRange,
+  type ConstantCases,
+  type LineLetter,
+} from './lineLetters';
 import {
   DEFAULT_LETTERS,
   gridOf,
@@ -67,6 +76,37 @@ export interface ExprSpec {
   knownWrong: readonly { expr: string; id: string }[];
   /** Points near which samples are skipped. */
   exclude?: readonly number[];
+  /**
+   * 'x' only: the interval where the line must hold («pour x ≥ 0, x|x| − 6x
+   * = x² − 6x», Pack 0): samples are drawn there and nowhere else. Absent:
+   * every sample of [−10, 10] counts, as before.
+   */
+  on?: Interval;
+  /**
+   * 'x' only: an exact value with no x (pack A, `line.exact_real`: 2 − 2 ln 2,
+   * 4√3, 27π). Each side is read with no letter and compared at a tighter
+   * tolerance (10⁻¹², relative); his pad is the calculator with √, π, e,
+   * powers and ln (graph.ts `notationOf`). Absent: a line in x.
+   */
+  exact?: boolean;
+  /**
+   * 'x' only (pack B1, `line.letters` and `line.param`): the line's letters
+   * as the paper writes them (`[{ name: 'a' }, { name: 'b' }]`, x and a
+   * parameter m, a whole s), each sampled on its own interval or whole
+   * values. Absent: x alone, as before. Empty: no letter (constants only).
+   */
+  vars?: readonly LineLetter[];
+  /**
+   * The printed functions by name (`{ f: 'x^2/(x^2+1)' }`): `f(a) − f(b)`
+   * reads as the expression with x replaced (pack B1).
+   */
+  names?: Readonly<Record<string, string>>;
+  /**
+   * 'x' only: the exercise's constants by letter, one record per case (pack
+   * B1, `line.relation_const`: α the zero of g, a and b known by their sum
+   * and product). A side holds only when it holds in every case.
+   */
+  constants?: ConstantCases;
   /**
    * He knows the goal before he writes (f(x) for a parity, the « Montrer
    * que » form of a derivative): a line that reaches it finishes the step
@@ -116,12 +156,20 @@ const FUNCTIONS = new Set([
   'tan',
 ]);
 
-/** The leading labels of a line (`f(-x)`, `P(Y=1)`) and what follows them. */
-export function splitLabels(raw: string): { labels: string[]; body: string } {
+/**
+ * The leading labels of a line (`f(-x)`, `P(Y=1)`) and what follows them.
+ * `letters`: the line's own letters, never a label (`a(a + b) = …` is a
+ * product in a, pack B1).
+ */
+export function splitLabels(
+  raw: string,
+  letters: readonly string[] = [],
+): { labels: string[]; body: string } {
   const labels: string[] = [];
   let body = raw;
   for (let m = LABEL.exec(body); m; m = LABEL.exec(body)) {
     if (FUNCTIONS.has((m[1] ?? '').toLowerCase())) break;
+    if (letters.includes(m[1] ?? '')) break;
     labels.push(m[0].replace(/[=]\s*$/, '').trim());
     body = body.slice(m[0].length);
   }
@@ -129,9 +177,10 @@ export function splitLabels(raw: string): { labels: string[]; body: string } {
 }
 
 /** His line without its leading labels (`f(-x) =`, `P(Y=1) =`), split at its "=". */
-export function exprSides(raw: string): string[] {
+export function exprSides(raw: string, letters: readonly string[] = []): string[] {
   const { body } = splitLabels(
     raw.replace(/[×·]/g, '*').replace(/\u2212/g, '-'),
+    letters,
   );
   return body.split('=').map(x => x.trim());
 }
@@ -153,6 +202,22 @@ const COUNTING = /[CA]\s*\(|!/;
 
 const lettersOf = (spec: ExprSpec): readonly IntLetter[] =>
   spec.letters ?? DEFAULT_LETTERS;
+
+/** The letters sampled on an 'x' line: its `vars`, or x (none on an exact line). */
+const sampledOf = (spec: ExprSpec): string[] =>
+  spec.exact === true ? [] : spec.vars ? spec.vars.map(l => l.name) : ['x'];
+
+/** Every letter an 'x' line may be written with: its sampled letters and its constants. */
+export const exprLetters = (spec: ExprSpec): string[] =>
+  spec.variable === 'n'
+    ? lettersOf(spec).map(l => l.name)
+    : [...sampledOf(spec), ...constantNames(spec.constants)];
+
+/** An 'x' side as the parser reads it: the printed names put in. */
+function parseX(text: string, spec: ExprSpec) {
+  const named = spec.names ? substituteNames(text, spec.names) ?? text : text;
+  return parseExpression(named, { variables: exprLetters(spec) });
+}
 
 /** The grid of a spec, built once per letters. */
 const GRIDS = new Map<string, IntPoint[]>();
@@ -182,7 +247,7 @@ function readSide(text: string, spec: ExprSpec): Side | null {
       }
       plain = c.text;
     }
-    const p = parseExpression(plain, { variables: ['x'] });
+    const p = parseX(plain, spec);
     return p.ok ? { text, ast: p.ast } : null;
   }
   // Only the question's whole-number letters (and C / A starting counting
@@ -191,12 +256,66 @@ function readSide(text: string, spec: ExprSpec): Side | null {
   return read ? { text, values: read.values.map(v => v.exact) } : null;
 }
 
-const options = (spec: ExprSpec) => {
+/**
+ * Where the random samples of an interval are drawn: the interval itself
+ * when it is bounded, else 20 units from its finite end ([−10, 10] for ℝ).
+ */
+export function sampleRange(I: Interval): readonly [number, number] {
+  const lo = Number.isFinite(I.from) ? I.from : Number.isFinite(I.to) ? I.to - 20 : -10;
+  const hi = Number.isFinite(I.to) ? I.to : lo + 20;
+  return [lo, hi];
+}
+
+const options = (spec: ExprSpec): EquivalenceOptions => {
   const exclude = spec.exclude ?? [];
+  const on = spec.on;
+  const vars = spec.vars;
+  const constants = spec.constants;
+  // A constant found by bisection (α) is exact to the floats, not beyond.
+  const relTol =
+    constants && constants.length > 0 ? 1e-10 : spec.exact === true ? 1e-12 : undefined;
+  if (vars && spec.exact !== true) {
+    // Each letter on its own interval (pack B1); `exclude` applies to all.
+    const own = new Map(vars.map(l => [l.name, l]));
+    const ranges: Record<string, readonly [number, number]> = {};
+    const whole: Record<string, readonly [number, number]> = {};
+    for (const l of vars) {
+      if (l.on) {
+        ranges[l.name] = letterRange(l.on);
+      }
+      if (l.whole) {
+        whole[l.name] = [l.whole.min, l.whole.max];
+      }
+    }
+    return {
+      variables: vars.map(l => l.name),
+      skip: (scope: Record<string, number>) =>
+        Object.entries(scope).some(([k, v]) => {
+          const l = own.get(k);
+          return (
+            (l?.whole === undefined && exclude.some(e => Math.abs(v - e) < 1e-3)) ||
+            (l?.on !== undefined && !inInterval(l.on, v))
+          );
+        }),
+      ...(on !== undefined && { range: sampleRange(on) }),
+      ranges,
+      whole,
+      ...(constants && constants.length > 0 && { cases: constants }),
+      ...(relTol !== undefined && { relTol }),
+    };
+  }
   return {
-    variables: ['x'],
+    variables: sampledOf(spec),
     skip: (scope: Record<string, number>) =>
-      Object.values(scope).some(v => exclude.some(e => Math.abs(v - e) < 1e-3)),
+      Object.values(scope).some(
+        v =>
+          exclude.some(e => Math.abs(v - e) < 1e-3) ||
+          (on !== undefined && !inInterval(on, v)),
+      ),
+    ...(on !== undefined && { range: sampleRange(on) }),
+    ...(constants && constants.length > 0 && { cases: constants }),
+    // Two exact values: equal to the floats' own error, not a sample's.
+    ...(relTol !== undefined && { relTol }),
   };
 };
 
@@ -240,7 +359,7 @@ function isGoalForm(side: Side, spec: ExprSpec): boolean {
     return !(spec.finalWithout ?? []).some(t => side.text.includes(t));
   }
   return spec.goals.some(g => {
-    const p = parseExpression(g, { variables: ['x'] });
+    const p = parseX(g, spec);
     return p.ok && sameForm(side.ast!, p.ast);
   });
 }
@@ -249,7 +368,7 @@ function isGoalForm(side: Side, spec: ExprSpec): boolean {
 
 /** The last side of an accepted line: where the next line starts. */
 function lastSideOf(raw: string, spec: ExprSpec): Side | null {
-  const sides = exprSides(raw).filter(s => !isName(s, spec));
+  const sides = exprSides(raw, exprLetters(spec)).filter(s => !isName(s, spec));
   const last = sides[sides.length - 1];
   return last === undefined ? null : readSide(last, spec);
 }
@@ -259,7 +378,7 @@ export function judgeExprLine(
   accepted: readonly string[],
   raw: string,
 ): ExprVerdict {
-  const texts = exprSides(raw);
+  const texts = exprSides(raw, exprLetters(spec));
   if (texts.length === 0 || texts.some(t => t === '')) {
     return { kind: 'unreadable' };
   }
@@ -355,7 +474,7 @@ function wrongLine(
     }),
     prev.ast!,
     ...spec.goals.flatMap(g => {
-      const p = parseExpression(g, { variables: ['x'] });
+      const p = parseX(g, spec);
       return p.ok ? [p.ast] : [];
     }),
   ];

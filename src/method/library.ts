@@ -21,6 +21,8 @@ import './templatesLaw';
 import './templatesFunction';
 import './templatesRelation';
 import './templatesLimit';
+import './templatesValue';
+import './templatesLetters';
 import './templatesCount';
 import './templatesCountFormulas';
 import './templatesEvents';

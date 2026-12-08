@@ -92,11 +92,16 @@ const sizeAt = (depth: number) =>
   E.fontSizes[Math.min(depth, E.fontSizes.length - 1)]!;
 
 /** How a symbol is drawn (typed '*' and '-' are shown as × and −). */
-const SHOW: Partial<Record<string, string>> = { '*': '×', '-': '−' };
-/** Letters are italic, as in the rendered formulas (x is never read as ×); α too. */
-const LETTER = /^[a-z\u03B1]$/;
+const SHOW: Partial<Record<string, string>> = {
+  '*': '×',
+  '-': '−',
+  // «ou» between two statements (pack B1): one symbol, written as the word.
+  '\u2228': 'ou',
+};
+/** Letters are italic, as in the rendered formulas (x is never read as ×); α, β, λ (pack B1) too, never π. */
+const LETTER = /^[a-z\u03B1-\u03BF\u03C1-\u03C9]$/;
 /** Binary signs, "=" and the relations get space around them (× never touches x). */
-const OPERATOR = /^[-+*=<>\u2264\u2265\u21D4\u21D2]$/;
+const OPERATOR = /^[-+*=<>\u2264\u2265\u21D4\u21D2\u2228\u2208\u222A]$/;
 /** C(n, r) is drawn as the letter C with r above and n below (C_n^r). */
 const CHOOSE = 'C';
 /** The arrangements A(n, r), drawn like C(n, r) (A_n^r in the CNP books). */
@@ -321,7 +326,7 @@ function NodeView({
           {...(node.fn && { testID: `editor-fn-${node.fn}` })}
           {...(node.name !== undefined && { testID: 'editor-name' })}
         >
-          {node.fn && glyph(node.fn)}
+          {node.fn && glyph(FN_GLYPH[node.fn] ?? node.fn)}
           {node.name !== undefined && (
             <Text
               style={[
@@ -587,6 +592,11 @@ const LABEL: Record<string, string> = {
   sin: 'sin',
   cos: 'cos',
   tan: 'tan',
+  // Written tan⁻¹ in Tunisian Maths, never « arctan » (RECIPROQUES.md).
+  arctan: 'tan\u207B\u00B9',
+  log: 'log',
+  // The partie entière, written floor(x) for the parser, shown E(x).
+  floor: 'E',
   lim: 'lim',
   // The pad's relation keys (keys.ts) and the symbols the line draws.
   lt: '<',
@@ -596,6 +606,13 @@ const LABEL: Record<string, string> = {
   iff: '\u21D4',
   inf: '\u221E',
   alpha: '\u03B1',
+  '\u2228': 'ou',
+};
+
+/** How a function group is shown when its name is not its parser name. */
+const FN_GLYPH: Partial<Record<string, string>> = {
+  arctan: 'tan\u207B\u00B9',
+  floor: 'E',
 };
 
 export type KeyId =

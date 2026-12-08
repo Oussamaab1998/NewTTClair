@@ -135,6 +135,37 @@ export interface StepNotation {
    * P(X = k), m for 2024 C Ex3 part 2): their keys join n on the pad.
    */
   intLetters?: readonly string[];
+  /**
+   * An exact value with no x (pack A, `ExprSpec.exact`): the calculator
+   * with √, π, e, powers and ln.
+   */
+  exact?: boolean;
+  /**
+   * The rarer functions the step's own expressions use (pack A: arctan, log,
+   * E(x) written `floor`): their keys join the pad only there.
+   */
+  functions?: readonly MoreFunction[];
+  /**
+   * The line's own letters when they are not x alone (pack B1, `line.letters`
+   * and `line.param`: a and b, t, λ, x and m): the first takes the x key's
+   * place, the others get their own row.
+   */
+  realLetters?: readonly string[];
+  /** The exercise's constants (pack B1: α, β, φ, a and b): their keys join the pad. */
+  constants?: readonly string[];
+  /** An encadrement of a root not named α (β, pack B1): its key replaces α. */
+  rootLetter?: string;
+  /** A ⇔ chain that ends on a set (pack B1, `line.solution_set`): the set keys. */
+  sets?: boolean;
+}
+
+export const MORE_FUNCTIONS = ['arctan', 'log', 'floor'] as const;
+export type MoreFunction = (typeof MORE_FUNCTIONS)[number];
+
+/** The rarer functions a node's judge reads (its expressions, as content wrote them). */
+function moreFunctionsOf(n: GraphNode): MoreFunction[] {
+  const text = JSON.stringify([n.expr ?? null, n.limit ?? null, n.relation ?? null]);
+  return MORE_FUNCTIONS.filter(f => new RegExp(`(?<![A-Za-z])${f}\\(`).test(text));
 }
 
 /** The whole-number letters of a line node besides n (`[]` for none). */
@@ -148,6 +179,12 @@ export function notationOf(n: GraphNode | undefined): StepNotation | null {
   if (!n) {
     return null;
   }
+  const fns = moreFunctionsOf(n);
+  const base = notationOfJudge(n);
+  return fns.length === 0 ? base : { ...(base ?? {}), functions: fns };
+}
+
+function notationOfJudge(n: GraphNode): StepNotation | null {
   if (n.limit !== undefined) {
     const l = n.limit;
     const names = Object.keys(l.names ?? {});
@@ -158,19 +195,59 @@ export function notationOf(n: GraphNode | undefined): StepNotation | null {
         limitPoints: [String(l.point).replace('.', ',')],
       }),
       ...(names.length > 0 && { names }),
+      // The paper's letter under lim (pack B1, `line.letters`) takes x's
+      // key; a parameter (`line.param`) gets its key beside it.
+      ...((l.param || l.letter) && {
+        realLetters: [l.letter?.name ?? 'x', ...(l.param ? [l.param.name] : [])],
+      }),
+    };
+  }
+  const e = n.expr;
+  const consts = [
+    ...new Set([
+      ...(e?.constants ?? []).flatMap(c => Object.keys(c)),
+      ...Object.keys(n.relation?.constants ?? {}),
+    ]),
+  ];
+  const withConsts = consts.length > 0 ? { constants: consts } : {};
+  if (e?.exact === true) {
+    return { exact: true, ...withConsts };
+  }
+  if (e?.vars) {
+    // Pack B1: the paper's letters (a, b, t, λ; x and m) take x's place.
+    const names = e.vars.map(l => l.name);
+    return {
+      ...(names.length > 0 && !(names.length === 1 && names[0] === 'x') && {
+        realLetters: names,
+      }),
+      ...withConsts,
     };
   }
   const others = otherIntLetters(n);
   const r = n.relation;
   if (!r) {
-    return others.length > 0 ? { intLetters: others } : null;
+    return others.length > 0
+      ? { intLetters: others, ...withConsts }
+      : consts.length > 0
+      ? withConsts
+      : null;
   }
   const names = Object.keys(r.names ?? {});
+  const rootLetter =
+    (r.kind === 'alpha' || r.kind === 'signs') && r.constant !== undefined
+      ? r.constant
+      : undefined;
   return {
     relations: true,
     ...(r.kind === 'alpha' && { alpha: true }),
+    ...(rootLetter !== undefined && r.kind === 'alpha' && { rootLetter }),
+    // A claim between numbers (pack B1): √, π, e, ln on the calculator too.
+    ...(r.kind === 'numbers' && { exact: true }),
+    ...(r.kind === 'equiv' && r.set === true && { sets: true }),
+    ...(r.variable !== undefined && { realLetters: [r.variable] }),
     ...(names.length > 0 && { names }),
     ...(others.length > 0 && { intLetters: others }),
+    ...withConsts,
   };
 }
 
@@ -212,19 +289,31 @@ export function graphNotationOf(g: Graph | undefined): StepNotation | null {
       ? { reals: true }
       : null;
   }
-  const union = (k: 'limitPoints' | 'names' | 'intLetters') => [
-    ...new Set(all.flatMap(n => n[k] ?? [])),
-  ];
+  const union = (
+    k: 'limitPoints' | 'names' | 'intLetters' | 'realLetters' | 'constants',
+  ) => [...new Set(all.flatMap(n => n[k] ?? []))];
   const limitPoints = union('limitPoints');
   const names = union('names');
   const intLetters = union('intLetters');
+  const realLetters = union('realLetters');
+  const constants = union('constants');
+  const rootLetter = all.find(n => n.rootLetter !== undefined)?.rootLetter;
+  const functions = MORE_FUNCTIONS.filter(f =>
+    all.some(n => n.functions?.includes(f)),
+  );
   return {
+    ...(functions.length > 0 && { functions }),
     ...(intLetters.length > 0 && { intLetters }),
     ...(all.some(n => n.limits) && { limits: true }),
     ...(all.some(n => n.relations) && { relations: true }),
     ...(all.some(n => n.alpha) && { alpha: true }),
+    ...(all.some(n => n.exact) && { exact: true }),
     ...(limitPoints.length > 0 && { limitPoints }),
     ...(names.length > 0 && { names }),
+    ...(realLetters.length > 0 && { realLetters }),
+    ...(constants.length > 0 && { constants }),
+    ...(rootLetter !== undefined && { rootLetter }),
+    ...(all.some(n => n.sets) && { sets: true }),
   };
 }
 
@@ -234,7 +323,11 @@ export function lettersOfNode(n: GraphNode | undefined): 'x' | 'n' | null {
     return null;
   }
   if (n.expr) {
-    return n.expr.variable;
+    // An exact value has no letter: the calculator, with its own keys; so
+    // has a line on constants only (pack B1: `vars: []`).
+    return n.expr.exact === true || n.expr.vars?.length === 0
+      ? null
+      : n.expr.variable;
   }
   if (n.limit !== undefined) {
     return 'x';
@@ -285,6 +378,14 @@ export interface Graph {
   traps?: (node: GraphNode) => RawMutation[];
   /** The kind of question, when it is not an urn (the AI pack, the small cases). */
   domain?: 'tree' | 'analysis';
+  /**
+   * A tree question: the side its branches are on and the paper's letters
+   * (Pack 0, 0.10), so the AI's pack names the events as the paper does.
+   */
+  tree?: {
+    swap: boolean;
+    letters: { a: string; na: string; f: string; nf: string };
+  };
   /** Numbers the statement gives that are not in its text (the branches printed on a figure). */
   givens?: readonly Fraction[];
   /**

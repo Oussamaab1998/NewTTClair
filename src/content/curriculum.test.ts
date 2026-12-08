@@ -128,10 +128,17 @@ describe('curriculum map', () => {
       const covered = new Set<string>();
       for (const c of chapters) {
         const track = trackOf(c.id);
-        expect([c.id, track.sections]).toEqual([
-          c.id,
-          expect.arrayContaining([ex.section as SectionId]),
-        ]);
+        if (ex.section !== undefined) {
+          expect([c.id, track.sections]).toEqual([
+            c.id,
+            expect.arrayContaining([ex.section as SectionId]),
+          ]);
+        } else {
+          // An own exercise shared between sections (D128) has no section:
+          // it may sit in any section's chapter, but in one year only.
+          expect([ex.id, examSession(ex.id)]).toEqual([ex.id, null]);
+          expect([c.id, track.year]).toEqual([c.id, trackOf(chapters[0]!.id).year]);
+        }
         // A bac paper is linked in a 4ème track; another exercise (3ème,
         // our own) in the track of its own year.
         if (examSession(ex.id) !== null) {

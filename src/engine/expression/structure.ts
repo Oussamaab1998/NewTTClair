@@ -21,6 +21,19 @@ export const precedence = (n: Node): number => {
 
 const paren = (s: string) => `\\left(${s}\\right)`;
 
+/** The Greek letters a line may use as variables (parse.ts GREEK_LETTERS), as LaTeX. */
+const GREEK_TEX: Readonly<Record<string, string>> = {
+  '\u03B1': '\\alpha ',
+  '\u03B2': '\\beta ',
+  '\u03B3': '\\gamma ',
+  '\u03B4': '\\delta ',
+  '\u03B8': '\\theta ',
+  '\u03BB': '\\lambda ',
+  '\u03BC': '\\mu ',
+  '\u03C6': '\\varphi ',
+  '\u03C9': '\\omega ',
+};
+
 /** LaTeX for the native renderer (lesson/math/latexSubset.ts). */
 export function toLatex(n: Node): string {
   switch (n.type) {
@@ -29,7 +42,7 @@ export function toLatex(n: Node): string {
     case 'const':
       return n.name === 'pi' ? '\\pi ' : 'e';
     case 'var':
-      return n.name;
+      return GREEK_TEX[n.name] ?? n.name;
     case 'unary': {
       const inner = toLatex(n.arg);
       return n.op + (precedence(n.arg) <= 3 ? paren(inner) : inner);
@@ -41,6 +54,14 @@ export function toLatex(n: Node): string {
       }
       if (n.fn === 'abs') {
         return `\\left|${inner}\\right|`;
+      }
+      if (n.fn === 'arctan') {
+        // Tunisian Maths writes tan⁻¹, never « arctan ».
+        return `\\tan^{-1}${paren(inner)}`;
+      }
+      if (n.fn === 'floor') {
+        // The partie entière, as the Tunisian programme writes it: E(x).
+        return `\\operatorname{E}${paren(inner)}`;
       }
       return `\\${n.fn}${paren(inner)}`;
     }

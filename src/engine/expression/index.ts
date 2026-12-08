@@ -2,7 +2,13 @@
  * Safe math expressions for student input (CLAUDE.md hard rule 2: no eval).
  * Grammar, guarantees and limits: ./README.md
  */
-export { parseExpression, toString, FUNCTIONS, CONSTANTS } from './parse';
+export {
+  parseExpression,
+  toString,
+  FUNCTIONS,
+  CONSTANTS,
+  GREEK_LETTERS,
+} from './parse';
 export type {
   Node,
   ParseError,

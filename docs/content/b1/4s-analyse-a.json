@@ -1,0 +1,3775 @@
+[
+ {
+  "exercise": "4s-aa-lim-1",
+  "q": "1a",
+  "type": "reading.limits",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "four limits read on the annex curve (asymptotes D and Δ)"
+ },
+ {
+  "exercise": "4s-aa-lim-1",
+  "q": "1b",
+  "type": "reading.limits",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "missing",
+  "note": "lim f(x) − (x − 1) = 0 read on the asymptote Δ; f(x)/x = 1 − 1/x + [f(x) − (x − 1)]/x is a limit line on a function known only by its curve"
+ },
+ {
+  "exercise": "4s-aa-lim-1",
+  "q": "1c",
+  "type": "reading.variation_table",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "table read on the curve (A and B with horizontal tangents)"
+ },
+ {
+  "exercise": "4s-aa-lim-1",
+  "q": "2",
+  "type": "analysis.image_interval",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:line.solution_set",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "f(]1,+∞[) = [2,+∞[, f([2,3]) = [2,5/2], f(]−∞,1[) = ]−∞,−2]: intervals as answers, the ends read on the curve"
+ },
+ {
+  "exercise": "4s-aa-lim-1",
+  "q": "3",
+  "type": "analysis.solutions_count_parameter",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "number of solutions of f(x) = m by cases on m (HorizontalLineSweep in need:tpl.curve_read)"
+ },
+ {
+  "exercise": "4s-aa-lim-1",
+  "q": "4a",
+  "type": "analysis.domain_composite",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "1 ∈ ]−2,2[ so no solution (uses 3); D(f∘f) = ℝ \\ {1} as the closing pick (rule 16)"
+ },
+ {
+  "exercise": "4s-aa-lim-1",
+  "q": "4b",
+  "type": "analysis.limit_composite",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:proof.reasons",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (hidden expr). Was: workaround: fn_limit_lines with name f and body f(1/x), f(1+x^2), f(f(x)), fed the hidden formula x − 1 + 1/(x − 1) of the annex curve (the author's note); the student reads f's limits on the curve"
+ },
+ {
+  "exercise": "4s-aa-lim-1",
+  "q": "5a",
+  "type": "analysis.continuity_on_domain",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "0 ∈ ]−2,2[ so f does not vanish (uses 3); h = 1/f continuous: picked claims with reasons"
+ },
+ {
+  "exercise": "4s-aa-lim-1",
+  "q": "5b",
+  "type": "analysis.extension_by_continuity",
+  "needs": [
+   "need:tpl.analysis_small",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "lim h = 0 on both sides of 1 (f → ±∞ read on the curve), extension H(1) = 0"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "1a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "conjugate: x + √(x²+1) = 1/(√(x²+1) − x), true for every real x"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "1b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "lim at −∞ of x + 1 + √(x²+1) = 1 (left formula only), y = 1 picked"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "2a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "2b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "body f(x) − x = (2 − x)/(x² + 1) → 0"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "2c",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) − x > 0 ⇔ x < 2 on ]0,+∞[; the crossing point (2 ; 2) picked"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "3.i",
+  "type": "analysis.continuity_at_junction",
+  "needs": [
+   "need:tpl.analysis_small",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "f(0) = 2 from the left formula, lim at 0⁺ of the right formula = 2, left continuity: a junction of two formulas (PiecewiseJoin)"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "3.ii",
+  "type": "analysis.continuity_on_domain",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "each piece continuous on its open interval, plus 3.i"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "4a",
+  "type": "analysis.monotony",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "ok",
+  "note": "f′(x) = 1 + x/√(x²+1) > 0 on ]−∞,0[ (fn_relation), continuity at 0 picked"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "4b",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "x³ + 3x − 4 = (x − 1)(x² + x + 4) inside the f′ lines"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "4c",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_variation top2 + expr2). Was: f(1) = 3/2 as the top line on the x > 0 formula; the maximum f(0) = 2 at the junction is a second extremum that only the picked table holds (one top per fn_variation, and a piecewise f is not one expr)"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "5a",
+  "type": "analysis.equation_solutions_count",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "no solution on ]−∞,1] (f ≤ 2), bijection on [1,+∞[: proof chain with picks"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "5b",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.calc",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "g = (x³+2)/(x²+1) − 5/2 on [2.5, 2.75], amplitude 1/4"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "6a",
+  "type": "algebra.equation_two_solutions",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "two pieces, each to one condition: x + 1 + √(x²+1) = 3/2 ⇔ x = −3/4 on ]−∞,0] (fn_equiv), and x = 1 as the minimum (picks); S = {−3/4, 1} picked (rule 16)"
+ },
+ {
+  "exercise": "4s-aa-lim-2",
+  "q": "6b",
+  "type": "analysis.solutions_count_parameter",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "six cases on m read on the table (HorizontalLineSweep in need:tpl.curve_read)"
+ },
+ {
+  "exercise": "4s-aa-lim-3",
+  "q": "1a",
+  "type": "analysis.double_inequality",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_relation lower). Was: x − x² ≤ x + x² sin(1/x) ≤ x + x² on ]−∞,0[: fn_relation takes one relation (two steps or a double claim)"
+ },
+ {
+  "exercise": "4s-aa-lim-3",
+  "q": "1b",
+  "type": "analysis.continuity_at_junction",
+  "needs": [
+   "need:tpl.analysis_small",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "gendarmes at 0⁻ (x ∓ x² → 0), √(x+4) − 2 → 0 at 0⁺, f(0) = 0: a junction of two formulas"
+ },
+ {
+  "exercise": "4s-aa-lim-3",
+  "q": "2a",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "body f(x)/x = 1 + sin(1/x)/(1/x) → 2 (the engine's sin_rate reads sin(U)/U with U = 1/x → 0), then lim f = −∞"
+ },
+ {
+  "exercise": "4s-aa-lim-3",
+  "q": "2b",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "branche parabolique de direction (O, i): lim f = +∞ and lim f(x)/x = 0, picked"
+ },
+ {
+  "exercise": "4s-aa-lim-3",
+  "q": "3",
+  "type": "analysis.extension_by_continuity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "ok",
+  "note": "answer «no»: two one-sided lim lines (1/4 by the conjugate at 0⁺, 1 by 0 × bounded at 0⁻) and the conclusion picked; no extension has to be defined"
+ },
+ {
+  "exercise": "4s-aa-lim-3",
+  "q": "4a",
+  "type": "analysis.equation_solutions_count",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "h = √(x+4) − 2 − cos x increasing as a sum of increasing functions, h(0) = −1 < 0 < h(π/2): bijection, picks"
+ },
+ {
+  "exercise": "4s-aa-lim-3",
+  "q": "4b",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.calc",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "g = sqrt(x+4)-2-cos(x) on [1.25, 1.5], amplitude 1/4 (radians)"
+ },
+ {
+  "exercise": "4s-aa-lim-3",
+  "q": "5a",
+  "type": "analysis.image_interval",
+  "needs": [
+   "new:line.image_interval",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: the image of an interval, not a truth set. f([0,+∞[) = [0,+∞[: an interval as the answer"
+ },
+ {
+  "exercise": "4s-aa-lim-3",
+  "q": "5b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "φ(x) = √(x²+4) − 2: bodies φ(x)/x → 1 and φ(x) − x → −2, asymptote y = x − 2 picked"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "1a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_rewrite on). Was: √(x²−4)/(x−2) = √((x+2)/(x−2)) holds only for x > 2 (for x < −2 the two sides have opposite signs): fn_rewrite compares on samples of all of [−10,10] and has no `on` interval (fn_relation's rewriteGoals have one)"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "1b",
+  "type": "analysis.derivability_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "rate √((x+2)/(x−2)) → +∞ at 2⁺ (fn_limit_lines with a rate body, as bac2023c-ex3 q2); demi-tangente verticale picked"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "2a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "2b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "increasing from f(2) = 2 to +∞: no top line"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "3a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "conjugate; an identity wherever both sides are defined"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "3b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "body f(x) − (x+2) → 0, then f(x) − (x+2) < 0 on [2,+∞["
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "4",
+  "type": "analysis.tangent_equation",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:key.reals"
+  ],
+  "status": "ok",
+  "note": "a = 5/2, f(5/2) = 7/2, f′(5/2) = 5/3: y = (5/3)x − 2/3"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "5a.i",
+  "type": "analysis.second_derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_derivative derivative name). Was: f″ by fn_derivative with expr = f′: the result is read back as f′(x) (goalNames is fixed to f′), there is no f″ label"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "5a.ii",
+  "type": "analysis.inflection_point",
+  "needs": [
+   "need:tpl.analysis_small",
+   "have:generic.inputs",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "f″ < 0 on ]2,+∞[: no inflection point"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "5b",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "5c",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "f(x) ≤ (5/3)x − 2/3 on [2,+∞[ (given rewrite from 5b); touching at (5/2 ; 7/2) picked"
+ },
+ {
+  "exercise": "4s-aa-der-1",
+  "q": "6",
+  "type": "drawing.curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-der-2",
+  "q": "1a",
+  "type": "analysis.derivative_bound",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "f′(x) = −1/(1+x)², then |f′(x)| ≤ 1/4 on [1,2] (abs key)"
+ },
+ {
+  "exercise": "4s-aa-der-2",
+  "q": "1b",
+  "type": "analysis.double_inequality",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_relation lower). Was: f(I) ⊂ I is 1 ≤ f(x) ≤ 2 on [1,2]: a double claim; or the image [4/3, 3/2] written as an interval (need:line.solution_set)"
+ },
+ {
+  "exercise": "4s-aa-der-2",
+  "q": "2a",
+  "type": "analysis.equation_solutions_count",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "φ = f − x strictly decreasing, φ(1) = 1/2 > 0 > φ(2) = −2/3: picks"
+ },
+ {
+  "exercise": "4s-aa-der-2",
+  "q": "2b",
+  "type": "algebra.equation_one_condition",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) = x ⇔ x² = 2 ⇔ x = √2 on [1,2]"
+ },
+ {
+  "exercise": "4s-aa-der-2",
+  "q": "3",
+  "type": "analysis.inequality_for_all_x",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "inégalité des accroissements finis (reason card an.accroissements-finis), the claim |f(x) − √2| ≤ (1/4)|x − √2| on [1,2] as a relation line"
+ },
+ {
+  "exercise": "4s-aa-der-2",
+  "q": "4a",
+  "type": "analysis.value_at_point",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: b = 7/5, c = 17/12, d = 41/29: plain values f(a) (fractions), no template asks one"
+ },
+ {
+  "exercise": "4s-aa-der-2",
+  "q": "4b",
+  "type": "analysis.inequality_chain",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs",
+   "have:line.exact_real",
+   "have:tpl.num_claim",
+   "have:line.relation_const",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1: num_claim with constants a = 3/2, b = 7/5, c = 17/12, d = 41/29: |d − √2| ≤ (1/4)³|a − √2| through the three uses of 3 (the reasons are the proof chain)"
+ },
+ {
+  "exercise": "4s-aa-der-2",
+  "q": "4c",
+  "type": "analysis.approximation",
+  "needs": [
+   "have:line.exact_real",
+   "have:generic.inputs",
+   "have:generic.cards",
+   "have:tpl.num_claim",
+   "have:line.relation_const"
+  ],
+  "status": "ok",
+  "note": "Pack B1: num_claim 0 < 3/2 − √2 < 0,1, then |d − √2| ≤ 0,1/64 < 2·10⁻³ (constant d = 41/29)"
+ },
+ {
+  "exercise": "4s-aa-der-3",
+  "q": "1a",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "±1 at ±∞ (√(1+x²) = −x√(1/x²+1) for x < 0 as a rewriting goal), y = ±1 picked"
+ },
+ {
+  "exercise": "4s-aa-der-3",
+  "q": "1b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_variation",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "monotone: no top line"
+ },
+ {
+  "exercise": "4s-aa-der-3",
+  "q": "2a",
+  "type": "analysis.second_derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_derivative derivative name). Was: f″ by fn_derivative with expr = f′: read back as f′(x), no f″ label"
+ },
+ {
+  "exercise": "4s-aa-der-3",
+  "q": "2b.i",
+  "type": "analysis.inflection_point",
+  "needs": [
+   "need:tpl.analysis_small",
+   "have:generic.inputs",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "f″ has the sign of −x: changes sign at 0, O is an inflection point"
+ },
+ {
+  "exercise": "4s-aa-der-3",
+  "q": "2b.ii",
+  "type": "analysis.tangent_equation",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:key.reals"
+  ],
+  "status": "ok",
+  "note": "tangent at 0: y = x"
+ },
+ {
+  "exercise": "4s-aa-der-3",
+  "q": "2c",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) − x > 0 ⇔ x < 0 on ℝ; crossing at O picked"
+ },
+ {
+  "exercise": "4s-aa-der-3",
+  "q": "3a",
+  "type": "analysis.derivative_composite",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:proof.reasons"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_derivative on). Was: g = f(tan x) = tan(x)/√(1+tan²x), g′ = cos x: the last step |cos x| = cos x holds only on ]−π/2, π/2[, and expr lines compare on samples of all of [−10,10] (needs an `on` interval; `exclude` only skips points)"
+ },
+ {
+  "exercise": "4s-aa-der-3",
+  "q": "3b",
+  "type": "analysis.function_identity",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "g′ = sin′ on an interval and g(0) = sin 0 (reason in.deux-primitives)"
+ },
+ {
+  "exercise": "4s-aa-der-3",
+  "q": "3c",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_rewrite on). Was: tan x · |cos x| = sin x only on ]−π/2, π/2[: fn_rewrite has no `on` interval"
+ },
+ {
+  "exercise": "4s-aa-rec-1",
+  "q": "1a",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-rec-1",
+  "q": "1b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_variation",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "0 at 0 ↗ 1: no top line"
+ },
+ {
+  "exercise": "4s-aa-rec-1",
+  "q": "2",
+  "type": "analysis.bijection",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "missing",
+  "note": "J = [0,1["
+ },
+ {
+  "exercise": "4s-aa-rec-1",
+  "q": "3",
+  "type": "analysis.reciprocal_value",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "extend",
+  "note": "workaround: f⁻¹(1/2) = 1 as fn_equiv f(x) = 1/2 ⇔ x = 1 on [0,+∞[ (and 4/5 → 2); need:tpl.reciprocal is the proper piece"
+ },
+ {
+  "exercise": "4s-aa-rec-1",
+  "q": "4",
+  "type": "analysis.reciprocal_formula",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:line.param",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "f(y) = x ⇔ y² = x(y²+1) ⇔ y = √(x/(1−x)): x and y in one line"
+ },
+ {
+  "exercise": "4s-aa-rec-1",
+  "q": "5a",
+  "type": "analysis.reciprocal_derivative",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "(f⁻¹)′(1/2) = 1/f′(1) = 2"
+ },
+ {
+  "exercise": "4s-aa-rec-1",
+  "q": "5b",
+  "type": "analysis.tangent_equation",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "extend",
+  "note": "workaround: fn_tangent on the formula √(x/(1−x)) of f⁻¹ (from 4) at 1/2, y = 2x; its lines are named f′(1/2), f(1/2), not (f⁻¹)′, f⁻¹ (name is one letter)"
+ },
+ {
+  "exercise": "4s-aa-rec-1",
+  "q": "6",
+  "type": "drawing.reciprocal_curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot",
+   "need:tpl.reciprocal"
+  ],
+  "status": "missing",
+  "note": "C′ by symmetry: asymptote x = 1, demi-tangente verticale at O (InverseMirror)"
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "1a",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "1b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_variation",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(1) = −1 is an end with f′(1) = 0: no top line"
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "2a",
+  "type": "analysis.bijection",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "missing",
+  "note": "J = [−1,+∞["
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "2b",
+  "type": "analysis.reciprocal_derivative",
+  "needs": [
+   "have:tpl.fn_value",
+   "need:tpl.reciprocal",
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:key.reals"
+  ],
+  "status": "missing",
+  "note": "f(4) = 0 (a plain value), (f⁻¹)′(0) = 1/f′(4) = 2, tangent to C′ at 0: y = 2x + 4"
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "3a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "3b",
+  "type": "analysis.reciprocal_formula",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:line.param",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "f(y) = x ⇔ (√y − 1)² = x + 1 ⇔ y = x + 2 + 2√(x+1): x and y in one line"
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "4a",
+  "type": "analysis.derivability_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "rate of the formula from 3b: (x + 1 + 2√(x+1))/(x + 1) → +∞ at −1⁺ (fn_limit_lines on a rate body, as bac2023c-ex3 q2); demi-tangente verticale picked"
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "4b.i",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_derivative derivative name). Was: (f⁻¹)′(x) = 1 + 1/√(x+1) by fn_derivative on the formula: read back as f′(x), not (f⁻¹)′(x)"
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "4b.ii",
+  "type": "analysis.value_at_point",
+  "needs": [
+   "have:tpl.fn_value",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: (f⁻¹)′(0) = 2 again: a plain value step"
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "5a",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) − x = −2√x < 0 on [1,+∞["
+ },
+ {
+  "exercise": "4s-aa-rec-2",
+  "q": "5b",
+  "type": "drawing.reciprocal_curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot",
+   "need:tpl.reciprocal"
+  ],
+  "status": "missing",
+  "note": "C′ by symmetry (InverseMirror)"
+ },
+ {
+  "exercise": "4s-aa-rec-3",
+  "q": "1",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_rewrite on). Was: f(cos²x) = √(tan²x) = |tan x| = tan x only on [0, π/2[: fn_rewrite compares on all samples and has no `on` interval"
+ },
+ {
+  "exercise": "4s-aa-rec-3",
+  "q": "2",
+  "type": "analysis.bijection",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "missing",
+  "note": "h = tan on [0, π/2[ onto [0,+∞["
+ },
+ {
+  "exercise": "4s-aa-rec-3",
+  "q": "3a",
+  "type": "analysis.reciprocal_value",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "k(0) = 0, k(1) = π/4, k(√3) = π/3, k(1/√3) = π/6 from tan's exact values"
+ },
+ {
+  "exercise": "4s-aa-rec-3",
+  "q": "3b",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "need:tpl.reciprocal",
+   "need:key.more_functions",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "lim k = π/2 by symmetry of h's vertical asymptote; k = tan⁻¹ has no expression the parser reads"
+ },
+ {
+  "exercise": "4s-aa-rec-3",
+  "q": "4a",
+  "type": "analysis.reciprocal_derivative",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:proof.chain",
+   "have:proof.reasons"
+  ],
+  "status": "missing",
+  "note": "k′(y) = 1/h′(k(y)) = 1/(1 + y²)"
+ },
+ {
+  "exercise": "4s-aa-rec-3",
+  "q": "4b",
+  "type": "analysis.limit_as_derivative",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs",
+   "have:tpl.fn_value"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: k(x)/x = (k(x) − k(0))/(x − 0) → k′(0) = 1: the value k′(0) from 4a"
+ },
+ {
+  "exercise": "4s-aa-rec-3",
+  "q": "5a",
+  "type": "analysis.derivative_composite",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "need:tpl.reciprocal",
+   "need:key.more_functions"
+  ],
+  "status": "missing",
+  "note": "φ′(x) = 1/(1+x²) − (1/x²)·1/(1+1/x²) = 0: fn_derivative needs φ's expr, which holds k = tan⁻¹"
+ },
+ {
+  "exercise": "4s-aa-rec-3",
+  "q": "5b",
+  "type": "analysis.function_identity",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs",
+   "have:line.exact_real"
+  ],
+  "status": "ok",
+  "note": "Pack A (exact lines). Was: φ constant = φ(1) = 2k(1) = π/2"
+ },
+ {
+  "exercise": "4s-aa-rec-3",
+  "q": "6",
+  "type": "analysis.double_inequality",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "need:key.more_functions"
+  ],
+  "status": "missing",
+  "note": "0 ≤ k(x) ≤ x: ψ = x − k(x) increasing; a double claim on k = tan⁻¹, which no line reads"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "1",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "four limits, x = −1 picked"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "2a",
+  "type": "algebra.identification",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "f(x) = ax + b + c/(x+1): a = 1, b = −1, c = 4 by identification (a, b, c in lines)"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "2b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "body f(x) − (x − 1) = 4/(x + 1) → 0 at −∞ and +∞"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "2c",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "4/(x+1) > 0 ⇔ x > −1"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "3a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "3b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_variation top2). Was: two extrema f(−3) = −6 and f(1) = 2: fn_variation has one top line (a second top, or two steps)"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "4",
+  "type": "analysis.symmetry_centre",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(−2 − x) + f(x) = −4 written down by fn_rewrite (ref f(-2-x)+f(x)); domain symmetric about −1 picked"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "5",
+  "type": "analysis.tangent_equation",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:key.reals"
+  ],
+  "status": "ok",
+  "note": "y = −3x + 3"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "6",
+  "type": "drawing.curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-etu-1",
+  "q": "7",
+  "type": "analysis.solutions_count_parameter",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "graphical discussion of f(x) = m (HorizontalLineSweep in need:tpl.curve_read)"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "1a",
+  "type": "analysis.sign_on_interval",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "x² + 2x + 2 > 0 on ℝ with rewriteGoals (x+1)² + 1"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "1b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "conjugate then division by x at −∞, value −1, y = −1 picked"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "1c",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "body f(x) − (2x + 1) → 0, then f(x) − (2x + 1) > 0 on ℝ"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "2a.i",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "2a.ii",
+  "type": "analysis.double_inequality",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_relation lower). Was: 0 < f′(x) < 2 on ℝ: fn_relation takes one relation"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "2b.i",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "monotone, −1 ↗ +∞: no top line"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "2b.ii",
+  "type": "analysis.bijection",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "f(ℝ) = ]−1,+∞["
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "3a",
+  "type": "analysis.tangent_equation",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:key.reals"
+  ],
+  "status": "ok",
+  "note": "f(−1) = 0, f′(−1) = 1: y = x + 1"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "3b",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) − (x+1) = √((x+1)²+1) − 1 ≥ 0 on ℝ (rewriteGoals), contact at A picked"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "4a",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.calc",
+   "have:key.functions",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "φ = f − 3x strictly decreasing on ℝ (φ′ < 0 from 2a), α in ]1 ; 1,5[ with amplitude 1/2"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "4b",
+  "type": "algebra.equation_one_condition",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "extend",
+  "note": "workaround: f(x) = 3x ⇔ √(x²+2x+2) = 2x ⇔ 3x² − 2x − 2 = 0 ⇔ x = (1 + √7)/3 by fn_equiv on ]0,+∞[, written in x, not α (the trinôme's Δ step is the student's own; need:tpl.polynomial would guide it)"
+ },
+ {
+  "exercise": "4s-aa-etu-2",
+  "q": "5",
+  "type": "drawing.curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-pri-1",
+  "q": "1a",
+  "type": "analysis.primitive_find",
+  "needs": [
+   "need:tpl.primitive",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "missing",
+  "note": "polynomial: x³ − 2x² + x"
+ },
+ {
+  "exercise": "4s-aa-pri-1",
+  "q": "1b",
+  "type": "analysis.primitive_find",
+  "needs": [
+   "need:tpl.primitive",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "missing",
+  "note": "u′u³: (x²+x+3)⁴/4"
+ },
+ {
+  "exercise": "4s-aa-pri-1",
+  "q": "1c",
+  "type": "analysis.primitive_find",
+  "needs": [
+   "need:tpl.primitive",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "missing",
+  "note": "u′/u²: −1/(x − 2)"
+ },
+ {
+  "exercise": "4s-aa-pri-1",
+  "q": "1d",
+  "type": "analysis.primitive_find",
+  "needs": [
+   "need:tpl.primitive",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "missing",
+  "note": "u′/(2√u): √(x² + 5)"
+ },
+ {
+  "exercise": "4s-aa-pri-1",
+  "q": "1e",
+  "type": "analysis.primitive_find",
+  "needs": [
+   "need:tpl.primitive",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "missing",
+  "note": "(1/2)u′/u²: −1/(2(x²+2x+3))"
+ },
+ {
+  "exercise": "4s-aa-pri-1",
+  "q": "1f",
+  "type": "analysis.primitive_find",
+  "needs": [
+   "need:tpl.primitive",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "missing",
+  "note": "2√x − 1/x²"
+ },
+ {
+  "exercise": "4s-aa-pri-1",
+  "q": "2",
+  "type": "analysis.primitive_with_condition",
+  "needs": [
+   "need:tpl.primitive",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "k = −81/4"
+ },
+ {
+  "exercise": "4s-aa-pri-1",
+  "q": "3a",
+  "type": "analysis.primitive_check",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "G′ = g: derive G down to g (fn_derivative)"
+ },
+ {
+  "exercise": "4s-aa-pri-1",
+  "q": "3b",
+  "type": "analysis.primitive_with_condition",
+  "needs": [
+   "need:tpl.primitive",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "G(0) = −1, so G + 1"
+ },
+ {
+  "exercise": "4s-aa-pri-2",
+  "q": "1a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:line.param",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters with x and the parameter, fn_limit_lines param). F(x) = (ax² + bx + c)√(x+1): x and the parameters a, b, c in one line"
+ },
+ {
+  "exercise": "4s-aa-pri-2",
+  "q": "1b",
+  "type": "algebra.identification",
+  "needs": [
+   "need:tpl.polynomial",
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "5a = 2, 4a + 3b = 0, 2b + c = 0: a = 2/5, b = −8/15, c = 16/15"
+ },
+ {
+  "exercise": "4s-aa-pri-2",
+  "q": "2a",
+  "type": "analysis.primitive_with_condition",
+  "needs": [
+   "need:tpl.primitive",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "H = F − 16/15"
+ },
+ {
+  "exercise": "4s-aa-pri-2",
+  "q": "2b",
+  "type": "analysis.sign_from_monotony",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "H′ = f ≥ 0, H(0) = 0: the sign picked by cases (reason an.signe-monotone-zero), «sans calculer H(x)»"
+ },
+ {
+  "exercise": "4s-aa-pri-2",
+  "q": "3",
+  "type": "analysis.primitive_find",
+  "needs": [
+   "need:tpl.primitive",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "k = f − 2/√(x+1): F(x) − 4√(x+1)"
+ },
+ {
+  "exercise": "4s-aa-pri-3",
+  "q": "1",
+  "type": "analysis.monotony",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "F′ = f > 0 on ]0,+∞[ (fn_relation on f)"
+ },
+ {
+  "exercise": "4s-aa-pri-3",
+  "q": "2a",
+  "type": "analysis.derivative_composite",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "need:tpl.primitive"
+  ],
+  "status": "missing",
+  "note": "G = F(tan²x) with F known only by F′ = f and F(1) = 0 (it is 2 tan⁻¹√x − π/2): no expr for fn_derivative; also tan x/|tan x| = 1 only on ]0, π/2["
+ },
+ {
+  "exercise": "4s-aa-pri-3",
+  "q": "2b",
+  "type": "analysis.function_identity",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs",
+   "have:line.exact_real"
+  ],
+  "status": "ok",
+  "note": "Pack A (num_exact with round, the idea card names the law). Was: G′ = 2 so G = 2x + k, G(π/4) = F(1) = 0 gives k = −π/2"
+ },
+ {
+  "exercise": "4s-aa-pri-3",
+  "q": "3a",
+  "type": "analysis.value_at_point",
+  "needs": [
+   "need:tpl.primitive",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "F(3) = G(π/3) = π/6, F(1/3) = −π/6"
+ },
+ {
+  "exercise": "4s-aa-pri-3",
+  "q": "3b",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "need:tpl.primitive",
+   "have:line.exact_real",
+   "have:line.param",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "t = tan²x → +∞ when x → π/2⁻, F(t) = 2x − π/2 → π/2: t and x in one line"
+ },
+ {
+  "exercise": "4s-aa-pri-3",
+  "q": "4a",
+  "type": "trig.identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "tan²(π/2 − x) = 1/tan²x (radians)"
+ },
+ {
+  "exercise": "4s-aa-pri-3",
+  "q": "4b",
+  "type": "analysis.function_identity",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "need:tpl.primitive",
+   "have:line.param",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "F(t) + F(1/t) = G(x) + G(π/2 − x) = 0 with tan²x = t: t and x together"
+ },
+ {
+  "exercise": "4s-aa-pri-3",
+  "q": "5",
+  "type": "analysis.function_identity",
+  "needs": [
+   "need:tpl.primitive",
+   "need:key.more_functions",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "(Maths) F(t) = 2 tan⁻¹(√t) − π/2: tan⁻¹ is not in the parser"
+ },
+ {
+  "exercise": "4s-aa-ed-1",
+  "q": "1a",
+  "type": "analysis.diffeq_solve",
+  "needs": [
+   "need:tpl.diffeq",
+   "have:line.param",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "y′ = −3y + 2: x ↦ k e^(−3x) + 2/3, x and k in one line"
+ },
+ {
+  "exercise": "4s-aa-ed-1",
+  "q": "1b",
+  "type": "analysis.diffeq_initial_condition",
+  "needs": [
+   "need:tpl.diffeq",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "k = 1/3"
+ },
+ {
+  "exercise": "4s-aa-ed-1",
+  "q": "1c",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "f(x) = (1/3)e^(−3x) + 2/3 from 1b, value 2/3"
+ },
+ {
+  "exercise": "4s-aa-ed-1",
+  "q": "2a",
+  "type": "analysis.diffeq_check",
+  "needs": [
+   "have:proof.true_false",
+   "need:tpl.diffeq",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "vrai: y″ + 4y = 0 by substitution, y(0) = 1, y′(0) = 2, uniqueness"
+ },
+ {
+  "exercise": "4s-aa-ed-1",
+  "q": "2b",
+  "type": "analysis.diffeq_check",
+  "needs": [
+   "have:proof.true_false",
+   "need:tpl.diffeq",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "faux: y′(0) = −2 ≠ 2 (a counterexample value)"
+ },
+ {
+  "exercise": "4s-aa-ed-1",
+  "q": "2c",
+  "type": "analysis.diffeq_check",
+  "needs": [
+   "have:proof.true_false",
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_rewrite"
+  ],
+  "status": "extend",
+  "note": "workaround: y″ by fn_derivative twice, then fn_rewrite 4y″ + y down to 0 (need:tpl.diffeq is the proper piece)"
+ },
+ {
+  "exercise": "4s-aa-ed-1",
+  "q": "2d",
+  "type": "trig.identity",
+  "needs": [
+   "have:proof.true_false",
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "vrai: √2 cos(2x − π/4) = cos 2x + sin 2x (expr lines in radians)"
+ },
+ {
+  "exercise": "4s-aa-ed-2",
+  "q": "A1",
+  "type": "analysis.diffeq_particular_solution",
+  "needs": [
+   "need:tpl.diffeq",
+   "have:line.param",
+   "need:tpl.polynomial",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "g = ax + b: −2ax + (a − 2b) = 4x, a = −2, b = −1 by identification"
+ },
+ {
+  "exercise": "4s-aa-ed-2",
+  "q": "A2",
+  "type": "proof.equivalence",
+  "needs": [
+   "have:proof.equiv",
+   "have:proof.reasons",
+   "need:tpl.diffeq"
+  ],
+  "status": "missing",
+  "note": "φ solution of (E) ⇔ φ − g solution of (E₀): ⇔ claims on functions"
+ },
+ {
+  "exercise": "4s-aa-ed-2",
+  "q": "A3",
+  "type": "analysis.diffeq_solve",
+  "needs": [
+   "need:tpl.diffeq",
+   "have:line.param",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "k e^(2x) − 2x − 1, then f with f(0) = 0: k = 1"
+ },
+ {
+  "exercise": "4s-aa-ed-2",
+  "q": "A4",
+  "type": "analysis.inequality_for_all_x",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "e^(2x) − 2x − 1 ≥ 0 on ℝ"
+ },
+ {
+  "exercise": "4s-aa-ed-2",
+  "q": "B1",
+  "type": "analysis.diffeq_check",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_rewrite"
+  ],
+  "status": "extend",
+  "note": "workaround: h′ by fn_derivative, then fn_rewrite h′ + 2h down to 3e^(−2x) (need:tpl.diffeq is the proper piece)"
+ },
+ {
+  "exercise": "4s-aa-ed-2",
+  "q": "B2",
+  "type": "analysis.diffeq_solve",
+  "needs": [
+   "need:tpl.diffeq",
+   "have:line.param",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "(3x + k)e^(−2x), u(0) = 1: k = 1"
+ },
+ {
+  "exercise": "4s-aa-ed-2",
+  "q": "B3.i",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_variation topExact). Was: u′ = (1 − 6x)e^(−2x), top u(1/6) = (3/2)e^(−1/3) is not a fraction (rule 19)"
+ },
+ {
+  "exercise": "4s-aa-ed-2",
+  "q": "B3.ii",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "(3x + 1)e^(−2x) → 0 (croissances comparées)"
+ },
+ {
+  "exercise": "4s-aa-ed-3",
+  "q": "A1",
+  "type": "analysis.diffeq_solve",
+  "needs": [
+   "need:tpl.diffeq",
+   "have:line.param",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "q′ = −kq, q(0) = 15: q(t) = 15e^(−kt), t and k together"
+ },
+ {
+  "exercise": "4s-aa-ed-3",
+  "q": "A2",
+  "type": "algebra.equation_one_condition",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:key.relations",
+   "have:key.functions",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). 15e^(−k) = 9 ⇔ k = ln(5/3): an ⇔ chain in the letter k"
+ },
+ {
+  "exercise": "4s-aa-ed-3",
+  "q": "A3a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:key.functions",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). 15e^(−t ln(5/3)) = 15 × 0,6ᵗ: an expression in t"
+ },
+ {
+  "exercise": "4s-aa-ed-3",
+  "q": "A3b",
+  "type": "algebra.inequation_one_condition",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:key.relations",
+   "have:key.functions",
+   "have:line.letters",
+   "have:line.exact_real",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). q(t) < 2 ⇔ t > ln(7,5)/ln(5/3) ≈ 3,944, then 3 h 57 min: ⇔ chain in t, the threshold converted to hours and minutes"
+ },
+ {
+  "exercise": "4s-aa-ed-3",
+  "q": "B1",
+  "type": "analysis.diffeq_solve",
+  "needs": [
+   "need:tpl.diffeq",
+   "have:line.param",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "y′ = −ky + 3: C e^(−kt) + 3/k, p(0) = 0"
+ },
+ {
+  "exercise": "4s-aa-ed-3",
+  "q": "B2a",
+  "type": "analysis.variation_and_limit",
+  "needs": [
+   "have:line.letters",
+   "have:line.exact_real",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). p′ = 3e^(−kt) > 0, lim p = 3/ln(5/3) ≈ 5,87 mg, interpreted: lines in t, a non-fraction limit"
+ },
+ {
+  "exercise": "4s-aa-ed-3",
+  "q": "B2b",
+  "type": "algebra.inequation_one_condition",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:key.relations",
+   "have:key.functions",
+   "have:line.letters",
+   "have:line.exact_real",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). p(t) ≥ 5 ⇔ t ≥ −ln(1 − 5k/3)/k ≈ 3,732, so 3 h 44 min"
+ },
+ {
+  "exercise": "4s-aa-ed-3",
+  "q": "B3a",
+  "type": "integrals.value_by_primitive",
+  "needs": [
+   "need:line.integral",
+   "need:tpl.primitive",
+   "have:line.letters",
+   "have:line.exact_real",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "∫₀¹⁰ p(t) dt = (3/k)(10 − (1 − e^(−10k))/k)"
+ },
+ {
+  "exercise": "4s-aa-ed-3",
+  "q": "B3b",
+  "type": "integrals.mean_value",
+  "needs": [
+   "need:tpl.integral_bounds",
+   "need:line.integral",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "mean value ≈ 4,73 mg"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "A1",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_variation",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "u′ = (1 + x)e^x; «sens de variation» only, no top line"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "A2",
+  "type": "analysis.sign_from_monotony",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs",
+   "have:line.exact_real"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_variation topExact). Was: minimum u(−1) = 1 − 1/e > 0 is not a fraction (rule 19); the claim 1 + xe^x > 0 itself is a fn_relation"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B1a",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B1b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "body f(x) + x = ln(1 + xe^x) → 0 at −∞"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B1c",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "ln(1 + xe^x) > 0 ⇔ x > 0; common point O picked"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B2a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) = ln(x + e^(−x))"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B2b",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "lim f = +∞, f(x)/x → 0 via ln x/x + (1/x) ln(1 + e^(−x)/x); branche parabolique (O, i) picked"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B3a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B3b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "top f(0) = 0"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B4a",
+  "type": "analysis.equation_solutions_count",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "exactly two solutions α < 0 < β read from the printed table of h: bijection on each side, picks"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B4b",
+  "type": "analysis.second_derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_derivative derivative name). Was: f″ = h(x)e^x/(1 + xe^x)² by fn_derivative with expr = f′: read back as f′(x), no f″ label"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B4c",
+  "type": "analysis.inflection_point",
+  "needs": [
+   "need:tpl.analysis_small",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "f″ has the sign of h: changes sign at α and β"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B5a",
+  "type": "drawing.place_points",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot",
+   "need:tpl.curve_draw"
+  ],
+  "status": "missing",
+  "note": "place A on (T_A) at abscissa α and B on (T_B) at β on the annex figure"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B5b",
+  "type": "drawing.curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B6a",
+  "type": "analysis.double_inequality",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (fn_relation lower). Was: ln x ≤ f(x) ≤ ln x + ln(1 + e^(−1)) on [1,+∞[: one relation per fn_relation"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2022p4",
+  "q": "B6b",
+  "type": "integrals.limit_of_area",
+  "needs": [
+   "need:line.integral",
+   "need:tpl.integral_bounds",
+   "need:tpl.ipp",
+   "have:line.letters",
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "integrate 6a on [1,λ], ∫ ln x = λ ln λ − λ + 1 by parts; lim A_λ = +∞, lim A_λ/(λ ln λ) = 1 (lim lines in λ)"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A1a",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "lim at 0⁺ = −∞, x = 0 picked"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A1b",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x)/x → +∞: branche parabolique (O, j)"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A2a",
+  "type": "analysis.monotony",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "f′(x) = 1 + 1/x² + e^(x−1) > 0"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A2b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "monotone: no top line"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A3a",
+  "type": "analysis.bijection",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "f(]0,+∞[) = ℝ, so f⁻¹ is defined on ℝ"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A3b",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.calc",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "0,6 < α < 0,7"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A3c",
+  "type": "reading.sign_table",
+  "needs": [
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "position read on the printed sign table of f(x) − x; the common point (1 ; 1) picked"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A3d",
+  "type": "drawing.reciprocal_curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot",
+   "need:tpl.reciprocal"
+  ],
+  "status": "missing",
+  "note": "(ζ_f) and (Γ) by symmetry about Δ (InverseMirror)"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A4a",
+  "type": "integrals.area",
+  "needs": [
+   "need:line.integral",
+   "need:tpl.primitive",
+   "have:line.relation_const",
+   "need:comp.AreaUnderCurve",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "primitive x²/2 − ln x + e^(x−1), area 3/2 − α²/2 + ln α − e^(α−1): α inside the lines"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "A4b",
+  "type": "integrals.area",
+  "needs": [
+   "need:line.integral",
+   "need:tpl.reciprocal",
+   "have:line.relation_const",
+   "need:comp.AreaUnderCurve",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "∫₀¹ f⁻¹ = 1 − 𝒜 by the symmetry (reason in.symetrie-aires)"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "B1a",
+  "type": "analysis.inequality_for_all_x",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "1/x² + e^(x−1) ≤ 5 on [1/2, 1]"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "B1b",
+  "type": "analysis.monotony",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "g′ = (1/6)(5 − 1/x² − e^(x−1)) ≥ 0"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "B2a",
+  "type": "sequences.induction_bound",
+  "needs": [
+   "have:proof.induction",
+   "have:proof.reasons",
+   "need:line.sequence",
+   "need:engine.sequences",
+   "have:line.relation_const",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "α ≤ uₙ ≤ 1 with g(α) = α"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "B2b",
+  "type": "sequences.monotony",
+  "needs": [
+   "need:tpl.sequence_study",
+   "need:line.sequence",
+   "need:engine.sequences",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "uₙ₊₁ − uₙ = −f(uₙ)/6 ≤ 0"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2026p4",
+  "q": "B2c",
+  "type": "sequences.limit",
+  "needs": [
+   "need:tpl.sequence_study",
+   "need:line.limit_n",
+   "need:line.sequence",
+   "have:line.relation_const",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "decreasing and bounded below, ℓ = g(ℓ) gives ℓ = α"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "I1a",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "lim at −2⁺ = +∞, x = −2 picked"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "I1b",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "lim f = +∞ and lim f(x)/x = 1 (ln(x+2)/x → 0)"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "I1c",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "body f(x) − x = −ln(x+2) → −∞: branche parabolique de direction Δ picked"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "I2a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "I2b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "ok",
+  "note": "top f(−1) = −1"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "I2c",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.calc",
+   "have:key.functions",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1: fn_encadrement constant: \"β\" for the printed 1,1 < β < 1,2"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "I3a",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "−ln(x+2) > 0 ⇔ x < −1; common point (−1 ; −1) picked"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "I3b",
+  "type": "drawing.curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "I4",
+  "type": "integrals.area",
+  "needs": [
+   "need:line.integral",
+   "need:tpl.primitive",
+   "have:line.relation_const",
+   "need:comp.AreaUnderCurve",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "∫ from −1 to β of ln(x+2) = β² + β − 1 using ln(β + 2) = β"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "II1a",
+  "type": "sequences.induction_bound",
+  "needs": [
+   "have:proof.induction",
+   "have:proof.reasons",
+   "need:line.sequence",
+   "need:engine.sequences"
+  ],
+  "status": "missing",
+  "note": "uₙ ≥ −1"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "II1b",
+  "type": "sequences.monotony",
+  "needs": [
+   "need:tpl.sequence_study",
+   "need:line.sequence",
+   "need:engine.sequences",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "uₙ₊₁ − uₙ = −ln(uₙ + 2) ≤ 0"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "II1c",
+  "type": "sequences.limit",
+  "needs": [
+   "need:tpl.sequence_study",
+   "need:line.limit_n",
+   "need:line.sequence",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "ℓ = f(ℓ) gives ℓ = −1"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "II2a",
+  "type": "sequences.identity",
+  "needs": [
+   "need:line.sequence"
+  ],
+  "status": "missing",
+  "note": "ln(2 + u_k) = u_k − u_{k+1} from the recurrence"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "II2b",
+  "type": "sequences.telescoping",
+  "needs": [
+   "need:line.sequence",
+   "need:tpl.sequence_study",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "ln vₙ = Σ ln(2 + u_k) = −uₙ₊₁ (telescoping Σ)"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2023c4",
+  "q": "II2c",
+  "type": "sequences.limit",
+  "needs": [
+   "need:line.limit_n",
+   "need:line.sequence",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "vₙ = e^(−uₙ₊₁) → e"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "I1a",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "lim at 0⁺ = −∞, x = 0 picked"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "I1b",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x)/x → +∞: branche parabolique (O, j)"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "I2a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "I2b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "monotone (f(1) = 0 is not a top): no top line"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "I3a",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) − F(x) = −e^x/x² < 0 on ]0,+∞["
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "I3b",
+  "type": "analysis.primitive_check",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "derive F = e^x/x down to f"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "II1a",
+  "type": "drawing.place_points",
+  "needs": [
+   "need:tpl.curve_draw",
+   "have:comp.FunctionPlot",
+   "have:line.exact_real"
+  ],
+  "status": "missing",
+  "note": "construct A(2, f(2)) and B(1/2, f(1/2)) from (C_F): f(2) = F(2)/2 = e²/4, f(1/2) = −F(1/2) = −2√e"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "II1b",
+  "type": "drawing.curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok",
+  "note": "the point of abscissa 1 marked"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "II2a",
+  "type": "drawing.shade_region",
+  "needs": [
+   "need:tpl.curve_read",
+   "need:comp.AreaUnderCurve"
+  ],
+  "status": "missing",
+  "note": "hachurer S(α) on the annex figure"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "II2b",
+  "type": "integrals.area_with_parameter",
+  "needs": [
+   "need:line.integral",
+   "have:line.letters",
+   "have:line.exact_real",
+   "need:comp.AreaUnderCurve",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "A(α) = ∫₁^α f = F(α) − e, α a free real > 1"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "II2c",
+  "type": "integrals.area_with_parameter",
+  "needs": [
+   "need:line.integral",
+   "have:line.letters",
+   "have:line.exact_real",
+   "need:comp.AreaUnderCurve",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "t ∈ ]0,1[: f ≤ 0 on [t,1], A(t) = F(t) − e"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "II2d",
+  "type": "drawing.place_points",
+  "needs": [
+   "need:tpl.curve_draw",
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "construct t₀ with F(t₀) = F(α) on (C_F) and report it on the axis"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "II3a",
+  "type": "reading.monotony",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "missing",
+  "note": "F decreasing on ]0,1] read on (C_F)"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "II3b",
+  "type": "sequences.encadrement",
+  "needs": [
+   "need:tpl.integral_bounds",
+   "need:line.integral",
+   "have:line.param",
+   "need:line.sequence",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "(1/(n+1))e^(1/n) ≤ uₙ ≤ (1/n)e^(1/(n+1)): bounds 1/(n+1), 1/n and x in one line"
+ },
+ {
+  "exercise": "4s-aa-bac-se-2025p4",
+  "q": "II3c",
+  "type": "sequences.limit_squeeze",
+  "needs": [
+   "need:line.limit_n",
+   "need:line.sequence",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "lim uₙ = 0 and lim n·uₙ = 1 (gendarmes)"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "A1",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "lim at 0⁺ and +∞ of x² + 2 − ln x"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "A2a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "target 2(x − √2/2)(x + √2/2)/x"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "A2b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:line.exact_real"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_variation topExact). Was: top g(√2/2) = 5/2 + (1/2) ln 2 is not a fraction (rule 19)"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "A2c",
+  "type": "analysis.sign_from_monotony",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.inputs",
+   "have:line.exact_real"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_variation topExact). Was: from the minimum 5/2 + (1/2) ln 2 > 0 (not a fraction); the claim g(x) > 0 itself is a fn_relation"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B1a",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "x = 0 picked"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B1b",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "lim f = +∞, body f(x) − x = (ln x − 1)/x → 0"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B1c",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "(ln x − 1)/x > 0 ⇔ x > e on ]0,+∞[; common point (e ; e) picked"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B2a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "f′ = g(x)/x²"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B2b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "monotone: no top line"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B3",
+  "type": "analysis.bijection",
+  "needs": [
+   "need:tpl.reciprocal",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "f(]0,+∞[) = ℝ"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B4",
+  "type": "drawing.reciprocal_curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot",
+   "need:tpl.reciprocal"
+  ],
+  "status": "missing",
+  "note": "C_f and C_{f⁻¹} by symmetry (InverseMirror)"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B5a",
+  "type": "analysis.primitive_check",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "derive F down to f"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B5b",
+  "type": "integrals.value_by_primitive",
+  "needs": [
+   "need:line.integral",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "S = F(e) − F(1) = e²/2 − 1"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2023p4",
+  "q": "B5c",
+  "type": "integrals.area",
+  "needs": [
+   "need:line.integral",
+   "need:tpl.reciprocal",
+   "need:comp.AreaUnderCurve",
+   "have:line.exact_real",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "𝒜 = 2(e²/2 − S) = 2 by the symmetry about Δ (triangle minus S, twice)"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "1",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x)/x = 1 + (ln x)² → +∞: branche parabolique (O, j)"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "2a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "x + (√x ln x)²"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "2b",
+  "type": "analysis.continuity_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:proof.reasons"
+  ],
+  "status": "ok",
+  "note": "lim at 0⁺ of x + x(ln x)² = 0 (xⁿ ln x lemma) = f(0), given in the statement: one side, no junction of formulas"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "3",
+  "type": "analysis.derivability_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "rate 1 + (ln x)² → +∞ at 0⁺ (fn_limit_lines on a rate body, as bac2023c-ex3 q2); demi-tangente verticale picked"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "4a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "(1 + ln x)²"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "4b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "strictly increasing (f′ = 0 only at 1/e): no top line; f(1/e) = 2/e is printed in question 5"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "5",
+  "type": "analysis.inflection_point",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "need:tpl.analysis_small"
+  ],
+  "status": "missing",
+  "note": "f″ = 2(1 + ln x)/x by fn_derivative on f′ (read back as f′), sign change at 1/e"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "6a",
+  "type": "analysis.tangent_equation",
+  "needs": [
+   "have:tpl.fn_tangent",
+   "have:line.real_value",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:key.reals"
+  ],
+  "status": "ok",
+  "note": "f(1) = 1, f′(1) = 1: y = x"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "6b",
+  "type": "analysis.relative_position",
+  "needs": [
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) − x = x(ln x)² ≥ 0 on ]0,+∞[; common points O and A picked"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "7",
+  "type": "drawing.curve_with_tangent",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot",
+   "need:tpl.curve_draw"
+  ],
+  "status": "missing",
+  "note": "draw the horizontal tangent at I (y = 2/e) on the annex, then the curve"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "8a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "2f(x) = xf′(x) + f(x) − 2x ln x, with f and f′ written out"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "8b",
+  "type": "integrals.area_with_parameter",
+  "needs": [
+   "need:line.integral",
+   "have:line.param",
+   "need:comp.AreaUnderCurve",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "2A(λ) = [x f(x)] from λ to 1 − J: x and λ in one line"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "8c",
+  "type": "integrals.by_parts",
+  "needs": [
+   "need:tpl.ipp",
+   "need:line.integral",
+   "have:line.param",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "J = λ²/2 − λ² ln λ − 1/2"
+ },
+ {
+  "exercise": "4s-aa-bac-st-2026p4",
+  "q": "8d",
+  "type": "analysis.limit_at_point",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). lim A(λ) at 0⁺ = 3/4 (λ ln λ → 0): the lim line reads x only"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "1a",
+  "type": "analysis.limit_at_infinity",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "lim at 0⁺ and +∞ of 1 + 1/x − x − ln x"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "1b",
+  "type": "analysis.monotony",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_relation",
+   "have:line.relation",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "g′ = −1/x² − 1 − 1/x < 0"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "1c",
+  "type": "analysis.root_encadrement",
+  "needs": [
+   "have:tpl.fn_encadrement",
+   "have:line.encadrement",
+   "have:key.alpha",
+   "have:key.calc",
+   "have:key.functions",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "1,3 < α < 1,4"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "1d",
+  "type": "analysis.sign_from_monotony",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "sign table of g from α, picked"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "2a",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "x = 0 picked"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "2b",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "2c",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "lim at +∞ = 0, y = 0 picked"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "3a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "f′ = e^(−x) g(x)"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "3b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "maximum f(α) written as f(α) in the picked table (α has no closed form): no top line"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "4a",
+  "type": "analysis.sign_claim",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "α > 1 so ln α > 0 and f(α) = (α + ln α)e^(−α) > 0: picked claims"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "4b",
+  "type": "analysis.equation_solutions_count",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "bijection on ]0, α] onto ]−∞, f(α)], no zero on [α,+∞[ (f > 0)"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "4c",
+  "type": "analysis.constant_relation",
+  "needs": [
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:line.relation_const",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines constants, num_claim). f(β) = 0 ⇔ β + ln β = 0"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "4d",
+  "type": "analysis.constant_relation",
+  "needs": [
+   "have:line.relation_const",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines constants, num_claim). f′(β) = e^(−β)g(β) with ln β = −β and e^(−β) = β gives 1 + β"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2025p4",
+  "q": "5",
+  "type": "drawing.curve_with_tangent",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot",
+   "need:tpl.curve_draw"
+  ],
+  "status": "missing",
+  "note": "T through B directed by u(1 ; 1 + β), then the curve"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "1",
+  "type": "reading.value_and_sign",
+  "needs": [
+   "need:tpl.curve_read",
+   "have:comp.FunctionPlot",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "g(−ln 2) = 0 and the sign of g read on the annex curve"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "2a",
+  "type": "analysis.asymptote",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "lim at −∞ = 0, y = 0 picked"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "2b",
+  "type": "analysis.infinite_branch",
+  "needs": [
+   "have:tpl.fn_limit_lines",
+   "have:line.limit",
+   "have:key.limit",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x)/x → +∞: branche parabolique (O, j)"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "3a",
+  "type": "analysis.derivative",
+  "needs": [
+   "have:tpl.fn_derivative",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "f′ = 2e^x g(x)"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "3b",
+  "type": "analysis.variation_table",
+  "needs": [
+   "have:tpl.fn_variation",
+   "have:generic.cards",
+   "have:line.real_value",
+   "have:key.reals",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "top at −ln 2 (`at` as the constant \"-ln(2)\"), f(−ln 2) = −1/2"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "4a.i",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "f(x) − g(x) = 2[(e^x − 1)² − 1/2]"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "4a.ii",
+  "type": "algebra.equation_two_solutions",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:line.solution_set",
+   "have:line.exact_real",
+   "have:generic.inputs",
+   "have:key.sets"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (fn_equiv set: true). (e^x − 1)² = 1/2 gives x = ln((2 ∓ √2)/2): two solutions, ordinates 1 ∓ √2"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "4b",
+  "type": "analysis.sign_on_interval",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions",
+   "have:tpl.fn_value",
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "Pack A (fn_value). Was: f(0) = 0 is a plain value step; the sign itself is fn_equiv 2e^x(e^x − 1) > 0 ⇔ x > 0"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "4c",
+  "type": "drawing.curve",
+  "needs": [
+   "have:tpl.fn_sketch",
+   "have:comp.FunctionPlot"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "5a",
+  "type": "analysis.rewrite_identity",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "f = (1/2)(f′ − g′) with f′ and g′ written out"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "5b",
+  "type": "integrals.area",
+  "needs": [
+   "need:line.integral",
+   "need:comp.AreaUnderCurve",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "I = ∫ from −ln 2 to 0 of −f = 1/4 (primitive (f − g)/2 from 5a)"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "5c",
+  "type": "integrals.area_with_parameter",
+  "needs": [
+   "need:line.integral",
+   "have:line.letters",
+   "need:comp.AreaUnderCurve",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "I_α = (1/2)(f(α) − g(α)) + 1/4, α a free real < −ln 2"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "5d",
+  "type": "algebra.equation_one_condition",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:key.relations",
+   "have:key.functions",
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). I_α = I ⇔ (e^α − 1)² = 1/2 ⇔ α = ln((2 − √2)/2) for α < −ln 2: an ⇔ chain in α"
+ },
+ {
+  "exercise": "4s-aa-bac-si-2022p4",
+  "q": "5e",
+  "type": "drawing.shade_region",
+  "needs": [
+   "need:tpl.curve_read",
+   "need:comp.AreaUnderCurve"
+  ],
+  "status": "missing",
+  "note": "hachurer D and D_α"
+ }
+]

@@ -1375,7 +1375,14 @@ export const ExerciseSchema = z
      * The bac section of the exam paper: two papers of the same session both
      * have an «Exercice 2» (picker tag, lesson and sheet subtitles).
      */
-    section: z.enum(['mathematiques', 'sciences-experimentales']).optional(),
+    section: z
+      .enum([
+        'mathematiques',
+        'sciences-experimentales',
+        'sciences-techniques',
+        'sciences-informatique',
+      ])
+      .optional(),
     /**
      * The opening the whole exercise shares, exam French: only the text
      * printed before question 1. A part's own opening is its paper `intro`;

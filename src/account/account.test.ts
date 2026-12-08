@@ -1,4 +1,5 @@
 import { CATALOG } from '../app/exercises';
+import { trackFor } from '../content/curriculum';
 import { memoryStore } from '../storage/kv';
 import { badCodeChars, formatCode, isCodeShape, normalizeCode } from './code';
 import { fakeAccountService } from './fakeService';
@@ -188,11 +189,15 @@ describe('the open exercises', () => {
     const open = defaultOpen(sc, CATALOG);
     expect(open).toHaveLength(3);
     expect(open.every(id => ids.includes(id))).toBe(true);
-    // His section's two exercises come first.
-    expect(open.slice(0, 2).sort()).toEqual([
-      'bac2022c-sc-ex2',
-      'bac2022p-sc-ex2',
-    ]);
+    // His class's exercises come first, in the order of its chapters (the
+    // shared ln exercise, then the bac Sc. exp. papers), then the app's others.
+    const ofClass = trackFor(sc.year, sc.section)!.chapters.flatMap(c =>
+      c.exercises.map(e => e.id),
+    );
+    expect(ofClass.length).toBeGreaterThanOrEqual(2);
+    expect(open.slice(0, Math.min(3, ofClass.length))).toEqual(
+      ofClass.slice(0, 3),
+    );
   });
 
   it('no class yet: the first 3 of the app', () => {

@@ -276,3 +276,53 @@ describe('2.b, E(X), E(X²) and V(X) (num_moments)', () => {
     );
   });
 });
+
+// Pack 0 (docs/content/MISSING_PIECES.md 0.13): p(E) for a general event.
+// 3s-discret-pro-3 q1b: 9 sweets (4 mint = 1, 3 lemon = 2, 2 orange = 3),
+// 3 drawn at once; B « deux à deux différents »: one of each, 4 × 3 × 2 = 24.
+describe('num_same with when: an event of the draw (3s-discret-pro-3 q1b, B)', () => {
+  const SWEETS = [1, 1, 1, 1, 2, 2, 2, 3, 3];
+  const ALL_DIFFERENT = {
+    id: 'and',
+    args: {
+      events: [
+        { id: 'any_value', args: { value: 1 } },
+        { id: 'any_value', args: { value: 2 } },
+        { id: 'any_value', args: { value: 3 } },
+      ],
+    },
+  };
+  const g = graphOf('num_same', {
+    balls: SWEETS,
+    k: 3,
+    when: ALL_DIFFERENT,
+    reads: ['4*3*2', 'C(4,1)*C(3,1)*C(2,1)'],
+    event: 'B',
+  });
+
+  it('counts the event with the engine: 24 of 84, p(B) = 2/7', () => {
+    expect(g.cards).toEqual(['total', 'fav', 'ratio']);
+    expect(value(g, 'total')).toEqual(frac(84));
+    expect(value(g, 'fav')).toEqual(frac(24));
+    expect(value(g, 'result')).toEqual(frac(2, 7));
+    expect(g.nodes.find(n => n.id === 'result')!.label).toBe('p(B)');
+    expect(judge(g, 'fav', '4*3*2 = 24')).toMatchObject({ kind: 'credit', completes: true });
+    expect(judge(g, 'ratio', '24/84 = 2/7')).toMatchObject({ kind: 'credit', completes: true });
+    expect(slip(judge(g, 'ratio', '84/24 = 7/2'))).toBe('swap_numerator_denominator');
+    expect(slip(judge(g, 'ratio', '24/504 = 1/21'))).toBe('ordered_instead_of_groups');
+  });
+
+  it('refuses a reading that is not the count, an event that never holds, a bad event', () => {
+    const base = { balls: SWEETS, k: 3, when: ALL_DIFFERENT };
+    expect(() => graphOf('num_same', { ...base, reads: ['4*3'] })).toThrow();
+    expect(() =>
+      graphOf('num_same', { balls: SWEETS, k: 3, when: { id: 'any_value', args: { value: 7 } } }),
+    ).toThrow();
+    expect(() => graphOf('num_same', { ...base, when: { id: 'nothing' } })).toThrow();
+  });
+
+  it('leaves num_same without when as it was', () => {
+    expect(SAME.nodes.map(n => n.id)).toEqual(['ord', 'orderings', 'total', 'fav', 'result']);
+    expect(value(SAME, 'fav')).toEqual(frac(1));
+  });
+});

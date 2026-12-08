@@ -1,0 +1,4674 @@
+{
+  "id": "3s-generalites-ex4",
+  "contentVersion": "3s-generalites-ex4-0.1.0",
+  "reviewed": false,
+  "title": {
+    "fr": "Exercice 4 : QCM, ensemble de définition, parité, minimum",
+    "ar": [
+      {
+        "ar": "تمرين "
+      },
+      {
+        "fr": "QCM"
+      }
+    ]
+  },
+  "number": 4,
+  "subject": "analysis",
+  "warmup": {
+    "start": [
+      "w_sqrt",
+      "w_abs",
+      "w_square"
+    ],
+    "questions": [
+      {
+        "id": "w_sqrt",
+        "skill": "inequalities",
+        "topic": "racine carrée",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "وين "
+            },
+            {
+              "fr": "la racine carrée"
+            },
+            {
+              "ar": " هذي موجودة؟"
+            }
+          ],
+          "simple": "Où cette racine carrée existe-t-elle ?",
+          "math": "\\sqrt{x - 5}"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "k_ge",
+              "text": {
+                "math": "x \\geq 5"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "k_gt0",
+              "text": {
+                "math": "x \\geq 0"
+              },
+              "truth": "false",
+              "means": "thinks the variable itself must be positive under a root"
+            },
+            {
+              "id": "k_le",
+              "text": {
+                "math": "x \\leq 5"
+              },
+              "truth": "false",
+              "means": "reverses the inequality when solving under a root"
+            }
+          ]
+        }
+      },
+      {
+        "id": "w_abs",
+        "skill": "order-of-operations",
+        "topic": "valeur absolue",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "قدّاش تساوي؟"
+            }
+          ],
+          "simple": "Combien ça vaut ?",
+          "math": "|-6|"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "k_6",
+              "text": {
+                "math": "6"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "k_m6",
+              "text": {
+                "math": "-6"
+              },
+              "truth": "false",
+              "means": "thinks the absolute value keeps the minus sign"
+            },
+            {
+              "id": "k_0",
+              "text": {
+                "math": "0"
+              },
+              "truth": "false",
+              "means": "confuses the absolute value with a sum of opposites"
+            }
+          ]
+        }
+      },
+      {
+        "id": "w_square",
+        "skill": "inequalities",
+        "topic": "carré",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "شنوّة أصغر "
+            },
+            {
+              "fr": "valeur"
+            },
+            {
+              "ar": " ممكنة لـ"
+            }
+          ],
+          "simple": "Quelle est la plus petite valeur possible de",
+          "math": "(x + 5)^{2}"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "k_0",
+              "text": {
+                "math": "0"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "k_25",
+              "text": {
+                "math": "25"
+              },
+              "truth": "false",
+              "means": "evaluates the square at x = 0 and takes it as the smallest value"
+            },
+            {
+              "id": "k_m5",
+              "text": {
+                "math": "-5"
+              },
+              "truth": "false",
+              "means": "takes the number inside the square as its smallest value"
+            }
+          ]
+        }
+      }
+    ],
+    "done": {
+      "clean": {
+        "ar": [
+          {
+            "ar": "اللي يلزم للتمرين واضح عندك. نبداو."
+          }
+        ],
+        "simple": "Ce qu'il faut pour l'exercice est clair pour toi. On commence."
+      },
+      "gaps": {
+        "ar": [
+          {
+            "ar": "عرفنا وين نبداو. اللي ما كانش واضح، نراجعوه مع بعضنا كي نوصلولو في التمرين."
+          }
+        ],
+        "simple": "On sait par où commencer. Ce qui n'était pas clair, on le revoit ensemble quand on y arrive dans l'exercice."
+      }
+    },
+    "reviewed": false
+  },
+  "statement": {
+    "fr": "Pour chaque question, une seule des trois réponses est exacte. Indiquer laquelle, en justifiant."
+  },
+  "paper": {
+    "source": "Exercice d'entraînement, 3ème année : généralités sur les fonctions",
+    "points": 8,
+    "parts": [
+      {
+        "intro": [
+          {
+            "fr": "Soit f la fonction définie par",
+            "math": "f(x) = \\frac{\\sqrt{4 - x}}{x + 1}"
+          }
+        ],
+        "questions": [
+          {
+            "id": "gn4Q1",
+            "label": "1",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "L'ensemble de définition de f est : a) ]−∞, 4] ; b) ]−∞, −1[ ∪ ]−1, 4] ; c) [4, +∞[."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "intro": [
+          {
+            "fr": "Soit g la fonction définie sur ℝ* par",
+            "math": "g(x) = \\frac{x^{2} - 1}{|x|}"
+          }
+        ],
+        "questions": [
+          {
+            "id": "gn4Q2",
+            "label": "2",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "La fonction g, définie sur ℝ*, est : a) paire ; b) impaire ; c) ni paire ni impaire."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "intro": [
+          {
+            "fr": "Soit q la fonction définie sur ℝ par",
+            "math": "q(x) = x^{2} - 4x + 7"
+          }
+        ],
+        "questions": [
+          {
+            "id": "gn4Q3",
+            "label": "3",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "La fonction q, définie sur ℝ, admet pour minimum : a) 7 ; b) 3 ; c) −4."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "intro": [
+          {
+            "fr": "Soit f une fonction strictement décroissante sur ℝ telle que",
+            "math": "f(3) = 0"
+          }
+        ],
+        "questions": [
+          {
+            "id": "gn4Q4",
+            "label": "4",
+            "status": "soon",
+            "wording": [
+              {
+                "fr": "Alors : a) f(x) ≥ 0 pour tout x ≤ 3 ; b) f(x) ≥ 0 pour tout x ≥ 3 ; c) f(2) < f(4)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "values": {
+    "q0": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x^2-4x+7",
+        "x": 0
+      }
+    },
+    "q2": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x^2-4x+7",
+        "x": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "r_dom",
+      "statement": {
+        "math": "D_f = ]-\\infty, -1[ \\cup ]-1, 4]"
+      }
+    },
+    {
+      "id": "r_par",
+      "statement": {
+        "fr": "g est paire"
+      }
+    },
+    {
+      "id": "r_min",
+      "statement": {
+        "math": "q(x) \\geq q(2) = \\val{q2}"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "gn4Q1",
+      "goal": {
+        "fr": "L'ensemble de définition de f est : a) ]−∞, 4] ; b) ]−∞, −1[ ∪ ]−1, 4] ; c) [4, +∞[."
+      },
+      "expected": "r_dom",
+      "uses": [],
+      "groups": [
+        {
+          "id": "g1",
+          "steps": [
+            {
+              "id": "s1",
+              "blockId": "gn4-gn4Q1-s1",
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "3s-generalites-ex4-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "skills": [
+                "writing-conclusion"
+              ],
+              "kind": "text",
+              "text": {
+                "ar": [
+                  {
+                    "ar": "فيها "
+                  },
+                  {
+                    "fr": "racine carrée"
+                  },
+                  {
+                    "ar": " وفيها كسر: كل وحدة عندها شرط."
+                  }
+                ],
+                "math": "f(x) = \\frac{\\sqrt{4 - x}}{x + 1}",
+                "simple": "Il y a une racine carrée et un quotient : chacun a sa condition."
+              }
+            },
+            {
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "3s-generalites-ex4-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "kind": "method",
+              "id": "mgn4Q1",
+              "blockId": "gn4-gn4Q1-m",
+              "skills": [
+                "writing-conclusion"
+              ],
+              "opening": {
+                "route": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نبداو بخطة: نرتّبو الخطوات قبل ما نكتبو."
+                      }
+                    ],
+                    "simple": "On commence par un plan : on range les étapes avant d'écrire."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الشروط باش "
+                      },
+                      {
+                        "fr": "f(x)"
+                      },
+                      {
+                        "ar": " يكون موجود."
+                      }
+                    ],
+                    "simple": "On écrit les conditions pour que f(x) existe."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نحلّو الشرط متاع "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On résout la condition de la racine carrée."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نقراو "
+                      },
+                      {
+                        "fr": "l'ensemble de définition"
+                      },
+                      {
+                        "ar": " ونختارو الجواب."
+                      }
+                    ],
+                    "simple": "On lit l'ensemble de définition et on choisit la réponse."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "وفي الآخر نحلّو سؤالين شبيهين وحدنا."
+                      }
+                    ],
+                    "simple": "À la fin, on fait seuls deux questions semblables."
+                  }
+                ],
+                "help": {
+                  "ar": [
+                    {
+                      "ar": "كان ما عرفتش، اضغط على "
+                    },
+                    {
+                      "fr": "Je ne sais pas"
+                    },
+                    {
+                      "ar": " ونمشيو خطوة بخطوة."
+                    }
+                  ],
+                  "simple": "Si tu bloques, appuie sur « Je ne sais pas » et on avance pas à pas."
+                }
+              },
+              "plan": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الخطة"
+                    }
+                  ],
+                  "simple": "Le plan"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نرتّبو الخطوات"
+                      }
+                    ],
+                    "simple": "On range les étapes"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كل خطوة تستعمل اللي قبلها"
+                      }
+                    ],
+                    "simple": "Chaque étape utilise celle d'avant"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "رتّب الخطوات: شنوّة نعملو الأوّل، وشنوّة من بعد؟"
+                    }
+                  ],
+                  "simple": "Range les étapes : qu'est-ce qu'on fait d'abord, et ensuite ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "قبل كل شي: شنوّة يلزم باش "
+                      },
+                      {
+                        "fr": "f(x)"
+                      },
+                      {
+                        "ar": " يكون موجود."
+                      }
+                    ],
+                    "simple": "D'abord : ce qu'il faut pour que f(x) existe."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "الشروط، من بعد نحلّو، من بعد نقراو."
+                      }
+                    ],
+                    "simple": "Les conditions, puis on résout, puis on lit."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "الشروط، الحلّ، وفي الآخر "
+                      },
+                      {
+                        "fr": "l'ensemble"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Les conditions, la résolution, et à la fin l'ensemble."
+                  }
+                ],
+                "cards": [
+                  {
+                    "id": "c_rewrite",
+                    "key": "rewrite",
+                    "short": {
+                      "ar": [
+                        {
+                          "ar": "الشروط"
+                        }
+                      ],
+                      "simple": "Les conditions"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نكتبو الشروط متاع "
+                        },
+                        {
+                          "fr": "la racine carrée"
+                        },
+                        {
+                          "ar": " و "
+                        },
+                        {
+                          "fr": "le dénominateur"
+                        }
+                      ],
+                      "simple": "On écrit les conditions de la racine carrée et du dénominateur"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "ar": "الشروط باش "
+                          },
+                          {
+                            "fr": "f(x)"
+                          },
+                          {
+                            "ar": " يكون موجود"
+                          }
+                        ],
+                        "simple": "Les conditions pour que f(x) existe"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "كل شرط ينحّي أعداد ممنوعة"
+                          }
+                        ],
+                        "simple": "Chaque condition retire des nombres interdits"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "الحلّ"
+                          }
+                        ],
+                        "simple": "La résolution"
+                      }
+                    },
+                    "needs": [],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اختار الشروط الصحيحة."
+                        }
+                      ],
+                      "simple": "Choisis les bonnes conditions."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "اللي تحت "
+                          },
+                          {
+                            "fr": "la racine carrée"
+                          },
+                          {
+                            "ar": " لازمو "
+                          },
+                          {
+                            "fr": "positif"
+                          },
+                          {
+                            "ar": " ولا "
+                          },
+                          {
+                            "fr": "nul"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Ce qui est sous la racine carrée doit être positif ou nul."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "fr": "le dénominateur"
+                          },
+                          {
+                            "ar": " ما يلزموش يكون "
+                          },
+                          {
+                            "fr": "nul"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Le dénominateur ne doit pas être nul."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_solve",
+                    "key": "solve",
+                    "short": {
+                      "ar": [
+                        {
+                          "ar": "الحلّ"
+                        }
+                      ],
+                      "simple": "La résolution"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نكتبو الشرط بالـ "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " وحدو"
+                        }
+                      ],
+                      "simple": "On écrit la condition avec x seul"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "ar": "نحلّو شرط "
+                          },
+                          {
+                            "fr": "la racine carrée"
+                          }
+                        ],
+                        "simple": "On résout la condition de la racine carrée"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "هكّا نقراو الأعداد المقبولة"
+                          }
+                        ],
+                        "simple": "Ainsi on lit les nombres permis"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "l'ensemble"
+                          }
+                        ],
+                        "simple": "L'ensemble"
+                      }
+                    },
+                    "needs": [
+                      "c_rewrite"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب الشرط وحلّو بالـ ⟺ حتّى يبقى "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " وحدو."
+                        }
+                      ],
+                      "simple": "Écris la condition et résous-la avec ⟺ jusqu'à x seul."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "زيد "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": " للجيهتين."
+                          }
+                        ],
+                        "simple": "Ajoute x aux deux côtés."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "من بعد اقرا: "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": " أصغر ولا يساوي العدد."
+                          }
+                        ],
+                        "simple": "Puis lis : x est plus petit ou égal au nombre."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_conclude",
+                    "key": "conclude",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "l'ensemble"
+                        }
+                      ],
+                      "simple": "L'ensemble"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحطّو الشرطين مع بعضهم ونختارو الجواب"
+                        }
+                      ],
+                      "simple": "On réunit les deux conditions et on choisit la réponse"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "l'ensemble de définition"
+                          }
+                        ],
+                        "simple": "L'ensemble de définition"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "fr": "l'ensemble"
+                          },
+                          {
+                            "ar": " فيه الأعداد اللي يعدّيو الشرطين"
+                          }
+                        ],
+                        "simple": "L'ensemble contient les nombres qui vérifient les deux conditions"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "الطريقة"
+                          }
+                        ],
+                        "simple": "La recette"
+                      }
+                    },
+                    "needs": [
+                      "c_solve"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اختار "
+                        },
+                        {
+                          "fr": "l'ensemble de définition"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "f"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Choisis l'ensemble de définition de f."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "خوذ الأعداد الأصغر ولا تساوي الحدّ اللي لقيتو."
+                          }
+                        ],
+                        "simple": "Prends les nombres plus petits ou égaux à la borne trouvée."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "نحّي منهم العدد اللي يخلّي "
+                          },
+                          {
+                            "fr": "le dénominateur nul"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Retire-leur le nombre qui annule le dénominateur."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "builtFrames": [
+                "c_solve"
+              ],
+              "read": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "القراءة"
+                    }
+                  ],
+                  "simple": "La lecture"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "السؤال يطلب الأعداد اللي "
+                      },
+                      {
+                        "fr": "f(x)"
+                      },
+                      {
+                        "ar": " موجود فيهم"
+                      }
+                    ],
+                    "simple": "La question demande les nombres où f(x) existe"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الشروط"
+                      }
+                    ],
+                    "simple": "Les conditions"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اضغط على الكلمة اللي تقول شنوّة نلوّجو عليه."
+                    }
+                  ],
+                  "simple": "Appuie sur le mot qui dit ce qu'on cherche."
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "السؤال يحكي على الأعداد اللي "
+                      },
+                      {
+                        "fr": "f(x)"
+                      },
+                      {
+                        "ar": " موجود فيهم."
+                      }
+                    ],
+                    "simple": "La question parle des nombres où f(x) existe."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "الكلمة جاية بعد "
+                      },
+                      {
+                        "fr": "L'ensemble de"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le mot vient après « L'ensemble de »."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اضغط على "
+                      },
+                      {
+                        "fr": "définition"
+                      }
+                    ],
+                    "simple": "Appuie sur « définition »"
+                  }
+                ],
+                "targets": [
+                  {
+                    "token": "définition",
+                    "effect": {}
+                  }
+                ],
+                "notOrderWord": {
+                  "ar": [
+                    {
+                      "ar": "الكلمة هذي ما تقولش شنوّة يطلب السؤال. اقرا الجملة من جديد."
+                    }
+                  ],
+                  "simple": "Ce mot ne dit pas ce que demande la question. Relis la phrase."
+                },
+                "sentence": "L'ensemble de définition de f est : a) ]−∞, 4] ; b) ]−∞, −1[ ∪ ]−1, 4] ; c) [4, +∞[."
+              },
+              "paper": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الورقة"
+                    }
+                  ],
+                  "simple": "La feuille"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الجواب في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit la réponse sur la feuille"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "في الامتحان نكتبو كل خطوة"
+                      }
+                    ],
+                    "simple": "À l'examen, on écrit chaque étape"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "سؤال شبيه"
+                      }
+                    ],
+                    "simple": "Une question semblable"
+                  }
+                }
+              },
+              "graph": {
+                "template": "fn_equiv",
+                "args": {
+                  "expr": "sqrt(4-x)/(x+1)",
+                  "name": "f",
+                  "start": "4-x>=0",
+                  "goals": [
+                    "x<=4"
+                  ]
+                },
+                "names": {
+                  "equiv": {
+                    "ar": [
+                      {
+                        "ar": "الشرط متاع "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      }
+                    ],
+                    "simple": "La condition de la racine carrée"
+                  }
+                }
+              },
+              "picks": [
+                {
+                  "id": "c_rewrite",
+                  "after": "c_rewrite",
+                  "short": {
+                    "ar": [
+                      {
+                        "ar": "الشروط"
+                      }
+                    ],
+                    "simple": "Les conditions"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "ar": "الشروط باش "
+                        },
+                        {
+                          "fr": "f(x)"
+                        },
+                        {
+                          "ar": " يكون موجود"
+                        }
+                      ],
+                      "simple": "Les conditions pour que f(x) existe"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "ar": "كل شرط ينحّي أعداد ممنوعة"
+                        }
+                      ],
+                      "simple": "Chaque condition retire des nombres interdits"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "ar": "الحلّ"
+                        }
+                      ],
+                      "simple": "La résolution"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "اختار الشروط الصحيحة."
+                      }
+                    ],
+                    "simple": "Choisis les bonnes conditions."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "ar": "اللي تحت "
+                        },
+                        {
+                          "fr": "la racine carrée"
+                        },
+                        {
+                          "ar": " لازمو "
+                        },
+                        {
+                          "fr": "positif"
+                        },
+                        {
+                          "ar": " ولا "
+                        },
+                        {
+                          "fr": "nul"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Ce qui est sous la racine carrée doit être positif ou nul."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "fr": "le dénominateur"
+                        },
+                        {
+                          "ar": " ما يلزموش يكون "
+                        },
+                        {
+                          "fr": "nul"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Le dénominateur ne doit pas être nul."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_both",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "اللي تحت "
+                          },
+                          {
+                            "fr": "la racine positif"
+                          },
+                          {
+                            "ar": " ولا "
+                          },
+                          {
+                            "fr": "nul"
+                          },
+                          {
+                            "ar": "، و "
+                          },
+                          {
+                            "fr": "le dénominateur"
+                          },
+                          {
+                            "ar": " موش "
+                          },
+                          {
+                            "fr": "nul"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "4 - x \\geq 0 \\quad x + 1 \\neq 0",
+                        "simple": "Le radicande est positif ou nul, et le dénominateur n'est pas nul."
+                      },
+                      "truth": "true",
+                      "copy": "f(x) existe ⟺ 4 − x ≥ 0 et x + 1 ≠ 0."
+                    },
+                    {
+                      "id": "k_root_only",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "يكفي اللي تحت "
+                          },
+                          {
+                            "fr": "la racine"
+                          },
+                          {
+                            "ar": " يكون "
+                          },
+                          {
+                            "fr": "positif"
+                          },
+                          {
+                            "ar": " ولا "
+                          },
+                          {
+                            "fr": "nul"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "4 - x \\geq 0",
+                        "simple": "Il suffit que le radicande soit positif ou nul."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "gn4_den_forgotten",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "نسيت "
+                          },
+                          {
+                            "fr": "le dénominateur"
+                          },
+                          {
+                            "ar": ": كي يولّي "
+                          },
+                          {
+                            "fr": "nul"
+                          },
+                          {
+                            "ar": " الكسر ما عندوش معنى."
+                          }
+                        ],
+                        "simple": "Tu as oublié le dénominateur : s'il est nul, le quotient n'a pas de sens."
+                      },
+                      "copy": "f(x) existe ⟺ 4 − x ≥ 0."
+                    },
+                    {
+                      "id": "k_strict",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "اللي تحت "
+                          },
+                          {
+                            "fr": "la racine strictement positif"
+                          },
+                          {
+                            "ar": "، و "
+                          },
+                          {
+                            "fr": "le dénominateur"
+                          },
+                          {
+                            "ar": " موش "
+                          },
+                          {
+                            "fr": "nul"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "4 - x > 0 \\quad x + 1 \\neq 0",
+                        "simple": "Le radicande est strictement positif, et le dénominateur n'est pas nul."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "gn4_sqrt_strict",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "la racine carrée"
+                          },
+                          {
+                            "ar": " متاع صفر موجودة وتساوي صفر: "
+                          },
+                          {
+                            "fr": "nul"
+                          },
+                          {
+                            "ar": " مقبول."
+                          }
+                        ],
+                        "simple": "La racine carrée de zéro existe et vaut zéro : nul est permis."
+                      },
+                      "copy": "f(x) existe ⟺ 4 − x > 0 et x + 1 ≠ 0."
+                    }
+                  ],
+                  "copy": {
+                    "title": "Les conditions"
+                  }
+                },
+                {
+                  "id": "c_conclude",
+                  "after": "c_conclude",
+                  "short": {
+                    "ar": [
+                      {
+                        "fr": "l'ensemble"
+                      }
+                    ],
+                    "simple": "L'ensemble"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "fr": "l'ensemble de définition"
+                        }
+                      ],
+                      "simple": "L'ensemble de définition"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "fr": "l'ensemble"
+                        },
+                        {
+                          "ar": " فيه الأعداد اللي يعدّيو الشرطين"
+                        }
+                      ],
+                      "simple": "L'ensemble contient les nombres qui vérifient les deux conditions"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "ar": "الطريقة"
+                        }
+                      ],
+                      "simple": "La recette"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "اختار "
+                      },
+                      {
+                        "fr": "l'ensemble de définition"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "f"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Choisis l'ensemble de définition de f."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "ar": "خوذ الأعداد الأصغر ولا تساوي الحدّ اللي لقيتو."
+                        }
+                      ],
+                      "simple": "Prends les nombres plus petits ou égaux à la borne trouvée."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "ar": "نحّي منهم العدد اللي يخلّي "
+                        },
+                        {
+                          "fr": "le dénominateur nul"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Retire-leur le nombre qui annule le dénominateur."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_b",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "الجواب "
+                          },
+                          {
+                            "fr": "b"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "D_f = ]-\\infty, -1[ \\cup ]-1, 4]",
+                        "simple": "La réponse b."
+                      },
+                      "truth": "true",
+                      "copy": "Donc Df = ]−∞, −1[ ∪ ]−1, 4] : la réponse est b)."
+                    },
+                    {
+                      "id": "k_a",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "الجواب "
+                          },
+                          {
+                            "fr": "a"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "D_f = ]-\\infty, 4]",
+                        "simple": "La réponse a."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "gn4_den_forgotten",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "moins un"
+                          },
+                          {
+                            "ar": " يخلّي "
+                          },
+                          {
+                            "fr": "le dénominateur nul"
+                          },
+                          {
+                            "ar": ": لازم نحّيوه."
+                          }
+                        ],
+                        "simple": "Moins un annule le dénominateur : il faut le retirer."
+                      },
+                      "copy": "Donc Df = ]−∞, 4] : la réponse est a)."
+                    },
+                    {
+                      "id": "k_c",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "الجواب "
+                          },
+                          {
+                            "fr": "c"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "D_f = [4, +\\infty[",
+                        "simple": "La réponse c."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "gn4_sqrt_reversed",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "جرّب عدد أكبر من الحدّ: اللي تحت "
+                          },
+                          {
+                            "fr": "la racine"
+                          },
+                          {
+                            "ar": " يولّي "
+                          },
+                          {
+                            "fr": "négatif"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Essaie un nombre plus grand que la borne : le radicande devient négatif."
+                      },
+                      "copy": "Donc Df = [4, +∞[ : la réponse est c)."
+                    }
+                  ],
+                  "copy": {
+                    "title": "L'ensemble de définition"
+                  }
+                }
+              ],
+              "extras": [],
+              "recipe": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La recette"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو طريقتنا"
+                      }
+                    ],
+                    "simple": "On écrit notre recette"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة تنفعنا في الأسئلة الشبيهة"
+                      }
+                    ],
+                    "simple": "La recette sert pour les questions semblables"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الورقة"
+                      }
+                    ],
+                    "simple": "La feuille"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار من ثلاثة لخمسة جمل ورتّبهم: هذي طريقتك للنوع هذا من الأسئلة."
+                    }
+                  ],
+                  "simple": "Choisis trois à cinq phrases et range-les : c'est ta recette pour ce type de question."
+                },
+                "hints": [],
+                "pool": [
+                  {
+                    "id": "r_cond",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نكتبو شرط لكل "
+                        },
+                        {
+                          "fr": "racine carrée"
+                        },
+                        {
+                          "ar": " ولكل "
+                        },
+                        {
+                          "fr": "dénominateur"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On écrit une condition pour chaque racine carrée et chaque dénominateur."
+                    }
+                  },
+                  {
+                    "id": "r_solve",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحلّو كل شرط حتّى يبقى "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " وحدو."
+                        }
+                      ],
+                      "simple": "On résout chaque condition jusqu'à x seul."
+                    }
+                  },
+                  {
+                    "id": "r_union",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحطّو الشروط مع بعضهم ونكتبو "
+                        },
+                        {
+                          "fr": "l'ensemble"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On réunit les conditions et on écrit l'ensemble."
+                    }
+                  },
+                  {
+                    "id": "r_check",
+                    "kind": "check",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نجرّبو عدد من "
+                        },
+                        {
+                          "fr": "l'ensemble"
+                        },
+                        {
+                          "ar": " في "
+                        },
+                        {
+                          "fr": "f(x)"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On essaie un nombre de l'ensemble dans f(x)."
+                    }
+                  },
+                  {
+                    "id": "r_d1",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "la limite"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "f"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On calcule la limite de f."
+                    }
+                  },
+                  {
+                    "id": "r_d2",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نخلّيو "
+                        },
+                        {
+                          "fr": "le dénominateur"
+                        },
+                        {
+                          "ar": " على جنب."
+                        }
+                      ],
+                      "simple": "On laisse le dénominateur de côté."
+                    }
+                  }
+                ],
+                "clean": [
+                  "r_cond",
+                  "r_solve",
+                  "r_union"
+                ]
+              },
+              "methodCard": {
+                "type": {
+                  "ar": [
+                    {
+                      "fr": "l'ensemble de définition"
+                    }
+                  ],
+                  "simple": "L'ensemble de définition"
+                },
+                "steps": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الشروط."
+                      }
+                    ],
+                    "simple": "Les conditions."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "الحلّ متاع كل شرط."
+                      }
+                    ],
+                    "simple": "La résolution de chaque condition."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'ensemble"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "L'ensemble."
+                  }
+                ],
+                "checks": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نجرّبو عدد من "
+                      },
+                      {
+                        "fr": "l'ensemble"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On essaie un nombre de l'ensemble."
+                  }
+                ]
+              },
+              "findings": [],
+              "skeleton": [
+                {
+                  "id": "k1",
+                  "fr": "f(x) existe ⟺ 4 − x ≥ 0 et x + 1 ≠ 0. On résout :",
+                  "math": "\\his{equiv}"
+                },
+                {
+                  "id": "k2",
+                  "fr": "Et x + 1 ≠ 0 ⟺ x ≠ −1. Donc Df = ]−∞, −1[ ∪ ]−1, 4] : la réponse est b)."
+                }
+              ],
+              "similar": [
+                {
+                  "id": "same",
+                  "kind": "same_structure",
+                  "statement": {
+                    "fr": "Soit h la fonction définie par h(x) = √(6 − x)/(x + 2). Déterminer l'ensemble de définition de h."
+                  },
+                  "graph": {
+                    "template": "fn_equiv",
+                    "args": {
+                      "expr": "sqrt(6-x)/(x+2)",
+                      "name": "h",
+                      "start": "6-x>=0",
+                      "goals": [
+                        "x<=6"
+                      ]
+                    }
+                  },
+                  "allow": []
+                },
+                {
+                  "id": "twist",
+                  "kind": "twist",
+                  "statement": {
+                    "fr": "Soit u la fonction définie par u(x) = √(x − 3)/(x − 5). Déterminer l'ensemble de définition de u."
+                  },
+                  "graph": {
+                    "template": "fn_equiv",
+                    "args": {
+                      "expr": "sqrt(x-3)/(x-5)",
+                      "name": "u",
+                      "start": "x-3>=0",
+                      "goals": [
+                        "x>=3"
+                      ]
+                    }
+                  },
+                  "allow": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writeup": {
+        "elements": [
+          "conditions",
+          "solve",
+          "domain"
+        ],
+        "modelFr": [
+          "f(x) existe ⟺ 4 − x ≥ 0 et x + 1 ≠ 0 ⟺ x ≤ 4 et x ≠ −1.",
+          "Donc Df = ]−∞, −1[ ∪ ]−1, 4] : la réponse est b)."
+        ]
+      }
+    },
+    {
+      "id": "gn4Q2",
+      "goal": {
+        "fr": "La fonction g, définie sur ℝ*, est : a) paire ; b) impaire ; c) ni paire ni impaire."
+      },
+      "expected": "r_par",
+      "uses": [],
+      "groups": [
+        {
+          "id": "g1",
+          "steps": [
+            {
+              "id": "s1",
+              "blockId": "gn4-gn4Q2-s1",
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "3s-generalites-ex4-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "skills": [
+                "writing-conclusion"
+              ],
+              "kind": "text",
+              "text": {
+                "ar": [
+                  {
+                    "ar": "باش نعرفو "
+                  },
+                  {
+                    "fr": "paire"
+                  },
+                  {
+                    "ar": " ولا "
+                  },
+                  {
+                    "fr": "impaire"
+                  },
+                  {
+                    "ar": "، نقارنو "
+                  },
+                  {
+                    "fr": "g(−x)"
+                  },
+                  {
+                    "ar": " مع "
+                  },
+                  {
+                    "fr": "g(x)"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "math": "g(x) = \\frac{x^{2} - 1}{|x|}",
+                "simple": "Pour savoir si g est paire ou impaire, on compare g(−x) et g(x)."
+              }
+            },
+            {
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "3s-generalites-ex4-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "kind": "method",
+              "id": "mgn4Q2",
+              "blockId": "gn4-gn4Q2-m",
+              "skills": [
+                "writing-conclusion"
+              ],
+              "opening": {
+                "route": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نبداو بخطة: نرتّبو الخطوات قبل ما نكتبو."
+                      }
+                    ],
+                    "simple": "On commence par un plan : on range les étapes avant d'écrire."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو اللي "
+                      },
+                      {
+                        "fr": "l'ensemble symétrique"
+                      },
+                      {
+                        "ar": " بالنسبة للصفر."
+                      }
+                    ],
+                    "simple": "On vérifie que l'ensemble est symétrique par rapport à zéro."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "g(−x)"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule g(−x)."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نقارنو مع "
+                      },
+                      {
+                        "fr": "g(x)"
+                      },
+                      {
+                        "ar": " ونختارو الجواب."
+                      }
+                    ],
+                    "simple": "On compare avec g(x) et on choisit la réponse."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "وفي الآخر نحلّو سؤالين شبيهين وحدنا."
+                      }
+                    ],
+                    "simple": "À la fin, on fait seuls deux questions semblables."
+                  }
+                ],
+                "help": {
+                  "ar": [
+                    {
+                      "ar": "كان ما عرفتش، اضغط على "
+                    },
+                    {
+                      "fr": "Je ne sais pas"
+                    },
+                    {
+                      "ar": " ونمشيو خطوة بخطوة."
+                    }
+                  ],
+                  "simple": "Si tu bloques, appuie sur « Je ne sais pas » et on avance pas à pas."
+                }
+              },
+              "plan": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الخطة"
+                    }
+                  ],
+                  "simple": "Le plan"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نرتّبو الخطوات"
+                      }
+                    ],
+                    "simple": "On range les étapes"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كل خطوة تستعمل اللي قبلها"
+                      }
+                    ],
+                    "simple": "Chaque étape utilise celle d'avant"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "رتّب الخطوات: شنوّة نعملو الأوّل، وشنوّة من بعد؟"
+                    }
+                  ],
+                  "simple": "Range les étapes : qu'est-ce qu'on fait d'abord, et ensuite ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "قبل الحساب: "
+                      },
+                      {
+                        "fr": "l'ensemble"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Avant le calcul : l'ensemble."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'ensemble"
+                      },
+                      {
+                        "ar": "، من بعد "
+                      },
+                      {
+                        "fr": "g(−x)"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "L'ensemble, puis g(−x)."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'ensemble"
+                      },
+                      {
+                        "ar": "، "
+                      },
+                      {
+                        "fr": "g(−x)"
+                      },
+                      {
+                        "ar": "، وفي الآخر الخلاصة."
+                      }
+                    ],
+                    "simple": "L'ensemble, g(−x), et à la fin la conclusion."
+                  }
+                ],
+                "cards": [
+                  {
+                    "id": "c_domain",
+                    "key": "domain",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "l'ensemble"
+                        }
+                      ],
+                      "simple": "L'ensemble"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نثبّتو اللي كي "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " في "
+                        },
+                        {
+                          "fr": "l'ensemble"
+                        },
+                        {
+                          "ar": "، "
+                        },
+                        {
+                          "fr": "−x"
+                        },
+                        {
+                          "ar": " زادة فيه"
+                        }
+                      ],
+                      "simple": "On vérifie que si x est dans l'ensemble, −x aussi"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "l'ensemble"
+                          },
+                          {
+                            "ar": " متاع "
+                          },
+                          {
+                            "fr": "g"
+                          }
+                        ],
+                        "simple": "L'ensemble de g"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "من غير هذا ما نجموش نحسبو "
+                          },
+                          {
+                            "fr": "g(−x)"
+                          }
+                        ],
+                        "simple": "Sans cela, on ne peut pas calculer g(−x)"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "g(−x)"
+                          }
+                        ],
+                        "simple": "g(−x)"
+                      }
+                    },
+                    "needs": [],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اختار الجملة الصحيحة على "
+                        },
+                        {
+                          "fr": "l'ensemble"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Choisis la phrase juste sur l'ensemble."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "fr": "ℝ*"
+                          },
+                          {
+                            "ar": " هي الأعداد الكل ما عدا الصفر."
+                          }
+                        ],
+                        "simple": "ℝ* contient tous les réels sauf zéro."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "كي "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": " موش صفر، "
+                          },
+                          {
+                            "fr": "−x"
+                          },
+                          {
+                            "ar": " زادة موش صفر."
+                          }
+                        ],
+                        "simple": "Si x n'est pas zéro, −x non plus."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_rewrite",
+                    "key": "rewrite",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "g(−x)"
+                        }
+                      ],
+                      "simple": "g(−x)"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نبدّلو "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " بـ "
+                        },
+                        {
+                          "fr": "−x"
+                        },
+                        {
+                          "ar": " ونبسّطو"
+                        }
+                      ],
+                      "simple": "On remplace x par −x et on simplifie"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "ar": "نحسبو "
+                          },
+                          {
+                            "fr": "g(−x)"
+                          }
+                        ],
+                        "simple": "On calcule g(−x)"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "نحبّو نشوفو كان يرجع "
+                          },
+                          {
+                            "fr": "g(x)"
+                          },
+                          {
+                            "ar": " ولا "
+                          },
+                          {
+                            "fr": "−g(x)"
+                          }
+                        ],
+                        "simple": "On veut voir si on retrouve g(x) ou −g(x)"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "الخلاصة"
+                          }
+                        ],
+                        "simple": "La conclusion"
+                      }
+                    },
+                    "needs": [
+                      "c_domain"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "g(−x)"
+                        },
+                        {
+                          "ar": " وبسّطو."
+                        }
+                      ],
+                      "simple": "Écris g(−x) et simplifie."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "fr": "−x"
+                          },
+                          {
+                            "ar": " مضروب في روحو يعطي "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": " مضروب في روحو."
+                          }
+                        ],
+                        "simple": "(−x) fois (−x) donne x fois x."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "fr": "la valeur absolue"
+                          },
+                          {
+                            "ar": " متاع "
+                          },
+                          {
+                            "fr": "−x"
+                          },
+                          {
+                            "ar": " هي "
+                          },
+                          {
+                            "fr": "la valeur absolue"
+                          },
+                          {
+                            "ar": " متاع "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "La valeur absolue de −x est celle de x."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_conclude",
+                    "key": "conclude",
+                    "short": {
+                      "ar": [
+                        {
+                          "ar": "الخلاصة"
+                        }
+                      ],
+                      "simple": "La conclusion"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نقارنو "
+                        },
+                        {
+                          "fr": "g(−x)"
+                        },
+                        {
+                          "ar": " مع "
+                        },
+                        {
+                          "fr": "g(x)"
+                        },
+                        {
+                          "ar": " ونختارو الجواب"
+                        }
+                      ],
+                      "simple": "On compare g(−x) et g(x) et on choisit la réponse"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "ar": "الخلاصة"
+                          }
+                        ],
+                        "simple": "La conclusion"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "المقارنة تعطي "
+                          },
+                          {
+                            "fr": "paire"
+                          },
+                          {
+                            "ar": " ولا "
+                          },
+                          {
+                            "fr": "impaire"
+                          }
+                        ],
+                        "simple": "La comparaison donne paire ou impaire"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "الطريقة"
+                          }
+                        ],
+                        "simple": "La recette"
+                      }
+                    },
+                    "needs": [
+                      "c_rewrite"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اختار الجواب الصحيح."
+                        }
+                      ],
+                      "simple": "Choisis la bonne réponse."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "شوف السطر اللي كتبتو: آش رجع."
+                          }
+                        ],
+                        "simple": "Regarde la ligne écrite : ce qu'on retrouve."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "builtFrames": [
+                "c_rewrite"
+              ],
+              "read": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "القراءة"
+                    }
+                  ],
+                  "simple": "La lecture"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "السؤال يطلب "
+                      },
+                      {
+                        "fr": "la parité"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "g"
+                      }
+                    ],
+                    "simple": "La question demande la parité de g"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "fr": "l'ensemble"
+                      }
+                    ],
+                    "simple": "L'ensemble"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اضغط على الكلمة اللي تقول شنوّة نثبّتو."
+                    }
+                  ],
+                  "simple": "Appuie sur le mot qui dit ce qu'on vérifie."
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "السؤال يحكي على "
+                      },
+                      {
+                        "fr": "la parité"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "La question parle de la parité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "الكلمة هي الجواب الأوّل."
+                      }
+                    ],
+                    "simple": "C'est le mot de la réponse a."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اضغط على "
+                      },
+                      {
+                        "fr": "paire"
+                      }
+                    ],
+                    "simple": "Appuie sur « paire »"
+                  }
+                ],
+                "targets": [
+                  {
+                    "token": "paire",
+                    "effect": {}
+                  }
+                ],
+                "notOrderWord": {
+                  "ar": [
+                    {
+                      "ar": "الكلمة هذي ما تقولش شنوّة يطلب السؤال. اقرا الجملة من جديد."
+                    }
+                  ],
+                  "simple": "Ce mot ne dit pas ce que demande la question. Relis la phrase."
+                },
+                "sentence": "La fonction g, définie sur ℝ*, est : a) paire ; b) impaire ; c) ni paire ni impaire."
+              },
+              "paper": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الورقة"
+                    }
+                  ],
+                  "simple": "La feuille"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الجواب في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit la réponse sur la feuille"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "في الامتحان نكتبو كل خطوة"
+                      }
+                    ],
+                    "simple": "À l'examen, on écrit chaque étape"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "سؤال شبيه"
+                      }
+                    ],
+                    "simple": "Une question semblable"
+                  }
+                }
+              },
+              "graph": {
+                "template": "fn_parity",
+                "args": {
+                  "expr": "(x^2-1)/abs(x)",
+                  "parity": "even",
+                  "knownWrong": [
+                    {
+                      "expr": "(-x^2-1)/abs(x)",
+                      "id": "gn4_square_sign"
+                    }
+                  ]
+                },
+                "names": {
+                  "parity_line": {
+                    "ar": [
+                      {
+                        "fr": "g(−x)"
+                      },
+                      {
+                        "ar": " مبسّطة"
+                      }
+                    ],
+                    "simple": "g(−x) simplifiée"
+                  }
+                }
+              },
+              "picks": [
+                {
+                  "id": "c_domain",
+                  "after": "c_domain",
+                  "short": {
+                    "ar": [
+                      {
+                        "fr": "l'ensemble"
+                      }
+                    ],
+                    "simple": "L'ensemble"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "fr": "l'ensemble"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "g"
+                        }
+                      ],
+                      "simple": "L'ensemble de g"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "ar": "من غير هذا ما نجموش نحسبو "
+                        },
+                        {
+                          "fr": "g(−x)"
+                        }
+                      ],
+                      "simple": "Sans cela, on ne peut pas calculer g(−x)"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "fr": "g(−x)"
+                        }
+                      ],
+                      "simple": "g(−x)"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "اختار الجملة الصحيحة على "
+                      },
+                      {
+                        "fr": "l'ensemble"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Choisis la phrase juste sur l'ensemble."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "fr": "ℝ*"
+                        },
+                        {
+                          "ar": " هي الأعداد الكل ما عدا الصفر."
+                        }
+                      ],
+                      "simple": "ℝ* contient tous les réels sauf zéro."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "ar": "كي "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " موش صفر، "
+                        },
+                        {
+                          "fr": "−x"
+                        },
+                        {
+                          "ar": " زادة موش صفر."
+                        }
+                      ],
+                      "simple": "Si x n'est pas zéro, −x non plus."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_sym",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "كي "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": " في "
+                          },
+                          {
+                            "fr": "ℝ*"
+                          },
+                          {
+                            "ar": "، "
+                          },
+                          {
+                            "fr": "−x"
+                          },
+                          {
+                            "ar": " زادة في "
+                          },
+                          {
+                            "fr": "ℝ*"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "x \\neq 0 \\Rightarrow -x \\neq 0",
+                        "simple": "Si x est dans ℝ*, −x est aussi dans ℝ*."
+                      },
+                      "truth": "true",
+                      "copy": "Pour tout x ∈ ℝ*, −x ∈ ℝ*."
+                    },
+                    {
+                      "id": "k_hole",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "ℝ*"
+                          },
+                          {
+                            "ar": " موش "
+                          },
+                          {
+                            "fr": "symétrique"
+                          },
+                          {
+                            "ar": " خاطر الصفر ناقص."
+                          }
+                        ],
+                        "math": "0 \\notin \\mathbb{R}^{*}",
+                        "simple": "ℝ* n'est pas symétrique car zéro manque."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "gn4_domain_not_symmetric",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "الصفر هو "
+                          },
+                          {
+                            "fr": "le centre"
+                          },
+                          {
+                            "ar": ": كي ينقص، "
+                          },
+                          {
+                            "fr": "l'ensemble"
+                          },
+                          {
+                            "ar": " يبقى "
+                          },
+                          {
+                            "fr": "symétrique"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Zéro est le centre : s'il manque, l'ensemble reste symétrique."
+                      },
+                      "copy": "ℝ* n'est pas symétrique par rapport à 0."
+                    },
+                    {
+                      "id": "k_skip",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "ما يلزمش "
+                          },
+                          {
+                            "fr": "l'ensemble"
+                          },
+                          {
+                            "ar": ": نحسبو "
+                          },
+                          {
+                            "fr": "g(−x) directement"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "g(-x)",
+                        "simple": "Pas besoin de l'ensemble : on calcule g(−x) directement."
+                      },
+                      "truth": "false",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "لازم "
+                          },
+                          {
+                            "fr": "−x"
+                          },
+                          {
+                            "ar": " يكون في "
+                          },
+                          {
+                            "fr": "l'ensemble"
+                          },
+                          {
+                            "ar": " قبل ما نحسبو "
+                          },
+                          {
+                            "fr": "g(−x)"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Il faut que −x soit dans l'ensemble avant de calculer g(−x)."
+                      },
+                      "copy": "Pas besoin de l'ensemble : on calcule g(−x)."
+                    }
+                  ],
+                  "copy": {
+                    "title": "L'ensemble"
+                  }
+                },
+                {
+                  "id": "c_conclude",
+                  "after": "c_conclude",
+                  "short": {
+                    "ar": [
+                      {
+                        "ar": "الخلاصة"
+                      }
+                    ],
+                    "simple": "La conclusion"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "ar": "الخلاصة"
+                        }
+                      ],
+                      "simple": "La conclusion"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "ar": "المقارنة تعطي "
+                        },
+                        {
+                          "fr": "paire"
+                        },
+                        {
+                          "ar": " ولا "
+                        },
+                        {
+                          "fr": "impaire"
+                        }
+                      ],
+                      "simple": "La comparaison donne paire ou impaire"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "ar": "الطريقة"
+                        }
+                      ],
+                      "simple": "La recette"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "اختار الجواب الصحيح."
+                      }
+                    ],
+                    "simple": "Choisis la bonne réponse."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "ar": "شوف السطر اللي كتبتو: آش رجع."
+                        }
+                      ],
+                      "simple": "Regarde la ligne écrite : ce qu'on retrouve."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_a",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "الجواب "
+                          },
+                          {
+                            "fr": "a"
+                          },
+                          {
+                            "ar": ": "
+                          },
+                          {
+                            "fr": "g paire"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "g(-x) = g(x)",
+                        "simple": "La réponse a : g est paire."
+                      },
+                      "truth": "true",
+                      "copy": "Donc g est paire : la réponse est a)."
+                    },
+                    {
+                      "id": "k_b",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "الجواب "
+                          },
+                          {
+                            "fr": "b"
+                          },
+                          {
+                            "ar": ": "
+                          },
+                          {
+                            "fr": "g impaire"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "g(-x) = -g(x)",
+                        "simple": "La réponse b : g est impaire."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "gn4_abs_negative",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "la valeur absolue"
+                          },
+                          {
+                            "ar": " ديما "
+                          },
+                          {
+                            "fr": "positive"
+                          },
+                          {
+                            "ar": ": ما تقلبش الإشارة."
+                          }
+                        ],
+                        "simple": "Une valeur absolue est toujours positive : elle ne change pas le signe."
+                      },
+                      "copy": "Donc g est impaire : la réponse est b)."
+                    },
+                    {
+                      "id": "k_c",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "الجواب "
+                          },
+                          {
+                            "fr": "c"
+                          },
+                          {
+                            "ar": ": لا "
+                          },
+                          {
+                            "fr": "paire"
+                          },
+                          {
+                            "ar": " لا "
+                          },
+                          {
+                            "fr": "impaire"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "g(-x) \\neq g(x)",
+                        "simple": "La réponse c : ni paire ni impaire."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "gn4_one_point_parity",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "السطر متاعك يرجّع "
+                          },
+                          {
+                            "fr": "g(x)"
+                          },
+                          {
+                            "ar": " لكل "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": " من "
+                          },
+                          {
+                            "fr": "ℝ*"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Ta ligne redonne g(x) pour tout x de ℝ*."
+                      },
+                      "copy": "Donc g n'est ni paire ni impaire : la réponse est c)."
+                    }
+                  ],
+                  "copy": {
+                    "title": "La conclusion"
+                  }
+                }
+              ],
+              "extras": [],
+              "recipe": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La recette"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو طريقتنا"
+                      }
+                    ],
+                    "simple": "On écrit notre recette"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة تنفعنا في الأسئلة الشبيهة"
+                      }
+                    ],
+                    "simple": "La recette sert pour les questions semblables"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الورقة"
+                      }
+                    ],
+                    "simple": "La feuille"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار من ثلاثة لخمسة جمل ورتّبهم: هذي طريقتك للنوع هذا من الأسئلة."
+                    }
+                  ],
+                  "simple": "Choisis trois à cinq phrases et range-les : c'est ta recette pour ce type de question."
+                },
+                "hints": [],
+                "pool": [
+                  {
+                    "id": "r_dom",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نثبّتو اللي "
+                        },
+                        {
+                          "fr": "l'ensemble symétrique"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On vérifie que l'ensemble est symétrique."
+                    }
+                  },
+                  {
+                    "id": "r_calc",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "g(−x)"
+                        },
+                        {
+                          "ar": " ونبسّطو."
+                        }
+                      ],
+                      "simple": "On calcule g(−x) et on simplifie."
+                    }
+                  },
+                  {
+                    "id": "r_cmp",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نقارنو مع "
+                        },
+                        {
+                          "fr": "g(x)"
+                        },
+                        {
+                          "ar": " ولا "
+                        },
+                        {
+                          "fr": "−g(x)"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On compare avec g(x) ou −g(x)."
+                    }
+                  },
+                  {
+                    "id": "r_check",
+                    "kind": "check",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نجرّبو "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " و "
+                        },
+                        {
+                          "fr": "−x"
+                        },
+                        {
+                          "ar": " بعدد."
+                        }
+                      ],
+                      "simple": "On essaie x et −x avec un nombre."
+                    }
+                  },
+                  {
+                    "id": "r_d1",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نقراو "
+                        },
+                        {
+                          "fr": "le signe"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "g"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On lit le signe de g."
+                    }
+                  },
+                  {
+                    "id": "r_d2",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "g(0)"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On calcule g(0)."
+                    }
+                  }
+                ],
+                "clean": [
+                  "r_dom",
+                  "r_calc",
+                  "r_cmp"
+                ]
+              },
+              "methodCard": {
+                "type": {
+                  "ar": [
+                    {
+                      "fr": "la parité"
+                    }
+                  ],
+                  "simple": "La parité"
+                },
+                "steps": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'ensemble symétrique"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "L'ensemble symétrique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "g(−x)"
+                      },
+                      {
+                        "ar": " مبسّطة."
+                      }
+                    ],
+                    "simple": "g(−x) simplifiée."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "المقارنة والخلاصة."
+                      }
+                    ],
+                    "simple": "La comparaison et la conclusion."
+                  }
+                ],
+                "checks": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "g(−x)"
+                      },
+                      {
+                        "ar": " لكل "
+                      },
+                      {
+                        "fr": "x"
+                      },
+                      {
+                        "ar": "، موش لعدد واحد."
+                      }
+                    ],
+                    "simple": "g(−x) pour tout x, pas pour un seul nombre."
+                  }
+                ]
+              },
+              "findings": [],
+              "skeleton": [
+                {
+                  "id": "k1",
+                  "fr": "Pour tout x ∈ ℝ*, −x ∈ ℝ*."
+                },
+                {
+                  "id": "k2",
+                  "fr": "Pour tout x ∈ ℝ* :",
+                  "math": "g(-x) = \\his{parity_line} = g(x)"
+                },
+                {
+                  "id": "k3",
+                  "fr": "Donc g est paire : la réponse est a)."
+                }
+              ],
+              "similar": [
+                {
+                  "id": "same",
+                  "kind": "same_structure",
+                  "statement": {
+                    "fr": "Soit h la fonction définie sur ℝ* par h(x) = (x² + 3)/|x|. Étudier la parité de h."
+                  },
+                  "graph": {
+                    "template": "fn_parity",
+                    "args": {
+                      "expr": "(x^2+3)/abs(x)",
+                      "parity": "even"
+                    }
+                  },
+                  "allow": []
+                },
+                {
+                  "id": "twist",
+                  "kind": "twist",
+                  "statement": {
+                    "fr": "Soit u la fonction définie sur ℝ* par u(x) = x³/|x|. Étudier la parité de u."
+                  },
+                  "graph": {
+                    "template": "fn_parity",
+                    "args": {
+                      "expr": "x^3/abs(x)",
+                      "parity": "odd"
+                    }
+                  },
+                  "allow": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writeup": {
+        "elements": [
+          "domain_symmetric",
+          "compute",
+          "conclusion"
+        ],
+        "modelFr": [
+          "Pour tout x ∈ ℝ*, −x ∈ ℝ*.",
+          "g(−x) = ((−x)² − 1)/|−x| = (x² − 1)/|x| = g(x).",
+          "Donc g est paire : la réponse est a)."
+        ]
+      }
+    },
+    {
+      "id": "gn4Q3",
+      "goal": {
+        "fr": "La fonction q, définie sur ℝ, admet pour minimum : a) 7 ; b) 3 ; c) −4."
+      },
+      "expected": "r_min",
+      "uses": [],
+      "groups": [
+        {
+          "id": "g1",
+          "steps": [
+            {
+              "id": "s1",
+              "blockId": "gn4-gn4Q3-s1",
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "3s-generalites-ex4-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "skills": [
+                "inequalities"
+              ],
+              "kind": "text",
+              "text": {
+                "ar": [
+                  {
+                    "ar": "نكتبو "
+                  },
+                  {
+                    "fr": "q(x)"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "carré"
+                  },
+                  {
+                    "ar": " زايد عدد: "
+                  },
+                  {
+                    "fr": "le carré"
+                  },
+                  {
+                    "ar": " ديما "
+                  },
+                  {
+                    "fr": "positif"
+                  },
+                  {
+                    "ar": " ولا "
+                  },
+                  {
+                    "fr": "nul"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "math": "q(x) = x^{2} - 4x + 7",
+                "simple": "On écrit q(x) comme un carré plus un nombre : un carré est toujours positif ou nul."
+              }
+            },
+            {
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "3s-generalites-ex4-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "kind": "method",
+              "id": "mgn4Q3",
+              "blockId": "gn4-gn4Q3-m",
+              "skills": [
+                "inequalities"
+              ],
+              "opening": {
+                "route": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نبداو بخطة: نرتّبو الخطوات قبل ما نكتبو."
+                      }
+                    ],
+                    "simple": "On commence par un plan : on range les étapes avant d'écrire."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نكتبو "
+                      },
+                      {
+                        "fr": "q(x)"
+                      },
+                      {
+                        "ar": " بـ "
+                      },
+                      {
+                        "fr": "carré"
+                      },
+                      {
+                        "ar": " زايد عدد."
+                      }
+                    ],
+                    "simple": "On écrit q(x) comme un carré plus un nombre."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نقارنو "
+                      },
+                      {
+                        "fr": "q(x)"
+                      },
+                      {
+                        "ar": " بالعدد هذاكا."
+                      }
+                    ],
+                    "simple": "On compare q(x) à ce nombre."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نلقاو وين يتساواو ونختارو الجواب."
+                      }
+                    ],
+                    "simple": "On trouve où il y a égalité et on choisit la réponse."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "وفي الآخر نحلّو سؤالين شبيهين وحدنا."
+                      }
+                    ],
+                    "simple": "À la fin, on fait seuls deux questions semblables."
+                  }
+                ],
+                "help": {
+                  "ar": [
+                    {
+                      "ar": "كان ما عرفتش، اضغط على "
+                    },
+                    {
+                      "fr": "Je ne sais pas"
+                    },
+                    {
+                      "ar": " ونمشيو خطوة بخطوة."
+                    }
+                  ],
+                  "simple": "Si tu bloques, appuie sur « Je ne sais pas » et on avance pas à pas."
+                }
+              },
+              "plan": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الخطة"
+                    }
+                  ],
+                  "simple": "Le plan"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نرتّبو الخطوات"
+                      }
+                    ],
+                    "simple": "On range les étapes"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كل خطوة تستعمل اللي قبلها"
+                      }
+                    ],
+                    "simple": "Chaque étape utilise celle d'avant"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "رتّب الخطوات: شنوّة نعملو الأوّل، وشنوّة من بعد؟"
+                    }
+                  ],
+                  "simple": "Range les étapes : qu'est-ce qu'on fait d'abord, et ensuite ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الأوّل نبدّلو "
+                      },
+                      {
+                        "fr": "l'écriture"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "q(x)"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "D'abord on change l'écriture de q(x)."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'écriture"
+                      },
+                      {
+                        "ar": " الجديدة، من بعد المقارنة."
+                      }
+                    ],
+                    "simple": "La nouvelle écriture, puis la comparaison."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'écriture"
+                      },
+                      {
+                        "ar": "، المقارنة، وفي الآخر "
+                      },
+                      {
+                        "fr": "le minimum"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "L'écriture, la comparaison, et à la fin le minimum."
+                  }
+                ],
+                "cards": [
+                  {
+                    "id": "c_rewrite",
+                    "key": "rewrite",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "le carré"
+                        }
+                      ],
+                      "simple": "Le carré"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نكتبو "
+                        },
+                        {
+                          "fr": "q(x)"
+                        },
+                        {
+                          "ar": " بـ "
+                        },
+                        {
+                          "fr": "carré"
+                        },
+                        {
+                          "ar": " زايد عدد"
+                        }
+                      ],
+                      "simple": "On écrit q(x) comme un carré plus un nombre"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "q(x)"
+                          },
+                          {
+                            "ar": " بـ "
+                          },
+                          {
+                            "fr": "carré"
+                          }
+                        ],
+                        "simple": "q(x) avec un carré"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "fr": "le carré"
+                          },
+                          {
+                            "ar": " نعرفو "
+                          },
+                          {
+                            "fr": "le signe"
+                          },
+                          {
+                            "ar": " متاعو"
+                          }
+                        ],
+                        "simple": "On connaît le signe d'un carré"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "المقارنة"
+                          }
+                        ],
+                        "simple": "La comparaison"
+                      }
+                    },
+                    "needs": [],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "q(x)"
+                        },
+                        {
+                          "ar": " في شكل "
+                        },
+                        {
+                          "fr": "carré"
+                        },
+                        {
+                          "ar": " زايد عدد."
+                        }
+                      ],
+                      "simple": "Écris q(x) sous la forme d'un carré plus un nombre."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "شوف "
+                          },
+                          {
+                            "fr": "le coefficient"
+                          },
+                          {
+                            "ar": " متاع "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": ": نصّو يعطي العدد اللي في "
+                          },
+                          {
+                            "fr": "le carré"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Regarde le coefficient de x : sa moitié donne le nombre dans le carré."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "نشر "
+                          },
+                          {
+                            "fr": "le carré"
+                          },
+                          {
+                            "ar": " ونقص اللي زايد."
+                          }
+                        ],
+                        "simple": "Développe le carré et retire ce qui est en trop."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_compare",
+                    "key": "compare",
+                    "short": {
+                      "ar": [
+                        {
+                          "ar": "المقارنة"
+                        }
+                      ],
+                      "simple": "La comparaison"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "le carré positif"
+                        },
+                        {
+                          "ar": " ولا "
+                        },
+                        {
+                          "fr": "nul"
+                        },
+                        {
+                          "ar": "، إذن "
+                        },
+                        {
+                          "fr": "q(x)"
+                        },
+                        {
+                          "ar": " أكبر ولا يساوي العدد"
+                        }
+                      ],
+                      "simple": "Le carré est positif ou nul, donc q(x) est au moins ce nombre"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "ar": "نقارنو "
+                          },
+                          {
+                            "fr": "q(x)"
+                          },
+                          {
+                            "ar": " بالعدد"
+                          }
+                        ],
+                        "simple": "On compare q(x) au nombre"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "هكّا نلقاو حدّ من تحت لـ "
+                          },
+                          {
+                            "fr": "q(x)"
+                          }
+                        ],
+                        "simple": "Ainsi on trouve une borne inférieure de q(x)"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "le minimum"
+                          }
+                        ],
+                        "simple": "Le minimum"
+                      }
+                    },
+                    "needs": [
+                      "c_rewrite"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب المقارنة متاع "
+                        },
+                        {
+                          "fr": "q(x)"
+                        },
+                        {
+                          "ar": " بالعدد."
+                        }
+                      ],
+                      "simple": "Écris la comparaison de q(x) avec le nombre."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "fr": "le carré"
+                          },
+                          {
+                            "ar": " أكبر ولا يساوي صفر."
+                          }
+                        ],
+                        "simple": "Le carré est supérieur ou égal à zéro."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "زيد نفس العدد للجيهتين."
+                          }
+                        ],
+                        "simple": "Ajoute le même nombre aux deux côtés."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_conclude",
+                    "key": "conclude",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "le minimum"
+                        }
+                      ],
+                      "simple": "Le minimum"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نلقاو "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " اللي يخلّي "
+                        },
+                        {
+                          "fr": "le carré nul"
+                        },
+                        {
+                          "ar": " ونختارو الجواب"
+                        }
+                      ],
+                      "simple": "On trouve le x qui annule le carré et on choisit la réponse"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "le minimum"
+                          },
+                          {
+                            "ar": " متاع "
+                          },
+                          {
+                            "fr": "q"
+                          }
+                        ],
+                        "simple": "Le minimum de q"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "fr": "le minimum"
+                          },
+                          {
+                            "ar": " لازم يكون "
+                          },
+                          {
+                            "fr": "valeur"
+                          },
+                          {
+                            "ar": " تاخذها "
+                          },
+                          {
+                            "fr": "q"
+                          }
+                        ],
+                        "simple": "Le minimum doit être une valeur prise par q"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "الطريقة"
+                          }
+                        ],
+                        "simple": "La recette"
+                      }
+                    },
+                    "needs": [
+                      "c_compare"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اختار الجواب الصحيح."
+                        }
+                      ],
+                      "simple": "Choisis la bonne réponse."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "fr": "le carré"
+                          },
+                          {
+                            "ar": " يولّي "
+                          },
+                          {
+                            "fr": "nul"
+                          },
+                          {
+                            "ar": " كي اللي داخلو صفر."
+                          }
+                        ],
+                        "simple": "Le carré est nul quand ce qu'il contient vaut zéro."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "في "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": " هذاكا، "
+                          },
+                          {
+                            "fr": "q(x)"
+                          },
+                          {
+                            "ar": " يساوي الحدّ اللي لقيتو."
+                          }
+                        ],
+                        "simple": "En ce x, q(x) vaut la borne trouvée."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "builtFrames": [
+                "c_rewrite",
+                "c_compare"
+              ],
+              "read": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "القراءة"
+                    }
+                  ],
+                  "simple": "La lecture"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "السؤال يطلب أصغر "
+                      },
+                      {
+                        "fr": "valeur"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "q"
+                      }
+                    ],
+                    "simple": "La question demande la plus petite valeur de q"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "fr": "le carré"
+                      }
+                    ],
+                    "simple": "Le carré"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اضغط على الكلمة اللي تقول شنوّة نلوّجو عليه."
+                    }
+                  ],
+                  "simple": "Appuie sur le mot qui dit ce qu'on cherche."
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "السؤال يحكي على أصغر "
+                      },
+                      {
+                        "fr": "valeur"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "q"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "La question parle de la plus petite valeur de q."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "الكلمة جاية بعد "
+                      },
+                      {
+                        "fr": "admet pour"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le mot vient après « admet pour »."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اضغط على "
+                      },
+                      {
+                        "fr": "minimum"
+                      }
+                    ],
+                    "simple": "Appuie sur « minimum »"
+                  }
+                ],
+                "targets": [
+                  {
+                    "token": "minimum",
+                    "effect": {}
+                  }
+                ],
+                "notOrderWord": {
+                  "ar": [
+                    {
+                      "ar": "الكلمة هذي ما تقولش شنوّة يطلب السؤال. اقرا الجملة من جديد."
+                    }
+                  ],
+                  "simple": "Ce mot ne dit pas ce que demande la question. Relis la phrase."
+                },
+                "sentence": "La fonction q, définie sur ℝ, admet pour minimum : a) 7 ; b) 3 ; c) −4."
+              },
+              "paper": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الورقة"
+                    }
+                  ],
+                  "simple": "La feuille"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الجواب في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit la réponse sur la feuille"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "في الامتحان نكتبو كل خطوة"
+                      }
+                    ],
+                    "simple": "À l'examen, on écrit chaque étape"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "سؤال شبيه"
+                      }
+                    ],
+                    "simple": "Une question semblable"
+                  }
+                }
+              },
+              "graph": {
+                "template": "fn_relation",
+                "args": {
+                  "lhs": "x^2-4x+7",
+                  "rel": "≥",
+                  "rhs": "3",
+                  "on": "R",
+                  "rewriteGoals": [
+                    "(x-2)^2+3"
+                  ],
+                  "knownWrong": [
+                    {
+                      "expr": "(x+2)^2+3",
+                      "id": "gn4_vertex_sign"
+                    },
+                    {
+                      "expr": "(x-2)^2+7",
+                      "id": "gn4_completion_constant"
+                    }
+                  ]
+                },
+                "names": {
+                  "relation_rewrite": {
+                    "ar": [
+                      {
+                        "fr": "q(x)"
+                      },
+                      {
+                        "ar": " بـ "
+                      },
+                      {
+                        "fr": "carré"
+                      }
+                    ],
+                    "simple": "q(x) avec un carré"
+                  },
+                  "relation": {
+                    "ar": [
+                      {
+                        "ar": "المقارنة متاع "
+                      },
+                      {
+                        "fr": "q(x)"
+                      }
+                    ],
+                    "simple": "La comparaison de q(x)"
+                  }
+                }
+              },
+              "picks": [
+                {
+                  "id": "c_conclude",
+                  "after": "c_conclude",
+                  "short": {
+                    "ar": [
+                      {
+                        "fr": "le minimum"
+                      }
+                    ],
+                    "simple": "Le minimum"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "fr": "le minimum"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "q"
+                        }
+                      ],
+                      "simple": "Le minimum de q"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "fr": "le minimum"
+                        },
+                        {
+                          "ar": " لازم يكون "
+                        },
+                        {
+                          "fr": "valeur"
+                        },
+                        {
+                          "ar": " تاخذها "
+                        },
+                        {
+                          "fr": "q"
+                        }
+                      ],
+                      "simple": "Le minimum doit être une valeur prise par q"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "ar": "الطريقة"
+                        }
+                      ],
+                      "simple": "La recette"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "اختار الجواب الصحيح."
+                      }
+                    ],
+                    "simple": "Choisis la bonne réponse."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "fr": "le carré"
+                        },
+                        {
+                          "ar": " يولّي "
+                        },
+                        {
+                          "fr": "nul"
+                        },
+                        {
+                          "ar": " كي اللي داخلو صفر."
+                        }
+                      ],
+                      "simple": "Le carré est nul quand ce qu'il contient vaut zéro."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "ar": "في "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " هذاكا، "
+                        },
+                        {
+                          "fr": "q(x)"
+                        },
+                        {
+                          "ar": " يساوي الحدّ اللي لقيتو."
+                        }
+                      ],
+                      "simple": "En ce x, q(x) vaut la borne trouvée."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_b",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "الجواب "
+                          },
+                          {
+                            "fr": "b"
+                          },
+                          {
+                            "ar": ": "
+                          },
+                          {
+                            "fr": "q(x)"
+                          },
+                          {
+                            "ar": " أكبر ولا يساوي، والتساوي يصير."
+                          }
+                        ],
+                        "math": "q(x) \\geq 3 \\quad q(2) = 3",
+                        "simple": "La réponse b : q(x) est au moins ce nombre, et il est atteint."
+                      },
+                      "truth": "true",
+                      "copy": "Pour tout réel x, q(x) ≥ 3 et q(2) = 3 : le minimum de q est 3, atteint en 2. La réponse est b)."
+                    },
+                    {
+                      "id": "k_a",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "الجواب "
+                          },
+                          {
+                            "fr": "a"
+                          },
+                          {
+                            "ar": ": "
+                          },
+                          {
+                            "fr": "la valeur"
+                          },
+                          {
+                            "ar": " في الصفر."
+                          }
+                        ],
+                        "math": "q(0) = 7",
+                        "simple": "La réponse a : la valeur en zéro."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "gn4_min_at_zero",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "q"
+                          },
+                          {
+                            "ar": " تاخذ "
+                          },
+                          {
+                            "fr": "valeur"
+                          },
+                          {
+                            "ar": " أصغر من هذي: شوف "
+                          },
+                          {
+                            "fr": "q(2)"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "q prend une valeur plus petite : regarde q(2)."
+                      },
+                      "copy": "q(0) = 7, donc le minimum de q est 7 : la réponse est a)."
+                    },
+                    {
+                      "id": "k_c",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "الجواب "
+                          },
+                          {
+                            "fr": "c"
+                          },
+                          {
+                            "ar": ": "
+                          },
+                          {
+                            "fr": "le coefficient"
+                          },
+                          {
+                            "ar": " متاع "
+                          },
+                          {
+                            "fr": "x"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "-4",
+                        "simple": "La réponse c : le coefficient de x."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "gn4_min_is_coefficient",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "le coefficient"
+                          },
+                          {
+                            "ar": " موش "
+                          },
+                          {
+                            "fr": "valeur"
+                          },
+                          {
+                            "ar": " متاع "
+                          },
+                          {
+                            "fr": "q"
+                          },
+                          {
+                            "ar": ": "
+                          },
+                          {
+                            "fr": "q(x)"
+                          },
+                          {
+                            "ar": " ما يوصلش لـ "
+                          },
+                          {
+                            "fr": "moins quatre"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Le coefficient n'est pas une valeur de q : q(x) n'atteint jamais moins quatre."
+                      },
+                      "copy": "Le minimum de q est −4 : la réponse est c)."
+                    }
+                  ],
+                  "copy": {
+                    "title": "Le minimum"
+                  }
+                }
+              ],
+              "extras": [],
+              "recipe": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La recette"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو طريقتنا"
+                      }
+                    ],
+                    "simple": "On écrit notre recette"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة تنفعنا في الأسئلة الشبيهة"
+                      }
+                    ],
+                    "simple": "La recette sert pour les questions semblables"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الورقة"
+                      }
+                    ],
+                    "simple": "La feuille"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار من ثلاثة لخمسة جمل ورتّبهم: هذي طريقتك للنوع هذا من الأسئلة."
+                    }
+                  ],
+                  "simple": "Choisis trois à cinq phrases et range-les : c'est ta recette pour ce type de question."
+                },
+                "hints": [],
+                "pool": [
+                  {
+                    "id": "r_form",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نكتبو "
+                        },
+                        {
+                          "fr": "q(x)"
+                        },
+                        {
+                          "ar": " بـ "
+                        },
+                        {
+                          "fr": "carré"
+                        },
+                        {
+                          "ar": " زايد عدد."
+                        }
+                      ],
+                      "simple": "On écrit q(x) comme un carré plus un nombre."
+                    }
+                  },
+                  {
+                    "id": "r_cmp",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "le carré positif"
+                        },
+                        {
+                          "ar": " ولا "
+                        },
+                        {
+                          "fr": "nul"
+                        },
+                        {
+                          "ar": "، إذن "
+                        },
+                        {
+                          "fr": "q(x)"
+                        },
+                        {
+                          "ar": " أكبر ولا يساوي العدد."
+                        }
+                      ],
+                      "simple": "Le carré est positif ou nul, donc q(x) est au moins le nombre."
+                    }
+                  },
+                  {
+                    "id": "r_eq",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نلقاو "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": " اللي يخلّي "
+                        },
+                        {
+                          "fr": "le carré nul"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On trouve le x qui annule le carré."
+                    }
+                  },
+                  {
+                    "id": "r_check",
+                    "kind": "check",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "ننشرو "
+                        },
+                        {
+                          "fr": "le carré"
+                        },
+                        {
+                          "ar": " ونرجعو لـ "
+                        },
+                        {
+                          "fr": "q(x)"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On développe le carré et on retrouve q(x)."
+                    }
+                  },
+                  {
+                    "id": "r_d1",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "q(0)"
+                        },
+                        {
+                          "ar": " وناخذوها "
+                        },
+                        {
+                          "fr": "minimum"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On calcule q(0) et on la prend pour minimum."
+                    }
+                  },
+                  {
+                    "id": "r_d2",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "ناخذو "
+                        },
+                        {
+                          "fr": "le coefficient"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "x"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On prend le coefficient de x."
+                    }
+                  }
+                ],
+                "clean": [
+                  "r_form",
+                  "r_cmp",
+                  "r_eq"
+                ]
+              },
+              "methodCard": {
+                "type": {
+                  "ar": [
+                    {
+                      "fr": "le minimum"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "carré"
+                    }
+                  ],
+                  "simple": "Le minimum par un carré"
+                },
+                "steps": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "carré"
+                      },
+                      {
+                        "ar": " زايد عدد."
+                      }
+                    ],
+                    "simple": "Un carré plus un nombre."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "المقارنة."
+                      }
+                    ],
+                    "simple": "La comparaison."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "التساوي و "
+                      },
+                      {
+                        "fr": "le minimum"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "L'égalité et le minimum."
+                  }
+                ],
+                "checks": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "ننشرو "
+                      },
+                      {
+                        "fr": "le carré"
+                      },
+                      {
+                        "ar": " باش نثبّتو."
+                      }
+                    ],
+                    "simple": "On développe le carré pour vérifier."
+                  }
+                ]
+              },
+              "findings": [],
+              "skeleton": [
+                {
+                  "id": "k1",
+                  "fr": "Pour tout réel x :",
+                  "math": "x^{2} - 4x + 7 = \\his{relation_rewrite}"
+                },
+                {
+                  "id": "k2",
+                  "fr": "Un carré est positif ou nul, donc :",
+                  "math": "\\his{relation}"
+                },
+                {
+                  "id": "k3",
+                  "fr": "Et q(2) = 3. Donc le minimum de q est 3, atteint en 2 : la réponse est b)."
+                }
+              ],
+              "similar": [
+                {
+                  "id": "same",
+                  "kind": "same_structure",
+                  "statement": {
+                    "fr": "Soit u la fonction définie sur ℝ par u(x) = x² − 6x + 11. Montrer que u(x) ≥ 2 pour tout réel x."
+                  },
+                  "graph": {
+                    "template": "fn_relation",
+                    "args": {
+                      "lhs": "x^2-6x+11",
+                      "rel": "≥",
+                      "rhs": "2",
+                      "on": "R",
+                      "rewriteGoals": [
+                        "(x-3)^2+2"
+                      ]
+                    }
+                  },
+                  "allow": []
+                },
+                {
+                  "id": "twist",
+                  "kind": "twist",
+                  "statement": {
+                    "fr": "Soit v la fonction définie sur ℝ par v(x) = 2x² − 4x + 5. Montrer que v(x) ≥ 3 pour tout réel x."
+                  },
+                  "graph": {
+                    "template": "fn_relation",
+                    "args": {
+                      "lhs": "2x^2-4x+5",
+                      "rel": "≥",
+                      "rhs": "3",
+                      "on": "R",
+                      "rewriteGoals": [
+                        "2(x-1)^2+3"
+                      ]
+                    }
+                  },
+                  "allow": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writeup": {
+        "elements": [
+          "square_form",
+          "compare",
+          "minimum"
+        ],
+        "modelFr": [
+          "q(x) = x² − 4x + 7 = (x − 2)² + 3.",
+          "Un carré est positif ou nul : q(x) ≥ 3 pour tout réel x, et q(2) = 3.",
+          "Donc le minimum de q est 3, atteint en 2 : la réponse est b)."
+        ]
+      }
+    }
+  ],
+  "deepDives": [],
+  "variants": []
+}

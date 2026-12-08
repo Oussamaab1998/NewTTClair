@@ -1,0 +1,1880 @@
+[
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "1a",
+  "type": "counting.product_repeat",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "mode repeat: 10^4"
+ },
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "1b",
+  "type": "counting.arrangement",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "A(10,4)"
+ },
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "1c",
+  "type": "counting.product_constrained",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "first place among the 5 even digits (groups by value), then A(9,3)"
+ },
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "1d",
+  "type": "counting.at_least_one_complement",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (count_product atLeastOneOf). Was: count_product (repeat, excluded: 1) gives 10^4 and 9^4; no card holds the subtraction 10^4 − 9^4 (count_complement_named is subsets only, urn_at_least_one has no replacement)"
+ },
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "2a",
+  "type": "counting.permutation",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "5! = A(5,5)"
+ },
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "2b",
+  "type": "counting.product_constrained",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "first place: one of the 2 vowels, then 4!"
+ },
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "2c",
+  "type": "counting.permutation_repeated_letters",
+  "needs": [
+   "have:tpl.count_choose_then_fill",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (count_choose_then_fill chosen2). Was: ANANAS: C(6,3) × C(3,2); count_choose_then_fill fills the rest with a power or «une seule façon», it needs a second choose step (letters repeated)"
+ },
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "3a",
+  "type": "counting.product_repeat",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "2^8"
+ },
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "3b",
+  "type": "counting.choose_places",
+  "needs": [
+   "have:tpl.count_choose_then_fill",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "C(8,3) places of «Vrai», the others «une seule façon» (fill 1)"
+ },
+ {
+  "exercise": "3s-discret-den-3",
+  "q": "3c",
+  "type": "counting.at_least_one_complement",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (count_product atLeastOneOf). Was: 2^8 − 1: same missing subtraction card as 1d"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "A1a",
+  "type": "counting.two_urns",
+  "needs": [
+   "need:tpl.count_two_urns",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "missing",
+  "note": "C(7,2) × C(6,2): no counting template multiplies draws from two urns (count_product and urn_* read one pool)"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "A1b",
+  "type": "counting.two_urns",
+  "needs": [
+   "need:tpl.count_two_urns",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "missing",
+  "note": "C(4,2) × C(2,2), one part per urn"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "A1c",
+  "type": "counting.two_urns",
+  "needs": [
+   "need:tpl.count_two_urns",
+   "have:line.count",
+   "have:key.counting",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "exactly 2 reds: three cases by the reds of U1 (36 + 96 + 3), each a product across both urns"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "A1d",
+  "type": "counting.two_urns",
+  "needs": [
+   "need:tpl.count_two_urns",
+   "have:line.count",
+   "have:key.counting",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "315 − C(3,2) × C(4,2)"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "A1e",
+  "type": "counting.two_urns",
+  "needs": [
+   "need:tpl.count_two_urns",
+   "have:line.count",
+   "have:key.counting",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "sum of three earlier cases (18 + 96 + 6)"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "A2a",
+  "type": "counting.arrangement",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "A(7,3)"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "A2b",
+  "type": "counting.product_constrained",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "places 1, 2, 3 constrained: 4 × 3 × 2"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "A2c",
+  "type": "counting.exactly_j",
+  "needs": [
+   "have:tpl.urn_exactly_j",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "ask count, ordered: positions × A(4,1) × A(3,2) = 72"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "B1",
+  "type": "counting.formula_in_n",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.expr_n",
+   "have:key.int_letters",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "C(2n,n) as a line in n"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "B2",
+  "type": "counting.formula_in_n",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.expr_n",
+   "have:key.int_letters",
+   "have:key.counting",
+   "have:generic.cards",
+   "have:tpl.choose_symmetry"
+  ],
+  "status": "ok",
+  "note": "C(n,k) × C(n,n−k) = C(n,k)^2 on the (n, k) grid, k ≤ n; the choice of girls then boys as cards"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "B3",
+  "type": "proof.double_counting",
+  "needs": [
+   "have:proof.chain",
+   "have:generic.cards",
+   "have:generic.inputs",
+   "have:tpl.binomial_identity"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (binomial_identity vandermonde). Was: Σ C(n,k)^2 = C(2n,n) by double counting, claims as picked sentences (no Σ in lines); binomial_identity knows only Σ b^k C(n,k) = (1+b)^n: add the Vandermonde case"
+ },
+ {
+  "exercise": "3s-discret-den-4",
+  "q": "B4",
+  "type": "counting.identity_check",
+  "needs": [
+   "have:tpl.binomial_identity",
+   "have:line.count",
+   "have:key.counting",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (binomial_identity vandermonde). Was: 1 + 16 + 36 + 16 + 1 = 70 = C(8,4): binomial_identity's «value for one n» needs the same Vandermonde case"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "1a",
+  "type": "counting.combination",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "C(9,3), subset mode"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "1b.A",
+  "type": "proba.same_value",
+  "needs": [
+   "have:tpl.num_same",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "flavours as ball numbers 1, 2, 3; k = 3: C(4,3) + C(3,3) over 84"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "1b.B",
+  "type": "proba.all_different",
+  "needs": [
+   "have:tpl.num_same",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (num_same when). Was: «deux à deux différents» (4 × 3 × 2 / 84): no template asks p(E) for a general event; EventSpec can say it (and of any_value 1, 2, 3) but num_same/num_at_least take no event arg"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "1b.C",
+  "type": "proba.at_least_one",
+  "needs": [
+   "have:tpl.urn_at_least_one",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "menthe 4 against 5 others, k = 3"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "1b.D",
+  "type": "proba.exactly_j",
+  "needs": [
+   "have:tpl.urn_exactly_j",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "j = 2 menthe among 3"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "2a",
+  "type": "counting.arrangement",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "A(9,3)"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "2b",
+  "type": "proba.ordered_sequence",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (count_product ratio). Was: count_product with places 1, 2, 3 constrained gives 4 × 3 × 2 = 24; it has no total/ratio card for 24/504"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "2c",
+  "type": "proba.exactly_j",
+  "needs": [
+   "have:tpl.urn_exactly_j",
+   "have:tpl.compare_results",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "ordered: 3 × A(4,2) × 5 = 180 over 504, compared with p(D)"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "2d",
+  "type": "proba.at_position",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (count_product ratio). Was: «le troisième est à l'orange»: count_product with place 3 constrained gives 2 × A(8,2) = 112, no ratio card; draw_tree asks `second` on two draws only"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "3a",
+  "type": "counting.product_repeat",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "9^3"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "3b",
+  "type": "proba.repeated_all",
+  "needs": [
+   "have:tpl.binomial_extreme",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "p = 4/9, n = 3 (the paper counts 4^3/9^3, same value)"
+ },
+ {
+  "exercise": "3s-discret-pro-3",
+  "q": "3c",
+  "type": "proba.repeated_at_least_one",
+  "needs": [
+   "have:tpl.binomial_extreme",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "p = 2/9, n = 3: 1 − (7/9)^3"
+ },
+ {
+  "exercise": "3s-discret-pro-4",
+  "q": "A1",
+  "type": "counting.combination",
+  "needs": [
+   "have:tpl.count_product",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "C(7,2) = 21"
+ },
+ {
+  "exercise": "3s-discret-pro-4",
+  "q": "A2a",
+  "type": "proba.same_value",
+  "needs": [
+   "have:tpl.num_same",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "two steps: the urn read by colour (A), then by number (B)"
+ },
+ {
+  "exercise": "3s-discret-pro-4",
+  "q": "A2b",
+  "type": "proba.intersection_union",
+  "needs": [
+   "need:tpl.urn_two_attributes",
+   "have:tpl.prob_events",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "A ∩ B needs balls with a colour AND a number; a ball carries one value today (one value per colour); prob_events could do the union only with box counts authored by hand"
+ },
+ {
+  "exercise": "3s-discret-pro-4",
+  "q": "A3a",
+  "type": "proof.event_identity",
+  "needs": [
+   "have:generic.cards",
+   "have:proof.chain"
+  ],
+  "status": "ok",
+  "note": "sum 3 ⇔ numbers differ ⇔ B̄, picked claims"
+ },
+ {
+  "exercise": "3s-discret-pro-4",
+  "q": "A3b",
+  "type": "proba.complement",
+  "needs": [
+   "have:generic.inputs",
+   "have:tpl.urn_exactly_j",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "1 − p(B), then the recount: balls numbered 1 as «red», j = 1: 3 × 4 / 21"
+ },
+ {
+  "exercise": "3s-discret-pro-4",
+  "q": "A4",
+  "type": "proba.at_most_one",
+  "needs": [
+   "have:tpl.urn_at_least_one",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "ok",
+  "note": "«au plus une blanche» among 2 = «au moins une rouge»"
+ },
+ {
+  "exercise": "3s-discret-pro-4",
+  "q": "B1",
+  "type": "proba.formula_in_n",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.expr_n",
+   "have:key.int_letters",
+   "have:key.counting",
+   "have:line.calc"
+  ],
+  "status": "ok",
+  "note": "p_n from C(n+3,2) and C(n,2) as lines in n (printed goal), then p_4 = 3/7"
+ },
+ {
+  "exercise": "3s-discret-pro-4",
+  "q": "B2",
+  "type": "algebra.equation_in_n",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.equiv_n",
+   "have:key.int_letters",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "⇔ chain down to (n − 1)(n − 6) = 0; «n = 1 ou n = 6» as a pick (rule 16)"
+ },
+ {
+  "exercise": "3s-discret-pro-4",
+  "q": "B3",
+  "type": "algebra.inequation_in_n",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.equiv_n",
+   "have:key.int_letters",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "⇔ chain to (n − 1)(n − 6) ≥ 0; the sign of the trinôme and «n = 1 ou n ≥ 6» as picks (rule 16)"
+ },
+ {
+  "exercise": "3s-discret-sta-1",
+  "q": "1",
+  "type": "drawing.scatter_plot",
+  "needs": [
+   "need:comp.PointPlacer",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "place the 6 points in the given repère"
+ },
+ {
+  "exercise": "3s-discret-sta-1",
+  "q": "2",
+  "type": "stats.mean_sd",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.exact_real",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "x̄ = 7/2 is a fraction; σ = √(35/12) ≈ 1.71 is not (rounded answer)"
+ },
+ {
+  "exercise": "3s-discret-sta-1",
+  "q": "3",
+  "type": "stats.mean_point",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing"
+ },
+ {
+  "exercise": "3s-discret-sta-1",
+  "q": "4a",
+  "type": "stats.line_through_G",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "24 = 4 × 3.5 + b"
+ },
+ {
+  "exercise": "3s-discret-sta-1",
+  "q": "4b",
+  "type": "stats.estimate",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "y(8) on the fitted line: no template computes a value of a given affine function"
+ },
+ {
+  "exercise": "3s-discret-sta-1",
+  "q": "4c",
+  "type": "stats.estimate_inverse",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "4x + 10 = 50 ⇔ x = 10 with fn_equiv; «10ème semaine» as a pick"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "A1a",
+  "type": "stats.marginal",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "need:comp.StatsDistribution",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "sums of rows and columns of the two-way table, frequencies in %"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "A1b",
+  "type": "reading.two_way_table",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "16 + 10 and 15 + 11 read on the margins"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "A2",
+  "type": "stats.mean_sd",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_one",
+   "have:line.exact_real",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "weighted means 3.08 and 6.12; σ = √4.0336 and √4.1856 rounded"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "A3a",
+  "type": "stats.mean_point",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "A3b",
+  "type": "stats.percentage_comment",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:generic.cards",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "cells summed, then % of 50, then a comment card"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "B1.i",
+  "type": "drawing.scatter_plot",
+  "needs": [
+   "need:comp.PointPlacer",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "8 points, y axis starting at 1800"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "B1.ii",
+  "type": "stats.mean_point",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "G(4.25, 2295)"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "B2a",
+  "type": "stats.partial_means",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "sort by x, then G1 and G2 of the two halves"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "B2b",
+  "type": "stats.mayer_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "slope 540/4.5 = 120, y = 120x + 1785, then G on it"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "B3a",
+  "type": "stats.estimate",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "x = 4.5"
+ },
+ {
+  "exercise": "3s-discret-sta-2",
+  "q": "B3b",
+  "type": "stats.estimate_inverse",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "120x + 1785 = 2500 ⇔ x = 143/24 with fn_equiv; «environ 6 heures» as a pick"
+ },
+ {
+  "exercise": "3s-discret-sta-2b",
+  "q": "1.i",
+  "type": "drawing.scatter_plot",
+  "needs": [
+   "need:comp.PointPlacer",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "8 points, y axis starting at 1800"
+ },
+ {
+  "exercise": "3s-discret-sta-2b",
+  "q": "1.ii",
+  "type": "stats.mean_point",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "G(4.25, 2295)"
+ },
+ {
+  "exercise": "3s-discret-sta-2b",
+  "q": "2a",
+  "type": "stats.partial_means",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "sort by x, then G1 and G2 of the two halves"
+ },
+ {
+  "exercise": "3s-discret-sta-2b",
+  "q": "2b",
+  "type": "stats.mayer_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "slope 540/4.5 = 120, y = 120x + 1785, then G on it"
+ },
+ {
+  "exercise": "3s-discret-sta-2b",
+  "q": "3a",
+  "type": "stats.estimate",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "x = 4.5"
+ },
+ {
+  "exercise": "3s-discret-sta-2b",
+  "q": "3b",
+  "type": "stats.estimate_inverse",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "120x + 1785 = 2500 ⇔ x = 143/24 with fn_equiv; «environ 6 heures» as a pick"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "1a",
+  "type": "drawing.scatter_plot",
+  "needs": [
+   "need:comp.PointPlacer",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "10 points, y axis starting at 50"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "1b",
+  "type": "stats.mean_point",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "2a",
+  "type": "stats.partial_means",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "2b",
+  "type": "stats.mayer_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "«Montrer que» y = 2.76x + 49.12, then G on it"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "2c",
+  "type": "stats.interpret",
+  "needs": [
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "the slope as +2.76 thousand m³ per year: a card"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "3a",
+  "type": "stats.residuals",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "five residuals and their sum 0: residuals are not in stats_two's list"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "3b",
+  "type": "proof.residual_sum",
+  "needs": [
+   "need:engine.stats",
+   "have:proof.chain",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "the sum is 5(ȳ₂ − 2.76x̄₂ − 49.12) = 0 because G2 is on the line: claims only as picked sentences"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "3c",
+  "type": "stats.residuals",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:generic.cards",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "largest |e| among ten: year 2022"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "4a",
+  "type": "stats.estimate",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "x = 12"
+ },
+ {
+  "exercise": "3s-discret-sta-3",
+  "q": "4b",
+  "type": "stats.estimate_inverse",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.fx",
+   "have:key.relations",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "2.76x + 49.12 > 90 ⇔ x > 1022/69 with fn_equiv; first whole rank 15 → 2029 as a pick"
+ },
+ {
+  "exercise": "3s-discret-ari-1",
+  "q": "1",
+  "type": "arith.euclidean_division",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "2024 = 17 × 119 + 1 with 0 ≤ 1 < 17: the calc line checks the equality, not the remainder condition"
+ },
+ {
+  "exercise": "3s-discret-ari-1",
+  "q": "2a",
+  "type": "arith.gcd",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.euclid_bezout",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "Euclid ladder, 4 lines"
+ },
+ {
+  "exercise": "3s-discret-ari-1",
+  "q": "2b",
+  "type": "arith.gcd_lcm",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "lcm = product / gcd"
+ },
+ {
+  "exercise": "3s-discret-ari-1",
+  "q": "2c",
+  "type": "arith.irreducible_fraction",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "588/1386 = 14/33: the calc line checks the equality, not that 14 ∧ 33 = 1"
+ },
+ {
+  "exercise": "3s-discret-ari-1",
+  "q": "3",
+  "type": "arith.divisor_set",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.solution_set",
+   "have:generic.inputs",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "the set of divisors {1, 2, 3, 6, 7, 14, 21, 42}"
+ },
+ {
+  "exercise": "3s-discret-ari-1",
+  "q": "4",
+  "type": "arith.remainder",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.residues",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "n = 6q + 5, n² = 6(6q² + 10q + 4) + 1: the letter q"
+ },
+ {
+  "exercise": "3s-discret-ari-2",
+  "q": "1a",
+  "type": "proof.induction",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.induction",
+   "have:proof.reasons",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "missing",
+  "note": "the identity 2^(3(n+1)) − 1 = 8(2^(3n) − 1) + 7 is an n line; «divisible par 7» has no engine"
+ },
+ {
+  "exercise": "3s-discret-ari-2",
+  "q": "1b",
+  "type": "proof.divisibility",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:generic.inputs",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "missing",
+  "note": "2^(3n+1) − 2 = 2(2^(3n) − 1)"
+ },
+ {
+  "exercise": "3s-discret-ari-2",
+  "q": "1c",
+  "type": "arith.remainder",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.residues",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "remainders 1, 2, 4 of 2^(3n), 2^(3n+1), 2^(3n+2)"
+ },
+ {
+  "exercise": "3s-discret-ari-2",
+  "q": "1d",
+  "type": "arith.remainder",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.residues",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "2026 = 3 × 675 + 1, remainder 2"
+ },
+ {
+  "exercise": "3s-discret-ari-2",
+  "q": "1e",
+  "type": "arith.solve_divisibility",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.residues",
+   "have:proof.cases"
+  ],
+  "status": "missing",
+  "note": "three cases n = 3k, 3k + 1, 3k + 2; «n = 3k + 1» as a pick (rule 16)"
+ },
+ {
+  "exercise": "3s-discret-ari-2",
+  "q": "2",
+  "type": "arith.solve_gcd",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.letters",
+   "have:line.solution_set",
+   "have:proof.chain",
+   "have:key.letters",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "a = 66a′, b = 66b′, a′ + b′ = 16, a′ and b′ odd and coprime: four couples"
+ },
+ {
+  "exercise": "3s-discret-ari-3",
+  "q": "1a",
+  "type": "arith.gcd",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.euclid_bezout",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "Euclid ladder down to 1"
+ },
+ {
+  "exercise": "3s-discret-ari-3",
+  "q": "1b",
+  "type": "arith.diophantine_check",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.euclid_bezout",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "13 × 7 − 8 × 11 = 3: a calc line, but no template holds the equation (E)"
+ },
+ {
+  "exercise": "3s-discret-ari-3",
+  "q": "1c",
+  "type": "arith.diophantine",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.euclid_bezout",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "13x − 8y = 3 ⇔ 13(x − 7) = 8(y − 11): x and y in one line"
+ },
+ {
+  "exercise": "3s-discret-ari-3",
+  "q": "1d",
+  "type": "arith.diophantine",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.euclid_bezout",
+   "have:line.letters",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "Gauss (ar.gauss), then the converse: (7 + 8k, 11 + 13k), k ∈ ℤ"
+ },
+ {
+  "exercise": "3s-discret-ari-3",
+  "q": "1e",
+  "type": "arith.diophantine_application",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.euclid_bezout",
+   "have:line.solution_set",
+   "have:generic.inputs",
+   "have:line.expr_n",
+   "have:key.int_letters",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "N = 92 + 104k, k ≤ 3: the list 92, 196, 300, 404"
+ },
+ {
+  "exercise": "3s-discret-ari-3",
+  "q": "2a",
+  "type": "algebra.identity",
+  "needs": [
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). identities in a and b (rule 18)"
+ },
+ {
+  "exercise": "3s-discret-ari-3",
+  "q": "2b",
+  "type": "proof.gcd",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "d | d′ and d′ | d (ar.divisibilite-combinaison)"
+ },
+ {
+  "exercise": "3s-discret-ari-3",
+  "q": "2c",
+  "type": "proof.coprime",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "a = n, b = 1; the case n = 0 apart"
+ },
+ {
+  "exercise": "3s-discret-ari-3",
+  "q": "2d",
+  "type": "arith.gcd",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.euclid_bezout",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "84 ∧ 60 = 12 by the Euclid ladder"
+ },
+ {
+  "exercise": "3s-discret-prm-4",
+  "q": "1a",
+  "type": "arith.primality",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "test primes ≤ 14: 221 = 13 × 17"
+ },
+ {
+  "exercise": "3s-discret-prm-4",
+  "q": "1b",
+  "type": "arith.primality",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.reasons",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "no prime ≤ 14 divides 211 (ar.premier-test)"
+ },
+ {
+  "exercise": "3s-discret-prm-4",
+  "q": "2a",
+  "type": "arith.factorisation",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "missing",
+  "note": "360 = 2^3 × 3^2 × 5: powers are read only by the count line, not by line.calc"
+ },
+ {
+  "exercise": "3s-discret-prm-4",
+  "q": "2b",
+  "type": "arith.gcd_lcm",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:generic.inputs",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "missing",
+  "note": "gcd 36, lcm 7560 from the exponents, then the product check"
+ },
+ {
+  "exercise": "3s-discret-prm-4",
+  "q": "3a",
+  "type": "arith.divisor_count",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "(3 + 1)(2 + 1)(1 + 1) = 24"
+ },
+ {
+  "exercise": "3s-discret-prm-4",
+  "q": "3b",
+  "type": "arith.smallest_square",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "all exponents even: k = 2 × 5"
+ },
+ {
+  "exercise": "3s-discret-prm-5",
+  "q": "1a",
+  "type": "algebra.factor",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "ok",
+  "note": "n² + 4n − 21 = (n + 7)(n − 3) as an n line with the factored goal"
+ },
+ {
+  "exercise": "3s-discret-prm-5",
+  "q": "1b",
+  "type": "arith.prime_values",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.cases",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "n ≤ 3: A ≤ 0; n ≥ 4: n − 3 = 1; answer n = 4"
+ },
+ {
+  "exercise": "3s-discret-prm-5",
+  "q": "2a",
+  "type": "proof.divisibility",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "missing",
+  "note": "4a − b = 4(n + 2) − (4n + 5) = 3 is an n line; «d divise 3» has no engine"
+ },
+ {
+  "exercise": "3s-discret-prm-5",
+  "q": "2b",
+  "type": "arith.gcd_values",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "the divisors of 3"
+ },
+ {
+  "exercise": "3s-discret-prm-5",
+  "q": "2c",
+  "type": "proof.gcd_condition",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.residues",
+   "have:proof.equiv",
+   "have:proof.cases"
+  ],
+  "status": "missing",
+  "note": "a ∧ b = 3 ⇔ 3 | n + 2 ⇔ n = 3k + 1"
+ },
+ {
+  "exercise": "3s-discret-prm-5",
+  "q": "2d",
+  "type": "arith.solve_divisibility",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.residues",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "irreducible ⇔ remainder of n by 3 is 0 or 2"
+ },
+ {
+  "exercise": "3s-discret-prm-5",
+  "q": "3",
+  "type": "proof.divisibility",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "p = 2k + 1, p² − 1 = 4k(k + 1): the letter p; k(k + 1) even (ar.parite)"
+ },
+ {
+  "exercise": "3s-discret-prm-6",
+  "q": "1a",
+  "type": "proof.divisibility",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.residues",
+   "have:proof.cases",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "p = 3k + 1 or 3k + 2, p² − 1 = (p − 1)(p + 1)"
+ },
+ {
+  "exercise": "3s-discret-prm-6",
+  "q": "1b",
+  "type": "proof.divisibility",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:proof.reasons",
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "8 | p² − 1, then 3 | 8m ⇒ 3 | m (Gauss): 24"
+ },
+ {
+  "exercise": "3s-discret-prm-6",
+  "q": "2a",
+  "type": "algebra.identity",
+  "needs": [
+   "new:line.sum_terms"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: a sum of s terms written with …. x^s − 1 = (x − 1)(x^(s−1) + … + x + 1): x real and s whole in one line, a sum of s terms"
+ },
+ {
+  "exercise": "3s-discret-prm-6",
+  "q": "2b",
+  "type": "proof.divisibility",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:line.letters",
+   "have:generic.inputs",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "x = 2^r in 2a: letters r and s"
+ },
+ {
+  "exercise": "3s-discret-prm-6",
+  "q": "2c",
+  "type": "proof.contrapositive",
+  "needs": [
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "n = rs with 2 ≤ r < n, then 2^r − 1 is a proper divisor; no reason card names the contraposée"
+ },
+ {
+  "exercise": "3s-discret-prm-6",
+  "q": "2d",
+  "type": "proof.counterexample",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.true_false",
+   "have:line.count",
+   "have:key.counting"
+  ],
+  "status": "missing",
+  "note": "2^11 − 1 = 2047 = 23 × 89: the converse is false"
+ },
+ {
+  "exercise": "3s-discret-prm-6",
+  "q": "3a",
+  "type": "algebra.identity",
+  "needs": [
+   "have:tpl.int_lines",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "ok",
+  "note": "n⁴ + 4 = (n² + 2n + 2)(n² − 2n + 2), printed goal, n line"
+ },
+ {
+  "exercise": "3s-discret-prm-6",
+  "q": "3b",
+  "type": "arith.prime_values",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:proof.cases",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "n = 0, n = 1, n ≥ 2 (both factors ≥ 2): answer n = 1"
+ },
+ {
+  "exercise": "3s-discret-log-1",
+  "q": "1",
+  "type": "proof.negation",
+  "needs": [
+   "need:tpl.logic",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "negate «tous» and «il existe», then which one is true"
+ },
+ {
+  "exercise": "3s-discret-log-1",
+  "q": "2a",
+  "type": "proof.implication",
+  "needs": [
+   "need:tpl.logic",
+   "have:proof.true_false"
+  ],
+  "status": "missing",
+  "note": "⇐ with the counterexample x = −3"
+ },
+ {
+  "exercise": "3s-discret-log-1",
+  "q": "2b",
+  "type": "proof.implication",
+  "needs": [
+   "need:tpl.logic",
+   "have:line.solution_set",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "⇔, «x = 0 ou x = 2»: no «ou» in lines"
+ },
+ {
+  "exercise": "3s-discret-log-1",
+  "q": "2c",
+  "type": "proof.implication",
+  "needs": [
+   "need:tpl.logic",
+   "have:proof.true_false",
+   "have:line.relation",
+   "have:key.relations"
+  ],
+  "status": "missing",
+  "note": "⇒ by monotony of x², counterexample x = −4 for ⇐"
+ },
+ {
+  "exercise": "3s-discret-log-1",
+  "q": "2d",
+  "type": "proof.implication",
+  "needs": [
+   "need:tpl.logic",
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.functions",
+   "have:key.relations"
+  ],
+  "status": "missing",
+  "note": "|x| < 1 ⇔ x² < 1: both sides reduce to −1 < x < 1 on an ⇔ chain, the connective itself needs logic"
+ },
+ {
+  "exercise": "3s-discret-log-1",
+  "q": "3a",
+  "type": "proof.truth_table",
+  "needs": [
+   "need:tpl.logic"
+  ],
+  "status": "missing",
+  "note": "three columns p ⇒ q, (non q) ⇒ (non p), (non p) ou q"
+ },
+ {
+  "exercise": "3s-discret-log-1",
+  "q": "3b",
+  "type": "proof.truth_table",
+  "needs": [
+   "need:tpl.logic",
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "missing",
+  "note": "the three columns agree: a contrapositive proves an implication"
+ },
+ {
+  "exercise": "3s-discret-log-1",
+  "q": "4",
+  "type": "proof.contrapositive",
+  "needs": [
+   "need:tpl.logic",
+   "need:engine.arith",
+   "have:proof.chain",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "missing",
+  "note": "n = 2k + 1 ⇒ n² = 2(2k² + 2k) + 1 is a k line; «impair» has no engine"
+ },
+ {
+  "exercise": "3s-discret-num-2",
+  "q": "1",
+  "type": "arith.base_conversion",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "successive divisions by 2; (…)₂ notation not in the parser"
+ },
+ {
+  "exercise": "3s-discret-num-2",
+  "q": "2",
+  "type": "arith.base_conversion",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "grouping by 3 and by 4 bits, hex digits A to F not on the pad, then the check in base 10"
+ },
+ {
+  "exercise": "3s-discret-num-2",
+  "q": "3",
+  "type": "arith.base_conversion",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "(2B7)₁₆ = 695, then 4 bits per hex digit"
+ },
+ {
+  "exercise": "3s-discret-num-2",
+  "q": "4a",
+  "type": "arith.base_operation",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic"
+  ],
+  "status": "missing",
+  "note": "addition with carries in base 2, check in base 10"
+ },
+ {
+  "exercise": "3s-discret-num-2",
+  "q": "4b",
+  "type": "arith.base_operation",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic"
+  ],
+  "status": "missing",
+  "note": "multiplication in base 2"
+ },
+ {
+  "exercise": "3s-discret-num-2",
+  "q": "5",
+  "type": "arith.find_base",
+  "needs": [
+   "need:engine.arith",
+   "need:tpl.integers_basic",
+   "have:line.letters",
+   "need:tpl.polynomial",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "4(2a + 3) = a² + 2a + 5 ⇔ (a − 7)(a + 1) = 0, a ≥ 6: the letter a"
+ },
+ {
+  "exercise": "3s-discret-sys-3",
+  "q": "1",
+  "type": "algebra.system_cases",
+  "needs": [
+   "need:line.system",
+   "have:line.calc",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "three systems: D = 0 or not, then incompatible or equivalent equations"
+ },
+ {
+  "exercise": "3s-discret-sys-3",
+  "q": "2",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system"
+  ],
+  "status": "missing",
+  "note": "substitution, S = {(2, 1)}"
+ },
+ {
+  "exercise": "3s-discret-sys-3",
+  "q": "3",
+  "type": "algebra.system_problem",
+  "needs": [
+   "need:line.system",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "model with a and e, then solve: 24 and 21"
+ },
+ {
+  "exercise": "3s-discret-sys-4",
+  "q": "1",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "Cramer: D, Dx, Dy are calc lines but no template holds the system"
+ },
+ {
+  "exercise": "3s-discret-sys-4",
+  "q": "2a",
+  "type": "matrices.augmented",
+  "needs": [
+   "need:tpl.matrix"
+  ],
+  "status": "missing",
+  "note": "write the 3 × 4 matrice complète"
+ },
+ {
+  "exercise": "3s-discret-sys-4",
+  "q": "2b",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system",
+   "need:tpl.matrix"
+  ],
+  "status": "missing",
+  "note": "Gauss pivot, S = {(1, 2, 3)}"
+ },
+ {
+  "exercise": "3s-discret-sys-4",
+  "q": "3",
+  "type": "algebra.system_substitution",
+  "needs": [
+   "need:line.system",
+   "have:line.letters",
+   "have:line.solution_set",
+   "have:generic.inputs",
+   "have:key.letters",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "x = u², y = v, z = 1/w: u = ±1, two triples"
+ },
+ {
+  "exercise": "3s-discret-sys-5",
+  "q": "1a",
+  "type": "algebra.system_parameter",
+  "needs": [
+   "need:line.system",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "D = m² − 1 = (m − 1)(m + 1), m real"
+ },
+ {
+  "exercise": "3s-discret-sys-5",
+  "q": "1b",
+  "type": "algebra.system_parameter",
+  "needs": [
+   "need:line.system",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "x = y = 2/(m + 1) for m ≠ ±1"
+ },
+ {
+  "exercise": "3s-discret-sys-5",
+  "q": "1c",
+  "type": "algebra.system_cases",
+  "needs": [
+   "need:line.system",
+   "have:line.solution_set",
+   "have:key.sets"
+  ],
+  "status": "missing",
+  "note": "m = 1: S = {(x, 2 − x)}; m = −1: S = ∅"
+ },
+ {
+  "exercise": "3s-discret-sys-5",
+  "q": "2a",
+  "type": "algebra.system_model",
+  "needs": [
+   "need:line.system",
+   "have:line.letters",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "three equations in c, p, v from the table"
+ },
+ {
+  "exercise": "3s-discret-sys-5",
+  "q": "2b",
+  "type": "algebra.system_solve",
+  "needs": [
+   "need:line.system",
+   "need:tpl.matrix"
+  ],
+  "status": "missing",
+  "note": "Gauss pivot: 20, 15, 10"
+ },
+ {
+  "exercise": "3s-discret-sys-5",
+  "q": "2c",
+  "type": "algebra.system_value",
+  "needs": [
+   "need:line.system",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "20 × 25 + 15 × 40 + 10 × 70 = 1800 from the triple of 2b"
+ }
+]

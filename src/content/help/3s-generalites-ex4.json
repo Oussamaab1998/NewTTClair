@@ -1,0 +1,3885 @@
+{
+  "exerciseId": "3s-generalites-ex4",
+  "contentVersion": "3s-generalites-ex4-0.1.0",
+  "reviewed": false,
+  "ladders": {
+    "gn4Q1": {
+      "mgn4Q1.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " تتحسب كان على عدد "
+                },
+                {
+                  "fr": "positif"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "nul"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une racine carrée se calcule seulement sur un nombre positif ou nul."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "والكسر ما عندوش معنى كي "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": " يساوي صفر."
+                }
+              ],
+              "simple": "Et un quotient n'a pas de sens quand son dénominateur vaut zéro."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction h"
+                },
+                {
+                  "ar": " هذي:"
+                }
+              ],
+              "math": "h(x) = \\frac{\\sqrt{9 - x}}{x - 8}",
+              "simple": "Prends cette fonction h :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "شرط "
+                  },
+                  {
+                    "fr": "la racine"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "Condition de la racine :"
+              },
+              "math": "9 - x \\geq 0"
+            },
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "شرط "
+                  },
+                  {
+                    "fr": "le dénominateur"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "Condition du dénominateur :"
+              },
+              "math": "x - 8 \\neq 0"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "زوز شروط، واحد لكل حاجة ممنوعة."
+              }
+            ],
+            "simple": "Deux conditions, une pour chaque chose interdite."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الحاجة مع "
+              },
+              {
+                "fr": "la fonction f"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction f."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لوّج في "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "la racine"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": "، واكتب شرط لكل وحدة."
+                }
+              ],
+              "simple": "Cherche dans f la racine et le dénominateur, et écris une condition pour chacun."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la racine"
+                    },
+                    {
+                      "ar": " تقف وين اللي تحتها يولّي صفر."
+                    }
+                  ],
+                  "simple": "La courbe de la racine s'arrête là où ce qu'il y a dessous devient zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(9-x)",
+                  "name": "h",
+                  "domain": [
+                    -2,
+                    10
+                  ],
+                  "range": [
+                    -1,
+                    4
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "\\sqrt{0} = 0"
+                },
+                {
+                  "math": "\\sqrt{-9} \\text{ n'existe pas}"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الصفر مقبول، أما "
+                  },
+                  {
+                    "fr": "négatif"
+                  },
+                  {
+                    "ar": " لا."
+                  }
+                ],
+                "simple": "Zéro est permis, un négatif non."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "h"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de h."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "من اليمين تقف في "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": " واحد وما تكمّلش."
+                    }
+                  ],
+                  "simple": "À droite, elle s'arrête en un point et ne continue pas."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(9-x)",
+                  "name": "h",
+                  "domain": [
+                    -2,
+                    10
+                  ],
+                  "range": [
+                    -1,
+                    4
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La racine :"
+                  },
+                  "math": "\\sqrt{A} \\text{ existe} \\iff A \\geq 0"
+                },
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "le quotient"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Le quotient :"
+                  },
+                  "math": "\\frac{A}{B} \\text{ existe} \\iff B \\neq 0"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "q_zero",
+            "misconception": "gn4_sqrt_strict",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "nul"
+                },
+                {
+                  "ar": " مقبول تحت "
+                },
+                {
+                  "fr": "la racine"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi nul est-il permis sous la racine ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " متاع صفر موجودة وتساوي صفر."
+                    }
+                  ],
+                  "simple": "La racine carrée de zéro existe et vaut zéro."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\sqrt{0} = 0"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_den",
+            "misconception": "gn4_den_forgotten",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نزيدو شرط "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi ajouter la condition du dénominateur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي "
+                    },
+                    {
+                      "fr": "le dénominateur"
+                    },
+                    {
+                      "ar": " صفر، القسمة ما عندهاش معنى."
+                    }
+                  ],
+                  "simple": "Si le dénominateur vaut zéro, la division n'a pas de sens."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{5}{0} \\text{ n'existe pas}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_num",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "و "
+                },
+                {
+                  "fr": "le numérateur"
+                },
+                {
+                  "ar": "، عندو شرط هو زادة؟"
+                }
+              ],
+              "simple": "Et le numérateur, a-t-il aussi une condition ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le numérateur"
+                    },
+                    {
+                      "ar": " يجم يكون صفر: الكسر يساوي صفر برك."
+                    }
+                  ],
+                  "simple": "Le numérateur peut être nul : le quotient vaut juste zéro."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{0}{9} = 0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mgn4Q1.c_solve": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نحلّو الشرط كيف "
+                },
+                {
+                  "fr": "inéquation"
+                },
+                {
+                  "ar": ": نبدّلو الجيهات حتّى يبقى "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " وحدو."
+                }
+              ],
+              "simple": "On résout la condition comme une inéquation : on déplace les termes jusqu'à x seul."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "مع "
+                },
+                {
+                  "fr": "la fonction h"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "math": "9 - x \\geq 0",
+              "simple": "Avec la fonction h :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "9 - x \\geq 0 \\iff 9 \\geq x"
+            },
+            {
+              "math": "9 \\geq x \\iff x \\leq 9"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نزيدو "
+              },
+              {
+                "fr": "x"
+              },
+              {
+                "ar": " للجيهتين، ومن بعد نقراو من اليمين لليسار."
+              }
+            ],
+            "simple": "On ajoute x des deux côtés, puis on lit de droite à gauche."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الحاجة مع "
+              },
+              {
+                "fr": "la fonction f"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction f."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب شرط "
+                },
+                {
+                  "fr": "la racine"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "، وزيد "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " للجيهتين."
+                }
+              ],
+              "simple": "Écris la condition de la racine de f, et ajoute x des deux côtés."
+            }
+          ],
+          "fill": {
+            "template": "4-x≥0 ⇔ x{}4",
+            "chips": [
+              "≤",
+              "≥",
+              "<"
+            ],
+            "answer": [
+              "≤"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": "، "
+                    },
+                    {
+                      "fr": "les valeurs"
+                    },
+                    {
+                      "ar": " المقبولة هوما اللي على اليسار متاع الحدّ."
+                    }
+                  ],
+                  "simple": "Sur la courbe, les valeurs permises sont à gauche de la borne."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(9-x)",
+                  "name": "h",
+                  "domain": [
+                    -2,
+                    10
+                  ],
+                  "range": [
+                    -1,
+                    4
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "9 - 8 = 1 \\geq 0"
+                },
+                {
+                  "math": "9 - 10 = -1 < 0"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "عدد على اليسار يمشي، عدد على اليمين لا."
+                  }
+                ],
+                "simple": "Un nombre à gauche marche, un nombre à droite non."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "h"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de h."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ما فمّاش "
+                    },
+                    {
+                      "fr": "courbe"
+                    },
+                    {
+                      "ar": " على اليمين متاع الحدّ."
+                    }
+                  ],
+                  "simple": "Il n'y a pas de courbe à droite de la borne."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(9-x)",
+                  "name": "h",
+                  "domain": [
+                    -2,
+                    10
+                  ],
+                  "range": [
+                    -1,
+                    4
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "a - x \\geq 0 \\iff x \\leq a"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نثبّتو بعدد."
+                  }
+                ],
+                "simple": "On vérifie avec un nombre."
+              }
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "q_dir",
+            "misconception": "gn4_sqrt_reversed",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ولّات "
+                },
+                {
+                  "fr": "inférieur ou égal"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi cela devient-il inférieur ou égal ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "زدنا "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " للجيهتين وما ضربناش في عدد "
+                    },
+                    {
+                      "fr": "négatif"
+                    },
+                    {
+                      "ar": ": الإشارة تبقى، ونقراو بالعكس."
+                    }
+                  ],
+                  "simple": "On a ajouté x des deux côtés sans multiplier par un négatif : le sens reste, on lit à l'envers."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "9 \\geq x \\iff x \\leq 9"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نثبّت الحلّ متاعي؟"
+                }
+              ],
+              "simple": "Comment vérifier ma solution ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "جرّب عدد صغير وعدد كبير في الشرط."
+                    }
+                  ],
+                  "simple": "Essaie un petit nombre et un grand nombre dans la condition."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "9 - 0 = 9 \\geq 0"
+                },
+                {
+                  "math": "9 - 12 = -3 < 0"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_minus",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجم نضرب في "
+                },
+                {
+                  "fr": "moins un"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Puis-je multiplier par moins un ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه، أما لازم نقلبو الإشارة."
+                    }
+                  ],
+                  "simple": "Oui, mais il faut retourner le sens."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "-x \\geq -9 \\iff x \\leq 9"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mgn4Q1.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "l'ensemble"
+                },
+                {
+                  "ar": " فيه الأعداد اللي يعدّيو الشرطين مع بعضهم."
+                }
+              ],
+              "simple": "L'ensemble contient les nombres qui vérifient les deux conditions à la fois."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "مع "
+                },
+                {
+                  "fr": "la fonction h"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "math": "x \\leq 9 \\quad x \\neq 8",
+              "simple": "Avec la fonction h :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "D_h = ]-\\infty, 8[ \\cup ]8, 9]"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "ناخذو الأعداد قبل الحدّ، ونحّيو العدد الممنوع."
+              }
+            ],
+            "simple": "On prend les nombres avant la borne, et on retire la valeur interdite."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الحاجة مع "
+              },
+              {
+                "fr": "la fonction f"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction f."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "l'intervalle"
+                },
+                {
+                  "ar": " متاع شرط "
+                },
+                {
+                  "fr": "la racine"
+                },
+                {
+                  "ar": "، ونحّي منو العدد اللي يخلّي "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": " صفر."
+                }
+              ],
+              "simple": "Prends l'intervalle de la condition de la racine, et retire-lui le nombre qui annule le dénominateur."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " فمّا ثقبة في العدد الممنوع."
+                    }
+                  ],
+                  "simple": "Sur la courbe, il y a un trou à la valeur interdite."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(9-x)",
+                  "name": "h",
+                  "domain": [
+                    -2,
+                    10
+                  ],
+                  "range": [
+                    -1,
+                    4
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "8 \\notin D_h"
+                },
+                {
+                  "math": "9 \\in D_h"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "العدد الممنوع يخرج، والحدّ يبقى."
+                  }
+                ],
+                "simple": "La valeur interdite sort, la borne reste."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la racine"
+                    },
+                    {
+                      "ar": " وحدها."
+                    }
+                  ],
+                  "simple": "Voici la courbe de la racine seule."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الكسر يزيد ثقبة وين "
+                    },
+                    {
+                      "fr": "le dénominateur"
+                    },
+                    {
+                      "ar": " صفر."
+                    }
+                  ],
+                  "simple": "Le quotient ajoute un trou là où le dénominateur vaut zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:sqrt(9-x)",
+                  "name": "h",
+                  "domain": [
+                    -2,
+                    10
+                  ],
+                  "range": [
+                    -1,
+                    4
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "l'ensemble"
+                      },
+                      {
+                        "ar": " بثقبة:"
+                      }
+                    ],
+                    "simple": "L'ensemble avec un trou :"
+                  },
+                  "math": "]-\\infty, a] \\text{ privé de } b = ]-\\infty, b[ \\cup ]b, a]"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "كي "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": " أصغر من "
+                  },
+                  {
+                    "fr": "a"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Quand b est plus petit que a."
+              }
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "q_cup",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة معناها "
+                },
+                {
+                  "fr": "∪"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Que veut dire ∪ ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "∪"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la réunion"
+                    },
+                    {
+                      "ar": ": ناخذو الزوز "
+                    },
+                    {
+                      "fr": "intervalles"
+                    },
+                    {
+                      "ar": " مع بعضهم."
+                    }
+                  ],
+                  "simple": "∪ est la réunion : on prend les deux intervalles ensemble."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "]-\\infty, 8[ \\cup ]8, 9]"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_hole",
+            "misconception": "gn4_den_forgotten",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "crochet"
+                },
+                {
+                  "ar": " مفتوح عند العدد الممنوع؟"
+                }
+              ],
+              "simple": "Pourquoi un crochet ouvert à la valeur interdite ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد هذا موش في "
+                    },
+                    {
+                      "fr": "l'ensemble"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "crochet"
+                    },
+                    {
+                      "ar": " مفتوح يقول اللي هو برّا."
+                    }
+                  ],
+                  "simple": "Ce nombre n'est pas dans l'ensemble : un crochet ouvert dit qu'il est dehors."
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_closed",
+            "misconception": "gn4_sqrt_strict",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "crochet"
+                },
+                {
+                  "ar": " مسكّر عند الحدّ؟"
+                }
+              ],
+              "simple": "Pourquoi un crochet fermé à la borne ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في الحدّ اللي تحت "
+                    },
+                    {
+                      "fr": "la racine"
+                    },
+                    {
+                      "ar": " صفر، والصفر مقبول."
+                    }
+                  ],
+                  "simple": "À la borne, le radicande vaut zéro, et zéro est permis."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\sqrt{9 - 9} = 0"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "gn4Q2": {
+      "mgn4Q2.c_domain": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "قبل "
+                },
+                {
+                  "fr": "la parité"
+                },
+                {
+                  "ar": ": لازم كي "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "l'ensemble"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "−x"
+                },
+                {
+                  "ar": " زادة يكون فيه."
+                }
+              ],
+              "simple": "Avant la parité : il faut que si x est dans l'ensemble, −x y soit aussi."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "l'ensemble"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "]-\\infty, -5[ \\cup ]5, +\\infty[",
+              "simple": "Prends cet ensemble :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "x > 5 \\Rightarrow -x < -5"
+            },
+            {
+              "math": "x < -5 \\Rightarrow -x > 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كل عدد عندو "
+              },
+              {
+                "fr": "l'opposé"
+              },
+              {
+                "ar": " متاعو في نفس "
+              },
+              {
+                "fr": "l'ensemble"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Chaque nombre a son opposé dans le même ensemble."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الحاجة مع "
+              },
+              {
+                "fr": "la fonction g"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction g."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "شوف "
+                },
+                {
+                  "fr": "ℝ*"
+                },
+                {
+                  "ar": ": العدد الوحيد اللي ناقص هو الصفر، و "
+                },
+                {
+                  "fr": "l'opposé"
+                },
+                {
+                  "ar": " متاعو هو روحو."
+                }
+              ],
+              "simple": "Regarde ℝ* : le seul nombre qui manque est zéro, et son opposé est lui-même."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l'ensemble symétrique"
+                    },
+                    {
+                      "ar": " كيف المراية حول الصفر."
+                    }
+                  ],
+                  "simple": "Un ensemble symétrique est comme un miroir autour de zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x)-2",
+                  "name": "k",
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -3,
+                    4
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "-0 = 0"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الصفر هو "
+                  },
+                  {
+                    "fr": "l'opposé"
+                  },
+                  {
+                    "ar": " متاع روحو."
+                  }
+                ],
+                "simple": "Zéro est son propre opposé."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de k."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اليسار واليمين متاع "
+                    },
+                    {
+                      "fr": "l'axe"
+                    },
+                    {
+                      "ar": " كيف كيف."
+                    }
+                  ],
+                  "simple": "La gauche et la droite de l'axe sont pareilles."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x)-2",
+                  "name": "k",
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -3,
+                    4
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "l'ensemble symétrique"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Ensemble symétrique :"
+                  },
+                  "math": "x \\in D \\Rightarrow -x \\in D"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "q_zero",
+            "misconception": "gn4_domain_not_symmetric",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الصفر ناقص: ما يخرّبش "
+                },
+                {
+                  "fr": "la symétrie"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Zéro manque : cela ne casse-t-il pas la symétrie ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: الصفر هو "
+                    },
+                    {
+                      "fr": "le centre"
+                    },
+                    {
+                      "ar": "، كي ينحّى "
+                    },
+                    {
+                      "fr": "l'ensemble"
+                    },
+                    {
+                      "ar": " يبقى "
+                    },
+                    {
+                      "fr": "symétrique"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : zéro est le centre, s'il est retiré l'ensemble reste symétrique."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "-0 = 0"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_star",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة معناها "
+                },
+                {
+                  "fr": "ℝ*"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Que veut dire ℝ* ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الأعداد الكل ما عدا الصفر."
+                    }
+                  ],
+                  "simple": "Tous les réels sauf zéro."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\mathbb{R}^{*} = ]-\\infty, 0[ \\cup ]0, +\\infty["
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_notsym",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش يكون "
+                },
+                {
+                  "fr": "ensemble"
+                },
+                {
+                  "ar": " موش "
+                },
+                {
+                  "fr": "symétrique"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "À quoi ressemble un ensemble non symétrique ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي فمّا عدد و "
+                    },
+                    {
+                      "fr": "l'opposé"
+                    },
+                    {
+                      "ar": " متاعو ناقص."
+                    }
+                  ],
+                  "simple": "Quand un nombre est dedans et son opposé non."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "]-5, 6] : 6 \\in D, -6 \\notin D"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mgn4Q2.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نبدّلو كل "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بـ "
+                },
+                {
+                  "fr": "−x"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": " يمحي "
+                },
+                {
+                  "fr": "le signe moins"
+                },
+                {
+                  "ar": "، و "
+                },
+                {
+                  "fr": "la valeur absolue"
+                },
+                {
+                  "ar": " زادة."
+                }
+              ],
+              "simple": "On remplace chaque x par −x : le carré efface le signe moins, la valeur absolue aussi."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "la fonction k"
+                },
+                {
+                  "ar": " هذي:"
+                }
+              ],
+              "math": "k(x) = \\frac{x^{2} + 7}{|x|}",
+              "simple": "Prends cette fonction k :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "k(-x) = \\frac{(-x)^{2} + 7}{|-x|}"
+            },
+            {
+              "math": "k(-x) = \\frac{x^{2} + 7}{|x|} = k(x)"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كل "
+              },
+              {
+                "fr": "−x"
+              },
+              {
+                "ar": " يولّي "
+              },
+              {
+                "fr": "x"
+              },
+              {
+                "ar": " كي يكون في "
+              },
+              {
+                "fr": "carré"
+              },
+              {
+                "ar": " ولا في "
+              },
+              {
+                "fr": "valeur absolue"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Chaque −x redevient x dans un carré ou une valeur absolue."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الحاجة مع "
+              },
+              {
+                "fr": "la fonction g"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction g."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "بدّل "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بـ "
+                },
+                {
+                  "fr": "−x"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "g"
+                },
+                {
+                  "ar": "، ومن بعد بسّط "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "la valeur absolue"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Remplace x par −x dans g, puis simplifie le carré et la valeur absolue."
+            }
+          ],
+          "fill": {
+            "lead": "g(-x) =",
+            "template": "((-x)^2-1)/abs(-x)=({}-1)/{}",
+            "chips": [
+              "x^2",
+              "-x^2",
+              "abs(x)",
+              "-abs(x)"
+            ],
+            "answer": [
+              "x^2",
+              "abs(x)"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "fonction paire"
+                    },
+                    {
+                      "ar": " تتطوى على "
+                    },
+                    {
+                      "fr": "l'axe"
+                    },
+                    {
+                      "ar": " الواقف."
+                    }
+                  ],
+                  "simple": "La courbe d'une fonction paire se plie sur l'axe vertical."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x)-2",
+                  "name": "k",
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -3,
+                    4
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "(-6)^{2} = 36"
+                },
+                {
+                  "math": "|-6| = 6"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "نفس النتيجة متاع "
+                  },
+                  {
+                    "fr": "x positif"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Même résultat que pour x positif."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de k."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "في "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " وفي "
+                    },
+                    {
+                      "fr": "−x"
+                    },
+                    {
+                      "ar": "، نفس العلوّ."
+                    }
+                  ],
+                  "simple": "En x et en −x, même hauteur."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x)-2",
+                  "name": "k",
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -3,
+                    4
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "(-x)^{2} = x^{2}"
+                },
+                {
+                  "math": "|-x| = |x|"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "الزوز يمحيو "
+                  },
+                  {
+                    "fr": "le signe moins"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Les deux effacent le signe moins."
+              }
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "q_sq",
+            "misconception": "gn4_square_sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "(−x)²"
+                },
+                {
+                  "ar": " تولّي "
+                },
+                {
+                  "fr": "x²"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi (−x)² devient-il x² ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "moins"
+                    },
+                    {
+                      "ar": " مضروب في "
+                    },
+                    {
+                      "fr": "moins"
+                    },
+                    {
+                      "ar": " يعطي "
+                    },
+                    {
+                      "fr": "plus"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Moins fois moins donne plus."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(-6)^{2} = (-6)(-6) = 36"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_abs",
+            "misconception": "gn4_abs_negative",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "|−x|"
+                },
+                {
+                  "ar": " تساوي "
+                },
+                {
+                  "fr": "−|x|"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "|−x| vaut-il −|x| ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "la valeur absolue"
+                    },
+                    {
+                      "ar": " ديما "
+                    },
+                    {
+                      "fr": "positive"
+                    },
+                    {
+                      "ar": " ولا "
+                    },
+                    {
+                      "fr": "nulle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : une valeur absolue est toujours positive ou nulle."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "|-6| = 6"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_paren",
+            "misconception": "gn4_square_sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "لازم "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "−x"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Faut-il des parenthèses autour de −x ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: من غيرهم "
+                    },
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": " يمسّ كان "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Oui : sans elles, le carré ne touche que x."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(-6)^{2} = 36"
+                },
+                {
+                  "math": "-6^{2} = -36"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mgn4Q2.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي "
+                },
+                {
+                  "fr": "g(−x)"
+                },
+                {
+                  "ar": " يرجّع "
+                },
+                {
+                  "fr": "g(x)"
+                },
+                {
+                  "ar": " لكل "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "la fonction paire"
+                },
+                {
+                  "ar": "؛ كي يرجّع "
+                },
+                {
+                  "fr": "−g(x)"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "impaire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Si g(−x) redonne g(x) pour tout x, la fonction est paire ; s'il redonne −g(x), elle est impaire."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "مع "
+                },
+                {
+                  "fr": "la fonction k"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "math": "k(-x) = k(x)",
+              "simple": "Avec la fonction k :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "k \\text{ est paire}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "المقارنة تقرّر."
+              }
+            ],
+            "simple": "La comparaison décide."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الحاجة مع "
+              },
+              {
+                "fr": "la fonction g"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction g."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "شوف السطر متاع "
+                },
+                {
+                  "fr": "g(−x)"
+                },
+                {
+                  "ar": " اللي كتبتو: آش رجع في الآخر."
+                }
+              ],
+              "simple": "Regarde la ligne de g(−x) que tu as écrite : ce que tu retrouves à la fin."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe symétrique"
+                    },
+                    {
+                      "ar": " بالنسبة لـ "
+                    },
+                    {
+                      "fr": "l'axe des ordonnées"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La courbe est symétrique par rapport à l'axe des ordonnées."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x)-2",
+                  "name": "k",
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -3,
+                    4
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "k(-x) = k(x)"
+                },
+                {
+                  "math": "k(-x) = -k(x)"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الأولى "
+                  },
+                  {
+                    "fr": "paire"
+                  },
+                  {
+                    "ar": "، الثانية "
+                  },
+                  {
+                    "fr": "impaire"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "La première, paire ; la seconde, impaire."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de k."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نطويوها على "
+                    },
+                    {
+                      "fr": "l'axe"
+                    },
+                    {
+                      "ar": ": الزوز جيهات يتلاقاو."
+                    }
+                  ],
+                  "simple": "On la plie sur l'axe : les deux côtés se rejoignent."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:abs(x)-2",
+                  "name": "k",
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -3,
+                    4
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "f(-x) = f(x) \\Rightarrow f \\text{ paire}"
+                },
+                {
+                  "math": "f(-x) = -f(x) \\Rightarrow f \\text{ impaire}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "و "
+                  },
+                  {
+                    "fr": "l'ensemble"
+                  },
+                  {
+                    "ar": " لازم "
+                  },
+                  {
+                    "fr": "symétrique"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Et l'ensemble doit être symétrique."
+              }
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "q_one",
+            "misconception": "gn4_one_point_parity",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "يكفي نجرّب عدد واحد؟"
+                }
+              ],
+              "simple": "Suffit-il d'essayer un seul nombre ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: لازم الحساب لكل "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": ". عدد واحد ينجم يغلّط."
+                    }
+                  ],
+                  "simple": "Non : il faut le calcul pour tout x. Un seul nombre peut tromper."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "h(x) = x^{2} + x : h(0) = h(-0)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_odd",
+            "misconception": "gn4_abs_negative",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نعرف "
+                },
+                {
+                  "fr": "impaire"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment reconnaître impaire ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي "
+                    },
+                    {
+                      "fr": "−x"
+                    },
+                    {
+                      "ar": " يعطي "
+                    },
+                    {
+                      "fr": "l'opposé"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Quand −x donne l'opposé de la valeur."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "u(x) = x^{5} : u(-x) = -x^{5}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_neither",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وقتاش "
+                },
+                {
+                  "fr": "ni paire ni impaire"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Quand est-ce ni paire ni impaire ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي "
+                    },
+                    {
+                      "fr": "g(−x)"
+                    },
+                    {
+                      "ar": " ما يرجّع لا "
+                    },
+                    {
+                      "fr": "g(x)"
+                    },
+                    {
+                      "ar": " لا "
+                    },
+                    {
+                      "fr": "−g(x)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Quand g(−x) ne redonne ni g(x) ni −g(x)."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "h(x) = x + 9 : h(-x) = -x + 9"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "gn4Q3": {
+      "mgn4Q3.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نكمّلو "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": ": نصّ "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " يدخل في "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": "، ونقصو اللي زايد."
+                }
+              ],
+              "simple": "On complète le carré : la moitié du coefficient de x entre dans le carré, et on retire ce qui est en trop."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ "
+                },
+                {
+                  "fr": "l'expression"
+                },
+                {
+                  "ar": " هذي:"
+                }
+              ],
+              "math": "x^{2} - 16x + 73",
+              "simple": "Prends cette expression :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "(x - 8)^{2} = x^{2} - 16x + 64"
+            },
+            {
+              "math": "x^{2} - 16x + 73 = (x - 8)^{2} - 64 + 73 = (x - 8)^{2} + 9"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نصّ "
+              },
+              {
+                "fr": "le coefficient"
+              },
+              {
+                "ar": "، "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": "، ومن بعد نصلّحو العدد."
+              }
+            ],
+            "simple": "La moitié du coefficient, le carré, puis on corrige le nombre."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الحاجة مع "
+              },
+              {
+                "fr": "la fonction q"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction q."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ نصّ "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "q"
+                },
+                {
+                  "ar": "، اكتب "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": "، ونقص العدد اللي زايد."
+                }
+              ],
+              "simple": "Prends la moitié du coefficient de x dans q, écris le carré, et retire le nombre en trop."
+            }
+          ],
+          "fill": {
+            "template": "x^2-4x+7=(x-2)^2-4+7=(x-2)^2+{}",
+            "chips": [
+              "3",
+              "7",
+              "11"
+            ],
+            "answer": [
+              "3"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "h"
+                    },
+                    {
+                      "ar": " عندها "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": " لوطى، وين "
+                    },
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": " صفر."
+                    }
+                  ],
+                  "simple": "La courbe de h a un point le plus bas, là où le carré vaut zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x-8)^2+9",
+                  "name": "h",
+                  "domain": [
+                    4,
+                    12
+                  ],
+                  "range": [
+                    0,
+                    26
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "(x - 8)^{2} \\text{ donne } x^{2} - 16x + 64"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "العدد "
+                  },
+                  {
+                    "fr": "soixante-quatre"
+                  },
+                  {
+                    "ar": " زايد: نقصوه."
+                  }
+                ],
+                "simple": "Le nombre soixante-quatre est en trop : on le retire."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "h"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de h."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللوطى تجي في "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " اللي داخل "
+                    },
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le point le plus bas vient au x qui est dans le carré."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x-8)^2+9",
+                  "name": "h",
+                  "domain": [
+                    4,
+                    12
+                  ],
+                  "range": [
+                    0,
+                    26
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "le carré"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Le carré :"
+                  },
+                  "math": "x^{2} - 2ax = (x - a)^{2} - a^{2}"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "q_half",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ناخذو نصّ "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi prendre la moitié du coefficient ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "خاطر "
+                    },
+                    {
+                      "fr": "le double produit"
+                    },
+                    {
+                      "ar": " فيه زوز مرّات العدد."
+                    }
+                  ],
+                  "simple": "Car le double produit contient deux fois le nombre."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(x - 8)^{2} = x^{2} - 2 \\times 8x + 64"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_sign",
+            "misconception": "gn4_vertex_sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نعرف "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " داخل "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment savoir le signe dans le carré ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نفس "
+                    },
+                    {
+                      "fr": "le signe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "le coefficient"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": ". نثبّتو بالنشر."
+                    }
+                  ],
+                  "simple": "Le même signe que le coefficient de x. On vérifie en développant."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(x + 8)^{2} = x^{2} + 16x + 64"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_extra",
+            "misconception": "gn4_completion_constant",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نقصو عدد بعد "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi retirer un nombre après le carré ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": " كي ننشروه يجيب عدد زايد ما كانش."
+                    }
+                  ],
+                  "simple": "Le carré développé apporte un nombre qui n'y était pas."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(x - 8)^{2} - 64 = x^{2} - 16x"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mgn4Q3.c_compare": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": " ديما "
+                },
+                {
+                  "fr": "positif"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "nul"
+                },
+                {
+                  "ar": ": كي نزيدو عدد، النتيجة أكبر ولا تساوي العدد."
+                }
+              ],
+              "simple": "Un carré est toujours positif ou nul : en ajoutant un nombre, le résultat est au moins ce nombre."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "مع "
+                },
+                {
+                  "fr": "l'expression"
+                },
+                {
+                  "ar": " هذي:"
+                }
+              ],
+              "math": "(x - 8)^{2} + 9",
+              "simple": "Avec cette expression :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "(x - 8)^{2} \\geq 0"
+            },
+            {
+              "math": "(x - 8)^{2} + 9 \\geq 9"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نزيدو نفس العدد للجيهتين: الإشارة تبقى."
+              }
+            ],
+            "simple": "On ajoute le même nombre aux deux côtés : le sens reste."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الحاجة مع "
+              },
+              {
+                "fr": "la fonction q"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction q."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ابدا من "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": " أكبر ولا يساوي صفر، وزيد العدد اللي بعدو."
+                }
+              ],
+              "simple": "Pars du carré supérieur ou égal à zéro, et ajoute le nombre qui le suit."
+            }
+          ],
+          "fill": {
+            "template": "(x-2)^2+3{}3",
+            "chips": [
+              "≥",
+              "≤",
+              "<"
+            ],
+            "answer": [
+              "≥"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " ما تهبطش تحت "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " الأفقية متاع العدد."
+                    }
+                  ],
+                  "simple": "La courbe ne descend jamais sous la droite horizontale du nombre."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x-8)^2+9",
+                  "name": "h",
+                  "domain": [
+                    4,
+                    12
+                  ],
+                  "range": [
+                    0,
+                    26
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "(10 - 8)^{2} + 9 = 13 \\geq 9"
+                },
+                {
+                  "math": "(5 - 8)^{2} + 9 = 18 \\geq 9"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "أي عدد نجرّبوه يعطي أكثر ولا يساوي."
+                  }
+                ],
+                "simple": "Tout nombre essayé donne au moins autant."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "h"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de h."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ديما فوق ولا على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع العدد."
+                    }
+                  ],
+                  "simple": "Toujours au-dessus ou sur la droite du nombre."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x-8)^2+9",
+                  "name": "h",
+                  "domain": [
+                    4,
+                    12
+                  ],
+                  "range": [
+                    0,
+                    26
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "A^{2} \\geq 0 \\Rightarrow A^{2} + c \\geq c"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "q_pos",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": " ما يكونش "
+                },
+                {
+                  "fr": "négatif"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi un carré n'est-il jamais négatif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "عدد مضروب في روحو: زوز "
+                    },
+                    {
+                      "fr": "positifs"
+                    },
+                    {
+                      "ar": " ولا زوز "
+                    },
+                    {
+                      "fr": "négatifs"
+                    },
+                    {
+                      "ar": " يعطيو "
+                    },
+                    {
+                      "fr": "positif"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Un nombre fois lui-même : deux positifs ou deux négatifs donnent un positif."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(-5)(-5) = 25"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_strict",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": ">"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "≥"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "J'écris > ou ≥ ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "≥"
+                    },
+                    {
+                      "ar": ": خاطر "
+                    },
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": " يجم يساوي صفر."
+                    }
+                  ],
+                  "simple": "≥ : car le carré peut valoir zéro."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(8 - 8)^{2} = 0"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_add",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كي نزيد عدد للجيهتين، الإشارة تتبدّل؟"
+                }
+              ],
+              "simple": "En ajoutant un nombre aux deux côtés, le sens change-t-il ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: الزيادة ما تبدّلش الإشارة."
+                    }
+                  ],
+                  "simple": "Non : une addition ne change pas le sens."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "5 \\geq 0 \\Rightarrow 5 + 9 \\geq 9"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mgn4Q3.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "le minimum"
+                },
+                {
+                  "ar": " هو أصغر "
+                },
+                {
+                  "fr": "valeur"
+                },
+                {
+                  "ar": " تاخذها "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": ": لازم حدّ من تحت، ولازم "
+                },
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": " توصلو."
+                }
+              ],
+              "simple": "Le minimum est la plus petite valeur prise par la fonction : il faut une borne inférieure, et il faut que la fonction l'atteigne."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "مع "
+                },
+                {
+                  "fr": "la fonction h"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "math": "h(x) = (x - 8)^{2} + 9",
+              "simple": "Avec la fonction h :"
+            }
+          ],
+          "lines": [
+            {
+              "math": "h(x) \\geq 9"
+            },
+            {
+              "math": "h(8) = 0 + 9 = 9"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الحدّ موجود، و "
+              },
+              {
+                "fr": "h"
+              },
+              {
+                "ar": " توصلو في "
+              },
+              {
+                "fr": "x"
+              },
+              {
+                "ar": " اللي يخلّي "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": " صفر."
+              }
+            ],
+            "simple": "La borne existe, et h l'atteint au x qui annule le carré."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الحاجة مع "
+              },
+              {
+                "fr": "la fonction q"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, la même chose avec notre fonction q."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لوّج على "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " اللي يخلّي "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "q"
+                },
+                {
+                  "ar": " صفر، واحسب "
+                },
+                {
+                  "fr": "q"
+                },
+                {
+                  "ar": " فيه."
+                }
+              ],
+              "simple": "Cherche le x qui annule le carré de q, et calcule q en ce x."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللوطى متاع "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "le minimum"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le point le plus bas de la courbe est le minimum."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x-8)^2+9",
+                  "name": "h",
+                  "domain": [
+                    4,
+                    12
+                  ],
+                  "range": [
+                    0,
+                    26
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "h(8) = 9"
+                },
+                {
+                  "math": "h(0) = 73"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "h(0)"
+                  },
+                  {
+                    "ar": " موش أصغر "
+                  },
+                  {
+                    "fr": "valeur"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "h(0) n'est pas la plus petite valeur."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "h"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de h."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللوطى فوق "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " اللي داخل "
+                    },
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le point le plus bas est au-dessus du x du carré."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x-8)^2+9",
+                  "name": "h",
+                  "domain": [
+                    4,
+                    12
+                  ],
+                  "range": [
+                    0,
+                    26
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "h(x) \\geq m \\text{ et } h(a) = m \\Rightarrow m \\text{ minimum}"
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "الزوز شروط لازمين."
+                  }
+                ],
+                "simple": "Les deux conditions sont nécessaires."
+              }
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "q_zero",
+            "misconception": "gn4_min_at_zero",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش موش "
+                },
+                {
+                  "fr": "la valeur"
+                },
+                {
+                  "ar": " في الصفر؟"
+                }
+              ],
+              "simple": "Pourquoi pas la valeur en zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الصفر عدد كيف الأعداد الكل: "
+                    },
+                    {
+                      "fr": "la fonction"
+                    },
+                    {
+                      "ar": " تنجم تاخذ "
+                    },
+                    {
+                      "fr": "valeur"
+                    },
+                    {
+                      "ar": " أصغر في بلاصة أخرى."
+                    }
+                  ],
+                  "simple": "Zéro est un nombre comme les autres : la fonction peut prendre une valeur plus petite ailleurs."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "h(0) = 73 > 9 = h(8)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_coef",
+            "misconception": "gn4_min_is_coefficient",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " ينجم يكون "
+                },
+                {
+                  "fr": "le minimum"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Le coefficient de x peut-il être le minimum ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "le minimum"
+                    },
+                    {
+                      "ar": " لازم يكون "
+                    },
+                    {
+                      "fr": "valeur"
+                    },
+                    {
+                      "ar": " تاخذها "
+                    },
+                    {
+                      "fr": "la fonction"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : le minimum doit être une valeur prise par la fonction."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "h(x) \\geq 9 > -16"
+                }
+              ]
+            }
+          },
+          {
+            "id": "q_reach",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "يكفي "
+                },
+                {
+                  "fr": "h(x) ≥ 9"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Suffit-il que h(x) ≥ 9 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: لازم زادة "
+                    },
+                    {
+                      "fr": "la fonction"
+                    },
+                    {
+                      "ar": " توصل للعدد هذا مرّة على الأقل."
+                    }
+                  ],
+                  "simple": "Non : il faut aussi que la fonction atteigne ce nombre au moins une fois."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "h(8) = 9"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "glossary": [
+    {
+      "id": "domaine",
+      "match": [
+        "ensemble de définition"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "l'ensemble de définition"
+            },
+            {
+              "ar": ": الأعداد اللي "
+            },
+            {
+              "fr": "f(x)"
+            },
+            {
+              "ar": " يتحسب فيهم."
+            }
+          ],
+          "simple": "L'ensemble de définition : les nombres où f(x) se calcule."
+        }
+      ],
+      "reading": "ensemble de définition"
+    },
+    {
+      "id": "paire",
+      "match": [
+        "paire",
+        "impaire"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "paire"
+            },
+            {
+              "ar": ": "
+            },
+            {
+              "fr": "la courbe symétrique"
+            },
+            {
+              "ar": " بالنسبة لـ "
+            },
+            {
+              "fr": "l'axe des ordonnées"
+            },
+            {
+              "ar": ". "
+            },
+            {
+              "fr": "impaire"
+            },
+            {
+              "ar": ": "
+            },
+            {
+              "fr": "symétrique"
+            },
+            {
+              "ar": " بالنسبة لـ "
+            },
+            {
+              "fr": "l'origine"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Paire : courbe symétrique par rapport à l'axe des ordonnées. Impaire : symétrique par rapport à l'origine."
+        }
+      ],
+      "reading": "paire, impaire"
+    },
+    {
+      "id": "rstar",
+      "match": [
+        "ℝ*"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "ℝ*"
+            },
+            {
+              "ar": ": الأعداد الكل ما عدا الصفر."
+            }
+          ],
+          "simple": "ℝ* : tous les réels sauf zéro."
+        }
+      ],
+      "reading": "R étoile"
+    },
+    {
+      "id": "minimum",
+      "match": [
+        "minimum"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "le minimum"
+            },
+            {
+              "ar": ": أصغر "
+            },
+            {
+              "fr": "valeur"
+            },
+            {
+              "ar": " تاخذها "
+            },
+            {
+              "fr": "la fonction"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le minimum : la plus petite valeur prise par la fonction."
+        }
+      ],
+      "reading": "minimum"
+    },
+    {
+      "id": "abs",
+      "match": [
+        "|x|"
+      ],
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "la valeur absolue"
+            },
+            {
+              "ar": ": العدد من غير "
+            },
+            {
+              "fr": "le signe moins"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "La valeur absolue : le nombre sans le signe moins."
+        }
+      ],
+      "reading": "valeur absolue de x"
+    }
+  ]
+}

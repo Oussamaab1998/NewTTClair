@@ -37,6 +37,28 @@ import exBac2023cEx3 from './bac2023c-ex3.json';
 import exBac2023pEx4 from './bac2023p-ex4.json';
 import exBac2023cEx2 from './bac2023c-ex2.json';
 import exBac2022pEx4 from './bac2022p-ex4.json';
+import ex4sLnEx2 from './4s-ln-ex2.json';
+import ex3sDeriveeEx3 from './3s-derivee-ex3.json';
+import ex3sProbabilitesEx3 from './3s-probabilites-ex3.json';
+import ex3sAsymptotesEx5 from './3s-asymptotes-ex5.json';
+import ex3sAsymptotesEx4 from './3s-asymptotes-ex4.json';
+import ex3sContinuiteEx2 from './3s-continuite-ex2.json';
+import ex3sMAsymptotesEx6 from './3s-m-asymptotes-ex6.json';
+import ex3sStsiContinuiteEx4 from './3s-stsi-continuite-ex4.json';
+import ex3sLimitesEx3 from './3s-limites-ex3.json';
+import ex3sLimitesEx4 from './3s-limites-ex4.json';
+import ex3sGeneralitesEx4 from './3s-generalites-ex4.json';
+import ex3sDenombrementEx3 from './3s-denombrement-ex3.json';
+import ex3sSiDerivabiliteEx6 from './3s-si-derivabilite-ex6.json';
+import ex1sEquationsEx2 from './1s-equations-ex2.json';
+import exBac2023cStEx3 from './bac2023c-st-ex3.json';
+import ex3sDeriveeEx2 from './3s-derivee-ex2.json';
+import ex3sNombreDeriveEx4 from './3s-nombre-derive-ex4.json';
+import ex3sStsiDeriveeEx1 from './3s-stsi-derivee-ex1.json';
+import ex4sDerivabiliteEx2 from './4s-derivabilite-ex2.json';
+import ex3sEtudeEx4 from './3s-etude-ex4.json';
+import ex3sNombreDeriveEx5 from './3s-nombre-derive-ex5.json';
+import ex4sExpEx2 from './4s-exp-ex2.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import {
   HelpFileSchema,
@@ -80,6 +102,28 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   'bac2023p-ex4': exBac2023pEx4,
   'bac2023c-ex2': exBac2023cEx2,
   'bac2022p-ex4': exBac2022pEx4,
+  '4s-ln-ex2': ex4sLnEx2,
+  '3s-derivee-ex3': ex3sDeriveeEx3,
+  '3s-probabilites-ex3': ex3sProbabilitesEx3,
+  '3s-asymptotes-ex5': ex3sAsymptotesEx5,
+  '3s-asymptotes-ex4': ex3sAsymptotesEx4,
+  '3s-continuite-ex2': ex3sContinuiteEx2,
+  '3s-m-asymptotes-ex6': ex3sMAsymptotesEx6,
+  '3s-stsi-continuite-ex4': ex3sStsiContinuiteEx4,
+  '3s-limites-ex3': ex3sLimitesEx3,
+  '3s-limites-ex4': ex3sLimitesEx4,
+  '3s-generalites-ex4': ex3sGeneralitesEx4,
+  '3s-denombrement-ex3': ex3sDenombrementEx3,
+  '3s-si-derivabilite-ex6': ex3sSiDerivabiliteEx6,
+  '1s-equations-ex2': ex1sEquationsEx2,
+  'bac2023c-st-ex3': exBac2023cStEx3,
+  '3s-derivee-ex2': ex3sDeriveeEx2,
+  '3s-nombre-derive-ex4': ex3sNombreDeriveEx4,
+  '3s-stsi-derivee-ex1': ex3sStsiDeriveeEx1,
+  '4s-derivabilite-ex2': ex4sDerivabiliteEx2,
+  '3s-etude-ex4': ex3sEtudeEx4,
+  '3s-nombre-derive-ex5': ex3sNombreDeriveEx5,
+  '4s-exp-ex2': ex4sExpEx2,
   // new-exercise: sources
 };
 

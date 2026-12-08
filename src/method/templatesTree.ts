@@ -11,6 +11,11 @@
  * population counted whole (`counts`): its lines may be written as counts
  * over counts, and nothing asks for the calculation or a reduced fraction.
  *
+ * The labels print the paper's letters (Pack 0, 0.10): `events` is the
+ * first event then the second (`["A", "D"]`, A and F by default, the shape
+ * `tree_from_urn` takes), and `notFirst` / `notSecond` name a complement the
+ * paper prints with its own letter (chain B for Ā: `notFirst: "B"`).
+ *
  * Domain code, like the urn and binomial templates. What is new here:
  * - `proof`: the value alone is not credited, he writes the calculation
  *   (several values of a tree are equal by chance, and « Montrer que » prints
@@ -68,6 +73,62 @@ interface TreeData {
   counts: TreeCounts | null;
   /** The statement's branches are on the other side (labels only: A and not A exchanged). */
   swap: boolean;
+  letters: TreeLetters;
+}
+
+/** How the paper writes the four events of the tree (LaTeX). */
+export interface TreeLetters {
+  a: string;
+  na: string;
+  f: string;
+  nf: string;
+}
+
+export const DEFAULT_TREE_LETTERS: TreeLetters = {
+  a: 'A',
+  na: '\\overline{A}',
+  f: 'F',
+  nf: '\\overline{F}',
+};
+
+const LETTER = /^[A-Z](_\{?\d{1,2}\}?)?$/;
+
+/** `events` (the paper's two letters), `notFirst`, `notSecond` (a complement's own letter). */
+export function treeLettersArg(args: Args): TreeLetters {
+  const ev = args.events;
+  const nf1 = args.notFirst;
+  const nf2 = args.notSecond;
+  if (ev === undefined && nf1 === undefined && nf2 === undefined) {
+    return DEFAULT_TREE_LETTERS;
+  }
+  const fail = (): never => {
+    throw new EngineError(
+      'a tree template\'s events are the paper\'s two letters, the first level then the second (["A", "D"]); notFirst / notSecond is the letter the paper prints for a complement ("B"); all different',
+    );
+  };
+  const [first, second] =
+    ev === undefined
+      ? ['A', 'F']
+      : Array.isArray(ev) &&
+        ev.length === 2 &&
+        typeof ev[0] === 'string' &&
+        typeof ev[1] === 'string'
+      ? [ev[0], ev[1]]
+      : fail();
+  const own = (v: unknown): string | null =>
+    v === undefined ? null : typeof v === 'string' ? v : fail();
+  const n1 = own(nf1);
+  const n2 = own(nf2);
+  const all = [first, second, ...(n1 ? [n1] : []), ...(n2 ? [n2] : [])];
+  if (!all.every(x => LETTER.test(x)) || new Set(all).size !== all.length) {
+    fail();
+  }
+  return {
+    a: first,
+    na: n1 ?? `\\overline{${first}}`,
+    f: second,
+    nf: n2 ?? `\\overline{${second}}`,
+  };
 }
 
 function fractionArg(args: Args, key: string): Fraction | null {
@@ -98,9 +159,10 @@ function countsArg(args: Args): TreeCounts | null {
 
 function dataOf(args: Args): TreeData {
   const swap = args.swap === true;
+  const letters = treeLettersArg(args);
   const counts = countsArg(args);
   if (counts) {
-    return { t: treeFromCounts(counts), counts, swap };
+    return { t: treeFromCounts(counts), counts, swap, letters };
   }
   const pA = fractionArg(args, 'pA');
   const pFgA = fractionArg(args, 'pFgA');
@@ -117,29 +179,35 @@ function dataOf(args: Args): TreeData {
       : solveTwoEventTree({ pA, pFgA, pFgNotA: pFgNotA! }),
     counts: null,
     swap,
+    letters,
   };
 }
 
-/** How the exam writes each quantity (LaTeX; the bar is the complement). */
-export function treeLabel(id: TreeQuantity, swap = false): string {
-  const A = swap ? '\\overline{A}' : 'A';
-  const NA = swap ? 'A' : '\\overline{A}';
-  const NF = '\\overline{F}';
+/** How the exam writes each quantity (LaTeX; the bar is the complement, the letters the paper's). */
+export function treeLabel(
+  id: TreeQuantity,
+  swap = false,
+  letters: TreeLetters = DEFAULT_TREE_LETTERS,
+): string {
+  const A = swap ? letters.na : letters.a;
+  const NA = swap ? letters.a : letters.na;
+  const F = letters.f;
+  const NF = letters.nf;
   const labels: Record<TreeQuantity, string> = {
     a: `p(${A})`,
     not_a: `p(${NA})`,
-    f_given_a: `p(F/${A})`,
+    f_given_a: `p(${F}/${A})`,
     nf_given_a: `p(${NF}/${A})`,
-    f_given_na: `p(F/${NA})`,
+    f_given_na: `p(${F}/${NA})`,
     nf_given_na: `p(${NF}/${NA})`,
-    a_and_f: `p(${A} \\cap F)`,
+    a_and_f: `p(${A} \\cap ${F})`,
     a_and_nf: `p(${A} \\cap ${NF})`,
-    na_and_f: `p(${NA} \\cap F)`,
+    na_and_f: `p(${NA} \\cap ${F})`,
     na_and_nf: `p(${NA} \\cap ${NF})`,
-    f: 'p(F)',
+    f: `p(${F})`,
     not_f: `p(${NF})`,
-    a_given_f: `p(${A}/F)`,
-    na_given_f: `p(${NA}/F)`,
+    a_given_f: `p(${A}/${F})`,
+    na_given_f: `p(${NA}/${F})`,
     a_given_nf: `p(${A}/${NF})`,
     na_given_nf: `p(${NA}/${NF})`,
   };
@@ -513,7 +581,7 @@ function build(shape: TreeShape, args: Args): Graph {
       main: !support,
       ...(!whole && !support && { proof: true }),
       ...(!whole && n.reduced === true && { reduced: true }),
-      label: treeLabel(n.id, d.swap),
+      label: treeLabel(n.id, d.swap, d.letters),
     };
   });
   const roads = (nd: GraphNode): RawMutation[] =>
@@ -545,6 +613,7 @@ function build(shape: TreeShape, args: Args): Graph {
     template: shape.id,
     cards: shape.cards,
     domain: 'tree',
+    tree: { swap: d.swap, letters: d.letters },
     givens: GIVEN.map(q => d.t[q]),
     mutate: roads,
     ...(!whole && {

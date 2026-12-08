@@ -95,6 +95,19 @@ const SYSTEM: NumberSystem<V> = {
         return a[0] === 0 ? Q.frac(0) : null;
       case 'cos':
         return a[0] === 0 ? Q.frac(1) : null;
+      case 'arctan':
+        return a[0] === 0 ? Q.frac(0) : null;
+      case 'log':
+        // log 1 = 0, log 10ᵏ = k.
+        if (a[1] === 1 && a[0] > 0) {
+          const k = Math.round(Math.log10(a[0]));
+          if (k >= 0 && k <= 15 && 10 ** k === a[0]) {
+            return Q.frac(k);
+          }
+        }
+        return null;
+      case 'floor':
+        return Q.frac(Math.floor(a[0] / a[1]));
     }
   },
 };

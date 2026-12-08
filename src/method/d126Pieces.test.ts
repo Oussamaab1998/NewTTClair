@@ -105,7 +105,10 @@ describe('whole-number letters (piece 4, the engine)', () => {
         't',
       ),
     ).toThrow();
-    expect(() => readLetters([{ name: 'n', min: -1 }], 't')).toThrow();
+    // A relative integer (Pack 0, 0.12): a negative min is read; a min that is not whole is not.
+    expect(readLetters([{ name: 'n', min: -1 }], 't')).toEqual([{ name: 'n', min: -1 }]);
+    expect(() => readLetters([{ name: 'n', min: 1.5 }], 't')).toThrow();
+    expect(() => readLetters([{ name: 'n', min: -1, max: -2 }], 't')).toThrow();
   });
 
   it('samples small whole values: k from 0 to n, every couple of n and m', () => {
@@ -709,6 +712,76 @@ describe('int_lines (2024 C Ex3 part 2, in n and m)', () => {
         ],
       }),
     ).toThrow();
+  });
+});
+
+// Pack 0 (docs/content/MISSING_PIECES.md 0.12): relative integers, and ⇔
+// chains with a double inequality, on the grid.
+
+describe('int_lines on relative integers and double inequalities (Pack 0)', () => {
+  it('runs the grid of a negative min from min to min + 10, or to its max', () => {
+    expect(gridOf([{ name: 'k', min: -5 }]).map(p => p.k)).toEqual([
+      -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5,
+    ]);
+    expect(gridOf([{ name: 'n', min: -8, max: 3 }]).map(p => p.n)).toHaveLength(12);
+  });
+
+  it('1s-eq-1 q4e: n relative, −2 ≤ n ≤ −3/2 ⇔ n = −2', () => {
+    const g = build('int_lines', {
+      letters: [{ name: 'n', min: -5 }],
+      cards: ['step1', 'step2', 'step3'],
+      steps: [{ card: 'step3', kind: 'equiv', start: '-2<=n<=-3/2', goals: ['n=-2'] }],
+    });
+    const r = node(g, 'equiv_step3').relation!;
+    expect(judgeRelationLine(r, [], 'n=-2')).toEqual({ kind: 'accepted', final: true });
+    expect(judgeRelationLine(r, [], 'n=-1')).toMatchObject({ kind: 'wrong' });
+    expect(judgeRelationLine(r, [], '-2<=n<=-1')).toMatchObject({ kind: 'wrong' });
+  });
+
+  it('4s-ea-arith-3 q2: k ∈ ℤ, 0 < 3 + 12k < 50 ⇔ 0 ≤ k ≤ 3', () => {
+    const g = build('int_lines', {
+      letters: [{ name: 'k', min: -5 }],
+      cards: ['step1', 'step2', 'step3'],
+      steps: [{ card: 'step2', kind: 'equiv', start: '0<3+12*k<50', goals: ['0<=k<=3'] }],
+    });
+    const r = node(g, 'equiv_step2').relation!;
+    const l1 = '0<3+12k<50 <=> -3<12k<47';
+    expect(judgeRelationLine(r, [], l1)).toEqual({ kind: 'accepted', final: false });
+    expect(judgeRelationLine(r, [l1], '-3/12<k<47/12')).toEqual({
+      kind: 'accepted',
+      final: false,
+    });
+    expect(judgeRelationLine(r, [l1, '-3/12<k<47/12'], '0<=k<=3')).toEqual({
+      kind: 'accepted',
+      final: true,
+    });
+    // k ≥ 1 forgets k = 0: false at a point of the grid.
+    expect(judgeRelationLine(r, [l1], '1<=k<=3')).toMatchObject({ kind: 'wrong' });
+    expect(judgeRelationLine(r, [], '0<=k<=4')).toMatchObject({ kind: 'wrong' });
+    // Content whose goal is wrong does not load.
+    expect(() =>
+      build('int_lines', {
+        letters: [{ name: 'k', min: -5 }],
+        cards: ['step1', 'step2'],
+        steps: [{ card: 'step2', kind: 'equiv', start: '0<3+12*k<50', goals: ['1<=k<=3'] }],
+      }),
+    ).toThrow();
+  });
+
+  it('4s-ea-arith-4 q3: 250 ≤ 47 + 88k ≤ 350 ⇔ k = 3 (k ≥ 0)', () => {
+    const g = build('int_lines', {
+      letters: [{ name: 'k', min: 0 }],
+      cards: ['step1', 'step2', 'step3'],
+      steps: [{ card: 'step3', kind: 'equiv', start: '250<=47+88*k<=350', goals: ['k=3'] }],
+    });
+    const r = node(g, 'equiv_step3').relation!;
+    const l1 = '250<=47+88k<=350 <=> 203<=88k<=303';
+    expect(judgeRelationLine(r, [], l1)).toEqual({ kind: 'accepted', final: false });
+    expect(judgeRelationLine(r, [l1], '203/88<=k<=303/88 <=> k=3')).toEqual({
+      kind: 'accepted',
+      final: true,
+    });
+    expect(judgeRelationLine(r, [l1], 'k=2')).toMatchObject({ kind: 'wrong' });
   });
 });
 

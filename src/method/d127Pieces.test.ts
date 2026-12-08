@@ -260,6 +260,111 @@ describe('law_given, ask mean (2023 C Ex2 3c, E(X) = 184/9)', () => {
 });
 
 // ---------------------------------------------------------------------------
+// Pack 0 (docs/content/MISSING_PIECES.md 0.10, 0.11): a not_a card on
+// tree_from_urn, a var ask on law_given.
+
+// 4s-ps-bac-st-2023c-3 (Bac ST 2023 contrôle ex3): a die 1, 2, 2, 2 (A: the
+// face 1), then a box of 2 red and 3 black balls.
+const ST = {
+  branches: { a: [1, 4], bGivenA: [2, 5], bGivenNA: [13, 25] },
+  events: ['A', 'B'],
+  first: true,
+};
+
+describe('tree_from_urn, the not_a card (2023c-3 q1: P(A) = 1/4, P(Ā) = 3/4)', () => {
+  const g = build('tree_from_urn', { ...ST, ask: 'branches', notA: true });
+
+  it('puts not_a after first, computed as 1 − p(A)', () => {
+    expect(g.cards).toEqual(['first', 'not_a', 'after_a', 'after_na', 'tree']);
+    expect(value(g, 'a')).toEqual(frac(1, 4));
+    expect(value(g, 'not_a')).toEqual(frac(3, 4));
+    expect(node(g, 'not_a').label).toBe('p(\\overline{A})');
+    expect(credited(judge(g, 'first', '1/4'))).toBe(true);
+    expect(credited(judge(g, 'not_a', '1-1/4 = 3/4'))).toBe(true);
+    // Given numbers: the value alone is not the reasoning.
+    expect(judge(g, 'not_a', '3/4').kind).toBe('unexplained');
+    expect(slip(judge(g, 'not_a', '1/(1/4) = 4'))).toBe('inverts_instead_of_complement');
+    slipsHaveWords(g);
+  });
+
+  it('reads p(Ā) on an urn as the other balls over all', () => {
+    const urn = build('tree_from_urn', {
+      marked: 2,
+      others: 8,
+      putBack: 'after_a',
+      ask: 'branches',
+      notA: true,
+    });
+    expect(urn.cards).toEqual(['first', 'not_a', 'after_a', 'after_na', 'tree']);
+    expect(credited(judge(urn, 'not_a', '8/10'))).toBe(true);
+    expect(credited(judge(urn, 'not_a', '1-2/10 = 4/5'))).toBe(true);
+    slipsHaveWords(urn);
+  });
+
+  it('leaves the cards as they were without notA, and refuses notA without first', () => {
+    expect(build('tree_from_urn', { ...ST, ask: 'branches' }).cards).toEqual([
+      'first',
+      'after_a',
+      'after_na',
+      'tree',
+    ]);
+    expect(() =>
+      build('tree_from_urn', { branches: ST.branches, ask: 'branches', notA: true }),
+    ).toThrow();
+    expect(() => build('tree_from_urn', { ...ST, ask: 'total', notA: true })).toThrow();
+    expect(() => build('tree_from_urn', { ...ST, ask: 'branches', notA: 'yes' })).toThrow();
+  });
+});
+
+// 4s-ps-va-1 (a game: X = −3, 2, 7 with 6/15, 8/15, 1/15), q4: E(X²) = 9, V(X) = 80/9.
+const GAME = {
+  values: [-3, 2, 7],
+  known: [
+    { value: -3, p: [2, 5] },
+    { value: 7, p: [1, 15] },
+  ],
+};
+
+describe('law_given, ask var (4s-ps-va-1 q4)', () => {
+  const g = build('law_given', { ...GAME, ask: 'var' });
+
+  it('writes E(X²), then V(X) = E(X²) − E(X)²', () => {
+    expect(g.cards).toEqual(['formula', 'square', 'var']);
+    expect(g.nodes.map(n => n.id)).toEqual(['square', 'var']);
+    expect(value(g, 'square')).toEqual(frac(9, 1));
+    expect(value(g, 'var')).toEqual(frac(80, 9));
+    expect(node(g, 'square').label).toBe('E(X^2)');
+    expect(node(g, 'var').label).toBe('V(X)');
+    expect(credited(judge(g, 'square', '9*2/5+4*8/15+49*1/15 = 9'))).toBe(true);
+    expect(credited(judge(g, 'square', '(-3)^2*2/5+2^2*8/15+7^2*1/15 = 9'))).toBe(true);
+    expect(credited(judge(g, 'var', '9-(1/3)^2 = 80/9'))).toBe(true);
+    expect(credited(judge(g, 'var', '9-1/9 = 80/9'))).toBe(true);
+    expect(credited(judge(g, 'var', '9-1/3*1/3 = 80/9'))).toBe(true);
+    expect(g.powers).toBe(true);
+    expect(judge(g, 'var', '80/9').kind).toBe('unexplained');
+  });
+
+  it('names the slips of num_moments', () => {
+    expect(slip(judge(g, 'var', '9-1/3 = 26/3'))).toBe('variance_forgets_square');
+    expect(slip(judge(g, 'var', '1/9-9 = -80/9'))).toBe('variance_reversed');
+    expect(slip(judge(g, 'square', '1/3*1/3 = 1/9'))).toBe('square_of_mean');
+    expect(slip(judge(g, 'square', '-9*2/5+4*8/15+49*1/15 = 9/5'))).toBe(
+      'square_keeps_sign',
+    );
+    slipsHaveWords(g);
+  });
+
+  it('leaves the asks law and mean as they were', () => {
+    expect(build('law_given', { ...GAME, ask: 'mean' }).cards).toEqual([
+      'formula',
+      'products',
+      'mean',
+    ]);
+    expect(() => build('law_given', { ...GAME, ask: 'sigma' })).toThrow();
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Every D127 ask, as content would use it (the D126 rule): read by the schema
 // (3 to 5 plan cards) and expanded by the loader.
 
@@ -272,6 +377,8 @@ describe('every D127 ask passes the schema and the expander', () => {
     ['tree_from_urn given, X = 0', 'tree_from_urn', { ...B1, events: ['A', '(X = 0)'], ask: 'total' }],
     ['law_given law', 'law_given', { ...LAW, ask: 'law' }],
     ['law_given mean', 'law_given', { ...LAW, ask: 'mean' }],
+    ['law_given var (Pack 0)', 'law_given', { ...GAME, ask: 'var' }],
+    ['tree_from_urn not_a (Pack 0)', 'tree_from_urn', { ...ST, ask: 'branches', notA: true }],
   ];
 
   it.each(asks)('%s', (_name, template, args) => {

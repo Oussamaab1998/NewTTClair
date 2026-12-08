@@ -1,14 +1,14 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import React from 'react';
 
-import { CATALOG } from '../app/exercises';
+import { CATALOG, summaryOf } from '../app/exercises';
 import { saveStudentClass } from '../app/screens/chapters/studentClass';
 import { memoryStore } from '../storage/kv';
 import type { Event } from '../telemetry/events';
 import { AccountProvider, useAccount } from './AccountProvider';
 import { fakeAccountService } from './fakeService';
 import { parseEmail, parsePhone } from './identifier';
-import { deviceId, loadAccount } from './state';
+import { defaultOpen, deviceId, loadAccount } from './state';
 
 function setup() {
   const store = memoryStore();
@@ -38,13 +38,20 @@ describe('the account on this phone', () => {
     const { store, events, wrapper } = setup();
     const { result } = await renderHook(() => useAccount(), { wrapper });
     // The total is every exercise of the app (it grows with each new one).
-    const total = CATALOG.filter(e => e.result.ok).length;
+    // Counted from the summaries, as the provider does: loading every
+    // exercise here made the test slower than its 5 s limit.
+    const total = CATALOG.filter(e => summaryOf(e).ok).length;
     expect(result.current.counts).toEqual({ open: 3, total });
-    expect(result.current.isOpen('bac2022p-sc-ex2')).toBe(true);
-    const closed = ['bac2022c-ex2', 'bac2022c-ex4'].filter(
-      id => !result.current.isOpen(id),
+    // The first 3 of his class (Bac Sc. exp.) in programme order are open
+    // (D128 adds shared ones to it); the Maths papers stay closed.
+    const open = defaultOpen(
+      { year: '4s', section: 'sciences-experimentales' },
+      CATALOG,
     );
-    expect(closed).toHaveLength(1);
+    expect(open).toHaveLength(3);
+    for (const id of open) expect(result.current.isOpen(id)).toBe(true);
+    expect(result.current.isOpen('bac2022c-ex2')).toBe(false);
+    expect(result.current.isOpen('bac2022c-ex4')).toBe(false);
 
     expect(await result.current.checkCode('k7qm-4xpr')).toMatchObject({
       ok: true,

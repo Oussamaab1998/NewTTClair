@@ -144,12 +144,13 @@ describe('the home screen', () => {
     });
   });
 
-  it('a class with no exercise yet (1ère): «Les exercices de ta classe arrivent», the bac ones one link away', async () => {
+  // 2ème Sciences has no exercise yet (1ère got its first one in D128).
+  it('a class with no exercise yet (2ème): «Les exercices de ta classe arrivent», the bac ones one link away', async () => {
     const store = memoryStore();
-    saveStudentClass(store, { year: '1s', section: null });
+    saveStudentClass(store, { year: '2s', section: 'sciences' });
     const h = home({ store });
     await render(h.el);
-    expect(screen.getByTestId('home-class')).toHaveTextContent('1ère année');
+    expect(screen.getByTestId('home-class')).toHaveTextContent(/2ème/);
     expect(screen.getByTestId('home-hero-soon')).toHaveTextContent(
       /Les exercices de ta classe arrivent/,
     );

@@ -20,7 +20,9 @@
  * - `binomial_expand`: (a·x + b)ⁿ expanded (lines in x).
  * - `binomial_coefficient`: the coefficient of xᵏ in (a·x + b)ⁿ, signed.
  * - `binomial_identity`: Σ bᵏ C(n, k) = (1 + b)ⁿ: the proof by cards
- *   (`ask: "proof"`, no line) or its value for one n (`"value"`).
+ *   (`ask: "proof"`, no line) or its value for one n (`"value"`); with
+ *   `kind: "vandermonde"` (Pack 0), Σ C(n, k)² = C(2n, n) by double
+ *   counting, the same two asks.
  * - `parts_count`: the parts of a set of n elements (`ask: "all"`), with
  *   exactly / fewer than / at least `size` elements (`"size"`).
  *
@@ -1024,18 +1026,58 @@ const binomialCoefficient: Template = {
 // -------------------------------------------------------- binomial_identity
 
 const IDENTITY_ASKS = ['proof', 'value'] as const;
+const IDENTITY_KINDS = ['binomial', 'vandermonde'] as const;
 
 interface IdentityPlan {
   ask: (typeof IDENTITY_ASKS)[number];
+  kind: (typeof IDENTITY_KINDS)[number];
   b: number;
   n: number;
-  /** b^k C(n, k), k = 0 … n. */
+  /** b^k C(n, k), k = 0 … n (Vandermonde: C(n, k)²). */
   terms: number[];
+  /** (1 + b)^n (Vandermonde: C(2n, n)). */
   power: number;
 }
 
+function identityKind(args: Args): IdentityPlan['kind'] {
+  const k = args.kind ?? 'binomial';
+  if (typeof k !== 'string' || !(IDENTITY_KINDS as readonly string[]).includes(k)) {
+    throw new EngineError(`binomial_identity: kind is one of ${IDENTITY_KINDS.join(', ')}`);
+  }
+  return k as IdentityPlan['kind'];
+}
+
+/** Σ C(n, k)² = C(2n, n): the groups of n among n girls and n boys, by their number of girls. */
+function vandermondePlan(args: Args, ask: IdentityPlan['ask']): IdentityPlan {
+  if (args.b !== undefined) {
+    throw new EngineError('binomial_identity: the Vandermonde identity takes no b');
+  }
+  const n =
+    ask === 'value'
+      ? needInt(args, 'n', undefined, 1)
+      : optInt(args, 'checkN', 1) ?? 4;
+  if (n > 10) {
+    throw new EngineError('binomial_identity: n ≤ 10');
+  }
+  const terms = Array.from({ length: n + 1 }, (_, k) => choose(n, k) * choose(n, k));
+  const power = choose(2 * n, n);
+  // Term by term and C(2n, n): two roads, one number.
+  if (terms.reduce((x, t) => x + t, 0) !== power) {
+    throw new EngineError('binomial_identity: the squares do not add up');
+  }
+  checkNotation(power, squaresNotation(n), 'binomial_identity');
+  return { ask, kind: 'vandermonde', b: 1, n, terms, power };
+}
+
+/** C(4,0)*C(4,0)+C(4,1)*C(4,1)+…: the sum of squares as the counting keys write it. */
+const squaresNotation = (n: number): string =>
+  Array.from({ length: n + 1 }, (_, k) => `C(${n},${k})*C(${n},${k})`).join('+');
+
 function identityPlan(args: Args): IdentityPlan {
   const ask = askOf(args, IDENTITY_ASKS);
+  if (identityKind(args) === 'vandermonde') {
+    return vandermondePlan(args, ask);
+  }
   const b = needInt(args, 'b', undefined, 1);
   // The proof is for every n: its cards are checked on one n (`checkN`, 5 by default).
   const n =
@@ -1055,7 +1097,7 @@ function identityPlan(args: Args): IdentityPlan {
     throw new EngineError('binomial_identity: the terms do not add up');
   }
   checkNotation(power, termsNotation(b, n), 'binomial_identity');
-  return { ask, b, n, terms, power };
+  return { ask, kind: 'binomial', b, n, terms, power };
 }
 
 /** C(5,0)+2*C(5,1)+4*C(5,2)+…: the sum as the counting keys write it. */
@@ -1075,11 +1117,95 @@ const termsNotation = (b: number, n: number): string =>
  */
 const PROOF_CARDS = ['recognise', 'ab', 'ones'];
 const VALUE_CARDS = ['recall', 'power', 'terms'];
+/**
+ * Vandermonde (Pack 0; 3s-discret-den-4 B3, B4). « proof » (for every n): no
+ * line, three pick cards `all_groups` (the groups of n among 2n: C(2n, n)),
+ * `by_k` (k girls and n − k boys: C(n, k)², the question before), `add_cases`
+ * (each group has one number of girls: the cases add up); the graph's `b` is
+ * C(2n, n) at n = `checkN` (4) and `n` that n. « value » (one n): `recall`
+ * (pick), `central` (`C(8,4) = 70`), `terms` (`1 + 16 + 36 + 16 + 1 = 70`,
+ * each square on its own line a step); both lines ask for a calculation, and
+ * on `terms` C(2n, n) again is a trap.
+ */
+const V_PROOF_CARDS = ['all_groups', 'by_k', 'add_cases'];
+const V_VALUE_CARDS = ['recall', 'central', 'terms'];
+
+function vandermondeGraph(q: IdentityPlan): Graph {
+  const { n, power } = q;
+  if (q.ask === 'proof') {
+    return countGraph('binomial_identity', 'unordered', [], V_PROOF_CARDS, () => [], {
+      b: frac(power),
+      n: frac(n),
+    });
+  }
+  const cs = q.terms.map((_, k) => choose(n, k));
+  const centralForms = chooseForms(2 * n, n);
+  const nodes: GraphNode[] = [
+    node({
+      id: 'central',
+      planCard: 'central',
+      role: 'result',
+      unit: 'groups',
+      value: frac(power),
+      forms: centralForms,
+      proof: true,
+      shape: { kind: 'choose', n: 2 * n, k: n },
+    }),
+    // Each square on its own line (C(4, 1)² = 16): a step of `terms`.
+    ...cs.map((c, k) =>
+      support(
+        node({
+          id: `term${k}`,
+          planCard: 'terms',
+          value: frac(c * c),
+          forms: c === 1 ? [] : unique([`${c}^2`, `${c}*${c}`]),
+          bareOk: true,
+          nameKey: 'countNode.term',
+        }),
+      ),
+    ),
+    node({
+      id: 'terms',
+      planCard: 'terms',
+      role: 'result',
+      value: frac(power),
+      forms: unique([
+        cs.map(c => String(c * c)).join('+'),
+        cs.map(c => `${c}^2`).join('+'),
+        cs.map(c => `${c}*${c}`).join('+'),
+      ]),
+      proof: true,
+      inputs: cs.map((_, k) => `term${k}`),
+    }),
+  ];
+  const slips = (nd: GraphNode, graph: Graph): RawMutation[] =>
+    nd.id === 'central' ? rawFor(graph, nd) : [];
+  const g = countGraph('binomial_identity', 'unordered', nodes, V_VALUE_CARDS, slips, {
+    b: frac(power),
+    n: frac(n),
+  });
+  return {
+    ...g,
+    // « vérifier pour n = 4 »: C(8, 4) again is not the check.
+    traps: nd =>
+      nd.id === 'terms'
+        ? unique([...centralForms, String(power)]).map(expr => ({
+            id: 'terms_not_computed',
+            nodeId: 'terms',
+            expr,
+          }))
+        : [],
+  };
+}
+
 const binomialIdentity: Template = {
   id: 'binomial_identity',
-  cardKeys: [...PROOF_CARDS, ...VALUE_CARDS],
+  cardKeys: unique([...PROOF_CARDS, ...VALUE_CARDS, ...V_PROOF_CARDS, ...V_VALUE_CARDS]),
   build(args) {
     const q = identityPlan(args);
+    if (q.kind === 'vandermonde') {
+      return vandermondeGraph(q);
+    }
     const { b, n, power } = q;
     if (q.ask === 'proof') {
       return countGraph(
@@ -1166,6 +1292,13 @@ const binomialIdentity: Template = {
     const q = identityPlan(args);
     if (q.ask !== 'value') {
       return null;
+    }
+    if (q.kind === 'vandermonde') {
+      return cardKey === 'central'
+        ? { fn: 'choose', args: { n: 2 * q.n, k: q.n } }
+        : cardKey === 'terms'
+        ? { fn: 'countExpr', args: { expr: squaresNotation(q.n) } }
+        : null;
     }
     return cardKey === 'power'
       ? { fn: 'countExpr', args: { expr: `${1 + q.b}^${q.n}` } }

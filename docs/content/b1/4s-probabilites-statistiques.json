@@ -1,0 +1,1076 @@
+[
+ {
+  "exercise": "4s-ps-proba-1",
+  "q": "1",
+  "type": "proba.tree_complete",
+  "needs": [
+   "have:tpl.tree_complete",
+   "have:generic.figure_tree",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (tree_complete events). Was: tree_complete labels are fixed A / F (treeLabel in templatesTree.ts); needs the paper's letters (an `events` arg as tree_from_urn has) (D is printed F, chain B is printed Ā); values 0,3 / 0,96 / 0,94 are computed"
+ },
+ {
+  "exercise": "4s-ps-proba-1",
+  "q": "2a",
+  "type": "proba.joint_probability",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "tree_from_urn ask total, given branches (D127) a = 7/10, bGivenA = 1/25, bGivenNA = 3/50, events [\"A\", \"D\"]: its card a_and_f (2b continues the same step)"
+ },
+ {
+  "exercise": "4s-ps-proba-1",
+  "q": "2b",
+  "type": "proba.total_probability",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "ask total: na_and_f then f = 0,046 («Montrer que»: the calculation is asked); the label says p(Ā ∩ D) where the paper says p(B ∩ D)"
+ },
+ {
+  "exercise": "4s-ps-proba-1",
+  "q": "3",
+  "type": "proba.bayes",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.rounded"
+  ],
+  "status": "extend",
+  "note": "Pack A: p = 9/23 comes from the tree template; the asked ≈ 0,391 needs `round` inside the tree templates (not built) or a second board step (no part has two today). Was: ask bayes with the tree read from chain B first (events [\"B\", \"D\"], a = 3/10): 9/23 checked; the asked rounding ≈ 0,391 is not read by any line"
+ },
+ {
+  "exercise": "4s-ps-proba-1",
+  "q": "4",
+  "type": "proba.independence",
+  "needs": [
+   "need:tpl.law_general",
+   "have:generic.cards",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "p(A) × p(D) = 0,0322 vs p(A ∩ D) = 0,028: no template has the product node; compare_results could only pick the claim, and a card cannot be the only check of a value"
+ },
+ {
+  "exercise": "4s-ps-proba-1",
+  "q": "5",
+  "type": "proba.bayes",
+  "needs": [
+   "have:tpl.tree_reverse",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.rounded"
+  ],
+  "status": "extend",
+  "note": "Pack A: the tree template gives p(A/F̄) exactly; the asked rounding needs `round` inside the tree templates (not built) or a second board step. Was: tree_reverse with swap: true computes p(A/F̄), but prints F for the paper's D; needs the paper's letters (an `events` arg as tree_from_urn has); 112/159 then ≈ 0,704 (rounding not read)"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "1a",
+  "type": "proba.conditional_branch",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:line.count",
+   "have:key.counting",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "ask branches, given branches with reads C(3,2)/C(5,2) and C(2,2)/C(5,2), first: true read 2/6, events [\"E\", \"R\"] (as bac2023c-ex2)"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "1b",
+  "type": "proba.tree_complete",
+  "needs": [
+   "have:tpl.tree_complete",
+   "have:generic.figure_tree",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (tree_complete events). Was: tree_complete labels are fixed A / F (treeLabel in templatesTree.ts); needs the paper's letters (an `events` arg as tree_from_urn has) (E and R printed A and F); 2/3, 7/10, 9/10 computed"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "1c",
+  "type": "proba.total_probability",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "2",
+  "type": "proba.bayes",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "ask bayes: p(E/R) = 3/5"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "3a",
+  "type": "proba.conditional_branch",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:line.count",
+   "have:key.counting",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "a second tree, events [\"E\", \"M\"], reads (C(3,2)+C(2,2))/C(5,2) on both branches (both 2/5)"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "3b.i",
+  "type": "proba.total_probability",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "ask total on the E / M tree: p(M) = 2/5"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "3b.ii",
+  "type": "proba.independence",
+  "needs": [
+   "need:tpl.law_general",
+   "have:generic.cards",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "p(E ∩ M) = 2/15 = p(E) × p(M): no template has the product node"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "3c",
+  "type": "proba.true_false",
+  "needs": [
+   "have:proof.true_false",
+   "have:tpl.tree_from_urn",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "vrai: p(E/M) = 1/3 computed by ask bayes on the E / M tree (the expected reason, independence ⇒ p(E/M) = p(E), as a picked reason)"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "4a",
+  "type": "proba.at_least_one_repeated",
+  "needs": [
+   "have:tpl.num_repeat_law",
+   "have:line.expr_n",
+   "have:key.int_letters"
+  ],
+  "status": "ok",
+  "note": "k: at_least_one, p = 1/6 carried from 1c"
+ },
+ {
+  "exercise": "4s-ps-proba-2",
+  "q": "4b",
+  "type": "proba.smallest_n",
+  "needs": [
+   "have:tpl.num_repeat_smallest",
+   "have:line.equiv_n",
+   "have:key.int_letters",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "p = 1/6, target 9/10: n = 13"
+ },
+ {
+  "exercise": "4s-ps-va-1",
+  "q": "1",
+  "type": "proba.variable_values",
+  "needs": [
+   "need:tpl.law_general",
+   "have:generic.cards",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "gain = 5 × (reds) − 3: num_law reads only sum / product / max / min of whole numbered balls, no gain with a stake"
+ },
+ {
+  "exercise": "4s-ps-va-1",
+  "q": "2",
+  "type": "proba.law",
+  "needs": [
+   "need:tpl.law_general",
+   "have:line.count",
+   "have:key.counting",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "C(4,2)/15, C(2,1)C(4,1)/15, C(2,2)/15 on a game with gains (not a numbered-ball urn)"
+ },
+ {
+  "exercise": "4s-ps-va-1",
+  "q": "3a",
+  "type": "proba.expectation",
+  "needs": [
+   "have:tpl.law_given",
+   "have:generic.inputs",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "law_given ask mean with the law of 2 as known values (two known, the third by 1 minus): E(X) = 1/3"
+ },
+ {
+  "exercise": "4s-ps-va-1",
+  "q": "3b",
+  "type": "proba.expectation_interpret",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.copy"
+  ],
+  "status": "ok",
+  "note": "E(X) > 0: the game is favourable (picks)"
+ },
+ {
+  "exercise": "4s-ps-va-1",
+  "q": "4.i",
+  "type": "proba.variance",
+  "needs": [
+   "have:tpl.law_given",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (law_given ask var). Was: law_given has asks law and mean only; E(X²) = 9 and V(X) = 80/9 need a `var` ask (num_moments has these nodes, for numbered balls only)"
+ },
+ {
+  "exercise": "4s-ps-va-1",
+  "q": "4.ii",
+  "type": "proba.standard_deviation",
+  "needs": [
+   "have:line.exact_real",
+   "have:line.rounded",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack A (num_exact with round, the idea card names the law). Was: σ = √(80/9) = 4√5/3 ≈ 2,981: not a fraction, and the rounding"
+ },
+ {
+  "exercise": "4s-ps-va-1",
+  "q": "5a",
+  "type": "proba.uniform_law",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "uniform on [0, 6]: (5 − 3)/6"
+ },
+ {
+  "exercise": "4s-ps-va-1",
+  "q": "5b",
+  "type": "proba.uniform_law",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "p(T > 4) = 2/6"
+ },
+ {
+  "exercise": "4s-ps-va-1",
+  "q": "5c",
+  "type": "proba.uniform_conditional",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "p(T ≤ 5 / T ≥ 3) = (1/3)/(1/2)"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "A1",
+  "type": "proba.binomial_identify",
+  "needs": [
+   "have:tpl.binomial_term",
+   "have:generic.cards",
+   "have:generic.copy"
+  ],
+  "status": "ok",
+  "note": "the `type` card of binomial_term (a pick) with n = 10, p = 0,05 as picks"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "A2a",
+  "type": "proba.binomial_term",
+  "needs": [
+   "have:tpl.binomial_term",
+   "have:line.count",
+   "have:key.counting",
+   "have:key.calc",
+   "have:line.rounded"
+  ],
+  "status": "ok",
+  "note": "Pack A (num_exact with round, the idea card names the law). Was: n = 10, k = 0, p = 1/20: 0,95¹⁰ exact; the asked answer is ≈ 0,599"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "A2b",
+  "type": "proba.binomial_at_least_one",
+  "needs": [
+   "have:tpl.binomial_extreme",
+   "have:line.count",
+   "have:key.counting",
+   "have:key.calc",
+   "have:line.rounded"
+  ],
+  "status": "ok",
+  "note": "Pack A (num_exact with round, the idea card names the law). Was: binomial_extreme ask at_least_one (n = 10, powers: true): 1 − 0,95¹⁰ exact, ≈ 0,401 not read"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "A2c",
+  "type": "proba.binomial_term",
+  "needs": [
+   "have:tpl.binomial_term",
+   "have:line.count",
+   "have:key.counting",
+   "have:key.calc",
+   "have:line.rounded"
+  ],
+  "status": "ok",
+  "note": "Pack A (num_exact with round, the idea card names the law). Was: C(10,2) × 0,05² × 0,95⁸ exact, ≈ 0,075 not read"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "A3",
+  "type": "proba.binomial_moments",
+  "needs": [
+   "have:tpl.binomial_moments",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "E = 0,5, V = 0,475 (exact decimals)"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "A4",
+  "type": "proba.smallest_n",
+  "needs": [
+   "have:tpl.num_repeat_smallest",
+   "have:line.equiv_n",
+   "have:key.int_letters",
+   "have:key.relations"
+  ],
+  "status": "ok",
+  "note": "p = 1/20, target 19/20: n = 59 (under the template's 150)"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "B1",
+  "type": "proba.exponential_parameter",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.letters",
+   "have:line.exact_real",
+   "have:line.rounded",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "e^(−2λ) = 0,8 ⇔ λ = −(1/2) ln 0,8 (a chain in λ), then ≈ 0,112"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "B2",
+  "type": "proba.exponential_probability",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.real_value",
+   "have:key.reals"
+  ],
+  "status": "missing",
+  "note": "1 − e^(−4λ) = 1 − 0,8² = 0,36: the value is a fraction, the law is missing"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "B3",
+  "type": "proba.exponential_memoryless",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.letters",
+   "have:key.reals",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "e^(−5λ)/e^(−3λ) = e^(−2λ) = 0,8: lines with λ alone"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "B4",
+  "type": "proba.exponential_threshold",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.letters",
+   "have:line.exact_real",
+   "have:line.rounded",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "t = 2 ln 2 / ln 1,25 ≈ 6,213 years, then ≈ 75 months («à un mois près»)"
+ },
+ {
+  "exercise": "4s-ps-va-2",
+  "q": "B5",
+  "type": "proba.independent_all",
+  "needs": [
+   "have:tpl.binomial_extreme",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "binomial_extreme ask all, n = 3, p = 4/5 (p(D > 2) given): 0,8³ = 0,512; a 3ème template, same shape"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "1",
+  "type": "drawing.place_points",
+  "needs": [
+   "need:comp.PointPlacer",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "the cloud of six points in a repère with the given units"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "2",
+  "type": "stats.mean_point",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc",
+   "need:comp.PointPlacer"
+  ],
+  "status": "missing",
+  "note": "G(3,5 ; 58/3), then placed"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "3a",
+  "type": "stats.correlation",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.rounded",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "r ≈ 0,997 (calculator value)"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "3b",
+  "type": "stats.fit_justified",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "r close to 1 (≥ 0,87): picks"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "4.i",
+  "type": "stats.regression_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "y = 3,03x + 8,73 with rounded coefficients: the line is not the exact 106/35 x + 131/15"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "4.ii",
+  "type": "drawing.line",
+  "needs": [
+   "need:comp.PointPlacer",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "trace D on the cloud (through G)"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "5a",
+  "type": "stats.estimate",
+  "needs": [
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "rank 8: 3,03 × 8 + 8,73 = 32,97 (exact with the rounded line)"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "5b",
+  "type": "stats.threshold",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx"
+  ],
+  "status": "ok",
+  "note": "fn_equiv on 3,03x + 8,73 > 40 down to x > 31,27/3,03; rank 11 and year 2029 as closing picks (rule 16)"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "6a",
+  "type": "stats.mayer_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc",
+   "have:line.expr_x",
+   "have:key.fx"
+  ],
+  "status": "missing",
+  "note": "G₁(2 ; 44/3), G₂(5 ; 24), then (G₁G₂): y = 28/9 x + 76/9 (exact); Mayer is in engine.stats, not named in tpl.stats_two"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "6b",
+  "type": "stats.point_on_line",
+  "needs": [
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "28/9 × 3,5 + 76/9 = 58/3 = ȳ"
+ },
+ {
+  "exercise": "4s-ps-stat-1",
+  "q": "6c",
+  "type": "stats.estimate",
+  "needs": [
+   "need:tpl.stats_two",
+   "have:generic.cards",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "100/3 ≈ 33,33, compared with 32,97 (pick)"
+ },
+ {
+  "exercise": "4s-ps-stat-2",
+  "q": "A1",
+  "type": "stats.correlation",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.rounded",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "r ≈ 0,959"
+ },
+ {
+  "exercise": "4s-ps-stat-2",
+  "q": "A2",
+  "type": "stats.regression_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "y = 3,23x + 0,53"
+ },
+ {
+  "exercise": "4s-ps-stat-2",
+  "q": "A3",
+  "type": "stats.estimate",
+  "needs": [
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "x = 7: 23,14"
+ },
+ {
+  "exercise": "4s-ps-stat-2",
+  "q": "B1",
+  "type": "stats.correlation",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.rounded",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "r′ ≈ 0,9999, then interpreted (pick)"
+ },
+ {
+  "exercise": "4s-ps-stat-2",
+  "q": "B2",
+  "type": "stats.regression_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "z = 0,41x + 0,88 (z = ln y)"
+ },
+ {
+  "exercise": "4s-ps-stat-2",
+  "q": "B3",
+  "type": "stats.exponential_fit",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.expr_x",
+   "have:key.fx",
+   "have:key.functions",
+   "have:line.rounded"
+  ],
+  "status": "extend",
+  "note": "Pack A: fn_rewrite to e^0,88 × e^(0,41x), then k ≈ 2,41 is a second board step (num_exact with round); no part has two today. Was: e^(0,41x + 0,88) written down to e^0,88 × e^(0,41x) (fn_rewrite), then k = e^0,88 ≈ 2,41"
+ },
+ {
+  "exercise": "4s-ps-stat-2",
+  "q": "B4",
+  "type": "stats.estimate",
+  "needs": [
+   "need:tpl.stats_two",
+   "have:line.exact_real",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "2,41 e^2,87 ≈ 42,5: not a fraction"
+ },
+ {
+  "exercise": "4s-ps-stat-2",
+  "q": "B5",
+  "type": "stats.threshold",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "have:key.relations",
+   "have:key.fx",
+   "have:key.functions"
+  ],
+  "status": "ok",
+  "note": "2,41 e^(0,41x) > 60 ⇔ x > ln(60/2,41)/0,41 (one goal form); rank 8 and year 2027 as closing picks"
+ },
+ {
+  "exercise": "4s-ps-stat-2",
+  "q": "B6",
+  "type": "stats.compare_fits",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "r′ closer to 1, growing increments: picks"
+ },
+ {
+  "exercise": "4s-ps-bac-se-2026c-1",
+  "q": "I.1a",
+  "type": "stats.regression_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "new:line.capital_letters",
+   "have:line.rounded",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: capital letters P and X. P = −5,5X + 92,2: letters P and X; the printed cloud (figure 1) counted here once"
+ },
+ {
+  "exercise": "4s-ps-bac-se-2026c-1",
+  "q": "I.1b",
+  "type": "stats.estimate",
+  "needs": [
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "−5,5 × 14 + 92,2 = 15,2"
+ },
+ {
+  "exercise": "4s-ps-bac-se-2026c-1",
+  "q": "I.2a.i",
+  "type": "drawing.line",
+  "needs": [
+   "need:comp.PointPlacer",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "trace Δ on the annex"
+ },
+ {
+  "exercise": "4s-ps-bac-se-2026c-1",
+  "q": "I.2a.ii",
+  "type": "stats.threshold",
+  "needs": [
+   "have:tpl.fn_equiv",
+   "have:line.equiv_x",
+   "new:line.capital_letters",
+   "have:key.relations",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: capital letter X. −5,5X + 92,2 = 0 ⇔ X = 92,2/5,5 ≈ 16,8: an equation in X, and the rounding"
+ },
+ {
+  "exercise": "4s-ps-bac-se-2026c-1",
+  "q": "I.2b",
+  "type": "stats.model_validity",
+  "needs": [
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "P would be negative for X > 16,8: the model no longer holds (picks)"
+ },
+ {
+  "exercise": "4s-ps-bac-se-2026c-1",
+  "q": "II.1",
+  "type": "stats.correlation",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.rounded",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "r ≈ −0,9996, fit justified (pick)"
+ },
+ {
+  "exercise": "4s-ps-bac-se-2026c-1",
+  "q": "II.2",
+  "type": "stats.exponential_fit",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "new:line.capital_letters",
+   "have:key.functions",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "Pack B1 does not cover this: capital letters X and Y. P = e^Y = e^4,61 × e^(−0,1X) (a rewrite in X), β = e^4,61 ≈ 100"
+ },
+ {
+  "exercise": "4s-ps-bac-se-2026c-1",
+  "q": "II.3",
+  "type": "stats.estimate",
+  "needs": [
+   "need:tpl.stats_two",
+   "have:line.exact_real",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "100 e^(−2) ≈ 13,5"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2025c-1",
+  "q": "1a",
+  "type": "drawing.place_points",
+  "needs": [
+   "need:comp.PointPlacer",
+   "need:comp.StatsDistribution"
+  ],
+  "status": "missing",
+  "note": "the cloud (V, T) in the annex, origin at (5 ; 5)"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2025c-1",
+  "q": "1b",
+  "type": "stats.fit_justified",
+  "needs": [
+   "have:generic.cards"
+  ],
+  "status": "ok",
+  "note": "points nearly aligned: pick"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2025c-1",
+  "q": "2",
+  "type": "stats.regression_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.letters",
+   "have:line.rounded",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "T = −0,44V + 13,62: letters T and V"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2025c-1",
+  "q": "3",
+  "type": "stats.estimate",
+  "needs": [
+   "need:tpl.stats_two",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "−0,44 × 17 + 13,62 = 6,14"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2025c-1",
+  "q": "4a",
+  "type": "proba.uniform_law",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "uniform on [5, 10]: 3/5"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2025c-1",
+  "q": "4b",
+  "type": "proba.uniform_law",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "2/5"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2025c-1",
+  "q": "4c",
+  "type": "proba.uniform_conditional",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "(2/5)/(4/5) = 1/2"
+ },
+ {
+  "exercise": "4s-ps-bac-si-2026c-3",
+  "q": "1",
+  "type": "stats.correlation",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.rounded",
+   "have:key.calc"
+  ],
+  "status": "missing",
+  "note": "r ≈ 0,73"
+ },
+ {
+  "exercise": "4s-ps-bac-si-2026c-3",
+  "q": "2",
+  "type": "stats.fit_justified",
+  "needs": [
+   "have:generic.cards",
+   "have:generic.inputs"
+  ],
+  "status": "ok",
+  "note": "|r| < √3/2 ≈ 0,87: weak (pick)"
+ },
+ {
+  "exercise": "4s-ps-bac-si-2026c-3",
+  "q": "3",
+  "type": "stats.correlation",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.rounded",
+   "have:key.calc",
+   "have:generic.cards"
+  ],
+  "status": "missing",
+  "note": "R ≈ 0,998 on (t, y = ln N), interpreted (pick)"
+ },
+ {
+  "exercise": "4s-ps-bac-si-2026c-3",
+  "q": "4a",
+  "type": "stats.regression_line",
+  "needs": [
+   "need:engine.stats",
+   "need:tpl.stats_two",
+   "have:line.letters",
+   "have:line.rounded",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "y = 1,03t + 0,52 (b from the unrounded slope): letters y and t"
+ },
+ {
+  "exercise": "4s-ps-bac-si-2026c-3",
+  "q": "4b",
+  "type": "stats.exponential_fit",
+  "needs": [
+   "have:tpl.fn_rewrite",
+   "have:line.letters",
+   "have:key.functions",
+   "have:line.rounded",
+   "have:key.letters"
+  ],
+  "status": "ok",
+  "note": "Pack B1 (letter_lines letters, fn_equiv / fn_relation variable, fn_limit_lines variable). N = e^y = e^0,52 × e^(1,03t) in t, e^0,52 ≈ 1,68"
+ },
+ {
+  "exercise": "4s-ps-bac-si-2026c-3",
+  "q": "5",
+  "type": "stats.estimate",
+  "needs": [
+   "need:tpl.stats_two",
+   "have:line.exact_real",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "1,68 e^8,24 ≈ 6366"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2023c-3",
+  "q": "1",
+  "type": "proba.event_probability",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:tpl.tree_complete",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (tree_from_urn notA). Was: P(A) = 1/4 is tree_from_urn's `first` card (first: true); P(Ā) = 3/4 is only a node of tree_complete, whose labels are fixed A / F: needs a not_a card in tree_from_urn (or tree letters)"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2023c-3",
+  "q": "2a",
+  "type": "proba.conditional_branch",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:line.count",
+   "have:key.counting",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "ask branches, given branches with reads (C(2,2)+C(3,2))/C(5,2) and (2/5)^2+(3/5)^2 (with replacement), events [\"A\", \"B\"]"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2023c-3",
+  "q": "2b",
+  "type": "proba.total_probability",
+  "needs": [
+   "have:tpl.tree_from_urn",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "ask total: 1/10 + 39/100 = 49/100"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2023c-3",
+  "q": "3",
+  "type": "proba.bayes",
+  "needs": [
+   "have:tpl.tree_reverse",
+   "have:line.calc",
+   "have:key.calc"
+  ],
+  "status": "ok",
+  "note": "Pack 0 (tree_reverse events). Was: tree_reverse with swap: true computes p(A/F̄), but prints F for the paper's B; needs the paper's letters (an `events` arg as tree_from_urn has); 5/17 as a fraction"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2026c-3",
+  "q": "1",
+  "type": "proba.exponential_probability",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.exact_real",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "e^(−0,45) ≈ 0,638"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2026c-3",
+  "q": "2",
+  "type": "proba.exponential_threshold",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.letters",
+   "have:line.exact_real",
+   "have:line.rounded",
+   "have:key.letters"
+  ],
+  "status": "missing",
+  "note": "1 − e^(−0,15t) = 0,5 ⇔ t = ln 2/0,15 ≈ 4,621 years, then 55 months (4 ans 7 mois)"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2026c-3",
+  "q": "3",
+  "type": "proba.exponential_memoryless",
+  "needs": [
+   "need:tpl.prob_continuous",
+   "have:line.exact_real",
+   "have:line.rounded"
+  ],
+  "status": "missing",
+  "note": "e^(−0,9)/e^(−0,45) = e^(−0,45) ≈ 0,638"
+ },
+ {
+  "exercise": "4s-ps-bac-st-2026c-3",
+  "q": "4",
+  "type": "proba.binomial_at_least_one",
+  "needs": [
+   "have:tpl.binomial_extreme",
+   "have:line.exact_real",
+   "have:line.rounded"
+  ],
+  "status": "ok",
+  "note": "Pack A (num_exact with round, the idea card names the law). Was: Y ~ B(5 ; e^(−0,45)): 1 − (1 − e^(−0,45))⁵ ≈ 0,994; binomial_extreme takes p as a fraction only"
+ }
+]

@@ -30,10 +30,12 @@ import {
 } from '../engine/expression';
 import { toRational } from '../engine/analysis';
 import { exactValue } from '../engine/exactValue';
+import { isAnyOf, partsOf, readSet, type Truth } from '../engine/intervals';
 import { ratToDecimal } from '../engine/rationalFormat';
 import type { Fraction } from '../engine/rational';
 import {
   holdsOn,
+  inInterval,
   numbersRelate,
   rootIn,
   sameTruthSet,
@@ -52,6 +54,7 @@ import {
   directionOf,
   isStrict,
   mirrored,
+  readSide,
   readStatement,
   splitLine,
   substituteNames,
@@ -77,6 +80,7 @@ export const RELATION_SLIPS = [
   'iff_only_implies',
   'strict_needed',
   'alpha_outside',
+  'set_outside_domain',
 ] as const;
 export type RelationSlip = (typeof RELATION_SLIPS)[number];
 
@@ -85,6 +89,16 @@ interface Common {
   names?: Readonly<Record<string, string>>;
   /** Points near which samples are skipped. */
   exclude?: readonly number[];
+  /**
+   * The line's real letter when it is not x (pack B1, `line.letters`: a ⇔
+   * chain in k, a claim for every t of I). The printed names stay in x.
+   */
+  variable?: string;
+  /**
+   * The exercise's constants by letter (pack B1, `line.relation_const`: α
+   * with g(α) = 1, φ): read as numbers in every side.
+   */
+  constants?: Readonly<Record<string, number>>;
 }
 
 export interface ClaimSpec extends Common {
@@ -120,10 +134,19 @@ export interface EquivSpec extends Common {
    * written any way: the ⇔ links already hold).
    */
   isolated?: IntLetter['name'];
+  /**
+   * Pack B1 (`line.solution_set`): his statements may be written as sets
+   * («x = 0 ou x = 6», «x ∈ [−3 ; 1]», «S = ]−∞ ; −3] ∪ [0 ; +∞[», «S = ∅»),
+   * each ⇔ to a set checked like any ⇔; the chain is finished on a solved
+   * form (a set, or the letter alone against numbers, «ou» allowed).
+   */
+  set?: true;
 }
 
 export interface SignsSpec extends Common {
   kind: 'signs';
+  /** The constant's letter (α by default; β, pack B1 / Pack 0 item 0.7). */
+  constant?: string;
   /** α's function, in x. */
   g: string;
   interval: readonly [number, number];
@@ -136,13 +159,32 @@ export interface SignsSpec extends Common {
 
 export interface AlphaSpec extends Common {
   kind: 'alpha';
+  /** The constant's letter (α by default; β, pack B1 / Pack 0 item 0.7). */
+  constant?: string;
   g: string;
   interval: readonly [number, number];
   /** The asked amplitude b − a. */
   amplitude: Fraction;
 }
 
-export type RelationSpec = ClaimSpec | EquivSpec | SignsSpec | AlphaSpec;
+/**
+ * A claim between numbers (pack B1, `line.relation_const`): «0 < 3/2 − √2 <
+ * 0,1», with the exercise's constants allowed («ln β = −β»). His lines are
+ * chains of numbers; each link is decided by `numbersRelate`; the step is
+ * finished when his chains show every relation of the claim.
+ */
+export interface NumbersSpec extends Common {
+  kind: 'numbers';
+  /** The claim, in the engine's syntax (`0<3/2-sqrt(2)<0,1`). */
+  claim: string;
+}
+
+export type RelationSpec =
+  | ClaimSpec
+  | EquivSpec
+  | SignsSpec
+  | AlphaSpec
+  | NumbersSpec;
 
 export type RelationVerdict =
   | { kind: 'unreadable' }
@@ -172,7 +214,20 @@ const squash = (s: string): string => s.replace(/\s+/g, '');
 
 /** The letters a spec's lines are written with: x, or its whole-number letters. */
 const variablesOf = (c: Common & { letters?: readonly IntLetter[] }) =>
-  c.letters ? c.letters.map(l => l.name) : ['x'];
+  c.letters ? c.letters.map(l => l.name) : [c.variable ?? 'x'];
+
+/** The real letter and the constants a spec's lines are read with (pack B1). */
+const realLetters = (c: Common): string[] => [
+  c.variable ?? 'x',
+  ...Object.keys(c.constants ?? {}),
+];
+
+/** The engine's options of a spec: its excluded points, its letter, its constants. */
+const relOpts = (c: Common) => ({
+  ...(c.exclude && { exclude: c.exclude }),
+  ...(c.variable !== undefined && { variable: c.variable }),
+  ...(c.constants && { constants: c.constants }),
+});
 
 function parseIn(
   expr: string,
@@ -181,7 +236,7 @@ function parseIn(
   const text = c.names ? substituteNames(expr, c.names) ?? expr : expr;
   const p = c.letters
     ? parseExpression(text, { variables: variablesOf(c), constants: [] })
-    : parseExpression(text, { variables: ['x'] });
+    : parseExpression(text, { variables: realLetters(c) });
   if (!p.ok) {
     throw new Error(`content expression does not read: ${expr}`);
   }
@@ -201,10 +256,96 @@ function chainOf(
   return { sides: s.sides.map(x => parseIn(x, c)), rels: s.rels };
 }
 
-const opts = (c: Common, alpha = false): ReadOptions => ({
-  variable: 'x',
+/** Does a node use the letter? */
+function mentions(n: Node, name: string): boolean {
+  switch (n.type) {
+    case 'var':
+      return n.name === name;
+    case 'num':
+    case 'const':
+      return false;
+    case 'unary':
+    case 'call':
+      return mentions(n.arg, name);
+    case 'binary':
+      return mentions(n.left, name) || mentions(n.right, name);
+  }
+}
+
+/**
+ * A statement as a truth of the ⇔ engine: its chain, or on a step that reads
+ * sets (pack B1) the disjunction its set notation stands for. null: it does
+ * not read; 'mixed': relations of both directions.
+ */
+function truthOf(
+  st: Statement,
+  side: (text: string) => Node | null,
+  variable: string,
+  sets: boolean,
+): Truth | null | 'mixed' {
+  const f = sets ? st.set : undefined;
+  if (f) {
+    if (f.kind === 'or') {
+      const any: Chain[] = [];
+      for (const p of f.parts) {
+        const t = truthOf(p, side, variable, true);
+        if (t === null || t === 'mixed') {
+          return t;
+        }
+        any.push(...partsOf(t));
+      }
+      return { any };
+    }
+    if (f.kind === 'in' && f.letter !== variable) {
+      return null;
+    }
+    const chains = readSet(f.set, { type: 'var', name: variable }, t => {
+      const n = side(t);
+      return n && !mentions(n, variable) ? n : null;
+    });
+    return chains ? { any: chains } : null;
+  }
+  const sides = st.sides.map(side);
+  if (sides.some(x => x === null) || st.rels.length === 0) {
+    return null;
+  }
+  if (composed(st.rels) === 'mixed') {
+    return 'mixed';
+  }
+  return { sides: sides as Node[], rels: st.rels };
+}
+
+/** A content statement as a truth: set notation read on a `set` step. */
+function truthOfContent(text: string, c: Common & { set?: true }): Truth {
+  const parts = splitLine(text);
+  const st = parts?.statements[0];
+  if (!parts || parts.statements.length !== 1 || !st) {
+    throw new Error(`content statement does not read: ${text}`);
+  }
+  const t = truthOf(
+    st,
+    x => {
+      try {
+        return parseIn(x, c);
+      } catch {
+        return null;
+      }
+    },
+    c.variable ?? 'x',
+    c.set === true,
+  );
+  if (t === null || t === 'mixed') {
+    throw new Error(`content statement does not read: ${text}`);
+  }
+  return t;
+}
+
+const opts = (c: Common & { constant?: string }, alpha = false): ReadOptions => ({
+  variable: c.variable ?? 'x',
   ...(c.names && { names: c.names }),
   ...(alpha && { alpha: true }),
+  ...(c.constant !== undefined && { alphaName: c.constant }),
+  ...(c.constants && { constants: c.constants }),
 });
 
 /** A side as a node of the engine: an expression in x or a value. */
@@ -239,7 +380,7 @@ function shownWith(raw: string, at: number): string {
 type Same = 'yes' | 'no' | 'unknown';
 
 function equalOn(a: Node, b: Node, I: Interval, c: Common): Same {
-  const v = holdsOn(a, '=', b, I, { ...(c.exclude && { exclude: c.exclude }) });
+  const v = holdsOn(a, '=', b, I, relOpts(c));
   return v.kind === 'sampled' ? 'yes' : v.kind === 'false' ? 'no' : 'unknown';
 }
 
@@ -247,7 +388,7 @@ const knownWrongOf = (side: Node, spec: ClaimSpec): string | undefined =>
   spec.knownWrong.find(w => {
     const p = parseExpression(
       spec.names ? substituteNames(w.expr, spec.names) ?? w.expr : w.expr,
-      { variables: ['x'] },
+      { variables: realLetters(spec) },
     );
     return p.ok && equalOn(side, p.ast, spec.on, spec) === 'yes';
   })?.id;
@@ -308,9 +449,7 @@ function stepClaim(
     start === 'lemma' && (fromPrev === 'unknown' || fromLhs === 'unknown');
   for (let i = 1; i < nodes.length; i++) {
     const rel = st.rels[i - 1]!;
-    const v = holdsOn(nodes[i - 1]!, rel, nodes[i]!, spec.on, {
-      ...(spec.exclude && { exclude: spec.exclude }),
-    });
+    const v = holdsOn(nodes[i - 1]!, rel, nodes[i]!, spec.on, relOpts(spec));
     if (v.kind === 'undetermined') {
       undetermined = true;
       continue;
@@ -409,9 +548,7 @@ function claimByLinks(
       last.rels[i]!,
       last.sides[i + 1]!,
       spec.on,
-      {
-        ...(spec.exclude && { exclude: spec.exclude }),
-      },
+      relOpts(spec),
     );
     if (v.kind === 'undetermined') {
       return keep({ kind: 'undetermined' });
@@ -465,17 +602,19 @@ function claimByLinks(
 // ---------------------------------------------------------------------------
 // ⇔ and ⇒.
 
+/** Every relation of the statement is «=» (an equation, or «x = a ou x = b»). */
+const onlyEquations = (t: Truth): boolean =>
+  partsOf(t).every(c => c.rels.every(r => r === '='));
+
 /** The first link of a chain of statements that does not hold, as a verdict; null when all hold. */
 function checkLinks(
-  chains: readonly Chain[],
+  chains: readonly Truth[],
   links: readonly LinkSym[],
   D: Interval,
   c: Common,
 ): RelationVerdict | null {
   for (let i = 0; i < links.length; i++) {
-    const v = sameTruthSet(chains[i]!, chains[i + 1]!, D, {
-      ...(c.exclude && { exclude: c.exclude }),
-    });
+    const v = sameTruthSet(chains[i]!, chains[i + 1]!, D, relOpts(c));
     const implies = links[i] === IMPLIES;
     switch (v.kind) {
       case 'same':
@@ -487,6 +626,11 @@ function checkLinks(
       case 'boundary':
         if (implies && !(v.p && !v.q)) {
           continue;
+        }
+        // Two equations differ only at points: a solution lost or added, not
+        // a strict sign for a large one (`4m − 8 = 4 ⇔ m = −1`): a wrong step.
+        if (onlyEquations(chains[i]!) && onlyEquations(chains[i + 1]!)) {
+          return { kind: 'wrong', x: v.x, exact: v.exact };
         }
         return { kind: 'wrong', slip: 'ineq_strict', x: v.x, exact: v.exact };
       case 'subset':
@@ -508,7 +652,7 @@ function checkLinks(
 }
 
 interface EquivState {
-  last: Chain;
+  last: Truth;
 }
 
 /** Does a parsed side use a letter? */
@@ -537,12 +681,130 @@ function isolatedLetter(ch: Chain, letter: string): boolean {
   return (alone(a) && !usesLetter(b)) || (alone(b) && !usesLetter(a));
 }
 
-function isGoal(ch: Chain, spec: EquivSpec): boolean {
+/**
+ * A solved form (pack B1, a `set` step): a set, or the letter alone against
+ * numbers in every part («x = 0 ou x = 6», «x ≤ −2 ou x ≥ 4», «−3 ≤ x ≤ 1»).
+ */
+function isSolved(t: Truth, variable: string): boolean {
+  return partsOf(t).every(c => {
+    if (c.sides.every(n => !mentions(n, variable))) {
+      // ∅ and ℝ of a set.
+      return isAnyOf(t);
+    }
+    const at = c.sides.findIndex(n => n.type === 'var' && n.name === variable);
+    return (
+      at >= 0 &&
+      c.sides.every((n, i) => i === at || !mentions(n, variable)) &&
+      (c.rels.length === 1 || at === 1)
+    );
+  });
+}
+
+/**
+ * A point of a solved form outside the step's domain D, or on one of its
+ * excluded points (pack B1, a `set` step): a solution he adds that the ⇔
+ * engine, which compares truth sets inside D only, cannot see (S = {25 ; 3}
+ * on ]4, +∞[). null: every point, interval and half-line of it is in D.
+ */
+function outsideD(t: Truth, spec: EquivSpec): number | null {
+  const variable = spec.variable ?? 'x';
+  const D = spec.on;
+  const excluded = spec.exclude ?? [];
+  const value = (n: Node): number => {
+    try {
+      return evaluateReal(n, spec.constants ?? {});
+    } catch {
+      return Number.NaN;
+    }
+  };
+  const near = (a: number, b: number) =>
+    Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+  const inD = (x: number) => inInterval(D, x) && !excluded.some(e => near(x, e));
+  for (const c of partsOf(t)) {
+    const at = c.sides.findIndex(n => n.type === 'var' && n.name === variable);
+    if (at < 0) {
+      // ∅ (false everywhere) adds nothing; ℝ (true everywhere) is all of ℝ.
+      const ends = c.sides.map(value);
+      if (c.rels.length === 1 && c.rels[0] === '=' && near(ends[0]!, ends[1]!)) {
+        if (excluded.length > 0) {
+          return excluded[0]!;
+        }
+        if (Number.isFinite(D.from) || !D.fromOpen) {
+          return D.from - 1;
+        }
+        if (Number.isFinite(D.to) || !D.toOpen) {
+          return D.to + 1;
+        }
+      }
+      continue;
+    }
+    if (c.rels.length === 1 && c.rels[0] === '=') {
+      const v = value(c.sides[1 - at]!);
+      if (Number.isFinite(v) && !inD(v)) {
+        return v;
+      }
+      continue;
+    }
+    // The interval of a part: lo < x < hi (each end open or not).
+    let lo = -Infinity;
+    let hi = Infinity;
+    let loOpen = true;
+    let hiOpen = true;
+    const up = (r: Rel) => r === '<' || r === '\u2264';
+    c.rels.forEach((r, i) => {
+      const other = value(c.sides[i === at ? i + 1 : i]!);
+      const xLeft = i === at;
+      // «x r other» when x is on the left, «other r x» when on the right.
+      const below = xLeft ? up(r) : !up(r);
+      if (below) {
+        hi = other;
+        hiOpen = r === '<' || r === '>';
+      } else {
+        lo = other;
+        loOpen = r === '<' || r === '>';
+      }
+    });
+    if (Number.isNaN(lo) || Number.isNaN(hi)) {
+      continue;
+    }
+    if (lo > hi || (lo === hi && (loOpen || hiOpen))) {
+      continue;
+    }
+    const pick = (a: number, b: number) =>
+      !Number.isFinite(a) ? b - 1 : !Number.isFinite(b) ? a + 1 : (a + b) / 2;
+    if (lo < D.from || (lo === D.from && D.fromOpen && !loOpen && Number.isFinite(lo))) {
+      return lo === D.from || !loOpen ? lo : pick(lo, Math.min(hi, D.from));
+    }
+    if (hi > D.to || (hi === D.to && D.toOpen && !hiOpen && Number.isFinite(hi))) {
+      return hi === D.to || !hiOpen ? hi : pick(Math.max(lo, D.to), hi);
+    }
+    const e = excluded.find(
+      x => (x > lo || (x === lo && !loOpen)) && (x < hi || (x === hi && !hiOpen)),
+    );
+    if (e !== undefined) {
+      return e;
+    }
+  }
+  return null;
+}
+
+function isGoal(t: Truth, spec: EquivSpec): boolean {
+  if (spec.set && isSolved(t, spec.variable ?? 'x')) {
+    return true;
+  }
+  if (isAnyOf(t)) {
+    return false;
+  }
+  const ch = t;
   if (spec.letters && spec.isolated && isolatedLetter(ch, spec.isolated)) {
     return true;
   }
   return spec.goals.some(text => {
-    const g = chainOf(text, spec);
+    const g = truthOfContent(text, spec);
+    if (isAnyOf(g)) {
+      // A goal written as a set is reached by a solved form (above).
+      return false;
+    }
     const same = (a: Chain, b: Chain) =>
       a.rels.length === b.rels.length &&
       a.rels.every((r, i) => r === b.rels[i]) &&
@@ -565,28 +827,51 @@ function stepEquiv(
   if (!parts) {
     return keep({ kind: 'unreadable' });
   }
-  const chains: Chain[] = [];
+  const chains: Truth[] = [];
   for (const st of parts.statements) {
-    const sides = spec.letters
-      ? st.sides.map(x => intSideOf(x, spec))
-      : readStatement(st, opts(spec))?.map(nodeOf);
-    if (!sides || sides.some(s => s === null) || st.rels.length === 0) {
+    const t = spec.letters
+      ? truthOf(st, x => intSideOf(x, spec), '', false)
+      : truthOf(
+          st,
+          x => {
+            const r = readSide(x, opts(spec));
+            return r ? nodeOf(r) : null;
+          },
+          spec.variable ?? 'x',
+          spec.set === true,
+        );
+    if (t === null) {
       return keep({ kind: 'unreadable' });
     }
-    if (composed(st.rels) === 'mixed') {
+    if (t === 'mixed') {
       return keep({ kind: 'skipped', what: 'mixed' });
     }
-    chains.push({ sides: sides as Node[], rels: st.rels });
+    chains.push(t);
   }
   // His line goes on from his last statement (or the start): that junction is a ⇔ too.
   const v = spec.letters
-    ? intLinks([state.last, ...chains], [IFF, ...parts.links], spec.letters)
+    ? intLinks([state.last, ...chains] as Chain[], [IFF, ...parts.links], spec.letters)
     : checkLinks([state.last, ...chains], [IFF, ...parts.links], spec.on, spec);
   if (v) {
     return keep(v);
   }
+  if (spec.set && !spec.letters) {
+    // «S = …» or «x ∈ …» is his answer: a value outside D is a wrong
+    // solution, though the ⇔ on D holds (D is where the chain lives).
+    for (let i = 0; i < chains.length; i++) {
+      const f = parts.statements[i]!.set;
+      const x = f && f.kind !== 'or' ? outsideD(chains[i]!, spec) : null;
+      if (x !== null) {
+        return keep({ kind: 'wrong', slip: 'set_outside_domain', x, exact: exactOr(x, null) });
+      }
+    }
+  }
   const last = chains[chains.length - 1]!;
-  const final = !parts.links.includes(IMPLIES) && isGoal(last, spec);
+  const final =
+    !parts.links.includes(IMPLIES) &&
+    isGoal(last, spec) &&
+    // «x = 25 ou x = 3» on ]4, +∞[ holds on D but is not the answer yet.
+    !(spec.set && outsideD(last, spec) !== null);
   return { verdict: { kind: 'accepted', final }, state: { last } };
 }
 
@@ -976,6 +1261,204 @@ function stepAlpha(spec: AlphaSpec, raw: string): RelationVerdict {
 }
 
 // ---------------------------------------------------------------------------
+// A claim between numbers (pack B1, `line.relation_const`).
+
+/** «a rel b», shown by one of his chains (both ways are kept). */
+interface Fact {
+  a: Node;
+  b: Node;
+  rel: Rel;
+}
+
+interface NumbersState {
+  facts: Fact[];
+  /** A line before that was not the claim copied. */
+  worked: boolean;
+}
+
+/** The same number: written the same way, or the same rational. */
+function sameNumber(a: Node, b: Node): boolean {
+  if (sameForm(a, b)) {
+    return true;
+  }
+  const qa = exactValue(a);
+  const qb = exactValue(b);
+  return qa !== null && qb !== null && qa[0] * qb[1] === qb[0] * qa[1];
+}
+
+/** A statement's sides as numbers (no letter but the constants), or null. */
+function numberSides(st: Statement, spec: NumbersSpec): Node[] | null {
+  const read = readStatement(st, opts(spec));
+  if (!read) {
+    return null;
+  }
+  const out: Node[] = [];
+  for (const r of read) {
+    if (r.kind !== 'value' || r.value.k !== 'num') {
+      return null;
+    }
+    out.push(r.ast);
+  }
+  return out;
+}
+
+const MAX_FACTS = 240;
+
+/** The facts of a chain (every pair of its sides), both ways, then joined through equal numbers. */
+function withFacts(known: readonly Fact[], sides: readonly Node[], rels: readonly Rel[]): Fact[] {
+  const out = [...known];
+  const add = (f: Fact) => {
+    if (out.length < MAX_FACTS) {
+      out.push(f, { a: f.b, b: f.a, rel: mirrored(f.rel) });
+    }
+  };
+  for (let i = 0; i < sides.length; i++) {
+    for (let j = i + 1; j < sides.length; j++) {
+      const rel = composed(rels.slice(i, j));
+      if (rel !== 'mixed') {
+        add({ a: sides[i]!, b: sides[j]!, rel });
+      }
+    }
+  }
+  // a rel b and b rel' c give a (rel then rel') c: a few rounds, bounded.
+  for (let round = 0; round < 3; round++) {
+    const n = out.length;
+    for (let i = 0; i < n && out.length < MAX_FACTS; i++) {
+      for (let j = 0; j < n && out.length < MAX_FACTS; j++) {
+        const f = out[i]!;
+        const g = out[j]!;
+        if (i === j || !sameNumber(f.b, g.a) || sameNumber(f.a, g.b)) {
+          continue;
+        }
+        const rel = composed([f.rel, g.rel]);
+        if (rel === 'mixed') {
+          continue;
+        }
+        const known2 = out.some(
+          h => h.rel === rel && sameNumber(h.a, f.a) && sameNumber(h.b, g.b),
+        );
+        if (!known2) {
+          add({ a: f.a, b: g.b, rel });
+        }
+      }
+    }
+    if (out.length === n) {
+      break;
+    }
+  }
+  return out;
+}
+
+/** The claim's chain, read as the student's lines are. */
+function claimSides(spec: NumbersSpec): { sides: Node[]; rels: Rel[] } {
+  const parts = splitLine(spec.claim);
+  const st = parts?.statements[0];
+  const sides = st && parts!.statements.length === 1 ? numberSides(st, spec) : null;
+  if (!st || !sides || st.rels.length === 0) {
+    throw new Error(`content claim does not read: ${spec.claim}`);
+  }
+  return { sides, rels: [...st.rels] };
+}
+
+/** Does a fact show «a rel b» (as strong as asked)? */
+function shows(facts: readonly Fact[], a: Node, rel: Rel, b: Node): boolean {
+  return facts.some(
+    f =>
+      sameNumber(f.a, a) &&
+      sameNumber(f.b, b) &&
+      (rel === '='
+        ? f.rel === '='
+        : directionOf(f.rel) === directionOf(rel) &&
+          (!isStrict(rel) || isStrict(f.rel))),
+  );
+}
+
+/**
+ * One link of a chain of numbers. Two numbers whose floats agree to 10⁻⁹ are
+ * the same number here (3/2 − √2 = 1/(6 + 4√2), ln β = −β): «=», «≤» and «≥»
+ * hold, a strict relation is too close to call. Everything else is
+ * `numbersRelate`.
+ */
+export function linkHolds(
+  a: Node,
+  rel: Rel,
+  b: Node,
+  constants: Readonly<Record<string, number>>,
+): boolean | 'undetermined' {
+  const v = numbersRelate(a, rel, b, constants);
+  if (v !== 'undetermined' || isStrict(rel)) {
+    return v;
+  }
+  let va: number;
+  let vb: number;
+  try {
+    va = evaluateReal(a, constants);
+    vb = evaluateReal(b, constants);
+  } catch {
+    return 'undetermined';
+  }
+  if (!Number.isFinite(va) || !Number.isFinite(vb)) {
+    return 'undetermined';
+  }
+  return Math.abs(va - vb) <= 1e-9 * Math.max(1, Math.abs(va), Math.abs(vb))
+    ? true
+    : 'undetermined';
+}
+
+function stepNumbers(
+  spec: NumbersSpec,
+  state: NumbersState,
+  raw: string,
+): { verdict: RelationVerdict; state: NumbersState } {
+  const keep = (verdict: RelationVerdict) => ({ verdict, state });
+  const parts = splitLine(raw);
+  if (!parts || parts.links.length > 0) {
+    return keep({ kind: 'unreadable' });
+  }
+  const claim = claimSides(spec);
+  let facts = state.facts;
+  let copy = true;
+  let k = 0;
+  for (const st of parts.statements) {
+    const sides = numberSides(st, spec);
+    if (!sides || st.rels.length === 0) {
+      return keep({ kind: 'unreadable' });
+    }
+    let undetermined = false;
+    for (let i = 0; i < st.rels.length; i++, k++) {
+      const rel = st.rels[i]!;
+      const v = linkHolds(sides[i]!, rel, sides[i + 1]!, spec.constants ?? {});
+      if (v === 'undetermined') {
+        undetermined = true;
+      } else if (!v) {
+        return keep(
+          rel === '='
+            ? { kind: 'mismatch', at: k, shown: shownWith(raw, k) }
+            : { kind: 'false' },
+        );
+      }
+    }
+    if (undetermined) {
+      return keep({ kind: 'undetermined' });
+    }
+    copy &&=
+      sides.length === claim.sides.length &&
+      st.rels.every((r, i) => r === claim.rels[i]) &&
+      sides.every((x, i) => sameForm(x, claim.sides[i]!));
+    facts = withFacts(facts, sides, st.rels);
+  }
+  if (copy && !state.worked) {
+    // The claim copied from the question, with nothing before it (D99).
+    return keep({ kind: 'skipped', what: 'start' });
+  }
+  const next: NumbersState = { facts, worked: state.worked || !copy };
+  const final = claim.rels.every((rel, i) =>
+    shows(facts, claim.sides[i]!, rel, claim.sides[i + 1]!),
+  );
+  return { verdict: { kind: 'accepted', final }, state: next };
+}
+
+// ---------------------------------------------------------------------------
 
 const evalNum = (n: Node, scope: Record<string, number>): number =>
   evaluateReal(n, scope);
@@ -1012,7 +1495,7 @@ export function judgeRelationLine(
       return stepClaim(spec, state, raw).verdict;
     }
     case 'equiv': {
-      let state: EquivState = { last: chainOf(spec.start, spec) };
+      let state: EquivState = { last: truthOfContent(spec.start, spec) };
       for (const a of accepted) {
         const s = stepEquiv(spec, state, a);
         if (s.verdict.kind === 'accepted') {
@@ -1033,6 +1516,16 @@ export function judgeRelationLine(
     }
     case 'alpha':
       return stepAlpha(spec, raw);
+    case 'numbers': {
+      let state: NumbersState = { facts: [], worked: false };
+      for (const a of accepted) {
+        const s = stepNumbers(spec, state, a);
+        if (s.verdict.kind === 'accepted') {
+          state = s.state;
+        }
+      }
+      return stepNumbers(spec, state, raw).verdict;
+    }
   }
 }
 
@@ -1059,12 +1552,14 @@ export function relationReveal(spec: RelationSpec): string {
       // g has the sign of g(a) before α, the other one after.
       return root.signAtA < 0 ? `${at(a)}<0<${at(b)}` : `${at(a)}>0>${at(b)}`;
     }
+    case 'numbers':
+      return spec.claim;
     case 'alpha': {
       const root = rootOf(spec);
       const [p, q] = spec.amplitude;
       const k = Math.floor((root.alpha * q) / p);
       const show = (n: number) => ratToDecimal([n * p, q]) ?? `${n * p}/${q}`;
-      return `${show(k)}<${ALPHA}<${show(k + 1)}`;
+      return `${show(k)}<${spec.constant ?? ALPHA}<${show(k + 1)}`;
     }
   }
 }
@@ -1072,6 +1567,8 @@ export function relationReveal(spec: RelationSpec): string {
 /** The content's own checks (the templates' build): does a statement hold, in the spec's words? */
 export const relationContent = {
   chainOf,
+  truthOfContent,
+  claimSides,
   intLinks,
   parseIn,
   rootOf,

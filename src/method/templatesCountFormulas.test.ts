@@ -249,6 +249,36 @@ const QUESTIONS: Question[] = [
     slips: [['power', '2^5 = 32', 'b_taken_as_one', 32]],
     traps: [['terms', '3^5 = 243', 'terms_not_computed']],
   },
+  // Pack 0 (docs/content/MISSING_PIECES.md 0.13): Vandermonde, 3s-discret-den-4 B3, B4.
+  {
+    id: 'den4B3',
+    template: 'binomial_identity',
+    args: { ask: 'proof', kind: 'vandermonde' },
+    cards: ['all_groups', 'by_k', 'add_cases'],
+    values: {},
+    lines: [],
+    slips: [],
+  },
+  {
+    id: 'den4B4',
+    template: 'binomial_identity',
+    args: { ask: 'value', kind: 'vandermonde', n: 4 },
+    cards: ['recall', 'central', 'terms'],
+    values: { central: 70, terms: 70 },
+    lines: [
+      ['central', 'C(8,4) = 70', 'central'],
+      ['central', '(8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) = 70', 'central'],
+      ['terms', '1 + 16 + 36 + 16 + 1 = 70', 'terms'],
+      ['terms', '1^2 + 4^2 + 6^2 + 4^2 + 1^2 = 70', 'terms'],
+      [
+        'terms',
+        'C(4,0)^2 + C(4,1)^2 + C(4,2)^2 + C(4,3)^2 + C(4,4)^2 = 70',
+        'terms',
+      ],
+    ],
+    slips: [['central', '8 × 7 × 6 × 5 = 1680', 'drop_division', 1680]],
+    traps: [['terms', 'C(8,4) = 70', 'terms_not_computed']],
+  },
   {
     id: 'dn1q5a',
     template: 'parts_count',
@@ -656,5 +686,34 @@ describe('the templates refuse what they cannot count', () => {
     for (const id of COUNT_FORMULA_TEMPLATE_IDS) {
       expect(templateOf(id)?.id).toBe(id);
     }
+  });
+});
+
+describe('binomial_identity, the Vandermonde case (Pack 0)', () => {
+  it('checks the proof on one n, and refuses b or a big n', () => {
+    const g = graphOf({
+      template: 'binomial_identity',
+      args: { ask: 'proof', kind: 'vandermonde', checkN: 5 },
+    });
+    expect(g.vars).toEqual({ b: [252, 1], n: [5, 1] });
+    expect(() =>
+      graphOf({ template: 'binomial_identity', args: { ask: 'value', kind: 'vandermonde', n: 4, b: 2 } }),
+    ).toThrow();
+    expect(() =>
+      graphOf({ template: 'binomial_identity', args: { ask: 'value', kind: 'vandermonde', n: 11 } }),
+    ).toThrow();
+    expect(() =>
+      graphOf({ template: 'binomial_identity', args: { ask: 'value', kind: 'pascal', n: 4 } }),
+    ).toThrow();
+  });
+
+  it('a square written on its own line is a step of terms', () => {
+    const g = graphOf({
+      template: 'binomial_identity',
+      args: { ask: 'value', kind: 'vandermonde', n: 4 },
+    });
+    expect(judge(g, mutationsFor(g), 'terms', 'C(4,1)^2 = 16')).toMatchObject({
+      kind: 'support',
+    });
   });
 });

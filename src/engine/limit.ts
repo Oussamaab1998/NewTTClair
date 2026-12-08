@@ -493,6 +493,26 @@ function callLV(fn: FnName, u: LV): LV {
         return F(Math.tan(u.v), u.q !== null && u.q[0] === 0 ? ZERO : null);
       }
       return u.k === 'I' ? N(false) : U(false);
+    case 'arctan':
+      // arctan tends to ±π/2 at ±∞; bounded everywhere.
+      if (u.k === 'F') {
+        return F(Math.atan(u.v), u.q !== null && u.q[0] === 0 ? ZERO : null, u.zs);
+      }
+      return u.k === 'I' ? F((u.s * Math.PI) / 2, null) : U(true);
+    case 'log':
+      if (u.k === 'F') {
+        return u.v > 0
+          ? F(Math.log10(u.v), u.q && Q.equals(u.q, ONE) ? ZERO : null)
+          : U(false);
+      }
+      return u.k === 'I' && u.s > 0 ? I(1) : U(false);
+    case 'floor':
+      // E jumps at every whole number: there, the side decides (not known here).
+      if (u.k === 'F') {
+        const near = Math.abs(u.v - Math.round(u.v)) <= SNAP;
+        return near ? U(true) : F(Math.floor(u.v), [Math.floor(u.v), 1]);
+      }
+      return u.k === 'I' ? I(u.s) : U(bounded(u));
   }
 }
 
@@ -594,6 +614,20 @@ const trackedSystem: NumberSystem<TV> = {
       case 'tan':
         r = Math.tan(a.v);
         e = a.e * (1 + r * r) + EPS * Math.abs(r);
+        break;
+      case 'arctan':
+        r = Math.atan(a.v);
+        e = a.e / (1 + a.v * a.v) + EPS * Math.abs(r);
+        break;
+      case 'log':
+        r = a.v > 0 ? Math.log10(a.v) : NaN;
+        e = a.e / (a.v * Math.LN10) + EPS * Math.abs(r);
+        break;
+      case 'floor':
+        r = Math.floor(a.v);
+        // Near a whole number the floats cannot say which side: E is then
+        // r or r − 1 (or r + 1), an error of 1 at most.
+        e = Math.abs(a.v - Math.round(a.v)) <= a.e ? 1 : 0;
         break;
     }
     return { v: r, e: fin(e) ? e : Infinity, lost };

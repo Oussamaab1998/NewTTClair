@@ -1,0 +1,440 @@
+[
+  {
+    "id": "mut.ln_not_derived",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "ln x kept as it is in the derivative instead of 1/x.",
+    "signature": "g'(x) = 2x + ln x",
+    "title": "Garder ln x dans la dérivée",
+    "why": "La dérivée de ln x n’est pas ln x : c’est 1/x, une règle du cours.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف الـ "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " متاع اللوغاريتم: تبدّل ولا بقى كيف ما هو؟"
+        }
+      ],
+      "simple": "Regarde le terme en ln : a-t-il changé, ou est-il resté pareil ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اللوغاريتم ما يبقاش كيف ما هو في "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": ": عندو قاعدة من الدرس. عاود اكتب السطر."
+        }
+      ],
+      "simple": "ln x ne reste pas tel quel dans la dérivée : il a une règle du cours. Réécris la ligne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ln-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ln_one_is_one",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "ln 1 read as 1 when x is replaced by 1.",
+    "signature": "g(1) = 1 − 1 + 1 = 1",
+    "title": "Prendre ln 1 égal à 1",
+    "why": "Le logarithme de 1 vaut zéro : c’est une valeur du cours.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اللوغاريتم في الواحد: قدّاش يساوي من الدرس؟"
+        }
+      ],
+      "simple": "ln 1 : combien vaut-il d’après le cours ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اللوغاريتم في الواحد يساوي صفر، موش واحد. عاود الحساب."
+        }
+      ],
+      "simple": "ln 1 vaut 0, pas 1. Refais le calcul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ln-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lx_ln_zero",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "ln used at 0 or for negative x: the table starts at 0 with a value, or at −∞.",
+    "signature": "g(0) in the table",
+    "title": "Utiliser ln x là où il n’est pas défini",
+    "why": "ln x n’existe que pour x strictement positif : en zéro, on met une double barre.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " معرّفة في الصفر؟ شوف اللوغاريتم."
+        }
+      ],
+      "simple": "La fonction est-elle définie en 0 ? Regarde ln x."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اللوغاريتم معرّف كان كي "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " أكبر من الصفر. عاود اختار."
+        }
+      ],
+      "simple": "ln x est défini seulement pour x > 0. Choisis à nouveau."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ln-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lx_arrow_sign",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Arrow drawn against the sign of the derivative (or the sign read against the arrow).",
+    "signature": "g′ > 0 and g decreasing",
+    "title": "Une flèche à l’envers du signe",
+    "why": "Si la dérivée est positive, la fonction est croissante : la flèche monte.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " تكون "
+        },
+        {
+          "fr": "positive"
+        },
+        {
+          "ar": ": السهم يطلع ولا يهبط؟"
+        }
+      ],
+      "simple": "Dérivée positive : la flèche monte ou descend ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " تكون "
+        },
+        {
+          "fr": "positive"
+        },
+        {
+          "ar": "، السهم يطلع. عاود اختار."
+        }
+      ],
+      "simple": "Quand la dérivée est positive, la flèche monte. Choisis à nouveau."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ln-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lx_asym_kind",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "Vertical / horizontal / oblique asymptote confused, or placed at the wrong end.",
+    "signature": "lim at 0⁺ infinite read as y = 0",
+    "title": "Se tromper de sorte d’asymptote",
+    "why": "Quand x tend vers un nombre et f(x) vers l’infini, l’asymptote est verticale. Une limite finie en l’infini donne une asymptote horizontale.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون اللي يقرب لعدد: "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Qui s’approche d’un nombre : x ou la fonction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يقرب لعدد و "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " تمشي لـ "
+        },
+        {
+          "fr": "l'infini"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": " عمودية. عاود اختار."
+        }
+      ],
+      "simple": "Quand x s’approche d’un nombre et que la fonction va vers l’infini, la droite est verticale. Choisis à nouveau."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ln-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lx_growth",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "ln x / x taken to grow without bound at +∞ (croissance comparée forgotten).",
+    "signature": "(ln x)/x → +∞",
+    "title": "Oublier que x croît plus vite que ln x",
+    "why": "En plus l’infini, x grandit beaucoup plus vite que ln x : le quotient (ln x)/x tend vers zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون يكبر أسرع: "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " ولا اللوغاريتم؟"
+        }
+      ],
+      "simple": "Qui grandit le plus vite : x ou ln x ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يكبر أسرع برشا من اللوغاريتم: الكسر يصغر. عاود اختار."
+        }
+      ],
+      "simple": "x grandit bien plus vite que ln x : la fraction devient petite. Choisis à nouveau."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ln-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lx_position",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Above and below swapped when reading the sign of f(x) − (ax + b).",
+    "signature": "f(x) − y > 0 read as (C) below",
+    "title": "Inverser au-dessus et au-dessous",
+    "why": "Si f(x) − y est positif, la courbe est au-dessus de la droite.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الفرق "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " الفوق ولا التحت؟"
+        }
+      ],
+      "simple": "Différence positive : la courbe est au-dessus ou au-dessous ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي الفرق يكون "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " تكون الفوق. عاود اختار."
+        }
+      ],
+      "simple": "Quand la différence est positive, la courbe est au-dessus. Choisis à nouveau."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ln-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lx_parallel_slope",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Parallel read as passing through the same point, equal values, or the perpendicular condition.",
+    "signature": "T ∥ Δ written f(x) = x − 1",
+    "title": "Confondre parallèle avec autre chose",
+    "why": "Deux droites sont parallèles quand elles ont le même coefficient directeur : pour la tangente, c’est le nombre dérivé.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "parallèle"
+        },
+        {
+          "ar": " يحكي على شنوّة: "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "le coefficient directeur"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Parallèle parle de quoi : du point ou du coefficient directeur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "droites"
+        },
+        {
+          "ar": " متوازيين عندهم نفس "
+        },
+        {
+          "fr": "le coefficient directeur"
+        },
+        {
+          "ar": ". عاود اختار."
+        }
+      ],
+      "simple": "Deux droites parallèles ont le même coefficient directeur. Choisis à nouveau."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ln-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.den_not_squared",
+    "skillId": "quotient-rule",
+    "category": "math",
+    "description": "The denominator of the quotient rule not squared.",
+    "signature": "(ln x / x)' = (1 − ln x)/x",
+    "title": "Oublier le carré du dénominateur",
+    "why": "Dans la dérivée d’un quotient u/v, le dénominateur est v au carré.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف المقام متاع "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": ": فيه "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Regarde le dénominateur de la dérivée : y a-t-il le carré ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في قاعدة الكسر، المقام يتكتب "
+        },
+        {
+          "fr": "au carré"
+        },
+        {
+          "ar": ". عاود اكتب السطر."
+        }
+      ],
+      "simple": "Dans la règle du quotient, le dénominateur est au carré. Réécris la ligne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ln-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

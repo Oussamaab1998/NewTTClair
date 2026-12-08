@@ -31,6 +31,7 @@ describe('the relation templates', () => {
     expect(templateOf('fn_relation')!.cardKeys).toEqual([
       'rewrite',
       'compare',
+      'bound',
       'conclude',
     ]);
     expect(templateOf('fn_equiv')!.cardKeys).toEqual([

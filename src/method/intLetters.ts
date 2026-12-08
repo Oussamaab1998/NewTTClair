@@ -35,7 +35,11 @@ export type IntLetterName = (typeof INT_LETTER_NAMES)[number];
 
 export interface IntLetter {
   name: IntLetterName;
-  /** The smallest value (« n ≥ 2 »). */
+  /**
+   * The smallest value (« n ≥ 2 »). A negative one (Pack 0, 0.12) is a
+   * relative integer read on a grid that starts below 0 (k ∈ ℤ: min −5, the
+   * grid runs from −5 to 5, or to an explicit max).
+   */
   min: number;
   /** The largest value: a number, or a letter listed before this one (k ≤ n). */
   max?: number | IntLetterName;
@@ -79,8 +83,8 @@ export function readLetters(raw: unknown, what: string): IntLetter[] {
     if (out.some(l => l.name === name)) {
       throw new EngineError(`${what}: the letter ${name} is listed twice`);
     }
-    if (typeof min !== 'number' || !Number.isInteger(min) || min < 0) {
-      throw new EngineError(`${what}: ${name} needs a whole min ≥ 0`);
+    if (typeof min !== 'number' || !Number.isInteger(min)) {
+      throw new EngineError(`${what}: ${name} needs a whole min`);
     }
     if (max !== undefined) {
       const okNumber =

@@ -8,7 +8,12 @@
  * - `count_product`: stages multiplied, shrinking (a bureau, 10! seatings),
  *   repeated (3^10 votes) or a part chosen at once (C(10, 4) comités), with
  *   the constrained places first (« une présidente, un secrétaire » then the
- *   treasurer among the rest).
+ *   treasurer among the rest). Pack 0 (0.13): `atLeastOneOf: j` counts « au
+ *   moins un » of j options (or members) by the contrary, all minus none
+ *   (10^4 − 9^4, 2^8 − 1); `ratio: true` adds a card that divides the count
+ *   by all the outcomes, a probability (24/504).
+ * - `count_choose_then_fill`: … with `chosen2`, a second choice among the
+ *   places left (the repeated letters of ANANAS: C(6, 3) × C(3, 2)).
  * - `count_choose_then_fill`: choose who takes one option, the others take
  *   one of the remaining options each (C(10, 4) × 2^6).
  * - `count_block`: a group sits side by side (5 × 6! × 4!).
@@ -251,6 +256,19 @@ interface FirstPlace {
   value: number;
 }
 
+/** « Au moins un » of j options by the contrary (Pack 0): all, none, all − none. */
+interface AtLeastPlan {
+  j: number;
+  total: number;
+  none: number;
+  totalForms: string[];
+  noneForms: string[];
+  totalNotation: string;
+  noneNotation: string;
+  /** Exactly one of the j options (the slip « exactly » for « at least »). */
+  exactlyOne: number;
+}
+
 interface ProductPlan {
   mode: ProductMode;
   /** Members (or options) each stage picks from. */
@@ -267,6 +285,89 @@ interface ProductPlan {
   result: number;
   /** How the count is written with the counting keys (the `countExpr` of `call`). */
   notation: string;
+  atLeast: AtLeastPlan | null;
+  /** `ratio: true`: every outcome of the experiment, the denominator of the probability. */
+  universe: { value: number; forms: string[]; notation: string } | null;
+}
+
+/** All the outcomes of a mode on `pool` options and `places` stages: value, forms, notation. */
+function allOf(
+  mode: ProductMode,
+  pool: number,
+  places: number,
+): { value: number; forms: string[]; notation: string } {
+  return mode === 'repeat'
+    ? {
+        value: powOf(pool, places),
+        forms: powForms(pool, places),
+        notation: `${pool}^${places}`,
+      }
+    : mode === 'subset'
+    ? {
+        value: choose(pool, places),
+        forms: chooseForms(pool, places),
+        notation: `C(${pool},${places})`,
+      }
+    : {
+        value: arrangements(pool, places),
+        forms: [down(pool, places)],
+        notation: `A(${pool},${places})`,
+      };
+}
+
+function atLeastPlan(
+  args: Args,
+  mode: ProductMode,
+  pool: number,
+  places: number,
+  constrained: boolean,
+): AtLeastPlan | null {
+  const j = optInt(args, 'atLeastOneOf', 1);
+  if (j === undefined) {
+    return null;
+  }
+  if (constrained || (optInt(args, 'excluded') ?? 0) > 0) {
+    throw new EngineError(
+      'count_product: atLeastOneOf takes no constrained place and no excluded option',
+    );
+  }
+  const left = pool - j;
+  if (left < 1 || (mode !== 'repeat' && left < places)) {
+    throw new EngineError(
+      'count_product: atLeastOneOf leaves no outcome without those options (« au moins un » is certain)',
+    );
+  }
+  const all = allOf(mode, pool, places);
+  const no = allOf(mode, left, places);
+  const none = no.value;
+  // Second road: the outcomes with exactly i of the j options, i ≥ 1, added.
+  let byCases = 0;
+  let exactlyOne = 0;
+  for (let i = 1; i <= Math.min(places, mode === 'repeat' ? places : j); i++) {
+    const ways =
+      mode === 'repeat'
+        ? choose(places, i) * powOf(j, i) * powOf(left, places - i)
+        : mode === 'subset'
+        ? choose(j, i) * choose(left, places - i)
+        : choose(j, i) * choose(left, places - i) * factorial(places);
+    byCases += ways;
+    if (i === 1) {
+      exactlyOne = ways;
+    }
+  }
+  if (byCases !== all.value - none) {
+    throw new EngineError('count_product: all − none and the cases disagree');
+  }
+  return {
+    j,
+    total: all.value,
+    none,
+    totalForms: all.forms,
+    noneForms: unique([...no.forms, ...(none === 1 ? ['1'] : [])]),
+    totalNotation: all.notation,
+    noneNotation: no.notation,
+    exactlyOne,
+  };
 }
 
 function productPlan(args: Args, ctx: GraphCtx): ProductPlan {
@@ -337,31 +438,64 @@ function productPlan(args: Args, ctx: GraphCtx): ProductPlan {
   });
   const rest = places - first.length;
   const opts = pool - excluded;
-  const result =
-    mode === 'repeat'
-      ? powOf(opts, places)
-      : mode === 'subset'
-      ? choose(pool, places)
-      : sizes.reduce((p, s) => p * s, 1) *
-        arrangements(pool - first.length, rest);
-  const notation =
-    mode === 'repeat'
-      ? `${opts}^${places}`
-      : mode === 'subset'
-      ? `C(${pool},${places})`
-      : first.length === 0
-      ? `A(${pool},${places})`
-      : rest === 0
-      ? sizes.join('*')
-      : `${sizes.join('*')}*A(${pool - first.length},${rest})`;
+  const atLeast = atLeastPlan(args, mode, pool, places, first.length > 0);
+  const result = atLeast
+    ? atLeast.total - atLeast.none
+    : mode === 'repeat'
+    ? powOf(opts, places)
+    : mode === 'subset'
+    ? choose(pool, places)
+    : sizes.reduce((p, s) => p * s, 1) *
+      arrangements(pool - first.length, rest);
+  const notation = atLeast
+    ? `${atLeast.totalNotation}-${atLeast.noneNotation}`
+    : mode === 'repeat'
+    ? `${opts}^${places}`
+    : mode === 'subset'
+    ? `C(${pool},${places})`
+    : first.length === 0
+    ? `A(${pool},${places})`
+    : rest === 0
+    ? sizes.join('*')
+    : `${sizes.join('*')}*A(${pool - first.length},${rest})`;
   checkNotation(result, notation, 'count_product');
-  return { mode, pool, places, excluded, first, sizes, rest, result, notation };
+  const r = args.ratio;
+  if (r !== undefined && typeof r !== 'boolean') {
+    throw new EngineError('count_product: ratio is true or false');
+  }
+  // Every outcome, the excluded options included (they are outcomes, not allowed here).
+  const universe = r === true ? allOf(mode, pool, places) : null;
+  if (universe) {
+    checkNotation(universe.value, universe.notation, 'count_product');
+    if (result >= universe.value) {
+      throw new EngineError(
+        'count_product: ratio needs a count smaller than all the outcomes (a constrained place, an excluded option or atLeastOneOf)',
+      );
+    }
+  }
+  return {
+    mode,
+    pool,
+    places,
+    excluded,
+    first,
+    sizes,
+    rest,
+    result,
+    notation,
+    atLeast,
+    universe,
+  };
 }
 
 /** The bureaux (or seatings) of the question's experiment that keep every constrained place, listed. */
 function verifyProduct(p: ProductPlan, ctx: GraphCtx): void {
   const all = listed(ctx, DRAW_OF[p.mode], p.pool, p.places);
   if (!all) {
+    return;
+  }
+  if (p.atLeast) {
+    // Which options are « the j » is the statement's: the two roads of atLeastPlan check it.
     return;
   }
   const kept = all.filter(o =>
@@ -376,17 +510,20 @@ function verifyProduct(p: ProductPlan, ctx: GraphCtx): void {
 
 const PRODUCT_CARDS = ['kind', 'stages', 'product'] as const;
 const CONSTRAINED_CARDS = ['kind', 'first', 'rest', 'product'] as const;
+const AT_LEAST_CARDS = ['kind', 'none', 'subtract'] as const;
 
 /**
  * Stages multiplied. Cards: `kind` (what an outcome is, does order count: a
  * pick), `stages` (the stages, on the board: a pick or a picture), then
  * `product` (the line: `A(10,3) = 10 × 9 × 8 = 720`). With constrained
  * places: `kind`, `first` (`6 × 4 = 24`), `rest` (`8`, `8! = 40320`) and
- * `product` (`6 × 4 × 8 = 192`).
+ * `product` (`6 × 4 × 8 = 192`). With `atLeastOneOf`: `kind`, `none` (`9^4 =
+ * 6561`), `subtract` (`10^4 − 9^4 = 3439`; all the outcomes written on the
+ * way are a step). With `ratio`: a last card `ratio` (`24/504 = 1/21`).
  */
 const countProduct: Template = {
   id: 'count_product',
-  cardKeys: ['kind', 'stages', 'first', 'rest', 'product'],
+  cardKeys: ['kind', 'stages', 'first', 'rest', 'product', 'none', 'subtract', 'ratio'],
   build(args, ctx) {
     const p = productPlan(args, ctx);
     verifyProduct(p, ctx);
@@ -394,7 +531,47 @@ const countProduct: Template = {
     const m = sizes.length;
     const opts = pool - p.excluded;
     const nodes: GraphNode[] = [];
-    if (mode === 'subset') {
+    const al = p.atLeast;
+    if (al) {
+      const unit = mode === 'subset' ? 'groups' : 'ordered';
+      const tWritten = unique([al.totalForms[0]!, String(al.total)]);
+      const nWritten = unique([al.noneForms[0]!, String(al.none)]);
+      nodes.push(
+        node({
+          id: 'none',
+          planCard: 'none',
+          unit,
+          value: frac(al.none),
+          forms: al.noneForms,
+          // « Une seule grille »: one outcome is its own reasoning.
+          bareOk: al.none === 1 || places === 1,
+        }),
+        // All the outcomes (an earlier question), written on the way.
+        support(
+          node({
+            id: 'total',
+            planCard: 'subtract',
+            role: 'total',
+            unit,
+            value: frac(al.total),
+            forms: al.totalForms,
+            bareOk: true,
+          }),
+        ),
+        node({
+          id: 'result',
+          planCard: 'subtract',
+          role: 'result',
+          unit,
+          value: frac(p.result),
+          forms: unique(
+            tWritten.flatMap(t => nWritten.map(n => `${factor(t)}-${factor(n)}`)),
+          ),
+          inputs: ['total', 'none'],
+          shape: { kind: 'difference', of: ['total', 'none'] },
+        }),
+      );
+    } else if (mode === 'subset') {
       // No ordered count beside it: written for a comité, 10 × 9 × 8 × 7 is
       // the slip (« des rôles là où il n'y en a pas »), not a step.
       nodes.push(
@@ -487,12 +664,57 @@ const countProduct: Template = {
         }),
       );
     }
-    const cards =
-      m === 0
+    const u = p.universe;
+    if (u) {
+      const value = frac(p.result, u.value);
+      const reduced = value[1] === 1 ? String(value[0]) : `${value[0]}/${value[1]}`;
+      if (!al) {
+        nodes.push(
+          support(
+            node({
+              id: 'total',
+              planCard: 'ratio',
+              role: 'total',
+              unit: mode === 'subset' ? 'groups' : 'ordered',
+              value: frac(u.value),
+              forms: u.forms,
+              bareOk: true,
+            }),
+          ),
+        );
+      }
+      nodes.push(
+        node({
+          id: 'ratio',
+          planCard: 'ratio',
+          role: 'result',
+          unit: 'ratio',
+          value,
+          forms: unique([
+            `${p.result}/${u.value}`,
+            reduced,
+            `${p.result}/(${u.forms[0]!})`,
+            ...(al ? [`1-${al.none}/${u.value}`] : []),
+          ]),
+          inputs: ['result', 'total'],
+          shape: { kind: 'ratio', num: 'result', den: 'total' },
+          reduced: true,
+        }),
+      );
+      // The count is a step now: the probability is the question's result.
+      const count = nodes.find(n => n.id === 'result')!;
+      count.role = 'part';
+    }
+    const cards = [
+      ...(al
+        ? AT_LEAST_CARDS
+        : m === 0
         ? PRODUCT_CARDS
         : rest >= 1
         ? CONSTRAINED_CARDS
-        : CONSTRAINED_CARDS.filter(c => c !== 'rest');
+        : CONSTRAINED_CARDS.filter(c => c !== 'rest')),
+      ...(u ? ['ratio'] : []),
+    ];
     const cs = sizes.join('*');
     const slips = (nd: GraphNode, graph: Graph): RawMutation[] => {
       const add = (id: string, expr: string): RawMutation => ({
@@ -500,6 +722,35 @@ const countProduct: Template = {
         nodeId: nd.id,
         expr,
       });
+      if (nd.id === 'ratio' && u) {
+        const ordered = arrangements(pool, places);
+        const groups = choose(pool, places);
+        return [
+          add('swap_numerator_denominator', `${u.value}/${p.result}`),
+          // An ordered count over the groups, or the other way round.
+          ...(mode === 'arrangement' && groups !== u.value
+            ? [add('ordered_instead_of_groups', `${p.result}/${groups}`)]
+            : mode === 'subset' && ordered !== u.value
+            ? [add('ordered_instead_of_groups', `${p.result}/${ordered}`)]
+            : []),
+          ...(al ? [add('forgot_one_minus', `${al.none}/${u.value}`)] : []),
+        ];
+      }
+      if (al) {
+        if (nd.id === 'none') {
+          return mode === 'repeat' && opts - al.j !== places
+            ? [add('base_exponent_swapped', `${places}^${opts - al.j}`)]
+            : [];
+        }
+        return nd.id === 'result'
+          ? [
+              // The contrary's count given as the count asked.
+              add('forgot_to_subtract', String(al.none)),
+              // « exactly one » for « at least one ».
+              add('exactly_instead_of_at_least', String(al.exactlyOne)),
+            ]
+          : [];
+      }
       if (mode === 'subset') {
         // C(10, 4) as the urn's total: 10 × 9 × 8 × 7 not divided (« des rôles là où il n'y en a pas »), ...
         // and, after them, the draws counted with replacement: 10^4.
@@ -612,6 +863,13 @@ const countProduct: Template = {
   call(cardKey, args, ctx) {
     const p = productPlan(args, ctx);
     const m = p.sizes.length;
+    if (p.atLeast) {
+      return cardKey === 'none'
+        ? { fn: 'countExpr', args: { expr: p.atLeast.noneNotation } }
+        : cardKey === 'subtract'
+        ? { fn: 'countExpr', args: { expr: p.notation } }
+        : null;
+    }
     if (cardKey === 'product') {
       // The question's own experiment counts it (its procedure rows apply), when it is that count.
       const own = m === 0 && listable(ctx, DRAW_OF[p.mode], p.pool, p.places);
@@ -634,11 +892,15 @@ const countProduct: Template = {
 interface FillPlan {
   places: number;
   chosen: number;
+  /** A second choice among the places left (0: none); Pack 0. */
+  chosen2: number;
   fill: number;
   rest: number;
   chooseValue: number;
+  choose2Value: number;
   fillValue: number;
   result: number;
+  notation: string;
 }
 
 function fillPlan(args: Args, ctx: GraphCtx): FillPlan {
@@ -654,32 +916,69 @@ function fillPlan(args: Args, ctx: GraphCtx): FillPlan {
     ctx.experiment ? ctx.experiment.urn.length - 1 : undefined,
     1,
   );
-  const rest = places - chosen;
+  const chosen2 = optInt(args, 'chosen2', 1) ?? 0;
+  if (chosen + chosen2 >= places) {
+    throw new EngineError('chosen and chosen2 must leave someone to fill');
+  }
+  const rest = places - chosen - chosen2;
   const chooseValue = choose(places, chosen);
+  const choose2Value = chosen2 > 0 ? choose(places - chosen, chosen2) : 1;
   const fillValue = powOf(fill, rest);
-  const result = chooseValue * fillValue;
-  checkNotation(
+  const result = chooseValue * choose2Value * fillValue;
+  const notation =
+    chosen2 > 0
+      ? `C(${places},${chosen})*C(${places - chosen},${chosen2})*${fill}^${rest}`
+      : `C(${places},${chosen})*${fill}^${rest}`;
+  checkNotation(result, notation, 'count_choose_then_fill');
+  if (chosen2 > 0) {
+    // Second road: the places of the first option and of the second, as one
+    // ordered list of the multiset (6! / (3! 2! 1!) for ANANAS), the others filled.
+    const multinomial =
+      factorial(places) /
+      (factorial(chosen) * factorial(chosen2) * factorial(rest));
+    if (multinomial * fillValue !== result) {
+      throw new EngineError('count_choose_then_fill: the two roads disagree');
+    }
+  }
+  return {
+    places,
+    chosen,
+    chosen2,
+    fill,
+    rest,
+    chooseValue,
+    choose2Value,
+    fillValue,
     result,
-    `C(${places},${chosen})*${fill}^${rest}`,
-    'count_choose_then_fill',
-  );
-  return { places, chosen, fill, rest, chooseValue, fillValue, result };
+    notation,
+  };
 }
 
 /**
  * Choose who takes one option, the others take one of the remaining options
  * each. Cards: `choose` (`C(10,4) = 210`), `fill` (`2^6 = 64`, or « une seule
- * façon »), `product` (`C(10,4) × 2^6 = 210 × 64 = 13440`).
+ * façon »), `product` (`C(10,4) × 2^6 = 210 × 64 = 13440`). With `chosen2`
+ * (Pack 0, ANANAS): `choose2` after `choose`, the places of the second
+ * option among those left (`C(3,2) = 3`), and `product` (`20 × 3 × 1 = 60`).
  */
 const FILL_CARDS = ['choose', 'fill', 'product'] as const;
+const FILL2_CARDS = ['choose', 'choose2', 'fill', 'product'] as const;
 const countChooseThenFill: Template = {
   id: 'count_choose_then_fill',
-  cardKeys: FILL_CARDS,
+  cardKeys: FILL2_CARDS,
   build(args, ctx) {
     const p = fillPlan(args, ctx);
-    const { places, chosen, fill, rest } = p;
+    const { places, chosen, chosen2, fill, rest } = p;
+    const left = places - chosen;
     const cForms = chooseForms(places, chosen);
+    const c2Forms = chosen2 > 0 ? chooseForms(left, chosen2) : [];
     const fForms = fill === 1 ? ['1', `1^${rest}`] : powForms(fill, rest);
+    const firsts =
+      chosen2 > 0
+        ? [...cForms, String(p.chooseValue)].flatMap(c =>
+            [...c2Forms, String(p.choose2Value)].map(c2 => product(c, c2)),
+          )
+        : [...cForms, String(p.chooseValue)];
     const nodes: GraphNode[] = [
       node({
         id: 'choose',
@@ -690,6 +989,19 @@ const countChooseThenFill: Template = {
         bareOk: chosen === 1,
         shape: { kind: 'choose', n: places, k: chosen },
       }),
+      ...(chosen2 > 0
+        ? [
+            node({
+              id: 'choose2',
+              planCard: 'choose2',
+              unit: 'groups',
+              value: frac(p.choose2Value),
+              forms: c2Forms,
+              bareOk: chosen2 === 1,
+              shape: { kind: 'choose', n: left, k: chosen2 },
+            }),
+          ]
+        : []),
       node({
         id: 'fill',
         planCard: 'fill',
@@ -704,14 +1016,17 @@ const countChooseThenFill: Template = {
         unit: 'ordered',
         value: frac(p.result),
         forms: unique([
-          ...[...cForms, String(p.chooseValue)].flatMap(c =>
+          ...firsts.flatMap(c =>
             [...fForms, String(p.fillValue)].map(f => product(c, f)),
           ),
           // One way for the others: the choice alone is the count.
-          ...(fill === 1 ? cForms : []),
+          ...(fill === 1 ? firsts : []),
         ]),
-        inputs: ['choose', 'fill'],
-        shape: { kind: 'product', of: ['choose', 'fill'] },
+        inputs: chosen2 > 0 ? ['choose', 'choose2', 'fill'] : ['choose', 'fill'],
+        shape: {
+          kind: 'product',
+          of: chosen2 > 0 ? ['choose', 'choose2', 'fill'] : ['choose', 'fill'],
+        },
       }),
     ];
     const slips = (nd: GraphNode, graph: Graph): RawMutation[] => {
@@ -723,6 +1038,26 @@ const countChooseThenFill: Template = {
       if (nd.id === 'choose') {
         // The order of the 4 counted: 10 × 9 × 8 × 7.
         return rawFor(graph, nd);
+      }
+      if (nd.id === 'choose2') {
+        return [
+          ...rawFor(graph, nd),
+          // The second option's places chosen among all the places, the first ones counted again.
+          add('rest_among_all', chooseForms(places, chosen2)[0]!),
+        ];
+      }
+      if (nd.id === 'result' && chosen2 > 0) {
+        return [
+          // Every letter told apart: 6!, the orders inside each choice counted.
+          add(
+            'ordered_instead_of_groups',
+            product(down(places, chosen), down(left, chosen2)),
+          ),
+          // The second choice forgotten.
+          add('fill_forgotten', String(p.chooseValue)),
+          add('rest_among_all', `${p.chooseValue}*${choose(places, chosen2)}`),
+          add('add_instead_of_multiply', `${p.chooseValue}+${p.choose2Value}`),
+        ];
       }
       if (nd.id === 'fill') {
         return [
@@ -750,7 +1085,7 @@ const countChooseThenFill: Template = {
       'count_choose_then_fill',
       'unordered',
       nodes,
-      FILL_CARDS,
+      chosen2 > 0 ? FILL2_CARDS : FILL_CARDS,
       slips,
       {
         b: frac(p.result),
@@ -761,13 +1096,12 @@ const countChooseThenFill: Template = {
     const p = fillPlan(args, ctx);
     return cardKey === 'choose'
       ? { fn: 'choose', args: { n: p.places, k: p.chosen } }
+      : cardKey === 'choose2' && p.chosen2 > 0
+      ? { fn: 'choose', args: { n: p.places - p.chosen, k: p.chosen2 } }
       : cardKey === 'fill'
       ? { fn: 'countExpr', args: { expr: `${p.fill}^${p.rest}` } }
       : cardKey === 'product'
-      ? {
-          fn: 'countExpr',
-          args: { expr: `C(${p.places},${p.chosen})*${p.fill}^${p.rest}` },
-        }
+      ? { fn: 'countExpr', args: { expr: p.notation } }
       : null;
   },
 };

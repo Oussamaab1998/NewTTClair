@@ -15,13 +15,11 @@
  *
  * Domain code, like the function templates.
  */
-import { constantPoint } from '../engine/constantPoint';
 import { parseExpression } from '../engine/expression';
 import { EngineError, frac, type Fraction } from '../engine/rational';
 import {
   holdsOn,
   sameTruthSet,
-  type Interval,
   type Rel,
 } from '../engine/relation';
 import type { ExprSpec } from './exprLine';
@@ -37,6 +35,8 @@ import {
   type RelationSpec,
   type SignsSpec,
 } from './relationLine';
+import { interval } from './argInterval';
+import { constantsArg, LINE_LETTERS } from './lineLetters';
 import { registerTemplate, type Args, type Template } from './templates';
 
 const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
@@ -95,64 +95,13 @@ function numbers(args: Args, key: string): number[] {
   return v as number[];
 }
 
-/** An end of an interval: a number, a number as text, or ±inf. */
-function end(v: unknown, key: string): number {
-  if (typeof v === 'number' && Number.isFinite(v)) {
-    return v;
-  }
-  if (v === '+inf' || v === 'inf') {
-    return Infinity;
-  }
-  if (v === '-inf') {
-    return -Infinity;
-  }
-  if (typeof v === 'string') {
-    const n = constantPoint(v)?.value;
-    if (n !== undefined) {
-      return n;
-    }
-  }
-  throw new EngineError(`template argument ${key} must be a number or ±inf`);
-}
-
-/**
- * The interval `on`: "R", or `{ from, to, fromOpen?, toOpen? }` (an
- * infinite end is always open; a finite end is open unless it says).
- */
-function interval(args: Args, key = 'on'): Interval {
-  const v = args[key];
-  if (v === 'R' || v === undefined) {
-    return {
-      from: -Infinity,
-      to: Infinity,
-      fromOpen: true,
-      toOpen: true,
-    };
-  }
-  if (v === null || typeof v !== 'object') {
-    throw new EngineError(`template argument ${key} must be "R" or {from, to}`);
-  }
-  const o = v as Record<string, unknown>;
-  const from = end(o.from, `${key}.from`);
-  const to = end(o.to, `${key}.to`);
-  if (!(from < to)) {
-    throw new EngineError(`template argument ${key} needs from < to`);
-  }
-  return {
-    from,
-    to,
-    fromOpen: !Number.isFinite(from) || o.fromOpen !== false,
-    toOpen: !Number.isFinite(to) || o.toOpen !== false,
-  };
-}
-
 /** A relation as content writes it (`≤` or `<=`). */
-function relArg(args: Args): Rel {
-  const v = normalizeLine(str(args, 'rel').trim());
+function relArg(args: Args, key = 'rel'): Rel {
+  const v = normalizeLine(str(args, key).trim());
   if (v === '<' || v === '>' || v === '≤' || v === '≥') {
     return v;
   }
-  throw new EngineError('template argument rel must be <, ≤, > or ≥');
+  throw new EngineError(`template argument ${key} must be <, ≤, > or ≥`);
 }
 
 /** `1/10`, `0,01` or [1, 10]. */
@@ -190,13 +139,42 @@ function namesOf(
   return { [name]: str(args, exprKey) };
 }
 
+/**
+ * The real letter of a relation step when it is not x (pack B1, `line.letters`:
+ * a ⇔ chain in k, a claim for every t of I), and the exercise's constants (pack
+ * B1, `line.relation_const`: x = α with g(α) = 1), as the specs take them.
+ */
+function letterOpts(args: Args): {
+  variable?: string;
+  constants?: Readonly<Record<string, number>>;
+} {
+  const v = args.variable;
+  if (v !== undefined && (typeof v !== 'string' || !LINE_LETTERS.includes(v))) {
+    throw new EngineError(`template argument variable must be one of ${LINE_LETTERS.join(' ')}`);
+  }
+  const cases = constantsArg(args);
+  if (cases && cases.length > 1) {
+    throw new EngineError('a relation step takes constants with one case');
+  }
+  return {
+    ...(typeof v === 'string' && v !== 'x' && { variable: v }),
+    ...(cases && { constants: cases[0]! }),
+  };
+}
+
 function readsIn(
   expr: string,
   names: Record<string, string> | undefined,
   what: string,
+  letters: { variable?: string; constants?: Readonly<Record<string, number>> } = {},
 ) {
-  const text = names ? substituteNames(expr, names) ?? '' : expr;
-  const p = parseExpression(text, { variables: ['x'] });
+  // A printed name's expression is in x; the step's letter replaces it inside.
+  const text = names
+    ? substituteNames(expr, names, 'x') ?? ''
+    : expr;
+  const p = parseExpression(text, {
+    variables: [letters.variable ?? 'x', ...Object.keys(letters.constants ?? {})],
+  });
   if (!p.ok) {
     throw new EngineError(`${what}: ${expr} does not read`);
   }
@@ -279,31 +257,63 @@ function graphOf(
 // que» rewriting of lhs first when `rewriteGoals` says it (lines), the
 // comparison (lines), the conclusion (a pick).
 
-export const RELATION_CARDS = ['rewrite', 'compare', 'conclude'] as const;
+/**
+ * `bound` is the other half of a double inequality (Pack 0 fix 0.3: «a ≤
+ * f(x) ≤ b»), only when `lower` is given: one claim per card, as the copy
+ * shows each half.
+ */
+export const RELATION_CARDS = ['rewrite', 'compare', 'bound', 'conclude'] as const;
+
+/** a ≤ u read the other way round: u ≥ a. */
+const FLIP: Record<Rel, Rel> = { '<': '>', '>': '<', '≤': '≥', '≥': '≤', '=': '=' };
+
+/** One claim «for every x of I, lhs rel rhs», checked by the engine. */
+function confirmClaim(
+  left: ReturnType<typeof readsIn>,
+  rel: Rel,
+  right: ReturnType<typeof readsIn>,
+  on: ReturnType<typeof interval>,
+  args: Args,
+  text: string,
+): void {
+  const v = holdsOn(left, rel, right, on, { ...exclusions(args), ...letterOpts(args) });
+  if (v.kind === 'false') {
+    throw new EngineError(`fn_relation: ${text} is false at x = ${v.x}`);
+  }
+  if (v.kind === 'undetermined') {
+    throw new EngineError(
+      `fn_relation: the engine cannot confirm ${text} (${v.reason})`,
+    );
+  }
+}
 
 function buildRelation(args: Args): Graph {
   const names = namesOf(args, 'expr');
+  const lo = letterOpts(args);
   const lhs = str(args, 'lhs');
   const rhs = str(args, 'rhs');
   const rel = relArg(args);
   const on = interval(args);
   const knownWrong = slips(args, 'knownWrong');
-  const left = readsIn(lhs, names, 'fn_relation');
-  const right = readsIn(rhs, names, 'fn_relation');
-  const v = holdsOn(left, rel, right, on, exclusions(args));
-  if (v.kind === 'false') {
-    throw new EngineError(
-      `fn_relation: ${lhs} ${rel} ${rhs} is false at x = ${v.x}`,
+  const left = readsIn(lhs, names, 'fn_relation', lo);
+  const right = readsIn(rhs, names, 'fn_relation', lo);
+  confirmClaim(left, rel, right, on, args, `${lhs} ${rel} ${rhs}`);
+  // A double inequality «lower lowerRel lhs rel rhs»: the lower half.
+  const lower = typeof args.lower === 'string' ? str(args, 'lower') : null;
+  const lowerRel = lower === null ? null : relArg(args, 'lowerRel');
+  if (lower !== null && lowerRel !== null) {
+    confirmClaim(
+      readsIn(lower, names, 'fn_relation lower', lo),
+      lowerRel,
+      left,
+      on,
+      args,
+      `${lower} ${lowerRel} ${lhs}`,
     );
   }
-  if (v.kind === 'undetermined') {
-    throw new EngineError(
-      `fn_relation: the engine cannot confirm ${lhs} ${rel} ${rhs} (${v.reason})`,
-    );
-  }
-  const common = { ...(names && { names }), ...exclusions(args) };
+  const common = { ...(names && { names }), ...exclusions(args), ...lo };
   for (const w of knownWrong) {
-    const ast = readsIn(w.expr, names, 'fn_relation knownWrong');
+    const ast = readsIn(w.expr, names, 'fn_relation knownWrong', lo);
     if (relationContent.equalOn(ast, left, on, common) !== 'no') {
       throw new EngineError(
         `fn_relation: the known wrong ${w.expr} is not wrong`,
@@ -327,7 +337,7 @@ function buildRelation(args: Args): Graph {
     for (const g of goals) {
       if (
         relationContent.equalOn(
-          readsIn(g, names, 'fn_relation rewriteGoals'),
+          readsIn(g, names, 'fn_relation rewriteGoals', lo),
           left,
           on,
           common,
@@ -345,6 +355,11 @@ function buildRelation(args: Args): Graph {
         'rewrite',
         {
           variable: 'x',
+          // In the step's letter (pack B1), sampled on the claim's interval.
+          ...(lo.variable !== undefined && { vars: [{ name: lo.variable, on }] }),
+          ...(lo.constants && { constants: [lo.constants] }),
+          // f(t) on a line in t; an x step stays as it was.
+          ...(names && lo.variable !== undefined && { names }),
           ref,
           goals,
           knownWrong,
@@ -358,7 +373,22 @@ function buildRelation(args: Args): Graph {
   nodes.push(
     relationNode('relation', 'compare', spec, lineLatex(`${lhs}${rel}${rhs}`)),
   );
-  return graphOf('fn_relation', RELATION_CARDS, nodes);
+  if (lower !== null && lowerRel !== null) {
+    // The lower half as its own claim, written from lhs: lhs ≥ lower.
+    nodes.push(
+      relationNode(
+        'relation_lower',
+        'bound',
+        { ...spec, rel: FLIP[lowerRel], rhs: lower },
+        lineLatex(`${lower}${lowerRel}${lhs}`),
+      ),
+    );
+  }
+  return graphOf(
+    'fn_relation',
+    lower !== null ? RELATION_CARDS : RELATION_CARDS.filter(c => c !== 'bound'),
+    nodes,
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -376,14 +406,29 @@ function buildEquiv(args: Args): Graph {
   if (goals.length === 0) {
     throw new EngineError('fn_equiv needs goals');
   }
-  const common = { ...(names && { names }), ...exclusions(args) };
-  const startChain = relationContent.chainOf(start, common);
+  const lo = letterOpts(args);
+  // Pack B1 (`line.solution_set`): his lines and the goals may be sets.
+  const set = args.set === true;
+  const common = {
+    ...(names && { names }),
+    ...exclusions(args),
+    ...lo,
+    ...(set && { set: true as const }),
+  };
+  const read = (text: string) => {
+    try {
+      return relationContent.truthOfContent(text, common);
+    } catch {
+      throw new EngineError(`fn_equiv: ${text} does not read`);
+    }
+  };
+  const startChain = read(start);
   for (const g of goals) {
     const v = sameTruthSet(
       startChain,
-      relationContent.chainOf(g, common),
+      read(g),
       on,
-      exclusions(args),
+      { ...exclusions(args), ...lo },
     );
     if (v.kind !== 'same') {
       throw new EngineError(
@@ -404,6 +449,33 @@ function buildEquiv(args: Args): Graph {
 
 export const ENCADREMENT_CARDS = ['tvi', 'signs', 'frame', 'conclude'] as const;
 
+const ALPHA = '\u03B1';
+/** The root's letters the pad can write, as LaTeX (α by default, β for a second root). */
+const GREEK_TEX: Readonly<Record<string, string>> = {
+  '\u03B1': '\\alpha',
+  '\u03B2': '\\beta',
+  '\u03B3': '\\gamma',
+  '\u03B4': '\\delta',
+  '\u03B8': '\\theta',
+  '\u03BB': '\\lambda',
+  '\u03BC': '\\mu',
+  '\u03C9': '\\omega',
+};
+
+/** `constant`: the root's letter as the paper writes it (`"β"`); α when absent. */
+function constantArg(args: Args): string {
+  const c = args.constant;
+  if (c === undefined) {
+    return ALPHA;
+  }
+  if (typeof c !== 'string' || GREEK_TEX[c] === undefined) {
+    throw new EngineError(
+      `template argument constant must be one Greek letter (${Object.keys(GREEK_TEX).join(' ')})`,
+    );
+  }
+  return c;
+}
+
 function buildEncadrement(args: Args): Graph {
   const g = str(args, 'g');
   const names = namesOf(args, 'g');
@@ -413,7 +485,12 @@ function buildEncadrement(args: Args): Graph {
   }
   const ab: readonly [number, number] = [iv[0]!, iv[1]!];
   const amplitude = fractionOf(args, 'amplitude');
-  const common = { ...(names && { names }) };
+  const constant = constantArg(args);
+  const common = {
+    ...(names && { names }),
+    // β (pack B1, Pack 0 item 0.7): the paper's name of the root; α by default.
+    ...(constant !== ALPHA && { constant }),
+  };
   const alpha: AlphaSpec = {
     kind: 'alpha',
     g,
@@ -436,7 +513,7 @@ function buildEncadrement(args: Args): Graph {
       );
     }
     const st = splitLine(printed)!.statements[0]!;
-    const nums = st.sides.filter(s => !s.includes('α'));
+    const nums = st.sides.filter(s => !s.includes(constant));
     const lo = st.rels[0] === '<' || st.rels[0] === '≤' ? nums[0]! : nums[1]!;
     const hi = lo === nums[0] ? nums[1]! : nums[0]!;
     bounds = [lo, hi];
@@ -457,7 +534,7 @@ function buildEncadrement(args: Args): Graph {
       // A step on the way: α's encadrement is the question's result.
       'part',
     ),
-    relationNode('alpha', 'frame', alpha, '\\alpha'),
+    relationNode('alpha', 'frame', alpha, GREEK_TEX[constant] ?? '\\alpha'),
   ]);
 }
 

@@ -4,7 +4,10 @@
  * and the random variable are read on the numbers. Four question shapes over
  * one vocabulary of nodes, so a result found in one question is reused in the
  * next (the total, P(B) = P(X = 0)):
- * - `num_same`: the k balls carry the same number (count, then divide);
+ * - `num_same`: the k balls carry the same number (count, then divide); with
+ *   `when` (an EventSpec, Pack 0) any event of the draw, counted by the
+ *   engine (« deux à deux différents »: one ball of each number), its
+ *   readings in `reads` (`["4*3*2"]`, each checked to be the count);
  * - `num_at_least`: at least one ball carries `value`, through the opposite
  *   event (no ball carries it);
  * - `num_law`: the law of X (`valueFn`, the product by default): its values
@@ -31,6 +34,7 @@
 import { smallestNAtLeastOnce } from '../engine/atLeastOnce';
 import { runEngineCall, type Experiment } from '../engine/calls';
 import { evaluateExact, parseExpression } from '../engine/expression';
+import { normalizeCounting } from '../engine/expression/counting';
 import {
   EventSpecSchema,
   type EventSpec,
@@ -275,7 +279,96 @@ function graphOf(
 // ---------------------------------------------------------------------------
 // num_same: the k balls drawn carry the same number.
 
+/**
+ * p(E) for an event given as an EventSpec (`when`, Pack 0): the same three
+ * cards, the count read by the engine on the draws (and again as p(E)),
+ * the content's readings (`reads`) each checked to be that count.
+ */
+function buildSameEvent(args: Args): Graph {
+  const d = dataOf(args);
+  const r = EventSpecSchema.safeParse(args.when);
+  if (!r.success) {
+    throw new EngineError('num_same: when must be an event (an EventSpec)');
+  }
+  const when = r.data;
+  const valueFn = valueFnOf(args);
+  const fav = engineValue('num_same', 'count', { event: when, valueFn }, d)[0];
+  if (fav === 0 || fav === d.total) {
+    throw new EngineError('num_same: the event never holds, or always holds');
+  }
+  const result = frac(fav, d.total);
+  const p = engineValue('num_same', 'probability', { event: when, valueFn }, d);
+  if (!sameRat(p, result)) {
+    throw new EngineError('num_same: the count and the probability disagree');
+  }
+  const rawReads = args.reads ?? [];
+  if (!Array.isArray(rawReads) || !rawReads.every(x => typeof x === 'string')) {
+    throw new EngineError('num_same: reads is a list of lines');
+  }
+  const reads = (rawReads as string[]).flatMap(line => {
+    const c = normalizeCounting(line);
+    const text = c.ok ? c.text : line;
+    const v = valueOfExpr(text);
+    if (!v || !sameRat(v, frac(fav))) {
+      throw new EngineError(`num_same: the reading ${line} is not the count ${fav}`);
+    }
+    return unique([line, text]).filter(x => valueOfExpr(x) !== null);
+  });
+  const event = labelName(args, 'event', 'A');
+  const nodes: GraphNode[] = [
+    ...totalNodes(
+      d,
+      args.reuseTotal === true,
+      labelName(args, 'universe', '\\Omega'),
+    ),
+    {
+      id: 'fav',
+      planCard: 'fav',
+      role: 'part',
+      unit: 'groups',
+      value: frac(fav),
+      forms: unique([String(fav), ...reads]),
+      bareOk: true,
+      inputs: [],
+      shape: { kind: 'product', of: [] },
+      main: true,
+      label: `\\text{card}(${event})`,
+    },
+    {
+      id: 'result',
+      planCard: 'ratio',
+      role: 'result',
+      unit: 'ratio',
+      value: result,
+      forms: unique([
+        `${fav}/${d.total}`,
+        s(result),
+        ...reads.map(x => `(${x})/${d.total}`),
+      ]),
+      bareOk: false,
+      inputs: ['total', 'fav'],
+      shape: { kind: 'ratio', num: 'fav', den: 'total' },
+      main: true,
+      reduced: true,
+      label: `p(${event})`,
+    },
+  ];
+  const roads: RawMutation[] = [
+    ...totalRoads(d),
+    { id: 'swap_numerator_denominator', nodeId: 'result', expr: `${d.total}/${fav}` },
+    {
+      id: 'ordered_instead_of_groups',
+      nodeId: 'result',
+      expr: `${fav}/${fallingValue(d.n, d.k)}`,
+    },
+  ];
+  return graphOf('num_same', ['total', 'fav', 'ratio'], nodes, roads);
+}
+
 function buildSame(args: Args): Graph {
+  if (args.when !== undefined) {
+    return buildSameEvent(args);
+  }
   const d = dataOf(args);
   const groups = [...multiplicities(d.values).entries()].filter(
     ([, m]) => m >= d.k,
