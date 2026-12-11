@@ -1,0 +1,286 @@
+[
+  {
+    "id": "b26st3_exp_no_minus",
+    "skillId": "exp-rules",
+    "category": "math",
+    "description": "Drops the minus sign in the exponent of the exponential law.",
+    "signature": "p(X ≥ t) = e^(λt)",
+    "title": "Oublier le signe moins",
+    "why": "Une probabilité reste entre zéro et 1 ; avec e^(λt) elle grandit sans fin. L'exposant est −λt.",
+    "repairComponent": "ComplementView",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "e^(λt)"
+        },
+        {
+          "ar": " تفوت الواحد ولا لا؟"
+        }
+      ],
+      "simple": "e^(λt) dépasse-t-il un ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه: لازم "
+        },
+        {
+          "fr": "le moins"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Oui : il faut le signe moins."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026c-st-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26st3_cond_upside_down",
+    "skillId": "conditional-probability",
+    "category": "math",
+    "description": "Puts the known event on top of the conditional quotient.",
+    "signature": "p(A/B) = p(B)/p(A ∩ B)",
+    "title": "Renverser le quotient",
+    "why": "Ce qu'on sait déjà, p(B), va au dénominateur ; l'intersection va au numérateur.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اللي نعرفوه وين يجي؟"
+        }
+      ],
+      "simple": "Ce qu'on sait va où ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "le dénominateur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Au dénominateur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026c-st-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26st3_meet_larger",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "Takes the larger event for the intersection of nested events.",
+    "signature": "(X ≥ 6) ∩ (X ≥ 3) = (X ≥ 3)",
+    "title": "Se tromper d'intersection",
+    "why": "Quand un événement est contenu dans l'autre, leur intersection est le plus petit des deux.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون داخل في الآخر؟"
+        }
+      ],
+      "simple": "Lequel est dans l'autre ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الأصغر داخل في الأكبر."
+        }
+      ],
+      "simple": "Le plus petit est dans le plus grand."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026c-st-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26st3_success_swapped",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Takes the failure probability as the success of the binomial law.",
+    "signature": "Y ~ B(5 ; 1 − e^(−0,45))",
+    "title": "Prendre l'échec pour le succès",
+    "why": "Y compte les téléviseurs sans panne : le succès est « pas de panne pendant les premières années », de probabilité p(X ≥ t).",
+    "repairComponent": "ComplementView",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Y"
+        },
+        {
+          "ar": " يعدّ شنوّة؟"
+        }
+      ],
+      "simple": "Y compte quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اللي ما طاحوش "
+        },
+        {
+          "fr": "en panne"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Ceux qui ne sont pas tombés en panne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026c-st-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "b26st3_params_order",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Writes the parameters of the binomial law in the wrong order.",
+    "signature": "B(e^(−0,45) ; 5)",
+    "title": "Inverser les paramètres",
+    "why": "On écrit d'abord le nombre d'épreuves n, puis la probabilité p du succès : B(n ; p).",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون يجي الأوّل؟"
+        }
+      ],
+      "simple": "Qui vient en premier ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدد "
+        },
+        {
+          "fr": "les épreuves"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le nombre d'épreuves."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026c-st-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b26st3_success_power",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Raises the success probability to the n-th power for « none ».",
+    "signature": "1 − (e^(−0,45))⁵",
+    "title": "Mettre le succès au lieu de l'échec",
+    "why": "« Aucun sans panne » veut dire que chaque téléviseur tombe en panne : c'est l'échec à chaque épreuve, pas le succès.",
+    "repairComponent": "ComplementView",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "aucun"
+        },
+        {
+          "ar": ": كل "
+        },
+        {
+          "fr": "téléviseur"
+        },
+        {
+          "ar": " يخدم ولا يطيح؟"
+        }
+      ],
+      "simple": "Aucun : chaque téléviseur marche ou tombe en panne ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "يطيح: "
+        },
+        {
+          "fr": "1 − e^(−0,45)"
+        },
+        {
+          "ar": " في كل مرّة."
+        }
+      ],
+      "simple": "Il tombe en panne : 1 − e^(−0,45) à chaque fois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026c-st-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.b26st3_no_complement",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "Computes p(Y = 0) and forgets to take its complement.",
+    "signature": "(1 − e^(−0,45))⁵",
+    "title": "Oublier le contraire",
+    "why": "Ce calcul donne « aucun ». On cherche « au moins un » : c'est 1 moins « aucun ».",
+    "repairComponent": "ComplementView",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "هذا "
+        },
+        {
+          "fr": "aucun"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "au moins un"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "C'est « aucun » ou « au moins un » ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "aucun"
+        },
+        {
+          "ar": ": نزيدو واحد ناقص."
+        }
+      ],
+      "simple": "Aucun : on ajoute « un moins »."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "bac2026c-st-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

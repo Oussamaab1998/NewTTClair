@@ -1,0 +1,658 @@
+[
+  {
+    "id": "pb4_colour_for_number",
+    "skillId": "event-as-set",
+    "description": "Counts the balls by colour when the event speaks about their numbers.",
+    "signature": "p(B) counted with the colours",
+    "title": "Compter les couleurs au lieu des numéros",
+    "why": "B parle du numéro écrit sur la boule. Il faut oublier la couleur et regrouper les boules qui portent le même numéro.",
+    "repairComponent": "Urn",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " يحكي على "
+        },
+        {
+          "fr": "la couleur"
+        },
+        {
+          "ar": " ولا على "
+        },
+        {
+          "fr": "le numéro"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "B parle de la couleur ou du numéro ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " يحكي على "
+        },
+        {
+          "fr": "le numéro"
+        },
+        {
+          "ar": ": نعدّو "
+        },
+        {
+          "fr": "les numéros"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "B parle du numéro : on compte les numéros."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_one_colour_only",
+    "skillId": "event-as-set",
+    "description": "Looks for a number in one colour only and misses a ball of the other colour that carries it.",
+    "signature": "misses the white ball numbered 1",
+    "title": "Oublier une boule de l'autre couleur",
+    "why": "Un numéro peut être écrit sur des boules rouges et sur des boules blanches. On cherche ce numéro dans toute l'urne.",
+    "repairComponent": "Urn",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدّيت "
+        },
+        {
+          "fr": "les blanches"
+        },
+        {
+          "ar": " زادة؟"
+        }
+      ],
+      "simple": "As-tu compté les blanches aussi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le numéro"
+        },
+        {
+          "ar": " ينجّم يكون على "
+        },
+        {
+          "fr": "rouge"
+        },
+        {
+          "ar": " وعلى "
+        },
+        {
+          "fr": "blanche"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le numéro peut être sur une rouge et sur une blanche."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_inter_as_union",
+    "skillId": "event-as-set",
+    "description": "Reads A ∩ B as « A or B ».",
+    "signature": "A ∩ B = « A ou B »",
+    "title": "Lire ∩ comme « ou »",
+    "why": "∩ veut dire « et » : les deux conditions en même temps. « Ou » est le symbole ∪.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "∩"
+        },
+        {
+          "ar": " معناها «و» ولا «ولا»؟"
+        }
+      ],
+      "simple": "∩ veut dire « et » ou « ou » ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "∩"
+        },
+        {
+          "ar": " معناها «و»: الزوز مع بعض."
+        }
+      ],
+      "simple": "∩ veut dire « et » : les deux ensemble."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_sum_lists_wrong",
+    "skillId": "event-as-set",
+    "description": "Lists the possible sums of two numbers 1 or 2 wrongly (forgets 1 + 1 or 2 + 2, or adds a sum).",
+    "signature": "sums 3 and 4 only",
+    "title": "Oublier une somme possible",
+    "why": "Chaque numéro vaut un ou deux : deux fois un, un et deux, ou deux fois deux. On écrit les trois cas.",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة يعطي "
+        },
+        {
+          "fr": "1 + 1"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Que donne 1 + 1 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثلاثة حالات: "
+        },
+        {
+          "fr": "1 + 1"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "1 + 2"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "2 + 2"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Trois cas : 1 + 1, 1 + 2, 2 + 2."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_contrary_wrong_event",
+    "skillId": "complement-event",
+    "description": "Takes C for the contrary of A (same colour) instead of B (same number).",
+    "signature": "C = Ā",
+    "title": "Le contraire du mauvais événement",
+    "why": "La somme ne dépend que des numéros, pas des couleurs. C est donc lié à B, l'événement des numéros.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la somme"
+        },
+        {
+          "ar": " تحكي على "
+        },
+        {
+          "fr": "les couleurs"
+        },
+        {
+          "ar": " ولا على "
+        },
+        {
+          "fr": "les numéros"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La somme parle des couleurs ou des numéros ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la somme"
+        },
+        {
+          "ar": " تحكي على "
+        },
+        {
+          "fr": "les numéros"
+        },
+        {
+          "ar": ": هذا "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La somme parle des numéros : c'est B."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_at_most_as_exactly",
+    "skillId": "complement-event",
+    "description": "Reads « au plus une blanche » as « exactement une blanche ».",
+    "signature": "au plus une = exactement une",
+    "title": "Lire « au plus » comme « exactement »",
+    "why": "« Au plus une » veut dire zéro ou une. Le cas « aucune blanche » est dans D.",
+    "repairComponent": "ComplementView",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "aucune blanche"
+        },
+        {
+          "ar": " من "
+        },
+        {
+          "fr": "D"
+        },
+        {
+          "ar": " ولا لا؟"
+        }
+      ],
+      "simple": "« Aucune blanche » est-il dans D ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "au plus une"
+        },
+        {
+          "ar": ": صفر ولا وحدة."
+        }
+      ],
+      "simple": "« Au plus une » : zéro ou une."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_cross_multiply_sign",
+    "skillId": "product-zero",
+    "description": "Cross-multiplies without checking that the denominator is positive, or changes the sense of ≥ for no reason.",
+    "signature": "sens changé",
+    "title": "Changer le sens sans raison",
+    "why": "Le dénominateur est un produit de deux facteurs positifs quand n est un entier naturel : on peut multiplier des deux côtés sans changer le sens.",
+    "repairComponent": "method:claim_test",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "(n + 2)(n + 3)"
+        },
+        {
+          "ar": " موجب ولا سالب؟"
+        }
+      ],
+      "simple": "(n + 2)(n + 3) est-il positif ou négatif ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "موجب: "
+        },
+        {
+          "fr": "le sens"
+        },
+        {
+          "ar": " ما يتبدّلش."
+        }
+      ],
+      "simple": "Positif : le sens ne change pas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_one_root_only",
+    "skillId": "product-zero",
+    "description": "Keeps only one of the two roots of the trinôme.",
+    "signature": "n = 6 seulement",
+    "title": "Oublier une racine",
+    "why": "Un produit est nul quand l'un des facteurs est nul : chaque facteur donne une valeur de n.",
+    "repairComponent": "method:claim_test",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "n − 1 = 0"
+        },
+        {
+          "ar": " يعطي شنوّة؟"
+        }
+      ],
+      "simple": "n − 1 = 0 donne quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "facteurs"
+        },
+        {
+          "ar": ": زوز قيم."
+        }
+      ],
+      "simple": "Deux facteurs : deux valeurs."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_sign_between_roots",
+    "skillId": "sign-of-product",
+    "description": "Takes the trinôme positive between its roots.",
+    "signature": "1 ≤ n ≤ 6",
+    "title": "Le signe du trinôme à l'envers",
+    "why": "Un trinôme a le signe de son premier coefficient à l'extérieur des racines, et le signe contraire entre elles.",
+    "repairComponent": "method:claim_test",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب "
+        },
+        {
+          "fr": "n = 3"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "(n − 1)(n − 6)"
+        },
+        {
+          "ar": " موجب؟"
+        }
+      ],
+      "simple": "Essaie n = 3 : (n − 1)(n − 6) est-il positif ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بين "
+        },
+        {
+          "fr": "les racines"
+        },
+        {
+          "ar": ": سالب."
+        }
+      ],
+      "simple": "Entre les racines : négatif."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_forgets_n_natural",
+    "skillId": "sign-of-product",
+    "description": "Gives n ≤ 1 or n ≥ 6 without using that n is a natural number at least 1.",
+    "signature": "n ≤ 1",
+    "title": "Oublier que n ≥ 1",
+    "why": "n est un entier naturel non nul : n ≤ 1 veut dire n = 1.",
+    "repairComponent": "method:claim_test",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " ينجّم يكون صفر؟"
+        }
+      ],
+      "simple": "n peut-il être zéro ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "n ≥ 1"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "n ≤ 1"
+        },
+        {
+          "ar": " معناها "
+        },
+        {
+          "fr": "n = 1"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "n ≥ 1 : n ≤ 1 veut dire n = 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pb4_total_squares",
+    "skillId": "combinations-count",
+    "description": "Writes the number of draws as (n + 3)² / 2, forgetting that a ball is not drawn twice.",
+    "signature": "card(Ω) = (n + 3)²/2",
+    "title": "Une boule tirée deux fois",
+    "why": "Les deux boules sont différentes : la deuxième se choisit parmi les boules qui restent.",
+    "repairComponent": "GroupBoxes",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la boule"
+        },
+        {
+          "ar": " تنجّم تخرج زوز مرّات؟"
+        }
+      ],
+      "simple": "Une boule peut-elle sortir deux fois ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: الثانية من الباقين."
+        }
+      ],
+      "simple": "Non : la deuxième parmi les autres."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pb4_whites_forgotten",
+    "skillId": "probability-by-counting",
+    "description": "Counts only the two reds in « same colour » and forgets the two whites.",
+    "signature": "card(M) = 3",
+    "title": "Oublier les deux blanches",
+    "why": "« Même couleur » veut dire deux rouges ou deux blanches : on ajoute les paires de blanches.",
+    "repairComponent": "Urn",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "blanches"
+        },
+        {
+          "ar": " من نفس "
+        },
+        {
+          "fr": "la couleur"
+        },
+        {
+          "ar": " ولا لا؟"
+        }
+      ],
+      "simple": "Deux blanches ont-elles la même couleur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه: نزيدو "
+        },
+        {
+          "fr": "les blanches"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Oui : on ajoute les blanches."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.pb4_whites_ordered",
+    "skillId": "probability-by-counting",
+    "description": "Counts the pairs of whites as n(n − 1), with order.",
+    "signature": "C(n, 2) = n(n − 1)",
+    "title": "Oublier de diviser par deux",
+    "why": "Un tirage simultané n'a pas d'ordre : chaque paire de blanches compte une seule fois.",
+    "repairComponent": "GroupBoxes",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نفس الزوز "
+        },
+        {
+          "fr": "blanches"
+        },
+        {
+          "ar": " بالعكس: "
+        },
+        {
+          "fr": "tirage"
+        },
+        {
+          "ar": " آخر؟"
+        }
+      ],
+      "simple": "Les mêmes deux blanches dans l'autre ordre : un autre tirage ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: نقسمو على زوز."
+        }
+      ],
+      "simple": "Non : on divise par deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pb4_not_simplified",
+    "skillId": "fractions-simplify",
+    "description": "Thinks two fractions are different because they are not written in the same reduced form.",
+    "signature": "12/21 ≠ 4/7",
+    "title": "Ne pas simplifier avant de comparer",
+    "why": "Une fraction et sa forme simplifiée ont la même valeur. On simplifie les deux avant de comparer.",
+    "repairComponent": "PartWholeBar",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بسّطت "
+        },
+        {
+          "fr": "la fraction"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "As-tu simplifié la fraction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو البسط والمقام على نفس العدد: نفس "
+        },
+        {
+          "fr": "la valeur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On divise en haut et en bas par le même nombre : même valeur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-probabilites-ex4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

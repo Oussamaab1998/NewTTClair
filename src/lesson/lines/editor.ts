@@ -211,6 +211,13 @@ export const SYMBOLS = [
   ']',
   ';',
   '\\',
+  // Pack D (`line.integral`): the question's integrals by name, «I + J = π/2»,
+  // one key each, shown only on a step that names them (A and C stay the
+  // counting keys).
+  'I',
+  'J',
+  'K',
+  'L',
 ] as const;
 export type Sym = (typeof SYMBOLS)[number];
 
@@ -1402,6 +1409,12 @@ export const NAME_LETTERS: readonly string[] = [
   // w(n), S(n) like a printed function (S alone stays the set's S).
   'w',
   'S',
+  // Pack D: a primitive written by name, F(2) − F(0); integral sequences I(n).
+  'F',
+  'G',
+  'I',
+  'J',
+  'K',
   '\u03C6',
   '\u03C8',
 ];

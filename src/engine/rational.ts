@@ -66,8 +66,15 @@ export function pow(a: Fraction, e: number): Fraction {
 }
 export const compare = (a: Fraction, b: Fraction): number =>
   Math.sign(assertSafe(a[0] * b[1]) - assertSafe(b[0] * a[1]));
-export const equals = (a: Fraction, b: Fraction): boolean =>
-  compare(a, b) === 0;
+/**
+ * Equal reduced fractions have equal parts, so no cross product is formed:
+ * (19/20)^10 against itself fits even though 19^10 x 20^10 does not.
+ */
+export function equals(a: Fraction, b: Fraction): boolean {
+  const x = frac(a[0], a[1]);
+  const y = frac(b[0], b[1]);
+  return x[0] === y[0] && x[1] === y[1];
+}
 export const toNumber = (a: Fraction): number => a[0] / a[1];
 
 /** Smallest integer >= a (integer arithmetic, den > 0 after `frac`). */

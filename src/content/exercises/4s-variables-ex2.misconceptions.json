@@ -1,0 +1,567 @@
+[
+  {
+    "id": "mut.va2_success_power",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Raises the success probability to the n-th power for « none ».",
+    "signature": "p(X = 0) = 0,05¹⁰",
+    "title": "Mettre le succès au lieu de l'échec",
+    "why": "« Aucun défectueux » veut dire que chaque composant marche : c'est l'échec à chaque épreuve, pas le succès.",
+    "repairComponent": "ComplementView",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "aucun défectueux"
+        },
+        {
+          "ar": ": كل "
+        },
+        {
+          "fr": "composant"
+        },
+        {
+          "ar": " يخدم ولا لا؟"
+        }
+      ],
+      "simple": "Aucun défectueux : chaque composant marche ou non ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "composant"
+        },
+        {
+          "ar": " يخدم: "
+        },
+        {
+          "fr": "0,95"
+        },
+        {
+          "ar": " في كل مرّة."
+        }
+      ],
+      "simple": "Chaque composant marche : 0,95 à chaque fois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_success_swapped",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Takes the working component as the success of the Bernoulli trial.",
+    "signature": "X ~ 𝓑(10 ; 0,95)",
+    "title": "Choisir le mauvais succès",
+    "why": "X compte les défectueux : le succès est « défectueux », de petite probabilité, pas « le composant marche ».",
+    "repairComponent": "ComplementView",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "X"
+        },
+        {
+          "ar": " يعدّ شنوّة؟"
+        }
+      ],
+      "simple": "X compte quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "X"
+        },
+        {
+          "ar": " يعدّ "
+        },
+        {
+          "fr": "les défectueux"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "X compte les défectueux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_params_order",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Writes the two parameters of the binomial law in the wrong order.",
+    "signature": "𝓑(0,05 ; 10)",
+    "title": "Inverser les paramètres",
+    "why": "On écrit d'abord le nombre d'épreuves, puis la probabilité du succès.",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون الأوّل في "
+        },
+        {
+          "fr": "𝓑(n ; p)"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Qui vient en premier dans 𝓑(n ; p) ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " الأوّل، ومن بعد "
+        },
+        {
+          "fr": "p"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "n d'abord, puis p."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_not_independent",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Thinks the draws are not independent although the text says with replacement.",
+    "signature": "pas binomiale",
+    "title": "Ignorer « avec remise »",
+    "why": "Le texte dit que les tirages sont indépendants et avec remise : chaque épreuve a la même probabilité.",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "النص يقول شنوّة على "
+        },
+        {
+          "fr": "les tirages"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Que dit le texte sur les tirages ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "indépendants"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "avec remise"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Indépendants et avec remise."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_zero_one",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Reads « aucun » as X = 1.",
+    "signature": "aucun = X = 1",
+    "title": "Lire « aucun » comme un",
+    "why": "« Aucun » veut dire zéro composant défectueux, pas un seul.",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "aucun"
+        },
+        {
+          "ar": " قدّاش؟"
+        }
+      ],
+      "simple": "« Aucun », c'est combien ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "aucun"
+        },
+        {
+          "ar": " صفر."
+        }
+      ],
+      "simple": "« Aucun », c'est zéro."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_zero_ten",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Reads « aucun défectueux » as all defective.",
+    "signature": "aucun = X = 10",
+    "title": "Lire « aucun » comme « tous »",
+    "why": "« Aucun défectueux » veut dire que tous marchent : X vaut zéro, pas le nombre total.",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "aucun défectueux"
+        },
+        {
+          "ar": " معناها شنوّة؟"
+        }
+      ],
+      "simple": "Aucun défectueux veut dire quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الكل يخدمو."
+        }
+      ],
+      "simple": "Tous marchent."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.va2_forgets_count",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Forgets the number of ways to place the successes, C(n, k).",
+    "signature": "p(X = 2) = 0,05² × 0,95⁸",
+    "title": "Oublier le nombre de places",
+    "why": "Les défectueux peuvent être à plusieurs places parmi les composants : on multiplie par le nombre de choix C(n, k).",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزوز "
+        },
+        {
+          "fr": "défectueux"
+        },
+        {
+          "ar": " وين ينجمو يكونو؟"
+        }
+      ],
+      "simple": "Où peuvent être les deux défectueux ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في برشا بلايص: "
+        },
+        {
+          "fr": "C(10, 2)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "À beaucoup de places : C(10, 2)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.va2_forgets_failures",
+    "skillId": "binomial-law",
+    "category": "math",
+    "description": "Forgets the factor of the failures in the binomial formula.",
+    "signature": "p(X = 2) = C(10, 2) × 0,05²",
+    "title": "Oublier les échecs",
+    "why": "Les autres composants marchent : chacun apporte un facteur de l'échec.",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الأخرين يخدمو ولا لا؟"
+        }
+      ],
+      "simple": "Les autres marchent-ils ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه: نضربو في "
+        },
+        {
+          "fr": "l'échec"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Oui : on multiplie par l'échec."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_exp_no_minus",
+    "skillId": "exp-rules",
+    "category": "math",
+    "description": "Drops the minus sign in the exponent of the exponential law.",
+    "signature": "p(D > t) = e^(λt)",
+    "title": "Oublier le signe moins",
+    "why": "Une probabilité reste entre zéro et 1 ; avec e^(λt) elle grandit sans fin. L'exposant est −λt.",
+    "repairComponent": "ComplementView",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "e^(λt)"
+        },
+        {
+          "ar": " تفوت الواحد ولا لا؟"
+        }
+      ],
+      "simple": "e^(λt) dépasse-t-il un ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه: لازم "
+        },
+        {
+          "fr": "le moins"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Oui : il faut le signe moins."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_exp_double",
+    "skillId": "exp-rules",
+    "category": "math",
+    "description": "Doubles the power instead of squaring it: e^(−4λ) = 2 e^(−2λ).",
+    "signature": "e^(−4λ) = 2e^(−2λ)",
+    "title": "Doubler au lieu d'élever au carré",
+    "why": "Multiplier l'exposant par deux élève la puissance au carré : on multiplie la puissance par elle-même.",
+    "repairComponent": "SlotsPattern",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "e^(a + a)"
+        },
+        {
+          "ar": " شنوّة تساوي؟"
+        }
+      ],
+      "simple": "e^(a + a) vaut quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "e^(a)"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "e^(a)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "e^(a) fois e^(a)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_cond_upside_down",
+    "skillId": "conditional-probability",
+    "category": "math",
+    "description": "Puts the known event on top of the conditional quotient.",
+    "signature": "p(A/B) = p(B)/p(A ∩ B)",
+    "title": "Renverser le quotient",
+    "why": "Ce qu'on sait déjà, p(B), va au dénominateur ; l'intersection va au numérateur.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اللي نعرفوه وين يجي؟"
+        }
+      ],
+      "simple": "Ce qu'on sait va où ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "التحت."
+        }
+      ],
+      "simple": "En bas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_meet_larger",
+    "skillId": "event-as-set",
+    "category": "math",
+    "description": "Takes the larger event (or a difference) for the intersection of nested events.",
+    "signature": "(D > 5) ∩ (D > 3) = (D > 3)",
+    "title": "Se tromper d'intersection",
+    "why": "Quand un événement est contenu dans l'autre, leur intersection est le plus petit des deux.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون داخل في الآخر؟"
+        }
+      ],
+      "simple": "Lequel est dans l'autre ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الأصغر داخل في الأكبر."
+        }
+      ],
+      "simple": "Le plus petit est dans le plus grand."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va2_adds_independent",
+    "skillId": "multiplication-principle",
+    "category": "math",
+    "description": "Adds the probabilities of independent events that must all happen.",
+    "signature": "p = 0,8 + 0,8 + 0,8",
+    "title": "Additionner au lieu de multiplier",
+    "why": "Les trois doivent marcher ensemble et ils sont indépendants : on multiplie les probabilités.",
+    "repairComponent": "ProbabilityTree",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الثلاثة مع بعضهم ولا واحد برك؟"
+        }
+      ],
+      "simple": "Les trois ensemble ou un seul ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "مع بعضهم: نضربو."
+        }
+      ],
+      "simple": "Ensemble : on multiplie."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.swaps_success_failure",
+    "skillId": "complement-event",
+    "category": "math",
+    "description": "Uses the probability of failure where the success is needed.",
+    "signature": "0,2 × 0,2 × 0,2",
+    "title": "Prendre l'échec au lieu du succès",
+    "why": "On cherche que chaque composant marche encore : c'est la probabilité de durer, pas son contraire.",
+    "repairComponent": "ComplementView",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نحبو يخدم ولا يطيح؟"
+        }
+      ],
+      "simple": "On veut qu'il marche ou qu'il tombe en panne ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "يخدم: "
+        },
+        {
+          "fr": "p(D > 2)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Qu'il marche : p(D > 2)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

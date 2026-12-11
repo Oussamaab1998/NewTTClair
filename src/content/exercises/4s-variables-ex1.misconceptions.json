@@ -1,0 +1,671 @@
+[
+  {
+    "id": "va1_no_red_forgotten",
+    "skillId": "random-variable-values",
+    "description": "Forgets the draw with no red ball (two whites), so the value −3 is missing.",
+    "signature": "0 rouge oublié",
+    "title": "Oublier le tirage sans boule rouge",
+    "why": "Deux boules blanches peuvent sortir ensemble. Ce tirage existe : le joueur ne reçoit rien et perd la mise.",
+    "repairComponent": "Urn",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "boules blanches"
+        },
+        {
+          "ar": " ينجمو يخرجو؟"
+        }
+      ],
+      "simple": "Deux boules blanches peuvent-elles sortir ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه: حتّى "
+        },
+        {
+          "fr": "boule rouge"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "le gain"
+        },
+        {
+          "ar": " سالب."
+        }
+      ],
+      "simple": "Oui : aucune boule rouge, et le gain est négatif."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_more_reds_than_drawn",
+    "skillId": "random-variable-values",
+    "description": "Counts more red balls than balls drawn.",
+    "signature": "3 rouges en 2 boules",
+    "title": "Compter plus de rouges que de boules tirées",
+    "why": "On tire deux boules seulement : on ne peut pas avoir plus de deux boules rouges.",
+    "repairComponent": "Urn",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قدّاش من "
+        },
+        {
+          "fr": "boule"
+        },
+        {
+          "ar": " نجبدو؟"
+        }
+      ],
+      "simple": "Combien de boules tire-t-on ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "زوز برك: موش أكثر من زوز "
+        },
+        {
+          "fr": "rouges"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Deux seulement : pas plus de deux rouges."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_counts_for_gains",
+    "skillId": "random-variable-values",
+    "description": "Gives the number of red balls (0, 1, 2) as the values of the gain X.",
+    "signature": "X(Ω) = {0 ; 1 ; 2}",
+    "title": "Donner le nombre de rouges au lieu du gain",
+    "why": "X est le gain en dinars, pas le nombre de boules rouges. Chaque nombre de rouges donne un gain en dinars : ce que le joueur reçoit, moins la mise.",
+    "repairComponent": "Urn",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "X"
+        },
+        {
+          "ar": " يحسب "
+        },
+        {
+          "fr": "les boules"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "les dinars"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "X compte les boules ou les dinars ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "X"
+        },
+        {
+          "ar": " يحسب "
+        },
+        {
+          "fr": "les dinars"
+        },
+        {
+          "ar": ": هو "
+        },
+        {
+          "fr": "le gain"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "X compte les dinars : c'est le gain."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_mean_sums_probabilities",
+    "skillId": "expectation",
+    "description": "Adds the probabilities instead of the products value × probability.",
+    "signature": "E(X) = Σ p(X = xᵢ)",
+    "title": "Additionner les probabilités pour l'espérance",
+    "why": "La somme des probabilités vaut toujours 1. L'espérance multiplie chaque valeur par sa probabilité, puis additionne.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فين "
+        },
+        {
+          "fr": "les valeurs"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "la formule"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Où sont les valeurs dans la formule ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "les valeurs"
+        },
+        {
+          "ar": " يتضربو في "
+        },
+        {
+          "fr": "les probabilités"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Les valeurs sont multipliées par les probabilités."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_best_case_decides",
+    "skillId": "expectation",
+    "description": "Judges the game on its best gain alone.",
+    "signature": "7 > 0 donc favorable",
+    "title": "Juger le jeu sur le plus grand gain",
+    "why": "Le plus grand gain est rare. Un jeu se juge sur le gain moyen : l'espérance, qui compte tous les cas.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "أكبر "
+        },
+        {
+          "fr": "gain"
+        },
+        {
+          "ar": " يصير برشا؟"
+        }
+      ],
+      "simple": "Le plus grand gain arrive-t-il souvent ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: نحسبو "
+        },
+        {
+          "fr": "les cas"
+        },
+        {
+          "ar": " الكل بـ"
+        },
+        {
+          "fr": "l'espérance"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Non : on compte tous les cas avec l'espérance."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_most_likely_decides",
+    "skillId": "expectation",
+    "description": "Judges the game on its most likely value alone.",
+    "signature": "valeur la plus probable",
+    "title": "Juger le jeu sur la valeur la plus probable",
+    "why": "Une seule valeur ne suffit pas : les pertes comptent aussi. L'espérance pèse chaque valeur par sa probabilité.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "les pertes"
+        },
+        {
+          "ar": " وين مشاو؟"
+        }
+      ],
+      "simple": "Où sont passées les pertes ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'espérance"
+        },
+        {
+          "ar": " تحسب "
+        },
+        {
+          "fr": "les pertes"
+        },
+        {
+          "ar": " زادة."
+        }
+      ],
+      "simple": "L'espérance compte aussi les pertes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_favorable_means_always",
+    "skillId": "writing-interpretation",
+    "description": "Reads « favorable » as « the player wins every game ».",
+    "signature": "favorable = gagne toujours",
+    "title": "Lire « favorable » comme « gagne toujours »",
+    "why": "Favorable veut dire que le joueur gagne en moyenne, quand il joue beaucoup de fois. Il peut perdre une fois.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le joueur"
+        },
+        {
+          "ar": " ينجم يخسر؟"
+        }
+      ],
+      "simple": "Le joueur peut-il perdre ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه، أما في المعدّل يربح."
+        }
+      ],
+      "simple": "Oui, mais en moyenne il gagne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_sign_read_backwards",
+    "skillId": "writing-interpretation",
+    "description": "Finds E(X) > 0 but concludes the game is not favorable.",
+    "signature": "E(X) > 0 donc défavorable",
+    "title": "Lire le signe de l'espérance à l'envers",
+    "why": "Une espérance positive veut dire que le joueur gagne en moyenne : le jeu lui est favorable.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'espérance"
+        },
+        {
+          "ar": " موجبة ولا سالبة؟"
+        }
+      ],
+      "simple": "L'espérance est positive ou négative ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "موجبة: يربح في المعدّل."
+        }
+      ],
+      "simple": "Positive : il gagne en moyenne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_sigma_is_variance",
+    "skillId": "variance",
+    "description": "Gives the variance as the standard deviation.",
+    "signature": "σ(X) = V(X)",
+    "title": "Prendre la variance pour l'écart-type",
+    "why": "L'écart-type est la racine carrée de la variance. Il revient à l'unité de X (des dinars).",
+    "repairComponent": "PartWholeBar",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " وين مشات؟"
+        }
+      ],
+      "simple": "Où est passée la racine ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'écart-type"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la variance"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "L'écart-type est la racine de la variance."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_sigma_is_half",
+    "skillId": "variance",
+    "description": "Divides the variance by two instead of taking its square root.",
+    "signature": "σ(X) = V(X)/2",
+    "title": "Diviser par deux au lieu de prendre la racine",
+    "why": "La racine carrée n'est pas la moitié. On cherche le nombre positif dont le carré est la variance.",
+    "repairComponent": "PartWholeBar",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " هي النصف؟"
+        }
+      ],
+      "simple": "La racine, c'est la moitié ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " مربّعة تعطي العدد."
+        }
+      ],
+      "simple": "Non : la racine au carré redonne le nombre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_rounded_as_exact",
+    "skillId": "writing-conclusion",
+    "description": "Writes the rounded value with « = » as if it were exact.",
+    "signature": "σ(X) = 2,981",
+    "title": "Écrire l'arrondi avec « = »",
+    "why": "Une valeur arrondie est seulement proche de la valeur exacte : on écrit ≈ et on garde la valeur exacte à côté.",
+    "repairComponent": "PartWholeBar",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'arrondi"
+        },
+        {
+          "ar": " يساوي ولا قريب؟"
+        }
+      ],
+      "simple": "L'arrondi est égal ou proche ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قريب: نكتبو "
+        },
+        {
+          "fr": "≈"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Proche : on écrit ≈."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_uniform_past_end",
+    "skillId": "event-as-set",
+    "description": "Lets T go past the end of [0, 6] (an interval to +∞).",
+    "signature": "]4 ; +∞[",
+    "title": "Dépasser la borne de l'intervalle de la loi",
+    "why": "La loi uniforme ne sort pas de son intervalle : T ne dépasse jamais sa borne. L'événement s'arrête donc à cette borne.",
+    "repairComponent": "FunctionPlot",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "T"
+        },
+        {
+          "ar": " ينجم يفوت ستّة؟"
+        }
+      ],
+      "simple": "T peut-il dépasser six ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: "
+        },
+        {
+          "fr": "la loi"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "[0, 6]"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Non : la loi est sur [0, 6]."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_uniform_upper_end_only",
+    "skillId": "probability-by-counting",
+    "description": "Divides the upper end of the interval by 6 instead of its length.",
+    "signature": "p(c ≤ T ≤ d) = d/6",
+    "title": "Prendre la borne au lieu de la longueur",
+    "why": "Avec la loi uniforme, la probabilité est la longueur de l'intervalle sur la longueur totale. La borne seule ne mesure pas l'intervalle.",
+    "repairComponent": "FunctionPlot",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la longueur"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "l'intervalle"
+        },
+        {
+          "ar": " قدّاش؟"
+        }
+      ],
+      "simple": "Quelle est la longueur de l'intervalle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la borne"
+        },
+        {
+          "ar": " الكبيرة ناقص "
+        },
+        {
+          "fr": "la borne"
+        },
+        {
+          "ar": " الصغيرة."
+        }
+      ],
+      "simple": "La grande borne moins la petite borne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_meet_is_condition",
+    "skillId": "conditional-probability",
+    "description": "Takes the condition T ≥ 3 as the intersection (T ≤ 5) ∩ (T ≥ 3).",
+    "signature": "(T ≤ 5) ∩ (T ≥ 3) = (T ≥ 3)",
+    "title": "Prendre la condition pour l'intersection",
+    "why": "L'intersection demande les deux à la fois. La condition seule contient aussi des durées qui ne vérifient pas l'autre événement.",
+    "repairComponent": "FunctionPlot",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "T"
+        },
+        {
+          "ar": " بين خمسة وستّة: في "
+        },
+        {
+          "fr": "l'intersection"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "T entre cinq et six : dans l'intersection ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: "
+        },
+        {
+          "fr": "T ≤ 5"
+        },
+        {
+          "ar": " ما يصيرش."
+        }
+      ],
+      "simple": "Non : T ≤ 5 n'a pas lieu."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "va1_meet_is_union",
+    "skillId": "conditional-probability",
+    "description": "Takes the union of the two intervals (all of [0, 6]) for their intersection.",
+    "signature": "(T ≤ 5) ∩ (T ≥ 3) = [0, 6]",
+    "title": "Confondre intersection et réunion",
+    "why": "L'intersection garde ce qui est dans les deux intervalles à la fois. La réunion garde ce qui est dans l'un ou l'autre.",
+    "repairComponent": "FunctionPlot",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'intersection"
+        },
+        {
+          "ar": ": الزوز ولا واحد منهم؟"
+        }
+      ],
+      "simple": "L'intersection : les deux, ou l'un des deux ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الزوز مع بعضهم."
+        }
+      ],
+      "simple": "Les deux en même temps."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-variables-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

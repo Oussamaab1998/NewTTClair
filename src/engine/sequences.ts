@@ -25,13 +25,28 @@ import {
   type Node,
 } from './expression';
 import { EngineError, equals, sub, div, type Fraction } from './rational';
+import { quad } from './integral';
 import { inInterval, type Interval } from './relation';
 
 export type SequenceDef =
   | { kind: 'recurrent'; f: Node; u0: Node; start: number; usesN: boolean }
   | { kind: 'explicit'; expr: Node; start: number }
   | { kind: 'of'; g: Node; base: string; usesN: boolean }
-  | { kind: 'sum'; of: string; from: number | null };
+  | { kind: 'sum'; of: string; from: number | null }
+  /**
+   * Pack D: Iₙ = ∫ from a to b of f(x, n) dx, its terms by quadrature
+   * (src/engine/integral.ts), exact where content gave a closed form the
+   * engine confirmed (`exact`: index → AST).
+   */
+  | {
+      kind: 'integral';
+      f: Node;
+      a: Node;
+      b: Node;
+      v: string;
+      start: number;
+      exact: Readonly<Record<number, Node>>;
+    };
 
 export interface SequenceSystem {
   defs: Readonly<Record<string, SequenceDef>>;
@@ -40,7 +55,7 @@ export interface SequenceSystem {
 }
 
 /** The names a sequence may have (the editor's name letters). */
-export const SEQUENCE_NAMES = ['u', 'v', 'w', 'S'] as const;
+export const SEQUENCE_NAMES = ['u', 'v', 'w', 'S', 'I', 'J', 'K'] as const;
 
 const parseIn = (text: unknown, vars: string[], what: string): Node => {
   if (typeof text === 'number' && Number.isFinite(text)) {
@@ -123,6 +138,37 @@ export function makeSystem(raw: unknown): SequenceSystem {
         throw new EngineError(`${what}.base must be a sequence name`);
       }
       defs[name] = { kind: 'of', g, base, usesN: usesVar(g, 'n') };
+    } else if (o.integral !== undefined) {
+      // Pack D: { integral: "x^n/(1+x)", from: 0, to: 1, exact?: { "0": "ln(2)" } }.
+      const v = o.variable ?? 'x';
+      if (v !== 'x' && v !== 't') {
+        throw new EngineError(`${what}.variable must be x or t`);
+      }
+      const start = wholeArg(o.start, `${what}.start`, 0);
+      const def = {
+        kind: 'integral' as const,
+        f: parseIn(o.integral, [v, 'n'], `${what}.integral`),
+        a: parseIn(o.from, ['n'], `${what}.from`),
+        b: parseIn(o.to, ['n'], `${what}.to`),
+        v,
+        start,
+        exact: {} as Record<number, Node>,
+      };
+      const ex = (o.exact ?? {}) as Record<string, unknown>;
+      for (const [k, text] of Object.entries(ex)) {
+        const i = Number(k);
+        if (!Number.isInteger(i) || i < start || i > 12) {
+          throw new EngineError(`${what}.exact: ${k} is not an index from the start to 12`);
+        }
+        const ast = parseIn(text, [], `${what}.exact.${k}`);
+        const want = integralTerm(def, i);
+        const got = evaluateReal(ast);
+        if (!(Math.abs(got - want) <= 1e-9 * Math.max(1, Math.abs(want)))) {
+          throw new EngineError(`${what}.exact.${k}: ${String(text)} is ${got}, the integral is ${want}`);
+        }
+        def.exact[i] = ast;
+      }
+      defs[name] = def;
     } else if (o.sum !== undefined) {
       if (typeof o.sum !== 'string') {
         throw new EngineError(`${what}.sum must be a sequence name`);
@@ -133,7 +179,7 @@ export function makeSystem(raw: unknown): SequenceSystem {
         from: o.from === undefined ? null : wholeArg(o.from, `${what}.from`, 0),
       };
     } else {
-      throw new EngineError(`${what} needs f and u0, expr, of, or sum`);
+      throw new EngineError(`${what} needs f and u0, expr, of, sum, or integral`);
     }
   }
   const sys: SequenceSystem = { defs, cache: new Map() };
@@ -160,6 +206,7 @@ export function startOf(sys: SequenceSystem, name: string): number {
   switch (d.kind) {
     case 'recurrent':
     case 'explicit':
+    case 'integral':
       return d.start;
     case 'of':
       return startOf(sys, d.base);
@@ -229,7 +276,10 @@ export function termAst(sys: SequenceSystem, name: string, k: number): Node | nu
   const d = defOf(sys, name);
   // A formula in n is put in at once (U₂₀, a₂₆); a recurrence or a sum is
   // composed term by term, so it stops early.
-  const far = d.kind === 'explicit' || (d.kind === 'of' && defOf(sys, d.base).kind === 'explicit');
+  const far =
+    d.kind === 'explicit' ||
+    d.kind === 'integral' ||
+    (d.kind === 'of' && defOf(sys, d.base).kind === 'explicit');
   if (!Number.isInteger(k) || k < 0 || k > (far ? FAR_INDEX : 12)) {
     return null;
   }
@@ -242,6 +292,12 @@ export function termAst(sys: SequenceSystem, name: string, k: number): Node | nu
     case 'explicit':
       out = SIMPLE(substitute(d.expr, { n: numNode(k) }));
       break;
+    case 'integral': {
+      // Its closed form when content gave one, else the quadrature's float.
+      const v = termValue(sys, name, k);
+      out = d.exact[k] ?? (Number.isFinite(v) ? floatNode(v) : null);
+      break;
+    }
     case 'recurrent': {
       let t = SIMPLE(d.u0);
       for (let i = start; i < k; i++) {
@@ -269,6 +325,34 @@ export function termAst(sys: SequenceSystem, name: string, k: number): Node | nu
     }
   }
   return out && toString(out).length <= 300 ? out : null;
+}
+
+/** A float as a number node (17 significant digits, never an exponent). */
+function floatNode(v: number): Node {
+  const text = Math.abs(v).toFixed(18).replace(/0+$/, '').replace(/\.$/, '');
+  const num: Node = { type: 'num', value: Math.abs(v), text };
+  return v < 0 ? { type: 'unary', op: '-', arg: num } : num;
+}
+
+/** Iₖ by quadrature (pack D), NaN where the integral has no value. */
+function integralTerm(d: Extract<SequenceDef, { kind: 'integral' }>, k: number): number {
+  const a = evaluateReal(d.a, { n: k });
+  const b = evaluateReal(d.b, { n: k });
+  return quad(
+    x => {
+      try {
+        const y = evaluateReal(d.f, { [d.v]: x, n: k });
+        return Number.isFinite(y) ? y : NaN;
+      } catch {
+        return NaN;
+      }
+    },
+    a,
+    b,
+    // Far terms only feed the lim probes: 1e-10 is plenty there, and Simpson
+    // at 1e-14 on a peak of width 1/n (x(ln x)ⁿ, n = 2¹⁴) runs out of budget.
+    k > 200 ? 1e-10 : 1e-14,
+  );
 }
 
 /** The last index of an exact term of a formula in n. */
@@ -303,8 +387,16 @@ export function terms(sys: SequenceSystem, name: string, upTo: number): readonly
   const d = defOf(sys, name);
   const start = startOf(sys, name);
   const out: number[] = have ? [...have] : [];
-  const size = Math.max(upTo + 1, Math.min(MAX_INDEX + 1, 2 * out.length));
+  const size =
+    d.kind === 'integral'
+      ? upTo + 1
+      : Math.max(upTo + 1, Math.min(MAX_INDEX + 1, 2 * out.length));
   switch (d.kind) {
+    case 'integral':
+      for (let k = out.length; k < size; k++) {
+        out.push(k < start ? NaN : integralTerm(d, k));
+      }
+      break;
     case 'explicit':
       for (let k = out.length; k < size; k++) {
         out.push(k < start ? NaN : evaluateReal(d.expr, { n: k }));
@@ -345,8 +437,28 @@ export function terms(sys: SequenceSystem, name: string, upTo: number): readonly
 
 /** The float term of index k. */
 export function termValue(sys: SequenceSystem, name: string, k: number): number {
+  const d = defOf(sys, name);
+  if (d.kind === 'integral' && k > 200) {
+    // Far terms of an integral sequence one by one (the probes along n = 2⁵ … 2¹⁴).
+    const key = `${name}#far`;
+    let far = FAR.get(sys);
+    if (!far) {
+      far = new Map();
+      FAR.set(sys, far);
+    }
+    const id = `${key}${k}`;
+    let v = far.get(id);
+    if (v === undefined) {
+      v = k < startOf(sys, name) ? NaN : integralTerm(d, k);
+      far.set(id, v);
+    }
+    return v;
+  }
   return terms(sys, name, k)[k]!;
 }
+
+/** The far terms of integral sequences, by system. */
+const FAR = new WeakMap<SequenceSystem, Map<string, number>>();
 
 // ---------------------------------------------------------------------------
 // Probes.

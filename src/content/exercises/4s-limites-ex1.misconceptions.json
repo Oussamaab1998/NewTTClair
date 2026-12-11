@@ -1,0 +1,855 @@
+[
+  {
+    "id": "lc1_limit_is_value",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "A limit read as a value of f at one point.",
+    "signature": "lim f = f(0), or f(1) at a forbidden value",
+    "title": "Lire une valeur au lieu d'une limite",
+    "why": "Une limite dit où va f(x) quand x s'approche d'un point ou part à l'infini. Ce n'est pas la valeur f(a) en un seul point.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف وين تمشي "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " كي "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يتحرّك، موش نقطة وحدة."
+        }
+      ],
+      "simple": "Regarde où va la courbe quand x bouge, pas un seul point."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " تقول وين تمشي "
+        },
+        {
+          "fr": "f(x)"
+        },
+        {
+          "ar": "، موش قدّاش تساوي في نقطة."
+        }
+      ],
+      "simple": "La limite dit où va f(x), pas combien elle vaut en un point."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_sides_swapped",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Left and right swapped when reading the curve.",
+    "signature": "lim at −∞ read on the right, or 1⁻ read on the right of D",
+    "title": "Confondre la gauche et la droite",
+    "why": "−∞ est à gauche du dessin, +∞ à droite ; près d'une valeur interdite, le côté gauche est celui des x plus petits.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اليسار هو "
+        },
+        {
+          "fr": "moins l'infini"
+        },
+        {
+          "ar": "، واليمين "
+        },
+        {
+          "fr": "plus l'infini"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La gauche, c'est moins l'infini ; la droite, c'est plus l'infini."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قبل ما نكتبو، نحطّو صبعنا على الجهة الصحيحة."
+        }
+      ],
+      "simple": "Avant d'écrire, on pose le doigt du bon côté."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_one_side",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "One side read for both sides of a forbidden value.",
+    "signature": "lim(x→1) f(x) = +∞ for both sides",
+    "title": "Lire un seul côté d'une valeur interdite",
+    "why": "Près d'une valeur interdite, la courbe peut partir vers le haut d'un côté et vers le bas de l'autre : on lit chaque côté.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " من الجهتين متاع الخطّ العمودي."
+        }
+      ],
+      "simple": "Regarde la courbe des deux côtés de la droite verticale."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل جهة عندها "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " متاعها."
+        }
+      ],
+      "simple": "Chaque côté a sa limite."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_gap_not_zero",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "The gap f(x) − (ax + b) to an oblique asymptote not seen as tending to 0.",
+    "signature": "lim [f(x) − (x − 1)] = +∞",
+    "title": "Croire que l'écart à l'asymptote grandit",
+    "why": "Si la droite y = ax + b est asymptote, l'écart vertical entre la courbe et la droite devient aussi petit qu'on veut : sa limite est zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف المسافة بين "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " والخطّ: تكبر ولا تصغر؟"
+        }
+      ],
+      "simple": "Regarde l'écart entre la courbe et la droite : grandit-il ou rétrécit-il ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "asymptote"
+        },
+        {
+          "ar": " معناها المسافة تمشي لصفر."
+        }
+      ],
+      "simple": "Asymptote veut dire que l'écart tend vers zéro."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_ratio_is_b",
+    "skillId": "asymptote-interpretation",
+    "category": "math",
+    "description": "lim f(x)/x taken as the intercept b instead of the slope a.",
+    "signature": "lim f(x)/x = −1 for y = x − 1",
+    "title": "Prendre l'ordonnée à l'origine pour lim f(x)/x",
+    "why": "Pour une asymptote y = ax + b, f(x)/x tend vers a, le coefficient directeur : b/x tend vers zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قسّم "
+        },
+        {
+          "fr": "ax + b"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": ": شنوّة يبقى كي "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يكبر؟"
+        }
+      ],
+      "simple": "Divise ax + b par x : que reste-t-il quand x grandit ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "f(x)/x"
+        },
+        {
+          "ar": " تمشي لـ "
+        },
+        {
+          "fr": "le coefficient directeur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "f(x)/x tend vers le coefficient directeur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_pole_forgot",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "The forbidden value left out of the variation table (or a point that is not a turn put in).",
+    "signature": "table with no double bar at 1",
+    "title": "Oublier la valeur interdite dans le tableau",
+    "why": "Le tableau se coupe là où la courbe change de sens et à chaque valeur interdite, marquée par une double barre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف وين "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " تتقصّ."
+        }
+      ],
+      "simple": "Regarde où la courbe est coupée."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la valeur interdite"
+        },
+        {
+          "ar": " تتحطّ في "
+        },
+        {
+          "fr": "le tableau"
+        },
+        {
+          "ar": " بـ خطّين."
+        }
+      ],
+      "simple": "La valeur interdite se met dans le tableau avec deux barres."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_arrow_sign",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Arrows drawn in the wrong direction.",
+    "signature": "decreasing where the curve rises",
+    "title": "Se tromper de sens de variation",
+    "why": "On lit la courbe de gauche à droite : si elle monte, la flèche monte ; si elle descend, la flèche descend.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اقرا "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " من اليسار لليمين."
+        }
+      ],
+      "simple": "Lis la courbe de gauche à droite."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " تطلع: "
+        },
+        {
+          "fr": "la flèche"
+        },
+        {
+          "ar": " تطلع."
+        }
+      ],
+      "simple": "La courbe monte : la flèche monte."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_image_is_x",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "The image f(I) written as the interval I itself.",
+    "signature": "f([2, 3]) = [2, 3]",
+    "title": "Confondre l'intervalle et son image",
+    "why": "f(I) contient les valeurs f(x) pour x dans I : on les lit sur l'axe des ordonnées, pas sur l'axe des abscisses.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "f(I)"
+        },
+        {
+          "ar": " تتقرا على "
+        },
+        {
+          "fr": "l'axe des ordonnées"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "f(I) se lit sur l'axe des ordonnées."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "f(I)"
+        },
+        {
+          "ar": " فيها "
+        },
+        {
+          "fr": "les y"
+        },
+        {
+          "ar": "، موش "
+        },
+        {
+          "fr": "les x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "f(I) contient les y, pas les x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_image_ends",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "The image taken from the two ends of the interval even when f is not monotone there, or the ends put in the wrong order.",
+    "signature": "f(]1, +∞[) from f at the ends",
+    "title": "Prendre toujours les bouts de l'intervalle",
+    "why": "f(I) va du plus petit au plus grand y atteint. Si la courbe descend puis monte, le plus petit est au minimum, pas à un bout.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " فوق "
+        },
+        {
+          "fr": "l'intervalle"
+        },
+        {
+          "ar": " كاملة."
+        }
+      ],
+      "simple": "Regarde toute la courbe au-dessus de l'intervalle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "أصغر "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": " و أكبر "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": "، وين ما يكونو."
+        }
+      ],
+      "simple": "Le plus petit y et le plus grand y, où qu'ils soient."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_bracket_open",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "A bracket left open at a value that is reached.",
+    "signature": "f(]1, +∞[) = ]2, +∞[",
+    "title": "Ouvrir le crochet d'une valeur atteinte",
+    "why": "Une valeur atteinte par f, comme un minimum, appartient à f(I) : son crochet est fermé. Seul l'infini a toujours un crochet ouvert.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la valeur"
+        },
+        {
+          "ar": " هذي موصولة؟"
+        }
+      ],
+      "simple": "Cette valeur est-elle atteinte ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قيمة موصولة: قوس مسكّر."
+        }
+      ],
+      "simple": "Valeur atteinte : crochet fermé."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_vertical_line",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Solutions of f(x) = m counted with a vertical line.",
+    "signature": "x = m",
+    "title": "Couper la courbe par une droite verticale",
+    "why": "Dans f(x) = m, m est une valeur de y : on coupe la courbe par la droite horizontale y = m.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "m"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "m est le y du point."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الخطّ "
+        },
+        {
+          "fr": "y = m"
+        },
+        {
+          "ar": " أفقي."
+        }
+      ],
+      "simple": "La droite y = m est horizontale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_count_missed_branch",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Solutions counted on one piece of the curve only.",
+    "signature": "m > 2: one solution",
+    "title": "Compter les solutions sur un seul morceau",
+    "why": "La droite y = m peut couper la courbe avant et après un maximum ou un minimum, et sur chaque branche : on compte tous les points de rencontre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حرّك الخطّ الأفقي وعدّ كل النقاط."
+        }
+      ],
+      "simple": "Déplace la droite horizontale et compte tous les points."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نعدّو كل نقطة يقطع فيها الخطّ "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On compte chaque point où la droite coupe la courbe."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_gap_missed",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "A solution counted between the left maximum and the right minimum, where no part of the curve passes.",
+    "signature": "−2 < m < 2: one solution",
+    "title": "Ne pas voir le trou entre les branches",
+    "why": "Ici la branche de gauche reste sous son maximum et la branche de droite au-dessus de son minimum : entre les deux, la droite y = m ne rencontre rien.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف "
+        },
+        {
+          "fr": "le maximum"
+        },
+        {
+          "ar": " على اليسار و "
+        },
+        {
+          "fr": "le minimum"
+        },
+        {
+          "ar": " على اليمين."
+        }
+      ],
+      "simple": "Regarde le maximum à gauche et le minimum à droite."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بين الزوز، حتى نقطة."
+        }
+      ],
+      "simple": "Entre les deux, aucun point."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_domain_forgot",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "A condition of existence forgotten or a wrong value removed.",
+    "signature": "D_{f∘f} = ℝ ∖ {1 ; f(1)}",
+    "title": "Se tromper de condition d'existence",
+    "why": "f∘f(x) existe quand x est dans D_f et f(x) aussi ; 1/f(x) existe quand f(x) existe et n'est pas zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اكتب الشروط الزوز قبل."
+        }
+      ],
+      "simple": "Écris d'abord les deux conditions."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل شرط ينحّي "
+        },
+        {
+          "fr": "les x"
+        },
+        {
+          "ar": " اللي ما يمشيوش."
+        }
+      ],
+      "simple": "Chaque condition enlève les x qui ne conviennent pas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_inverse_infinity",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "The inverse of a very large number taken as large.",
+    "signature": "lim 1/x = +∞ when x → +∞",
+    "title": "Se tromper sur l'inverse de l'infini",
+    "why": "Un sur un nombre très grand est très petit : si t tend vers l'infini, un sur t tend vers zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "احسب "
+        },
+        {
+          "fr": "un sur mille"
+        },
+        {
+          "ar": "، من بعد "
+        },
+        {
+          "fr": "un sur un million"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Calcule un sur mille, puis un sur un million."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "واحد على عدد كبير برشا يقرب من صفر."
+        }
+      ],
+      "simple": "Un sur un nombre très grand s'approche de zéro."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.lc1_comp_inner_only",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "The limit of the inside u(x) given as the limit of f(u(x)).",
+    "signature": "lim f(1/x) = 0",
+    "title": "S'arrêter à la limite de l'intérieur",
+    "why": "Pour f(u(x)), on trouve d'abord où va u(x), puis on lit où va f là-bas : la réponse est la limite de f, pas celle de u.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وين يمشي اللي داخل، من بعد وين تمشي "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " غادي."
+        }
+      ],
+      "simple": "Où va l'intérieur, puis où va f là-bas."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " هي الجواب."
+        }
+      ],
+      "simple": "La limite de f est la réponse."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_comp_outer_only",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "The limit of f at the same point as x, ignoring the inside.",
+    "signature": "lim f(1/x) = lim f(x) at +∞",
+    "title": "Oublier ce qui est dans f",
+    "why": "Dans f(u(x)), f n'est pas calculée en x mais en u(x) : on regarde où va u(x) avant de lire f.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " تتحسب في اللي داخل، موش في "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "f est calculée en l'intérieur, pas en x."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نبداو باللي داخل."
+        }
+      ],
+      "simple": "On commence par l'intérieur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.lc1_comp_side",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "The side from which the inside tends to a forbidden value read wrong.",
+    "signature": "lim f(1 + x²) = −∞",
+    "title": "Se tromper de côté pour l'intérieur",
+    "why": "Près d'une valeur interdite, le côté compte : x² est positif, donc un plus x² arrive par au-dessus de un, à droite de la droite D.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اللي داخل يجي من فوق ولا من تحت؟"
+        }
+      ],
+      "simple": "L'intérieur arrive-t-il par au-dessus ou par en dessous ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الجهة تبدّل "
+        },
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le côté change la limite."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "lc1_continuity_skipped",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "h defined but its continuity not justified.",
+    "signature": "h is defined, nothing about continuity",
+    "title": "Oublier de justifier la continuité",
+    "why": "L'inverse d'une fonction continue qui ne s'annule pas est continu : c'est ce qui justifie la continuité de un sur f.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السؤال يطلب زادة "
+        },
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La question demande aussi continue."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "un sur fonction continue"
+        },
+        {
+          "ar": " ما تتنحّاش "
+        },
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un sur une fonction continue qui ne s'annule pas est continue."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-limites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

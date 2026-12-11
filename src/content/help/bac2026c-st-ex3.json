@@ -1,0 +1,5768 @@
+{
+  "exerciseId": "bac2026c-st-ex3",
+  "contentVersion": "bac2026c-st-ex3-0.1.0",
+  "reviewed": false,
+  "ladders": {
+    "b26st3q1": {
+      "m1.c_formula": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "la probabilité"
+                },
+                {
+                  "ar": " إنّو يفوت "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": " هي "
+                },
+                {
+                  "fr": "e^(−λt)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Loi exponentielle : la probabilité de dépasser t est e^(−λt)."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "≥ t"
+                },
+                {
+                  "ar": ": يخدم بعد "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": ". هذي "
+                },
+                {
+                  "fr": "e^(−λt)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "≥ t : il marche encore après t. C'est e^(−λt)."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "p(T \\ge 7) = e^{-0{,}04 \\times 7}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "≥ t"
+              },
+              {
+                "ar": ": "
+              },
+              {
+                "fr": "e^(−λt)"
+              },
+              {
+                "ar": ". "
+              },
+              {
+                "fr": "≤ t"
+              },
+              {
+                "ar": ": واحد ناقصها."
+              }
+            ],
+            "simple": "≥ t : e^(−λt). ≤ t : un moins elle."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "شوف "
+                },
+                {
+                  "fr": "l'événement"
+                },
+                {
+                  "ar": ": أكثر ولا أقل من "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Regarde l'événement : plus ou moins que t."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اختار الجملة الصحيحة."
+                }
+              ],
+              "simple": "Choisis la phrase juste."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تهبط من واحد للصفر: هذي "
+                    },
+                    {
+                      "fr": "p(X ≥ t)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La courbe descend de un à zéro : c'est p(X ≥ t)."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "p(T \\ge 7) = e^{-0{,}28}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "تحت "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": ": يخدم. فوقها حتّى للواحد: طاح."
+                    }
+                  ],
+                  "simple": "Sous la courbe : il marche. Au-dessus jusqu'à un : il est tombé en panne."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "p(X \\ge t) = e^{-\\lambda t}"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "minus",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "le moins"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi le signe moins ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la probabilité"
+                    },
+                    {
+                      "ar": " تهبط مع الوقت."
+                    }
+                  ],
+                  "simple": "La probabilité baisse avec le temps."
+                }
+              ]
+            },
+            "misconception": "b26st3_exp_no_minus"
+          },
+          {
+            "id": "which",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نعرف "
+                },
+                {
+                  "fr": "la formule"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment choisir la formule ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "≥ t"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "e^(−λt)"
+                    },
+                    {
+                      "ar": ". "
+                    },
+                    {
+                      "fr": "≤ t"
+                    },
+                    {
+                      "ar": ": واحد ناقصها."
+                    }
+                  ],
+                  "simple": "≥ t : e^(−λt). ≤ t : un moins elle."
+                }
+              ]
+            },
+            "misconception": "mut.exponential_side_swapped"
+          },
+          {
+            "id": "t0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة تعطي في الصفر؟"
+                }
+              ],
+              "simple": "Que donne-t-elle en zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "واحد: في الأوّل يخدم."
+                    }
+                  ],
+                  "simple": "Un : au début il marche."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m1.c_value": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعوّضو "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "la formule"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On remplace t et λ dans la formule."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "l'exposant"
+                },
+                {
+                  "ar": ": ناقص "
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "L'exposant : moins λ fois t."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "p(T \\ge 7) = e^{-0{,}04 \\times 7} = e^{-0{,}28}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نضربو "
+              },
+              {
+                "fr": "λ"
+              },
+              {
+                "ar": " في "
+              },
+              {
+                "fr": "t"
+              },
+              {
+                "ar": " ونخلّيو "
+              },
+              {
+                "fr": "le moins"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On multiplie λ par t et on garde le signe moins."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب "
+                },
+                {
+                  "fr": "la formule"
+                },
+                {
+                  "ar": " مع "
+                },
+                {
+                  "fr": "t = 3"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Écris la formule avec t = 3."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "احسب "
+                },
+                {
+                  "fr": "l'exposant"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Calcule l'exposant."
+            }
+          ],
+          "formula": "p(X \\ge t) = e^{-\\lambda t}",
+          "fill": {
+            "template": "e^(-0,15*{})",
+            "chips": [
+              "3",
+              "6",
+              "0,15"
+            ],
+            "answer": [
+              "3"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " هي طول "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عند "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La valeur est la hauteur de la courbe en t."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "e^{-0{,}28} \\approx 0{,}756"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عند سبعة تعطي "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La courbe en sept donne la valeur."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "p(X \\ge t) = e^{-\\lambda t}"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "comp",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش موش واحد ناقصها؟"
+                }
+              ],
+              "simple": "Pourquoi pas un moins elle ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "واحد ناقصها هي إنّو يطيح قبل."
+                    }
+                  ],
+                  "simple": "Un moins elle, c'est qu'il tombe en panne avant."
+                }
+              ]
+            },
+            "misconception": "mut.exponential_side_swapped"
+          },
+          {
+            "id": "mult",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نحسب "
+                },
+                {
+                  "fr": "l'exposant"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment calculer l'exposant ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "λ"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "، مع "
+                    },
+                    {
+                      "fr": "le moins"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "λ fois t, avec le signe moins."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "-0{,}04 \\times 7 = -0{,}28"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ge",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "≥"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": ">"
+                },
+                {
+                  "ar": " يبدّل؟"
+                }
+              ],
+              "simple": "≥ ou >, ça change ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "la loi exponentielle"
+                    },
+                    {
+                      "ar": " تعطي نفس "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : la loi exponentielle donne la même valeur."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m1.c_approx": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la calculatrice"
+                },
+                {
+                  "ar": " تعطي برشا أرقام: نخلّيو ثلاثة بعد الفاصل."
+                }
+              ],
+              "simple": "La calculatrice donne beaucoup de chiffres : on garde trois après la virgule."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الرقم الرابع يقول نزيدو واحد ولا لا."
+                }
+              ],
+              "simple": "Le quatrième chiffre dit si on ajoute un ou non."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "e^{-0{,}28} = 0{,}75578 \\approx 0{,}756"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "رابع رقم أصغر من خمسة: نخلّيو. خمسة ولا أكثر: نزيدو."
+              }
+            ],
+            "simple": "Quatrième chiffre plus petit que cinq : on garde. Cinq ou plus : on ajoute un."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "احسب "
+                },
+                {
+                  "fr": "la valeur exacte"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "la calculatrice"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Calcule la valeur exacte à la calculatrice."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اكتب ثلاثة أرقام بعد الفاصل، وشوف الرابع."
+                }
+              ],
+              "simple": "Écris trois chiffres après la virgule, et regarde le quatrième."
+            }
+          ],
+          "formula": "\\approx",
+          "fill": {
+            "template": "0,{}",
+            "chips": [
+              "638",
+              "637",
+              "362"
+            ],
+            "answer": [
+              "638"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l'arrondi"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " اللي نقراوها على "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'arrondi est la valeur qu'on lit sur la courbe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "e^{-0{,}28} \\approx 0{,}756"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عند سبعة."
+                    }
+                  ],
+                  "simple": "Regarde la courbe en sept."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "0{,}75578 \\approx 0{,}756"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "why3",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ثلاثة أرقام؟"
+                }
+              ],
+              "simple": "Pourquoi trois chiffres ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "10⁻³"
+                    },
+                    {
+                      "ar": " معناها ثلاثة أرقام بعد الفاصل."
+                    }
+                  ],
+                  "simple": "10⁻³ veut dire trois chiffres après la virgule."
+                }
+              ]
+            }
+          },
+          {
+            "id": "cut",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجم نقصّ بلا ما نشوف الرابع؟"
+                }
+              ],
+              "simple": "Puis-je couper sans regarder le quatrième ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: كان الرابع خمسة ولا أكثر نزيدو واحد."
+                    }
+                  ],
+                  "simple": "Non : si le quatrième est cinq ou plus, on ajoute un."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "0{,}2187 \\approx 0{,}219"
+                }
+              ]
+            },
+            "misconception": "mut.rounds_down"
+          },
+          {
+            "id": "exact",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "la valeur exacte"
+                },
+                {
+                  "ar": " زادة؟"
+                }
+              ],
+              "simple": "J'écris aussi la valeur exacte ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: "
+                    },
+                    {
+                      "fr": "la valeur exacte"
+                    },
+                    {
+                      "ar": " الأوّل، ومن بعد "
+                    },
+                    {
+                      "fr": "l'arrondi"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Oui : la valeur exacte d'abord, puis l'arrondi."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "b26st3q2": {
+      "m2.c_formula": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "la probabilité"
+                },
+                {
+                  "ar": " إنّو يفوت "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": " هي "
+                },
+                {
+                  "fr": "e^(−λt)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Loi exponentielle : la probabilité de dépasser t est e^(−λt)."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "≤ t"
+                },
+                {
+                  "ar": ": يطيح قبل "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": ". هذي واحد ناقص "
+                },
+                {
+                  "fr": "e^(−λt)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "≤ t : il tombe en panne avant t. C'est un moins e^(−λt)."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "p(T \\le 7) = 1 - e^{-0{,}04 \\times 7}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "≥ t"
+              },
+              {
+                "ar": ": "
+              },
+              {
+                "fr": "e^(−λt)"
+              },
+              {
+                "ar": ". "
+              },
+              {
+                "fr": "≤ t"
+              },
+              {
+                "ar": ": واحد ناقصها."
+              }
+            ],
+            "simple": "≥ t : e^(−λt). ≤ t : un moins elle."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "شوف "
+                },
+                {
+                  "fr": "l'événement"
+                },
+                {
+                  "ar": ": أكثر ولا أقل من "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Regarde l'événement : plus ou moins que t."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اختار الجملة الصحيحة."
+                }
+              ],
+              "simple": "Choisis la phrase juste."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تهبط من واحد للصفر: هذي "
+                    },
+                    {
+                      "fr": "p(X ≥ t)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La courbe descend de un à zéro : c'est p(X ≥ t)."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "p(T \\ge 7) = e^{-0{,}28}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "تحت "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": ": يخدم. فوقها حتّى للواحد: طاح."
+                    }
+                  ],
+                  "simple": "Sous la courbe : il marche. Au-dessus jusqu'à un : il est tombé en panne."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "p(X \\le t) = 1 - e^{-\\lambda t}"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "minus",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "le moins"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi le signe moins ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la probabilité"
+                    },
+                    {
+                      "ar": " تهبط مع الوقت."
+                    }
+                  ],
+                  "simple": "La probabilité baisse avec le temps."
+                }
+              ]
+            },
+            "misconception": "b26st3_exp_no_minus"
+          },
+          {
+            "id": "which",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نعرف "
+                },
+                {
+                  "fr": "la formule"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment choisir la formule ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "≥ t"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "e^(−λt)"
+                    },
+                    {
+                      "ar": ". "
+                    },
+                    {
+                      "fr": "≤ t"
+                    },
+                    {
+                      "ar": ": واحد ناقصها."
+                    }
+                  ],
+                  "simple": "≥ t : e^(−λt). ≤ t : un moins elle."
+                }
+              ]
+            },
+            "misconception": "mut.exponential_side_swapped"
+          },
+          {
+            "id": "t0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة تعطي في الصفر؟"
+                }
+              ],
+              "simple": "Que donne-t-elle en zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "واحد: في الأوّل يخدم."
+                    }
+                  ],
+                  "simple": "Un : au début il marche."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m2.c_eq": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعزلو "
+                },
+                {
+                  "fr": "e^(−λt)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On isole e^(−λt)."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "ln"
+                },
+                {
+                  "ar": " تهبّط "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": " ونقسمو على "
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "ln fait descendre t et on divise par λ."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "1 - e^{-0{,}04t} = 0{,}5 \\iff t = \\frac{\\ln 2}{0{,}04}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "e^a = b ⇔ a = ln b"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "eᵃ = b ⇔ a = ln b."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب "
+                },
+                {
+                  "fr": "l'équation"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Écris l'équation."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "عزل، "
+                },
+                {
+                  "fr": "ln"
+                },
+                {
+                  "ar": "، واقسم."
+                }
+              ],
+              "simple": "Isole, ln, et divise."
+            }
+          ],
+          "formula": "t = \\frac{\\ln 2}{\\lambda}",
+          "fill": {
+            "template": "t=ln({})/0,15",
+            "chips": [
+              "2",
+              "0,5",
+              "0,15"
+            ],
+            "answer": [
+              "2"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تقطع "
+                    },
+                    {
+                      "fr": "la moitié"
+                    },
+                    {
+                      "ar": " مرّة وحدة."
+                    }
+                  ],
+                  "simple": "La courbe coupe la moitié une seule fois."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "-\\ln(0{,}5) = \\ln 2"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف وين "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " في النصف."
+                    }
+                  ],
+                  "simple": "Regarde où la courbe est à la moitié."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "-\\ln(0{,}5) = \\ln 2"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ln2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "منين تجي "
+                },
+                {
+                  "fr": "ln 2"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "D'où vient ln 2 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ناقص "
+                    },
+                    {
+                      "fr": "ln(0,5)"
+                    },
+                    {
+                      "ar": " يساوي "
+                    },
+                    {
+                      "fr": "ln 2"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Moins ln(0,5) vaut ln 2."
+                }
+              ]
+            }
+          },
+          {
+            "id": "side",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "1 − e^(−λt)"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi 1 − e^(−λt) ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "يطيح قبل "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": ": هذي "
+                    },
+                    {
+                      "fr": "p(X ≤ t)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Il tombe en panne avant t : c'est p(X ≤ t)."
+                }
+              ]
+            },
+            "misconception": "mut.exponential_side_swapped"
+          },
+          {
+            "id": "sign",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": " موجب؟"
+                }
+              ],
+              "simple": "t est positif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: "
+                    },
+                    {
+                      "fr": "ln 2"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "λ"
+                    },
+                    {
+                      "ar": " موجبين."
+                    }
+                  ],
+                  "simple": "Oui : ln 2 et λ sont positifs."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m2.c_approx": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نحطّو "
+                },
+                {
+                  "fr": "la valeur exacte"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "la calculatrice"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On met la valeur exacte dans la calculatrice."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ندوّرو لثلاثة أرقام."
+                }
+              ],
+              "simple": "On arrondit à trois chiffres."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "\\frac{\\ln 2}{0{,}04} \\approx 17{,}329"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "la valeur exacte"
+              },
+              {
+                "ar": " في "
+              },
+              {
+                "fr": "la calculatrice"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La valeur exacte dans la calculatrice."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "احسب "
+                },
+                {
+                  "fr": "ln 2"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Calcule ln 2 sur λ."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "دوّر."
+                }
+              ],
+              "simple": "Arrondis."
+            }
+          ],
+          "fill": {
+            "template": "4,{}",
+            "chips": [
+              "621",
+              "620",
+              "5"
+            ],
+            "answer": [
+              "621"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "النصف متاع "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La moitié de la courbe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "\\frac{\\ln 2}{0{,}04} \\approx 17{,}329"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "قريب من سبعطاش."
+                    }
+                  ],
+                  "simple": "Près de dix-sept."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "t = \\frac{\\ln 2}{\\lambda}"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "unit",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "بشنوّة "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "t est en quoi ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بالسنين."
+                    }
+                  ],
+                  "simple": "En années."
+                }
+              ]
+            }
+          },
+          {
+            "id": "cut",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نقصّ؟"
+                }
+              ],
+              "simple": "Je coupe ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: ندوّرو."
+                    }
+                  ],
+                  "simple": "Non : on arrondit."
+                }
+              ]
+            },
+            "misconception": "mut.rounds_down"
+          },
+          {
+            "id": "ln",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نحسب "
+                },
+                {
+                  "fr": "ln 2"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment calculer ln 2 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بـ"
+                    },
+                    {
+                      "fr": "la calculatrice"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "ln 2"
+                    },
+                    {
+                      "ar": " قريب من "
+                    },
+                    {
+                      "fr": "0,693"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "À la calculatrice : ln 2 est proche de 0,693."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m2.c_months": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "العام ثناش "
+                },
+                {
+                  "fr": "mois"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une année a douze mois."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نضربو في ثناش وندوّرو للأقرب."
+                }
+              ],
+              "simple": "On multiplie par douze et on arrondit au plus proche."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "17{,}329 \\times 12 \\approx 207{,}9 \\approx 208"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "à un mois près"
+              },
+              {
+                "ar": ": العدد الصحيح الأقرب."
+              }
+            ],
+            "simple": "À un mois près : l'entier le plus proche."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اضرب "
+                },
+                {
+                  "fr": "t"
+                },
+                {
+                  "ar": " في ثناش."
+                }
+              ],
+              "simple": "Multiplie t par douze."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "دوّر للأقرب."
+                }
+              ],
+              "simple": "Arrondis au plus proche."
+            }
+          ],
+          "fill": {
+            "template": "5{}",
+            "chips": [
+              "5",
+              "6",
+              "4"
+            ],
+            "answer": [
+              "5"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "les mois"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Les mois sur la courbe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "207{,}9 \\approx 208"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نصف ولا أكثر: نطلعو."
+                    }
+                  ],
+                  "simple": "Une moitié ou plus : on monte."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "\\text{mois} = 12\\,t"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "down",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نقصّ للتحت؟"
+                }
+              ],
+              "simple": "Je coupe vers le bas ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: العدد الصحيح الأقرب."
+                    }
+                  ],
+                  "simple": "Non : l'entier le plus proche."
+                }
+              ]
+            },
+            "misconception": "mut.rounds_down"
+          },
+          {
+            "id": "why12",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ثناش؟"
+                }
+              ],
+              "simple": "Pourquoi douze ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العام فيه ثناش "
+                    },
+                    {
+                      "fr": "mois"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'année a douze mois."
+                }
+              ]
+            }
+          },
+          {
+            "id": "years",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نكتبو بالسنين و "
+                },
+                {
+                  "fr": "les mois"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment l'écrire en années et mois ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الجزء الصحيح سنين، والباقي في ثناش."
+                    }
+                  ],
+                  "simple": "La partie entière en années, le reste fois douze."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "208 = 17 \\times 12 + 4"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "b26st3q3": {
+      "m3.c_formula": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعرفو حاجة صارت: "
+                },
+                {
+                  "fr": "probabilité conditionnelle"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On sait que quelque chose a eu lieu : probabilité conditionnelle."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "l'intersection"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le numérateur"
+                },
+                {
+                  "ar": "، واللي نعرفوه في "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "L'intersection au numérateur, ce qu'on sait au dénominateur."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "p(T \\ge 12 / T \\ge 5) = \\frac{p(T \\ge 12 \\cap T \\ge 5)}{p(T \\ge 5)}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "اللي نعرفوه يقسم "
+              },
+              {
+                "fr": "l'intersection"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Ce qu'on sait divise l'intersection."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لوّج في السؤال على اللي نعرفوه."
+                }
+              ],
+              "simple": "Cherche dans la question ce qu'on sait."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "حطّو في "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Mets-le au dénominateur."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نخدمو داخل الجزء اللي نعرفوه."
+                    }
+                  ],
+                  "simple": "On travaille dans la part qu'on sait."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s1",
+                        "label": "vit 5 ans",
+                        "count": 82
+                      },
+                      {
+                        "id": "s2",
+                        "label": "panne avant",
+                        "count": 18
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "A",
+                      "label": "vit 5 ans",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "\\frac{p(T \\ge 12)}{p(T \\ge 5)}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le rectangle"
+                    },
+                    {
+                      "ar": " يولّي الجزء "
+                    },
+                    {
+                      "fr": "T ≥ 5"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le rectangle devient la part T ≥ 5."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s1",
+                        "label": "vit 5 ans",
+                        "count": 82
+                      },
+                      {
+                        "id": "s2",
+                        "label": "panne avant",
+                        "count": 18
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "A",
+                      "label": "vit 5 ans",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "p(A / B) = \\frac{p(A \\cap B)}{p(B)}"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "bottom",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شكون يجي في "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Qui va au dénominateur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اللي نعرفوه: "
+                    },
+                    {
+                      "fr": "X ≥ 3"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Ce qu'on sait : X ≥ 3."
+                }
+              ]
+            },
+            "misconception": "b26st3_cond_upside_down"
+          },
+          {
+            "id": "ign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش موش "
+                },
+                {
+                  "fr": "p(X ≥ 6)"
+                },
+                {
+                  "ar": " برك؟"
+                }
+              ],
+              "simple": "Pourquoi pas seulement p(X ≥ 6) ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعرفو إنّو خدم ثلاثة سنين: لازم نقسمو."
+                    }
+                  ],
+                  "simple": "On sait qu'il a marché trois ans : il faut diviser."
+                }
+              ]
+            },
+            "misconception": "mut.conditional_ignored"
+          },
+          {
+            "id": "word",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة الكلمة اللي تقولها؟"
+                }
+              ],
+              "simple": "Quel mot l'indique ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "Sachant"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "« Sachant »."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m3.c_meet": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اللي خدم ثنعاش عام خدم خمسة."
+                }
+              ],
+              "simple": "Celui qui a marché douze ans a marché cinq ans."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "l'intersection"
+                },
+                {
+                  "ar": " هي الحدث الأصغر."
+                }
+              ],
+              "simple": "L'intersection est l'événement le plus petit."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "(T \\ge 12) \\cap (T \\ge 5) = (T \\ge 12)"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كان "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": " داخل في "
+              },
+              {
+                "fr": "B"
+              },
+              {
+                "ar": "، "
+              },
+              {
+                "fr": "l'intersection"
+              },
+              {
+                "ar": " هي "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Si A est dans B, l'intersection est A."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لوّج على الحدث اللي داخل في الآخر."
+                }
+              ],
+              "simple": "Cherche l'événement qui est dans l'autre."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اختار الجملة الصحيحة."
+                }
+              ],
+              "simple": "Choisis la phrase juste."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الجزء الصغير داخل في الكبير."
+                    }
+                  ],
+                  "simple": "La petite part est dans la grande."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s1",
+                        "label": "vit 12 ans",
+                        "count": 62
+                      },
+                      {
+                        "id": "s2",
+                        "label": "vit 5 a 12",
+                        "count": 20
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "A",
+                      "label": "vit 12 ans",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "(T \\ge 12) \\cap (T \\ge 5) = (T \\ge 12)"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l'intersection"
+                    },
+                    {
+                      "ar": " هي الجزء الصغير."
+                    }
+                  ],
+                  "simple": "L'intersection est la petite part."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s1",
+                        "label": "vit 12 ans",
+                        "count": 62
+                      },
+                      {
+                        "id": "s2",
+                        "label": "vit 5 a 12",
+                        "count": 20
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "A",
+                      "label": "vit 12 ans",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "A \\cap B = A \\text{ si } A \\text{ est dans } B"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "big",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش موش "
+                },
+                {
+                  "fr": "X ≥ 3"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi pas X ≥ 3 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اللي خدم ثلاثة موش ديما خدم ستّة."
+                    }
+                  ],
+                  "simple": "Celui qui a marché trois ans n'a pas toujours marché six."
+                }
+              ]
+            },
+            "misconception": "b26st3_meet_larger"
+          },
+          {
+            "id": "sub",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نطرحو؟"
+                }
+              ],
+              "simple": "On soustrait ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "l'intersection"
+                    },
+                    {
+                      "ar": " حدث، موش طرح."
+                    }
+                  ],
+                  "simple": "Non : l'intersection est un événement, pas une soustraction."
+                }
+              ]
+            }
+          },
+          {
+            "id": "both",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة معناها "
+                },
+                {
+                  "fr": "l'intersection"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Que veut dire l'intersection ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الزوز يصيرو مع بعضهم."
+                    }
+                  ],
+                  "simple": "Les deux ont lieu ensemble."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m3.c_quot": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "le numérateur e^(−0,48)"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "le dénominateur e^(−0,2)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le numérateur e^(−0,48) et le dénominateur e^(−0,2)."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نطرحو "
+                },
+                {
+                  "fr": "les exposants"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On soustrait les exposants."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "\\frac{e^{-0{,}48}}{e^{-0{,}2}} = e^{-0{,}28}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "e^a / e^b = e^(a − b)"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "eᵃ / eᵇ = e^(a − b)."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب "
+                },
+                {
+                  "fr": "le quotient"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Écris le quotient."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "بسّط "
+                },
+                {
+                  "fr": "les puissances"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Simplifie les puissances."
+            }
+          ],
+          "formula": "\\frac{e^{a}}{e^{b}} = e^{a - b}",
+          "fill": {
+            "template": "e^(-0,9)/e^(-{})=e^(-0,45)",
+            "chips": [
+              "0,45",
+              "0,9",
+              "0,15"
+            ],
+            "answer": [
+              "0,45"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ما يكبرش: كأنّو يبدا من جديد."
+                    }
+                  ],
+                  "simple": "Pas de vieillissement : comme s'il recommençait."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "e^{-0{,}28} = p(T \\ge 7)"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " من خمسة تشبه "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " من الصفر."
+                    }
+                  ],
+                  "simple": "La courbe depuis cinq ressemble à la courbe depuis zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "\\frac{e^{a}}{e^{b}} = e^{a - b}"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "sub",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نطرحو؟"
+                }
+              ],
+              "simple": "Pourquoi soustraire ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "القسمة في "
+                    },
+                    {
+                      "fr": "les puissances"
+                    },
+                    {
+                      "ar": " طرح في "
+                    },
+                    {
+                      "fr": "les exposants"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La division des puissances est une soustraction des exposants."
+                }
+              ]
+            }
+          },
+          {
+            "id": "same",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نلقاو "
+                },
+                {
+                  "fr": "p(X ≥ 3)"
+                },
+                {
+                  "ar": " مرّة أخرى؟"
+                }
+              ],
+              "simple": "Pourquoi retrouve-t-on p(X ≥ 3) ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la loi exponentielle"
+                    },
+                    {
+                      "ar": " ما تكبرش."
+                    }
+                  ],
+                  "simple": "La loi exponentielle est sans vieillissement."
+                }
+              ]
+            }
+          },
+          {
+            "id": "div",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نقسمو "
+                },
+                {
+                  "fr": "les exposants"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "On divise les exposants ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: نطرحوهم."
+                    }
+                  ],
+                  "simple": "Non : on les soustrait."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "\\frac{e^{-0{,}7}}{e^{-0{,}2}} = e^{-0{,}5}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m3.c_approx": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la calculatrice"
+                },
+                {
+                  "ar": " تعطي برشا أرقام: نخلّيو ثلاثة بعد الفاصل."
+                }
+              ],
+              "simple": "La calculatrice donne beaucoup de chiffres : on garde trois après la virgule."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الرقم الرابع يقول نزيدو واحد ولا لا."
+                }
+              ],
+              "simple": "Le quatrième chiffre dit si on ajoute un ou non."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " يتبع "
+                },
+                {
+                  "fr": "la loi exponentielle"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "λ"
+                },
+                {
+                  "ar": " هذا:"
+                }
+              ],
+              "math": "\\lambda = 0{,}04",
+              "simple": "T suit une loi exponentielle avec ce λ :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "e^{-0{,}28} = 0{,}75578 \\approx 0{,}756"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "رابع رقم أصغر من خمسة: نخلّيو. خمسة ولا أكثر: نزيدو."
+              }
+            ],
+            "simple": "Quatrième chiffre plus petit que cinq : on garde. Cinq ou plus : on ajoute un."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "احسب "
+                },
+                {
+                  "fr": "la valeur exacte"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "la calculatrice"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Calcule la valeur exacte à la calculatrice."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اكتب ثلاثة أرقام بعد الفاصل، وشوف الرابع."
+                }
+              ],
+              "simple": "Écris trois chiffres après la virgule, et regarde le quatrième."
+            }
+          ],
+          "formula": "\\approx",
+          "fill": {
+            "template": "0,{}",
+            "chips": [
+              "638",
+              "637",
+              "362"
+            ],
+            "answer": [
+              "638"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l'arrondi"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " اللي نقراوها على "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'arrondi est la valeur qu'on lit sur la courbe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "e^{-0{,}28} \\approx 0{,}756"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عند سبعة."
+                    }
+                  ],
+                  "simple": "Regarde la courbe en sept."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "0{,}75578 \\approx 0{,}756"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "why3",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ثلاثة أرقام؟"
+                }
+              ],
+              "simple": "Pourquoi trois chiffres ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "10⁻³"
+                    },
+                    {
+                      "ar": " معناها ثلاثة أرقام بعد الفاصل."
+                    }
+                  ],
+                  "simple": "10⁻³ veut dire trois chiffres après la virgule."
+                }
+              ]
+            }
+          },
+          {
+            "id": "cut",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجم نقصّ بلا ما نشوف الرابع؟"
+                }
+              ],
+              "simple": "Puis-je couper sans regarder le quatrième ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: كان الرابع خمسة ولا أكثر نزيدو واحد."
+                    }
+                  ],
+                  "simple": "Non : si le quatrième est cinq ou plus, on ajoute un."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "0{,}2187 \\approx 0{,}219"
+                }
+              ]
+            },
+            "misconception": "mut.rounds_down"
+          },
+          {
+            "id": "exact",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "la valeur exacte"
+                },
+                {
+                  "ar": " زادة؟"
+                }
+              ],
+              "simple": "J'écris aussi la valeur exacte ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: "
+                    },
+                    {
+                      "fr": "la valeur exacte"
+                    },
+                    {
+                      "ar": " الأوّل، ومن بعد "
+                    },
+                    {
+                      "fr": "l'arrondi"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Oui : la valeur exacte d'abord, puis l'arrondi."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "b26st3q4": {
+      "m4.c_idea": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كل "
+                },
+                {
+                  "fr": "téléviseur"
+                },
+                {
+                  "ar": ": يخدم ثلاثة سنين ولا لا. هاذي "
+                },
+                {
+                  "fr": "épreuve de Bernoulli"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Chaque téléviseur : il marche trois ans ou non. C'est une épreuve de Bernoulli."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "خمسة "
+                },
+                {
+                  "fr": "épreuves indépendantes"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "la loi binomiale"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Cinq épreuves indépendantes : la loi binomiale."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "أربعة "
+                },
+                {
+                  "fr": "lampes indépendantes"
+                },
+                {
+                  "ar": ". كل وحدة تخدم سبعة سنين بـ"
+                },
+                {
+                  "fr": "la probabilité"
+                },
+                {
+                  "ar": " هاذي:"
+                }
+              ],
+              "math": "p(T \\ge 7) = e^{-0{,}28}",
+              "simple": "Quatre lampes indépendantes. Chacune marche sept ans avec cette probabilité :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "n = 4, \\quad p = e^{-0{,}28}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "n"
+              },
+              {
+                "ar": ": عدد "
+              },
+              {
+                "fr": "les épreuves"
+              },
+              {
+                "ar": ". "
+              },
+              {
+                "fr": "p"
+              },
+              {
+                "ar": ": "
+              },
+              {
+                "fr": "le succès"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "n : le nombre d'épreuves. p : le succès."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا النص: قدّاش من "
+                },
+                {
+                  "fr": "téléviseur"
+                },
+                {
+                  "ar": "، وشنوّة اللي "
+                },
+                {
+                  "fr": "Y"
+                },
+                {
+                  "ar": " يعدّو."
+                }
+              ],
+              "simple": "Lis le texte : combien de téléviseurs, et ce que Y compte."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "le succès"
+                },
+                {
+                  "ar": " هو اللي "
+                },
+                {
+                  "fr": "Y"
+                },
+                {
+                  "ar": " يعدّو."
+                }
+              ],
+              "simple": "Le succès est ce que Y compte."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "lampe"
+                    },
+                    {
+                      "ar": " وحدة: تخدم ولا تطيح."
+                    }
+                  ],
+                  "simple": "Une lampe : elle marche ou tombe en panne."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s1",
+                        "label": "marche",
+                        "count": 76
+                      },
+                      {
+                        "id": "s2",
+                        "label": "panne",
+                        "count": 24
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "A",
+                      "label": "marche",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "p = e^{-0{,}28}, \\quad 1 - p = 1 - e^{-0{,}28}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le succès"
+                    },
+                    {
+                      "ar": " هو الجزء اللي نعدّوه."
+                    }
+                  ],
+                  "simple": "Le succès est la part qu'on compte."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s1",
+                        "label": "marche",
+                        "count": 76
+                      },
+                      {
+                        "id": "s2",
+                        "label": "panne",
+                        "count": 24
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "A",
+                      "label": "marche",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "n \\text{ épreuves indépendantes} \\Rightarrow \\text{loi } B(n\\,;\\,p)"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "which_success",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شكون "
+                },
+                {
+                  "fr": "le succès"
+                },
+                {
+                  "ar": "، يخدم ولا يطيح؟"
+                }
+              ],
+              "simple": "Qui est le succès, il marche ou il tombe en panne ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le succès"
+                    },
+                    {
+                      "ar": " هو اللي "
+                    },
+                    {
+                      "fr": "Y"
+                    },
+                    {
+                      "ar": " يعدّو: يخدم."
+                    }
+                  ],
+                  "simple": "Le succès est ce que Y compte : il marche."
+                }
+              ]
+            },
+            "misconception": "b26st3_success_swapped"
+          },
+          {
+            "id": "order",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شكون الأوّل في "
+                },
+                {
+                  "fr": "les paramètres"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Qui vient en premier dans les paramètres ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "n"
+                    },
+                    {
+                      "ar": " الأوّل، ومن بعد "
+                    },
+                    {
+                      "fr": "p"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "n d'abord, puis p."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "B(4\\,;\\,e^{-0{,}28})"
+                }
+              ]
+            },
+            "misconception": "b26st3_params_order"
+          },
+          {
+            "id": "p",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "منين تجي "
+                },
+                {
+                  "fr": "p"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "D'où vient p ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من السؤال الأوّل: "
+                    },
+                    {
+                      "fr": "p(X ≥ 3)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "De la première question : p(X ≥ 3)."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m4.c_compute": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "au moins un"
+                },
+                {
+                  "ar": " فيه برشا حالات. العكس متاعو حالة وحدة: "
+                },
+                {
+                  "fr": "aucun"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "« Au moins un » contient beaucoup de cas. Son contraire est un seul cas : aucun."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "aucun"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "l'échec"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "la puissance"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Aucun : l'échec à la puissance."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "أربعة "
+                },
+                {
+                  "fr": "lampes indépendantes"
+                },
+                {
+                  "ar": ". كل وحدة تخدم سبعة سنين بـ"
+                },
+                {
+                  "fr": "la probabilité"
+                },
+                {
+                  "ar": " هاذي:"
+                }
+              ],
+              "math": "p(T \\ge 7) = e^{-0{,}28}",
+              "simple": "Quatre lampes indépendantes. Chacune marche sept ans avec cette probabilité :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "p(Z \\ge 1) = 1 - (1 - e^{-0{,}28})^{4}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "واحد ناقص "
+              },
+              {
+                "fr": "la puissance"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "l'échec"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Un moins la puissance de l'échec."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "l'échec"
+                },
+                {
+                  "ar": ": واحد ناقص "
+                },
+                {
+                  "fr": "p(X ≥ 3)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "L'échec : un moins p(X ≥ 3)."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ارفعو لـ"
+                },
+                {
+                  "fr": "la puissance"
+                },
+                {
+                  "ar": " ونقّصو من الواحد."
+                }
+              ],
+              "simple": "Élève-le à la puissance et retire-le de un."
+            }
+          ],
+          "formula": "p(Y \\ge 1) = 1 - (1 - p)^{n}",
+          "fill": {
+            "template": "1-(1-e^(-0,45))^{}",
+            "chips": [
+              "5",
+              "3",
+              "0,45"
+            ],
+            "answer": [
+              "5"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "aucune"
+                    },
+                    {
+                      "ar": " جزء صغير برشا، والباقي "
+                    },
+                    {
+                      "fr": "au moins une"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "« Aucune » est une toute petite part, le reste est « au moins une »."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s0",
+                        "label": "k = 0",
+                        "count": 1
+                      },
+                      {
+                        "id": "s1",
+                        "label": "k 1 a 4",
+                        "count": 99
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "none",
+                      "label": "aucune",
+                      "slices": [
+                        "s0"
+                      ]
+                    },
+                    {
+                      "id": "some",
+                      "label": "au moins une",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "1 - (1 - e^{-0{,}28})^{4} \\approx 0{,}996"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الباقي من "
+                    },
+                    {
+                      "fr": "le rectangle"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "au moins une"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le reste du rectangle est « au moins une »."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s0",
+                        "label": "k = 0",
+                        "count": 1
+                      },
+                      {
+                        "id": "s1",
+                        "label": "k 1 a 4",
+                        "count": 99
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "none",
+                      "label": "aucune",
+                      "slices": [
+                        "s0"
+                      ]
+                    },
+                    {
+                      "id": "some",
+                      "label": "au moins une",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "p(Y \\ge 1) = 1 - (1 - p)^{n}"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "pow",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش موش واحد ناقص "
+                },
+                {
+                  "fr": "p"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "la puissance"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi pas un moins p à la puissance ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "p"
+                    },
+                    {
+                      "ar": " بـ"
+                    },
+                    {
+                      "fr": "la puissance"
+                    },
+                    {
+                      "ar": " هي الكل يخدمو، موش "
+                    },
+                    {
+                      "fr": "aucun"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "p à la puissance, c'est tous marchent, pas aucun."
+                }
+              ]
+            },
+            "misconception": "mut.b26st3_success_power"
+          },
+          {
+            "id": "comp",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجم نخلّي "
+                },
+                {
+                  "fr": "aucun"
+                },
+                {
+                  "ar": " بلا الواحد ناقص؟"
+                }
+              ],
+              "simple": "Puis-je garder « aucun » sans le un moins ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "aucun"
+                    },
+                    {
+                      "ar": " عكس الجواب."
+                    }
+                  ],
+                  "simple": "Non : « aucun » est le contraire de la réponse."
+                }
+              ]
+            },
+            "misconception": "mut.b26st3_no_complement"
+          },
+          {
+            "id": "rounded",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجم نستعمل "
+                },
+                {
+                  "fr": "l'arrondi"
+                },
+                {
+                  "ar": " متاع السؤال الأوّل؟"
+                }
+              ],
+              "simple": "Puis-je utiliser l'arrondi de la première question ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "خير تستعمل "
+                    },
+                    {
+                      "fr": "la valeur exacte"
+                    },
+                    {
+                      "ar": "، باش "
+                    },
+                    {
+                      "fr": "l'arrondi"
+                    },
+                    {
+                      "ar": " يبقى صحيح."
+                    }
+                  ],
+                  "simple": "Mieux vaut la valeur exacte, pour que l'arrondi reste juste."
+                }
+              ]
+            },
+            "misconception": "mut.uses_rounded_value"
+          }
+        ]
+      },
+      "m4.c_approx": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la calculatrice"
+                },
+                {
+                  "ar": " تعطي برشا أرقام: نخلّيو ثلاثة بعد الفاصل."
+                }
+              ],
+              "simple": "La calculatrice donne beaucoup de chiffres : on garde trois après la virgule."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الرقم الرابع يقول نزيدو واحد ولا لا."
+                }
+              ],
+              "simple": "Le quatrième chiffre dit si on ajoute un ou non."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "أربعة "
+                },
+                {
+                  "fr": "lampes indépendantes"
+                },
+                {
+                  "ar": ". كل وحدة تخدم سبعة سنين بـ"
+                },
+                {
+                  "fr": "la probabilité"
+                },
+                {
+                  "ar": " هاذي:"
+                }
+              ],
+              "math": "p(T \\ge 7) = e^{-0{,}28}",
+              "simple": "Quatre lampes indépendantes. Chacune marche sept ans avec cette probabilité :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "1 - (1 - e^{-0{,}28})^{4} \\approx 0{,}996"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "رابع رقم أصغر من خمسة: نخلّيو. خمسة ولا أكثر: نزيدو."
+              }
+            ],
+            "simple": "Quatrième chiffre plus petit que cinq : on garde. Cinq ou plus : on ajoute un."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "احسب "
+                },
+                {
+                  "fr": "la valeur exacte"
+                },
+                {
+                  "ar": " بـ"
+                },
+                {
+                  "fr": "la calculatrice"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Calcule la valeur exacte à la calculatrice."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اكتب ثلاثة أرقام بعد الفاصل، وشوف الرابع."
+                }
+              ],
+              "simple": "Écris trois chiffres après la virgule, et regarde le quatrième."
+            }
+          ],
+          "formula": "\\approx",
+          "fill": {
+            "template": "0,{}",
+            "chips": [
+              "994",
+              "993",
+              "006"
+            ],
+            "answer": [
+              "994"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l'arrondi"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " اللي نقراوها على "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'arrondi est la valeur qu'on lit sur la courbe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "1 - (1 - e^{-0{,}28})^{4} \\approx 0{,}996"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " عند سبعة."
+                    }
+                  ],
+                  "simple": "Regarde la courbe en sept."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:exp(-0.04*x)",
+                  "domain": [
+                    0,
+                    40
+                  ],
+                  "range": [
+                    0,
+                    1.1
+                  ],
+                  "name": "g"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "0{,}75578 \\approx 0{,}756"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "why3",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ثلاثة أرقام؟"
+                }
+              ],
+              "simple": "Pourquoi trois chiffres ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "10⁻³"
+                    },
+                    {
+                      "ar": " معناها ثلاثة أرقام بعد الفاصل."
+                    }
+                  ],
+                  "simple": "10⁻³ veut dire trois chiffres après la virgule."
+                }
+              ]
+            }
+          },
+          {
+            "id": "cut",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجم نقصّ بلا ما نشوف الرابع؟"
+                }
+              ],
+              "simple": "Puis-je couper sans regarder le quatrième ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: كان الرابع خمسة ولا أكثر نزيدو واحد."
+                    }
+                  ],
+                  "simple": "Non : si le quatrième est cinq ou plus, on ajoute un."
+                }
+              ],
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "مثال:"
+                      }
+                    ],
+                    "simple": "Exemple :"
+                  },
+                  "math": "0{,}2187 \\approx 0{,}219"
+                }
+              ]
+            },
+            "misconception": "mut.rounds_down"
+          },
+          {
+            "id": "exact",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "la valeur exacte"
+                },
+                {
+                  "ar": " زادة؟"
+                }
+              ],
+              "simple": "J'écris aussi la valeur exacte ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: "
+                    },
+                    {
+                      "fr": "la valeur exacte"
+                    },
+                    {
+                      "ar": " الأوّل، ومن بعد "
+                    },
+                    {
+                      "fr": "l'arrondi"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Oui : la valeur exacte d'abord, puis l'arrondi."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m4.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la conclusion"
+                },
+                {
+                  "ar": " تعاود السؤال بالكلام، مع "
+                },
+                {
+                  "fr": "la valeur"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La conclusion redit la question avec des mots, avec la valeur."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نثبّتو "
+                },
+                {
+                  "fr": "l'événement"
+                },
+                {
+                  "ar": " قبل ما نكتبو."
+                }
+              ],
+              "simple": "On vérifie l'événement avant d'écrire."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "أربعة "
+                },
+                {
+                  "fr": "lampes indépendantes"
+                },
+                {
+                  "ar": ". كل وحدة تخدم سبعة سنين بـ"
+                },
+                {
+                  "fr": "la probabilité"
+                },
+                {
+                  "ar": " هاذي:"
+                }
+              ],
+              "math": "p(T \\ge 7) = e^{-0{,}28}",
+              "simple": "Quatre lampes indépendantes. Chacune marche sept ans avec cette probabilité :"
+            }
+          ],
+          "lines": [
+            {
+              "say": {
+                "ar": [
+                  {
+                    "ar": "المثال:"
+                  }
+                ],
+                "simple": "L'exemple :"
+              },
+              "math": "p(Z \\ge 1) \\approx 0{,}996"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الكلمة في السؤال تعطي "
+              },
+              {
+                "fr": "l'événement"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le mot de la question donne l'événement."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا نفس الشي مع التمرين متاعنا."
+              }
+            ],
+            "simple": "Maintenant la même chose avec notre exercice."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا الكلمة في السؤال: "
+                },
+                {
+                  "fr": "au moins un"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Lis le mot de la question : au moins un."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اختار الجملة اللي فيها نفس "
+                },
+                {
+                  "fr": "l'événement"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Choisis la phrase qui a le même événement."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل "
+                    },
+                    {
+                      "fr": "événement"
+                    },
+                    {
+                      "ar": " عندو بلاصتو في "
+                    },
+                    {
+                      "fr": "le rectangle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Chaque événement a sa place dans le rectangle."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s0",
+                        "label": "k = 0",
+                        "count": 1
+                      },
+                      {
+                        "id": "s1",
+                        "label": "k 1 a 4",
+                        "count": 99
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "none",
+                      "label": "aucune",
+                      "slices": [
+                        "s0"
+                      ]
+                    },
+                    {
+                      "id": "some",
+                      "label": "au moins une",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "المثال:"
+                      }
+                    ],
+                    "simple": "L'exemple :"
+                  },
+                  "math": "(1 - e^{-0{,}28})^{4} \\approx 0{,}004"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "aucune"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "au moins une"
+                    },
+                    {
+                      "ar": " يقسمو "
+                    },
+                    {
+                      "fr": "le rectangle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "« Aucune » et « au moins une » se partagent le rectangle."
+                }
+              ],
+              "figure": {
+                "component": "EventAreaModel",
+                "props": {
+                  "source": {
+                    "kind": "authored",
+                    "slices": [
+                      {
+                        "id": "s0",
+                        "label": "k = 0",
+                        "count": 1
+                      },
+                      {
+                        "id": "s1",
+                        "label": "k 1 a 4",
+                        "count": 99
+                      }
+                    ]
+                  },
+                  "events": [
+                    {
+                      "id": "none",
+                      "label": "aucune",
+                      "slices": [
+                        "s0"
+                      ]
+                    },
+                    {
+                      "id": "some",
+                      "label": "au moins une",
+                      "slices": [
+                        "s1"
+                      ]
+                    }
+                  ],
+                  "labels": "counts"
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "la règle"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  },
+                  "math": "\\text{au moins un} \\iff Y \\ge 1"
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "sentence",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "لازم جملة؟"
+                }
+              ],
+              "simple": "Faut-il une phrase ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: الامتحان يحب جملة فيها "
+                    },
+                    {
+                      "fr": "l'événement"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Oui : l'examen veut une phrase avec l'événement et la valeur."
+                }
+              ]
+            }
+          },
+          {
+            "id": "one",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "au moins un"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "un seul"
+                },
+                {
+                  "ar": " كيف كيف؟"
+                }
+              ],
+              "simple": "« Au moins un » et « un seul », c'est pareil ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "un seul"
+                    },
+                    {
+                      "ar": " حالة وحدة من "
+                    },
+                    {
+                      "fr": "au moins un"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : « un seul » est un seul cas de « au moins un »."
+                }
+              ]
+            },
+            "misconception": "mut.exactly_instead_of_at_least"
+          },
+          {
+            "id": "approx",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "="
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "≈"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "J'écris = ou ≈ ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "≈"
+                    },
+                    {
+                      "ar": " خاطر "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " مدوّرة."
+                    }
+                  ],
+                  "simple": "≈ parce que la valeur est arrondie."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "glossary": [
+    {
+      "id": "g_expo",
+      "match": [
+        "loi exponentielle"
+      ],
+      "reading": "loi exponentielle",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "la durée de vie"
+            },
+            {
+              "ar": " اللي ما تكبرش."
+            }
+          ],
+          "simple": "Une durée de vie sans vieillissement."
+        }
+      ],
+      "use": [
+        {
+          "ar": [
+            {
+              "fr": "la formule"
+            },
+            {
+              "ar": ":"
+            }
+          ],
+          "math": "p(X \\ge t) = e^{-\\lambda t}",
+          "simple": "La formule :"
+        }
+      ]
+    },
+    {
+      "id": "g_mois",
+      "match": [
+        "à un mois près"
+      ],
+      "reading": "à un mois près",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "العدد الصحيح الأقرب من "
+            },
+            {
+              "fr": "les mois"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "L'entier de mois le plus proche."
+        }
+      ],
+      "use": [
+        {
+          "ar": [
+            {
+              "ar": "نضربو في ثناش وندوّرو."
+            }
+          ],
+          "simple": "On multiplie par douze et on arrondit."
+        }
+      ]
+    },
+    {
+      "id": "g_sachant",
+      "match": [
+        "Sachant"
+      ],
+      "reading": "sachant que",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "حاجة نعرفوها صارت."
+            }
+          ],
+          "simple": "Quelque chose qu'on sait déjà."
+        }
+      ],
+      "use": [
+        {
+          "ar": [
+            {
+              "fr": "probabilité conditionnelle"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Probabilité conditionnelle."
+        }
+      ]
+    },
+    {
+      "id": "g_atleast",
+      "match": [
+        "au moins un"
+      ],
+      "reading": "au moins un",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "واحد ولا أكثر."
+            }
+          ],
+          "simple": "Un ou plus."
+        }
+      ],
+      "use": [
+        {
+          "ar": [
+            {
+              "ar": "نمرّو بالعكس: "
+            },
+            {
+              "fr": "aucun"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On passe par le contraire : aucun."
+        }
+      ]
+    },
+    {
+      "id": "g_indep",
+      "match": [
+        "indépendante"
+      ],
+      "reading": "de manière indépendante",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "واحد ما يأثّرش على الآخر."
+            }
+          ],
+          "simple": "L'un n'agit pas sur l'autre."
+        }
+      ],
+      "use": [
+        {
+          "ar": [
+            {
+              "fr": "la loi binomiale"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "La loi binomiale."
+        }
+      ]
+    }
+  ]
+}

@@ -37,6 +37,8 @@ import './templatesTwoUrns';
 import './templatesContinuous';
 // Pack E: sequences (docs/content/E_PACK_PLAN.md).
 import './templatesSequence';
+// Pack D: integrals (docs/content/D_PACK_PLAN.md).
+import './templatesIntegral';
 
 export const MUTATION_LIBRARIES: readonly unknown[][] = [
   baseLibrary,

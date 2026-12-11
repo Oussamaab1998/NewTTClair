@@ -68,7 +68,9 @@ describe('chapter list', () => {
       finite!.exercises.reduce((n, x) => n + x.parts.length, 0),
     ]);
     expect(
-      variables!.exercises.map(x => [x.parts, x.done, x.state, x.next]),
+      variables!.exercises
+        .filter(x => x.entry.id === 'bac2022c-sc-ex2')
+        .map(x => [x.parts, x.done, x.state, x.next]),
     ).toEqual([[['3a', '3b'], ['3a'], 'started', '3b']]);
   });
 
@@ -77,7 +79,11 @@ describe('chapter list', () => {
       '4s-se.variables-aleatoires',
       done(['bac2022c-sc-ex2', '3a'], ['bac2022c-sc-ex2', '3b']),
     )!;
-    expect(row.exercises.map(x => [x.state, x.next])).toEqual([['done', '3a']]);
+    expect(
+      row.exercises
+        .filter(x => x.entry.id === 'bac2022c-sc-ex2')
+        .map(x => [x.state, x.next]),
+    ).toEqual([['done', '3a']]);
   });
 
   it('classes without exercises yet: the programme only', () => {

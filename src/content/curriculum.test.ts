@@ -175,9 +175,11 @@ describe('curriculum map', () => {
     expect(chapterById('4s-m.probabilites')?.title.fr).toBe('Probabilités');
     expect(chapterById('3s-m.limites-et-continuite')?.domain).toBe('analysis');
     expect(chapterById('nope')).toBeNull();
-    expect(exercisesOf('4s-se.variables-aleatoires')).toEqual([
-      { id: 'bac2022c-sc-ex2', parts: ['3a', '3b'] },
-    ]);
+    // Shared exercises join this chapter as content grows (D128).
+    expect(exercisesOf('4s-se.variables-aleatoires')).toContainEqual({
+      id: 'bac2022c-sc-ex2',
+      parts: ['3a', '3b'],
+    });
     expect(exercisesOf('4s-m.coniques')).toEqual([]);
     expect(exercisesOf('nope')).toEqual([]);
     expect(chaptersOfExercise('bac2022c-sc-ex2').map(c => c.id)).toEqual([

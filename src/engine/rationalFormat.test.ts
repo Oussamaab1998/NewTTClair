@@ -111,12 +111,12 @@ describe('RatSchema: the way a rational travels in props and events', () => {
 });
 
 describe('small helpers', () => {
-  it('sameRat compares reduced tuples; equals() overflows on 1/10^12 terms', () => {
+  it('sameRat compares reduced tuples; equals() no longer overflows on 1/10^12 terms', () => {
     expect(sameRat([2, 4], [1, 2])).toBe(true);
     expect(sameRat([1, 2], [1, 3])).toBe(false);
     const a = binomialPmf(12, [7, 10], 6);
     expect(sameRat(a, binomialPmf(12, [7, 10], 6))).toBe(true);
-    expect(() => equals(a, binomialPmf(12, [7, 10], 6))).toThrow(EngineError);
+    expect(equals(a, binomialPmf(12, [7, 10], 6))).toBe(true);
   });
   it('isInteger', () => {
     expect(isInteger([6, 1])).toBe(true);

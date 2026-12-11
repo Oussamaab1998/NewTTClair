@@ -1,0 +1,770 @@
+[
+  {
+    "id": "ls3_index_for_term",
+    "skillId": "order-of-operations",
+    "category": "math",
+    "description": "Replaces uₙ by the rank n instead of the term before.",
+    "signature": "u₁ = (1/2) × 0 + 3",
+    "title": "Le rang pris pour le terme",
+    "why": "Dans la formule de uₙ₊₁, on remplace uₙ par le terme d'avant, pas par son rang.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " هو الرتبة، موش "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "n est le rang, pas le terme."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_term_shift",
+    "skillId": "order-of-operations",
+    "category": "math",
+    "description": "Uses the term being computed inside its own formula.",
+    "signature": "u₁ = (1/2)u₁ + 3",
+    "title": "Le terme calculé avec lui-même",
+    "why": "Un terme se calcule avec celui d'avant : u₁ avec u₀, u₂ avec u₁.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " يتحسب بـ اللي قبلو."
+        }
+      ],
+      "simple": "Un terme se calcule avec celui d'avant."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_counterexample_not_enough",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Thinks many terms are needed to show a sequence is not arithmetic.",
+    "signature": "calculer u₃, u₄, …",
+    "title": "Le contre-exemple jugé trop faible",
+    "why": "Pour dire « non », un seul cas qui ne marche pas suffit : deux différences différentes, et c'est fini.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "مثال واحد يكفي باش نقولو "
+        },
+        {
+          "fr": "non"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un seul contre-exemple suffit pour dire non."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_growing_means_arith",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Takes a growing sequence for an arithmetic one.",
+    "signature": "croissante donc arithmétique",
+    "title": "Croissante prise pour arithmétique",
+    "why": "Une suite arithmétique ajoute toujours le même nombre ; grandir ne suffit pas.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "arithmétique"
+        },
+        {
+          "ar": " يعني نفس "
+        },
+        {
+          "fr": "la différence"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Arithmétique veut dire la même différence."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_arith_for_geo",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Uses the arithmetic definition or formula for a geometric sequence.",
+    "signature": "vₙ₊₁ = vₙ + r",
+    "title": "Arithmétique au lieu de géométrique",
+    "why": "Une suite géométrique multiplie par la raison ; une suite arithmétique ajoute.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "géométrique"
+        },
+        {
+          "ar": ": نضربو."
+        }
+      ],
+      "simple": "Géométrique : on multiplie."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_one_ratio_enough",
+    "skillId": "writing-conclusion",
+    "category": "math",
+    "description": "Proves a sequence is geometric from one ratio.",
+    "signature": "v₁/v₀ seulement",
+    "title": "Un seul quotient pour tout n",
+    "why": "Un quotient montre un cas ; pour tout n, il faut écrire vₙ₊₁ avec vₙ.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "pour tout n"
+        },
+        {
+          "ar": ": نكتبو "
+        },
+        {
+          "fr": "vₙ₊₁"
+        },
+        {
+          "ar": " بـ "
+        },
+        {
+          "fr": "vₙ"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Pour tout n : on écrit vₙ₊₁ avec vₙ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ls3_ratio_inverse",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Takes the inverse of the ratio.",
+    "signature": "vₙ₊₁ = 2vₙ",
+    "title": "La raison inversée",
+    "why": "La suite est multipliée par la moitié à chaque pas, pas par deux : on lit le facteur mis devant.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "en facteur"
+        },
+        {
+          "ar": " قدّام "
+        },
+        {
+          "fr": "vₙ"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "la raison"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le facteur devant vₙ est la raison."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ls3_power_shift",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Writes qⁿ⁺¹ in the general term.",
+    "signature": "vₙ = v₀ qⁿ⁺¹",
+    "title": "L'exposant décalé",
+    "why": "Pour n égal à zéro, la formule doit redonner le premier terme : l'exposant est n.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " صفر لازم يعطي "
+        },
+        {
+          "fr": "v₀"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "n égal à zéro doit donner v₀."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ls3_back_sign",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Goes back from v to u with the wrong sign.",
+    "signature": "uₙ = vₙ − 6",
+    "title": "Le retour de v à u avec le mauvais signe",
+    "why": "Si vₙ est uₙ moins six, alors uₙ est vₙ plus six.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نزيدو ستّة للجيهتين."
+        }
+      ],
+      "simple": "On ajoute six des deux côtés."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_power_always_grows",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Thinks a power always grows.",
+    "signature": "(1/2)ⁿ → +∞",
+    "title": "La puissance qui grandit toujours",
+    "why": "Un nombre entre zéro et un, multiplié par lui-même, devient de plus en plus petit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نضربو في نص: يصغر."
+        }
+      ],
+      "simple": "On multiplie par un demi : il devient petit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_power_keeps_base",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Thinks the power keeps the value of its base.",
+    "signature": "(1/2)ⁿ → 1/2",
+    "title": "La puissance qui garde sa base",
+    "why": "La puissance change avec n : elle devient de plus en plus petite.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la puissance"
+        },
+        {
+          "ar": " تتبدّل مع "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La puissance change avec n."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ls3_limit_first_term",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Gives the first term as the limit.",
+    "signature": "lim vₙ = v₀",
+    "title": "Le premier terme pris pour la limite",
+    "why": "La limite parle des termes très loin, pas du premier.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "termes"
+        },
+        {
+          "ar": " بعاد."
+        }
+      ],
+      "simple": "La limite parle des termes très loin."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ls3_diff_order",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "Subtracts in the wrong order.",
+    "signature": "uₙ₊₁ − uₙ = −5(1/2)ⁿ⁺¹",
+    "title": "La différence dans le mauvais ordre",
+    "why": "On calcule le terme suivant moins le terme d'avant ; dans l'autre ordre, le signe change.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "uₙ₊₁"
+        },
+        {
+          "ar": " الأوّل، من بعد نطرحو "
+        },
+        {
+          "fr": "uₙ"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "uₙ₊₁ d'abord, puis on soustrait uₙ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_difference_size_for_sign",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Reads the sens de variation from how the difference changes.",
+    "signature": "(1/2)ⁿ⁺¹ diminue donc décroissante",
+    "title": "La taille de la différence prise pour son signe",
+    "why": "Le sens de variation se lit sur le signe de la différence, pas sur sa taille.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نقراو "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On lit le signe."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_limit_zero_constant",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Thinks a difference tending to zero makes the sequence constant.",
+    "signature": "constante",
+    "title": "Constante à cause de la limite",
+    "why": "Une suite constante a une différence nulle pour tout n ; ici, elle est toujours positive.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la différence positive"
+        },
+        {
+          "ar": " لكل "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La différence est positive pour tout n."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ls3_sum_count",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Counts n terms instead of n + 1 in the sum.",
+    "signature": "Sₙ = −10(1 − (1/2)ⁿ)",
+    "title": "Un terme de moins dans la somme",
+    "why": "De v₀ à vₙ, il y a n + 1 termes : l'exposant de la formule est n + 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "من "
+        },
+        {
+          "fr": "v₀"
+        },
+        {
+          "ar": " لـ "
+        },
+        {
+          "fr": "vₙ"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "n + 1"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "De v₀ à vₙ : n + 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_arith_sum_for_geo",
+    "skillId": "powers-rules",
+    "category": "math",
+    "description": "Uses the arithmetic sum formula for a geometric sequence.",
+    "signature": "(v₀ + vₙ)(n + 1)/2",
+    "title": "La somme arithmétique au lieu de la géométrique",
+    "why": "La moyenne du premier et du dernier terme sert pour une suite arithmétique.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "géométrique"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "la formule"
+        },
+        {
+          "ar": " فيها "
+        },
+        {
+          "fr": "qⁿ⁺¹"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Géométrique : la formule a qⁿ⁺¹."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ls3_sum_limit_zero",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Reads the limit of the terms as the limit of the sum.",
+    "signature": "lim Sₙ = 0",
+    "title": "La limite des termes prise pour celle de la somme",
+    "why": "Les termes tendent vers zéro, mais la somme s'approche d'un autre nombre : on lit la formule de Sₙ.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نقراو "
+        },
+        {
+          "fr": "la formule"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "Sₙ"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On lit la formule de Sₙ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ls3_count_sixes",
+    "skillId": "fractions-operations",
+    "category": "math",
+    "description": "Adds the constant n times instead of n + 1.",
+    "signature": "wₙ = Sₙ + 6n",
+    "title": "Un six oublié",
+    "why": "De u₀ à uₙ, il y a n + 1 termes, et chacun apporte son six.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "من "
+        },
+        {
+          "fr": "u₀"
+        },
+        {
+          "ar": " لـ "
+        },
+        {
+          "fr": "uₙ"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "n + 1 termes"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "De u₀ à uₙ : n + 1 termes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_six_once",
+    "skillId": "fractions-operations",
+    "category": "math",
+    "description": "Adds the constant only once.",
+    "signature": "wₙ = Sₙ + 6",
+    "title": "Le six ajouté une seule fois",
+    "why": "Chaque terme uₖ est vₖ plus six : le six s'ajoute autant de fois qu'il y a de termes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " فيه ستّة متاعو."
+        }
+      ],
+      "simple": "Chaque terme a son six."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_recurrence_for_threshold",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Tries to solve the inequation with the recurrence.",
+    "signature": "uₙ₊₁ = (1/2)uₙ + 3",
+    "title": "La récurrence pour trouver n",
+    "why": "La relation de récurrence ne contient pas n seul ; pour trouver n, on prend uₙ en fonction de n.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نستعملو "
+        },
+        {
+          "fr": "uₙ"
+        },
+        {
+          "ar": " بـ "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On utilise uₙ en fonction de n."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_limit_for_threshold",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Uses the limit to find a rank.",
+    "signature": "lim uₙ = 6",
+    "title": "La limite pour trouver un rang",
+    "why": "La limite dit où vont les termes, pas à partir de quel rang ils dépassent un nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la limite"
+        },
+        {
+          "ar": " ما تعطيش "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La limite ne donne pas n."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_threshold_off_by_one",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Takes the last n that fails for the first that works.",
+    "signature": "n = 8",
+    "title": "Un rang trop tôt",
+    "why": "Le rang juste avant ne vérifie pas encore l'inégalité : on essaie la puissance à ce rang.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "2ⁿ"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Essaie n dans 2ⁿ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ls3_strict_reading",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Reads n ≥ 9 as n > 9.",
+    "signature": "n = 10",
+    "title": "Le seuil lu strictement",
+    "why": "« Supérieur ou égal » contient le nombre lui-même : le plus petit entier est ce nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "n ≥ 9"
+        },
+        {
+          "ar": " فيها تسعة."
+        }
+      ],
+      "simple": "n ≥ 9 contient neuf."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-limites-suites-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

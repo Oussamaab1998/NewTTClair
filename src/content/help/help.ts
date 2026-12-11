@@ -62,6 +62,28 @@ import ex4sExpEx2 from './4s-exp-ex2.json';
 import ex4sPrimitivesEx1 from './4s-primitives-ex1.json';
 import ex4sSuitesEx1 from './4s-suites-ex1.json';
 import ex4sProbabilitesEx2 from './4s-probabilites-ex2.json';
+import ex4sVariablesEx1 from './4s-variables-ex1.json';
+import ex3sDenombrementEx4 from './3s-denombrement-ex4.json';
+import ex4sSuitesEx2 from './4s-suites-ex2.json';
+import ex3sLimitesSuitesEx3 from './3s-limites-suites-ex3.json';
+import ex3sAsymptotesEx3 from './3s-asymptotes-ex3.json';
+import ex3sGeneralitesEx3 from './3s-generalites-ex3.json';
+import ex4sDerivabiliteEx1 from './4s-derivabilite-ex1.json';
+import ex4sLnEx3 from './4s-ln-ex3.json';
+import ex4sVariablesEx2 from './4s-variables-ex2.json';
+import ex3sProbabilitesEx4 from './3s-probabilites-ex4.json';
+import exBac2026cStEx3 from './bac2026c-st-ex3.json';
+import exBac2022cStEx3 from './bac2022c-st-ex3.json';
+import ex3sNombreDeriveEx3 from './3s-nombre-derive-ex3.json';
+import ex3sEtudeEx3 from './3s-etude-ex3.json';
+import ex4sLimitesEx1 from './4s-limites-ex1.json';
+import ex4sLimitesEx2 from './4s-limites-ex2.json';
+import ex3sDeriveeEx4 from './3s-derivee-ex4.json';
+import ex3sStsiEtudeEx4 from './3s-stsi-etude-ex4.json';
+import ex4sDerivabiliteEx3 from './4s-derivabilite-ex3.json';
+import ex4sExpEx3 from './4s-exp-ex3.json';
+import exBac2025pSiEx4 from './bac2025p-si-ex4.json';
+import ex4sReciproquesEx2 from './4s-reciproques-ex2.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import {
   HelpFileSchema,
@@ -130,6 +152,28 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   '4s-primitives-ex1': ex4sPrimitivesEx1,
   '4s-suites-ex1': ex4sSuitesEx1,
   '4s-probabilites-ex2': ex4sProbabilitesEx2,
+  '4s-variables-ex1': ex4sVariablesEx1,
+  '3s-denombrement-ex4': ex3sDenombrementEx4,
+  '4s-suites-ex2': ex4sSuitesEx2,
+  '3s-limites-suites-ex3': ex3sLimitesSuitesEx3,
+  '3s-asymptotes-ex3': ex3sAsymptotesEx3,
+  '3s-generalites-ex3': ex3sGeneralitesEx3,
+  '4s-derivabilite-ex1': ex4sDerivabiliteEx1,
+  '4s-ln-ex3': ex4sLnEx3,
+  '4s-variables-ex2': ex4sVariablesEx2,
+  '3s-probabilites-ex4': ex3sProbabilitesEx4,
+  'bac2026c-st-ex3': exBac2026cStEx3,
+  'bac2022c-st-ex3': exBac2022cStEx3,
+  '3s-nombre-derive-ex3': ex3sNombreDeriveEx3,
+  '3s-etude-ex3': ex3sEtudeEx3,
+  '4s-limites-ex1': ex4sLimitesEx1,
+  '4s-limites-ex2': ex4sLimitesEx2,
+  '3s-derivee-ex4': ex3sDeriveeEx4,
+  '3s-stsi-etude-ex4': ex3sStsiEtudeEx4,
+  '4s-derivabilite-ex3': ex4sDerivabiliteEx3,
+  '4s-exp-ex3': ex4sExpEx3,
+  'bac2025p-si-ex4': exBac2025pSiEx4,
+  '4s-reciproques-ex2': ex4sReciproquesEx2,
   // new-exercise: sources
 };
 

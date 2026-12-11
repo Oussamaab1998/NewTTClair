@@ -26,7 +26,7 @@ import {
   confirmsLimit,
   makeSystem,
   startOf,
-  terms,
+  termValue,
   type SequenceSystem,
 } from '../engine/sequences';
 import { EngineError } from '../engine/rational';
@@ -106,7 +106,7 @@ export function bodyOf(
       for (const h of used) {
         const k = n + h.c;
         scope[h.letter] =
-          k < startOf(sys, h.name) ? NaN : terms(sys, h.name, k + 1)[k]!;
+          k < startOf(sys, h.name) ? NaN : termValue(sys, h.name, k);
       }
       return evaluateReal(ast, scope);
     },

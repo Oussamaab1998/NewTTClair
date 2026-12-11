@@ -70,6 +70,28 @@ import ex4sExpEx2 from '../../content/trips.4s-exp-ex2.json';
 import ex4sPrimitivesEx1 from '../../content/trips.4s-primitives-ex1.json';
 import ex4sSuitesEx1 from '../../content/trips.4s-suites-ex1.json';
 import ex4sProbabilitesEx2 from '../../content/trips.4s-probabilites-ex2.json';
+import ex4sVariablesEx1 from '../../content/trips.4s-variables-ex1.json';
+import ex3sDenombrementEx4 from '../../content/trips.3s-denombrement-ex4.json';
+import ex4sSuitesEx2 from '../../content/trips.4s-suites-ex2.json';
+import ex3sLimitesSuitesEx3 from '../../content/trips.3s-limites-suites-ex3.json';
+import ex3sAsymptotesEx3 from '../../content/trips.3s-asymptotes-ex3.json';
+import ex3sGeneralitesEx3 from '../../content/trips.3s-generalites-ex3.json';
+import ex4sDerivabiliteEx1 from '../../content/trips.4s-derivabilite-ex1.json';
+import ex4sLnEx3 from '../../content/trips.4s-ln-ex3.json';
+import ex4sVariablesEx2 from '../../content/trips.4s-variables-ex2.json';
+import ex3sProbabilitesEx4 from '../../content/trips.3s-probabilites-ex4.json';
+import exBac2026cStEx3 from '../../content/trips.bac2026c-st-ex3.json';
+import exBac2022cStEx3 from '../../content/trips.bac2022c-st-ex3.json';
+import ex3sNombreDeriveEx3 from '../../content/trips.3s-nombre-derive-ex3.json';
+import ex3sEtudeEx3 from '../../content/trips.3s-etude-ex3.json';
+import ex4sLimitesEx1 from '../../content/trips.4s-limites-ex1.json';
+import ex4sLimitesEx2 from '../../content/trips.4s-limites-ex2.json';
+import ex3sDeriveeEx4 from '../../content/trips.3s-derivee-ex4.json';
+import ex3sStsiEtudeEx4 from '../../content/trips.3s-stsi-etude-ex4.json';
+import ex4sDerivabiliteEx3 from '../../content/trips.4s-derivabilite-ex3.json';
+import ex4sExpEx3 from '../../content/trips.4s-exp-ex3.json';
+import exBac2025pSiEx4 from '../../content/trips.bac2025p-si-ex4.json';
+import ex4sReciproquesEx2 from '../../content/trips.4s-reciproques-ex2.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import type { QuestionCtx } from '../conductor/conductor';
 import type { ActOut, ConductorState, Reason } from '../conductor/types';
@@ -142,6 +164,28 @@ const SOURCES: readonly unknown[] = [
   ex4sPrimitivesEx1,
   ex4sSuitesEx1,
   ex4sProbabilitesEx2,
+  ex4sVariablesEx1,
+  ex3sDenombrementEx4,
+  ex4sSuitesEx2,
+  ex3sLimitesSuitesEx3,
+  ex3sAsymptotesEx3,
+  ex3sGeneralitesEx3,
+  ex4sDerivabiliteEx1,
+  ex4sLnEx3,
+  ex4sVariablesEx2,
+  ex3sProbabilitesEx4,
+  exBac2026cStEx3,
+  exBac2022cStEx3,
+  ex3sNombreDeriveEx3,
+  ex3sEtudeEx3,
+  ex4sLimitesEx1,
+  ex4sLimitesEx2,
+  ex3sDeriveeEx4,
+  ex3sStsiEtudeEx4,
+  ex4sDerivabiliteEx3,
+  ex4sExpEx3,
+  exBac2025pSiEx4,
+  ex4sReciproquesEx2,
   // new-exercise: sources
 ];
 export const TRIP_FILE_ISSUES: string[] = [];

@@ -1,0 +1,3244 @@
+# 7. The analysis templates and the rules the stage checks apply
+
+Several repo files merged into one upload. Each starts with a line
+«===== FILE: <repo path> =====».
+
+===== FILE: src/method/templatesFunction.ts =====
+/**
+ * Function-analysis templates (docs/exercises/EX4_ANALYSIS.md, Partie A):
+ * parity, a limit and its interpretation, a derivative, the variation table,
+ * the curve. The function is an argument written in x (`expr`, the safe
+ * parser's syntax), so a similar question is another function. Steps
+ * written with x are `expr` nodes (src/method/exprLine.ts): each of his
+ * lines must equal the one before it at every sample point. Steps answered
+ * by a sentence card (the domain, the conclusion, the interpretation, the
+ * table) have no node: their card is a pick.
+ *
+ * Every argument is checked by the engine when the graph is built, so a
+ * content mistake cannot reach a student: the parity claim (f(−x) against
+ * ±f(x) by samples), the rewritten forms against f, the limit against f far
+ * out, the derivative against the numeric derivative, f at the top point.
+ *
+ * Domain code, like the urn, tree and numbered-ball templates.
+ */
+import { toRational } from '../engine/analysis';
+import { constantPoint } from '../engine/constantPoint';
+import { exactValue } from '../engine/exactValue';
+import {
+  evaluateExact,
+  evaluateReal,
+  parseExpression,
+  type Node,
+} from '../engine/expression';
+import { EngineError, frac, type Fraction } from '../engine/rational';
+import { ratToString, sameRat } from '../engine/rationalFormat';
+import { inInterval, type Interval } from '../engine/relation';
+import { optionalInterval } from './argInterval';
+import { equalsRef, sampleRange, type ExprSpec } from './exprLine';
+import type { Graph, GraphNode, RawMutation } from './graph';
+import { registerTemplate, type Args, type Template } from './templates';
+
+const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
+const NO_VALUE: Fraction = [0, 1];
+const unique = (xs: string[]): string[] => [...new Set(xs)];
+
+// ---------------------------------------------------------------------------
+// Arguments.
+
+export function str(args: Args, key: string): string {
+  const v = args[key];
+  if (typeof v !== 'string' || v.trim() === '') {
+    throw new EngineError(`template argument ${key} must be an expression`);
+  }
+  return v;
+}
+
+export function strs(args: Args, key: string): string[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => typeof x === 'string')) {
+    throw new EngineError(`template argument ${key} must be expressions`);
+  }
+  return v as string[];
+}
+
+export function slips(args: Args, key: string): { expr: string; id: string }[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (
+    !Array.isArray(v) ||
+    !v.every(
+      x =>
+        x !== null &&
+        typeof x === 'object' &&
+        typeof (x as { expr?: unknown }).expr === 'string' &&
+        typeof (x as { id?: unknown }).id === 'string',
+    )
+  ) {
+    throw new EngineError(`template argument ${key} must be {expr, id} slips`);
+  }
+  return v as { expr: string; id: string }[];
+}
+
+function numbers(args: Args, key: string): number[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (
+    !Array.isArray(v) ||
+    !v.every(x => typeof x === 'number' && Number.isFinite(x))
+  ) {
+    throw new EngineError(`template argument ${key} must be numbers`);
+  }
+  return v as number[];
+}
+
+/**
+ * `exclude` and `on` for an ExprSpec: the points near which samples are
+ * skipped, and the interval where his lines must hold (Pack 0).
+ */
+const exclusions = (args: Args): { exclude?: number[]; on?: Interval } => {
+  const e = numbers(args, 'exclude');
+  const on = optionalInterval(args);
+  return {
+    ...(e.length > 0 && { exclude: e }),
+    ...(on !== undefined && { on }),
+  };
+};
+
+/** The printed function's name (`f`), when the content gives one. */
+function nameArg(args: Args): string | undefined {
+  const name = args.name;
+  if (name === undefined) {
+    return undefined;
+  }
+  if (typeof name !== 'string' || !/^[fghuvk\u03C6\u03C8]$/.test(name)) {
+    throw new EngineError(
+      'template argument name must be one letter: f, g, h, k, u, v, \u03C6 or \u03C8',
+    );
+  }
+  return name;
+}
+
+function fractionArg(args: Args, key: string): Fraction {
+  const a = args[key];
+  if (
+    !Array.isArray(a) ||
+    a.length !== 2 ||
+    !a.every(x => typeof x === 'number' && Number.isInteger(x)) ||
+    (a[1] as number) <= 0
+  ) {
+    throw new EngineError(`template argument ${key} must be [num, den]`);
+  }
+  return frac(a[0] as number, a[1] as number);
+}
+
+export function ast(expr: string): Node {
+  const p = parseExpression(expr, { variables: ['x'] });
+  if (!p.ok) {
+    throw new EngineError(`expression does not read: ${expr}`);
+  }
+  return p.ast;
+}
+
+const at = (n: Node, x: number): number => evaluateReal(n, { x });
+
+/** f with x replaced by (−x), as the student writes it. */
+export const negated = (expr: string): string =>
+  expr.replace(/(?<![A-Za-z])x(?![A-Za-z])/g, '(-x)');
+
+/**
+ * A number line's exact value (its forms are number lines); a form with e or
+ * ln is exact where src/engine/exactValue.ts reaches (ln 1 = 0, e⁰ = 1).
+ */
+function exactOf(expr: string): Fraction | null {
+  const plain = parseExpression(expr, { variables: [], constants: [] });
+  if (plain.ok) {
+    return evaluateExact(plain.ast) ?? exactValue(plain.ast);
+  }
+  const p = parseExpression(expr, { variables: [], constants: ['e'] });
+  return p.ok ? exactValue(p.ast) : null;
+}
+
+export function checkForms(forms: readonly string[], value: Fraction, what: string) {
+  for (const f of forms) {
+    const v = exactOf(f);
+    if (!v || !sameRat(v, value)) {
+      throw new EngineError(`${what}: ${f} is not ${value[0]}/${value[1]}`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Nodes.
+
+export function exprNode(
+  id: string,
+  card: string,
+  role: GraphNode['role'],
+  expr: ExprSpec,
+  label: string,
+): GraphNode {
+  return {
+    id,
+    planCard: card,
+    role,
+    unit: 'ratio',
+    value: NO_VALUE,
+    forms: [],
+    bareOk: false,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    label,
+    expr,
+  };
+}
+
+export function valueNode(
+  id: string,
+  card: string,
+  value: Fraction,
+  forms: string[],
+  o: { proof?: boolean; bareOk?: boolean; label: string },
+): GraphNode {
+  return {
+    id,
+    planCard: card,
+    role: 'result',
+    unit: 'ratio',
+    value,
+    forms,
+    bareOk: o.bareOk === true,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    ...(o.proof === true && { proof: true }),
+    label: o.label,
+  };
+}
+
+export function graphOf(
+  id: string,
+  cards: readonly string[],
+  nodes: GraphNode[],
+  roads: readonly RawMutation[] = [],
+): Graph {
+  return {
+    spec: SPEC,
+    order: 'unordered',
+    nodes,
+    template: id,
+    cards,
+    domain: 'analysis',
+    mutate: (nd: GraphNode) => roads.filter(r => r.nodeId === nd.id),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// fn_parity: the domain is symmetric (a pick), f(−x) written down to ±f(x)
+// (lines), the conclusion (a pick).
+
+function buildParity(args: Args): Graph {
+  const expr = str(args, 'expr');
+  const parity = args.parity === 'odd' ? 'odd' : 'even';
+  const opposite = `-(${expr})`;
+  const spec: ExprSpec = {
+    variable: 'x',
+    ref: negated(expr),
+    goals: unique([parity === 'even' ? expr : opposite, ...strs(args, 'goals')]),
+    goalNames:
+      parity === 'even' ? ['f(x)', 'g(x)', 'h(x)'] : ['-f(x)', '-g(x)', '-h(x)'],
+    knownWrong: [
+      // The other parity's form: f(−x) = −f(x) for an even f, and back.
+      { expr: parity === 'even' ? opposite : expr, id: 'odd_for_even' },
+      ...slips(args, 'knownWrong'),
+    ],
+    // f(x) is known before he writes: f(−x) = f(x) alone proves nothing.
+    given: true,
+  };
+  if (!equalsRef(spec, spec.goals[0]!)) {
+    throw new EngineError(`fn_parity: f(-x) is not ${spec.goals[0]}`);
+  }
+  for (const g of spec.goals) {
+    if (!equalsRef(spec, g)) {
+      throw new EngineError(`fn_parity: the goal ${g} is not f(-x)`);
+    }
+  }
+  return graphOf('fn_parity', ['domain', 'rewrite', 'conclude'], [
+    exprNode('parity_line', 'rewrite', 'result', spec, 'f(-x)'),
+  ]);
+}
+
+// ---------------------------------------------------------------------------
+// fn_limit: f rewritten in a form whose limit reads (lines), the limit as a
+// number line (`0/(0+1)`), its interpretation (a pick).
+
+function buildLimit(args: Args): Graph {
+  const expr = str(args, 'expr');
+  const limit = fractionArg(args, 'limit');
+  const goals = strs(args, 'goals');
+  const limitForms = strs(args, 'limitForms');
+  const name = nameArg(args) ?? 'f';
+  if (goals.length === 0 || limitForms.length === 0) {
+    throw new EngineError('fn_limit needs goals and limitForms');
+  }
+  const spec: ExprSpec = {
+    variable: 'x',
+    ref: expr,
+    goals,
+    goalNames: [],
+    knownWrong: slips(args, 'knownWrong'),
+  };
+  for (const g of goals) {
+    if (!equalsRef(spec, g)) {
+      throw new EngineError(`fn_limit: the form ${g} is not f`);
+    }
+  }
+  const far = at(ast(expr), args.toward === '-inf' ? -40 : 40);
+  if (Math.abs(far - limit[0] / limit[1]) > 1e-6) {
+    throw new EngineError(`fn_limit: f does not tend to ${limit[0]}/${limit[1]}`);
+  }
+  checkForms(limitForms, limit, 'fn_limit');
+  const roads: RawMutation[] = slips(args, 'limitSlips').map(x => ({
+    id: x.id,
+    nodeId: 'limit',
+    expr: x.expr,
+  }));
+  return graphOf(
+    'fn_limit',
+    ['rewrite', 'limit', 'interpret'],
+    [
+      // Read back with the printed name (`lim g`); f when none is given.
+      exprNode('limit_form', 'rewrite', 'part', spec, `${name}(x)`),
+      valueNode('limit', 'limit', limit, limitForms, {
+        proof: true,
+        label: `\\lim ${name}`,
+      }),
+    ],
+    roads,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// fn_derivative: the rule (a pick), the derivative of the denominator
+// (lines), f′ written down to the « Montrer que » form (lines).
+
+function derivativeAt(n: Node, x: number): number {
+  const h = 1e-5;
+  return (at(n, x + h) - at(n, x - h)) / (2 * h);
+}
+
+/** Fewest points where a derivative must be compared before it is trusted. */
+const MIN_DERIVATIVE_POINTS = 4;
+
+/**
+ * The points where a derivative is compared: a few fixed ones, then 31
+ * spread over `on` (or [−10, 10]), never near an `exclude`d point.
+ */
+function derivativePoints(
+  skip: { exclude?: readonly number[]; on?: Interval },
+  extra: readonly number[] = [],
+): number[] {
+  const [lo, hi] = sampleRange(
+    skip.on ?? { from: -10, to: 10, fromOpen: false, toOpen: false },
+  );
+  // Offsets that are not round numbers, kept off the excluded points (the
+  // numeric derivative is poor right next to a pole).
+  const near = (x: number, r: number) =>
+    (skip.exclude ?? []).some(e => Math.abs(x - e) < r);
+  const spread = Array.from(
+    { length: 31 },
+    (_, k) => lo + ((hi - lo) * (k + 0.37)) / 31,
+  ).filter(x => !near(x, 0.05));
+  return [...extra, -2, -0.7, 0, 0.4, 1.3, ...spread].filter(
+    x =>
+      !near(x, 1e-3) && (skip.on === undefined || inInterval(skip.on, x)),
+  );
+}
+
+/**
+ * `d` is the derivative of `f`, by the numeric derivative wherever f is
+ * defined around the point. A point where f is not defined (ln x at x ≤ 0)
+ * proves nothing: too few defined points is an error, never a silent pass
+ * (Pack 0 fix 0.1: the load check used to compare NaN and pass).
+ */
+function checkDerivative(
+  f: Node,
+  d: Node,
+  points: readonly number[],
+  what: string,
+): void {
+  let compared = 0;
+  for (const x of points) {
+    const want = derivativeAt(f, x);
+    if (!Number.isFinite(want)) {
+      // f is not defined around x: nothing to compare here.
+      continue;
+    }
+    const got = at(d, x);
+    // Where f is defined around x, the target must be too: a pole of the
+    // target there must be named in `exclude`.
+    if (
+      !Number.isFinite(got) ||
+      Math.abs(want - got) > 1e-5 * Math.max(1, Math.abs(want))
+    ) {
+      throw new EngineError(`${what} at ${x}`);
+    }
+    compared++;
+  }
+  if (compared < MIN_DERIVATIVE_POINTS) {
+    throw new EngineError(
+      `${what.replace(/ is not .*/, '')}: compared at only ${compared} points where both are defined (give \`on\`)`,
+    );
+  }
+}
+
+/**
+ * The derivative's printed name (`f'` by default): `f''` for f″, `(f^-1)'`
+ * for (f⁻¹)′ (Pack 0 fix 0.6). His line may end on `name(x)`.
+ */
+function derivativeName(args: Args): string {
+  const v = args.derivative;
+  if (v === undefined) {
+    return "f'";
+  }
+  if (
+    typeof v !== 'string' ||
+    !/^(?:[fghuvk\u03C6\u03C8]'{1,2}|\([fghuvk]\^-1\)')$/.test(v)
+  ) {
+    throw new EngineError(
+      "template argument derivative must be f', f'' or (f^-1)' (any of f, g, h, k, u, v)",
+    );
+  }
+  return v;
+}
+
+function buildDerivative(args: Args): Graph {
+  const expr = str(args, 'expr');
+  const target = str(args, 'target');
+  const inner = str(args, 'inner');
+  const innerOf = str(args, 'innerOf');
+  const f = ast(expr);
+  const t = ast(target);
+  // `exclude`: the points (a pole of f) near which no check is made; `on`:
+  // the interval where f is studied (its lines are sampled there too).
+  const skip = exclusions(args);
+  const dName = derivativeName(args);
+  const points = derivativePoints(skip);
+  checkDerivative(f, t, points, `fn_derivative: the target is not ${dName}`);
+  checkDerivative(
+    ast(innerOf),
+    ast(inner),
+    points,
+    `fn_derivative: ${inner} is not (${innerOf})'`,
+  );
+  const innerSpec: ExprSpec = {
+    variable: 'x',
+    ref: inner,
+    goals: [inner, ...strs(args, 'innerGoals')],
+    knownWrong: slips(args, 'innerWrong'),
+    ...skip,
+  };
+  const spec: ExprSpec = {
+    variable: 'x',
+    ref: target,
+    goals: unique([target, ...strs(args, 'goals')]),
+    goalNames: [`${dName}(x)`],
+    knownWrong: slips(args, 'knownWrong'),
+    // The « Montrer que » form: the derivative's calculation comes first
+    // (a « Calculer » similar question asks for it too, as on the copy).
+    given: true,
+    ...skip,
+  };
+  return graphOf('fn_derivative', ['rule', 'inner', 'derive'], [
+    exprNode('inner_d', 'inner', 'part', innerSpec, "v'(x)"),
+    exprNode('deriv', 'derive', 'result', spec, `${dName}(x)`),
+  ]);
+}
+
+// ---------------------------------------------------------------------------
+// fn_variation / fn_sketch: the value at the top point is the one line; the
+// sign of f′, the ends, the table, the symmetry and the asymptote are picks.
+
+/**
+ * A value that is not a fraction (2 − 2 ln 2, e − 1 − 1/e): an exact line
+ * with no x, compared to `exact` at a relative 10⁻¹², ending on `exact` or
+ * one of `forms` (pack A, `line.exact_real`).
+ */
+export function exactValueNode(
+  id: string,
+  card: string,
+  exact: string,
+  forms: readonly string[],
+  label: string,
+  knownWrong: ExprSpec['knownWrong'] = [],
+): GraphNode {
+  const spec: ExprSpec = {
+    variable: 'x',
+    exact: true,
+    ref: exact,
+    goals: unique([exact, ...forms]),
+    goalNames: [label],
+    knownWrong,
+  };
+  for (const g of spec.goals) {
+    if (!equalsRef(spec, g)) {
+      throw new EngineError(`${label}: the form ${g} is not ${exact}`);
+    }
+  }
+  for (const w of knownWrong) {
+    if (equalsRef(spec, w.expr)) {
+      throw new EngineError(`${label}: the known wrong ${w.expr} is not wrong`);
+    }
+  }
+  return exprNode(id, card, 'result', spec, label);
+}
+
+/**
+ * The top point's value line; none when the content gives no `top` (a
+ * monotone function: the cards sign, ends and table are picks).
+ */
+function topNode(
+  args: Args,
+  card: string,
+  key = 'top',
+): { node: GraphNode | null; roads: RawMutation[] } {
+  const exactArg = args[`${key}Exact`];
+  if (args[key] === undefined && exactArg === undefined) {
+    return { node: null, roads: [] };
+  }
+  // The second extremum's own arguments (`at2`, `top2Forms`…); `expr2` when
+  // it sits on another piece of a function defined in pieces.
+  const sfx = key === 'top' ? '' : key.slice(3);
+  const expr =
+    sfx !== '' && args[`expr${sfx}`] !== undefined
+      ? str(args, `expr${sfx}`)
+      : str(args, 'expr');
+  const atArg = args[`at${sfx}`];
+  // `at`: a number, or a constant with π (`"pi/6"`), printed π/6.
+  const point = typeof atArg === 'string' ? constantPoint(atArg) : null;
+  if (typeof atArg === 'string' && !point) {
+    throw new EngineError(`template argument at${sfx} must be a number or a constant ("pi/6")`);
+  }
+  const x0 = point ? point.value : typeof atArg === 'number' ? atArg : 0;
+  const x0Text = point ? point.text : String(x0);
+  // Read back with the printed name (`g(0) = 0`); f when none is given.
+  const label = `${nameArg(args) ?? 'f'}(${x0Text})`;
+  // `topExact` (`top2Exact`): a top value that is not a fraction
+  // (2 − 2 ln 2, (3/2)e^(−1/3)), an exact line (pack A, rule 19 of B1).
+  if (exactArg !== undefined) {
+    if (args[key] !== undefined) {
+      throw new EngineError(`fn_variation: give ${key} or ${key}Exact, not both`);
+    }
+    const exact = str(args, `${key}Exact`);
+    const want = at(ast(expr), x0);
+    const got = at(ast(exact), 0);
+    if (
+      !Number.isFinite(got) ||
+      Math.abs(want - got) > 1e-12 * Math.max(1, Math.abs(want))
+    ) {
+      throw new EngineError(`the ${key} value ${exact} is not f(${x0Text})`);
+    }
+    const roads = slips(args, `${key}Slips`);
+    return {
+      node: exactValueNode(key, card, exact, strs(args, `${key}Forms`), label, roads),
+      roads: [],
+    };
+  }
+  const top = fractionArg(args, key);
+  const topForms = strs(args, `${key}Forms`);
+  if (Math.abs(at(ast(expr), x0) - top[0] / top[1]) > 1e-9) {
+    throw new EngineError(`the ${key} value is not f(${x0})`);
+  }
+  checkForms(topForms, top, key);
+  return {
+    node: valueNode(key, card, top, unique([...topForms]), {
+      bareOk: true,
+      label,
+    }),
+    roads: slips(args, `${key}Slips`).map(x => ({
+      id: x.id,
+      nodeId: key,
+      expr: x.expr,
+    })),
+  };
+}
+
+/**
+ * The cards of fn_variation; `top2` is the second extremum (Pack 0 fix
+ * 0.4: a table with a maximum and a minimum), only when `top2` is given.
+ */
+export const VARIATION_CARDS = ['sign', 'top', 'top2', 'ends', 'table'] as const;
+
+function buildVariation(args: Args): Graph {
+  const first = topNode(args, 'top');
+  const second = topNode(args, 'top2', 'top2');
+  if (second.node && !first.node) {
+    throw new EngineError('fn_variation: top2 needs top');
+  }
+  return graphOf(
+    'fn_variation',
+    second.node ? VARIATION_CARDS : VARIATION_CARDS.filter(c => c !== 'top2'),
+    [first.node, second.node].filter((n): n is GraphNode => n !== null),
+    [...first.roads, ...second.roads],
+  );
+}
+
+function buildSketch(args: Args): Graph {
+  const { node, roads } = topNode(args, 'top');
+  return graphOf(
+    'fn_sketch',
+    ['symmetry', 'asymptote', 'top'],
+    node ? [node] : [],
+    roads,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// fn_rewrite: « Vérifier que f(x) = … »: the idea (a pick), f written down to
+// the printed form (lines, the calculation first: the form is known, D99),
+// the conclusion (a pick).
+
+export const REWRITE_CARDS = ['idea', 'rewrite', 'conclude'] as const;
+
+function buildRewrite(args: Args): Graph {
+  const ref = typeof args.ref === 'string' ? str(args, 'ref') : str(args, 'expr');
+  const target = str(args, 'target');
+  const name = nameArg(args);
+  const spec: ExprSpec = {
+    variable: 'x',
+    ref,
+    goals: unique([target, ...strs(args, 'goals')]),
+    knownWrong: slips(args, 'knownWrong'),
+    // The form is printed: written alone it is a copy of the question.
+    // `given: false` (Pack 0 fix 0.5): a « Mettre sous forme canonique »
+    // whose form he finds; then it is no chip either.
+    given: args.given !== false,
+    ...exclusions(args),
+  };
+  for (const g of spec.goals) {
+    if (!equalsRef(spec, g)) {
+      throw new EngineError(`fn_rewrite: ${g} is not ${ref}`);
+    }
+  }
+  for (const w of spec.knownWrong) {
+    if (equalsRef(spec, w.expr)) {
+      throw new EngineError(`fn_rewrite: the known wrong ${w.expr} is not wrong`);
+    }
+  }
+  // Named by a formula, his line on the way is read back «f(x) = …».
+  const { label, ...node } = exprNode(
+    'rewrite_line',
+    'rewrite',
+    'result',
+    spec,
+    name ? `${name}(x)` : '',
+  );
+  const graph = graphOf('fn_rewrite', REWRITE_CARDS, [
+    {
+      ...node,
+      ...(name !== undefined && label !== undefined && { label }),
+      nameKey: 'relationNode.rewrite',
+    },
+  ]);
+  // « Vérifier que f(x) = … » prints both: piece chips of each.
+  return {
+    ...graph,
+    printed: args.given === false ? [ref] : unique([ref, target]),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// fn_tangent: the tangent at the point of abscissa a: f′(a) (a value line),
+// an optional pick (« T est parallèle à Δ »), f(a) (a value line), then
+// y = f′(a)(x − a) + f(a) written with the numbers down to the printed
+// equation (a line with x; « T : y = » stays on the paper skeleton, a line
+// with y reads nothing), an optional closing pick.
+
+export const TANGENT_CARDS = [
+  'slope',
+  'parallel',
+  'value',
+  'line',
+  'conclude',
+] as const;
+
+/** The exact value of an expression in x at the rational point a (ln 1 = 0, e⁰ = 1). */
+function exactAt(n: Node, a: number, what: string): Fraction {
+  const q = frac(Math.round(a * 1e6), 1e6);
+  // Past the identities (√3 sin 0, cos(π/3)): the value read as a real, as
+  // a value line reads it (lineChain.ts realValue), a small fraction or none.
+  const r = at(n, a);
+  const v =
+    exactValue(n, { x: q }) ??
+    (Number.isFinite(r)
+      ? toRational(r, { maxDen: 1000, tol: 1e-11 * Math.max(1, Math.abs(r)) })
+      : null);
+  if (!v) {
+    throw new EngineError(
+      `fn_tangent: ${what} at ${a} is not a rational the engine can confirm`,
+    );
+  }
+  return v;
+}
+
+function buildTangent(args: Args): Graph {
+  const expr = str(args, 'expr');
+  const deriv = str(args, 'deriv');
+  const target = str(args, 'target');
+  const name = nameArg(args) ?? 'f';
+  // `at`: a number, or a constant (`"e"`, `"pi/6"`: pack A, 4sab-ln-2 B3b).
+  const atPoint =
+    typeof args.at === 'string' ? constantPoint(args.at) : null;
+  if (
+    !(typeof args.at === 'number' && Number.isFinite(args.at)) &&
+    atPoint === null
+  ) {
+    throw new EngineError('template argument at must be a number or a constant ("e", "pi/6")');
+  }
+  const a = atPoint ? atPoint.value : (args.at as number);
+  // How a is written in his lines (the engine's syntax) and read back.
+  const aSrc = atPoint ? String(args.at) : String(a);
+  const f = ast(expr);
+  const d = ast(deriv);
+  // `deriv` is f′: against the numeric derivative near a and at points
+  // spread where f is defined (too few such points is an error, Pack 0).
+  checkDerivative(
+    f,
+    d,
+    derivativePoints(exclusions(args), [a, a - 0.5, a + 0.5, a + 1.3]),
+    `fn_tangent: ${deriv} is not f'`,
+  );
+  // `slopeExact`: f′(a) when it is not a fraction (2√3), as an exact
+  // expression with no x, checked against f′(a); the slope step is then a
+  // line read by samples, like the equation.
+  const slopeExact =
+    typeof args.slopeExact === 'string' ? str(args, 'slopeExact') : null;
+  if (slopeExact !== null) {
+    const want = at(d, a);
+    const got = at(ast(slopeExact), 0);
+    if (
+      !Number.isFinite(got) ||
+      Math.abs(want - got) > 1e-9 * Math.max(1, Math.abs(want))
+    ) {
+      throw new EngineError(`fn_tangent: ${slopeExact} is not ${name}'(${a})`);
+    }
+  }
+  const slope = slopeExact === null ? exactAt(d, a, `${name}'`) : null;
+  // `valueExact`: f(a) when it is not a fraction (e − 1 − 1/e), like
+  // `slopeExact` (pack A, `line.exact_real`).
+  const valueExact =
+    typeof args.valueExact === 'string' ? str(args, 'valueExact') : null;
+  if (valueExact !== null) {
+    const want = at(f, a);
+    const got = at(ast(valueExact), 0);
+    if (
+      !Number.isFinite(got) ||
+      Math.abs(want - got) > 1e-12 * Math.max(1, Math.abs(want))
+    ) {
+      throw new EngineError(`fn_tangent: ${valueExact} is not ${name}(${aSrc})`);
+    }
+  }
+  const value = valueExact === null ? exactAt(f, a, name) : null;
+  const slopeForms = strs(args, 'slopeForms');
+  const valueForms = strs(args, 'valueForms');
+  if (slope) {
+    checkForms(slopeForms, slope, 'fn_tangent slopeForms');
+  }
+  if (value) {
+    checkForms(valueForms, value, 'fn_tangent valueForms');
+  }
+  const num = (q: Fraction): string => `(${ratToString(q)})`;
+  const slopeRef = slope ? num(slope) : `(${slopeExact})`;
+  const slopeText = slope ? ratToString(slope) : String(slopeExact);
+  const valueRef = value ? num(value) : `(${valueExact})`;
+  const valueText = value ? ratToString(value) : String(valueExact);
+  const ref = `${slopeRef}*(x-(${aSrc}))+${valueRef}`;
+  const spec: ExprSpec = {
+    variable: 'x',
+    ref,
+    goals: unique([target, ...strs(args, 'goals')]),
+    knownWrong: slips(args, 'knownWrong'),
+    // The equation is printed (« Montrer que T a pour équation y = x »), and
+    // a « Déterminer » asks for it too: the numbers put in come first.
+    given: true,
+    ...exclusions(args),
+  };
+  for (const g of spec.goals) {
+    if (!equalsRef(spec, g)) {
+      throw new EngineError(
+        `fn_tangent: ${g} is not ${slopeText}(x - ${aSrc}) + ${valueText}`,
+      );
+    }
+  }
+  for (const w of spec.knownWrong) {
+    if (equalsRef(spec, w.expr)) {
+      throw new EngineError(`fn_tangent: the known wrong ${w.expr} is not wrong`);
+    }
+  }
+  const plainOf = (q: Fraction) => ratToString(q);
+  const roads: RawMutation[] = [
+    ...slips(args, 'slopeSlips').map(x => ({ id: x.id, nodeId: 'slope', expr: x.expr })),
+    ...slips(args, 'valueSlips').map(x => ({ id: x.id, nodeId: 'value', expr: x.expr })),
+  ];
+  const aText = atPoint ? atPoint.text : String(a).replace('.', ',');
+  const exactNode = (id: string, exact: string, forms: string[], label: string) =>
+    exactValueNode(id, id, exact, forms, label);
+  return graphOf(
+    'fn_tangent',
+    TANGENT_CARDS,
+    [
+      slope
+        ? {
+            ...valueNode('slope', 'slope', slope, unique([...slopeForms, plainOf(slope)]), {
+              bareOk: true,
+              label: `${name}'(${aText})`,
+            }),
+            nameKey: 'tangentNode.slope',
+          }
+        : {
+            ...exactNode('slope', String(slopeExact), slopeForms, `${name}'(${aText})`),
+            nameKey: 'tangentNode.slope',
+          },
+      value
+        ? {
+            ...valueNode('value', 'value', value, unique([...valueForms, plainOf(value)]), {
+              bareOk: true,
+              label: `${name}(${aText})`,
+            }),
+            nameKey: 'tangentNode.value',
+          }
+        : {
+            ...exactNode('value', String(valueExact), valueForms, `${name}(${aText})`),
+            nameKey: 'tangentNode.value',
+          },
+      {
+        ...exprNode('line', 'line', 'result', spec, 'y'),
+        nameKey: 'tangentNode.line',
+      },
+    ],
+    roads,
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+/** Built once per arguments: the graph is read on every act, and never changed. */
+const CACHE = new Map<string, Graph>();
+
+const template = (
+  id: string,
+  cardKeys: readonly string[],
+  build: (args: Args) => Graph,
+): Template => ({
+  id,
+  cardKeys,
+  build(args) {
+    const key = `${id}|${JSON.stringify(args)}`;
+    let g = CACHE.get(key);
+    if (!g) {
+      const built = build(args);
+      // The function's definition is printed in every statement of these
+      // templates ("Soit f la fonction définie par…"); a target is not
+      // always printed ("Calculer f′(x)"), so it is never a chip, unless
+      // the template says what its statement prints (fn_rewrite).
+      // `hidden: true` (Pack 0 fix 0.9): the formula is not in the
+      // statement (an annex curve, or any g with g(1) = 3 and g′(1) = −2 for
+      // a tangent from given values): it checks his lines, never a chip.
+      g =
+        args.hidden === true
+          ? { ...built, printed: [] }
+          : built.printed === undefined && typeof args.expr === 'string'
+          ? { ...built, printed: [args.expr] }
+          : built;
+      CACHE.set(key, g);
+    }
+    return g;
+  },
+});
+
+export const FUNCTION_TEMPLATE_IDS = [
+  'fn_parity',
+  'fn_limit',
+  'fn_derivative',
+  'fn_variation',
+  'fn_sketch',
+  'fn_rewrite',
+  'fn_tangent',
+] as const;
+
+registerTemplate(
+  template('fn_parity', ['domain', 'rewrite', 'conclude'], buildParity),
+);
+registerTemplate(
+  template('fn_limit', ['rewrite', 'limit', 'interpret'], buildLimit),
+);
+registerTemplate(
+  template('fn_derivative', ['rule', 'inner', 'derive'], buildDerivative),
+);
+registerTemplate(
+  template('fn_variation', VARIATION_CARDS, buildVariation),
+);
+registerTemplate(
+  template('fn_sketch', ['symmetry', 'asymptote', 'top'], buildSketch),
+);
+registerTemplate(template('fn_rewrite', REWRITE_CARDS, buildRewrite));
+registerTemplate(template('fn_tangent', TANGENT_CARDS, buildTangent));
+
+===== FILE: src/method/templatesLimit.ts =====
+/**
+ * The limit template `fn_limit_lines` (docs/LIM_RELATION_LINES_PLAN.md 3.1,
+ * D109): a limit written in lim lines, judged by src/method/limitLine.ts.
+ * Its arguments are a superset of `fn_limit`'s, so a question moves from one
+ * to the other by its id and `at`.
+ *
+ * Cards: `rewrite` (lim lines down to a body with no forme indéterminée:
+ * node `limit_form`, only when the engine finds a forme indéterminée at the
+ * point; otherwise the card is the content's pick «pas de forme
+ * indéterminée»), `limit` (the value: node `limit`, after the rewriting's
+ * work), `interpret` (a pick).
+ *
+ * Every argument is checked by the engine when the graph is built, so a
+ * content mistake throws (EngineError) and cannot reach a student: the
+ * function reads, the limit is the engine's (`limitOf`; an unknown or
+ * missing limit is refused), each rewritten goal is the function near the
+ * point with no forme indéterminée, each known wrong rewriting differs near
+ * the point, each value slip differs from the limit, each lemma has a limit
+ * the engine knows and each of its slips differs from it.
+ *
+ * Domain code, like the function templates.
+ */
+import { constantPoint } from '../engine/constantPoint';
+import { evaluateExtended } from '../engine/extendedReal';
+import { parseExpression, type Node } from '../engine/expression';
+import {
+  checkLimit,
+  limitOf,
+  needsWork,
+  sameNear,
+  type LimitAt,
+} from '../engine/limit';
+import { EngineError, type Fraction } from '../engine/rational';
+import type { Graph, GraphNode } from './graph';
+import {
+  limHead,
+  limitAtOf,
+  limitContent,
+  renameLetter,
+  substituteParam,
+  usesLetter,
+  wrapped,
+  type LimitSpec,
+  type ValueText,
+} from './limitLine';
+import { LINE_LETTERS } from './lineLetters';
+import { lineLatex } from './lineChain';
+import { substituteNames } from './lineSides';
+import { registerTemplate, type Args, type Template } from './templates';
+
+const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
+const NO_VALUE: Fraction = [0, 1];
+
+// ---------------------------------------------------------------------------
+// Arguments.
+
+function str(args: Args, key: string): string {
+  const v = args[key];
+  if (typeof v !== 'string' || v.trim() === '') {
+    throw new EngineError(`template argument ${key} must be an expression`);
+  }
+  return v;
+}
+
+function strs(args: Args, key: string): string[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => typeof x === 'string')) {
+    throw new EngineError(`template argument ${key} must be expressions`);
+  }
+  return v as string[];
+}
+
+function pairs<K extends string>(
+  args: Args,
+  key: string,
+  field: K,
+): ({ id: string } & Record<K, string>)[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (
+    !Array.isArray(v) ||
+    !v.every(
+      x =>
+        x !== null &&
+        typeof x === 'object' &&
+        typeof (x as Record<string, unknown>)[field] === 'string' &&
+        typeof (x as { id?: unknown }).id === 'string',
+    )
+  ) {
+    throw new EngineError(
+      `template argument ${key} must be {${field}, id} slips`,
+    );
+  }
+  return v as ({ id: string } & Record<K, string>)[];
+}
+
+function numbers(args: Args, key: string): number[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => typeof x === 'number')) {
+    throw new EngineError(`template argument ${key} must be numbers`);
+  }
+  return v as number[];
+}
+
+/** `at`: "+inf", "-inf", a number or a number as text; else fn_limit's `toward`. */
+function pointOf(args: Args): LimitSpec['point'] {
+  const v =
+    args.at ?? (args.toward === '-inf' ? '-inf' : args.toward ?? '+inf');
+  if (v === '+inf' || v === '-inf') {
+    return v;
+  }
+  const n =
+    typeof v === 'number'
+      ? v
+      : typeof v === 'string'
+      ? constantPoint(v)?.value ?? NaN
+      : NaN;
+  if (!Number.isFinite(n)) {
+    throw new EngineError(
+      'template argument at must be "+inf", "-inf", a number or a constant ("pi/2")',
+    );
+  }
+  return n;
+}
+
+/** The point as the board prints it when content writes it with π (`"pi/2"` → π/2). */
+/** A point written with π or e is printed as written (π/2, e), never 1,5707… or 2,718… */
+function pointNameOf(args: Args): string | undefined {
+  const v = args.at;
+  return typeof v === 'string' && /pi|\be\b/.test(v)
+    ? constantPoint(v)?.text
+    : undefined;
+}
+
+function sideOf(args: Args, point: LimitSpec['point']): LimitSpec['side'] {
+  const v = args.side ?? 'both';
+  if (v !== 'both' && v !== 'right' && v !== 'left') {
+    throw new EngineError('template argument side must be both, right or left');
+  }
+  if (v !== 'both' && typeof point !== 'number') {
+    throw new EngineError('a one-sided limit needs a finite point');
+  }
+  return v;
+}
+
+/** The limit as content writes it: `value` ("+inf", "-inf", "1/2") or fn_limit's `limit` [num, den]. */
+function valueArg(args: Args): ValueText {
+  if (typeof args.value === 'string' && args.value.trim() !== '') {
+    return args.value.trim();
+  }
+  const l = args.limit;
+  if (
+    Array.isArray(l) &&
+    l.length === 2 &&
+    l.every(x => typeof x === 'number' && Number.isInteger(x)) &&
+    (l[1] as number) > 0
+  ) {
+    return `${l[0] as number}/${l[1] as number}`;
+  }
+  throw new EngineError(
+    'fn_limit_lines needs value ("+inf", "-inf", a number) or limit [num, den]',
+  );
+}
+
+/** The printed function's name, read as its expression: `{ f: expr }`. */
+function namesOf(args: Args, expr: string): Record<string, string> | undefined {
+  const name = args.name;
+  if (name === undefined) {
+    return undefined;
+  }
+  if (typeof name !== 'string' || !/^[fghuvφψ]$/.test(name)) {
+    throw new EngineError(
+      'template argument name must be one letter: f, g, h, u, v, φ or ψ',
+    );
+  }
+  return { [name]: expr };
+}
+
+function readsIn(
+  expr: string,
+  names: Record<string, string> | undefined,
+  what: string,
+): Node {
+  const text = names ? substituteNames(expr, names) ?? '' : expr;
+  const p = parseExpression(text, { variables: ['x'] });
+  if (!p.ok) {
+    throw new EngineError(`${what}: ${expr} does not read`);
+  }
+  return p.ast;
+}
+
+/** A value (`+inf`, `0`, `e`) as the limit engine checks it. */
+function written(v: ValueText, what: string) {
+  const x = limitContent.valueOf(v);
+  const w = x ? limitContent.writtenOf(x) : null;
+  if (!x || !w) {
+    throw new EngineError(`${what}: ${v} is not a value`);
+  }
+  return { x, w };
+}
+
+const pointWords = (at: LimitAt): string =>
+  `${String(at.point)}${at.side ?? ''}`;
+
+// ---------------------------------------------------------------------------
+// fn_limit_lines.
+
+export const LIMIT_CARDS = ['rewrite', 'limit', 'interpret'] as const;
+
+function limitNode(
+  id: string,
+  card: string,
+  role: GraphNode['role'],
+  limit: LimitSpec,
+  label: string,
+): GraphNode {
+  return {
+    id,
+    planCard: card,
+    role,
+    unit: 'ratio',
+    value: NO_VALUE,
+    forms: [],
+    bareOk: false,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    label,
+    nameKey: `limitNode.${id}`,
+    limit,
+  };
+}
+
+/** The node label, as the exam writes it: lim_{x→+∞} f(x) (a sum in brackets). */
+const labelOf = (
+  spec: Pick<LimitSpec, 'point' | 'side' | 'pointName' | 'letter'>,
+  body: string,
+): string => lineLatex(`${limHead(spec)}${wrapped(body)}`);
+
+// ---------------------------------------------------------------------------
+// A parameter (pack B1, `line.param`): lim(x→4⁻) (mx − 8) = 4m − 8.
+
+/** Values of a parameter when content gives none: away from 0 and ±1, both signs. */
+const PARAM_VALUES = ['2', '3', '-3'] as const;
+
+/** `param: { name: "m", values: [2, 3, -3] }`, or null. */
+function paramArg(args: Args): { name: string; values: string[] } | null {
+  const v = args.param;
+  if (v === undefined) {
+    return null;
+  }
+  const o = (v ?? {}) as Record<string, unknown>;
+  const name = o.name;
+  if (typeof name !== 'string' || name === 'x' || !LINE_LETTERS.includes(name)) {
+    throw new EngineError(
+      `template argument param.name must be one of the pad's letters but x (${LINE_LETTERS.join(' ')})`,
+    );
+  }
+  const raw = o.values === undefined ? [...PARAM_VALUES] : o.values;
+  if (
+    !Array.isArray(raw) ||
+    raw.length < 2 ||
+    !raw.every(x => (typeof x === 'number' && Number.isFinite(x)) || typeof x === 'string')
+  ) {
+    throw new EngineError('template argument param.values must be two numbers or more');
+  }
+  const values = raw.map(x => String(x));
+  for (const x of values) {
+    const p = parseExpression(x, { variables: [] });
+    if (!p.ok) {
+      throw new EngineError(`template argument param.values: ${x} is not a number`);
+    }
+  }
+  return { name, values };
+}
+
+/** Every text of the arguments with the parameter replaced by a value (the function's name kept). */
+function argsAt(v: unknown, name: string, value: string, key = ''): unknown {
+  if (typeof v === 'string') {
+    return key === 'name' ? v : substituteParam(v, name, value);
+  }
+  if (Array.isArray(v)) {
+    return v.map(x => argsAt(x, name, value));
+  }
+  if (v !== null && typeof v === 'object') {
+    return Object.fromEntries(
+      Object.entries(v).map(([k, x]) => [k, argsAt(x, name, value, k)]),
+    );
+  }
+  return v;
+}
+
+/** `variable: "λ"`: the paper's letter under lim, when it is not x (pack B1). */
+function variableArg(args: Args): string | null {
+  const v = args.variable;
+  if (v === undefined || v === 'x') {
+    return null;
+  }
+  if (typeof v !== 'string' || !LINE_LETTERS.includes(v)) {
+    throw new EngineError(
+      `template argument variable must be one of the pad's letters (${LINE_LETTERS.join(' ')})`,
+    );
+  }
+  if (paramArg(args)?.name === v) {
+    throw new EngineError('template argument variable and param name the same letter');
+  }
+  return v;
+}
+
+/** Every text of the arguments with a letter renamed (the function's name kept). */
+function argsRenamed(v: unknown, from: string, to: string, key = ''): unknown {
+  if (typeof v === 'string') {
+    return key === 'name' ? v : renameLetter(v, from, to);
+  }
+  if (Array.isArray(v)) {
+    return v.map(x => argsRenamed(x, from, to));
+  }
+  if (v !== null && typeof v === 'object') {
+    return Object.fromEntries(
+      Object.entries(v).map(([k, x]) => [k, argsRenamed(x, from, to, k)]),
+    );
+  }
+  return v;
+}
+
+function buildLimitLines(args: Args): Graph {
+  const letter = variableArg(args);
+  if (!letter) {
+    return buildInX(args);
+  }
+  const rest: Args = Object.fromEntries(
+    Object.entries(args).filter(([k]) => k !== 'variable'),
+  );
+  if (Object.values(rest).some(v => typeof v === 'string' && usesLetter(v, 'x'))) {
+    throw new EngineError(`fn_limit_lines: a limit in ${letter} writes x`);
+  }
+  // The same limit in x, confirmed by the engine; printed in the letter.
+  const inX = buildInX(argsRenamed(rest, letter, 'x') as Args);
+  const expr = str(args, 'expr');
+  const names = namesOf(args, expr);
+  const name = names ? Object.keys(names)[0]! : undefined;
+  const body =
+    typeof args.body === 'string' && args.body.trim() !== ''
+      ? args.body.trim()
+      : name
+      ? `${name}(${letter})`
+      : expr;
+  return {
+    ...inX,
+    nodes: inX.nodes.map(n => {
+      const spec = n.limit!;
+      const printed: LimitSpec = {
+        ...spec,
+        body,
+        goals: strs(args, 'goals'),
+        letter: { name: letter, spec },
+      };
+      return { ...n, limit: printed, label: labelOf(printed, body) };
+    }),
+  };
+}
+
+function buildInX(args: Args): Graph {
+  const param = paramArg(args);
+  if (!param) {
+    return buildOne(args);
+  }
+  const rest: Args = Object.fromEntries(
+    Object.entries(args).filter(([k]) => k !== 'param'),
+  );
+  // One graph per value, each confirmed by the limit engine.
+  const cases = param.values.map(v => {
+    try {
+      return buildOne(argsAt(rest, param.name, v) as Args);
+    } catch (e) {
+      throw new EngineError(
+        `fn_limit_lines at ${param.name} = ${v}: ${(e as Error).message}`,
+      );
+    }
+  });
+  const ids = (g: Graph) => g.nodes.map(n => n.id).join(',');
+  if (cases.some(g => ids(g) !== ids(cases[0]!))) {
+    throw new EngineError(
+      `fn_limit_lines: the values of ${param.name} do not give the same steps (a forme indéterminée for some only): choose param.values`,
+    );
+  }
+  const expr = str(args, 'expr');
+  const names = namesOf(args, expr);
+  const name = names ? Object.keys(names)[0]! : undefined;
+  const body =
+    typeof args.body === 'string' && args.body.trim() !== ''
+      ? args.body.trim()
+      : name
+      ? `${name}(x)`
+      : expr;
+  const base = cases[0]!;
+  return {
+    ...base,
+    nodes: base.nodes.map((n, i) => {
+      const spec = n.limit!;
+      const printed: LimitSpec = {
+        ...spec,
+        body,
+        value: valueArg(args),
+        goals: strs(args, 'goals'),
+        param: {
+          name: param.name,
+          values: param.values,
+          cases: cases.map(g => g.nodes[i]!.limit!),
+        },
+      };
+      return { ...n, limit: printed, label: labelOf(spec, body) };
+    }),
+  };
+}
+
+function buildOne(args: Args): Graph {
+  const expr = str(args, 'expr');
+  const names = namesOf(args, expr);
+  readsIn(expr, undefined, 'fn_limit_lines expr');
+  const name = names ? Object.keys(names)[0]! : undefined;
+  const body =
+    typeof args.body === 'string' && args.body.trim() !== ''
+      ? args.body.trim()
+      : name
+      ? `${name}(x)`
+      : expr;
+  const refAst = readsIn(body, names, 'fn_limit_lines body');
+  const ref = names ? substituteNames(body, names)! : body;
+  const point = pointOf(args);
+  const pointName = pointNameOf(args);
+  const side = sideOf(args, point);
+  const at = limitAtOf({ point, side });
+  const exclude = numbers(args, 'exclude');
+  const near = exclude.length > 0 ? { exclude } : {};
+
+  // The limit is the engine's: unknown or missing is refused.
+  const limit = limitOf(refAst, at);
+  if (limit.kind === 'unknown') {
+    throw new EngineError(
+      `fn_limit_lines: the engine cannot confirm the limit of ${body} at ${pointWords(
+        at,
+      )} (${limit.reason})`,
+    );
+  }
+  if (limit.kind === 'none') {
+    throw new EngineError(
+      `fn_limit_lines: ${body} has no limit at ${pointWords(at)}`,
+    );
+  }
+  const value = valueArg(args);
+  if (
+    checkLimit(refAst, at, written(value, 'fn_limit_lines value').w).verdict !==
+    'yes'
+  ) {
+    throw new EngineError(
+      `fn_limit_lines: the limit of ${body} at ${pointWords(
+        at,
+      )} is not ${value}`,
+    );
+  }
+  const goals = strs(args, 'goals');
+  for (const g of goals) {
+    const ast = readsIn(g, names, 'fn_limit_lines goals');
+    if (sameNear(ast, refAst, at, near).verdict !== 'same') {
+      throw new EngineError(
+        `fn_limit_lines: the goal ${g} is not ${body} near the point`,
+      );
+    }
+    if (needsWork(ast, at)) {
+      throw new EngineError(
+        `fn_limit_lines: the goal ${g} still holds a forme indéterminée`,
+      );
+    }
+  }
+  const knownWrong = pairs(args, 'knownWrong', 'expr');
+  for (const w of knownWrong) {
+    const ast = readsIn(w.expr, names, 'fn_limit_lines knownWrong');
+    if (sameNear(ast, refAst, at, near).verdict !== 'different') {
+      throw new EngineError(
+        `fn_limit_lines: the known wrong ${w.expr} is not wrong near the point`,
+      );
+    }
+  }
+  // fn_limit's value roads (`1/(1+1)`) are value slips here.
+  const valueSlips = [
+    ...pairs(args, 'valueSlips', 'value'),
+    ...pairs(args, 'limitSlips', 'expr').map(x => ({
+      value: x.expr,
+      id: x.id,
+    })),
+  ];
+  for (const s of valueSlips) {
+    if (
+      checkLimit(refAst, at, written(s.value, 'fn_limit_lines valueSlips').w)
+        .verdict !== 'no'
+    ) {
+      throw new EngineError(
+        `fn_limit_lines: the value slip ${s.value} is not wrong`,
+      );
+    }
+  }
+  // fn_limit's number lines of the value: each must be the limit.
+  const limitValue = written(value, 'fn_limit_lines value').x;
+  for (const f of strs(args, 'limitForms')) {
+    const p = parseExpression(f, { variables: [] });
+    const v = p.ok ? evaluateExtended(p.ast) : null;
+    if (!v || !limitContent.sameValue(v, limitValue)) {
+      throw new EngineError(`fn_limit_lines: the form ${f} is not ${value}`);
+    }
+  }
+  const lemmasRaw = args.lemmas;
+  if (lemmasRaw !== undefined && !Array.isArray(lemmasRaw)) {
+    throw new EngineError('template argument lemmas must be a list');
+  }
+  const lemmas = ((lemmasRaw ?? []) as unknown[]).map((l, i) => {
+    const o = (l ?? {}) as Record<string, unknown>;
+    const lemmaExpr = str(o, 'expr');
+    const ast = readsIn(lemmaExpr, names, `fn_limit_lines lemmas[${i}]`);
+    const lim = limitOf(ast, at);
+    if (lim.kind === 'unknown' || lim.kind === 'none') {
+      throw new EngineError(
+        `fn_limit_lines: the engine cannot confirm the limit of the lemma ${lemmaExpr}`,
+      );
+    }
+    const slips = pairs(o, 'slips', 'value');
+    for (const s of slips) {
+      if (
+        checkLimit(ast, at, written(s.value, 'fn_limit_lines lemma slip').w)
+          .verdict !== 'no'
+      ) {
+        throw new EngineError(
+          `fn_limit_lines: the lemma slip ${s.value} of ${lemmaExpr} is not wrong`,
+        );
+      }
+    }
+    return { expr: lemmaExpr, slips };
+  });
+
+  const work = needsWork(refAst, at);
+  const common: Omit<LimitSpec, 'stage'> = {
+    body,
+    ref,
+    ...(names && { names }),
+    point,
+    ...(pointName !== undefined && { pointName }),
+    side,
+    value,
+    ...(args.given === true && { given: true }),
+    needsWork: work,
+    goals,
+    knownWrong,
+    valueSlips,
+    lemmas,
+    ...near,
+  };
+  const label = labelOf(common, body);
+  const nodes: GraphNode[] = [];
+  if (work) {
+    nodes.push(
+      limitNode(
+        'limit_form',
+        'rewrite',
+        'part',
+        { ...common, stage: 'rewrite' },
+        label,
+      ),
+    );
+  }
+  nodes.push(
+    limitNode(
+      'limit',
+      'limit',
+      'result',
+      {
+        ...common,
+        stage: 'value',
+        ...(work && { workFrom: ['limit_form'] }),
+      },
+      label,
+    ),
+  );
+  return {
+    spec: SPEC,
+    order: 'unordered',
+    nodes,
+    template: 'fn_limit_lines',
+    cards: LIMIT_CARDS,
+    domain: 'analysis',
+    mutate: () => [],
+  };
+}
+
+// ---------------------------------------------------------------------------
+
+/** Built once per arguments: the graph is read on every act, and never changed. */
+const CACHE = new Map<string, Graph>();
+
+const fnLimitLines: Template = {
+  id: 'fn_limit_lines',
+  cardKeys: LIMIT_CARDS,
+  build(args) {
+    const key = JSON.stringify(args);
+    let graph = CACHE.get(key);
+    if (!graph) {
+      const built = buildLimitLines(args);
+      // The function's definition is printed in the statement: piece chips.
+      // `hidden: true` (Pack 0 fix 0.9): f is only drawn (an annex curve),
+      // its formula checks his lines but is never offered as chips.
+      graph = {
+        ...built,
+        printed: args.hidden === true ? [] : [str(args, 'expr')],
+      };
+      CACHE.set(key, graph);
+    }
+    return graph;
+  },
+};
+
+export const LIMIT_TEMPLATE_IDS = ['fn_limit_lines'] as const;
+
+registerTemplate(fnLimitLines);
+
+===== FILE: src/method/templatesRelation.ts =====
+/**
+ * Relation templates (docs/LIM_RELATION_LINES_PLAN.md 3.2 to 3.4): a claim
+ * for every x of an interval (`fn_relation`), a chain of ⇔ to a goal form
+ * (`fn_equiv`), and the encadrement of a constant α the exercise defines
+ * (`fn_encadrement`). Their steps are `relation` nodes, judged by
+ * src/method/relationLine.ts; a «vérifier que» rewriting before a claim is an
+ * `expr` node, as in templatesFunction.ts. Cards with no node are picks.
+ *
+ * Every argument is checked by the engine when the graph is built, so a
+ * content mistake throws (EngineError) and cannot reach a student: the claim
+ * holds on its interval (sampled, never false or undetermined), each known
+ * wrong side differs, each rewritten goal equals the left side, each goal of
+ * a ⇔ chain has the start's truth set, α is the one zero of g on its
+ * interval and a printed encadrement holds it with the asked amplitude.
+ *
+ * Domain code, like the function templates.
+ */
+import { parseExpression } from '../engine/expression';
+import { EngineError, frac, type Fraction } from '../engine/rational';
+import {
+  holdsOn,
+  sameTruthSet,
+  type Rel,
+} from '../engine/relation';
+import type { ExprSpec } from './exprLine';
+import type { Graph, GraphNode } from './graph';
+import { lineLatex } from './lineChain';
+import { normalizeLine, splitLine, substituteNames } from './lineSides';
+import {
+  judgeRelationLine,
+  relationContent,
+  type AlphaSpec,
+  type ClaimSpec,
+  type EquivSpec,
+  type RelationSpec,
+  type SignsSpec,
+} from './relationLine';
+import { interval } from './argInterval';
+import { constantsArg, LINE_LETTERS } from './lineLetters';
+import { registerTemplate, type Args, type Template } from './templates';
+
+const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
+const NO_VALUE: Fraction = [0, 1];
+
+// ---------------------------------------------------------------------------
+// Arguments.
+
+function str(args: Args, key: string): string {
+  const v = args[key];
+  if (typeof v !== 'string' || v.trim() === '') {
+    throw new EngineError(`template argument ${key} must be an expression`);
+  }
+  return v;
+}
+
+function strs(args: Args, key: string): string[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => typeof x === 'string')) {
+    throw new EngineError(`template argument ${key} must be expressions`);
+  }
+  return v as string[];
+}
+
+function slips(args: Args, key: string): { expr: string; id: string }[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (
+    !Array.isArray(v) ||
+    !v.every(
+      x =>
+        x !== null &&
+        typeof x === 'object' &&
+        typeof (x as { expr?: unknown }).expr === 'string' &&
+        typeof (x as { id?: unknown }).id === 'string',
+    )
+  ) {
+    throw new EngineError(`template argument ${key} must be {expr, id} slips`);
+  }
+  return v as { expr: string; id: string }[];
+}
+
+function numbers(args: Args, key: string): number[] {
+  const v = args[key];
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => typeof x === 'number')) {
+    throw new EngineError(`template argument ${key} must be numbers`);
+  }
+  return v as number[];
+}
+
+/** A relation as content writes it (`≤` or `<=`). */
+function relArg(args: Args, key = 'rel'): Rel {
+  const v = normalizeLine(str(args, key).trim());
+  if (v === '<' || v === '>' || v === '≤' || v === '≥') {
+    return v;
+  }
+  throw new EngineError(`template argument ${key} must be <, ≤, > or ≥`);
+}
+
+/** `1/10`, `0,01` or [1, 10]. */
+function fractionOf(args: Args, key: string): Fraction {
+  const v = args[key];
+  if (Array.isArray(v) && v.length === 2 && v.every(Number.isInteger)) {
+    return frac(v[0] as number, v[1] as number);
+  }
+  if (typeof v === 'string') {
+    const p = parseExpression(v, { variables: [] });
+    if (p.ok) {
+      const q = relationContent.exactOf(p.ast);
+      if (q && q[0] > 0) {
+        return q;
+      }
+    }
+  }
+  throw new EngineError(`template argument ${key} must be a positive fraction`);
+}
+
+/** The printed function's name, read as its expression: `{ f: expr }`. */
+function namesOf(
+  args: Args,
+  exprKey: string,
+): Record<string, string> | undefined {
+  const name = args.name;
+  if (name === undefined) {
+    return undefined;
+  }
+  if (typeof name !== 'string' || !/^[fghuvφψ]$/.test(name)) {
+    throw new EngineError(
+      'template argument name must be one letter: f, g, h, u, v, φ or ψ',
+    );
+  }
+  return { [name]: str(args, exprKey) };
+}
+
+/**
+ * The real letter of a relation step when it is not x (pack B1, `line.letters`:
+ * a ⇔ chain in k, a claim for every t of I), and the exercise's constants (pack
+ * B1, `line.relation_const`: x = α with g(α) = 1), as the specs take them.
+ */
+function letterOpts(args: Args): {
+  variable?: string;
+  constants?: Readonly<Record<string, number>>;
+} {
+  const v = args.variable;
+  if (v !== undefined && (typeof v !== 'string' || !LINE_LETTERS.includes(v))) {
+    throw new EngineError(`template argument variable must be one of ${LINE_LETTERS.join(' ')}`);
+  }
+  const cases = constantsArg(args);
+  if (cases && cases.length > 1) {
+    throw new EngineError('a relation step takes constants with one case');
+  }
+  return {
+    ...(typeof v === 'string' && v !== 'x' && { variable: v }),
+    ...(cases && { constants: cases[0]! }),
+  };
+}
+
+function readsIn(
+  expr: string,
+  names: Record<string, string> | undefined,
+  what: string,
+  letters: { variable?: string; constants?: Readonly<Record<string, number>> } = {},
+) {
+  // A printed name's expression is in x; the step's letter replaces it inside.
+  const text = names
+    ? substituteNames(expr, names, 'x') ?? ''
+    : expr;
+  const p = parseExpression(text, {
+    variables: [letters.variable ?? 'x', ...Object.keys(letters.constants ?? {})],
+  });
+  if (!p.ok) {
+    throw new EngineError(`${what}: ${expr} does not read`);
+  }
+  return p.ast;
+}
+
+const exclusions = (args: Args) => {
+  const e = numbers(args, 'exclude');
+  return e.length > 0 ? { exclude: e } : {};
+};
+
+// ---------------------------------------------------------------------------
+// Nodes.
+
+function relationNode(
+  id: string,
+  card: string,
+  relation: RelationSpec,
+  label: string,
+  role: GraphNode['role'] = 'result',
+): GraphNode {
+  return {
+    id,
+    planCard: card,
+    role,
+    unit: 'ratio',
+    value: NO_VALUE,
+    forms: [],
+    bareOk: false,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    label,
+    nameKey: `relationNode.${relation.kind}`,
+    relation,
+  };
+}
+
+function rewriteNode(
+  id: string,
+  card: string,
+  expr: ExprSpec,
+  label: string,
+): GraphNode {
+  return {
+    id,
+    planCard: card,
+    role: 'part',
+    unit: 'ratio',
+    value: NO_VALUE,
+    forms: [],
+    bareOk: false,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    label,
+    nameKey: 'relationNode.rewrite',
+    expr,
+  };
+}
+
+function graphOf(
+  id: string,
+  cards: readonly string[],
+  nodes: GraphNode[],
+): Graph {
+  return {
+    spec: SPEC,
+    order: 'unordered',
+    nodes,
+    template: id,
+    cards,
+    domain: 'analysis',
+    mutate: () => [],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// fn_relation: « Montrer que pour tout x ∈ I, lhs rel rhs ». A «vérifier
+// que» rewriting of lhs first when `rewriteGoals` says it (lines), the
+// comparison (lines), the conclusion (a pick).
+
+/**
+ * `bound` is the other half of a double inequality (Pack 0 fix 0.3: «a ≤
+ * f(x) ≤ b»), only when `lower` is given: one claim per card, as the copy
+ * shows each half.
+ */
+export const RELATION_CARDS = ['rewrite', 'compare', 'bound', 'conclude'] as const;
+
+/** a ≤ u read the other way round: u ≥ a. */
+const FLIP: Record<Rel, Rel> = { '<': '>', '>': '<', '≤': '≥', '≥': '≤', '=': '=' };
+
+/** One claim «for every x of I, lhs rel rhs», checked by the engine. */
+function confirmClaim(
+  left: ReturnType<typeof readsIn>,
+  rel: Rel,
+  right: ReturnType<typeof readsIn>,
+  on: ReturnType<typeof interval>,
+  args: Args,
+  text: string,
+): void {
+  const v = holdsOn(left, rel, right, on, { ...exclusions(args), ...letterOpts(args) });
+  if (v.kind === 'false') {
+    throw new EngineError(`fn_relation: ${text} is false at x = ${v.x}`);
+  }
+  if (v.kind === 'undetermined') {
+    throw new EngineError(
+      `fn_relation: the engine cannot confirm ${text} (${v.reason})`,
+    );
+  }
+}
+
+function buildRelation(args: Args): Graph {
+  const names = namesOf(args, 'expr');
+  const lo = letterOpts(args);
+  const lhs = str(args, 'lhs');
+  const rhs = str(args, 'rhs');
+  const rel = relArg(args);
+  const on = interval(args);
+  const knownWrong = slips(args, 'knownWrong');
+  const left = readsIn(lhs, names, 'fn_relation', lo);
+  const right = readsIn(rhs, names, 'fn_relation', lo);
+  confirmClaim(left, rel, right, on, args, `${lhs} ${rel} ${rhs}`);
+  // A double inequality «lower lowerRel lhs rel rhs»: the lower half.
+  const lower = typeof args.lower === 'string' ? str(args, 'lower') : null;
+  const lowerRel = lower === null ? null : relArg(args, 'lowerRel');
+  if (lower !== null && lowerRel !== null) {
+    confirmClaim(
+      readsIn(lower, names, 'fn_relation lower', lo),
+      lowerRel,
+      left,
+      on,
+      args,
+      `${lower} ${lowerRel} ${lhs}`,
+    );
+  }
+  const common = { ...(names && { names }), ...exclusions(args), ...lo };
+  for (const w of knownWrong) {
+    const ast = readsIn(w.expr, names, 'fn_relation knownWrong', lo);
+    if (relationContent.equalOn(ast, left, on, common) !== 'no') {
+      throw new EngineError(
+        `fn_relation: the known wrong ${w.expr} is not wrong`,
+      );
+    }
+  }
+  const spec: ClaimSpec = {
+    kind: 'claim',
+    lhs,
+    rel,
+    rhs,
+    on,
+    ...(args.given === true && { given: true }),
+    knownWrong,
+    ...common,
+  };
+  const nodes: GraphNode[] = [];
+  const goals = strs(args, 'rewriteGoals');
+  if (goals.length > 0) {
+    const ref = names ? substituteNames(lhs, names) ?? lhs : lhs;
+    for (const g of goals) {
+      if (
+        relationContent.equalOn(
+          readsIn(g, names, 'fn_relation rewriteGoals', lo),
+          left,
+          on,
+          common,
+        ) !== 'yes'
+      ) {
+        throw new EngineError(
+          `fn_relation: the rewritten goal ${g} is not ${lhs} on the interval`,
+        );
+      }
+    }
+    // «Vérifier que …»: the goal is known, its calculation comes first (D99).
+    nodes.push(
+      rewriteNode(
+        'relation_rewrite',
+        'rewrite',
+        {
+          variable: 'x',
+          // In the step's letter (pack B1), sampled on the claim's interval.
+          ...(lo.variable !== undefined && { vars: [{ name: lo.variable, on }] }),
+          ...(lo.constants && { constants: [lo.constants] }),
+          // f(t) on a line in t; an x step stays as it was.
+          ...(names && lo.variable !== undefined && { names }),
+          ref,
+          goals,
+          knownWrong,
+          given: true,
+          ...exclusions(args),
+        },
+        lineLatex(lhs),
+      ),
+    );
+  }
+  nodes.push(
+    relationNode('relation', 'compare', spec, lineLatex(`${lhs}${rel}${rhs}`)),
+  );
+  if (lower !== null && lowerRel !== null) {
+    // The lower half as its own claim, written from lhs: lhs ≥ lower.
+    nodes.push(
+      relationNode(
+        'relation_lower',
+        'bound',
+        { ...spec, rel: FLIP[lowerRel], rhs: lower },
+        lineLatex(`${lower}${lowerRel}${lhs}`),
+      ),
+    );
+  }
+  return graphOf(
+    'fn_relation',
+    lower !== null ? RELATION_CARDS : RELATION_CARDS.filter(c => c !== 'bound'),
+    nodes,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// fn_equiv: an inequation solved by a chain of ⇔ (the sign of f′, the
+// position of two curves): a sentence card before it, the chain (lines), the
+// conclusion (a pick).
+
+export const EQUIV_CARDS = ['rewrite', 'solve', 'conclude'] as const;
+
+function buildEquiv(args: Args): Graph {
+  const names = namesOf(args, 'expr');
+  const start = str(args, 'start');
+  const goals = strs(args, 'goals');
+  const on = interval(args);
+  if (goals.length === 0) {
+    throw new EngineError('fn_equiv needs goals');
+  }
+  const lo = letterOpts(args);
+  // Pack B1 (`line.solution_set`): his lines and the goals may be sets.
+  const set = args.set === true;
+  const common = {
+    ...(names && { names }),
+    ...exclusions(args),
+    ...lo,
+    ...(set && { set: true as const }),
+  };
+  const read = (text: string) => {
+    try {
+      return relationContent.truthOfContent(text, common);
+    } catch {
+      throw new EngineError(`fn_equiv: ${text} does not read`);
+    }
+  };
+  const startChain = read(start);
+  for (const g of goals) {
+    const v = sameTruthSet(
+      startChain,
+      read(g),
+      on,
+      { ...exclusions(args), ...lo },
+    );
+    if (v.kind !== 'same') {
+      throw new EngineError(
+        `fn_equiv: the goal ${g} does not have the solutions of ${start} (${v.kind})`,
+      );
+    }
+  }
+  const spec: EquivSpec = { kind: 'equiv', start, goals, on, ...common };
+  return graphOf('fn_equiv', EQUIV_CARDS, [
+    relationNode('equiv', 'solve', spec, lineLatex(start)),
+  ]);
+}
+
+// ---------------------------------------------------------------------------
+// fn_encadrement: α the one zero of g on [a, b]; the theorem (a pick), the
+// signs of g at the bounds (lines on numbers), the encadrement (a line), and
+// an optional closing pick (the other solutions: −α and α for an odd f).
+
+export const ENCADREMENT_CARDS = ['tvi', 'signs', 'frame', 'conclude'] as const;
+
+const ALPHA = '\u03B1';
+/** The root's letters the pad can write, as LaTeX (α by default, β for a second root). */
+const GREEK_TEX: Readonly<Record<string, string>> = {
+  '\u03B1': '\\alpha',
+  '\u03B2': '\\beta',
+  '\u03B3': '\\gamma',
+  '\u03B4': '\\delta',
+  '\u03B8': '\\theta',
+  '\u03BB': '\\lambda',
+  '\u03BC': '\\mu',
+  '\u03C9': '\\omega',
+};
+
+/** `constant`: the root's letter as the paper writes it (`"β"`); α when absent. */
+function constantArg(args: Args): string {
+  const c = args.constant;
+  if (c === undefined) {
+    return ALPHA;
+  }
+  if (typeof c !== 'string' || GREEK_TEX[c] === undefined) {
+    throw new EngineError(
+      `template argument constant must be one Greek letter (${Object.keys(GREEK_TEX).join(' ')})`,
+    );
+  }
+  return c;
+}
+
+function buildEncadrement(args: Args): Graph {
+  const g = str(args, 'g');
+  const names = namesOf(args, 'g');
+  const iv = numbers(args, 'interval');
+  if (iv.length !== 2) {
+    throw new EngineError('fn_encadrement needs interval [a, b]');
+  }
+  const ab: readonly [number, number] = [iv[0]!, iv[1]!];
+  const amplitude = fractionOf(args, 'amplitude');
+  const constant = constantArg(args);
+  const common = {
+    ...(names && { names }),
+    // β (pack B1, Pack 0 item 0.7): the paper's name of the root; α by default.
+    ...(constant !== ALPHA && { constant }),
+  };
+  const alpha: AlphaSpec = {
+    kind: 'alpha',
+    g,
+    interval: ab,
+    amplitude,
+    ...common,
+  };
+  // α exists and is unique on [a, b] (one sign change, no undefined point).
+  relationContent.rootOf(alpha);
+  let bounds: [string, string] | undefined;
+  const printed = args.printed;
+  if (printed !== undefined) {
+    if (typeof printed !== 'string') {
+      throw new EngineError('fn_encadrement: printed must be a line');
+    }
+    const v = judgeRelationLine(alpha, [], printed);
+    if (v.kind !== 'accepted' || !v.final) {
+      throw new EngineError(
+        `fn_encadrement: the printed ${printed} does not hold α with the amplitude (${v.kind})`,
+      );
+    }
+    const st = splitLine(printed)!.statements[0]!;
+    const nums = st.sides.filter(s => !s.includes(constant));
+    const lo = st.rels[0] === '<' || st.rels[0] === '≤' ? nums[0]! : nums[1]!;
+    const hi = lo === nums[0] ? nums[1]! : nums[0]!;
+    bounds = [lo, hi];
+  }
+  const signs: SignsSpec = {
+    kind: 'signs',
+    g,
+    interval: ab,
+    ...(bounds && { bounds }),
+    ...common,
+  };
+  return graphOf('fn_encadrement', ENCADREMENT_CARDS, [
+    relationNode(
+      'signs',
+      'signs',
+      signs,
+      lineLatex(names ? `${Object.keys(names)[0]}(x)` : g),
+      // A step on the way: α's encadrement is the question's result.
+      'part',
+    ),
+    relationNode('alpha', 'frame', alpha, GREEK_TEX[constant] ?? '\\alpha'),
+  ]);
+}
+
+// ---------------------------------------------------------------------------
+
+/** Built once per arguments: the graph is read on every act, and never changed. */
+const CACHE = new Map<string, Graph>();
+
+const template = (
+  id: string,
+  cardKeys: readonly string[],
+  build: (args: Args) => Graph,
+  printedKey: string,
+): Template => ({
+  id,
+  cardKeys,
+  build(args) {
+    const key = `${id}|${JSON.stringify(args)}`;
+    let graph = CACHE.get(key);
+    if (!graph) {
+      const built = build(args);
+      // The function's definition is printed in the statement: piece chips.
+      const p = args[printedKey];
+      graph = typeof p === 'string' ? { ...built, printed: [p] } : built;
+      CACHE.set(key, graph);
+    }
+    return graph;
+  },
+});
+
+export const RELATION_TEMPLATE_IDS = [
+  'fn_relation',
+  'fn_equiv',
+  'fn_encadrement',
+] as const;
+
+registerTemplate(
+  template('fn_relation', RELATION_CARDS, buildRelation, 'expr'),
+);
+registerTemplate(template('fn_equiv', EQUIV_CARDS, buildEquiv, 'expr'));
+registerTemplate(
+  template('fn_encadrement', ENCADREMENT_CARDS, buildEncadrement, 'g'),
+);
+
+===== FILE: src/content/clarity.ts =====
+/**
+ * Words a student did not understand in the explanations (owner, 2026-11-25,
+ * after the retest of «Logarithme, asymptote et tangente»,
+ * docs/ux-test-2026-11-25-ln/REPORT.md, C4): images (« they fight », « it
+ * wins »), standard Arabic, made-up names, and French nouns that stand for a
+ * symbol he could simply see. Each comes with what to write instead.
+ *
+ * Content only (exercises, misconceptions, maps, help): the AI's own list of
+ * non-Tunisian forms is `src/ai/prompt/lexicon.ts`, kept apart so the AI
+ * prompts do not move. reviewed: false (the owner and a Tunisian teacher
+ * extend it).
+ */
+import type { ExerciseSubject } from './schema';
+
+export interface UnclearWord {
+  /** What the check names. */
+  word: string;
+  /** What to write instead. */
+  use: string;
+  /** Found in a derja run (`ar`) or in a French run inside a derja sentence (`fr`). */
+  in: 'ar' | 'fr';
+  re: RegExp;
+  /**
+   * Only in these subjects: in probability « يربح » is the player who wins
+   * a game, « القطع » can be coins, « la variable » the random variable.
+   */
+  only?: ExerciseSubject;
+}
+
+/** و ف ب ل ك ال glued in front of a derja word. */
+const PREFIX = '(?:ال|بال|وال|فال|لل|و|ف|ب|ل|ك)?';
+const LETTER = 'ء-ي';
+const arWord = (stem: string) =>
+  new RegExp(`(^|[^${LETTER}])${PREFIX}${stem}(?![${LETTER}])`);
+
+/** Only the noun with its article («المعادلة», «في المعادلة»), not «معادلة» alone. */
+const definite = (stem: string) =>
+  new RegExp(
+    `(^|[^${LETTER}])(?:ال|بال|وال|فال|كال|لل|ولل|وبال)${stem}(?![${LETTER}])`,
+  );
+
+/**
+ * Math nouns said in French (owner, D122): Arabic stem, its name, the French
+ * run. «الخط», «العلامة», «الحدث», «الفرع», «العقدة» are left out: they have
+ * other meanings (a fraction bar, a tick, a branch of something).
+ */
+const FRENCH_NOUNS: readonly (readonly [string, string, string])[] = [
+  ['معادل[ةه]', 'المعادلة', "l'équation"],
+  ['متراجح[ةه]', 'المتراجحة', "l'inéquation"],
+  ['قيم[ةه]?', 'القيمة / القيم', 'la valeur / les valeurs'],
+  ['جدول', 'الجدول', 'le tableau'],
+  ['جداء', 'الجداء', 'le produit'],
+  ['مجال', 'المجال', "l'intervalle"],
+  ['ميل', 'الميل', 'le coefficient directeur'],
+  ['مربع(?:ات)?', 'المربّع', 'le carré'],
+  ['منحنى', 'المنحنى', 'la courbe'],
+  ['نقط[ةه]', 'النقطة', 'le point'],
+  ['جذر', 'الجذر', 'la racine'],
+  ['قوس', 'القوس', 'la parenthèse'],
+  ['احتمال', 'الاحتمال', 'la probabilité'],
+  ['شجر[ةه]', 'الشجرة', "l'arbre"],
+  ['تيراج(?:ات)?', 'التيراج', 'le tirage / les tirages'],
+];
+
+export const UNCLEAR_WORDS: readonly UnclearWord[] = [
+  {
+    word: 'القطع / قطعة',
+    use: '« le terme » / « les termes » (fr run), or the terms as math on their own line',
+    in: 'ar',
+    re: arWord('قطع[ةه]?'),
+    only: 'analysis',
+  },
+  {
+    word: 'يتعاركو',
+    use: 'what it means: « forme indéterminée » (fr run), we cannot conclude yet',
+    in: 'ar',
+    re: arWord('[يتن]?تعارك[وا]?'),
+  },
+  {
+    word: 'يربح',
+    use: '« croît plus vite » (fr run), or شكون يكبر أسرع',
+    in: 'ar',
+    re: arWord('[يتن]?ربح[وا]?'),
+    only: 'analysis',
+  },
+  {
+    word: 'عامل مشترك',
+    use: '« on factorise par x » / « facteur commun » (fr run)',
+    in: 'ar',
+    re: /عامل\s+مشترك/,
+  },
+  {
+    word: 'ما لا نهاية / لا نهاية',
+    use: '« l’infini » (fr run), or +∞ / −∞ as math',
+    in: 'ar',
+    re: /لا\s*نهاي[ةه]/,
+  },
+  {
+    word: 'بلا حدّ',
+    use: 'the limit as math on its own line (→ −∞, → +∞)',
+    in: 'ar',
+    re: /بلا\s+حد/,
+  },
+  {
+    word: 'غامض',
+    use: '« indéterminée » (fr run)',
+    in: 'ar',
+    re: arWord('غامض[ةه]?'),
+  },
+  {
+    word: 'كتيبة',
+    use: '« l’écriture » / « la forme » (fr run), or the expression as math',
+    in: 'ar',
+    re: arWord('كتيب[ةه]'),
+  },
+  // Not Tunisian derja (owner, 2026-11-22, D107). `__tests__/derjaWords.test.js`
+  // keeps them out of the whole app at `npm run check`; listed here too so
+  // `check:exercise` names them while a new exercise is written.
+  {
+    word: 'الدالة',
+    use: '« la fonction » (fr run)',
+    in: 'ar',
+    re: arWord('دال[ةه]'),
+  },
+  {
+    word: 'الأُس / الأُسّي',
+    use: '« l’exposant » / « les exposants », « exponentielle » (fr run)',
+    in: 'ar',
+    re: arWord('[أا]س(?:س|ات|ي|ين|يين|ية)?'),
+  },
+  {
+    word: 'المتغيّر',
+    use: '« la variable » (fr run); in analysis, x itself as math',
+    in: 'ar',
+    re: arWord('متغير(?:ة|ات|ين)?'),
+  },
+  // The owner's word review (D122, 2026-11-30, docs/DERJA_PASS.md).
+  {
+    word: 'الفوق والتحت (a fraction)',
+    use: '« البسط والمقام » (« الفوق / التحت » only for above / below)',
+    in: 'ar',
+    re: /(?<!يقلب\s)الفوق\s+والتحت|التحت\s+والفوق/,
+  },
+  {
+    word: 'اللوطة (a fraction)',
+    use: '« المقام »',
+    in: 'ar',
+    re: definite('لوط[ةه]'),
+  },
+  {
+    word: 'الوصفة',
+    use: '« الطريقة » / « طريقتك »',
+    in: 'ar',
+    re: arWord('وصف(?:ة|ه|تك|تنا|تو|تها)'),
+  },
+  {
+    word: 'حمراء / بيضاء (one ball)',
+    use: '« حمرة » / « بيضة »',
+    in: 'ar',
+    re: arWord('(?:حمراء|بيضاء)'),
+  },
+  {
+    word: 'كي درسنا',
+    use: '« كي قرينا »',
+    in: 'ar',
+    re: arWord('درسنا'),
+  },
+  ...FRENCH_NOUNS.map(([stem, word, fr]) => ({
+    word,
+    use: `« ${fr} » (fr run; the Arabic around it agrees with the French gender)`,
+    in: 'ar' as const,
+    re: definite(stem),
+  })),
+  {
+    word: '« la variable » (for x)',
+    use: 'x itself, as math on its own line (« la variable aléatoire » is fine)',
+    in: 'fr',
+    re: /^\s*la variable\s*$/i,
+    only: 'analysis',
+  },
+  {
+    word: '« le logarithme » (for ln x)',
+    use: 'ln x itself, as math on its own line',
+    in: 'fr',
+    re: /^\s*le logarithme\s*$/i,
+    only: 'analysis',
+  },
+];
+
+/** Diacritics (shadda, fatha…) do not change a word. */
+const bare = (s: string) => s.replace(/[ً-ْٰ]/g, '');
+
+/**
+ * The derja runs and the French runs inside derja sentences of any content
+ * JSON: `{"ar": [{"ar": "…"}, {"fr": "…"}]}`. A Rich's own `fr` (the exam's
+ * French) is not a run of a derja sentence and is left out.
+ */
+export function derjaRuns(v: unknown): { ar: string[]; fr: string[] } {
+  const out = { ar: [] as string[], fr: [] as string[] };
+  const walk = (x: unknown): void => {
+    if (Array.isArray(x)) {
+      x.forEach(walk);
+      return;
+    }
+    if (!x || typeof x !== 'object') {
+      return;
+    }
+    for (const [k, val] of Object.entries(x)) {
+      if (k === 'ar' && Array.isArray(val)) {
+        for (const run of val) {
+          if (run && typeof run === 'object') {
+            const r = run as { ar?: unknown; fr?: unknown };
+            if (typeof r.ar === 'string') {
+              out.ar.push(r.ar);
+            }
+            if (typeof r.fr === 'string') {
+              out.fr.push(r.fr);
+            }
+          }
+        }
+      } else if (k === 'ar' && typeof val === 'string') {
+        out.ar.push(val);
+      } else {
+        walk(val);
+      }
+    }
+  };
+  walk(v);
+  return out;
+}
+
+/** Each unclear word found in these texts, how many times, and what to write instead. */
+export function unclearIn(
+  runs: { ar: readonly string[]; fr: readonly string[] },
+  subject?: string,
+): { word: string; use: string; count: number }[] {
+  return UNCLEAR_WORDS.filter(
+    w => w.only === undefined || w.only === subject,
+  ).flatMap(w => {
+    const texts = w.in === 'ar' ? runs.ar.map(bare) : runs.fr;
+    const count = texts.filter(t => w.re.test(t)).length;
+    return count > 0 ? [{ word: w.word, use: w.use, count }] : [];
+  });
+}
+
+/**
+ * The tutor's derja sentences and how many have their simple-French twin
+ * (D114): every `{"ar": [runs]}` sentence of a content file (one with the
+ * exam's French beside it too), the exercise's own title left out (a
+ * finding's or a map step's title counts).
+ */
+export function frenchTwins(v: unknown): { derja: number; twins: number } {
+  let derja = 0;
+  let twins = 0;
+  const walk = (x: unknown, root = false): void => {
+    if (Array.isArray(x)) {
+      x.forEach(y => walk(y));
+      return;
+    }
+    if (!x || typeof x !== 'object') {
+      return;
+    }
+    const o = x as Record<string, unknown>;
+    if (Array.isArray(o.ar)) {
+      derja += 1;
+      if (typeof o.simple === 'string') {
+        twins += 1;
+      }
+    }
+    for (const [k, val] of Object.entries(o)) {
+      // The exercise's own title is a name (D96), not a sentence of the tutor.
+      if (k !== 'ar' && !(root && k === 'title')) {
+        walk(val);
+      }
+    }
+  };
+  walk(v, true);
+  return { derja, twins };
+}
+
+===== FILE: src/ai/prompt/lexicon.ts =====
+/**
+ * Words and phrases that are not Tunisian (Moroccan, Algerian or standard
+ * Arabic forms the models drift to), each with the Tunisian form to use.
+ * One list for the tutor's instructions, the message check (verify) and the
+ * content lint test. «ماشي» alone is Tunisian (going); only «ماشي مشكل» is not.
+ * A `word` entry matches only as a whole word, with or without an attached
+ * و ف ب ل ال (so «مسودّة» and «يتساوواش» are not caught, «السود» is).
+ * «واش» and «سود» banned by the owner, 2026-10-30. reviewed: false (owner and
+ * a Tunisian teacher to extend it).
+ */
+export interface BannedPhrase {
+  phrase: string;
+  use: string;
+  word?: true;
+  /** Only as the number two before a noun («زوج كور»), not a pair («كل زوج»). */
+  count?: true;
+}
+
+export const BANNED_DARIJA: readonly BannedPhrase[] = [
+  { phrase: 'ماشي مشكل', use: 'موش مشكل' },
+  { phrase: 'لماذا', use: 'علاش' },
+  { phrase: 'اثنين', use: 'زوز' },
+  { phrase: 'شحال', use: 'قدّاش' },
+  { phrase: 'سحبة', use: 'تيراج' },
+  { phrase: 'نسحب', use: 'نجبدو' },
+  {
+    phrase: 'واش',
+    use: 'شنوّة for what, كان ... ولا لا for whether',
+    word: true,
+  },
+  { phrase: 'سود', use: 'كحل', word: true },
+  { phrase: 'سودة', use: 'كحلة', word: true },
+  { phrase: 'سوداء', use: 'كحلة', word: true },
+  // Moroccan "two" (found in our own pick feedback by the conductor dry run).
+  { phrase: 'جوج', use: 'زوز', word: true },
+  // "Two" before a noun, as the AI wrote it («نجبدو زوج كور»); «كل زوج» (each pair) is fine.
+  { phrase: 'زوج', use: 'زوز', count: true },
+];
+
+const ARABIC_LETTER = '\u0600-\u06FF';
+const wordPattern = (phrase: string): RegExp =>
+  new RegExp(
+    `(^|[^${ARABIC_LETTER}])(?:و|ف|ب|ل|ال|وال|بال|فال|لل)?${phrase}(?![${ARABIC_LETTER}])`,
+  );
+const PATTERNS = BANNED_DARIJA.map(b =>
+  b.word ? wordPattern(b.phrase) : null,
+);
+
+/** «زوج» as a number before a noun, not after «كل» (each pair). */
+function countBefore(phrase: string, text: string): boolean {
+  const re = new RegExp(
+    `(^|[^${ARABIC_LETTER}])${phrase}(?=\\s+[${ARABIC_LETTER}])`,
+    'g',
+  );
+  for (const m of text.matchAll(re)) {
+    const before = text.slice(0, m.index + m[1]!.length).trimEnd();
+    if (!/(^|\s)كل$/.test(before)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The banned phrases found in a text, with their Tunisian replacements. */
+export function bannedIn(text: string): BannedPhrase[] {
+  return BANNED_DARIJA.filter((b, i) => {
+    if (b.count) {
+      return countBefore(b.phrase, text);
+    }
+    const re = PATTERNS[i];
+    return re ? re.test(text) : text.includes(b.phrase);
+  });
+}
+
+/** The list as one prompt sentence. */
+export function bannedSentence(): string {
+  return `Never these non-Tunisian forms: ${BANNED_DARIJA.map(
+    b => `«${b.phrase}» (say «${b.use}»)`,
+  ).join(', ')}.`;
+}
+
+===== FILE: src/content/help/checks.ts =====
+/**
+ * The rules a help file must follow (schema.ts), as functions that return
+ * what is wrong (an empty list: fine). One place for them: the tests
+ * (help.test.ts) and the per-exercise check (`npm run check:exercise`) run
+ * the same rules, so a rule never passes in one and fails in the other.
+ * Each issue names the question and the step (`t1/mt1.c_path`) so it can be
+ * fixed where it is, without redoing the rest (docs/NEW_EXERCISE.md).
+ */
+import type { StudentAct } from '../../ai/checks/autoCheck';
+import { bannedIn } from '../../ai/prompt/lexicon';
+import { credit } from '../../ai/session/state';
+import { resolveSpec } from '../../components/registry';
+import {
+  act,
+  questionCtx,
+  startQuestion,
+  type QuestionCtx,
+} from '../../hybrid/conductor/conductor';
+import { isTouring } from '../../hybrid/tour/tour';
+import { parseLatexSubset } from '../../lesson/math/latexSubset';
+import { evalChain } from '../../method/lineChain';
+import { latexToPlain } from '../../tutor/verify';
+import { parseRat, sameRat } from '../../engine/rationalFormat';
+import { evaluateReal } from '../../engine/expression/evaluate';
+import { parseExpression } from '../../engine/expression/parse';
+import type { Fraction } from '../../engine/rational';
+import { stepKey, type LoadedExercise, type ResolvedAnswer } from '../loader';
+import { findRunIssues } from '../../lesson/rich/runs';
+import type { Rich } from '../schema';
+import {
+  QUESTIONS_PER_STEP,
+  type HelpFile,
+  type HelpQuestion,
+  type Kinds,
+  type Ladder,
+} from './schema';
+
+/** What the checks read: the exercise as loaded, its JSON, its help file. */
+export interface HelpInput {
+  loaded: LoadedExercise;
+  raw: unknown;
+  help: HelpFile;
+}
+
+/** The kinds of step that need the three levels. */
+const HELPED = new Set(['lines', 'cards', 'proof']);
+
+export function questionsOf(raw: unknown): string[] {
+  const parts = (raw as { parts?: { id: string }[] } | undefined)?.parts;
+  return (parts ?? []).map(p => p.id);
+}
+
+const ctxOf = (input: HelpInput, questionId: string): QuestionCtx =>
+  questionCtx(input.loaded, input.raw as never, questionId);
+
+/** The steps of a question that need a ladder, in his route's order. */
+export function helpedFrames(ctx: QuestionCtx): string[] {
+  return startQuestion(ctx).route.filter(id =>
+    HELPED.has(ctx.frames.get(id)?.frame.type ?? ''),
+  );
+}
+
+const richTexts = (r: Rich): string[] => [
+  ...(r.ar ?? []).map(run => ('ar' in run ? run.ar : run.fr)),
+  ...(r.fr !== undefined ? [r.fr] : []),
+];
+
+/** The texts of the four kind pieces (D125), when the step has them. */
+function kindRich(k: Kinds | undefined): Rich[] {
+  if (!k) {
+    return [];
+  }
+  const { idea, example } = k;
+  return [
+    ...idea.picture.say,
+    ...(idea.picture.legend ?? []).map(x => x.text),
+    ...idea.example.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(idea.example.after ? [idea.example.after] : []),
+    ...example.picture.say,
+    ...(example.picture.legend ?? []).map(x => x.text),
+    ...example.rule.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(example.rule.note ? [example.rule.note] : []),
+  ];
+}
+
+/** The number and rule lines of the kind pieces. */
+const kindLines = (k: Kinds | undefined) =>
+  k ? [...k.idea.example.lines, ...k.example.rule.lines] : [];
+
+function ladderTexts(l: Ladder): string[] {
+  const rich: Rich[] = [
+    ...kindRich(l.kinds),
+    ...l.idea.text,
+    ...(l.idea.legend ?? []).map(x => x.text),
+    ...l.example.story,
+    ...(l.example.legend ?? []).map(x => x.text),
+    ...l.example.lines.flatMap(x => (x.say ? [x.say] : [])),
+    l.example.rule,
+    l.example.bridge,
+    ...l.method.text,
+  ];
+  return rich.flatMap(richTexts);
+}
+
+/**
+ * The numeric sides of a LaTeX line, side by side (a side with letters,
+ * p(A \cap F), is skipped; its numbers are still checked on the others).
+ * A line with \neq says two things differ: it is not an equality.
+ */
+export function numericSides(latex: string): Fraction[] | null {
+  if (/\\neq|≠/.test(latex)) {
+    return null;
+  }
+  return latex.split('=').flatMap(side => {
+    const plain = latexToPlain(side);
+    if (plain === null) {
+      return [];
+    }
+    const r = evalChain(plain.replace(/×/g, '*').replace(/÷/g, '/'));
+    return r.kind === 'bare' || r.kind === 'unfinished' ? [r.value] : [];
+  });
+}
+
+/**
+ * Words the owner refused that the shared lexicon does not list yet (its
+ * lint also reads older content that uses some of them): refused here as
+ * whole words, in the help only.
+ */
+export const MORE_BANNED = [
+  'بس',
+  'لكن',
+  'هل',
+  'مزيان',
+  'دوك',
+  'هاذا',
+  'الاتنين',
+  'علمًا',
+  'علما',
+];
+/** Arabic letters and their marks (a shadda: «بسّط» is not «بس»). */
+const AR_LETTER = 'ء-ي\\u064B-\\u0652';
+export const moreBannedIn = (text: string): string[] =>
+  MORE_BANNED.filter(w =>
+    new RegExp(`(^|[^${AR_LETTER}])(?:و|ف)?${w}(?![${AR_LETTER}])`).test(text),
+  );
+
+const fillLine = (template: string, answer: readonly string[]): string => {
+  let i = 0;
+  return template.replace(/\{\}/g, () => answer[i++] ?? '');
+};
+
+/** The question with the trip passed and every step before `frameId` his. */
+function stateAt(ctx: QuestionCtx, frameId: string) {
+  let s = startQuestion(ctx);
+  if (isTouring(ctx, s)) {
+    s = act(ctx, s, { kind: 'continue' }).state;
+  }
+  const at = s.route.indexOf(frameId);
+  for (const id of s.route.slice(0, at)) {
+    const f = ctx.frames.get(id)?.frame;
+    if (f?.type !== 'lines') {
+      continue;
+    }
+    const answer = ctx.loaded.answers.get(stepKey.main(ctx.questionId, id)) as
+      | ResolvedAnswer
+      | undefined;
+    if (answer?.kind !== 'method' || answer.frame !== 'lines') {
+      continue;
+    }
+    for (const n of answer.graph.nodes) {
+      if (n.planCard === f.key) {
+        credit(s.session, 'main', n.id);
+      }
+    }
+  }
+  s.at = at;
+  return s;
+}
+
+const ladders = (input: HelpInput) =>
+  Object.entries(input.help.ladders).flatMap(([q, byFrame]) =>
+    Object.entries(byFrame).map(([id, l]) => ({ q, id, l })),
+  );
+
+/** Every line, card and proof step has its ladder; a line step's has a line to fill, the others none. */
+export function missingLadders(input: HelpInput): string[] {
+  const out: string[] = [];
+  for (const q of questionsOf(input.raw)) {
+    const ctx = ctxOf(input, q);
+    for (const id of helpedFrames(ctx)) {
+      const l = input.help.ladders[q]?.[id];
+      if (!l) {
+        out.push(`${q}/${id}: no ladder yet`);
+        continue;
+      }
+      const lines = ctx.frames.get(id)?.frame.type === 'lines';
+      if (lines !== (l.method.fill !== undefined)) {
+        out.push(
+          lines
+            ? `${q}/${id}: a line step needs method.fill`
+            : `${q}/${id}: a card step has no method.fill`,
+        );
+      }
+    }
+  }
+  return out;
+}
+
+/** No ladder for a step the exercise does not have (a renamed step, a typo). */
+export function extraLadders(input: HelpInput): string[] {
+  const questions = questionsOf(input.raw);
+  return ladders(input)
+    .filter(({ q, id }) =>
+      questions.includes(q)
+        ? !helpedFrames(ctxOf(input, q)).includes(id)
+        : true,
+    )
+    .map(({ q, id }) => `${q}/${id}: no such step`);
+}
+
+/** The help gives, never asks («؟» "?"), in allowed words. */
+export function textIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const texts = [
+    ...ladders(input).flatMap(({ q, id, l }) =>
+      ladderTexts(l).map(t => ({ where: `${q}/${id}`, t })),
+    ),
+    ...input.help.glossary.flatMap(e =>
+      [...e.meaning, ...(e.use ?? [])]
+        .flatMap(richTexts)
+        .map(t => ({ where: `glossary ${e.id}`, t })),
+    ),
+  ];
+  for (const { where, t } of texts) {
+    if (/[?؟]/.test(t)) {
+      out.push(`${where}: asks a question: ${t}`);
+    }
+    for (const b of bannedIn(t)) {
+      out.push(`${where}: banned «${b.phrase}» (say «${b.use}»): ${t}`);
+    }
+    for (const w of moreBannedIn(t)) {
+      out.push(`${where}: banned «${w}»: ${t}`);
+    }
+  }
+  return out;
+}
+
+const APPROX = /\\approx|≈/;
+
+/**
+ * The real value of a LaTeX expression with numbers only (ln, exp, sqrt
+ * and e allowed): \ln 0{,}001 -> -6.907... ; null when it has a letter
+ * the engine cannot compute.
+ */
+export function latexToReal(latex: string): number | null {
+  let s = latex
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\[,;!: ]/g, '')
+    .replace(/\{,\}/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\\times|\\cdot/g, '*')
+    .replace(/\\ln/g, 'ln')
+    .replace(/\\exp/g, 'exp')
+    .replace(/\\sqrt/g, 'sqrt')
+    .replace(/\\mathrm\{e\}/g, 'e');
+  for (let i = 0; i < 8 && /\\[dt]?frac/.test(s); i += 1) {
+    s = s.replace(
+      /\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,
+      (_m, a: string, b: string) => `((${a})/(${b}))`,
+    );
+  }
+  s = s
+    .replace(/[{}]/g, m => (m === '{' ? '(' : ')'))
+    .replace(/,/g, '.')
+    .replace(/(ln|exp|sqrt)\s*(\d+(?:\.\d+)?)/g, '$1($2)')
+    .trim();
+  if (s === '' || /\\/.test(s)) {
+    return null;
+  }
+  const r = parseExpression(s, { variables: [] });
+  if (!r.ok) {
+    return null;
+  }
+  const v = evaluateReal(r.ast);
+  return Number.isFinite(v) ? v : null;
+}
+
+/**
+ * A «≈» line is right to the decimals it shows: its first side, computed by
+ * the engine, rounds to its last side (\\ln 0{,}1 \\approx -2{,}30;
+ * \\frac{1}{1{,}02} \\approx 1 - 0{,}02 = 0{,}98). null when right. A line
+ * it cannot check (an approximation with letters, k(x) ≈ 3 + x, or a
+ * value the engine cannot name, g(7{,}01)) passes, unless `strict`: the
+ * number lines of the kind pieces (D125) must be ones the engine checks.
+ */
+export function approxIssue(latex: string, strict = false): string | null {
+  const parts = latex.split(APPROX);
+  const first = (parts[0] ?? '').split('=').pop() ?? '';
+  const last = ((parts[parts.length - 1] ?? '').split('=').pop() ?? '')
+    .replace(/\{,\}/g, '.')
+    .replace(/,/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\s/g, '');
+  if (!/^-?\d+(\.\d+)?$/.test(last)) {
+    return strict
+      ? `the value after ≈ is not a decimal number: ${latex}`
+      : null;
+  }
+  const value = latexToReal(first);
+  if (value === null) {
+    return strict
+      ? `the engine cannot compute the side before ≈: ${latex}`
+      : null;
+  }
+  const decimals = last.split('.')[1]?.length ?? 0;
+  const tolerance = 0.5 * 10 ** -decimals + 1e-9;
+  return Math.abs(value - Number(last)) <= tolerance
+    ? null
+    : `false line (${value.toFixed(decimals + 2)}): ${latex}`;
+}
+
+/** Every numeric line of a small example and of the kind pieces is true. */
+export function exampleSumIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  for (const { q, id, l } of ladders(input)) {
+    const strict = new Set(kindLines(l.kinds));
+    for (const line of [...l.example.lines, ...strict]) {
+      if (APPROX.test(line.math)) {
+        const issue = approxIssue(line.math, strict.has(line));
+        if (issue) {
+          out.push(`${q}/${id}: ${issue}`);
+        }
+        continue;
+      }
+      const sides = numericSides(line.math);
+      if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
+        out.push(`${q}/${id}: false line: ${line.math}`);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Levels 1 and 2 come in three kinds (D125): every step of every exercise
+ * has the four kind pieces (the 20 built before D125 were migrated in
+ * stages 4 and 5, docs/HELP_KINDS_PLAN.md).
+ */
+export function kindIssues(input: HelpInput): string[] {
+  return ladders(input)
+    .filter(({ l }) => l.kinds === undefined)
+    .map(
+      ({ q, id }) =>
+        `${q}/${id}: no kinds (Dessin and Exemple for level 1, Dessin and Règle for level 2)`,
+    );
+}
+
+/** No small example gives a value of the similar questions after the steps. */
+export function similarLeaks(input: HelpInput): string[] {
+  const out: string[] = [];
+  // Small numbers and a half come up everywhere: they give nothing away.
+  const trivial = (v: Fraction) =>
+    (v[1] === 1 && Math.abs(v[0]) <= 10) || sameRat(v, [1, 2]);
+  const questions = questionsOf(input.raw);
+  for (const q of Object.keys(input.help.ladders)) {
+    if (!questions.includes(q)) {
+      continue;
+    }
+    const ctx = ctxOf(input, q);
+    const similar = startQuestion(ctx).route.flatMap(id => {
+      const answer = ctx.loaded.answers.get(stepKey.main(q, id)) as
+        | ResolvedAnswer
+        | undefined;
+      return answer?.kind === 'method' && answer.frame === 'similar'
+        ? answer.graph.nodes.map(n => n.value)
+        : [];
+    });
+    for (const [id, l] of Object.entries(input.help.ladders[q] ?? {})) {
+      for (const line of l.example.lines) {
+        for (const v of numericSides(line.math) ?? []) {
+          if (!trivial(v) && similar.some(x => sameRat(x, v))) {
+            out.push(
+              `${q}/${id}: gives a similar question's value: ${line.math}`,
+            );
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** Each line to fill, filled with its answer, earns credit on its step. */
+export function fillIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const questions = questionsOf(input.raw);
+  for (const { q, id, l } of ladders(input)) {
+    const fill = l.method.fill;
+    if (!fill || !questions.includes(q)) {
+      continue;
+    }
+    const ctx = ctxOf(input, q);
+    if (!ctx.frames.has(id)) {
+      continue;
+    }
+    const slots = fill.template.match(/\{\}/g)?.length ?? 0;
+    if (slots !== fill.answer.length) {
+      out.push(`${q}/${id}: ${slots} slots, ${fill.answer.length} answers`);
+      continue;
+    }
+    // Every value but the result is on a chip (the result may be typed).
+    const offChip = fill.answer
+      .slice(0, -1)
+      .filter(v => !fill.chips.includes(v));
+    if (offChip.length > 0) {
+      out.push(`${q}/${id}: not on a chip: ${offChip.join(', ')}`);
+    }
+    const s = stateAt(ctx, id);
+    const before = (s.session.credited.main ?? []).length;
+    const a: StudentAct = {
+      kind: 'line',
+      raw: fillLine(fill.template, fill.answer),
+    };
+    const r = act(ctx, s, a);
+    const after = (r.state.session.credited.main ?? []).length;
+    // A step written in several lines (a letter, x or n): a right step on the way counts.
+    const verdict = r.state.session.lines.at(-1)?.match?.verdict;
+    // A line the board cannot read is refused, whatever the recorder says.
+    if (
+      r.out.reason === 'unreadable' ||
+      (!r.out.advanced &&
+        after <= before &&
+        verdict !== 'support' &&
+        verdict !== 'credit')
+    ) {
+      out.push(
+        `${q}/${id}: the filled line ${a.raw} is not accepted (${r.out.reason})`,
+      );
+    }
+  }
+  return out;
+}
+
+const mathOf = (r: Rich | undefined): string[] =>
+  r?.math !== undefined ? [r.math] : [];
+
+/** Every formula of a ladder (its three levels). */
+function ladderMath(l: Ladder): string[] {
+  return [
+    ...l.idea.text.flatMap(mathOf),
+    ...(l.idea.legend ?? []).map(x => x.math),
+    ...l.example.story.flatMap(mathOf),
+    ...(l.example.legend ?? []).map(x => x.math),
+    ...mathOf(l.example.rule),
+    ...mathOf(l.example.bridge),
+    ...l.example.lines.flatMap(x => [x.math, ...mathOf(x.say)]),
+    ...l.method.text.flatMap(mathOf),
+    ...kindRich(l.kinds).flatMap(mathOf),
+    ...(l.kinds
+      ? [l.kinds.idea.picture, l.kinds.example.picture].flatMap(p =>
+          (p.legend ?? []).map(x => x.math),
+        )
+      : []),
+    ...kindLines(l.kinds).map(x => x.math),
+    ...(l.method.formula !== undefined ? [l.method.formula] : []),
+    ...(l.method.fill?.lead !== undefined ? [l.method.fill.lead] : []),
+  ];
+}
+
+/** Every formula of the help is one the math renderer draws. */
+export function renderIssues(input: HelpInput): string[] {
+  const all = [
+    ...ladders(input).flatMap(({ q, id, l }) =>
+      ladderMath(l).map(m => ({ where: `${q}/${id}`, m })),
+    ),
+    ...input.help.glossary.flatMap(e =>
+      [...e.meaning, ...(e.use ?? [])]
+        .flatMap(mathOf)
+        .map(m => ({ where: `glossary ${e.id}`, m })),
+    ),
+  ];
+  return all.flatMap(({ where, m }) => {
+    try {
+      parseLatexSubset(m);
+      return [];
+    } catch {
+      return [`${where}: the renderer cannot draw ${m}`];
+    }
+  });
+}
+
+/**
+ * A card step's levels never copy its right card's words (the card's
+ * formula may show: it names what he reasons on, the words are the claim).
+ */
+export function giveawayIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const squash = (s: string) => s.replace(/[\s.,:،]/g, '');
+  const questions = questionsOf(input.raw);
+  for (const { q, id, l } of ladders(input)) {
+    if (!questions.includes(q)) {
+      continue;
+    }
+    const f = ctxOf(input, q).frames.get(id)?.frame;
+    if (f?.type !== 'cards') {
+      continue;
+    }
+    const right = f.cards.find(c => c.truth === 'true');
+    const card = right ? squash(richTexts(right.text).join('')) : '';
+    if (card !== '' && ladderTexts(l).some(t => squash(t).includes(card))) {
+      out.push(`${q}/${id}: a level copies the right card`);
+    }
+    // A prepared question or answer never names the right card either (D111).
+    if (
+      card !== '' &&
+      (l.questions ?? [])
+        .flatMap(questionTexts)
+        .some(t => squash(t).includes(card))
+    ) {
+      out.push(`${q}/${id}: a prepared question copies the right card`);
+    }
+  }
+  return out;
+}
+
+/** Every example figure is a picture the component registry draws. */
+export function figureIssues(input: HelpInput): string[] {
+  return ladders(input).flatMap(({ q, id, l }) => {
+    const figures = [
+      { where: 'example', fig: l.example.figure },
+      { where: 'level 1 Dessin', fig: l.kinds?.idea.picture.figure },
+      { where: 'level 2 Dessin', fig: l.kinds?.example.picture.figure },
+    ];
+    return figures.flatMap(({ where, fig }) => {
+      const r = fig ? resolveSpec(fig) : null;
+      return r && !r.ok
+        ? [`${q}/${id}: ${where} figure refused: ${r.detail.slice(0, 160)}`]
+        : [];
+    });
+  });
+}
+
+/** A glossary of at least three entries, ids unique. */
+export function glossaryIssues(input: HelpInput): string[] {
+  const ids = input.help.glossary.map(e => e.id);
+  const out: string[] = [];
+  if (ids.length < 3) {
+    out.push(`glossary: ${ids.length} entries, at least 3 needed`);
+  }
+  const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+  if (dup.length > 0) {
+    out.push(`glossary: repeated ids ${[...new Set(dup)].join(', ')}`);
+  }
+  return out;
+}
+
+/**
+ * Exercises allowed to miss some of their three prepared questions (D111).
+ * Empty since 2026-11-23: all nine exercises have them. Every exercise, the
+ * new ones included, needs them on every step; list one here only while its
+ * questions are being written.
+ */
+export const QUESTIONS_PENDING: ReadonlySet<string> = new Set<string>();
+
+/** Every text of a prepared question and its answer. */
+function questionTexts(x: HelpQuestion): string[] {
+  return [
+    ...richTexts(x.ask),
+    ...x.answer.text.flatMap(richTexts),
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? richTexts(l.say) : [])),
+    ...(x.answer.after ? richTexts(x.answer.after) : []),
+  ];
+}
+
+/** The Arabic runs of a prepared question and its answer (the RTL rules). */
+function questionRuns(x: HelpQuestion) {
+  return [
+    x.ask,
+    ...x.answer.text,
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? [l.say] : [])),
+    ...(x.answer.after ? [x.answer.after] : []),
+  ].flatMap(r => (r.ar ? [r.ar] : []));
+}
+
+/** Every formula of a prepared answer. */
+function answerMath(x: HelpQuestion): string[] {
+  return [
+    ...mathOf(x.ask),
+    ...x.answer.text.flatMap(mathOf),
+    ...(x.answer.lines ?? []).flatMap(l => [l.math, ...mathOf(l.say)]),
+    ...mathOf(x.answer.after),
+  ];
+}
+
+/** The values a prepared answer must never give: the question's own and its similar questions', not the printed ones. */
+function hiddenValues(input: HelpInput, q: string): Fraction[] {
+  const ctx = ctxOf(input, q);
+  const given = ctx.pack.given.flatMap(g => {
+    const v = parseRat(g);
+    return v ? [v] : [];
+  });
+  const values = startQuestion(ctx).route.flatMap(id => {
+    const answer = ctx.loaded.answers.get(stepKey.main(q, id)) as
+      | ResolvedAnswer
+      | undefined;
+    return answer?.kind === 'method' && 'graph' in answer
+      ? answer.graph.nodes.map(n => n.value)
+      : [];
+  });
+  return values.filter(v => !given.some(g => sameRat(g, v)));
+}
+
+/**
+ * «Des questions ?» (D111): three prepared questions on every step (unless
+ * the exercise is still pending); unique ids; a question is one sentence
+ * ending with «؟»; an answer gives and never asks; Tunisian words; no
+ * letter, digit or symbol inside Arabic; every formula drawn; every
+ * numeric "=" true; no value of the question nor of its similar questions
+ * (small numbers and a half give nothing away); a named mistake exists.
+ */
+export function questionIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const pending = QUESTIONS_PENDING.has(input.help.exerciseId);
+  const questions = questionsOf(input.raw);
+  const trivial = (v: Fraction) =>
+    (v[1] === 1 && Math.abs(v[0]) <= 10) || sameRat(v, [1, 2]);
+  const hidden = new Map<string, Fraction[]>();
+  for (const { q, id, l } of ladders(input)) {
+    const where = `${q}/${id}`;
+    const qs = l.questions;
+    if (!qs) {
+      if (!pending) {
+        out.push(
+          `${where}: no prepared questions (${QUESTIONS_PER_STEP} needed, D111)`,
+        );
+      }
+      continue;
+    }
+    const ids = qs.map(x => x.id);
+    if (new Set(ids).size !== ids.length) {
+      out.push(`${where}: question ids repeat`);
+    }
+    if (!hidden.has(q) && questions.includes(q)) {
+      hidden.set(q, hiddenValues(input, q));
+    }
+    for (const x of qs) {
+      const at = `${where} ${x.id}`;
+      const ask = richTexts(x.ask).join(' ').trim();
+      if (!/[؟?]$/.test(ask)) {
+        out.push(`${at}: the question does not end with «؟»: ${ask}`);
+      }
+      const answerTexts = [
+        ...x.answer.text.flatMap(richTexts),
+        ...(x.answer.lines ?? []).flatMap(l2 =>
+          l2.say ? richTexts(l2.say) : [],
+        ),
+        ...(x.answer.after ? richTexts(x.answer.after) : []),
+      ];
+      for (const t of answerTexts) {
+        if (/[?؟]/.test(t)) {
+          out.push(`${at}: the answer asks a question: ${t}`);
+        }
+      }
+      for (const t of questionTexts(x)) {
+        for (const b of bannedIn(t)) {
+          out.push(`${at}: banned «${b.phrase}» (say «${b.use}»): ${t}`);
+        }
+        for (const w of moreBannedIn(t)) {
+          out.push(`${at}: banned «${w}»: ${t}`);
+        }
+      }
+      for (const runs of questionRuns(x)) {
+        for (const issue of findRunIssues(runs)) {
+          out.push(
+            `${at}: ${issue.problem} in «${JSON.stringify(runs[issue.index])}»`,
+          );
+        }
+      }
+      for (const m of answerMath(x)) {
+        try {
+          parseLatexSubset(m);
+        } catch {
+          out.push(`${at}: the renderer cannot draw ${m}`);
+        }
+        const sides = numericSides(m);
+        if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
+          out.push(`${at}: false line: ${m}`);
+        }
+        for (const v of sides ?? []) {
+          if (!trivial(v) && (hidden.get(q) ?? []).some(h => sameRat(h, v))) {
+            out.push(`${at}: gives a value of the question: ${m}`);
+          }
+        }
+      }
+      if (
+        x.misconception !== undefined &&
+        !input.loaded.misconceptions.has(x.misconception)
+      ) {
+        out.push(`${at}: unknown misconception ${x.misconception}`);
+      }
+    }
+  }
+  return out;
+}
+
+/** Every rule, in the order an author meets them (coverage first). */
+export const HELP_CHECKS: readonly {
+  id: string;
+  title: string;
+  run: (input: HelpInput) => string[];
+}[] = [
+  {
+    id: 'ladders',
+    title: 'every line and card step has its 3 levels',
+    run: missingLadders,
+  },
+  {
+    id: 'kinds',
+    title: 'levels 1 and 2 come in three kinds: Dessin, Exemple, Règle (D125)',
+    run: kindIssues,
+  },
+  {
+    id: 'extra',
+    title: 'no ladder for a step that does not exist',
+    run: extraLadders,
+  },
+  {
+    id: 'texts',
+    title: 'the help gives, never asks, in allowed words',
+    run: textIssues,
+  },
+  {
+    id: 'render',
+    title: 'every formula is drawn by the math renderer',
+    run: renderIssues,
+  },
+  {
+    id: 'giveaway',
+    title: "no level copies a card step's right card",
+    run: giveawayIssues,
+  },
+  {
+    id: 'sums',
+    title: "the small examples' numeric lines are true",
+    run: exampleSumIssues,
+  },
+  {
+    id: 'similar',
+    title: "no example gives a similar question's value",
+    run: similarLeaks,
+  },
+  {
+    id: 'fills',
+    title: 'each line to fill earns credit on its step',
+    run: fillIssues,
+  },
+  {
+    id: 'figures',
+    title: 'every example figure is drawable',
+    run: figureIssues,
+  },
+  {
+    id: 'glossary',
+    title: 'a glossary of 3+ entries, unique ids',
+    run: glossaryIssues,
+  },
+  {
+    id: 'questions',
+    title: 'every step has its 3 prepared questions (D111), well written',
+    run: questionIssues,
+  },
+];
+

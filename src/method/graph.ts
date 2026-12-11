@@ -257,11 +257,17 @@ function notationOfJudge(n: GraphNode): StepNotation | null {
     ...new Set([
       ...(e?.constants ?? []).flatMap(c => Object.keys(c)),
       ...Object.keys(n.relation?.constants ?? {}),
+      // Pack D: the question's integrals by name (I, J, K, L) are keys too.
+      ...Object.keys(e?.integrals ?? {}),
+      ...Object.keys(n.relation?.integrals ?? {}),
     ]),
   ];
   const withConsts = consts.length > 0 ? { constants: consts } : {};
   if (e?.exact === true) {
-    return { exact: true, ...withConsts };
+    // Pack D: a printed primitive (F) or the parts u, v as chips: F(2) − F(0)
+    // (only on an integral step: other exact lines keep their pad).
+    const printed = e.integrals !== undefined ? Object.keys(e.names ?? {}) : [];
+    return { exact: true, ...withConsts, ...(printed.length > 0 && { names: printed }) };
   }
   if (e?.vars) {
     // Pack B1: the paper's letters (a, b, t, λ; x and m) take x's place.

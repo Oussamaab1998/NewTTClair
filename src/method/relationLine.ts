@@ -64,6 +64,7 @@ import {
   type Statement,
 } from './lineSides';
 import { expandTerms, type TermSpec } from './sequenceTerms';
+import { expandIntegrals } from './integralLine';
 import {
   compareIntValues,
   gridOf,
@@ -106,6 +107,12 @@ interface Common {
    * claim's interval). The spec's own texts are already put in. Absent: off.
    */
   terms?: TermSpec;
+  /**
+   * Pack D (`line.integral`): the question's integrals by name (`{ J:
+   * 'ln(4/3)' }`, single capitals I J K L), put in as their values before
+   * his line is read. A numbers claim's own text is put in too. Absent: off.
+   */
+  integrals?: Readonly<Record<string, string>>;
 }
 
 export interface ClaimSpec extends Common {
@@ -1479,6 +1486,20 @@ export function judgeRelationLine(
   accepted: readonly string[],
   raw: string,
 ): RelationVerdict {
+  if (spec.integrals) {
+    // Pack D: the question's integrals by name, put in as their values.
+    const v = spec.integrals;
+    const plain = { ...spec };
+    delete plain.integrals;
+    if (plain.kind === 'numbers') {
+      plain.claim = expandIntegrals(plain.claim, v);
+    }
+    return judgeRelationLine(
+      plain,
+      accepted.map(a => expandIntegrals(a, v)),
+      expandIntegrals(raw, v),
+    );
+  }
   if (spec.terms) {
     // Pack E: his sequence terms put in; then an ordinary relation line.
     const t = spec.terms;

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeometryCanvas: three mockups (pack G)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h3 { font-size: 15px; margin: 24px 0 6px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1180px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 92px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 18px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 4px; font-size: 15px; line-height: 1.4; }
+  .q b { font-weight: 600; }
+  .tutor { margin: 6px 16px 8px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 14px; direction: rtl; text-align: right; line-height: 1.5; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #998; font-size: 11px; }
+  .math { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; text-align: center; padding: 2px 0 6px; }
+  svg { display: block; margin: 0 auto; }
+  .bar { display: flex; gap: 8px; padding: 8px 16px 16px; }
+  .btn { flex: 1; text-align: center; padding: 11px 0; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1.5px solid #2f5ea8; color: #2f5ea8; background: #fff; }
+  .btn.main { background: #2f5ea8; color: #fff; }
+  .btn.ghost { border-style: dashed; color: #555; border-color: #999; }
+  .fb { margin: 0 16px 6px; padding: 8px 10px; border-radius: 10px; font-size: 14px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.35; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .fb.no { background: #fbe9e4; color: #9a3412; }
+  .fb .ic { font-weight: 700; font-size: 16px; width: 20px; text-align: center; flex: none; }
+  .chip { display: inline-block; padding: 3px 8px; border-radius: 8px; background: #fff; border: 1px solid #ccc; font-size: 13px; margin: 0 4px 4px 0; }
+  .chip.ok { border-color: #2e8b47; color: #1f6b33; }
+  .chip.no { border-color: #c2410c; color: #9a3412; border-style: dashed; }
+  .chips { padding: 0 16px 4px; }
+  .strip { margin: 0 16px; border: 1px solid #e0dccf; border-radius: 12px; background: #fff; position: relative; }
+  .strip .tag { position: absolute; right: 8px; top: 6px; font-size: 11px; color: #777; }
+  .step { margin: 6px 16px; padding: 8px 10px; border: 1px solid #e0dccf; border-radius: 10px; background: #fff; font-size: 13px; }
+  .step .lbl { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .03em; display: flex; justify-content: space-between; }
+  .step .line { direction: ltr; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; padding: 3px 0 0; }
+  .step.ok { border-color: #2e8b47; }
+  .step.now { border: 2px solid #2f5ea8; }
+  .step.locked { background: #f4f3ef; color: #888; border-style: dashed; }
+  .mark { font-style: normal; font-family: -apple-system, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .mark.ok { color: #1f6b33; }
+  .mark.no { color: #9a3412; }
+  .cards { margin: 4px 16px 6px; }
+  .card { border: 1px solid #ccc; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 13.5px; background: #fff; display: flex; gap: 8px; }
+  .card .dot { flex: none; width: 18px; font-weight: 700; }
+  .card.pick { border: 2px solid #2e8b47; background: #f3faf4; }
+  .card small { display: block; color: #666; font-size: 12px; margin-top: 2px; }
+  .pad { margin: 6px 12px 4px; padding: 8px; background: #e9e7df; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; direction: ltr; }
+  .key { min-width: 30px; padding: 6px 6px; text-align: center; background: #fff; border-radius: 7px; font-size: 14px; font-family: "Times New Roman", serif; box-shadow: 0 1px 0 #bbb; }
+  .key.op { background: #f6f4ee; }
+  .slot { display: inline-block; min-width: 70px; padding: 2px 8px; margin: 2px 2px; border: 1.5px solid #2f5ea8; border-radius: 7px; background: #fff; font-family: "Times New Roman", serif; font-style: italic; font-size: 15px; direction: ltr; unicode-bidi: isolate; }
+  .slot.empty { border-style: dashed; color: #999; font-style: normal; font-family: -apple-system, system-ui, sans-serif; font-size: 12px; }
+  .sentence { margin: 6px 16px; padding: 10px; background: #fff; border: 1px solid #e0dccf; border-radius: 10px; font-size: 14px; line-height: 2.1; }
+  .readout { direction: ltr; text-align: center; font-family: "Times New Roman", serif; font-size: 16px; margin: 0 16px 6px; padding: 5px; background: #fff; border: 1px solid #ccc; border-radius: 8px; }
+  .note { font-size: 12px; color: #555; margin-top: 2px; line-height: 1.45; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; }
+  table.cmp { border-collapse: collapse; font-size: 13px; background: #fff; max-width: 1180px; }
+  table.cmp th, table.cmp td { border: 1px solid #d8d4c8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cmp th { background: #f1ece0; }
+  .reco { max-width: 1180px; background: #fff; border: 2px solid #2f5ea8; border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.5; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<!-- The base figure of 1s-thales-2, from the engine's model (A(0;0), D(9;0), B(0;6), C(9;3), O(6;2), H(6;0)), 32 px per metre across, 28 px per metre up. -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="poles" viewBox="0 0 343 225">
+      <!-- ground with hatch -->
+      <line x1="12" y1="200" x2="330" y2="200" stroke="#333" stroke-width="2"/>
+      <g stroke="#999" stroke-width="1"><line x1="40" y1="201" x2="33" y2="208"/><line x1="90" y1="201" x2="83" y2="208"/><line x1="140" y1="201" x2="133" y2="208"/><line x1="190" y1="201" x2="183" y2="208"/><line x1="240" y1="201" x2="233" y2="208"/><line x1="290" y1="201" x2="283" y2="208"/></g>
+      <!-- poles -->
+      <line x1="25" y1="200" x2="25" y2="32" stroke="#444" stroke-width="3.5"/>
+      <line x1="313" y1="200" x2="313" y2="116" stroke="#444" stroke-width="3.5"/>
+      <!-- right angles: a small square, never colour alone -->
+      <path d="M25 191 h9 v9" fill="none" stroke="#444" stroke-width="1.2"/>
+      <path d="M313 191 h-9 v9" fill="none" stroke="#444" stroke-width="1.2"/>
+      <!-- cables: [BD] solid, [AC] dashed -->
+      <line x1="25" y1="32" x2="313" y2="200" stroke="#2f5ea8" stroke-width="1.8"/>
+      <line x1="25" y1="200" x2="313" y2="116" stroke="#2f5ea8" stroke-width="1.8" stroke-dasharray="7 4"/>
+      <!-- O and H -->
+      <line x1="217" y1="144" x2="217" y2="200" stroke="#777" stroke-width="1" stroke-dasharray="2 3"/>
+      <circle cx="217" cy="144" r="3" fill="#1d2433"/>
+      <circle cx="217" cy="200" r="2.5" fill="#1d2433"/>
+      <!-- labels -->
+      <g font-family="Times New Roman, serif" font-style="italic" font-size="15" fill="#1d2433">
+        <text x="10" y="218">A</text><text x="318" y="218">D</text>
+        <text x="9" y="36">B</text><text x="320" y="118">C</text>
+        <text x="211" y="131">O</text><text x="212" y="217">H</text>
+      </g>
+      <g font-family="-apple-system, system-ui, sans-serif" font-size="11" fill="#666">
+        <text x="31" y="128">6 m</text><text x="288" y="162">3 m</text><text x="160" y="220">9 m</text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<h1>The geometry screen: three options (pack G, GeometryCanvas + PointPlacer, not built)</h1>
+<p class="lead">Each option uses the same 1ère exercise, <b>1s-thales-2</b> «Deux poteaux et deux câbles», drawn from the engine's model: A(0 ; 0), D(9 ; 0), B(0 ; 6), C(9 ; 3); the cables cross at O(6 ; 2). Two screens per option:
+<br>(1) <b>placing</b>: P on the cable with BP = BD/3, and Q on the pole with AQ = 4 (question 4). The engine computes P(3 ; 4) and Q(0 ; 4).
+<br>(2) <b>a proof line with its reason</b>: question 4a, «Montrer que (PQ) // (AD)».
+<br>Every check is done by the engine on the hidden repère. A placed point is right within half a snap step, the same rule as pack C. Feedback always has a sign and a word (✓ / ✗), and a right point is a circle while a wrong one is a square: colour is never the only signal. Math is always its own left-to-right block. The derja lines are drafts: <b>reviewed: false</b>.</p>
+
+<div class="row">
+
+<!-- ======================= A ======================= -->
+<div class="opt">
+  <h2>A. Figure épinglée <span style="font-weight:400">(recommended)</span></h2>
+  <p class="why">The figure is a fixed picture at the top of the board. It folds into a strip when he scrolls down. To place a point, he taps on its object (here the cable) and the point snaps to the nearest twelfth of [BD]. The proof step is today's proof chain: a claim typed with a pad of the figure's letters, then «Pourquoi ?» opens 3 reason cards. The engine checks the claim on the figure, and the loader checked that the reason applies.</p>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 4</span><span>1 / 2 placés</span></div>
+    <div class="q">Place l'anneau <b>P</b> sur le câble [BD] et le point <b>Q</b> sur le poteau [AB].</div>
+    <div class="math">BP = BD / 3 &nbsp;&nbsp;&nbsp; AQ = 4</div>
+    <div class="tutor">حطّ النقطة في البلاصة اللي تظنّها، ومبعد نشوفو مع بعضنا.<small>derja draft, reviewed: false</small></div>
+    <svg width="343" height="225" viewBox="0 0 343 225">
+      <use href="#poles"/>
+      <!-- the active object: [BD] with its 12 snap marks -->
+      <line x1="25" y1="32" x2="313" y2="200" stroke="#2f5ea8" stroke-width="5" stroke-opacity=".18"/>
+      <g fill="#2f5ea8"><circle cx="49" cy="46" r="1.6"/><circle cx="73" cy="60" r="1.6"/><circle cx="97" cy="74" r="1.6"/><circle cx="121" cy="88" r="1.6"/><circle cx="145" cy="102" r="1.6"/><circle cx="169" cy="116" r="1.6"/><circle cx="193" cy="130" r="1.6"/><circle cx="241" cy="158" r="1.6"/><circle cx="265" cy="172" r="1.6"/><circle cx="289" cy="186" r="1.6"/></g>
+      <!-- Q placed, right: circle -->
+      <circle cx="25" cy="88" r="5.5" fill="#2e8b47"/>
+      <text x="33" y="84" font-family="Times New Roman, serif" font-size="14" fill="#1f6b33">Q ✓</text>
+      <!-- P placed on O, wrong: square -->
+      <rect x="211" y="138" width="12" height="12" fill="#c2410c"/>
+      <circle cx="217" cy="144" r="15" fill="none" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <text x="236" y="150" font-family="Times New Roman, serif" font-size="14" fill="#9a3412">P ✗</text>
+    </svg>
+    <div class="chips"><span class="chip ok">✓ Q : AQ = 4</span><span class="chip no">✗ P</span></div>
+    <div class="fb no"><span class="ic">✗</span><span>P : là, BP vaut les 2/3 de BD (c'est le point O). Compte depuis B.</span></div>
+    <div class="bar"><div class="btn">Effacer P</div><div class="btn main">Vérifier</div></div>
+  </div>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 4a</span><span>Montrer</span></div>
+    <div class="q">Montrer que <b>(PQ) // (AD)</b>.</div>
+    <div class="strip"><span class="tag">Figure ▾</span>
+      <svg width="341" height="104" viewBox="0 20 343 205">
+        <use href="#poles"/>
+        <line x1="25" y1="88" x2="121" y2="88" stroke="#1d2433" stroke-width="2"/>
+        <circle cx="25" cy="88" r="4" fill="#1d2433"/><circle cx="121" cy="88" r="4" fill="#1d2433"/>
+        <g font-family="Times New Roman, serif" font-style="italic" font-size="16"><text x="31" y="82">Q</text><text x="124" y="80">P</text></g>
+      </svg>
+    </div>
+    <div class="step ok"><div class="lbl"><span>Étape 1 · le calcul</span><span class="mark ok">✓ juste</span></div><div class="line">BQ / BA = 2 / 6 = 1 / 3</div></div>
+    <div class="step ok"><div class="lbl"><span>Étape 2 · donnée</span><span class="mark ok">✓ juste</span></div><div class="line">BP / BD = 1 / 3</div></div>
+    <div class="step now"><div class="lbl"><span>Étape 3 · la conclusion</span><span class="mark ok">✓ vrai sur la figure</span></div><div class="line">(PQ) // (AD)</div></div>
+    <div class="tutor">باش تقول زوز مستقيمات متوازيين، لازمك خاصيّة. أما وحدة؟<small>derja draft, reviewed: false</small></div>
+    <div class="cards">
+      <div class="card pick"><span class="dot">✓</span><span>la réciproque du théorème de Thalès<small>Conditions vues sur la figure : Q ∈ [BA], P ∈ [BD], dans le même ordre.</small></span></div>
+      <div class="card"><span class="dot">○</span><span>le théorème de Thalès</span></div>
+      <div class="card"><span class="dot">○</span><span>deux droites perpendiculaires à une même droite sont parallèles</span></div>
+    </div>
+    <div class="pad"><span class="key">A</span><span class="key">B</span><span class="key">D</span><span class="key">P</span><span class="key">Q</span><span class="key op">( )</span><span class="key op">[ ]</span><span class="key op">//</span><span class="key op">⟂</span><span class="key op">AB→</span><span class="key op">ABC^</span><span class="key op">°</span><span class="key op">√</span><span class="key op">a/b</span></div>
+    <div class="bar"><div class="btn">Je ne sais pas</div><div class="btn main">Valider</div></div>
+  </div>
+  <div class="note"><b>What is new:</b> the canvas as a picture you can tap, placing on an object, the pad of point names (only the figure's letters), and the reason cards with their conditions.<br><b>What is reused:</b> ProofChain, GridPlacer's half-step rule, the dock and the «Je ne sais pas» ladder.</div>
+</div>
+
+<!-- ======================= B ======================= -->
+<div class="opt">
+  <h2>B. Figure vivante</h2>
+  <p class="why">The figure can be moved. He drags the top of the small pole (C ↕) or the foot D (↔), and everything is recomputed while his finger moves. He places P by sliding it along the cable, with a live readout of BP / BD. The proof is one sentence with gaps, «On a … d'après … donc …». A tap on the figure fills a gap with names: tap P then Q gives (PQ). «Bouger la figure» shows that the claim stays true in every position.</p>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 4</span><span>Faire glisser</span></div>
+    <div class="q">Fais glisser <b>P</b> sur le câble jusqu'à ce que BP = BD / 3.</div>
+    <div class="tutor">حرّك النقطة على الكابل، وشوف النسبة تتبدّل تحت.<small>derja draft, reviewed: false</small></div>
+    <svg width="343" height="225" viewBox="0 0 343 225">
+      <use href="#poles"/>
+      <!-- handles on C and D -->
+      <circle cx="313" cy="116" r="9" fill="#fff" stroke="#2f5ea8" stroke-width="2"/>
+      <text x="308" y="105" font-size="12" fill="#2f5ea8">↕</text>
+      <circle cx="313" cy="200" r="9" fill="#fff" stroke="#2f5ea8" stroke-width="2"/>
+      <text x="294" y="196" font-size="12" fill="#2f5ea8">↔</text>
+      <!-- P being dragged, with the finger -->
+      <circle cx="121" cy="88" r="16" fill="#2f5ea8" fill-opacity=".12"/>
+      <circle cx="121" cy="88" r="6" fill="#2e8b47"/>
+      <text x="128" y="80" font-family="Times New Roman, serif" font-style="italic" font-size="15">P ✓</text>
+      <path d="M100 74 L121 88" stroke="#2f5ea8" stroke-width="1" stroke-dasharray="2 2"/>
+    </svg>
+    <div class="readout">BP / BD = 0,33 &nbsp;&nbsp;·&nbsp;&nbsp; BP ≈ 3,61 m</div>
+    <div class="fb ok"><span class="ic">✓</span><span>P : BP = BD / 3. Tu peux bouger C ou D : P reste au tiers.</span></div>
+    <div class="bar"><div class="btn ghost">Bouger la figure</div><div class="btn main">Vérifier</div></div>
+  </div>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 4a</span><span>Montrer</span></div>
+    <div class="q">Montrer que <b>(PQ) // (AD)</b>.</div>
+    <svg width="343" height="150" viewBox="0 20 343 205">
+      <use href="#poles"/>
+      <line x1="25" y1="88" x2="121" y2="88" stroke="#1d2433" stroke-width="3"/>
+      <circle cx="25" cy="88" r="9" fill="none" stroke="#2f5ea8" stroke-width="2"/><circle cx="121" cy="88" r="9" fill="none" stroke="#2f5ea8" stroke-width="2"/>
+      <circle cx="25" cy="88" r="4" fill="#1d2433"/><circle cx="121" cy="88" r="4" fill="#1d2433"/>
+      <g font-family="Times New Roman, serif" font-style="italic" font-size="16"><text x="35" y="80">Q</text><text x="126" y="78">P</text></g>
+      <text x="150" y="70" font-size="11" fill="#2f5ea8">touché : P puis Q</text>
+    </svg>
+    <div class="tutor">انقر على النقاط في الرسم باش تكتب أساميهم.<small>derja draft, reviewed: false</small></div>
+    <div class="sentence">
+      On a <span class="slot">BQ / BA = 1 / 3</span> et <span class="slot">BP / BD = 1 / 3</span><br>
+      d'après <span class="slot" style="font-style:normal;font-family:-apple-system,system-ui,sans-serif;font-size:13px">la réciproque de Thalès ▾</span><br>
+      donc <span class="slot">(PQ) // (AD)</span> <span class="mark ok">✓</span>
+    </div>
+    <div class="chips"><span class="chip ok">✓ vrai dans les 6 positions de la figure</span></div>
+    <div class="bar"><div class="btn ghost">Bouger la figure</div><div class="btn main">Valider</div></div>
+  </div>
+  <div class="note"><b>Strong:</b> he <i>sees</i> that a ratio does not depend on the drawing, and the canvas can grow into LocusTracer (pack H).<br><b>Costs:</b> the figure is recomputed and redrawn on every drag tick (a risk on cheap Android phones; Reanimated would be needed), the sentence with gaps is a new writing model next to the dock, and an exercise with fixed data (the poles' 6 m, 3 m) changes when he moves it. About +4 points on the canvas.</div>
+</div>
+
+<!-- ======================= C ======================= -->
+<div class="opt">
+  <h2>C. La copie d'abord</h2>
+  <p class="why">The copy comes first and the figure is a small card in the corner that opens full screen. He does not place points: he chooses among 2 or 3 candidate points the engine draws, the right one and the usual mistakes (O, the midpoint). The proof is written in the copy's parts, as on the exam paper: «Les données», «Le calcul», «La propriété» chosen from the chapter's list, then «La conclusion».</p>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 4</span><span>Choisir</span></div>
+    <div class="q">Où est l'anneau <b>P</b> ?</div>
+    <div class="math">BP = BD / 3</div>
+    <div class="tutor">وحدة من الثلاثة هي الصحيحة. أما وحدة؟<small>derja draft, reviewed: false</small></div>
+    <svg width="343" height="225" viewBox="0 0 343 225">
+      <use href="#poles"/>
+      <!-- three candidates on [BD]: 1/3, 1/2, 2/3 from B -->
+      <g font-family="-apple-system, system-ui, sans-serif" font-size="12" font-weight="700">
+        <circle cx="121" cy="88" r="10" fill="#fff" stroke="#555" stroke-width="1.5"/><text x="117" y="92">1</text>
+        <circle cx="169" cy="116" r="10" fill="#fff" stroke="#555" stroke-width="1.5"/><text x="165" y="120">2</text>
+        <rect x="207" y="134" width="20" height="20" rx="3" fill="#fbe9e4" stroke="#c2410c" stroke-width="2"/><text x="213" y="148" fill="#9a3412">3</text>
+      </g>
+      <text x="232" y="174" font-size="12" fill="#9a3412">✗ choisi</text>
+    </svg>
+    <div class="fb no"><span class="ic">✗</span><span>Le point 3 est O : BO = 2/3 de BD. Le tiers est plus près de B.</span></div>
+    <div class="bar"><div class="btn main">Choisir un autre point</div></div>
+  </div>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 4a</span><span>Ma copie</span></div>
+    <div class="q" style="display:flex;gap:10px;align-items:flex-start"><span style="flex:1">Montrer que <b>(PQ) // (AD)</b>.</span>
+      <svg width="96" height="64" viewBox="0 20 343 205" style="border:1px solid #ddd;border-radius:8px;background:#fff;margin:0"><use href="#poles"/><line x1="25" y1="88" x2="121" y2="88" stroke="#1d2433" stroke-width="5"/></svg></div>
+    <div class="tutor">اكتب كيف في ورقة الامتحان: المعطيات، الخاصيّة، النتيجة.<small>derja draft, reviewed: false</small></div>
+    <div class="step ok"><div class="lbl"><span>1 · Les données</span><span class="mark ok">✓</span></div><div style="padding-top:3px">Q ∈ [BA], P ∈ [BD], BQ = 2 m et BA = 6 m.</div></div>
+    <div class="step ok"><div class="lbl"><span>2 · Le calcul</span><span class="mark ok">✓</span></div><div class="line">BQ / BA = 2 / 6 = 1 / 3 &nbsp;;&nbsp; BP / BD = 1 / 3</div></div>
+    <div class="step now"><div class="lbl"><span>3 · La propriété</span><span>à choisir</span></div><div style="padding-top:4px"><span class="slot empty">Choisir la propriété (liste du chapitre, 9)</span></div></div>
+    <div class="step locked"><div class="lbl"><span>4 · La conclusion</span><span>fermée</span></div><div style="padding-top:3px">S'ouvre quand la propriété est choisie.</div></div>
+    <div class="bar"><div class="btn">Bloqué ?</div><div class="btn main">Vérifier ma copie</div></div>
+  </div>
+  <div class="note"><b>Strong:</b> the cheapest canvas (a picture plus candidate rings), it is the copy he hands in, and it is the same screen as «J'écris seul».<br><b>Weak:</b> choosing among 3 points is not placing, so he never <i>finds</i> P himself, and the figure is far from the lines he writes. Best kept for the solo sheet, not for the board.</div>
+</div>
+
+</div>
+
+<h3>Side by side</h3>
+<table class="cmp">
+  <tr><th></th><th>A. Figure épinglée</th><th>B. Figure vivante</th><th>C. La copie d'abord</th></tr>
+  <tr><td>Placing a point</td><td>tap on its object, snap to 1/12 (half-step rule of pack C)</td><td>drag along its object, live readout</td><td>choose 1 of 3 engine candidates</td></tr>
+  <tr><td>A proof step</td><td>claim typed + «Pourquoi ?» 3 cards (today's ProofChain)</td><td>one sentence with gaps, filled by taps on the figure</td><td>the copy's 4 parts, the chapter's whole list of reasons</td></tr>
+  <tr><td>The student acts by</td><td>tapping, typing, choosing</td><td>dragging, tapping</td><td>choosing, typing</td></tr>
+  <tr><td>Cheap Android</td><td>safe: nothing is recomputed during a gesture</td><td>risky: the figure is recomputed on each drag tick</td><td>safe</td></tr>
+  <tr><td>Reuses</td><td>ProofChain, GridPlacer rule, dock, keypad</td><td>little: new sentence model, new drag engine</td><td>«Ma copie» parts (D100), CardsPick</td></tr>
+  <tr><td>Canvas size</td><td>L (5), as planned</td><td>about 9</td><td>about 3</td></tr>
+  <tr><td>Later packs</td><td>H adds the animation and LocusTracer on top</td><td>already half of LocusTracer</td><td>H still needs a real canvas</td></tr>
+</table>
+
+<div class="reco"><b>Recommended: A, with C's copy parts on «J'écris seul».</b><br>
+A keeps the board as it is today: the same proof chain, dock and «Je ne sais pas» ladder, and the same «tap and it snaps, right within half a step» rule you chose for curve_draw. Nothing is recomputed while a finger moves, so it stays smooth on cheap Android phones. The student does something on every screen: tap a spot, type a claim, choose a reason.<br>
+On the solo sheet, the copy's parts of C («Les données», «Le calcul», «La propriété» from the chapter's whole list, «La conclusion») fit what D100 already built.<br>
+B's live dragging is worth keeping for pack H (sets of points, LocusTracer), where moving M is the point of the question.</div>
+
+</body>
+</html>

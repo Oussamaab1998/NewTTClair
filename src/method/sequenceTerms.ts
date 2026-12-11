@@ -188,6 +188,8 @@ function freeAst(sys: SequenceSystem, name: string, c: number, base: string): No
       return b && substitute(d.g, { x: b, n: nNode(c) });
     }
     case 'sum':
+    case 'integral':
+      // Pack D: an integral sequence has no free reading (write it in «terms»).
       return null;
   }
 }

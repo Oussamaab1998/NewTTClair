@@ -1,0 +1,2445 @@
+# 6. The schemas the files must pass (zod)
+
+Several repo files merged into one upload. Each starts with a line
+«===== FILE: <repo path> =====».
+
+===== FILE: src/content/schema.ts =====
+/**
+ * Content schema (docs/DATA.md §1 + docs/AMENDMENTS.md A1).
+ * Every step, block, deep dive and misconception has a stable `blockId` and `trust` metadata.
+ * Answers are engine calls or references, never hand-copied values.
+ */
+import { z } from 'zod';
+
+import {
+  ComponentNameSchema,
+  ComponentSpecSchema,
+} from '../components/contract';
+import { FN_IDS } from '../engine/analysis';
+import { ExperimentSchema } from '../engine/calls';
+import { EventSpecSchema } from '../engine/probability';
+import { PROCEDURE_IDS } from '../engine/procedures';
+import { parseExpression } from '../engine/expression';
+import { ArRunsSchema, findRunIssues } from '../lesson/rich/runs';
+import { ProofSpecSchema } from '../proof/schema';
+
+const Id = z.string().regex(/^[A-Za-z0-9_.-]+$/);
+const ARABIC = /[؀-ۿ]/;
+
+const richShape = {
+  ar: ArRunsSchema.optional(),
+  fr: z.string().min(1).optional(),
+  math: z.string().min(1).optional(),
+};
+
+/** The checks of every sentence, with or without its French twin. */
+function checkRich(
+  rich: {
+    ar?: z.infer<typeof ArRunsSchema> | undefined;
+    fr?: string | undefined;
+    math?: string | undefined;
+    simple?: string | undefined;
+  },
+  ctx: z.RefinementCtx,
+): void {
+    if (
+      rich.ar === undefined &&
+      rich.fr === undefined &&
+      rich.math === undefined
+    ) {
+      ctx.addIssue({ code: 'custom', message: 'Rich needs ar, fr or math' });
+    }
+    // Formulas, digits and Latin words never sit inside Arabic runs (CLAUDE.md RTL rules).
+    for (const issue of rich.ar ? findRunIssues(rich.ar) : []) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['ar', issue.index],
+        message: issue.problem,
+      });
+    }
+    if (rich.math !== undefined && ARABIC.test(rich.math)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['math'],
+        message: 'arabic_in_math',
+      });
+    }
+    if (rich.simple !== undefined && rich.ar === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['simple'],
+        message: 'simple_without_ar',
+      });
+    }
+    if (rich.simple !== undefined && ARABIC.test(rich.simple)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['simple'],
+        message: 'arabic_in_simple',
+      });
+    }
+  }
+
+/**
+ * A sentence of the content: derja (`ar`), the exam's French (`fr`), a
+ * formula (`math`), and the derja's simple-French twin (`simple`).
+ */
+export const RichSchema = z
+  .strictObject({
+    ...richShape,
+    /**
+     * The derja sentence (`ar`) in simple French (D114): shown instead of it
+     * when he chose « Français simple » (src/i18n/explain.ts). The `math`
+     * stays as it is, on its own line. Never the exam's French (`fr`).
+     */
+    simple: z.string().min(1).optional(),
+  })
+  .superRefine(checkRich);
+/**
+ * A sentence of a component's props or of an AI answer: no French twin
+ * (D114). The AI never writes one, and its tool schemas and cached prompts
+ * keep their bytes.
+ */
+export const RichPropsSchema = z.strictObject(richShape).superRefine(checkRich);
+export type Rich = z.infer<typeof RichSchema>;
+
+/**
+ * Rich text by shape only (RichSchema without its RTL checks): what LLM
+ * answers are parsed with. The pipeline then isolates Latin, digits and short
+ * formulas into their own runs, rejects what it cannot fix, and checks the
+ * result with RichSchema (planner: consult.ts; tutor drawer: verify.ts).
+ */
+export const RichShapeSchema = z
+  .strictObject({
+    ar: ArRunsSchema.optional(),
+    fr: z.string().min(1).optional(),
+    math: z.string().min(1).optional(),
+  })
+  .refine(
+    r => r.ar !== undefined || r.fr !== undefined || r.math !== undefined,
+    { message: 'Rich needs ar, fr or math' },
+  );
+
+export const TrustSchema = z
+  .strictObject({
+    reviewed: z.boolean(),
+    reviewedBy: z.string().min(1).optional(),
+    reviewedAt: z.iso.date().optional(),
+    contentVersion: z.string().min(1),
+    source: z.enum(['authored', 'ai_generated', 'engine']),
+    status: z.enum(['ok', 'under_review']),
+  })
+  .refine(
+    t =>
+      !t.reviewed || (t.reviewedBy !== undefined && t.reviewedAt !== undefined),
+    {
+      message: 'reviewed content needs reviewedBy and reviewedAt',
+    },
+  );
+export type Trust = z.infer<typeof TrustSchema>;
+
+const envelope = { blockId: Id, trust: TrustSchema };
+
+export const EngineCallSchema = z.strictObject({
+  fn: z.string().min(1),
+  args: z.record(z.string(), z.json()),
+});
+
+/**
+ * A named value (`values`): an engine call, computed with the exercise's
+ * `experiment`, or with the named one of `experiments` (a question that has
+ * its own random experiment: a bureau, a comité).
+ */
+export const ValueCallSchema = EngineCallSchema.extend({
+  experiment: Id.optional(),
+});
+
+export const AnswerSpecSchema = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('fraction'), compute: EngineCallSchema }),
+  z.strictObject({
+    type: z.literal('expression'),
+    equivalentTo: z
+      .string()
+      .refine(s => parseExpression(s, { variables: ['x', 'n'] }).ok, {
+        message: 'equivalentTo must parse with the safe expression parser',
+      }),
+  }),
+  z.strictObject({ type: z.literal('option'), id: Id }),
+  z.strictObject({ type: z.literal('set'), compute: EngineCallSchema }),
+  z.strictObject({ type: z.literal('order'), ids: z.array(Id).min(2) }),
+  /** The correct option is the one whose `parity` the engine finds for `fn`. */
+  z.strictObject({ type: z.literal('parity'), fn: z.enum(FN_IDS) }),
+  /**
+   * C1 (2026-10-23): the correct option is the one whose `event` holds
+   * exactly the draws outside `of` (computed on the step's urn).
+   */
+  z.strictObject({ type: z.literal('complement'), of: EventSpecSchema }),
+]);
+export type AnswerSpec = z.infer<typeof AnswerSpecSchema>;
+
+/** A constant numeric expression in the safe parser's syntax ("3/10", "0,7"). */
+const NumericValue = z
+  .string()
+  .refine(s => parseExpression(s, { variables: [], constants: [] }).ok, {
+    message: 'value must be a constant numeric expression',
+  });
+
+/**
+ * `value` makes an option numeric: the loader derives the label from it when
+ * `label` is absent, and finds the correct option by engine value.
+ */
+export const OptionSchema = z
+  .strictObject({
+    id: Id,
+    label: RichSchema.optional(),
+    value: NumericValue.optional(),
+    /** A set of integers (answers of type `set`); the label is derived when absent. */
+    set: z.array(z.number().int()).min(1).optional(),
+    /** Answers of type `parity`: the conclusion this option states. */
+    parity: z.enum(['even', 'odd', 'neither']).optional(),
+    /** Answers of type `complement`: the event this option describes. */
+    event: EventSpecSchema.optional(),
+    misconceptionId: Id.optional(),
+    feedback: RichSchema.optional(),
+  })
+  .refine(
+    o => o.label !== undefined || o.value !== undefined || o.set !== undefined,
+    { message: 'option needs a label, a value or a set' },
+  );
+
+/** A known wrong typed value, so it becomes data (misconception) and not only a message. */
+export const WrongAnswerSchema = z.strictObject({
+  value: NumericValue,
+  misconceptionId: Id.optional(),
+  feedback: RichSchema.optional(),
+});
+
+/**
+ * A known wrong procedure for a typed step (C2): the engine computes its
+ * value (src/engine/procedures.ts); the loader rejects it when it does not
+ * fit the answer or gives the correct answer. Rows are in priority order.
+ */
+export const ProcedureRowSchema = z.strictObject({
+  id: z.enum(PROCEDURE_IDS),
+  misconceptionId: Id,
+  reviewed: z.boolean(),
+});
+
+/** Verified answers for the long-press menu (اشرحلي / علاش؟ / مثال). */
+export const AsksSchema = z.strictObject({
+  explain: z.array(RichSchema).min(1).optional(),
+  why: z.array(RichSchema).min(1).optional(),
+  example: z.array(RichSchema).min(1).optional(),
+});
+export type Asks = z.infer<typeof AsksSchema>;
+
+/** Answers to ask_clarify ("what is unclear?"). */
+export const ClarifyChoiceSchema = z.enum(['counting', 'why', 'link']);
+export type ClarifyChoice = z.infer<typeof ClarifyChoiceSchema>;
+
+/** Starter chip of the ask field, with a verified canned answer. */
+export const AskChipSchema = z.strictObject({
+  id: Id,
+  label: RichSchema,
+  answer: z.array(RichSchema).min(1),
+  /** B3: which ask_clarify answers its verified answer can serve. */
+  addresses: z.array(ClarifyChoiceSchema).optional(),
+});
+export type AskChip = z.infer<typeof AskChipSchema>;
+
+/**
+ * B3, ask_clarify "link": the earlier result this step builds on. The text
+ * says what it is; the value is the engine's (`resultRef` names an entry of
+ * `values`), shown as its own math line, so the text carries no math.
+ */
+export const StepLinkSchema = z.strictObject({
+  resultRef: Id,
+  text: RichSchema,
+});
+
+/** Feedback shown when a task component reports this misconception. */
+export const DiagnosisSchema = z.strictObject({
+  misconceptionId: Id,
+  feedback: RichSchema,
+});
+
+/** integer: digits; signed: digits and minus; probability: digits, fraction bar, comma. */
+export const KeypadKindSchema = z.enum(['integer', 'signed', 'probability']);
+export type KeypadKind = z.infer<typeof KeypadKindSchema>;
+
+/**
+ * Numeric check with the student's own value (TUTOR_BEHAVIOR.md principle 4).
+ * `complement_sum`: shows "your value + known = sum" (sum computed by the engine);
+ * the text says what the sum should be. Never states the answer itself.
+ */
+export const NumericCheckSchema = z.strictObject({
+  kind: z.literal('complement_sum'),
+  /** Id in `values` (engine-computed). */
+  known: Id,
+  text: RichSchema,
+});
+export type NumericCheck = z.infer<typeof NumericCheckSchema>;
+
+/**
+ * How the step's answer can be said in words (D16): an AI block must not say
+ * it while hints are left (src/planner/llm/solutionConcepts.ts). French in
+ * `fr`, Arabic script only in `ar`; reviewed with the step (its `trust`).
+ */
+const NO_BIDI = /[\u200E\u200F\u202A-\u202E\u2066-\u2069]/;
+const FrPhrase = z
+  .string()
+  .min(1)
+  .max(80)
+  .refine(t => !ARABIC.test(t) && !NO_BIDI.test(t), 'fr phrase: French only');
+const ArPhrase = z
+  .string()
+  .min(1)
+  .max(80)
+  .regex(/^[\u0600-\u06FF\s«».,:;!?]+$/, 'ar phrase: Arabic script only');
+export const SolutionPhrasesSchema = z.strictObject({
+  fr: z.array(FrPhrase).min(1).optional(),
+  ar: z.array(ArPhrase).min(1).optional(),
+});
+
+const stepBase = { id: Id, ...envelope, skills: z.array(Id) };
+const asked = {
+  prompt: RichSchema,
+  hints: z.array(RichSchema).max(3).optional(),
+  deepDiveId: Id.optional(),
+  check: NumericCheckSchema.optional(),
+  solutionPhrases: SolutionPhrasesSchema.optional(),
+  link: StepLinkSchema.optional(),
+  /**
+   * B4 (2026-10-22): a guided walk-through for a stuck student, instead of
+   * the teacher-note card. 2 lines (3 only where needed), each saying what to
+   * look at or do; never the answer (checked, lesson/walkthroughCheck.ts).
+   */
+  walkthrough: z
+    .strictObject({ lines: z.array(RichSchema).min(2).max(3) })
+    .optional(),
+};
+
+const ChoiceStep = z.strictObject({
+  ...stepBase,
+  ...asked,
+  kind: z.literal('choice'),
+  options: z.array(OptionSchema).min(2).max(4),
+  answer: AnswerSpecSchema,
+});
+const TypedStep = z.strictObject({
+  ...stepBase,
+  ...asked,
+  kind: z.literal('typed'),
+  answer: AnswerSpecSchema,
+  wrongAnswers: z.array(WrongAnswerSchema).optional(),
+  /** Known wrong procedures, tried after `wrongAnswers` (C2). */
+  procedures: z.array(ProcedureRowSchema).optional(),
+  /** Keys shown; default from the answer's engine call (loader `keypadFor`). */
+  keypad: KeypadKindSchema.optional(),
+});
+
+/** An expression in the safe parser's syntax, in the step's variables. */
+const LineExpr = z.string().min(1).max(200);
+
+/**
+ * Engine reference of a written expression: the loader checks by numeric
+ * samples that the expression is this registry function (id), its value at
+ * −x (neg) or its derivative. Expressions in content are never trusted.
+ */
+export const EngineFnRefSchema = z.strictObject({
+  fn: z.enum(FN_IDS),
+  transform: z.enum(['id', 'neg', 'derivative']).default('id'),
+});
+export type EngineFnRef = z.infer<typeof EngineFnRefSchema>;
+
+/** Keys of the structured editor (contextual: content narrows them). */
+export const LineKeySchema = z.enum([
+  '0',
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  'x',
+  't',
+  'e',
+  '+',
+  '-',
+  '*',
+  'frac',
+  'pow',
+  'group',
+]);
+
+/** Line-by-line writing (docs: Step 4): each line equals the previous one. */
+const LinesStep = z.strictObject({
+  ...stepBase,
+  ...asked,
+  kind: z.literal('lines'),
+  variables: z
+    .array(z.string().regex(/^[a-z]$/))
+    .min(1)
+    .default(['x']),
+  /** LaTeX written before the first line ("f(-x)"). */
+  lhs: z.string().min(1).optional(),
+  /** Where the student starts (shown); absent: every line is compared with the goal. */
+  start: LineExpr.optional(),
+  startIs: EngineFnRefSchema.optional(),
+  /** The goal's written form; the step ends on a line in this form. */
+  goal: LineExpr,
+  goalIs: EngineFnRefSchema,
+  /** LaTeX of the target shown on top (default: the goal expression). */
+  goalLatex: z.string().min(1).optional(),
+  knownWrong: z
+    .array(
+      z.strictObject({
+        expr: LineExpr,
+        misconceptionId: Id,
+        /** The line the student meant (localizes the error). */
+        meant: LineExpr.optional(),
+      }),
+    )
+    .default([]),
+  keys: z.array(LineKeySchema).min(1).optional(),
+});
+
+// Task components (registry kind "task") block the path like a question and
+// use prompt / hints / deepDiveId / diagnoses; visual components ignore them.
+const ComponentStep = z.strictObject({
+  ...stepBase,
+  kind: z.literal('component'),
+  component: ComponentSpecSchema,
+  prompt: RichSchema.optional(),
+  hints: z.array(RichSchema).max(3).optional(),
+  deepDiveId: Id.optional(),
+  /** Feedback for a misconception hint returned by the component. */
+  diagnoses: z.array(DiagnosisSchema).optional(),
+  /** Optional practice: the card offers "skip" (logged with a reason). */
+  optional: z.boolean().optional(),
+  /** EventPicker: once solved (or revealed), fill this value's cell in the progressive LawBuilder with this blockId. */
+  fillsLaw: Id.optional(),
+  solutionPhrases: SolutionPhrasesSchema.optional(),
+});
+
+// ---------------------------------------------------------------------------
+// Method lesson (docs/METHOD_LESSON_PLAN.md, its addenda, METHOD_Q2_SPEC.md and
+// METHOD_Q3_SPEC.md). The author writes ONE `method` block per question; the
+// loader expands it into ordinary steps (`text` for the opening card, `mframe`
+// for the plan, the read tap, one lines frame per built plan card, the extra
+// card frames, the recipe and the similar questions), so the planner, hints,
+// outcome classes and caps work per frame. Repairs are variants of kind
+// `alternative` whose step is an `mframe` with a `repair` script.
+// Everything domain-specific (graph templates, mutations, card evaluators,
+// checks) lives in src/method, behind an id: the schema only holds the shape.
+
+/** What the strip and the frame header show. Never a value, never the how (loader scan). */
+export const MethodHeaderSchema = z.strictObject({
+  now: RichSchema,
+  why: RichSchema,
+  next: RichSchema,
+});
+export type MethodHeader = z.infer<typeof MethodHeaderSchema>;
+
+/** A plan-card key: the template says which keys exist (src/method/templates.ts). */
+export const PlanKeySchema = Id;
+export type PlanKey = string;
+
+/** The part of a plan card the plan frame needs. */
+export const PlanCardRefSchema = z.strictObject({
+  id: Id,
+  key: PlanKeySchema,
+  /** One or two words: used by the reason-for-order line, the recap and the strip. */
+  short: RichSchema,
+  /** The coarse step as the student sees it on the card. */
+  text: RichSchema,
+  header: MethodHeaderSchema,
+  /** Cards whose result this card uses. */
+  needs: z.array(Id).default([]),
+});
+export type PlanCardRef = z.infer<typeof PlanCardRefSchema>;
+
+/** An authored plan card: the ref plus what the lines frame of this card asks. */
+export const PlanCardSchema = PlanCardRefSchema.extend({
+  prompt: RichSchema,
+  hints: z.array(RichSchema).max(3),
+  deepDiveId: Id.optional(),
+  walkthrough: z
+    .strictObject({ lines: z.array(RichSchema).min(2).max(3) })
+    .optional(),
+  /** Known wrong procedures for this card's main node, matched by value after the mutations. */
+  procedures: z.array(ProcedureRowSchema).optional(),
+  wrongAnswers: z.array(WrongAnswerSchema).optional(),
+});
+export type PlanCard = z.infer<typeof PlanCardSchema>;
+
+const JsonRecord = z.record(z.string(), z.json());
+
+export const ReadTargetSchema = z.strictObject({
+  /** A word of the exercise statement (loader: it must occur). */
+  token: z.string().min(2),
+  /** Facts the tap establishes for the rest of the question (order, replacement, event...). */
+  effect: JsonRecord.default({}),
+});
+
+/** A graph template of src/method/templates.ts and its arguments. */
+export const MethodGraphSchema = z.strictObject({
+  template: Id,
+  args: JsonRecord.default({}),
+  /**
+   * What a node counts, in the exercise's words, by node id (« الـbureaux
+   * اللي ما فيهمش حتى ولد »): the « سطر مليح » note names his line with it.
+   * The loader checks every id is a node of the graph.
+   */
+  names: z.record(Id, RichSchema).optional(),
+});
+export type MethodGraph = z.infer<typeof MethodGraphSchema>;
+
+/** One sentence card of a pick (combine reason, claim, recognise, formula). */
+export const CardOptionSchema = z.strictObject({
+  id: Id,
+  text: RichSchema,
+  truth: z.enum(['true', 'false']),
+  misconceptionId: Id.optional(),
+  /** Authored line shown when this card is the wrong pick. */
+  feedback: RichSchema.optional(),
+  /** What the evaluator tests (a prediction, a formula): src/method/cards.ts. */
+  claim: JsonRecord.optional(),
+  /**
+   * The card as a sentence of the exam copy (French, its math in Unicode),
+   * chosen on « Ma copie » when its pick is a part of the copy (`copy`).
+   */
+  copy: z.string().min(1).optional(),
+});
+export type CardOption = z.infer<typeof CardOptionSchema>;
+
+/** A pick that is a part of the exam copy: its French name on « Ma copie ». */
+const PickCopySchema = z.strictObject({ title: z.string().min(1) });
+
+/** A pick that is a part of the copy has a sentence on every card. */
+const copyOnEveryCard = (
+  p: {
+    copy?: unknown;
+    cards: readonly { id: string; copy?: string | undefined }[];
+  },
+  ctx: z.RefinementCtx,
+) => {
+  if (p.copy === undefined) {
+    return;
+  }
+  for (const c of p.cards) {
+    if (c.copy === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `card ${c.id}: a pick of the copy needs its sentence (copy)`,
+      });
+    }
+  }
+};
+
+/** A pick of one card, placed after a plan card's lines (or after the plan, the read tap, another pick). */
+export const CardsFrameSchema = z
+  .strictObject({
+    id: Id,
+    /** A plan card id, `plan`, `read`, or the id of another pick. */
+    after: Id,
+    short: RichSchema,
+    header: MethodHeaderSchema,
+    prompt: RichSchema,
+    hints: z.array(RichSchema).max(3),
+    deepDiveId: Id.optional(),
+    /** What happens after the pick (src/method/cards.ts); default: right or wrong. */
+    evaluator: Id.default('pick'),
+    args: JsonRecord.default({}),
+    cards: z.array(CardOptionSchema).min(2).max(5),
+    /** A part of the exam copy: chosen on « Ma copie » as one of its sentences (D100). */
+    copy: PickCopySchema.optional(),
+  })
+  .superRefine(copyOnEveryCard);
+export type CardsFrame = z.infer<typeof CardsFrameSchema>;
+
+/** The student's recipe: 3 to 5 sentence cards from a pool with distractors, beside the clean card. */
+export const RecipeSchema = z.strictObject({
+  short: RichSchema,
+  header: MethodHeaderSchema,
+  prompt: RichSchema,
+  hints: z.array(RichSchema).max(3),
+  pool: z
+    .array(
+      z.strictObject({
+        id: Id,
+        text: RichSchema,
+        kind: z.enum(['step', 'check', 'distractor']),
+      }),
+    )
+    .min(5)
+    .max(10),
+  clean: z.array(Id).min(3).max(5),
+});
+export type Recipe = z.infer<typeof RecipeSchema>;
+
+/** The method card of the question's TYPE, shown beside the student's recipe (addendum E, 24). */
+export const MethodCardSchema = z.strictObject({
+  type: RichSchema,
+  steps: z.array(RichSchema).min(3).max(5),
+  checks: z.array(RichSchema).min(1).max(4),
+});
+
+/**
+ * A figure the exam prints beside a statement (a probability tree): a
+ * component of the registry drawn read-only. `marks` says, for a plan-card
+ * key, which parts of the figure that step is about (the component's own
+ * ids: the branches of a tree); the lesson draws them marked while he is on
+ * that step and fills in the values he has found (src/hybrid/figure.ts).
+ */
+export const FigureSchema = z.strictObject({
+  spec: ComponentSpecSchema,
+  marks: z.record(Id, z.array(z.string().min(1)).min(1)).default({}),
+});
+export type Figure = z.infer<typeof FigureSchema>;
+
+/**
+ * A question's own figure (the tree he builds in 1.a: drawn on its step
+ * card and in «اللي لقيناه» instead of the exercise's), or the figure of
+ * another question it shares (`sameAs`: 1.b and 1.c draw 1.a's tree, with
+ * marks of their own, keyed by their own plan cards). The questions sharing
+ * a figure fill one picture: a branch's `node` names one value across them
+ * (his credited node in the question he is on, else the value an earlier
+ * question of the same figure carried).
+ */
+export const PartFigureSchema = z.union([
+  FigureSchema,
+  z.strictObject({
+    sameAs: Id,
+    marks: FigureSchema.shape.marks,
+  }),
+]);
+export type PartFigure = z.infer<typeof PartFigureSchema>;
+
+/** One of the two similar questions without help (addendum E, 25). */
+export const SimilarSlotSchema = z.strictObject({
+  id: Id,
+  kind: z.enum(['same_structure', 'twist']),
+  /** The statement, exam French; formulas as `math`. */
+  statement: RichSchema,
+  /** The figure of this question, when it has its own (another tree). */
+  figure: FigureSchema.optional(),
+  /** A template and its arguments (an urn of its own, a die...). */
+  graph: MethodGraphSchema,
+  /** Numbers that are on screen elsewhere and allowed on purpose (printed by the guard). */
+  allow: z.array(z.number()).default([]),
+});
+export type SimilarSlot = z.infer<typeof SimilarSlotSchema>;
+
+/** What he found: nodes whose credited lines make a finding, the reason of each, the rule WITH its condition. */
+export const FindingSchema = z.strictObject({
+  id: Id,
+  title: RichSchema,
+  nodes: z.array(Id).min(1),
+  reasons: z.record(Id, RichSchema).default({}),
+  /** Shown only once a card of `viaCard` was picked right (a claim he made), if given. */
+  viaCard: Id.optional(),
+  rule: z.strictObject({ text: RichSchema, condition: RichSchema }),
+  /** Show "what I did / how the exam writes it" after he computed the nodes himself. */
+  bridge: z.boolean().default(false),
+});
+export type Finding = z.infer<typeof FindingSchema>;
+
+/**
+ * The paper skeleton: exam French (LTR), blanks `{node}` filled from his
+ * accepted lines only. A line may end with a calculation in `math` (LaTeX,
+ * drawn with stacked fractions, under the French words): its blanks are
+ * written `\\his{node}`, because LaTeX has braces of its own.
+ */
+export const SkeletonLineSchema = z.strictObject({
+  id: Id,
+  fr: z.string().min(1),
+  math: z.string().min(1).optional(),
+});
+
+/** A value another question's graph gives (the student's sheet): `from` is `part/blockId`, e.g. `1/m1`. */
+export const MethodInputSchema = z.strictObject({
+  from: z.string().min(3),
+  node: Id,
+});
+
+const RoadmapEntrySchema = z.strictObject({
+  id: Id,
+  kind: z.enum(['plan', 'read', 'card', 'cards', 'recipe', 'paper']),
+  short: RichSchema,
+  header: MethodHeaderSchema,
+});
+export type RoadmapEntry = z.infer<typeof RoadmapEntrySchema>;
+
+/** One stage of a repair script (a repair is ONE detour of at most 10 acts). */
+export const RepairStageSchema = z.discriminatedUnion('type', [
+  /**
+   * Text and math the student reads and acknowledges with one tap. `worked`
+   * shows lines of a graph the engine builds (a worked example on another
+   * urn): each node as `form = value`, never typed by hand.
+   */
+  z.strictObject({
+    type: z.literal('show'),
+    text: RichSchema,
+    worked: z
+      .strictObject({ graph: MethodGraphSchema, nodes: z.array(Id).min(1) })
+      .optional(),
+  }),
+  /** He builds the list of groups himself with chips (duplicates merged, "something is missing" help). */
+  z.strictObject({
+    type: z.literal('list'),
+    prompt: RichSchema,
+    reds: z.number().int().min(0),
+    blacks: z.number().int().min(0),
+    k: z.number().int().min(1),
+    /** Only the groups that contain this ball (the habit "list by the first ball"). */
+    contains: z.string().optional(),
+  }),
+  /** A line on a twin graph: credited when it matches `node` (any accepted form). */
+  z.strictObject({
+    type: z.literal('line'),
+    prompt: RichSchema,
+    graph: MethodGraphSchema,
+    node: Id,
+  }),
+  z.strictObject({
+    type: z.literal('cards'),
+    prompt: RichSchema,
+    evaluator: Id.default('pick'),
+    args: JsonRecord.default({}),
+    /** The twin the evaluator computes on (a claim about counts); absent: none. */
+    graph: MethodGraphSchema.optional(),
+    cards: z.array(CardOptionSchema).min(2).max(5),
+  }),
+  /** A picture; the stage ends when its gate opens (`explored`). */
+  z.strictObject({
+    type: z.literal('component'),
+    component: ComponentSpecSchema,
+    prompt: RichSchema.optional(),
+  }),
+]);
+export type RepairStage = z.infer<typeof RepairStageSchema>;
+
+/**
+ * A script frame on the ROUTE (not a detour): an after-answer picture or a
+ * short walk placed after a plan card, a pick or the read tap. Same stages as
+ * a repair; no help ladder (nothing to hide), one act per stage.
+ */
+export const ExtraFrameSchema = z.strictObject({
+  id: Id,
+  /** A plan card id, `plan`, `read`, or the id of a pick or another extra. */
+  after: Id,
+  short: RichSchema,
+  header: MethodHeaderSchema,
+  prompt: RichSchema,
+  stages: z.array(RepairStageSchema).min(1).max(4),
+});
+export type ExtraFrame = z.infer<typeof ExtraFrameSchema>;
+
+/**
+ * A « Montrer que » answer built as a proof chain (C1, D115): steps with
+ * their reasons, shown after a plan card, a pick or an extra. Its line steps
+ * name plan cards of the block, written in their own lines frames first;
+ * the chain shows them done and he builds the reasoning around them.
+ */
+export const ProofFrameSchema = z.strictObject({
+  id: Id,
+  /** A plan card id, `plan`, `read`, or the id of a pick or an extra. */
+  after: Id,
+  short: RichSchema,
+  header: MethodHeaderSchema,
+  prompt: RichSchema,
+  hints: z.array(RichSchema).max(3).default([]),
+  spec: ProofSpecSchema,
+  /** Its part on the copy (« J'écris seul », « Ma copie »): its French name. */
+  copy: PickCopySchema,
+});
+export type ProofFrame = z.infer<typeof ProofFrameSchema>;
+
+/**
+ * A picture shown right under a known mistake's message on this method's
+ * steps (docs/VISUALS_AUDIT.md F1): the mistake the student just made, seen.
+ * `on` is the mistake's id: the exercise's own, or a `mut.` one of the board
+ * libraries, written with or without its `mut.` prefix. Shown with the
+ * message, so once per step and mistake; he goes on by acting on his step.
+ */
+export const MistakePictureSchema = z.strictObject({
+  on: Id,
+  /** What to do with it (one short sentence). */
+  prompt: RichSchema.optional(),
+  component: ComponentSpecSchema,
+});
+export type MistakePicture = z.infer<typeof MistakePictureSchema>;
+
+export const MethodStepSchema = z.strictObject({
+  ...stepBase,
+  kind: z.literal('method'),
+  /** The route in 4 or 5 short lines and how help works; no math (loader scan). Not blocking. */
+  opening: z.strictObject({
+    route: z.array(RichSchema).min(4).max(5),
+    help: RichSchema,
+  }),
+  plan: z.strictObject({
+    short: RichSchema,
+    header: MethodHeaderSchema,
+    prompt: RichSchema,
+    hints: z.array(RichSchema).max(3),
+    cards: z.array(PlanCardSchema).min(3).max(5),
+  }),
+  read: z.strictObject({
+    short: RichSchema,
+    header: MethodHeaderSchema,
+    prompt: RichSchema,
+    hints: z.array(RichSchema).max(3),
+    targets: z.array(ReadTargetSchema).min(1),
+    notOrderWord: RichSchema,
+    /** The sentence to tap in, when it is the question's own wording and not the exercise statement (exam French). */
+    sentence: z.string().min(1).optional(),
+  }),
+  /** The last roadmap row: writing the answer on the real paper. */
+  paper: z.strictObject({ short: RichSchema, header: MethodHeaderSchema }),
+  graph: MethodGraphSchema,
+  /** Values from earlier questions (cross-question inputs), given to the template. */
+  inputs: z.record(Id, MethodInputSchema).optional(),
+  /** What the statement gives (« Montrer que P(A) = 1/2 »): the last check of the result. */
+  target: RichSchema.optional(),
+  /** Plan cards whose lines frame exists so far (absent: all). */
+  builtFrames: z.array(Id).optional(),
+  /** Picks placed after a card (the combine reason, a claim consolidation, formula cards). */
+  picks: z.array(CardsFrameSchema).default([]),
+  /** Script frames on the route (an after-answer picture, a short walk). */
+  extras: z.array(ExtraFrameSchema).default([]),
+  /** Proof chains on the route (C1, D115). */
+  proofs: z.array(ProofFrameSchema).default([]),
+  /** Pictures under a known mistake's message (F1); copied to the method's frames. */
+  mistakePictures: z.array(MistakePictureSchema).max(12).default([]),
+  recipe: RecipeSchema.optional(),
+  methodCard: MethodCardSchema.optional(),
+  /** Two similar questions without help: same structure, then a twist. */
+  similar: z.array(SimilarSlotSchema).length(2).optional(),
+  findings: z.array(FindingSchema).default([]),
+  skeleton: z.array(SkeletonLineSchema).default([]),
+});
+export type MethodStep = z.infer<typeof MethodStepSchema>;
+
+const MethodFrameSchema = z.discriminatedUnion('type', [
+  z.strictObject({
+    type: z.literal('plan'),
+    cards: z.array(PlanCardRefSchema).min(3).max(5),
+  }),
+  z.strictObject({
+    type: z.literal('read'),
+    /** The statement's sentence with the word(s) to find: the tappable copy. */
+    sentence: z.string().min(1),
+    targets: z.array(ReadTargetSchema).min(1),
+    notOrderWord: RichSchema,
+  }),
+  z.strictObject({
+    type: z.literal('lines'),
+    cardId: Id,
+    key: PlanKeySchema,
+    procedures: z.array(ProcedureRowSchema).optional(),
+    wrongAnswers: z.array(WrongAnswerSchema).optional(),
+  }),
+  z.strictObject({
+    type: z.literal('cards'),
+    after: Id,
+    evaluator: Id,
+    args: JsonRecord,
+    cards: z.array(CardOptionSchema).min(2).max(5),
+    /** A part of the exam copy (the pick's `copy`). */
+    copy: PickCopySchema.optional(),
+  }),
+  z.strictObject({
+    type: z.literal('recipe'),
+    pool: RecipeSchema.shape.pool,
+    clean: z.array(Id),
+    methodCard: MethodCardSchema.optional(),
+  }),
+  /** A question without help: he writes lines, then the review credits them and labels the slips. */
+  z.strictObject({
+    type: z.literal('similar'),
+    slot: SimilarSlotSchema,
+  }),
+  z.strictObject({
+    type: z.literal('repair'),
+    stages: z.array(RepairStageSchema).min(1).max(6),
+  }),
+  /** A proof chain (C1, D115): src/proof. */
+  z.strictObject({
+    type: z.literal('proof'),
+    spec: ProofSpecSchema,
+    copy: PickCopySchema,
+  }),
+]);
+export type MethodFrame = z.infer<typeof MethodFrameSchema>;
+
+/** Internal (made by the loader, or authored as a repair step): a frame with its own hint ladder. */
+export const MethodFrameStepSchema = z.strictObject({
+  ...stepBase,
+  ...asked,
+  kind: z.literal('mframe'),
+  frame: MethodFrameSchema,
+  /** Absent on a repair step (a detour has no place on the route). */
+  header: MethodHeaderSchema.optional(),
+  short: RichSchema.optional(),
+  roadmap: z.array(RoadmapEntrySchema).min(4).optional(),
+  graph: MethodGraphSchema.optional(),
+  /** The block's id: frames of one method block share it. */
+  methodId: Id.optional(),
+  /** The block's pictures under a known mistake's message (F1). */
+  mistakePictures: z.array(MistakePictureSchema).optional(),
+  /** Cross-question inputs of the block's graph. */
+  inputs: z.record(Id, MethodInputSchema).optional(),
+  /** What the statement gives: the last check of the result. */
+  target: RichSchema.optional(),
+  /** On the plan frame only: what the sheet shows (findings, paper skeleton). */
+  sheet: z
+    .strictObject({
+      findings: z.array(FindingSchema),
+      skeleton: z.array(SkeletonLineSchema),
+    })
+    .optional(),
+  /** Which plan card (or `tail`) a frame belongs to: the student's order moves the groups. */
+  group: Id.optional(),
+});
+export type MethodFrameStep = z.infer<typeof MethodFrameStepSchema>;
+
+export const StepSchema = z
+  .discriminatedUnion('kind', [
+    z.strictObject({
+      ...stepBase,
+      kind: z.literal('text'),
+      text: RichSchema,
+      asks: AsksSchema.optional(),
+    }),
+    z.strictObject({
+      ...stepBase,
+      kind: z.literal('math'),
+      latex: z.string().min(1),
+    }),
+    ComponentStep,
+    ChoiceStep,
+    TypedStep,
+    LinesStep,
+    MethodStepSchema,
+    MethodFrameStepSchema,
+    z.strictObject({
+      ...stepBase,
+      ...asked,
+      kind: z.literal('ordering'),
+      options: z.array(OptionSchema).min(2),
+      answer: AnswerSpecSchema,
+    }),
+    z.strictObject({
+      ...stepBase,
+      kind: z.literal('deepdive'),
+      deepDiveId: Id,
+    }),
+  ])
+  .superRefine((step, ctx) => {
+    if (!('options' in step)) {
+      if (
+        step.kind === 'typed' &&
+        !['fraction', 'expression', 'set'].includes(step.answer.type)
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['answer'],
+          message: 'typed answer must be computed',
+        });
+      }
+      return;
+    }
+    const ids = step.options.map(o => o.id);
+    if (new Set(ids).size !== ids.length) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['options'],
+        message: 'duplicate option id',
+      });
+    }
+    const a = step.answer;
+    if (step.kind === 'choice' && a.type === 'order') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['answer'],
+        message: 'choice cannot have an order answer',
+      });
+    }
+    if (step.kind !== 'choice' && a.type === 'parity') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['answer'],
+        message: 'a parity answer needs a choice step',
+      });
+    }
+    if (a.type === 'option' && !ids.includes(a.id)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['answer', 'id'],
+        message: 'answer is not one of the options',
+      });
+    }
+    if (
+      step.kind === 'ordering' &&
+      (a.type !== 'order' ||
+        [...a.ids].sort().join() !== [...ids].sort().join())
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['answer'],
+        message: 'order must list every option once',
+      });
+    }
+  });
+export type Step = z.infer<typeof StepSchema>;
+
+export const StepGroupSchema = z.strictObject({
+  id: Id,
+  steps: z.array(StepSchema).min(1),
+});
+
+export const QuestionSchema = z.strictObject({
+  id: Id,
+  goal: RichSchema,
+  expected: Id,
+  uses: z.array(Id),
+  methodId: Id.optional(),
+  /**
+   * The name of one of the exercise's `experiments`: everything this
+   * question computes (typed answers, procedure rows, method graphs, its
+   * components) uses it instead of the exercise's `experiment`.
+   */
+  experiment: Id.optional(),
+  /** The question's own figure, or another question's it shares (PartFigureSchema). */
+  figure: PartFigureSchema.optional(),
+  groups: z.array(StepGroupSchema).min(1),
+  probe: z
+    .strictObject({ prompt: RichSchema, answer: AnswerSpecSchema })
+    .optional(),
+  writeup: z.strictObject({
+    elements: z.array(z.string().min(1)),
+    modelFr: z.array(z.string().min(1)),
+  }),
+  askChips: z.array(AskChipSchema).max(4).optional(),
+});
+export type Question = z.infer<typeof QuestionSchema>;
+
+/** Block bodies without the envelope; the planner emits a subset of these (code adds blockId + trust). */
+export const blockBodies = {
+  tutor_text: z.strictObject({
+    type: z.literal('tutor_text'),
+    text: RichSchema,
+    longPress: z.boolean().optional(),
+    asks: AsksSchema.optional(),
+  }),
+  math: z.strictObject({ type: z.literal('math'), latex: z.string().min(1) }),
+  component: z.strictObject({
+    type: z.literal('component'),
+    spec: ComponentSpecSchema,
+  }),
+  recap: z.strictObject({
+    type: z.literal('recap'),
+    items: z.array(RichSchema).min(1),
+  }),
+};
+
+const FlatBlockSchema = z.discriminatedUnion('type', [
+  blockBodies.tutor_text.extend(envelope),
+  blockBodies.math.extend(envelope),
+  blockBodies.component.extend(envelope),
+  blockBodies.recap.extend(envelope),
+  z.strictObject({
+    ...envelope,
+    type: z.literal('student_bubble'),
+    text: RichSchema,
+  }),
+  z.strictObject({
+    ...envelope,
+    type: z.literal('feedback'),
+    kind: z.enum(['success', 'warning', 'danger', 'info']),
+    text: RichSchema,
+    source: z.enum(['lesson', 'ai']).optional(),
+  }),
+  z.strictObject({
+    ...envelope,
+    type: z.literal('question'),
+    question: QuestionSchema,
+  }),
+  z.strictObject({ ...envelope, type: z.literal('self_report') }),
+  z.strictObject({ ...envelope, type: z.literal('skip_choice'), groupId: Id }),
+]);
+
+/** Inline deep dive: nests blocks, max depth 3. */
+export interface DeepDiveBlock {
+  blockId: string;
+  trust: Trust;
+  type: 'deep_dive';
+  id: string;
+  depth: 1 | 2 | 3;
+  blocks: Block[];
+}
+export type Block = z.infer<typeof FlatBlockSchema> | DeepDiveBlock;
+
+export const BlockSchema: z.ZodType<Block> = z.lazy(() =>
+  z.union([
+    FlatBlockSchema,
+    z.strictObject({
+      ...envelope,
+      type: z.literal('deep_dive'),
+      id: Id,
+      depth: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+      blocks: z.array(BlockSchema).min(1),
+    }),
+  ]),
+);
+
+/**
+ * Deep dive ("ما نعرفش"): short text, at most one interactive component (a
+ * visual block, or a task as the mini question), then the mini question.
+ * The loader checks the limits; `experiment` gives it its own small urn.
+ */
+export const DeepDiveSchema = z.strictObject({
+  id: Id,
+  ...envelope,
+  /** B3: which ask_clarify answers it serves beyond its own step ("counting"). */
+  addresses: z.array(ClarifyChoiceSchema).optional(),
+  experiment: ExperimentSchema.optional(),
+  blocks: z.array(BlockSchema).min(1),
+  mini: z
+    .discriminatedUnion('kind', [ChoiceStep, TypedStep, ComponentStep])
+    .optional(),
+});
+
+export const MisconceptionSchema = z.strictObject({
+  id: Id,
+  skillId: Id,
+  /** `writing`: an exam-paper habit (parentheses, conclusion, domain check, interpretation), not a math gap. */
+  category: z.enum(['math', 'writing']).default('math'),
+  description: z.string().min(1),
+  signature: z.string().min(1),
+  /** A picture component, or `method:<id>` for a repair that is a script of stages. */
+  repairComponent: z
+    .union([ComponentNameSchema, z.string().regex(/^method:[a-z0-9_]+$/)])
+    .optional(),
+  /**
+   * Shown once, on the first wrong answer of a step (product owner,
+   * 2026-10-18): uses the student's value when possible, ends with an action.
+   */
+  feedback: RichSchema.optional(),
+  /**
+   * Round 1 "dead ends" (2026-10-22): the same mistake named plainly, shown
+   * after the student confirmed it on the probe card (`feedback` asks, as
+   * only a value was typed). Says what to do next, never the answer.
+   */
+  feedbackConfirmed: RichSchema.optional(),
+  /**
+   * «Mes erreurs» (docs/MISTAKES_PLAN.md): the error's name, in simple
+   * French, as an infinitive phrase («Additionner les branches d'un même
+   * chemin»). Never a value of an exercise.
+   */
+  title: z.string().min(1).max(70).optional(),
+  /** «Mes erreurs»: the rule, one or two short sentences in simple French. */
+  why: z.string().min(1).max(220).optional(),
+  trust: TrustSchema,
+});
+export const MisconceptionLibrarySchema = z.array(MisconceptionSchema);
+export type Misconception = z.infer<typeof MisconceptionSchema>;
+
+/** What a variant is for (docs/PLANNER.md, rules planner). */
+export const VariantKindSchema = z.enum([
+  /** Another representation of the same step (repair); returns to the step. */
+  'alternative',
+  /** A changed version of the step, after it was solved: the only source of `transfer` events. */
+  'transfer',
+  /** A simpler twin (mini-example loop round); returns to the step. */
+  'simpler',
+  /** Teaches a prerequisite skill (found by skill through the prerequisite map). */
+  'prerequisite',
+]);
+export type VariantKind = z.infer<typeof VariantKindSchema>;
+
+/** Answer to "what exactly is unclear?" (ask_clarify). */
+
+/**
+ * Authored content the rules planner may choose from. The student always acts
+ * (its `step` is asked or a task); values come from the engine, with the
+ * variant's own experiment when it has one.
+ */
+export const VariantSchema = z
+  .strictObject({
+    id: Id,
+    ...envelope,
+    kind: VariantKindSchema,
+    /** Step keys ("1b/s8") this variant is for; empty for prerequisites. */
+    forSteps: z.array(z.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/)),
+    /** Representation it uses: a component name, "text", "numeric_twin", "worked_example", or `method:<id>` (a repair script of the method lesson). */
+    representation: z.union([Id, z.string().regex(/^method:[a-z0-9_]+$/)]),
+    /** Which ask_clarify answers it addresses. */
+    addresses: z.array(ClarifyChoiceSchema).optional(),
+    /** Simpler twins: order in the mini-example loop (1 = first, each simpler). */
+    round: z.number().int().min(1).max(3).optional(),
+    experiment: ExperimentSchema.optional(),
+    /**
+     * D2 (2026-10-22): a fresh variant, opened only after a reveal of a step
+     * it is for (never the normal transfer). A transfer on its own urn; the
+     * loader checks it cannot be guessed from the parent.
+     */
+    afterReveal: z.literal(true).optional(),
+    /** Shown before the step (text, math, visual components). */
+    intro: z.array(BlockSchema).default([]),
+    step: StepSchema,
+  })
+  .superRefine((v, ctx) => {
+    if (
+      !['choice', 'typed', 'lines', 'component', 'mframe'].includes(v.step.kind)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['step'],
+        message:
+          'variant step must be asked (choice, typed, lines), a task or a repair script',
+      });
+    }
+    if (v.step.kind === 'mframe' && v.step.frame.type !== 'repair') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['step'],
+        message:
+          'a variant can only carry a repair script of the method lesson',
+      });
+    }
+    if ((v.kind === 'prerequisite') !== (v.forSteps.length === 0)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['forSteps'],
+        message: 'prerequisites have no forSteps; other variants need one',
+      });
+    }
+    if ((v.kind === 'simpler') !== (v.round !== undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['round'],
+        message: 'simpler twins (and only they) have a round',
+      });
+    }
+  });
+export type Variant = z.infer<typeof VariantSchema>;
+
+export const ResultSchema = z.strictObject({ id: Id, statement: RichSchema });
+
+/**
+ * One question of the exam paper (the paper screen, the «الورقة» sheet, the
+ * picker chips). `wording` and sub-question wording are the exam's own French,
+ * in sentence order, exactly as transcribed (never paraphrased); absent when
+ * not transcribed yet. `available`: authored (a part of this exercise);
+ * `soon`: not built yet.
+ */
+export const PaperQuestionSchema = z.strictObject({
+  id: Id,
+  /** How the exam numbers it: "1", "2", "3.a". */
+  label: z.string().min(1),
+  wording: z.array(RichSchema).min(1).optional(),
+  /** The exam's a) b) c) items, each with its own wording. */
+  subs: z
+    .array(
+      z.strictObject({
+        label: z.string().min(1),
+        wording: z.array(RichSchema).min(1),
+      }),
+    )
+    .min(1)
+    .optional(),
+  status: z.enum(['available', 'soon']),
+});
+/** A part of the exam exercise («Partie A»), its opening sentence, its questions. */
+export const PaperPartSchema = z.strictObject({
+  heading: RichSchema.optional(),
+  intro: z.array(RichSchema).min(1).optional(),
+  questions: z.array(PaperQuestionSchema).min(1),
+});
+export const PaperSchema = z.strictObject({
+  /** The exam's source line, in French (never an emblem). */
+  source: z.string().min(1).optional(),
+  /** The exercise's points on the exam, when confirmed. */
+  points: z.number().positive().optional(),
+  parts: z.array(PaperPartSchema).min(1),
+});
+export type PaperQuestion = z.infer<typeof PaperQuestionSchema>;
+export type PaperPart = z.infer<typeof PaperPartSchema>;
+export type Paper = z.infer<typeof PaperSchema>;
+
+/** Every question of the paper, part after part. */
+export const allPaperQuestions = (paper: Paper): PaperQuestion[] =>
+  paper.parts.flatMap(p => p.questions);
+
+function collectBlockIds(blocks: readonly Block[], out: string[]): string[] {
+  for (const b of blocks) {
+    out.push(b.blockId);
+    if (b.type === 'deep_dive') {
+      collectBlockIds(b.blocks, out);
+    }
+  }
+  return out;
+}
+
+/**
+ * The warm-up of an exercise (owner, 2026-11-17): 3 to 5 small questions
+ * asked once, before the whole exercise, on what its questions need (its own
+ * skills and the older ones under them). Not a test: «ما نعرفش» is an answer,
+ * he can skip, no mark is shown, and the end says one general sentence. His
+ * answers go to his profile and to the tutor. Each exercise has its own.
+ */
+export const WarmupCardSchema = z.strictObject({
+  id: Id,
+  text: RichSchema,
+  truth: z.enum(['true', 'false']),
+  /** What a wrong card says about him (English, for the tutor). */
+  means: z.string().min(1).optional(),
+});
+
+export const WarmupQuestionSchema = z.strictObject({
+  id: Id,
+  /** The skill it checks (a skill of src/content/skillMap.json). */
+  skill: Id,
+  /**
+   * What it checks, as the French math term the student knows
+   * («dénombrement», «événement contraire»): a chip on the explanation
+   * screen and above the question. Plain French, no math, no answer.
+   */
+  topic: z.string().min(1).max(32),
+  prompt: RichSchema,
+  input: z.discriminatedUnion('kind', [
+    z.strictObject({
+      kind: z.literal('line'),
+      /** The right value, as a calculation the engine reads (`C(4,2)`, `1-1/4`): never typed as a value. */
+      answer: z.string().min(1),
+      /** Known wrong values (a calculation each), with what they say about him. */
+      wrong: z
+        .array(
+          z.strictObject({ expr: z.string().min(1), means: z.string().min(1) }),
+        )
+        .default([]),
+      /** Extra keys: the counting keys ! and C. */
+      keys: z.enum(['counting']).optional(),
+    }),
+    z.strictObject({
+      kind: z.literal('pick'),
+      cards: z.array(WarmupCardSchema).min(2).max(4),
+    }),
+  ]),
+  /** An easier question (an older skill), asked when this one is missed. */
+  down: Id.optional(),
+});
+export type WarmupQuestion = z.infer<typeof WarmupQuestionSchema>;
+
+export const WarmupSchema = z.strictObject({
+  /**
+   * Optional: one more sentence on the explanation screen, for this exercise
+   * only. The explanation itself (why the warm-up, not a test) is the
+   * screen's own text (i18n `warmup.*`), the same for every exercise.
+   */
+  intro: RichSchema.optional(),
+  /** The main questions, in order (at most 5 are asked in all). */
+  start: z.array(Id).min(1).max(5),
+  questions: z.array(WarmupQuestionSchema).min(1).max(12),
+  /** The general sentence at the end: everything known, or something to take along. */
+  done: z.strictObject({ clean: RichSchema, gaps: RichSchema }),
+  reviewed: z.boolean(),
+});
+export type Warmup = z.infer<typeof WarmupSchema>;
+
+/**
+ * An exercise's subject (picker tag, colour, home). The bac Maths ones
+ * (arithmetic, complex, geometry, space) wait for their engines (C2,
+ * docs/bac/maths/CAPABILITIES_PLAN.md).
+ */
+export const EXERCISE_SUBJECTS = [
+  'analysis',
+  'probability',
+  'arithmetic',
+  'complex',
+  'geometry',
+  'space',
+] as const;
+export type ExerciseSubject = (typeof EXERCISE_SUBJECTS)[number];
+
+export const ExerciseSchema = z
+  .strictObject({
+    id: Id,
+    contentVersion: z.string().min(1),
+    title: z.strictObject({ fr: z.string().min(1), ar: ArRunsSchema }),
+    /** The exam's exercise number (Exercice 4). */
+    number: z.number().int().min(1),
+    /** Picker subject tag. */
+    subject: z.enum(EXERCISE_SUBJECTS),
+    /**
+     * The bac section of the exam paper: two papers of the same session both
+     * have an «Exercice 2» (picker tag, lesson and sheet subtitles).
+     */
+    section: z
+      .enum([
+        'mathematiques',
+        'sciences-experimentales',
+        'sciences-techniques',
+        'sciences-informatique',
+      ])
+      .optional(),
+    /**
+     * The opening the whole exercise shares, exam French: only the text
+     * printed before question 1. A part's own opening is its paper `intro`;
+     * the questions are the paper's. Absent when the paper starts with «1.».
+     */
+    statement: RichSchema.optional(),
+    /** The figure printed beside the statement (a probability tree), with what each step marks on it. */
+    figure: FigureSchema.optional(),
+    /** The warm-up asked once before the exercise (its own questions). */
+    warmup: WarmupSchema.optional(),
+    /** The exam paper: parts, questions, sub-questions (optional; see PaperSchema). */
+    paper: PaperSchema.optional(),
+    parts: z.array(QuestionSchema).min(1),
+    results: z.array(ResultSchema),
+    deepDives: z.array(DeepDiveSchema),
+    /** Alternatives, transfer variants, simpler twins, prerequisites (rules planner menu). */
+    variants: z.array(VariantSchema).default([]),
+    /** The random experiment shared by the exercise's engine calls (the default of every question). */
+    experiment: ExperimentSchema.optional(),
+    /**
+     * Named experiments of questions that have their own (a bureau drawn in
+     * order, a comité drawn at once): a question names one in `experiment`,
+     * a value in its own `experiment`. Variants and deep dives keep theirs.
+     */
+    experiments: z.record(Id, ExperimentSchema).optional(),
+    /** Named engine computations; math and writeup strings cite them as `\val{id}`. */
+    values: z.record(Id, ValueCallSchema).optional(),
+    reviewed: z.boolean(),
+  })
+  .superRefine((ex, ctx) => {
+    const named = new Set(Object.keys(ex.experiments ?? {}));
+    ex.parts.forEach((q, qi) => {
+      if (q.experiment !== undefined && !named.has(q.experiment)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['parts', qi, 'experiment'],
+          message: `unknown experiment ${q.experiment}`,
+        });
+      }
+    });
+    for (const [id, v] of Object.entries(ex.values ?? {})) {
+      if (v.experiment !== undefined && !named.has(v.experiment)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['values', id, 'experiment'],
+          message: `unknown experiment ${v.experiment}`,
+        });
+      }
+    }
+    const resultIds = new Set(ex.results.map(r => r.id));
+    const deepDiveIds = new Set(ex.deepDives.map(d => d.id));
+    const blockIds: string[] = [];
+    const stepIds: string[] = [];
+
+    const variantIds = ex.variants.map(v => v.id);
+    for (const v of ex.variants) {
+      blockIds.push(v.blockId, v.step.blockId);
+      collectBlockIds(v.intro, blockIds);
+    }
+    for (const id of variantIds.filter((x, i) => variantIds.indexOf(x) !== i)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['variants'],
+        message: `duplicate variant id ${id}`,
+      });
+    }
+    for (const d of ex.deepDives) {
+      blockIds.push(d.blockId);
+      collectBlockIds(d.blocks, blockIds);
+      if (d.mini) {
+        blockIds.push(d.mini.blockId);
+      }
+    }
+    ex.parts.forEach((q, qi) => {
+      for (const ref of [q.expected, ...q.uses]) {
+        if (!resultIds.has(ref)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['parts', qi],
+            message: `unknown result ${ref}`,
+          });
+        }
+      }
+      for (const g of q.groups) {
+        for (const s of g.steps) {
+          blockIds.push(s.blockId);
+          stepIds.push(`${q.id}/${s.id}`);
+          if (s.kind === 'method') {
+            // The frames a method block expands to (src/method/expand.ts) can be the
+            // target of a variant, even a frame not built yet.
+            stepIds.push(
+              `${q.id}/${s.id}.plan`,
+              `${q.id}/${s.id}.read`,
+              ...s.plan.cards.map(c => `${q.id}/${s.id}.${c.id}`),
+            );
+          }
+          const dd = 'deepDiveId' in s ? s.deepDiveId : undefined;
+          if (dd !== undefined && !deepDiveIds.has(dd)) {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['parts', qi],
+              message: `unknown deep dive ${dd}`,
+            });
+          }
+        }
+      }
+    });
+    // The paper list: unique ids; authored parts are available, the rest soon.
+    if (ex.paper) {
+      const partIds = new Set(ex.parts.map(q => q.id));
+      const questions = allPaperQuestions(ex.paper);
+      const paperIds = questions.map(q => q.id);
+      questions.forEach((q, i) => {
+        if (paperIds.indexOf(q.id) !== i) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['paper', 'parts'],
+            message: `duplicate paper question ${q.id}`,
+          });
+        }
+        const authored = partIds.has(q.id);
+        if (authored !== (q.status === 'available')) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['paper', 'parts'],
+            message: authored
+              ? `paper question ${q.id} is authored: status must be available`
+              : `paper question ${q.id} is not authored: status must be soon`,
+          });
+        }
+      });
+      for (const id of partIds) {
+        if (!paperIds.includes(id)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['paper'],
+            message: `part ${id} is missing from the paper list`,
+          });
+        }
+      }
+    }
+    const dup = (ids: string[]) => ids.filter((id, i) => ids.indexOf(id) !== i);
+    for (const id of dup(blockIds)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['blockId'],
+        message: `duplicate blockId ${id}`,
+      });
+    }
+    ex.variants.forEach((v, vi) => {
+      for (const ref of v.forSteps) {
+        if (!stepIds.includes(ref)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['variants', vi, 'forSteps'],
+            message: `unknown step ${ref}`,
+          });
+        }
+      }
+    });
+    for (const id of dup(stepIds)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['parts'],
+        message: `duplicate step id ${id}`,
+      });
+    }
+  });
+export type Exercise = z.infer<typeof ExerciseSchema>;
+
+===== FILE: src/content/help/schema.ts =====
+/**
+ * The help of an exercise (student test 2026-11-18, docs/STUDENT_TEST_PLAN.md):
+ * - `ladders`: for every step of a question where he writes a line or picks
+ *   a card, the three levels «ما نعرفش» opens, one per press. Each level
+ *   GIVES something and never asks: (1) the idea, (2) a small example solved
+ *   in front of him, (3) the method on the exercise's own numbers, with a
+ *   line to fill. After the third level, «ورّيني الحل الكامل» shows the
+ *   step's solution (the conductor's methodRevealRich).
+ * - `glossary`: the symbols and the paper's French words he can long-press
+ *   to ask the teacher «شنوّة معناها؟»; an entry answers at once, free.
+ *
+ * Every text is darija with French maths terms in `fr` runs, digits and
+ * formulas in `math` (RichSchema refuses them inside Arabic runs). No text
+ * ends with a question: the levels give, the step's own input is where he
+ * acts. All `reviewed: false` until a Tunisian teacher reads them.
+ */
+import { z } from 'zod';
+
+import { ComponentSpecSchema } from '../../components/contract';
+import { RichSchema } from '../schema';
+
+const Id = z.string().regex(/^[A-Za-z0-9_.-]+$/);
+const Latex = z.string().min(1);
+
+/** One symbol and what it says in the story («A»: «يقرا في النادي»). */
+export const LegendRowSchema = z.strictObject({
+  math: Latex,
+  text: RichSchema,
+});
+
+/** Level 1: the idea of the step, in words, with the symbols it uses. */
+export const IdeaSchema = z.strictObject({
+  /** One to three short paragraphs. */
+  text: z.array(RichSchema).min(1).max(3),
+  /** The symbols of the step, one row each (p(A∩F): A, ∩, F). */
+  legend: z.array(LegendRowSchema).max(4).optional(),
+});
+
+/** One solved line of the small example: a short sentence, then the line. */
+export const ExampleLineSchema = z.strictObject({
+  say: RichSchema.optional(),
+  /** Left to right; a numeric equality must be true (help.test.ts checks it). */
+  math: Latex,
+});
+
+/**
+ * Level 2: a small example solved in front of him, with numbers of its own
+ * (never a value of the exercise he has not found), then the rule it shows
+ * and the bridge back to the exercise.
+ */
+export const ExampleSchema = z.strictObject({
+  /** The situation, one or two sentences. */
+  story: z.array(RichSchema).min(1).max(2),
+  legend: z.array(LegendRowSchema).max(4).optional(),
+  /** A picture drawn read-only (a ProbabilityTree with counts); optional. */
+  figure: ComponentSpecSchema.optional(),
+  lines: z.array(ExampleLineSchema).min(1).max(4),
+  /** What the example shows, highlighted («نضربو الفرع الأوّل في الثاني»). */
+  rule: RichSchema,
+  /** Back to the exercise («توّا نفس الشي في الشجرة متاعنا»). */
+  bridge: RichSchema,
+});
+
+/**
+ * Level 3's line to fill (a step where he writes a line): the slots go into
+ * `template` in order and the line is judged like any line he types.
+ */
+export const FillSchema = z.strictObject({
+  /** LaTeX shown before the slots, not part of his line (p(A \cap F) =). */
+  lead: Latex.optional(),
+  /** His line with `{}` for each slot, as the board reads lines: `{}*{}={}`. */
+  template: z.string().min(3).regex(/\{\}/),
+  /** Values he can drop into a slot (any slot can also be typed). */
+  chips: z.array(z.string().min(1)).min(1).max(6),
+  /** The right value of each slot (tests only, never shown). */
+  answer: z.array(z.string().min(1)).min(1),
+});
+
+/** Level 3: the method on the exercise's numbers. */
+export const MethodSchema = z.strictObject({
+  text: z.array(RichSchema).min(1).max(3),
+  /** The general formula, left to right (p(A \cap F) = p(A) \times p(F/A)). */
+  formula: Latex.optional(),
+  /** Steps where he writes a line: the line to fill. Card steps: none (the cards are his answer). */
+  fill: FillSchema.optional(),
+});
+
+/**
+ * «Des questions ?» (D111, docs/HELP_QUESTIONS_PLAN.md): a question a medium
+ * student has on this step, in his derja, with its PREPARED answer, shown at
+ * once when he taps it. The answer gives and never asks, like the levels;
+ * an example in it has numbers of its own (never a value of the question).
+ */
+export const HelpQuestionSchema = z.strictObject({
+  /** Unique in its step (q1, q2, q3). */
+  id: Id,
+  /** The known mistake it answers (a misconception id of the exercise), when it answers one. */
+  misconception: Id.optional(),
+  /** His question: one sentence, ending with «؟». */
+  ask: RichSchema,
+  answer: z.strictObject({
+    /** One to three short paragraphs. */
+    text: z.array(RichSchema).min(1).max(3),
+    /** Solved lines (an example of its own), drawn like level 2's. */
+    lines: z.array(ExampleLineSchema).max(4).optional(),
+    /** The sentence that ties it back to his step. */
+    after: RichSchema.optional(),
+  }),
+});
+export type HelpQuestion = z.infer<typeof HelpQuestionSchema>;
+
+/** A step's questions: exactly three (D111). */
+export const QUESTIONS_PER_STEP = 3;
+
+/**
+ * D125 (docs/HELP_KINDS_PLAN.md): levels 1 and 2 come in three kinds,
+ * «Dessin», «Exemple», «Règle», and the one that helps HIM opens first.
+ * Two of the six slots already exist: level 1's «Règle» is `idea` (the idea
+ * in words with its legend) and level 2's «Exemple» is `example`. `kinds`
+ * holds the four others.
+ */
+export const EXPLANATION_KINDS = ['picture', 'example', 'rule'] as const;
+export type ExplanationKind = (typeof EXPLANATION_KINDS)[number];
+
+/** «Dessin»: a picture drawn read-only and what to look at in it. */
+const pictureSchema = (maxSay: number) =>
+  z.strictObject({
+    say: z.array(RichSchema).min(1).max(maxSay),
+    figure: ComponentSpecSchema,
+    legend: z.array(LegendRowSchema).max(3).optional(),
+  });
+
+/** Level 1's «Exemple»: one or two number lines (ln 0,001 ≈ −6,91), then what they show. */
+export const IdeaExampleSchema = z.strictObject({
+  lines: z.array(ExampleLineSchema).min(1).max(2),
+  after: RichSchema.optional(),
+});
+
+/** Level 2's «Règle»: the rule in one to three clean lines. */
+export const RuleKindSchema = z.strictObject({
+  lines: z.array(ExampleLineSchema).min(1).max(3),
+  note: RichSchema.optional(),
+});
+
+export const KindsSchema = z.strictObject({
+  /** Level 1: short (one sentence, a small picture, one or two lines). */
+  idea: z.strictObject({
+    picture: pictureSchema(1),
+    example: IdeaExampleSchema,
+  }),
+  /** Level 2: full. */
+  example: z.strictObject({
+    picture: pictureSchema(2),
+    rule: RuleKindSchema,
+  }),
+});
+export type Kinds = z.infer<typeof KindsSchema>;
+
+export const LadderSchema = z.strictObject({
+  idea: IdeaSchema,
+  example: ExampleSchema,
+  method: MethodSchema,
+  /**
+   * The four kind pieces of D125. Optional here so a step without them
+   * still draws (today's levels); the content check (`kindIssues`)
+   * requires them on every step of every exercise.
+   */
+  kinds: KindsSchema.optional(),
+  /**
+   * Three prepared questions with their answers (D111). Optional while the
+   * exercises written before D111 get theirs (`QUESTIONS_PENDING` in
+   * checks.ts); required on every step of any other exercise.
+   */
+  questions: z.array(HelpQuestionSchema).length(QUESTIONS_PER_STEP).optional(),
+});
+export type Ladder = z.infer<typeof LadderSchema>;
+export type LadderLevel = 1 | 2 | 3;
+
+/** A symbol or a French word of the paper, explained at once on a long press. */
+export const GlossaryEntrySchema = z.strictObject({
+  id: Id,
+  /**
+   * What he long-presses: LaTeX as the screen shows it (p(A \cap F)) or the
+   * paper's French words (Montrer que). Compared without spaces.
+   */
+  match: z.array(z.string().min(1)).min(1),
+  /** What it means («الزوز مع بعض»), one to three short paragraphs. */
+  meaning: z.array(RichSchema).min(1).max(3),
+  /** How it is read aloud in French («p de A inter F»). */
+  reading: z.string().min(1).optional(),
+  /** Why it is used in this exercise (never a result he has not found). */
+  use: z.array(RichSchema).min(1).max(2).optional(),
+});
+export type GlossaryEntry = z.infer<typeof GlossaryEntrySchema>;
+
+export const HelpFileSchema = z.strictObject({
+  exerciseId: Id,
+  contentVersion: z.string().min(1),
+  reviewed: z.literal(false),
+  /** By question id, then by the step's frame id (mt1.c_path). */
+  ladders: z.record(Id, z.record(Id, LadderSchema)),
+  glossary: z.array(GlossaryEntrySchema),
+});
+export type HelpFile = z.infer<typeof HelpFileSchema>;
+
+===== FILE: src/hybrid/tour/schema.ts =====
+/**
+ * The question trip (owner, 2026-10-30): a clear map we SHOW him, in simple
+ * darija, before he starts a question and any time after («الطريق»): the
+ * exercise from above (its questions and how they connect), then this
+ * question: what we have, what is asked, the steps with one plain sentence
+ * each, the check at the end, and what comes after (the recipe, the similar
+ * questions). He builds nothing; «نبداو» starts the first step. One file per
+ * exercise (src/content/trips.<exercise>.json), reviewed: false until a
+ * Tunisian teacher reads it.
+ */
+import { z } from 'zod';
+
+import { RichSchema } from '../../content/schema';
+
+const Id = z.string().regex(/^[A-Za-z0-9_.:-]+$/);
+
+/** One line of the map: a plain sentence, maybe a French or math line under it. */
+export const TripLineSchema = z.strictObject({
+  says: RichSchema,
+  /** Shown left to right on its own line (numbers, the exam's words). */
+  fr: z.string().optional(),
+  /** A result of an earlier question: shown with his own line when he has it. */
+  carried: z.strictObject({ from: Id, node: Id }).optional(),
+});
+
+export const TripStepSchema = z.strictObject({
+  /** The plan card this step is (its line credits it). */
+  card: Id,
+  title: RichSchema,
+  says: RichSchema,
+  fr: z.string().optional(),
+  /** Found in an earlier question: reused when he has it (the step is done). */
+  reuse: z.strictObject({ from: Id, node: Id }).optional(),
+});
+
+export const TripQuestionSchema = z.strictObject({
+  /** Later questions: what changed since the one before. */
+  changed: RichSchema.optional(),
+  have: z.array(TripLineSchema).min(1),
+  goal: TripLineSchema,
+  steps: z.array(TripStepSchema).min(1),
+  /** The check at the end. */
+  finish: TripLineSchema,
+  /** What comes after the steps. */
+  after: z
+    .array(
+      z.strictObject({
+        kind: z.enum(['recipe', 'similar']),
+        says: RichSchema,
+      }),
+    )
+    .default([]),
+});
+
+export const TripOverviewSchema = z.strictObject({
+  says: RichSchema,
+  questions: z.array(
+    z.strictObject({
+      id: Id,
+      says: RichSchema,
+      fr: z.string().optional(),
+      /** How it feeds a later question. */
+      link: RichSchema.optional(),
+    }),
+  ),
+});
+
+export const TripFileSchema = z.strictObject({
+  exerciseId: z.string(),
+  contentVersion: z.string(),
+  reviewed: z.boolean(),
+  overview: TripOverviewSchema,
+  questions: z.record(z.string(), TripQuestionSchema),
+});
+
+export type TripLine = z.infer<typeof TripLineSchema>;
+export type TripStep = z.infer<typeof TripStepSchema>;
+export type TripQuestion = z.infer<typeof TripQuestionSchema>;
+export type TripOverview = z.infer<typeof TripOverviewSchema>;
+export type TripFile = z.infer<typeof TripFileSchema>;
+
+===== FILE: src/components/contract.ts =====
+/**
+ * Component contract shared by JSON content and planner output (docs/COMPONENTS_CONTRACT.md,
+ * docs/AMENDMENTS.md A3). Props are JSON-only; each component validates its own props
+ * with its registry schema before rendering.
+ */
+import { z } from 'zod';
+
+export const COMPONENT_NAMES = [
+  // Probabilités
+  'Urn',
+  'OutcomeSpace',
+  'EventPicker',
+  'ComplementView',
+  'LawBuilder',
+  'LawChart',
+  'BinomialExplorer',
+  // probability2 (docs/COMPONENTS_PROBABILITY_V2.md)
+  'GroupBoxes',
+  'ChoiceProduct',
+  'SlotsPattern',
+  'PartWholeBar',
+  'SpreadSlider',
+  'RepeatedRuns',
+  'VariableTable',
+  'EventAreaModel',
+  'UrnTemplate',
+  'ProbabilityTree',
+  // Analyse
+  'FunctionPlot',
+  'PointOnCurve',
+  'FoldSymmetry',
+  'TangentSlope',
+  'SecantToTangent',
+  'VariationTableBuilder',
+  'AreaUnderCurve',
+  'LimitExplorer',
+  'CurveCompare',
+  'SequenceExplorer',
+  'InverseMirror',
+  // Pack C (tpl.curve_draw): placing points and lines on the paper's grid.
+  'GridPlacer',
+  // Generic primitives (COMPONENT_CATALOG.md)
+  'ParameterPlayground',
+  'PredictReveal',
+  'CompareTwo',
+  'ExampleGenerator',
+  'CounterexampleHunt',
+  'StepThrough',
+  'NumericTwin',
+  'WorkedExample',
+] as const;
+export const ComponentNameSchema = z.enum(COMPONENT_NAMES);
+export type ComponentName = z.infer<typeof ComponentNameSchema>;
+
+/** Any JSON object: no functions, no undefined, no class instances. */
+export const JsonObjectSchema = z.record(z.string(), z.json());
+export type JsonObject = z.infer<typeof JsonObjectSchema>;
+
+export const ComponentSpecSchema = z.strictObject({
+  component: ComponentNameSchema,
+  instanceId: z.string().min(1).optional(),
+  props: JsonObjectSchema,
+});
+export type ComponentSpec = z.infer<typeof ComponentSpecSchema>;
+
+export type ComponentMode = 'interactive' | 'readonly' | 'replay';
+
+export interface ComponentEvent {
+  component: ComponentName;
+  instanceId: string;
+  name: string;
+  payload: JsonObject;
+  ts: number;
+}
+
+export interface ComponentResult {
+  correct: boolean | null;
+  details: JsonObject;
+  misconceptionHints?: string[];
+}
+
+export interface ComponentHostProps<P> {
+  props: P;
+  mode: ComponentMode;
+  locale: 'ar-TN' | 'fr';
+  onEvent: (e: ComponentEvent) => void;
+  onResult?: (r: ComponentResult) => void;
+}
+
+/** Imperative handle every component exposes (ask / long-press / report send it along). */
+export interface ComponentHandle {
+  getStateSnapshot(): JsonObject;
+}
+
+export interface RegistryEntry<P> {
+  schema: z.ZodType<P>;
+  kind: 'visual' | 'task';
+  weight: 'light' | 'heavy';
+  /** Skill ids. */
+  teaches: string[];
+}
+
+export type ComponentSpecCheck =
+  | { ok: true; spec: ComponentSpec }
+  | {
+      ok: false;
+      reason: 'unknown_component' | 'invalid_spec';
+      issues: string[];
+    };
+
+/** Never throws: the caller renders a fallback and logs `component_error` on failure. */
+export function checkComponentSpec(raw: unknown): ComponentSpecCheck {
+  const r = ComponentSpecSchema.safeParse(raw);
+  if (r.success) {
+    return { ok: true, spec: r.data };
+  }
+  const name = (raw as { component?: unknown } | null)?.component;
+  const unknown =
+    typeof name === 'string' &&
+    !(COMPONENT_NAMES as readonly string[]).includes(name);
+  return {
+    ok: false,
+    reason: unknown ? 'unknown_component' : 'invalid_spec',
+    issues: r.error.issues.map(i => `${i.path.join('.')}: ${i.message}`),
+  };
+}
+
+===== FILE: src/components/analysis/schemas.ts =====
+/**
+ * Props schemas of the analysis components (docs/COMPONENTS_ANALYSIS.md).
+ * JSON-only; functions are registry ids. Values shown as facts are computed
+ * by the engine: a point marker gives only x (y = f(x)), and an asymptote
+ * marker is checked against the engine's limit.
+ * Intervals are 2-number arrays, not tuples (the strict LLM schema has none).
+ */
+import { z } from 'zod';
+
+import { RichPropsSchema } from '../../content/schema';
+import {
+  derivative,
+  evalFn,
+  fnAst,
+  fnEntry,
+  FN_IDS,
+  isFnId,
+  limitProbe,
+  signChangeOf,
+  type FnId,
+} from '../../engine/analysis';
+import { limitOf } from '../../engine/limit';
+
+/** A registry function, or an example's own `expr:` function (D110), read by the safe parser. */
+export const FnIdSchema = z.union([
+  z.enum(FN_IDS),
+  z
+    .templateLiteral(['expr:', z.string()])
+    .refine(v => isFnId(v), { message: 'expr: needs an expression in x' })
+    // Only the help answers draw their own function (the planner's and the
+    // tutor's prompts keep the list: src/planner/llm/catalog.ts).
+    .meta({ helpOnly: true }),
+]);
+
+export const IntervalSchema = z
+  .array(z.number())
+  .length(2)
+  .refine(([a, b]) => a! < b!, { message: 'interval needs a < b' });
+const ix = (i: readonly number[]) => [i[0]!, i[1]!] as const;
+
+/**
+ * Plain short label drawn in the SVG (no LaTeX there). No digits and no
+ * Arabic: numbers come from the engine through `showValue`.
+ */
+export const PlotLabel = z
+  .string()
+  .min(1)
+  .max(16)
+  .regex(/^[^0-9\u0600-\u06FF]*$/, {
+    message: 'no digits or Arabic in plot labels (use showValue)',
+  });
+
+const markerFields = {
+  at: z.number(),
+  label: PlotLabel.optional(),
+  /** Engine value next to the mark: (x ; f(x)) for a point, y = / x = for a line. */
+  showValue: z.boolean().optional(),
+};
+export const MarkerSchema = z.discriminatedUnion('type', [
+  /** (at, f(at)): y computed by the engine. */
+  z.strictObject({ type: z.literal('point'), ...markerFields }),
+  /** Horizontal guide y = at. */
+  z.strictObject({ type: z.literal('hline'), ...markerFields }),
+  /** Vertical guide x = at. */
+  z.strictObject({ type: z.literal('vline'), ...markerFields }),
+  /** Horizontal asymptote y = at: must equal the engine's limit at ±∞. */
+  z.strictObject({ type: z.literal('asymptote'), ...markerFields }),
+]);
+export type Marker = z.infer<typeof MarkerSchema>;
+
+type Ctx = z.RefinementCtx;
+
+/** Domain inside the function's safe range (the engine throws beyond it). */
+export function checkDomain(
+  fn: FnId,
+  domain: readonly number[],
+  ctx: Ctx,
+  path: string = 'domain',
+): boolean {
+  // An `expr:` that does not read is already an issue of the field.
+  if (!isFnId(fn)) {
+    return false;
+  }
+  const safe = fnEntry(fn).safeAbsX;
+  const [a, b] = ix(domain);
+  if (safe !== undefined && (Math.abs(a) > safe || Math.abs(b) > safe)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: [path],
+      message: `outside the safe range |x| <= ${safe} of ${fn}`,
+    });
+    return false;
+  }
+  return true;
+}
+
+const inside = (x: number, [a, b]: readonly number[]) => x >= a! && x <= b!;
+
+export function checkMarkers(
+  fn: FnId,
+  domain: readonly number[],
+  markers: readonly Marker[] | undefined,
+  ctx: Ctx,
+): void {
+  (markers ?? []).forEach((m, i) => {
+    const path = ['markers', i, 'at'];
+    if ((m.type === 'point' || m.type === 'vline') && !inside(m.at, domain)) {
+      ctx.addIssue({ code: 'custom', path, message: 'outside the domain' });
+    }
+    if (m.type === 'point' && !Number.isFinite(evalFn(fn, m.at))) {
+      ctx.addIssue({
+        code: 'custom',
+        path,
+        message: `${fn} is undefined here`,
+      });
+    }
+    if (m.type === 'asymptote') {
+      const ok = (['+inf', '-inf'] as const).some(dir => {
+        const p = limitProbe(fn, dir);
+        if (p.converges && Math.abs(p.estimate - m.at) < 1e-6) {
+          return true;
+        }
+        // A rational function nears its limit like 1/x: the probe (x <= 50)
+        // stops short (−1.491 for −3/2, 3s-se-asymptotes-ex1 1.b); the
+        // engine's limit (rules, or numbers with their error bar) decides.
+        const l = limitOf(fnAst(fn), { point: dir });
+        return (
+          l.kind === 'value' &&
+          Math.abs(l.value - m.at) <= Math.max(1e-6, l.err)
+        );
+      });
+      if (!ok) {
+        ctx.addIssue({
+          code: 'custom',
+          path,
+          message: `y = ${m.at} is not a horizontal asymptote of ${fn} (engine limit)`,
+        });
+      }
+    }
+  });
+}
+
+/**
+ * The function's name in a title: a letter, maybe with a one-digit index
+ * (h, g, k, f_3). Plain LaTeX, so it can be drawn as math.
+ */
+export const FnNameSchema = z
+  .string()
+  .regex(/^[A-Za-z](_[0-9])?$/, { message: 'a letter, maybe with _<digit>' });
+
+export const FunctionPlotPropsSchema = z
+  .strictObject({
+    fn: FnIdSchema,
+    /**
+     * The name in its title, «h(x) = …» (default: the engine's, «f(x) = …»
+     * for an `expr:` function). Content only (src/planner/llm/plannerFormat.ts).
+     */
+    name: FnNameSchema.optional(),
+    domain: IntervalSchema.default([-4, 4]),
+    /** y-range; computed from the curve when absent. */
+    range: IntervalSchema.optional(),
+    markers: z.array(MarkerSchema).max(6).optional(),
+    shade: z
+      .strictObject({
+        from: z.number(),
+        to: z.number(),
+        sign: z.enum(['auto', 'pos', 'neg']).default('auto'),
+      })
+      .optional(),
+    /** Curve drawn by sign: solid where f > 0, dashed where f < 0 (not color alone). */
+    colorBySign: z.boolean().default(false),
+  })
+  .superRefine((p, ctx) => {
+    if (!checkDomain(p.fn, p.domain, ctx)) {
+      return;
+    }
+    checkMarkers(p.fn, p.domain, p.markers, ctx);
+    if (
+      p.shade &&
+      !(inside(p.shade.from, p.domain) && inside(p.shade.to, p.domain))
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['shade'],
+        message: 'outside the domain',
+      });
+    }
+  });
+export type FunctionPlotProps = z.output<typeof FunctionPlotPropsSchema>;
+
+/** x inside [a, b]. */
+function checkInDomain(
+  x: number,
+  domain: readonly number[],
+  path: string,
+  ctx: Ctx,
+): void {
+  if (!inside(x, domain)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: [path],
+      message: 'outside the domain',
+    });
+  }
+}
+
+/** Slider grid: at most this many steps (precomputed, smooth on cheap phones). */
+const MAX_STEPS = 400;
+
+function checkStep(step: number, domain: readonly number[], ctx: Ctx): void {
+  if ((domain[1]! - domain[0]!) / step > MAX_STEPS) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['step'],
+      message: `more than ${MAX_STEPS} slider steps`,
+    });
+  }
+}
+
+export const PointOnCurvePropsSchema = z
+  .strictObject({
+    fn: FnIdSchema,
+    x0: z.number().default(1),
+    /** Also show (−x, f(−x)). Needs a domain symmetric about 0. */
+    showMirror: z.boolean().default(true),
+    /** A "compare" toggle switches to this function (e.g. a non-even one). */
+    compareFn: FnIdSchema.optional(),
+    domain: IntervalSchema.default([-3, 3]),
+    range: IntervalSchema.optional(),
+    step: z.number().positive().default(0.1),
+  })
+  .superRefine((p, ctx) => {
+    if (
+      !checkDomain(p.fn, p.domain, ctx) ||
+      (p.compareFn && !checkDomain(p.compareFn, p.domain, ctx))
+    ) {
+      return;
+    }
+    if (p.showMirror && p.domain[0] !== -p.domain[1]!) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['domain'],
+        message: 'the mirror needs a domain symmetric about 0',
+      });
+    }
+    checkInDomain(p.x0, p.domain, 'x0', ctx);
+    checkStep(p.step, p.domain, ctx);
+  });
+export type PointOnCurveProps = z.output<typeof PointOnCurvePropsSchema>;
+
+export const FoldSymmetryPropsSchema = z
+  .strictObject({
+    fn: FnIdSchema,
+    compareFn: FnIdSchema.optional(),
+    /** Symmetric about 0 (the fold is the y-axis). */
+    domain: IntervalSchema.default([-3, 3]),
+    range: IntervalSchema.optional(),
+  })
+  .superRefine((p, ctx) => {
+    if (
+      !checkDomain(p.fn, p.domain, ctx) ||
+      (p.compareFn && !checkDomain(p.compareFn, p.domain, ctx))
+    ) {
+      return;
+    }
+    if (p.domain[0] !== -p.domain[1]!) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['domain'],
+        message: 'the fold needs a domain symmetric about 0',
+      });
+    }
+  });
+export type FoldSymmetryProps = z.output<typeof FoldSymmetryPropsSchema>;
+
+export const LimitExplorerPropsSchema = z
+  .strictObject({
+    fn: FnIdSchema,
+    /** Shown separately (∞/∞); must satisfy numerator / denominator = fn. */
+    numerator: FnIdSchema.optional(),
+    denominator: FnIdSchema.optional(),
+    direction: z.enum(['+inf', '-inf']).default('+inf'),
+    xMax: z.number().positive().max(50).default(10),
+    /** Start zoomed near the asymptote. */
+    zoom: z.boolean().default(false),
+    step: z.number().positive().default(0.5),
+    /**
+     * Where the slider starts (default ±1), on a step of the slider: 0 shows
+     * the value at 0 first, when that is the student's mistake (F1).
+     */
+    startX: z.number().optional(),
+  })
+  .superRefine((p, ctx) => {
+    const domain = p.direction === '+inf' ? [0, p.xMax] : [-p.xMax, 0];
+    const fns = [p.fn, p.numerator, p.denominator].filter(
+      (f): f is FnId => f !== undefined,
+    );
+    if (!fns.every(f => checkDomain(f, domain, ctx, 'xMax'))) {
+      return;
+    }
+    checkStep(p.step, domain, ctx);
+    if (p.startX !== undefined) {
+      const k = (p.startX - domain[0]!) / p.step;
+      if (
+        !inside(p.startX, domain) ||
+        Math.abs(k - Math.round(k)) > 1e-9 ||
+        !Number.isFinite(evalFn(p.fn, p.startX))
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['startX'],
+          message: 'startX must be a slider step where the function is defined',
+        });
+      }
+    }
+    if ((p.numerator === undefined) !== (p.denominator === undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['denominator'],
+        message: 'numerator and denominator go together',
+      });
+      return;
+    }
+    if (p.numerator && p.denominator) {
+      const xs = [0.5, 1, 2, 5].map(x => (p.direction === '+inf' ? x : -x));
+      const ok = xs.every(x => {
+        const q = evalFn(p.numerator!, x) / evalFn(p.denominator!, x);
+        const f = evalFn(p.fn, x);
+        return Math.abs(q - f) <= 1e-9 * Math.max(1, Math.abs(f));
+      });
+      if (!ok) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['numerator'],
+          message: `numerator / denominator is not ${p.fn} (engine samples)`,
+        });
+      }
+    }
+  });
+export type LimitExplorerProps = z.output<typeof LimitExplorerPropsSchema>;
+
+const DEFAULT_H = [3, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.01];
+
+export const SecantToTangentPropsSchema = z
+  .strictObject({
+    fn: FnIdSchema,
+    x0: z.number().default(-1),
+    /** Decreasing positive steps: the second point is (x0 + h, f(x0 + h)). */
+    hSteps: z.array(z.number().positive()).min(2).max(10).default(DEFAULT_H),
+    domain: IntervalSchema.default([-3, 3]),
+    range: IntervalSchema.optional(),
+  })
+  .superRefine((p, ctx) => {
+    if (!checkDomain(p.fn, p.domain, ctx)) {
+      return;
+    }
+    if (p.hSteps.some((h, i) => i > 0 && h >= p.hSteps[i - 1]!)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['hSteps'],
+        message: 'hSteps must decrease',
+      });
+    }
+    for (const x of [p.x0, ...p.hSteps.map(h => p.x0 + h)]) {
+      if (!inside(x, p.domain) || !Number.isFinite(evalFn(p.fn, x))) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['x0'],
+          message: `x = ${x} is outside the domain or where ${p.fn} is undefined`,
+        });
+        return;
+      }
+    }
+  });
+export type SecantToTangentProps = z.output<typeof SecantToTangentPropsSchema>;
+
+export const TangentSlopePropsSchema = z
+  .strictObject({
+    fn: FnIdSchema,
+    /**
+     * The name in its slope reading, «g'(x)» (default «f'(x)»): a help
+     * picture's own model must not read as the exercise's f. Content only.
+     */
+    name: FnNameSchema.optional(),
+    x0: z.number().default(-1),
+    domain: IntervalSchema.default([-3, 3]),
+    range: IntervalSchema.optional(),
+    step: z.number().positive().default(0.1),
+    /** reveal_by_exploration: a mini variation table filled by visited regions. */
+    showTable: z.boolean().default(false),
+  })
+  .superRefine((p, ctx) => {
+    if (!checkDomain(p.fn, p.domain, ctx)) {
+      return;
+    }
+    checkInDomain(p.x0, p.domain, 'x0', ctx);
+    checkStep(p.step, p.domain, ctx);
+    // A derivative needs f defined around every slider position.
+    if (fnEntry(p.fn).exclude?.some(e => inside(e, p.domain))) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['domain'],
+        message: `${p.fn} is undefined inside the domain`,
+      });
+    }
+  });
+export type TangentSlopeProps = z.output<typeof TangentSlopePropsSchema>;
+
+const End = (inf: '-inf' | '+inf') => z.union([z.literal(inf), z.number()]);
+
+export const VariationTableBuilderPropsSchema = z
+  .strictObject({
+    fn: FnIdSchema,
+    /** Finite interval the engine scans for sign changes of f'. */
+    scan: IntervalSchema.default([-5, 5]),
+    /** Ends shown in the table: ±∞ (value = engine limit) or the scan bound. */
+    ends: z
+      .strictObject({ left: End('-inf'), right: End('+inf') })
+      .default({ left: '-inf', right: '+inf' }),
+    mode: z.literal('student_fill').default('student_fill'),
+    prompt: RichPropsSchema.optional(),
+    maxAttempts: z.number().int().min(1).optional(),
+  })
+  .superRefine((p, ctx) => {
+    if (!checkDomain(p.fn, p.scan, ctx, 'scan')) {
+      return;
+    }
+    if (fnEntry(p.fn).exclude?.some(e => inside(e, p.scan))) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['scan'],
+        message: `${p.fn} is undefined inside the scan`,
+      });
+      return;
+    }
+    const [a, b] = ix(p.scan);
+    if (
+      (p.ends.left !== '-inf' && p.ends.left !== a) ||
+      (p.ends.right !== '+inf' && p.ends.right !== b)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['ends'],
+        message: 'a finite end must equal the scan bound',
+      });
+    }
+    // With an infinite end, no sign change may hide beyond the scan.
+    const safe = fnEntry(p.fn).safeAbsX ?? 1e6;
+    const span = b - a;
+    const wide = [
+      p.ends.left === '-inf' ? Math.max(-safe / 2, a - 2 * span) : a,
+      p.ends.right === '+inf' ? Math.min(safe / 2, b + 2 * span) : b,
+    ] as const;
+    const n = (i: readonly [number, number]) =>
+      signChangeOf(x => derivative(p.fn, x), i).changes.length;
+    if (n(wide) !== n([a, b])) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['scan'],
+        message: "f' changes sign outside the scan: widen it",
+      });
+    }
+  });
+export type VariationTableBuilderProps = z.output<
+  typeof VariationTableBuilderPropsSchema
+>;
+

@@ -39,6 +39,7 @@ import {
   judgeWithTerms,
   type TermSpec,
 } from './sequenceTerms';
+import { judgeWithIntegrals, plainIntegralSpec, expandIntegrals } from './integralLine';
 import {
   constantNames,
   letterRange,
@@ -138,6 +139,13 @@ export interface ExprSpec {
    * judged with them put in. Absent: off.
    */
   terms?: TermSpec;
+  /**
+   * Pack D (`line.integral`): the question's integrals by name (`{ K:
+   * 'pi/2-1' }`, single capitals I J K L), put in as their values before his
+   * line, and the spec's own texts, are read (src/method/integralLine.ts).
+   * Absent: off.
+   */
+  integrals?: Readonly<Record<string, string>>;
 }
 
 export type ExprVerdict =
@@ -424,6 +432,10 @@ export function judgeExprLine(
   accepted: readonly string[],
   raw: string,
 ): ExprVerdict {
+  if (spec.integrals) {
+    // Pack D: the question's integrals by name, put in as their values.
+    return judgeWithIntegrals(spec, accepted, raw, judgeExprLine);
+  }
   if (spec.terms) {
     // Pack E: a line with sequence terms, read with them put in.
     return judgeWithTerms(spec, accepted, raw, judgeExprLine);
@@ -545,6 +557,9 @@ function wrongLine(
 
 /** Does a written expression equal the spec's question at every sample (content checks)? */
 export function equalsRef(spec: ExprSpec, expr: string): boolean {
+  if (spec.integrals) {
+    return equalsRef(plainIntegralSpec(spec), expandIntegrals(expr, spec.integrals));
+  }
   if (spec.terms) {
     const t = spec.terms;
     const e = expandTerms(expr, t);

@@ -1,0 +1,5891 @@
+{
+  "id": "bac2026c-st-ex3",
+  "contentVersion": "bac2026c-st-ex3-0.1.0",
+  "reviewed": false,
+  "title": {
+    "fr": "Exercice 3 : durée de vie d'un téléviseur",
+    "ar": [
+      {
+        "ar": "تمرين "
+      },
+      {
+        "fr": "durée de vie d'un téléviseur"
+      }
+    ]
+  },
+  "number": 3,
+  "subject": "probability",
+  "section": "sciences-techniques",
+  "statement": {
+    "fr": "La durée de vie d'un téléviseur intelligent, exprimée en année, jusqu'à survienne la première panne est une variable aléatoire X qui suit une loi exponentielle de paramètre λ = 0,15. Toutes les probabilités seront arrondies à 10⁻³ près."
+  },
+  "paper": {
+    "source": "Examen du baccalauréat · Session de contrôle 2026 · Sciences techniques",
+    "points": 3,
+    "parts": [
+      {
+        "questions": [
+          {
+            "id": "b26st3q1",
+            "label": "1",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Calculer",
+                "math": "p(X \\ge 3)"
+              }
+            ]
+          },
+          {
+            "id": "b26st3q2",
+            "label": "2",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "A quel instant t, à un mois près, la probabilité qu'un téléviseur tombe en panne pour la première fois est égale à 0,5."
+              }
+            ]
+          },
+          {
+            "id": "b26st3q3",
+            "label": "3",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Sachant qu'un téléviseur n'a pas eu de panne au cours des trois premières années, quelle est la probabilité qu'il soit en état de marche au bout de six ans ?"
+              }
+            ]
+          },
+          {
+            "id": "b26st3q4",
+            "label": "4",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "On considère un lot de cinq téléviseurs fonctionnant de manière indépendante. Déterminer la probabilité que, dans ce lot, il y ait au moins un téléviseur qui n'ait pas eu de panne au cours des trois premières années."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "p_X3",
+      "statement": {
+        "math": "p(X \\ge 3) = e^{-0{,}45} \\approx 0{,}638"
+      }
+    },
+    {
+      "id": "t_half",
+      "statement": {
+        "math": "t = \\frac{\\ln 2}{0{,}15} \\approx 4{,}621 \\text{ ans, soit } 55 \\text{ mois}"
+      }
+    },
+    {
+      "id": "p_X63",
+      "statement": {
+        "math": "p(X \\ge 6 \\,/\\, X \\ge 3) = e^{-0{,}45} \\approx 0{,}638"
+      }
+    },
+    {
+      "id": "p_Y1",
+      "statement": {
+        "math": "p(Y \\ge 1) = 1 - (1 - e^{-0{,}45})^{5} \\approx 0{,}994"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "b26st3q1",
+      "goal": {
+        "fr": "Calculer",
+        "math": "p(X \\ge 3)"
+      },
+      "expected": "p_X3",
+      "uses": [],
+      "writeup": {
+        "elements": [
+          "formula",
+          "value",
+          "approx"
+        ],
+        "modelFr": [
+          "X suit une loi exponentielle de paramètre 0,15 : p(X ≥ t) = e^(−0,15t).",
+          "p(X ≥ 3) = e^(−0,15 × 3) = e^(−0,45).",
+          "p(X ≥ 3) ≈ 0,638."
+        ]
+      },
+      "groups": [
+        {
+          "id": "g1",
+          "steps": [
+            {
+              "id": "s1",
+              "blockId": "b26st3-b26st3q1-s1",
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "bac2026c-st-ex3-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "skills": [
+                "exp-rules"
+              ],
+              "kind": "text",
+              "text": {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "la probabilité"
+                  },
+                  {
+                    "ar": " إنّ "
+                  },
+                  {
+                    "fr": "le téléviseur"
+                  },
+                  {
+                    "ar": " يخدم بعد ثلاثة سنين:"
+                  }
+                ],
+                "math": "p(X \\ge 3)",
+                "simple": "On calcule la probabilité que le téléviseur marche encore après trois ans :"
+              }
+            },
+            {
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "bac2026c-st-ex3-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "kind": "method",
+              "id": "m1",
+              "blockId": "b26st3-b26st3q1-m",
+              "skills": [
+                "exp-rules"
+              ],
+              "opening": {
+                "route": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نبداو بخطة: نرتّبو الخطوات قبل ما نحسبو."
+                      }
+                    ],
+                    "simple": "On commence par un plan : on met les étapes dans l'ordre avant de calculer."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نختارو "
+                      },
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "la loi exponentielle"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On choisit la formule de la loi exponentielle."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو ونحسبو "
+                      },
+                      {
+                        "fr": "l'arrondi"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On remplace et on calcule l'arrondi."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "في الآخر نكتبوها في الورقة، وبعدها نحلّو سؤالين شبيهين وحدنا."
+                      }
+                    ],
+                    "simple": "À la fin, on l'écrit sur la feuille, puis on fait seuls deux questions semblables."
+                  }
+                ],
+                "help": {
+                  "ar": [
+                    {
+                      "ar": "كان ما تعرفش، اضغط على "
+                    },
+                    {
+                      "fr": "Je ne sais pas"
+                    },
+                    {
+                      "ar": " ونمشيو بخطوة أصغر."
+                    }
+                  ],
+                  "simple": "Si tu ne sais pas, appuie sur « Je ne sais pas » et on avance par un plus petit pas."
+                }
+              },
+              "plan": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الخطة"
+                    }
+                  ],
+                  "simple": "Le plan"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نرتّبو الخطوات"
+                      }
+                    ],
+                    "simple": "On range les étapes"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": " تعطي الحساب"
+                      }
+                    ],
+                    "simple": "La formule donne le calcul"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "رتّب الخطوات: شنوّة نعمل الأوّل، وشنوّة بعد؟"
+                    }
+                  ],
+                  "simple": "Range les étapes : qu'est-ce qu'on fait en premier, et ensuite ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": " تجي الأولى."
+                      }
+                    ],
+                    "simple": "La formule vient en premier."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'arrondi"
+                      },
+                      {
+                        "ar": " يجي في الآخر."
+                      }
+                    ],
+                    "simple": "L'arrondi vient à la fin."
+                  }
+                ],
+                "cards": [
+                  {
+                    "id": "c_formula",
+                    "key": "formula",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "la formule"
+                        }
+                      ],
+                      "simple": "La formule"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نختارو "
+                        },
+                        {
+                          "fr": "la formule"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "la loi exponentielle"
+                        }
+                      ],
+                      "simple": "On choisit la formule de la loi exponentielle"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "la formule"
+                          }
+                        ],
+                        "simple": "La formule"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "fr": "la loi"
+                          },
+                          {
+                            "ar": " تعطي "
+                          },
+                          {
+                            "fr": "la formule"
+                          }
+                        ],
+                        "simple": "La loi donne la formule"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "الحساب"
+                          }
+                        ],
+                        "simple": "Le calcul"
+                      }
+                    },
+                    "needs": [],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "شنوّة "
+                        },
+                        {
+                          "fr": "la formule"
+                        },
+                        {
+                          "ar": " الصحيحة؟ اختار الجملة الصحيحة."
+                        }
+                      ],
+                      "simple": "Quelle est la bonne formule ? Choisis la phrase juste."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "fr": "la loi exponentielle"
+                          },
+                          {
+                            "ar": ": "
+                          },
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "le téléviseur"
+                          },
+                          {
+                            "ar": " يخدم بعد "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "p(X \\ge t) = e^{-\\lambda t}",
+                        "simple": "Loi exponentielle : la probabilité que le téléviseur marche encore après t."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "العكس متاعها واحد ناقصها."
+                          }
+                        ],
+                        "simple": "Son contraire est un moins elle."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_value",
+                    "key": "value",
+                    "short": {
+                      "ar": [
+                        {
+                          "ar": "الحساب"
+                        }
+                      ],
+                      "simple": "Le calcul"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نعوّضو "
+                        },
+                        {
+                          "fr": "t"
+                        },
+                        {
+                          "ar": " و "
+                        },
+                        {
+                          "fr": "λ"
+                        }
+                      ],
+                      "simple": "On remplace t et λ"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "ar": "الحساب"
+                          }
+                        ],
+                        "simple": "Le calcul"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "fr": "la formule"
+                          },
+                          {
+                            "ar": " فيها "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": " و "
+                          },
+                          {
+                            "fr": "λ"
+                          }
+                        ],
+                        "simple": "La formule contient t et λ"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "l'arrondi"
+                          }
+                        ],
+                        "simple": "L'arrondi"
+                      }
+                    },
+                    "needs": [
+                      "c_formula"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "p(X ≥ 3)"
+                        },
+                        {
+                          "ar": " بـ"
+                        },
+                        {
+                          "fr": "la formule"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Écris p(X ≥ 3) avec la formule."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "ابدا بـ"
+                          },
+                          {
+                            "fr": "la formule"
+                          },
+                          {
+                            "ar": " مع "
+                          },
+                          {
+                            "fr": "t = 3"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Commence par la formule avec t = 3."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "اضرب "
+                          },
+                          {
+                            "fr": "λ"
+                          },
+                          {
+                            "ar": " في "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": " في "
+                          },
+                          {
+                            "fr": "l'exposant"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Multiplie λ par t dans l'exposant."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_approx",
+                    "key": "approx",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "l'arrondi"
+                        }
+                      ],
+                      "simple": "L'arrondi"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "l'arrondi"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "p(X ≥ 3)"
+                        }
+                      ],
+                      "simple": "On calcule l'arrondi de p(X ≥ 3)"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "l'arrondi"
+                          }
+                        ],
+                        "simple": "L'arrondi"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "السؤال يطلب ثلاثة أرقام بعد الفاصل"
+                          }
+                        ],
+                        "simple": "La question demande trois chiffres après la virgule"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "نكتبو في الورقة"
+                          }
+                        ],
+                        "simple": "On écrit sur la feuille"
+                      }
+                    },
+                    "needs": [
+                      "c_value"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "l'arrondi"
+                        },
+                        {
+                          "ar": " بثلاثة أرقام بعد الفاصل."
+                        }
+                      ],
+                      "simple": "Écris l'arrondi avec trois chiffres après la virgule."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "احسب بـ"
+                          },
+                          {
+                            "fr": "la calculatrice"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Calcule à la calculatrice."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "شوف الرقم الرابع باش تعرف كيفاش تدوّر."
+                          }
+                        ],
+                        "simple": "Regarde le quatrième chiffre pour savoir comment arrondir."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "read": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "القراءة"
+                    }
+                  ],
+                  "simple": "La lecture"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "النص يقول شنوّة "
+                      },
+                      {
+                        "fr": "la loi"
+                      }
+                    ],
+                    "simple": "Le texte dit quelle est la loi"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      }
+                    ],
+                    "simple": "La formule"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "شوف النص: شنوّة الكلمة اللي تقول "
+                    },
+                    {
+                      "fr": "la loi"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "X"
+                    },
+                    {
+                      "ar": "؟"
+                    }
+                  ],
+                  "simple": "Regarde le texte : quel mot dit la loi de X ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "النص يحكي على "
+                      },
+                      {
+                        "fr": "la durée de vie"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le texte parle de la durée de vie."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلمة بعد "
+                      },
+                      {
+                        "fr": "loi"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Un mot après « loi »."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اضغط على "
+                      },
+                      {
+                        "fr": "exponentielle"
+                      }
+                    ],
+                    "simple": "Appuie sur « exponentielle »."
+                  }
+                ],
+                "targets": [
+                  {
+                    "token": "exponentielle",
+                    "effect": {}
+                  }
+                ],
+                "notOrderWord": {
+                  "ar": [
+                    {
+                      "ar": "الكلمة هذي ما تقولش شنوّة "
+                    },
+                    {
+                      "fr": "la loi"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Ce mot ne dit pas quelle est la loi."
+                },
+                "sentence": "La durée de vie d'un téléviseur intelligent, exprimée en année, jusqu'à survienne la première panne est une variable aléatoire X qui suit une loi exponentielle de paramètre λ = 0,15."
+              },
+              "paper": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الورقة"
+                    }
+                  ],
+                  "simple": "La feuille"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الجواب في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit la réponse sur la feuille"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الامتحان يطلب الكتابة بالتفصيل"
+                      }
+                    ],
+                    "simple": "L'examen demande une rédaction détaillée"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحلّو سؤال شبيه"
+                      }
+                    ],
+                    "simple": "On fait une question semblable"
+                  }
+                }
+              },
+              "graph": {
+                "template": "prob_continuous",
+                "args": {
+                  "law": "exponential",
+                  "lambda": "0.15",
+                  "variable": "X",
+                  "ask": "prob",
+                  "event": {
+                    "from": 3
+                  },
+                  "round": {
+                    "places": 3
+                  }
+                }
+              },
+              "builtFrames": [
+                "c_value",
+                "c_approx"
+              ],
+              "picks": [
+                {
+                  "id": "c_formula",
+                  "after": "c_formula",
+                  "short": {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      }
+                    ],
+                    "simple": "La formule"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "fr": "la formule"
+                        }
+                      ],
+                      "simple": "La formule"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "fr": "la loi"
+                        },
+                        {
+                          "ar": " تعطي "
+                        },
+                        {
+                          "fr": "la formule"
+                        }
+                      ],
+                      "simple": "La loi donne la formule"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "ar": "الحساب"
+                        }
+                      ],
+                      "simple": "Le calcul"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "شنوّة "
+                      },
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": " الصحيحة؟ اختار الجملة الصحيحة."
+                      }
+                    ],
+                    "simple": "Quelle est la bonne formule ? Choisis la phrase juste."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "fr": "la loi exponentielle"
+                        },
+                        {
+                          "ar": ": "
+                        },
+                        {
+                          "fr": "la probabilité"
+                        },
+                        {
+                          "ar": " إنّ "
+                        },
+                        {
+                          "fr": "le téléviseur"
+                        },
+                        {
+                          "ar": " يخدم بعد "
+                        },
+                        {
+                          "fr": "t"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "math": "p(X \\ge t) = e^{-\\lambda t}",
+                      "simple": "Loi exponentielle : la probabilité que le téléviseur marche encore après t."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "ar": "العكس متاعها واحد ناقصها."
+                        }
+                      ],
+                      "simple": "Son contraire est un moins elle."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_ok",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "le téléviseur"
+                          },
+                          {
+                            "ar": " يخدم بعد "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "simple": "La probabilité que le téléviseur marche encore après t :",
+                        "math": "p(X \\ge t) = e^{-\\lambda t}"
+                      },
+                      "truth": "true"
+                    },
+                    {
+                      "id": "k_w1",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "le téléviseur"
+                          },
+                          {
+                            "ar": " يخدم بعد "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "simple": "La probabilité que le téléviseur marche encore après t :",
+                        "math": "p(X \\ge t) = 1 - e^{-\\lambda t}"
+                      },
+                      "truth": "false",
+                      "misconceptionId": "mut.exponential_side_swapped",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "1 − e^(−λt)"
+                          },
+                          {
+                            "ar": " هي "
+                          },
+                          {
+                            "fr": "p(X ≤ t)"
+                          },
+                          {
+                            "ar": "، العكس."
+                          }
+                        ],
+                        "simple": "1 − e^(−λt) est p(X ≤ t), le contraire."
+                      }
+                    },
+                    {
+                      "id": "k_w2",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "le téléviseur"
+                          },
+                          {
+                            "ar": " يخدم بعد "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "simple": "La probabilité que le téléviseur marche encore après t :",
+                        "math": "p(X \\ge t) = e^{\\lambda t}"
+                      },
+                      "truth": "false",
+                      "misconceptionId": "b26st3_exp_no_minus",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "بلا "
+                          },
+                          {
+                            "fr": "le moins"
+                          },
+                          {
+                            "ar": " تكبر وتفوت الواحد."
+                          }
+                        ],
+                        "simple": "Sans le signe moins, elle grandit et dépasse un."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "recipe": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La recette"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الطريقة متاعنا"
+                      }
+                    ],
+                    "simple": "On écrit notre recette"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة تعاونّا في الأسئلة الشبيهة"
+                      }
+                    ],
+                    "simple": "La recette nous aide pour les questions semblables"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit sur la feuille"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار من ثلاثة لخمسة جمل ورتّبهم: هذي طريقتك لهذا النوع من الأسئلة."
+                    }
+                  ],
+                  "simple": "Choisis de trois à cinq phrases et range-les : c'est ta recette pour ce type de question."
+                },
+                "hints": [],
+                "pool": [
+                  {
+                    "id": "r_f",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "p(X ≥ t)"
+                        },
+                        {
+                          "ar": " هي "
+                        },
+                        {
+                          "fr": "e^(−λt)"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "p(X ≥ t) est e^(−λt)."
+                    }
+                  },
+                  {
+                    "id": "r_sub",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نعوّضو "
+                        },
+                        {
+                          "fr": "t"
+                        },
+                        {
+                          "ar": " و "
+                        },
+                        {
+                          "fr": "λ"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On remplace t et λ."
+                    }
+                  },
+                  {
+                    "id": "r_ap",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "ندوّرو بثلاثة أرقام بعد الفاصل."
+                        }
+                      ],
+                      "simple": "On arrondit à trois chiffres après la virgule."
+                    }
+                  },
+                  {
+                    "id": "r_check",
+                    "kind": "check",
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "la valeur"
+                        },
+                        {
+                          "ar": " بين صفر وواحد."
+                        }
+                      ],
+                      "simple": "La valeur est entre zéro et un."
+                    }
+                  },
+                  {
+                    "id": "r_d1",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نستعملو "
+                        },
+                        {
+                          "fr": "1 − e^(−λt)"
+                        },
+                        {
+                          "ar": " لـ"
+                        },
+                        {
+                          "fr": "p(X ≥ t)"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On utilise 1 − e^(−λt) pour p(X ≥ t)."
+                    }
+                  },
+                  {
+                    "id": "r_d2",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "ننساو "
+                        },
+                        {
+                          "fr": "le moins"
+                        },
+                        {
+                          "ar": " في "
+                        },
+                        {
+                          "fr": "l'exposant"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On oublie le signe moins dans l'exposant."
+                    }
+                  }
+                ],
+                "clean": [
+                  "r_f",
+                  "r_sub",
+                  "r_ap",
+                  "r_check"
+                ]
+              },
+              "methodCard": {
+                "type": {
+                  "ar": [
+                    {
+                      "fr": "p(X ≥ t)"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "la loi exponentielle"
+                    }
+                  ],
+                  "simple": "p(X ≥ t) dans une loi exponentielle"
+                },
+                "steps": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "La formule."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو."
+                      }
+                    ],
+                    "simple": "On remplace."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ندوّرو."
+                      }
+                    ],
+                    "simple": "On arrondit."
+                  }
+                ],
+                "checks": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "بين صفر وواحد."
+                      }
+                    ],
+                    "simple": "Entre zéro et un."
+                  }
+                ]
+              },
+              "similar": [
+                {
+                  "id": "same",
+                  "kind": "same_structure",
+                  "statement": {
+                    "fr": "T suit une loi exponentielle de paramètre 0,2. Calculer p(T ≥ 4) à 10⁻³ près."
+                  },
+                  "graph": {
+                    "template": "prob_continuous",
+                    "args": {
+                      "law": "exponential",
+                      "lambda": "0.2",
+                      "variable": "T",
+                      "ask": "prob",
+                      "event": {
+                        "from": 4
+                      },
+                      "round": {
+                        "places": 3
+                      }
+                    }
+                  },
+                  "allow": []
+                },
+                {
+                  "id": "twist",
+                  "kind": "twist",
+                  "statement": {
+                    "fr": "T suit une loi exponentielle de paramètre 0,1. Calculer p(T ≤ 5) à 10⁻³ près."
+                  },
+                  "graph": {
+                    "template": "prob_continuous",
+                    "args": {
+                      "law": "exponential",
+                      "lambda": "0.1",
+                      "variable": "T",
+                      "ask": "prob",
+                      "event": {
+                        "to": 5
+                      },
+                      "round": {
+                        "places": 3
+                      }
+                    }
+                  },
+                  "allow": []
+                }
+              ],
+              "findings": [],
+              "skeleton": [
+                {
+                  "id": "k1",
+                  "fr": "X suit une loi exponentielle de paramètre 0,15 : p(X ≥ 3) =",
+                  "math": "\\his{value}"
+                },
+                {
+                  "id": "k2",
+                  "fr": "p(X ≥ 3) ≈",
+                  "math": "\\his{approx}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b26st3q2",
+      "goal": {
+        "fr": "Déterminer, à un mois près, t tel que",
+        "math": "p(X \\le t) = 0{,}5"
+      },
+      "expected": "t_half",
+      "uses": [],
+      "writeup": {
+        "elements": [
+          "equation",
+          "approx",
+          "months"
+        ],
+        "modelFr": [
+          "p(X ≤ t) = 0,5 ⇔ 1 − e^(−0,15t) = 0,5 ⇔ e^(−0,15t) = 0,5 ⇔ −0,15t = ln(0,5) ⇔ t = ln 2 / 0,15.",
+          "t ≈ 4,621 ans.",
+          "4,621 × 12 ≈ 55,5 : à un mois près, t ≈ 55 mois, soit 4 ans et 7 mois."
+        ]
+      },
+      "groups": [
+        {
+          "id": "g1",
+          "steps": [
+            {
+              "id": "s1",
+              "blockId": "b26st3-b26st3q2-s1",
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "bac2026c-st-ex3-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "skills": [
+                "exp-rules"
+              ],
+              "kind": "text",
+              "text": {
+                "ar": [
+                  {
+                    "ar": "نلوّجو على "
+                  },
+                  {
+                    "fr": "la durée"
+                  },
+                  {
+                    "ar": " اللي "
+                  },
+                  {
+                    "fr": "la moitié"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "les téléviseurs"
+                  },
+                  {
+                    "ar": " يطيحو فيها "
+                  },
+                  {
+                    "fr": "en panne"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "math": "p(X \\le t) = 0{,}5",
+                "simple": "On cherche la durée où la moitié des téléviseurs tombent en panne :"
+              }
+            },
+            {
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "bac2026c-st-ex3-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "kind": "method",
+              "id": "m2",
+              "blockId": "b26st3-b26st3q2-m",
+              "skills": [
+                "exp-rules"
+              ],
+              "opening": {
+                "route": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نبداو بخطة: نرتّبو الخطوات قبل ما نحسبو."
+                      }
+                    ],
+                    "simple": "On commence par un plan : on met les étapes dans l'ordre avant de calculer."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نكتبو "
+                      },
+                      {
+                        "fr": "l'équation"
+                      },
+                      {
+                        "ar": " ونحلّوها بـ"
+                      },
+                      {
+                        "fr": "ln"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On écrit l'équation et on la résout avec ln."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": " ومن بعد نحوّلوه لـ"
+                      },
+                      {
+                        "fr": "mois"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule t puis on le convertit en mois."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "في الآخر نكتبوها في الورقة، وبعدها نحلّو سؤالين شبيهين وحدنا."
+                      }
+                    ],
+                    "simple": "À la fin, on l'écrit sur la feuille, puis on fait seuls deux questions semblables."
+                  }
+                ],
+                "help": {
+                  "ar": [
+                    {
+                      "ar": "كان ما تعرفش، اضغط على "
+                    },
+                    {
+                      "fr": "Je ne sais pas"
+                    },
+                    {
+                      "ar": " ونمشيو بخطوة أصغر."
+                    }
+                  ],
+                  "simple": "Si tu ne sais pas, appuie sur « Je ne sais pas » et on avance par un plus petit pas."
+                }
+              },
+              "plan": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الخطة"
+                    }
+                  ],
+                  "simple": "Le plan"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نرتّبو الخطوات"
+                      }
+                    ],
+                    "simple": "On range les étapes"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "l'exposant"
+                      }
+                    ],
+                    "simple": "t est dans l'exposant"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "رتّب الخطوات: شنوّة نعمل الأوّل، وشنوّة بعد؟"
+                    }
+                  ],
+                  "simple": "Range les étapes : qu'est-ce qu'on fait en premier, et ensuite ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": " تجي الأولى."
+                      }
+                    ],
+                    "simple": "La formule vient en premier."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "les mois"
+                      },
+                      {
+                        "ar": " في الآخر."
+                      }
+                    ],
+                    "simple": "Les mois à la fin."
+                  }
+                ],
+                "cards": [
+                  {
+                    "id": "c_formula",
+                    "key": "formula",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "la formule"
+                        }
+                      ],
+                      "simple": "La formule"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نختارو "
+                        },
+                        {
+                          "fr": "la formule"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "la loi exponentielle"
+                        }
+                      ],
+                      "simple": "On choisit la formule de la loi exponentielle"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "la formule"
+                          }
+                        ],
+                        "simple": "La formule"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "fr": "la loi"
+                          },
+                          {
+                            "ar": " تعطي "
+                          },
+                          {
+                            "fr": "la formule"
+                          }
+                        ],
+                        "simple": "La loi donne la formule"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "l'équation"
+                          }
+                        ],
+                        "simple": "L'équation"
+                      }
+                    },
+                    "needs": [],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "شنوّة "
+                        },
+                        {
+                          "fr": "la formule"
+                        },
+                        {
+                          "ar": " الصحيحة؟ اختار الجملة الصحيحة."
+                        }
+                      ],
+                      "simple": "Quelle est la bonne formule ? Choisis la phrase juste."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "fr": "la loi exponentielle"
+                          },
+                          {
+                            "ar": ": "
+                          },
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "le téléviseur"
+                          },
+                          {
+                            "ar": " يخدم بعد "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "p(X \\ge t) = e^{-\\lambda t}",
+                        "simple": "Loi exponentielle : la probabilité que le téléviseur marche encore après t."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "العكس متاعها واحد ناقصها."
+                          }
+                        ],
+                        "simple": "Son contraire est un moins elle."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_eq",
+                    "key": "equation",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "l'équation"
+                        }
+                      ],
+                      "simple": "L'équation"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحلّو "
+                        },
+                        {
+                          "fr": "l'équation"
+                        },
+                        {
+                          "ar": " في "
+                        },
+                        {
+                          "fr": "t"
+                        }
+                      ],
+                      "simple": "On résout l'équation en t"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "l'équation"
+                          }
+                        ],
+                        "simple": "L'équation"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "fr": "ln"
+                          },
+                          {
+                            "ar": " تهبّط "
+                          },
+                          {
+                            "fr": "l'exposant"
+                          }
+                        ],
+                        "simple": "ln fait descendre l'exposant"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "l'arrondi"
+                          }
+                        ],
+                        "simple": "L'arrondi"
+                      }
+                    },
+                    "needs": [
+                      "c_formula"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "l'équation"
+                        },
+                        {
+                          "ar": " وحلّها سطر بسطر حتّى توصل لـ"
+                        },
+                        {
+                          "fr": "t"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Écris l'équation et résous-la ligne par ligne jusqu'à t."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "ابدا بـ"
+                          },
+                          {
+                            "fr": "la formule"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "math": "1 - e^{-0{,}15t} = 0{,}5",
+                        "simple": "Commence par la formule :"
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "عزل "
+                          },
+                          {
+                            "fr": "la puissance"
+                          },
+                          {
+                            "ar": "، ومن بعد "
+                          },
+                          {
+                            "fr": "ln"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Isole la puissance, puis ln."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_approx",
+                    "key": "approx",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "l'arrondi"
+                        }
+                      ],
+                      "simple": "L'arrondi"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "t"
+                        },
+                        {
+                          "ar": " بالسنين"
+                        }
+                      ],
+                      "simple": "On calcule t en années"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "l'arrondi"
+                          }
+                        ],
+                        "simple": "L'arrondi"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "نستعملو "
+                          },
+                          {
+                            "fr": "la valeur exacte"
+                          }
+                        ],
+                        "simple": "On utilise la valeur exacte"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "les mois"
+                          }
+                        ],
+                        "simple": "Les mois"
+                      }
+                    },
+                    "needs": [
+                      "c_eq"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "l'arrondi"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "t"
+                        },
+                        {
+                          "ar": " بثلاثة أرقام بعد الفاصل."
+                        }
+                      ],
+                      "simple": "Écris l'arrondi de t avec trois chiffres après la virgule."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "احسب بـ"
+                          },
+                          {
+                            "fr": "la calculatrice"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Calcule à la calculatrice."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "شوف الرقم الرابع باش تعرف كيفاش تدوّر."
+                          }
+                        ],
+                        "simple": "Regarde le quatrième chiffre pour savoir comment arrondir."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_months",
+                    "key": "months",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "les mois"
+                        }
+                      ],
+                      "simple": "Les mois"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحوّلو "
+                        },
+                        {
+                          "fr": "t"
+                        },
+                        {
+                          "ar": " لـ"
+                        },
+                        {
+                          "fr": "mois"
+                        }
+                      ],
+                      "simple": "On convertit t en mois"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "les mois"
+                          }
+                        ],
+                        "simple": "Les mois"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "السؤال يطلب "
+                          },
+                          {
+                            "fr": "à un mois près"
+                          }
+                        ],
+                        "simple": "La question demande à un mois près"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "نكتبو في الورقة"
+                          }
+                        ],
+                        "simple": "On écrit sur la feuille"
+                      }
+                    },
+                    "needs": [
+                      "c_approx"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب عدد "
+                        },
+                        {
+                          "fr": "les mois"
+                        },
+                        {
+                          "ar": "، "
+                        },
+                        {
+                          "fr": "à un mois près"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Écris le nombre de mois, à un mois près."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "العام فيه ثناش "
+                          },
+                          {
+                            "fr": "mois"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Une année a douze mois."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "دوّر للعدد الصحيح الأقرب."
+                          }
+                        ],
+                        "simple": "Arrondis à l'entier le plus proche."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "read": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "القراءة"
+                    }
+                  ],
+                  "simple": "La lecture"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "السؤال يقول بشنوّة نكتبو "
+                      },
+                      {
+                        "fr": "t"
+                      }
+                    ],
+                    "simple": "La question dit en quoi on écrit t"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      }
+                    ],
+                    "simple": "La formule"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "شوف السؤال: شنوّة الكلمة اللي تقول بشنوّة نكتبو "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "؟"
+                    }
+                  ],
+                  "simple": "Regarde la question : quel mot dit en quoi on écrit t ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "X"
+                      },
+                      {
+                        "ar": " بالسنين، أمّا الجواب لا."
+                      }
+                    ],
+                    "simple": "X est en années, mais pas la réponse."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلمة بعد "
+                      },
+                      {
+                        "fr": "un"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Un mot après « un »."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اضغط على "
+                      },
+                      {
+                        "fr": "mois"
+                      }
+                    ],
+                    "simple": "Appuie sur « mois »."
+                  }
+                ],
+                "targets": [
+                  {
+                    "token": "mois",
+                    "effect": {}
+                  }
+                ],
+                "notOrderWord": {
+                  "ar": [
+                    {
+                      "ar": "الكلمة هذي ما تقولش بشنوّة نكتبو."
+                    }
+                  ],
+                  "simple": "Ce mot ne dit pas en quoi on écrit."
+                },
+                "sentence": "A quel instant t, à un mois près, la probabilité qu'un téléviseur tombe en panne pour la première fois est égale à 0,5."
+              },
+              "paper": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الورقة"
+                    }
+                  ],
+                  "simple": "La feuille"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الجواب في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit la réponse sur la feuille"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الامتحان يطلب الكتابة بالتفصيل"
+                      }
+                    ],
+                    "simple": "L'examen demande une rédaction détaillée"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحلّو سؤال شبيه"
+                      }
+                    ],
+                    "simple": "On fait une question semblable"
+                  }
+                }
+              },
+              "graph": {
+                "template": "prob_continuous",
+                "args": {
+                  "law": "exponential",
+                  "lambda": "0.15",
+                  "variable": "X",
+                  "ask": "threshold",
+                  "p": "0.5",
+                  "round": {
+                    "places": 3
+                  },
+                  "months": true
+                }
+              },
+              "builtFrames": [
+                "c_eq",
+                "c_approx",
+                "c_months"
+              ],
+              "picks": [
+                {
+                  "id": "c_formula",
+                  "after": "c_formula",
+                  "short": {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      }
+                    ],
+                    "simple": "La formule"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "fr": "la formule"
+                        }
+                      ],
+                      "simple": "La formule"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "fr": "la loi"
+                        },
+                        {
+                          "ar": " تعطي "
+                        },
+                        {
+                          "fr": "la formule"
+                        }
+                      ],
+                      "simple": "La loi donne la formule"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "fr": "l'équation"
+                        }
+                      ],
+                      "simple": "L'équation"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "شنوّة "
+                      },
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": " الصحيحة؟ اختار الجملة الصحيحة."
+                      }
+                    ],
+                    "simple": "Quelle est la bonne formule ? Choisis la phrase juste."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "fr": "la loi exponentielle"
+                        },
+                        {
+                          "ar": ": "
+                        },
+                        {
+                          "fr": "la probabilité"
+                        },
+                        {
+                          "ar": " إنّ "
+                        },
+                        {
+                          "fr": "le téléviseur"
+                        },
+                        {
+                          "ar": " يخدم بعد "
+                        },
+                        {
+                          "fr": "t"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "math": "p(X \\ge t) = e^{-\\lambda t}",
+                      "simple": "Loi exponentielle : la probabilité que le téléviseur marche encore après t."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "ar": "العكس متاعها واحد ناقصها."
+                        }
+                      ],
+                      "simple": "Son contraire est un moins elle."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_ok",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "le téléviseur"
+                          },
+                          {
+                            "ar": " يطيح "
+                          },
+                          {
+                            "fr": "en panne"
+                          },
+                          {
+                            "ar": " قبل "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "simple": "La probabilité que le téléviseur tombe en panne avant t :",
+                        "math": "p(X \\le t) = 1 - e^{-\\lambda t}"
+                      },
+                      "truth": "true"
+                    },
+                    {
+                      "id": "k_w1",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "le téléviseur"
+                          },
+                          {
+                            "ar": " يطيح "
+                          },
+                          {
+                            "fr": "en panne"
+                          },
+                          {
+                            "ar": " قبل "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "simple": "La probabilité que le téléviseur tombe en panne avant t :",
+                        "math": "p(X \\le t) = e^{-\\lambda t}"
+                      },
+                      "truth": "false",
+                      "misconceptionId": "mut.exponential_side_swapped",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "e^(−λt)"
+                          },
+                          {
+                            "ar": " هي "
+                          },
+                          {
+                            "fr": "p(X ≥ t)"
+                          },
+                          {
+                            "ar": "، العكس."
+                          }
+                        ],
+                        "simple": "e^(−λt) est p(X ≥ t), le contraire."
+                      }
+                    },
+                    {
+                      "id": "k_w2",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "le téléviseur"
+                          },
+                          {
+                            "ar": " يطيح "
+                          },
+                          {
+                            "fr": "en panne"
+                          },
+                          {
+                            "ar": " قبل "
+                          },
+                          {
+                            "fr": "t"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "simple": "La probabilité que le téléviseur tombe en panne avant t :",
+                        "math": "p(X \\le t) = 1 - e^{\\lambda t}"
+                      },
+                      "truth": "false",
+                      "misconceptionId": "b26st3_exp_no_minus",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "بلا "
+                          },
+                          {
+                            "fr": "le moins"
+                          },
+                          {
+                            "ar": " تولّي سالبة."
+                          }
+                        ],
+                        "simple": "Sans le signe moins, elle devient négative."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "recipe": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La recette"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الطريقة متاعنا"
+                      }
+                    ],
+                    "simple": "On écrit notre recette"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة تعاونّا في الأسئلة الشبيهة"
+                      }
+                    ],
+                    "simple": "La recette nous aide pour les questions semblables"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit sur la feuille"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار من ثلاثة لخمسة جمل ورتّبهم: هذي طريقتك لهذا النوع من الأسئلة."
+                    }
+                  ],
+                  "simple": "Choisis de trois à cinq phrases et range-les : c'est ta recette pour ce type de question."
+                },
+                "hints": [],
+                "pool": [
+                  {
+                    "id": "r_f",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نكتبو "
+                        },
+                        {
+                          "fr": "l'équation"
+                        },
+                        {
+                          "ar": " بـ"
+                        },
+                        {
+                          "fr": "la formule"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On écrit l'équation avec la formule."
+                    }
+                  },
+                  {
+                    "id": "r_iso",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نعزلو "
+                        },
+                        {
+                          "fr": "la puissance"
+                        },
+                        {
+                          "ar": " ونطبّقو "
+                        },
+                        {
+                          "fr": "ln"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On isole la puissance et on applique ln."
+                    }
+                  },
+                  {
+                    "id": "r_mo",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نضربو في ثناش ونحوّلو لـ"
+                        },
+                        {
+                          "fr": "mois"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On multiplie par douze pour avoir des mois."
+                    }
+                  },
+                  {
+                    "id": "r_check",
+                    "kind": "check",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "les mois"
+                        },
+                        {
+                          "ar": " بـ"
+                        },
+                        {
+                          "fr": "la valeur exacte"
+                        },
+                        {
+                          "ar": "، موش بـ"
+                        },
+                        {
+                          "fr": "l'arrondi"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On calcule les mois avec la valeur exacte, pas avec l'arrondi."
+                    }
+                  },
+                  {
+                    "id": "r_d1",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نقصّو "
+                        },
+                        {
+                          "fr": "les mois"
+                        },
+                        {
+                          "ar": " للتحت."
+                        }
+                      ],
+                      "simple": "On coupe les mois vers le bas."
+                    }
+                  },
+                  {
+                    "id": "r_d2",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نستعملو "
+                        },
+                        {
+                          "fr": "p(X ≥ t)"
+                        },
+                        {
+                          "ar": " في "
+                        },
+                        {
+                          "fr": "l'équation"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On utilise p(X ≥ t) dans l'équation."
+                    }
+                  }
+                ],
+                "clean": [
+                  "r_f",
+                  "r_iso",
+                  "r_mo",
+                  "r_check"
+                ]
+              },
+              "methodCard": {
+                "type": {
+                  "ar": [
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": " من "
+                    },
+                    {
+                      "fr": "probabilité"
+                    },
+                    {
+                      "ar": " معروفة"
+                    }
+                  ],
+                  "simple": "t à partir d'une probabilité connue"
+                },
+                "steps": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'équation"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "L'équation."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "ln"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "ln."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "les mois"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Les mois."
+                  }
+                ],
+                "checks": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "la valeur exacte"
+                      },
+                      {
+                        "ar": " في الحساب."
+                      }
+                    ],
+                    "simple": "La valeur exacte dans le calcul."
+                  }
+                ]
+              },
+              "similar": [
+                {
+                  "id": "same",
+                  "kind": "same_structure",
+                  "statement": {
+                    "fr": "T suit une loi exponentielle de paramètre 0,25. Déterminer, à un mois près, t tel que p(T ≤ t) = 0,5."
+                  },
+                  "graph": {
+                    "template": "prob_continuous",
+                    "args": {
+                      "law": "exponential",
+                      "lambda": "0.25",
+                      "variable": "T",
+                      "ask": "threshold",
+                      "p": "0.5",
+                      "round": {
+                        "places": 3
+                      },
+                      "months": true
+                    }
+                  },
+                  "allow": []
+                },
+                {
+                  "id": "twist",
+                  "kind": "twist",
+                  "statement": {
+                    "fr": "T suit une loi exponentielle de paramètre 0,1. Déterminer, à un mois près, t tel que p(T ≤ t) = 0,25."
+                  },
+                  "graph": {
+                    "template": "prob_continuous",
+                    "args": {
+                      "law": "exponential",
+                      "lambda": "0.1",
+                      "variable": "T",
+                      "ask": "threshold",
+                      "p": "0.25",
+                      "round": {
+                        "places": 3
+                      },
+                      "months": true
+                    }
+                  },
+                  "allow": []
+                }
+              ],
+              "findings": [],
+              "skeleton": [
+                {
+                  "id": "k1",
+                  "fr": "p(X ≤ t) = 0,5 ⇔ 1 − e^(−0,15t) = 0,5 ⇔",
+                  "math": "\\his{equiv}"
+                },
+                {
+                  "id": "k2",
+                  "fr": "t ≈",
+                  "math": "\\his{approx}"
+                },
+                {
+                  "id": "k3",
+                  "fr": "soit, à un mois près, t ≈ … mois :",
+                  "math": "\\his{months}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b26st3q3",
+      "goal": {
+        "fr": "Calculer",
+        "math": "p(X \\ge 6 \\,/\\, X \\ge 3)"
+      },
+      "expected": "p_X63",
+      "uses": [
+        "p_X3"
+      ],
+      "writeup": {
+        "elements": [
+          "formula",
+          "meet",
+          "quotient",
+          "approx"
+        ],
+        "modelFr": [
+          "(X ≥ 6) ⊂ (X ≥ 3), donc (X ≥ 6) ∩ (X ≥ 3) = (X ≥ 6).",
+          "p(X ≥ 6 / X ≥ 3) = p(X ≥ 6)/p(X ≥ 3) = e^(−0,9)/e^(−0,45) = e^(−0,45).",
+          "Donc p(X ≥ 6 / X ≥ 3) ≈ 0,638."
+        ]
+      },
+      "groups": [
+        {
+          "id": "g1",
+          "steps": [
+            {
+              "id": "s1",
+              "blockId": "b26st3-b26st3q3-s1",
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "bac2026c-st-ex3-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "skills": [
+                "conditional-probability"
+              ],
+              "kind": "text",
+              "text": {
+                "ar": [
+                  {
+                    "ar": "نعرفو إنّ "
+                  },
+                  {
+                    "fr": "le téléviseur"
+                  },
+                  {
+                    "ar": " خدم ثلاثة سنين بلا "
+                  },
+                  {
+                    "fr": "panne"
+                  },
+                  {
+                    "ar": ". نحسبو "
+                  },
+                  {
+                    "fr": "la probabilité"
+                  },
+                  {
+                    "ar": " إنّو يخدم ستّة:"
+                  }
+                ],
+                "math": "p(X \\ge 6 \\,/\\, X \\ge 3)",
+                "simple": "On sait que le téléviseur a marché trois ans sans panne. On calcule la probabilité qu'il marche six ans :"
+              }
+            },
+            {
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "bac2026c-st-ex3-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "kind": "method",
+              "id": "m3",
+              "blockId": "b26st3-b26st3q3-m",
+              "skills": [
+                "conditional-probability",
+                "exp-rules"
+              ],
+              "opening": {
+                "route": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نبداو بخطة: نرتّبو الخطوات قبل ما نحسبو."
+                      }
+                    ],
+                    "simple": "On commence par un plan : on met les étapes dans l'ordre avant de calculer."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نختارو "
+                      },
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": " ونلقاو "
+                      },
+                      {
+                        "fr": "l'intersection"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On choisit la formule et on trouve l'intersection."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نقسمو، نبسّطو "
+                      },
+                      {
+                        "fr": "les puissances"
+                      },
+                      {
+                        "ar": " وندوّرو."
+                      }
+                    ],
+                    "simple": "On divise, on simplifie les puissances et on arrondit."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "في الآخر نكتبوها في الورقة، وبعدها نحلّو سؤالين شبيهين وحدنا."
+                      }
+                    ],
+                    "simple": "À la fin, on l'écrit sur la feuille, puis on fait seuls deux questions semblables."
+                  }
+                ],
+                "help": {
+                  "ar": [
+                    {
+                      "ar": "كان ما تعرفش، اضغط على "
+                    },
+                    {
+                      "fr": "Je ne sais pas"
+                    },
+                    {
+                      "ar": " ونمشيو بخطوة أصغر."
+                    }
+                  ],
+                  "simple": "Si tu ne sais pas, appuie sur « Je ne sais pas » et on avance par un plus petit pas."
+                }
+              },
+              "plan": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الخطة"
+                    }
+                  ],
+                  "simple": "Le plan"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نرتّبو الخطوات"
+                      }
+                    ],
+                    "simple": "On range les étapes"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نعرفو حاجة صارت"
+                      }
+                    ],
+                    "simple": "On sait que quelque chose a eu lieu"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "رتّب الخطوات: شنوّة نعمل الأوّل، وشنوّة بعد؟"
+                    }
+                  ],
+                  "simple": "Range les étapes : qu'est-ce qu'on fait en premier, et ensuite ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": " تجي الأولى."
+                      }
+                    ],
+                    "simple": "La formule vient en premier."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'intersection"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "L'intersection avant le calcul."
+                  }
+                ],
+                "cards": [
+                  {
+                    "id": "c_formula",
+                    "key": "formula",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "la formule"
+                        }
+                      ],
+                      "simple": "La formule"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نختارو "
+                        },
+                        {
+                          "fr": "la formule"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "la probabilité conditionnelle"
+                        }
+                      ],
+                      "simple": "On choisit la formule de la probabilité conditionnelle"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "la formule"
+                          }
+                        ],
+                        "simple": "La formule"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "السؤال يعطي حاجة صارت"
+                          }
+                        ],
+                        "simple": "La question donne quelque chose qui a eu lieu"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "l'intersection"
+                          }
+                        ],
+                        "simple": "L'intersection"
+                      }
+                    },
+                    "needs": [],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "شنوّة "
+                        },
+                        {
+                          "fr": "la formule"
+                        },
+                        {
+                          "ar": " الصحيحة؟ اختار الجملة الصحيحة."
+                        }
+                      ],
+                      "simple": "Quelle est la bonne formule ? Choisis la phrase juste."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "fr": "n'a pas eu de panne"
+                          },
+                          {
+                            "ar": " معناها نعرفو إنّو خدم أكثر من ثلاثة سنين."
+                          }
+                        ],
+                        "simple": "« N'a pas eu de panne » veut dire qu'on sait qu'il a marché plus de trois ans."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "اللي نعرفوه يجي في "
+                          },
+                          {
+                            "fr": "le dénominateur"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Ce qu'on sait va au dénominateur."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_meet",
+                    "key": "meet",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "l'intersection"
+                        }
+                      ],
+                      "simple": "L'intersection"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نلقاو "
+                        },
+                        {
+                          "fr": "l'intersection"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "les événements"
+                        }
+                      ],
+                      "simple": "On trouve l'intersection des événements"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "l'intersection"
+                          }
+                        ],
+                        "simple": "L'intersection"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "واحد منهم داخل في الآخر"
+                          }
+                        ],
+                        "simple": "L'un est dans l'autre"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "الحساب"
+                          }
+                        ],
+                        "simple": "Le calcul"
+                      }
+                    },
+                    "needs": [
+                      "c_formula"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "شنوّة "
+                        },
+                        {
+                          "fr": "l'intersection"
+                        },
+                        {
+                          "ar": "؟ اختار الجملة الصحيحة."
+                        }
+                      ],
+                      "simple": "Quelle est l'intersection ? Choisis la phrase juste."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "اللي خدم ستّة سنين خدم ثلاثة سنين."
+                          }
+                        ],
+                        "simple": "Celui qui a marché six ans a marché trois ans."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "fr": "l'intersection"
+                          },
+                          {
+                            "ar": " هي الأصغر فيهم."
+                          }
+                        ],
+                        "simple": "L'intersection est le plus petit des deux."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_quot",
+                    "key": "quotient",
+                    "short": {
+                      "ar": [
+                        {
+                          "ar": "الحساب"
+                        }
+                      ],
+                      "simple": "Le calcul"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "le quotient"
+                        }
+                      ],
+                      "simple": "On calcule le quotient"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "ar": "الحساب"
+                          }
+                        ],
+                        "simple": "Le calcul"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "fr": "les puissances"
+                          },
+                          {
+                            "ar": " يتقسمو بالطرح"
+                          }
+                        ],
+                        "simple": "Les puissances se divisent par soustraction"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "l'arrondi"
+                          }
+                        ],
+                        "simple": "L'arrondi"
+                      }
+                    },
+                    "needs": [
+                      "c_meet"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "la probabilité"
+                        },
+                        {
+                          "ar": " سطر بسطر حتّى توصل لـ"
+                        },
+                        {
+                          "fr": "une puissance"
+                        },
+                        {
+                          "ar": " وحدة."
+                        }
+                      ],
+                      "simple": "Écris la probabilité ligne par ligne jusqu'à une seule puissance."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "fr": "le numérateur"
+                          },
+                          {
+                            "ar": " هو "
+                          },
+                          {
+                            "fr": "p(X ≥ 6)"
+                          },
+                          {
+                            "ar": " و "
+                          },
+                          {
+                            "fr": "le dénominateur"
+                          },
+                          {
+                            "ar": " هو "
+                          },
+                          {
+                            "fr": "p(X ≥ 3)"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "\\frac{e^{-0{,}15 \\times 6}}{e^{-0{,}15 \\times 3}}",
+                        "simple": "Le numérateur est p(X ≥ 6) et le dénominateur est p(X ≥ 3)."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "نطرحو "
+                          },
+                          {
+                            "fr": "les exposants"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "On soustrait les exposants."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_approx",
+                    "key": "approx",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "l'arrondi"
+                        }
+                      ],
+                      "simple": "L'arrondi"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "l'arrondi"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "la probabilité"
+                        }
+                      ],
+                      "simple": "On calcule l'arrondi de la probabilité"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "l'arrondi"
+                          }
+                        ],
+                        "simple": "L'arrondi"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "السؤال يطلب ثلاثة أرقام بعد الفاصل"
+                          }
+                        ],
+                        "simple": "La question demande trois chiffres après la virgule"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "نكتبو في الورقة"
+                          }
+                        ],
+                        "simple": "On écrit sur la feuille"
+                      }
+                    },
+                    "needs": [
+                      "c_quot"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "l'arrondi"
+                        },
+                        {
+                          "ar": " بثلاثة أرقام بعد الفاصل."
+                        }
+                      ],
+                      "simple": "Écris l'arrondi avec trois chiffres après la virgule."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "احسب بـ"
+                          },
+                          {
+                            "fr": "la calculatrice"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Calcule à la calculatrice."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "شوف الرقم الرابع باش تعرف كيفاش تدوّر."
+                          }
+                        ],
+                        "simple": "Regarde le quatrième chiffre pour savoir comment arrondir."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "read": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "القراءة"
+                    }
+                  ],
+                  "simple": "La lecture"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلمة تقول شنوّة نعرفو"
+                      }
+                    ],
+                    "simple": "Un mot dit ce qu'on sait"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      }
+                    ],
+                    "simple": "La formule"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "شوف السؤال: شنوّة الكلمة اللي تقول إنّو حاجة صارت؟"
+                    }
+                  ],
+                  "simple": "Regarde la question : quel mot dit que quelque chose a eu lieu ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "السؤال يعطي حاجة صارت قبل ما يسأل."
+                      }
+                    ],
+                    "simple": "La question donne quelque chose qui a eu lieu avant de demander."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "الكلمة الأولى في الجملة."
+                      }
+                    ],
+                    "simple": "Le premier mot de la phrase."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اضغط على "
+                      },
+                      {
+                        "fr": "Sachant"
+                      }
+                    ],
+                    "simple": "Appuie sur « Sachant »."
+                  }
+                ],
+                "targets": [
+                  {
+                    "token": "Sachant",
+                    "effect": {}
+                  }
+                ],
+                "notOrderWord": {
+                  "ar": [
+                    {
+                      "ar": "الكلمة هذي ما تقولش شنوّة نعرفو."
+                    }
+                  ],
+                  "simple": "Ce mot ne dit pas ce qu'on sait."
+                },
+                "sentence": "Sachant qu'un téléviseur n'a pas eu de panne au cours des trois premières années, quelle est la probabilité qu'il soit en état de marche au bout de six ans ?"
+              },
+              "paper": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الورقة"
+                    }
+                  ],
+                  "simple": "La feuille"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الجواب في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit la réponse sur la feuille"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الامتحان يطلب الكتابة بالتفصيل"
+                      }
+                    ],
+                    "simple": "L'examen demande une rédaction détaillée"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحلّو سؤال شبيه"
+                      }
+                    ],
+                    "simple": "On fait une question semblable"
+                  }
+                }
+              },
+              "graph": {
+                "template": "prob_continuous",
+                "args": {
+                  "law": "exponential",
+                  "lambda": "0.15",
+                  "variable": "X",
+                  "ask": "conditional",
+                  "event": {
+                    "from": 6
+                  },
+                  "given": {
+                    "from": 3
+                  },
+                  "meet": true,
+                  "round": {
+                    "places": 3
+                  }
+                }
+              },
+              "builtFrames": [
+                "c_quot",
+                "c_approx"
+              ],
+              "picks": [
+                {
+                  "id": "c_formula",
+                  "after": "c_formula",
+                  "short": {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      }
+                    ],
+                    "simple": "La formule"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "fr": "la formule"
+                        }
+                      ],
+                      "simple": "La formule"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "ar": "السؤال يعطي حاجة صارت"
+                        }
+                      ],
+                      "simple": "La question donne quelque chose qui a eu lieu"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "fr": "l'intersection"
+                        }
+                      ],
+                      "simple": "L'intersection"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "شنوّة "
+                      },
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": " الصحيحة؟ اختار الجملة الصحيحة."
+                      }
+                    ],
+                    "simple": "Quelle est la bonne formule ? Choisis la phrase juste."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "fr": "n'a pas eu de panne"
+                        },
+                        {
+                          "ar": " معناها نعرفو إنّو خدم أكثر من ثلاثة سنين."
+                        }
+                      ],
+                      "simple": "« N'a pas eu de panne » veut dire qu'on sait qu'il a marché plus de trois ans."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "ar": "اللي نعرفوه يجي في "
+                        },
+                        {
+                          "fr": "le dénominateur"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Ce qu'on sait va au dénominateur."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_ok",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "اللي نعرفوه في "
+                          },
+                          {
+                            "fr": "le dénominateur"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "math": "p(A / B) = \\frac{p(A \\cap B)}{p(B)}",
+                        "simple": "Ce qu'on sait au dénominateur :"
+                      },
+                      "truth": "true"
+                    },
+                    {
+                      "id": "k_inv",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "اللي نعرفوه في "
+                          },
+                          {
+                            "fr": "le numérateur"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "math": "p(A / B) = \\frac{p(B)}{p(A \\cap B)}",
+                        "simple": "Ce qu'on sait au numérateur :"
+                      },
+                      "truth": "false",
+                      "misconceptionId": "b26st3_cond_upside_down",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "اللي نعرفوه، "
+                          },
+                          {
+                            "fr": "p(B)"
+                          },
+                          {
+                            "ar": "، يجي في "
+                          },
+                          {
+                            "fr": "le dénominateur"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Ce qu'on sait, p(B), va au dénominateur."
+                      }
+                    },
+                    {
+                      "id": "k_ign",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "ننساو اللي نعرفوه:"
+                          }
+                        ],
+                        "math": "p(A / B) = p(A)",
+                        "simple": "On oublie ce qu'on sait :"
+                      },
+                      "truth": "false",
+                      "misconceptionId": "mut.conditional_ignored",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "السؤال يعطي حاجة صارت: نقسمو عليها."
+                          }
+                        ],
+                        "simple": "La question donne quelque chose qui a eu lieu : on divise par elle."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "c_meet",
+                  "after": "c_meet",
+                  "short": {
+                    "ar": [
+                      {
+                        "fr": "l'intersection"
+                      }
+                    ],
+                    "simple": "L'intersection"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "fr": "l'intersection"
+                        }
+                      ],
+                      "simple": "L'intersection"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "ar": "واحد منهم داخل في الآخر"
+                        }
+                      ],
+                      "simple": "L'un est dans l'autre"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "ar": "الحساب"
+                        }
+                      ],
+                      "simple": "Le calcul"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "شنوّة "
+                      },
+                      {
+                        "fr": "l'intersection"
+                      },
+                      {
+                        "ar": "؟ اختار الجملة الصحيحة."
+                      }
+                    ],
+                    "simple": "Quelle est l'intersection ? Choisis la phrase juste."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "ar": "اللي خدم ستّة سنين خدم ثلاثة سنين."
+                        }
+                      ],
+                      "simple": "Celui qui a marché six ans a marché trois ans."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "fr": "l'intersection"
+                        },
+                        {
+                          "ar": " هي الأصغر فيهم."
+                        }
+                      ],
+                      "simple": "L'intersection est le plus petit des deux."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_ok",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "X ≥ 6"
+                          },
+                          {
+                            "ar": " داخل في "
+                          },
+                          {
+                            "fr": "X ≥ 3"
+                          },
+                          {
+                            "ar": ":"
+                          }
+                        ],
+                        "math": "(X \\ge 6) \\cap (X \\ge 3) = (X \\ge 6)",
+                        "simple": "X ≥ 6 est dans X ≥ 3 :"
+                      },
+                      "truth": "true"
+                    },
+                    {
+                      "id": "k_3",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "نخلّيو اللي نعرفوه:"
+                          }
+                        ],
+                        "math": "(X \\ge 6) \\cap (X \\ge 3) = (X \\ge 3)",
+                        "simple": "On garde ce qu'on sait :"
+                      },
+                      "truth": "false",
+                      "misconceptionId": "b26st3_meet_larger",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "اللي خدم ثلاثة سنين موش ديما خدم ستّة."
+                          }
+                        ],
+                        "simple": "Celui qui a marché trois ans n'a pas toujours marché six."
+                      }
+                    },
+                    {
+                      "id": "k_diff",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "نطرحو:"
+                          }
+                        ],
+                        "math": "(X \\ge 6) \\cap (X \\ge 3) = (X \\ge 3)\\ \\text{puis}\\ (X \\ge 6)",
+                        "simple": "On soustrait :"
+                      },
+                      "truth": "false",
+                      "misconceptionId": "b26st3_meet_larger",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "l'intersection"
+                          },
+                          {
+                            "ar": " هي وين يصيرو الزوز مع بعضهم."
+                          }
+                        ],
+                        "simple": "L'intersection, c'est quand les deux ont lieu ensemble."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "recipe": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La recette"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الطريقة متاعنا"
+                      }
+                    ],
+                    "simple": "On écrit notre recette"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة تعاونّا في الأسئلة الشبيهة"
+                      }
+                    ],
+                    "simple": "La recette nous aide pour les questions semblables"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit sur la feuille"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار من ثلاثة لخمسة جمل ورتّبهم: هذي طريقتك لهذا النوع من الأسئلة."
+                    }
+                  ],
+                  "simple": "Choisis de trois à cinq phrases et range-les : c'est ta recette pour ce type de question."
+                },
+                "hints": [],
+                "pool": [
+                  {
+                    "id": "r_f",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "la formule"
+                        },
+                        {
+                          "ar": ": "
+                        },
+                        {
+                          "fr": "l'intersection"
+                        },
+                        {
+                          "ar": " على اللي نعرفوه."
+                        }
+                      ],
+                      "simple": "La formule : l'intersection sur ce qu'on sait."
+                    }
+                  },
+                  {
+                    "id": "r_meet",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "l'intersection"
+                        },
+                        {
+                          "ar": ": الحدث الأصغر."
+                        }
+                      ],
+                      "simple": "L'intersection : l'événement le plus petit."
+                    }
+                  },
+                  {
+                    "id": "r_div",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نقسمو "
+                        },
+                        {
+                          "fr": "les puissances"
+                        },
+                        {
+                          "ar": " ونطرحو "
+                        },
+                        {
+                          "fr": "les exposants"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On divise les puissances en soustrayant les exposants."
+                    }
+                  },
+                  {
+                    "id": "r_check",
+                    "kind": "check",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نلقاو نفس "
+                        },
+                        {
+                          "fr": "p(X ≥ 3)"
+                        },
+                        {
+                          "ar": ": ما يكبرش."
+                        }
+                      ],
+                      "simple": "On retrouve p(X ≥ 3) : pas de vieillissement."
+                    }
+                  },
+                  {
+                    "id": "r_d1",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "p(X ≥ 6)"
+                        },
+                        {
+                          "ar": " برك."
+                        }
+                      ],
+                      "simple": "On calcule seulement p(X ≥ 6)."
+                    }
+                  },
+                  {
+                    "id": "r_d2",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "اللي نعرفوه يجي في "
+                        },
+                        {
+                          "fr": "le numérateur"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Ce qu'on sait va au numérateur."
+                    }
+                  }
+                ],
+                "clean": [
+                  "r_f",
+                  "r_meet",
+                  "r_div",
+                  "r_check"
+                ]
+              },
+              "methodCard": {
+                "type": {
+                  "ar": [
+                    {
+                      "fr": "probabilité conditionnelle"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "la loi exponentielle"
+                    }
+                  ],
+                  "simple": "Probabilité conditionnelle dans une loi exponentielle"
+                },
+                "steps": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "la formule"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "La formule."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "l'intersection"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "L'intersection."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نطرحو "
+                      },
+                      {
+                        "fr": "les exposants"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On soustrait les exposants."
+                  }
+                ],
+                "checks": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "ما يكبرش: نفس "
+                      },
+                      {
+                        "fr": "la probabilité"
+                      },
+                      {
+                        "ar": " من الصفر."
+                      }
+                    ],
+                    "simple": "Sans vieillissement : la même probabilité qu'au départ."
+                  }
+                ]
+              },
+              "similar": [
+                {
+                  "id": "same",
+                  "kind": "same_structure",
+                  "statement": {
+                    "fr": "T suit une loi exponentielle de paramètre 0,2. Calculer p(T ≥ 5 / T ≥ 2) à 10⁻³ près."
+                  },
+                  "graph": {
+                    "template": "prob_continuous",
+                    "args": {
+                      "law": "exponential",
+                      "lambda": "0.2",
+                      "variable": "T",
+                      "ask": "conditional",
+                      "event": {
+                        "from": 5
+                      },
+                      "given": {
+                        "from": 2
+                      },
+                      "meet": true,
+                      "round": {
+                        "places": 3
+                      }
+                    }
+                  },
+                  "allow": []
+                },
+                {
+                  "id": "twist",
+                  "kind": "twist",
+                  "statement": {
+                    "fr": "T suit une loi exponentielle de paramètre 0,1. Une machine marche depuis 1 an. Probabilité, à 10⁻³ près, qu'elle marche encore au bout de 4 ans ?"
+                  },
+                  "graph": {
+                    "template": "prob_continuous",
+                    "args": {
+                      "law": "exponential",
+                      "lambda": "0.1",
+                      "variable": "T",
+                      "ask": "conditional",
+                      "event": {
+                        "from": 4
+                      },
+                      "given": {
+                        "from": 1
+                      },
+                      "meet": true,
+                      "round": {
+                        "places": 3
+                      }
+                    }
+                  },
+                  "allow": []
+                }
+              ],
+              "findings": [],
+              "skeleton": [
+                {
+                  "id": "k1",
+                  "fr": "(X ≥ 6) ⊂ (X ≥ 3), donc (X ≥ 6) ∩ (X ≥ 3) = (X ≥ 6)."
+                },
+                {
+                  "id": "k2",
+                  "fr": "p(X ≥ 6 / X ≥ 3) = p(X ≥ 6)/p(X ≥ 3) =",
+                  "math": "\\his{quotient}"
+                },
+                {
+                  "id": "k3",
+                  "fr": "p(X ≥ 6 / X ≥ 3) ≈",
+                  "math": "\\his{approx}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b26st3q4",
+      "goal": {
+        "fr": "Calculer la probabilité qu'au moins un téléviseur du lot n'ait pas eu de panne au cours des trois premières années."
+      },
+      "expected": "p_Y1",
+      "uses": [
+        "p_X3"
+      ],
+      "writeup": {
+        "elements": [
+          "law",
+          "complement",
+          "value",
+          "approx"
+        ],
+        "modelFr": [
+          "Soit Y le nombre de téléviseurs du lot sans panne pendant les trois premières années. Les cinq fonctionnent de manière indépendante et chacun passe trois ans sans panne avec la probabilité p(X ≥ 3) = e^(−0,45) : Y suit la loi binomiale 𝓑(5 ; e^(−0,45)).",
+          "p(Y ≥ 1) = 1 − p(Y = 0) = 1 − (1 − e^(−0,45))⁵.",
+          "p(Y ≥ 1) ≈ 0,994."
+        ]
+      },
+      "groups": [
+        {
+          "id": "g1",
+          "steps": [
+            {
+              "id": "s1",
+              "blockId": "b26st3-b26st3q4-s1",
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "bac2026c-st-ex3-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "skills": [
+                "binomial-law"
+              ],
+              "kind": "text",
+              "text": {
+                "ar": [
+                  {
+                    "ar": "خمسة "
+                  },
+                  {
+                    "fr": "téléviseurs"
+                  },
+                  {
+                    "ar": ". نحسبو "
+                  },
+                  {
+                    "fr": "la probabilité"
+                  },
+                  {
+                    "ar": " إنّ واحد منهم على الأقل يخدم ثلاثة سنين بلا "
+                  },
+                  {
+                    "fr": "panne"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "math": "p(X \\ge 3) = e^{-0{,}45}",
+                "simple": "Cinq téléviseurs. On calcule la probabilité qu'au moins l'un d'eux marche trois ans sans panne :"
+              }
+            },
+            {
+              "trust": {
+                "reviewed": false,
+                "contentVersion": "bac2026c-st-ex3-0.1.0",
+                "source": "authored",
+                "status": "ok"
+              },
+              "kind": "method",
+              "id": "m4",
+              "blockId": "b26st3-b26st3q4-m",
+              "skills": [
+                "binomial-law",
+                "complement-event"
+              ],
+              "opening": {
+                "route": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نبداو بخطة: نرتّبو الخطوات قبل ما نحسبو."
+                      }
+                    ],
+                    "simple": "On commence par un plan : on met les étapes dans l'ordre avant de calculer."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نعرفو "
+                      },
+                      {
+                        "fr": "la loi"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "Y"
+                      },
+                      {
+                        "ar": ": "
+                      },
+                      {
+                        "fr": "la loi binomiale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On reconnaît la loi de Y : la loi binomiale."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "نمرّو بالعكس: "
+                      },
+                      {
+                        "fr": "aucun"
+                      },
+                      {
+                        "ar": "، ومن بعد ندوّرو."
+                      }
+                    ],
+                    "simple": "On passe par le contraire : « aucun », puis on arrondit."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "في الآخر نكتبوها في الورقة، وبعدها نحلّو سؤالين شبيهين وحدنا."
+                      }
+                    ],
+                    "simple": "À la fin, on l'écrit sur la feuille, puis on fait seuls deux questions semblables."
+                  }
+                ],
+                "help": {
+                  "ar": [
+                    {
+                      "ar": "كان ما تعرفش، اضغط على "
+                    },
+                    {
+                      "fr": "Je ne sais pas"
+                    },
+                    {
+                      "ar": " ونمشيو بخطوة أصغر."
+                    }
+                  ],
+                  "simple": "Si tu ne sais pas, appuie sur « Je ne sais pas » et on avance par un plus petit pas."
+                }
+              },
+              "plan": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الخطة"
+                    }
+                  ],
+                  "simple": "Le plan"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نرتّبو الخطوات"
+                      }
+                    ],
+                    "simple": "On range les étapes"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "la loi"
+                      },
+                      {
+                        "ar": " قبل الحساب"
+                      }
+                    ],
+                    "simple": "La loi avant le calcul"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "رتّب الخطوات: شنوّة نعمل الأوّل، وشنوّة بعد؟"
+                    }
+                  ],
+                  "simple": "Range les étapes : qu'est-ce qu'on fait en premier, et ensuite ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "la loi"
+                      },
+                      {
+                        "ar": " تجي الأولى."
+                      }
+                    ],
+                    "simple": "La loi vient en premier."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "fr": "la conclusion"
+                      },
+                      {
+                        "ar": " في الآخر."
+                      }
+                    ],
+                    "simple": "La conclusion à la fin."
+                  }
+                ],
+                "cards": [
+                  {
+                    "id": "c_idea",
+                    "key": "idea",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "la loi"
+                        }
+                      ],
+                      "simple": "La loi"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نعرفو "
+                        },
+                        {
+                          "fr": "la loi"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "Y"
+                        }
+                      ],
+                      "simple": "On reconnaît la loi de Y"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "la loi"
+                          }
+                        ],
+                        "simple": "La loi"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "خمسة "
+                          },
+                          {
+                            "fr": "téléviseurs"
+                          },
+                          {
+                            "ar": " كل واحد وحدو"
+                          }
+                        ],
+                        "simple": "Cinq téléviseurs, chacun pour soi"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "الحساب"
+                          }
+                        ],
+                        "simple": "Le calcul"
+                      }
+                    },
+                    "needs": [],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "fr": "Y"
+                        },
+                        {
+                          "ar": " يعدّ "
+                        },
+                        {
+                          "fr": "les téléviseurs"
+                        },
+                        {
+                          "ar": " اللي ما طاحوش "
+                        },
+                        {
+                          "fr": "en panne"
+                        },
+                        {
+                          "ar": " في ثلاثة سنين. اختار "
+                        },
+                        {
+                          "fr": "la loi"
+                        },
+                        {
+                          "ar": " الصحيحة."
+                        }
+                      ],
+                      "simple": "Y compte les téléviseurs sans panne pendant trois ans. Choisis la bonne loi."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "كل "
+                          },
+                          {
+                            "fr": "téléviseur"
+                          },
+                          {
+                            "ar": " هو "
+                          },
+                          {
+                            "fr": "une épreuve"
+                          },
+                          {
+                            "ar": ": ينجح كي يخدم ثلاثة سنين."
+                          }
+                        ],
+                        "simple": "Chaque téléviseur est une épreuve : succès s'il marche trois ans."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " متاع "
+                          },
+                          {
+                            "fr": "le succès"
+                          },
+                          {
+                            "ar": " جات من السؤال الأوّل."
+                          }
+                        ],
+                        "simple": "La probabilité du succès vient de la première question."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_compute",
+                    "key": "compute",
+                    "short": {
+                      "ar": [
+                        {
+                          "ar": "الحساب"
+                        }
+                      ],
+                      "simple": "Le calcul"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نكتبو "
+                        },
+                        {
+                          "fr": "p(Y ≥ 1)"
+                        },
+                        {
+                          "ar": " بالحساب"
+                        }
+                      ],
+                      "simple": "On écrit p(Y ≥ 1) avec le calcul"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "ar": "الحساب"
+                          }
+                        ],
+                        "simple": "Le calcul"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "fr": "aucun"
+                          },
+                          {
+                            "ar": " معناها الخمسة طاحو "
+                          },
+                          {
+                            "fr": "en panne"
+                          }
+                        ],
+                        "simple": "« Aucun » veut dire que les cinq sont tombés en panne"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "l'arrondi"
+                          }
+                        ],
+                        "simple": "L'arrondi"
+                      }
+                    },
+                    "needs": [
+                      "c_idea"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "p(Y ≥ 1)"
+                        },
+                        {
+                          "ar": " بالعكس متاع "
+                        },
+                        {
+                          "fr": "au moins un"
+                        },
+                        {
+                          "ar": " و "
+                        },
+                        {
+                          "fr": "la valeur exacte"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Écris p(Y ≥ 1) par le contraire de « au moins un », avec la valeur exacte."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "العكس متاع "
+                          },
+                          {
+                            "fr": "au moins un"
+                          },
+                          {
+                            "ar": " هو "
+                          },
+                          {
+                            "fr": "aucun"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "p(Y \\ge 1) = 1 - p(Y = 0)",
+                        "simple": "Le contraire de « au moins un » est « aucun »."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "fr": "aucun"
+                          },
+                          {
+                            "ar": ": كل "
+                          },
+                          {
+                            "fr": "téléviseur"
+                          },
+                          {
+                            "ar": " يطيح "
+                          },
+                          {
+                            "fr": "en panne"
+                          },
+                          {
+                            "ar": " قبل ثلاثة سنين."
+                          }
+                        ],
+                        "simple": "Aucun : chaque téléviseur tombe en panne avant trois ans."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "fr": "l'échec"
+                          },
+                          {
+                            "ar": " خمسة مرّات، ومن بعد واحد ناقصها."
+                          }
+                        ],
+                        "simple": "L'échec cinq fois, puis un moins cela."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_approx",
+                    "key": "approx",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "l'arrondi"
+                        }
+                      ],
+                      "simple": "L'arrondi"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو "
+                        },
+                        {
+                          "fr": "l'arrondi"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "p(Y ≥ 1)"
+                        }
+                      ],
+                      "simple": "On calcule l'arrondi de p(Y ≥ 1)"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "l'arrondi"
+                          }
+                        ],
+                        "simple": "L'arrondi"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "السؤال يطلب ثلاثة أرقام بعد الفاصل"
+                          }
+                        ],
+                        "simple": "La question demande trois chiffres après la virgule"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "fr": "la conclusion"
+                          }
+                        ],
+                        "simple": "La conclusion"
+                      }
+                    },
+                    "needs": [
+                      "c_compute"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اكتب "
+                        },
+                        {
+                          "fr": "l'arrondi"
+                        },
+                        {
+                          "ar": " بثلاثة أرقام بعد الفاصل."
+                        }
+                      ],
+                      "simple": "Écris l'arrondi avec trois chiffres après la virgule."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "ar": "احسب بـ"
+                          },
+                          {
+                            "fr": "la calculatrice"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Calcule à la calculatrice."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "ar": "شوف الرقم الرابع باش تعرف كيفاش تدوّر."
+                          }
+                        ],
+                        "simple": "Regarde le quatrième chiffre pour savoir comment arrondir."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_conclude",
+                    "key": "conclude",
+                    "short": {
+                      "ar": [
+                        {
+                          "fr": "la conclusion"
+                        }
+                      ],
+                      "simple": "La conclusion"
+                    },
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نكتبو "
+                        },
+                        {
+                          "fr": "la conclusion"
+                        }
+                      ],
+                      "simple": "On écrit la conclusion"
+                    },
+                    "header": {
+                      "now": {
+                        "ar": [
+                          {
+                            "fr": "la conclusion"
+                          }
+                        ],
+                        "simple": "La conclusion"
+                      },
+                      "why": {
+                        "ar": [
+                          {
+                            "ar": "الجواب جملة كاملة"
+                          }
+                        ],
+                        "simple": "La réponse est une phrase complète"
+                      },
+                      "next": {
+                        "ar": [
+                          {
+                            "ar": "نكتبو في الورقة"
+                          }
+                        ],
+                        "simple": "On écrit sur la feuille"
+                      }
+                    },
+                    "needs": [
+                      "c_approx"
+                    ],
+                    "prompt": {
+                      "ar": [
+                        {
+                          "ar": "اختار "
+                        },
+                        {
+                          "fr": "la conclusion"
+                        },
+                        {
+                          "ar": " الصحيحة."
+                        }
+                      ],
+                      "simple": "Choisis la conclusion juste."
+                    },
+                    "hints": [
+                      {
+                        "ar": [
+                          {
+                            "fr": "au moins un"
+                          },
+                          {
+                            "ar": " معناها "
+                          },
+                          {
+                            "fr": "Y ≥ 1"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "« Au moins un » veut dire Y ≥ 1."
+                      },
+                      {
+                        "ar": [
+                          {
+                            "fr": "la valeur"
+                          },
+                          {
+                            "ar": " هي اللي لقيناها."
+                          }
+                        ],
+                        "simple": "La valeur est celle qu'on a trouvée."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "read": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "القراءة"
+                    }
+                  ],
+                  "simple": "La lecture"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو السؤال"
+                      }
+                    ],
+                    "simple": "On lit la question"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الكلمة تقول كيفاش نحسبو"
+                      }
+                    ],
+                    "simple": "Le mot dit comment calculer"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "fr": "la loi"
+                      }
+                    ],
+                    "simple": "La loi"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "شوف النص: شنوّة الكلمة اللي تقول إنّ "
+                    },
+                    {
+                      "fr": "les téléviseurs"
+                    },
+                    {
+                      "ar": " ما يأثّروش على بعضهم؟"
+                    }
+                  ],
+                  "simple": "Regarde le texte : quel mot dit que les téléviseurs n'agissent pas les uns sur les autres ?"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلمة تقول كل واحد وحدو."
+                      }
+                    ],
+                    "simple": "Un mot dit chacun pour soi."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "الكلمة الأخيرة في الجملة."
+                      }
+                    ],
+                    "simple": "Le dernier mot de la phrase."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اضغط على "
+                      },
+                      {
+                        "fr": "indépendante"
+                      }
+                    ],
+                    "simple": "Appuie sur « indépendante »."
+                  }
+                ],
+                "targets": [
+                  {
+                    "token": "indépendante",
+                    "effect": {}
+                  }
+                ],
+                "notOrderWord": {
+                  "ar": [
+                    {
+                      "ar": "الكلمة هذي ما تقولش كيفاش نحسبو."
+                    }
+                  ],
+                  "simple": "Ce mot ne dit pas comment calculer."
+                },
+                "sentence": "On considère un lot de cinq téléviseurs fonctionnant de manière indépendante."
+              },
+              "paper": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الورقة"
+                    }
+                  ],
+                  "simple": "La feuille"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الجواب في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit la réponse sur la feuille"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الامتحان يطلب الكتابة بالتفصيل"
+                      }
+                    ],
+                    "simple": "L'examen demande une rédaction détaillée"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحلّو سؤال شبيه"
+                      }
+                    ],
+                    "simple": "On fait une question semblable"
+                  }
+                }
+              },
+              "graph": {
+                "template": "num_exact",
+                "args": {
+                  "ref": "1-(1-e^(-0.45))^5",
+                  "target": "1-(1-e^(-0.45))^5",
+                  "label": "p(Y \\ge 1)",
+                  "round": {
+                    "places": 3
+                  },
+                  "knownWrong": [
+                    {
+                      "expr": "1-(e^(-0.45))^5",
+                      "id": "b26st3_success_power"
+                    },
+                    {
+                      "expr": "(1-e^(-0.45))^5",
+                      "id": "b26st3_no_complement"
+                    },
+                    {
+                      "expr": "1-0.362^5",
+                      "id": "uses_rounded_value"
+                    },
+                    {
+                      "expr": "1-0.3624^5",
+                      "id": "uses_rounded_value"
+                    }
+                  ]
+                }
+              },
+              "builtFrames": [
+                "c_compute",
+                "c_approx"
+              ],
+              "picks": [
+                {
+                  "id": "c_idea",
+                  "after": "c_idea",
+                  "short": {
+                    "ar": [
+                      {
+                        "fr": "la loi"
+                      }
+                    ],
+                    "simple": "La loi"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "fr": "la loi"
+                        }
+                      ],
+                      "simple": "La loi"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "ar": "خمسة "
+                        },
+                        {
+                          "fr": "téléviseurs"
+                        },
+                        {
+                          "ar": " كل واحد وحدو"
+                        }
+                      ],
+                      "simple": "Cinq téléviseurs, chacun pour soi"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "ar": "الحساب"
+                        }
+                      ],
+                      "simple": "Le calcul"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "fr": "Y"
+                      },
+                      {
+                        "ar": " يعدّ "
+                      },
+                      {
+                        "fr": "les téléviseurs"
+                      },
+                      {
+                        "ar": " اللي ما طاحوش "
+                      },
+                      {
+                        "fr": "en panne"
+                      },
+                      {
+                        "ar": " في ثلاثة سنين. اختار "
+                      },
+                      {
+                        "fr": "la loi"
+                      },
+                      {
+                        "ar": " الصحيحة."
+                      }
+                    ],
+                    "simple": "Y compte les téléviseurs sans panne pendant trois ans. Choisis la bonne loi."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "ar": "كل "
+                        },
+                        {
+                          "fr": "téléviseur"
+                        },
+                        {
+                          "ar": " هو "
+                        },
+                        {
+                          "fr": "une épreuve"
+                        },
+                        {
+                          "ar": ": ينجح كي يخدم ثلاثة سنين."
+                        }
+                      ],
+                      "simple": "Chaque téléviseur est une épreuve : succès s'il marche trois ans."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "fr": "la probabilité"
+                        },
+                        {
+                          "ar": " متاع "
+                        },
+                        {
+                          "fr": "le succès"
+                        },
+                        {
+                          "ar": " جات من السؤال الأوّل."
+                        }
+                      ],
+                      "simple": "La probabilité du succès vient de la première question."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_ok",
+                      "text": {
+                        "ar": [
+                          {
+                            "ar": "خمسة "
+                          },
+                          {
+                            "fr": "épreuves indépendantes"
+                          },
+                          {
+                            "ar": "، "
+                          },
+                          {
+                            "fr": "le succès"
+                          },
+                          {
+                            "ar": " بـ"
+                          },
+                          {
+                            "fr": "p(X ≥ 3)"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "math": "\\text{loi } B(5\\,;\\,e^{-0{,}45})",
+                        "simple": "Cinq épreuves indépendantes, le succès avec p(X ≥ 3)."
+                      },
+                      "truth": "true"
+                    },
+                    {
+                      "id": "k_q",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "le succès"
+                          },
+                          {
+                            "ar": " هو "
+                          },
+                          {
+                            "fr": "la panne"
+                          },
+                          {
+                            "ar": " قبل ثلاثة سنين."
+                          }
+                        ],
+                        "math": "\\text{loi } B(5\\,;\\,1 - e^{-0{,}45})",
+                        "simple": "Le succès est la panne avant trois ans."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "b26st3_success_swapped",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "Y"
+                          },
+                          {
+                            "ar": " يعدّ اللي ما طاحوش "
+                          },
+                          {
+                            "fr": "en panne"
+                          },
+                          {
+                            "ar": ": "
+                          },
+                          {
+                            "fr": "le succès"
+                          },
+                          {
+                            "ar": " هو "
+                          },
+                          {
+                            "fr": "p(X ≥ 3)"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "Y compte ceux sans panne : le succès est p(X ≥ 3)."
+                      }
+                    },
+                    {
+                      "id": "k_swap",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "les paramètres"
+                          },
+                          {
+                            "ar": " بالمقلوب."
+                          }
+                        ],
+                        "math": "\\text{loi } B(e^{-0{,}45}\\,;\\,5)",
+                        "simple": "Les paramètres à l'envers."
+                      },
+                      "truth": "false",
+                      "misconceptionId": "b26st3_params_order",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "ar": "الأوّل عدد "
+                          },
+                          {
+                            "fr": "les épreuves"
+                          },
+                          {
+                            "ar": "، ومن بعد "
+                          },
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "D'abord le nombre d'épreuves, puis la probabilité."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "c_conclude",
+                  "after": "c_conclude",
+                  "short": {
+                    "ar": [
+                      {
+                        "fr": "la conclusion"
+                      }
+                    ],
+                    "simple": "La conclusion"
+                  },
+                  "header": {
+                    "now": {
+                      "ar": [
+                        {
+                          "fr": "la conclusion"
+                        }
+                      ],
+                      "simple": "La conclusion"
+                    },
+                    "why": {
+                      "ar": [
+                        {
+                          "ar": "الجواب جملة كاملة"
+                        }
+                      ],
+                      "simple": "La réponse est une phrase complète"
+                    },
+                    "next": {
+                      "ar": [
+                        {
+                          "ar": "نكتبو في الورقة"
+                        }
+                      ],
+                      "simple": "On écrit sur la feuille"
+                    }
+                  },
+                  "prompt": {
+                    "ar": [
+                      {
+                        "ar": "اختار "
+                      },
+                      {
+                        "fr": "la conclusion"
+                      },
+                      {
+                        "ar": " الصحيحة."
+                      }
+                    ],
+                    "simple": "Choisis la conclusion juste."
+                  },
+                  "hints": [
+                    {
+                      "ar": [
+                        {
+                          "fr": "au moins un"
+                        },
+                        {
+                          "ar": " معناها "
+                        },
+                        {
+                          "fr": "Y ≥ 1"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "« Au moins un » veut dire Y ≥ 1."
+                    },
+                    {
+                      "ar": [
+                        {
+                          "fr": "la valeur"
+                        },
+                        {
+                          "ar": " هي اللي لقيناها."
+                        }
+                      ],
+                      "simple": "La valeur est celle qu'on a trouvée."
+                    }
+                  ],
+                  "evaluator": "pick",
+                  "args": {},
+                  "cards": [
+                    {
+                      "id": "k_ok",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "téléviseur"
+                          },
+                          {
+                            "ar": " على الأقل يخدم ثلاثة سنين:"
+                          }
+                        ],
+                        "math": "p(Y \\ge 1) \\approx 0{,}994",
+                        "simple": "La probabilité qu'au moins un téléviseur marche trois ans :"
+                      },
+                      "truth": "true"
+                    },
+                    {
+                      "id": "k_one",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ "
+                          },
+                          {
+                            "fr": "téléviseur"
+                          },
+                          {
+                            "ar": " واحد برك يخدم ثلاثة سنين:"
+                          }
+                        ],
+                        "math": "p(Y = 1) \\approx 0{,}994",
+                        "simple": "La probabilité qu'un seul téléviseur marche trois ans :"
+                      },
+                      "truth": "false",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "au moins un"
+                          },
+                          {
+                            "ar": " موش "
+                          },
+                          {
+                            "fr": "un seul"
+                          },
+                          {
+                            "ar": "."
+                          }
+                        ],
+                        "simple": "« Au moins un » n'est pas « un seul »."
+                      }
+                    },
+                    {
+                      "id": "k_all",
+                      "text": {
+                        "ar": [
+                          {
+                            "fr": "la probabilité"
+                          },
+                          {
+                            "ar": " إنّ الخمسة الكل يخدمو ثلاثة سنين:"
+                          }
+                        ],
+                        "math": "p(Y = 5) \\approx 0{,}994",
+                        "simple": "La probabilité que les cinq marchent trois ans :"
+                      },
+                      "truth": "false",
+                      "feedback": {
+                        "ar": [
+                          {
+                            "fr": "au moins un"
+                          },
+                          {
+                            "ar": " موش الخمسة الكل."
+                          }
+                        ],
+                        "simple": "« Au moins un » n'est pas « les cinq »."
+                      }
+                    }
+                  ]
+                }
+              ],
+              "recipe": {
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La recette"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الطريقة متاعنا"
+                      }
+                    ],
+                    "simple": "On écrit notre recette"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة تعاونّا في الأسئلة الشبيهة"
+                      }
+                    ],
+                    "simple": "La recette nous aide pour les questions semblables"
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو في الورقة"
+                      }
+                    ],
+                    "simple": "On écrit sur la feuille"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار من ثلاثة لخمسة جمل ورتّبهم: هذي طريقتك لهذا النوع من الأسئلة."
+                    }
+                  ],
+                  "simple": "Choisis de trois à cinq phrases et range-les : c'est ta recette pour ce type de question."
+                },
+                "hints": [],
+                "pool": [
+                  {
+                    "id": "r_law",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نعرفو "
+                        },
+                        {
+                          "fr": "la loi binomiale"
+                        },
+                        {
+                          "ar": " و "
+                        },
+                        {
+                          "fr": "les paramètres"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On reconnaît la loi binomiale et ses paramètres."
+                    }
+                  },
+                  {
+                    "id": "r_comp",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "au moins un"
+                        },
+                        {
+                          "ar": ": واحد ناقص "
+                        },
+                        {
+                          "fr": "aucun"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Au moins un : un moins « aucun »."
+                    }
+                  },
+                  {
+                    "id": "r_fail",
+                    "kind": "step",
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "aucun"
+                        },
+                        {
+                          "ar": ": "
+                        },
+                        {
+                          "fr": "l'échec"
+                        },
+                        {
+                          "ar": " خمسة مرّات."
+                        }
+                      ],
+                      "simple": "Aucun : l'échec cinq fois."
+                    }
+                  },
+                  {
+                    "id": "r_check",
+                    "kind": "check",
+                    "text": {
+                      "ar": [
+                        {
+                          "ar": "نحسبو بـ"
+                        },
+                        {
+                          "fr": "la valeur exacte"
+                        },
+                        {
+                          "ar": "، موش بـ"
+                        },
+                        {
+                          "fr": "l'arrondi"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "On calcule avec la valeur exacte, pas avec l'arrondi."
+                    }
+                  },
+                  {
+                    "id": "r_d1",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "aucun"
+                        },
+                        {
+                          "ar": ": "
+                        },
+                        {
+                          "fr": "le succès"
+                        },
+                        {
+                          "ar": " خمسة مرّات."
+                        }
+                      ],
+                      "simple": "Aucun : le succès cinq fois."
+                    }
+                  },
+                  {
+                    "id": "r_d2",
+                    "kind": "distractor",
+                    "text": {
+                      "ar": [
+                        {
+                          "fr": "au moins un"
+                        },
+                        {
+                          "ar": " هو "
+                        },
+                        {
+                          "fr": "un seul"
+                        },
+                        {
+                          "ar": "."
+                        }
+                      ],
+                      "simple": "Au moins un est un seul."
+                    }
+                  }
+                ],
+                "clean": [
+                  "r_law",
+                  "r_comp",
+                  "r_fail",
+                  "r_check"
+                ]
+              },
+              "methodCard": {
+                "type": {
+                  "ar": [
+                    {
+                      "fr": "au moins un"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "la loi binomiale"
+                    }
+                  ],
+                  "simple": "« Au moins un » dans une loi binomiale"
+                },
+                "steps": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "la loi"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "les paramètres"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "La loi et ses paramètres."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "واحد ناقص "
+                      },
+                      {
+                        "fr": "aucun"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Un moins « aucun »."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ندوّرو."
+                      }
+                    ],
+                    "simple": "On arrondit."
+                  }
+                ],
+                "checks": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "بين صفر وواحد."
+                      }
+                    ],
+                    "simple": "Entre zéro et un."
+                  }
+                ]
+              },
+              "similar": [
+                {
+                  "id": "same",
+                  "kind": "same_structure",
+                  "statement": {
+                    "fr": "Une machine marche encore au bout d'un an avec la probabilité e^(−0,3). On a quatre machines indépendantes. Calculer, à 10⁻³ près, la probabilité qu'au moins une marche encore au bout d'un an."
+                  },
+                  "graph": {
+                    "template": "num_exact",
+                    "args": {
+                      "ref": "1-(1-e^(-0.3))^4",
+                      "target": "1-(1-e^(-0.3))^4",
+                      "label": "p(Y \\ge 1)",
+                      "round": {
+                        "places": 3
+                      }
+                    }
+                  },
+                  "allow": []
+                },
+                {
+                  "id": "twist",
+                  "kind": "twist",
+                  "statement": {
+                    "fr": "Une lampe marche encore au bout de deux ans avec la probabilité e^(−0,6). On a trois lampes indépendantes. Calculer, à 10⁻³ près, la probabilité qu'au moins une lampe soit tombée en panne avant deux ans."
+                  },
+                  "graph": {
+                    "template": "num_exact",
+                    "args": {
+                      "ref": "1-e^(-0.6)^3",
+                      "target": "1-e^(-0.6)^3",
+                      "label": "p(Z \\ge 1)",
+                      "round": {
+                        "places": 3
+                      }
+                    }
+                  },
+                  "allow": []
+                }
+              ],
+              "findings": [],
+              "skeleton": [
+                {
+                  "id": "k1",
+                  "fr": "Soit Y le nombre de téléviseurs sans panne pendant trois ans : Y suit la loi binomiale 𝓑(5 ; e^(−0,45))."
+                },
+                {
+                  "id": "k2",
+                  "fr": "p(Y ≥ 1) = 1 − p(Y = 0) =",
+                  "math": "\\his{value}"
+                },
+                {
+                  "id": "k3",
+                  "fr": "p(Y ≥ 1) ≈",
+                  "math": "\\his{approx}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deepDives": [],
+  "variants": [],
+  "warmup": {
+    "start": [
+      "w_comp",
+      "w_pow",
+      "w_ln"
+    ],
+    "done": {
+      "clean": {
+        "ar": [
+          {
+            "ar": "الحاجات اللي يحتاجها التمرين واضحة عندك. نبداو."
+          }
+        ],
+        "simple": "Ce dont l'exercice a besoin est clair pour toi. On commence."
+      },
+      "gaps": {
+        "ar": [
+          {
+            "ar": "عرفنا وين نبداو. اللي ما كانش واضح، نراجعوه مع بعض كي نوصلولو في التمرين."
+          }
+        ],
+        "simple": "On sait par où commencer. Ce qui n'était pas clair, on le revoit ensemble quand on y arrive dans l'exercice."
+      }
+    },
+    "reviewed": false,
+    "questions": [
+      {
+        "id": "w_comp",
+        "skill": "complement-event",
+        "topic": "événement contraire",
+        "prompt": {
+          "ar": [
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": " هاذي. قدّاش "
+            },
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " متاع العكس متاعو؟"
+            }
+          ],
+          "math": "p(A) = 0{,}3",
+          "simple": "Voici la probabilité de A. Quelle est la probabilité de son contraire ?"
+        },
+        "input": {
+          "kind": "line",
+          "answer": "0.7",
+          "wrong": [
+            {
+              "expr": "0.3",
+              "means": "kept p(A)"
+            },
+            {
+              "expr": "1/0.3",
+              "means": "took the inverse"
+            }
+          ]
+        }
+      },
+      {
+        "id": "w_pow",
+        "skill": "powers-rules",
+        "topic": "puissances",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "احسب:"
+            }
+          ],
+          "math": "0{,}5^3",
+          "simple": "Calcule :"
+        },
+        "input": {
+          "kind": "line",
+          "answer": "0.125",
+          "wrong": [
+            {
+              "expr": "1.5",
+              "means": "multiplied by the exponent"
+            }
+          ]
+        }
+      },
+      {
+        "id": "w_ln",
+        "skill": "multiplication-principle",
+        "topic": "épreuves indépendantes",
+        "prompt": {
+          "ar": [
+            {
+              "fr": "une épreuve"
+            },
+            {
+              "ar": " تنجح بـ"
+            },
+            {
+              "fr": "0,1"
+            },
+            {
+              "ar": ". نعاودوها زوز مرّات "
+            },
+            {
+              "fr": "indépendantes"
+            },
+            {
+              "ar": ". قدّاش "
+            },
+            {
+              "fr": "la probabilité"
+            },
+            {
+              "ar": " إنّها ما تنجحش حتّى مرّة؟"
+            }
+          ],
+          "math": "1 - 0{,}1 = 0{,}9",
+          "simple": "Une épreuve réussit avec 0,1. On la répète deux fois de façon indépendante. Quelle est la probabilité qu'elle ne réussisse aucune fois ?"
+        },
+        "input": {
+          "kind": "line",
+          "answer": "0.81",
+          "wrong": [
+            {
+              "expr": "0.01",
+              "means": "multiplied the successes"
+            },
+            {
+              "expr": "1.8",
+              "means": "added the failures"
+            }
+          ]
+        },
+        "down": "w_pow"
+      }
+    ]
+  }
+}

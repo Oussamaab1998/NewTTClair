@@ -395,6 +395,124 @@ export const CATALOG: readonly CatalogEntry[] = [
     () =>
       require('../content/exercises/4s-probabilites-ex2.misconceptions.json'),
   ),
+  entry(
+    '4s-variables-ex1',
+    () => require('../content/exercises/4s-variables-ex1.json'),
+    () => require('../content/exercises/4s-variables-ex1.misconceptions.json'),
+  ),
+  entry(
+    '3s-denombrement-ex4',
+    () => require('../content/exercises/3s-denombrement-ex4.json'),
+    () =>
+      require('../content/exercises/3s-denombrement-ex4.misconceptions.json'),
+  ),
+  entry(
+    '4s-suites-ex2',
+    () => require('../content/exercises/4s-suites-ex2.json'),
+    () => require('../content/exercises/4s-suites-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-limites-suites-ex3',
+    () => require('../content/exercises/3s-limites-suites-ex3.json'),
+    () =>
+      require('../content/exercises/3s-limites-suites-ex3.misconceptions.json'),
+  ),
+  entry(
+    '3s-asymptotes-ex3',
+    () => require('../content/exercises/3s-asymptotes-ex3.json'),
+    () => require('../content/exercises/3s-asymptotes-ex3.misconceptions.json'),
+  ),
+  entry(
+    '3s-generalites-ex3',
+    () => require('../content/exercises/3s-generalites-ex3.json'),
+    () =>
+      require('../content/exercises/3s-generalites-ex3.misconceptions.json'),
+  ),
+  entry(
+    '4s-derivabilite-ex1',
+    () => require('../content/exercises/4s-derivabilite-ex1.json'),
+    () =>
+      require('../content/exercises/4s-derivabilite-ex1.misconceptions.json'),
+  ),
+  entry(
+    '4s-ln-ex3',
+    () => require('../content/exercises/4s-ln-ex3.json'),
+    () => require('../content/exercises/4s-ln-ex3.misconceptions.json'),
+  ),
+  entry(
+    '4s-variables-ex2',
+    () => require('../content/exercises/4s-variables-ex2.json'),
+    () => require('../content/exercises/4s-variables-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-probabilites-ex4',
+    () => require('../content/exercises/3s-probabilites-ex4.json'),
+    () =>
+      require('../content/exercises/3s-probabilites-ex4.misconceptions.json'),
+  ),
+  entry(
+    'bac2026c-st-ex3',
+    () => require('../content/exercises/bac2026c-st-ex3.json'),
+    () => require('../content/exercises/bac2026c-st-ex3.misconceptions.json'),
+  ),
+  entry(
+    'bac2022c-st-ex3',
+    () => require('../content/exercises/bac2022c-st-ex3.json'),
+    () => require('../content/exercises/bac2022c-st-ex3.misconceptions.json'),
+  ),
+  entry(
+    '3s-nombre-derive-ex3',
+    () => require('../content/exercises/3s-nombre-derive-ex3.json'),
+    () =>
+      require('../content/exercises/3s-nombre-derive-ex3.misconceptions.json'),
+  ),
+  entry(
+    '3s-etude-ex3',
+    () => require('../content/exercises/3s-etude-ex3.json'),
+    () => require('../content/exercises/3s-etude-ex3.misconceptions.json'),
+  ),
+  entry(
+    '4s-limites-ex1',
+    () => require('../content/exercises/4s-limites-ex1.json'),
+    () => require('../content/exercises/4s-limites-ex1.misconceptions.json'),
+  ),
+  entry(
+    '4s-limites-ex2',
+    () => require('../content/exercises/4s-limites-ex2.json'),
+    () => require('../content/exercises/4s-limites-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-derivee-ex4',
+    () => require('../content/exercises/3s-derivee-ex4.json'),
+    () => require('../content/exercises/3s-derivee-ex4.misconceptions.json'),
+  ),
+  entry(
+    '3s-stsi-etude-ex4',
+    () => require('../content/exercises/3s-stsi-etude-ex4.json'),
+    () => require('../content/exercises/3s-stsi-etude-ex4.misconceptions.json'),
+  ),
+  entry(
+    '4s-derivabilite-ex3',
+    () => require('../content/exercises/4s-derivabilite-ex3.json'),
+    () =>
+      require('../content/exercises/4s-derivabilite-ex3.misconceptions.json'),
+  ),
+  entry(
+    '4s-exp-ex3',
+    () => require('../content/exercises/4s-exp-ex3.json'),
+    () => require('../content/exercises/4s-exp-ex3.misconceptions.json'),
+  ),
+  entry(
+    'bac2025p-si-ex4',
+    () => require('../content/exercises/bac2025p-si-ex4.json'),
+    () => require('../content/exercises/bac2025p-si-ex4.misconceptions.json'),
+  ),
+  entry(
+    '4s-reciproques-ex2',
+    () => require('../content/exercises/4s-reciproques-ex2.json'),
+    () =>
+      require('../content/exercises/4s-reciproques-ex2.misconceptions.json'),
+  ),
   // new-exercise: entries (npm run new-exercise -- <id> --register writes above)
 ];
 

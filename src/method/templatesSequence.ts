@@ -179,7 +179,7 @@ function modeFor(sys: SequenceSystem, names: readonly string[], asked: unknown):
 // ---------------------------------------------------------------------------
 // Terms as LaTeX: u(n+1) → u_{n+1} (labels and reveals).
 
-const TERM = /([uvwS])\(([^()]*)\)/g;
+const TERM = /([uvwSIJK])\(([^()]*)\)/g;
 
 /** A line with terms, as LaTeX: the terms held aside, the rest by `lineLatex`. */
 export function termsLatex(text: string): string {
@@ -287,7 +287,7 @@ function valueNode(
   // u₀ … u₈, and a far term the ref writes (U₂₀ of a formula in n).
   const map: Record<string, string> = { ...fixedTerms(sys, all) };
   for (const k of used) {
-    const m = /^([uvwS])\((\d+)\)$/.exec(k);
+    const m = /^([uvwSIJK])\((\d+)\)$/.exec(k);
     if (!m || map[k] !== undefined) {
       continue;
     }
@@ -303,7 +303,7 @@ function valueNode(
   // The chips: the terms the ref writes, and the ones before it.
   const tiles = new Set<string>();
   for (const k of used) {
-    const m = /^([uvwS])\((\d+)\)$/.exec(k);
+    const m = /^([uvwSIJK])\((\d+)\)$/.exec(k);
     if (!m) {
       throw new EngineError(`${what}: ${ref} is a value: its terms have whole indices`);
     }
@@ -325,7 +325,7 @@ function valueNode(
     throw new EngineError(`${what}: ${ref} does not read as a number`);
   }
   const rational = used.every(k => {
-    const m = /^([uvwS])\((\d+)\)$/.exec(k)!;
+    const m = /^([uvwSIJK])\((\d+)\)$/.exec(k)!;
     return termExact(sys, m[1]!, Number(m[2])) !== null;
   });
   const spec: ExprSpec = {
