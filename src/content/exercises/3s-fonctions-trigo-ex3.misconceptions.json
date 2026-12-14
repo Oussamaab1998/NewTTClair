@@ -1,0 +1,753 @@
+[
+  {
+    "id": "mut.tf3_period_times_a",
+    "skillId": "trigonometry",
+    "category": "math",
+    "description": "The period computed as 2π × a instead of 2π / a.",
+    "signature": "sin 3x : T = 6π",
+    "title": "La période se divise par le coefficient",
+    "why": "Quand x est multiplié par un nombre, la courbe va plus vite : la période de base se divise par ce nombre, elle ne se multiplie pas.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " تمشي أسرع ولا أبطأ؟"
+        }
+      ],
+      "simple": "La courbe va-t-elle plus vite ou moins vite ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو "
+        },
+        {
+          "fr": "2π"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "|a|"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On divise 2π par |a|."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.tf3_period_sign",
+    "skillId": "trigonometry",
+    "category": "math",
+    "description": "The period taken negative: the absolute value of a forgotten.",
+    "signature": "cos(−2x + π/3) : T = −π",
+    "title": "Une période est positive",
+    "why": "Une période est un nombre positif : on divise par la valeur absolue du coefficient de x, sans son signe.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la période"
+        },
+        {
+          "ar": " تنجّم تكون "
+        },
+        {
+          "fr": "négative"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Une période peut-elle être négative ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو على "
+        },
+        {
+          "fr": "|a|"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On divise par |a|."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.tf3_period_pi_lost",
+    "skillId": "trigonometry",
+    "category": "math",
+    "description": "In cos(πx/2) the coefficient read as 1/2, π forgotten.",
+    "signature": "cos(πx/2) : T = 4π",
+    "title": "Le coefficient de x contient π",
+    "why": "Le nombre devant x est la fraction entière, avec π : π appartient au coefficient.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة العدد اللي قدّام "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " بالضبط؟"
+        }
+      ],
+      "simple": "Quel est exactement le nombre devant x ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "a = π/2"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "a = π/2."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.tf3_period_shift_once",
+    "skillId": "trigonometry",
+    "category": "math",
+    "description": "g(x + π) written 3 sin(2x + π): the 2 multiplies x only.",
+    "signature": "g(x + π) = 3 sin(2x + π)",
+    "title": "Le coefficient multiplie toute la parenthèse",
+    "why": "On remplace x par x + π partout : le nombre devant x multiplie x et π, ce qui donne un tour complet.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "2"
+        },
+        {
+          "ar": " يضرب "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " برك ولا "
+        },
+        {
+          "fr": "x + π"
+        },
+        {
+          "ar": " الكل؟"
+        }
+      ],
+      "simple": "Le 2 multiplie seulement x, ou tout x + π ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "2(x + π) = 2x + 2π"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "2(x + π) = 2x + 2π."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.tf3_chain_factor_missing",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The derivative of sin(2x) written cos(2x): the inner derivative forgotten.",
+    "signature": "g'(x) = 3 cos 2x",
+    "title": "Oublier la dérivée de l'intérieur",
+    "why": "Pour le sinus d'une expression, on multiplie par la dérivée de l'intérieur : ici le nombre devant x.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ضربت في "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع الداخل؟"
+        }
+      ],
+      "simple": "As-tu multiplié par la dérivée de l'intérieur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "(sin u)' = u' cos u"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "(sin u)' = u' cos u."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.tf3_sin_derivative_sign",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The derivative of sin taken as −cos.",
+    "signature": "g'(x) = −6 cos 2x",
+    "title": "La dérivée du sinus",
+    "why": "La dérivée du sinus est le cosinus, sans moins ; c'est la dérivée du cosinus qui a un moins.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "sin"
+        },
+        {
+          "ar": " فيها "
+        },
+        {
+          "fr": "moins"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La dérivée de sin a-t-elle un moins ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "(sin x)' = cos x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "(sin x)' = cos x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.tf3_top_angle_not_doubled",
+    "skillId": "trigonometry",
+    "category": "math",
+    "description": "g(π/4) computed as 3 sin(π/4): the 2 inside forgotten.",
+    "signature": "g(π/4) = 3√2/2",
+    "title": "Remplacer x dans tout l'intérieur",
+    "why": "On remplace x par le nombre puis on multiplie par le coefficient : l'angle du sinus est le double du nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ضربت "
+        },
+        {
+          "fr": "π/4"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "2"
+        },
+        {
+          "ar": " قبل "
+        },
+        {
+          "fr": "sin"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "As-tu multiplié π/4 par 2 avant le sin ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "2 × π/4 = π/2"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "2 × π/4 = π/2."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.tf3_slope_without_chain",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The slope at O taken as 3 instead of 6.",
+    "signature": "y = 3x",
+    "title": "La pente vient de la dérivée",
+    "why": "La pente de la tangente est la dérivée au point, avec la dérivée de l'intérieur : pas seulement le nombre devant le sinus.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la pente"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "g'(0)"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La pente est-elle g'(0) ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحسبو "
+        },
+        {
+          "fr": "g'(0)"
+        },
+        {
+          "ar": " بالـ "
+        },
+        {
+          "fr": "dérivée"
+        },
+        {
+          "ar": " كاملة."
+        }
+      ],
+      "simple": "On calcule g'(0) avec la dérivée complète."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "tf3_period_formula",
+    "skillId": "trigonometry",
+    "category": "math",
+    "description": "The period of sin(ax + b) taken as 2π whatever a is.",
+    "signature": "sin 3x : T = 2π",
+    "title": "La période dépend du coefficient de x",
+    "why": "Le sinus seul revient après un tour complet ; avec ax à l'intérieur, la période devient un tour divisé par |a|.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " مضروب في عدد؟"
+        }
+      ],
+      "simple": "x est-il multiplié par un nombre ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "T = 2π/|a|"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "T = 2π/|a|."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "tf3_odd_even_swap",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "An odd function called even.",
+    "signature": "g(−x) = −g(x) donc g paire",
+    "title": "Paire ou impaire",
+    "why": "Une fonction est paire quand f(−x) = f(x), impaire quand f(−x) = −f(x) : le moins qui sort dit impaire.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le moins"
+        },
+        {
+          "ar": " خرج قدّام؟"
+        }
+      ],
+      "simple": "Le moins est-il sorti devant ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "g(−x) = −g(x)"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "impaire"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "g(−x) = −g(x) : impaire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "tf3_one_point_check",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "A property for every x checked at one point only.",
+    "signature": "g(π) = g(0) donc g est périodique de période π",
+    "title": "Un seul nombre ne suffit pas",
+    "why": "Une propriété « pour tout x » se démontre avec x quelconque ; un seul nombre ne prouve rien.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّبت "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " واحد ولا "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " الكل؟"
+        }
+      ],
+      "simple": "As-tu essayé un seul x ou tous les x ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نكتبو الحساب بـ "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " عادي."
+        }
+      ],
+      "simple": "On écrit le calcul avec x quelconque."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "tf3_reduce_wrong",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "The interval of study reduced wrongly.",
+    "signature": "il suffit d’étudier g sur [0, π]",
+    "title": "L'intervalle d'étude",
+    "why": "La période donne un intervalle d'une période ; l'imparité le coupe encore en deux autour de zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة "
+        },
+        {
+          "fr": "la période"
+        },
+        {
+          "ar": " وشنوّة "
+        },
+        {
+          "fr": "la parité"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Quelle est la période, et quelle est la parité ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "π"
+        },
+        {
+          "ar": " ثم النص: "
+        },
+        {
+          "fr": "[0, π/2]"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "π puis la moitié : [0, π/2]."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "tf3_symmetry_axis",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "An odd function read as symmetric about the y-axis.",
+    "signature": "Γ symétrique par rapport à (Oy)",
+    "title": "La symétrie d’une fonction impaire",
+    "why": "Une fonction impaire a une courbe symétrique par rapport à l'origine O ; c'est une fonction paire qui est symétrique par rapport à l'axe des ordonnées.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "impaire"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "centre"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "axe"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Impaire : centre ou axe ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "impaire"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "symétrie de centre O"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Impaire : symétrie de centre O."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "tf3_sign_cos",
+    "skillId": "trigonometry",
+    "category": "math",
+    "description": "The sign of cos 2x on [0, π/2] read wrongly.",
+    "signature": "g'(x) > 0 sur [0, π/2]",
+    "title": "Le signe du cosinus",
+    "why": "Quand x parcourt l'intervalle d'étude, l'angle double parcourt un demi-tour : le cosinus est positif puis négatif, il s'annule au milieu.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "2x"
+        },
+        {
+          "ar": " وين يمشي كي "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " بين "
+        },
+        {
+          "fr": "0"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "π/2"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Où va 2x quand x est entre 0 et π/2 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "2x ∈ [0, π]"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "2x ∈ [0, π]."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "tf3_table_arrows",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "The arrows of the table reversed.",
+    "signature": "g décroît puis croît",
+    "title": "Le sens des flèches",
+    "why": "Là où la dérivée est positive la flèche monte, là où elle est négative elle descend.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "g' positive"
+        },
+        {
+          "ar": " تعطي سهم طالع ولا هابط؟"
+        }
+      ],
+      "simple": "g' positive donne une flèche qui monte ou qui descend ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "positive"
+        },
+        {
+          "ar": ": يطلع."
+        }
+      ],
+      "simple": "Positive : elle monte."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "tf3_translation_vector",
+    "skillId": "function-parity",
+    "category": "math",
+    "description": "The curve repeated with a whole turn instead of the period π.",
+    "signature": "translations de vecteurs 2π i",
+    "title": "La translation suit la période",
+    "why": "La courbe se répète d'une période : on translate d'une période, pas d'un tour complet.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la période"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "g"
+        },
+        {
+          "ar": " قدّاش؟"
+        }
+      ],
+      "simple": "Quelle est la période de g ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "T = π"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "vecteurs ± π i"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "T = π : vecteurs ± π i."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-fonctions-trigo-ex3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

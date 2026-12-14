@@ -59,7 +59,65 @@ export type NeutralCode =
   | 'place_both'
   | 'place_line_point'
   | 'place_line_slope'
-  | 'place_missing';
+  | 'place_missing'
+  /** On a plane figure (pack G1): counted from the other end of its object; elsewhere on it. */
+  | 'place_other_end'
+  | 'place_off'
+  /**
+   * An area step (pack D, `comp.AreaUnderCurve`) that is off: top and
+   * bottom swapped, the top or the bottom not the asked one (the border is
+   * the note's `line`), the vertical lines (`line`: his two), a part not
+   * closed (no `line`).
+   */
+  | 'area_swapped'
+  | 'area_top'
+  | 'area_bottom'
+  | 'area_bounds'
+  | 'area_open'
+  /**
+   * A claim about a figure (pack G1, `tpl.geo_claims`): true but not the
+   * asked claim; true on some figures only («pas toujours vrai»); false.
+   */
+  | 'geo_other'
+  | 'geo_sometimes'
+  | 'geo_false'
+  /** Pack V1: a vector link false on the figure, no slip named (the figure draws his arrows). */
+  | 'vec_false'
+  /**
+   * A table (pack B2, `comp.TableBuilder`) with a row off; the row is the
+   * note's `line` (`x`, `x-1`): a value of x missing, one too many, out of
+   * order; a 0 misplaced, 0 at a forbidden value; a sign, every sign
+   * reversed, the rule of signs; an arrow, a value.
+   */
+  | 'table_x_missing'
+  | 'table_x_extra'
+  | 'table_x_order'
+  | 'table_zero'
+  | 'table_bar'
+  | 'table_sign'
+  | 'table_sign_reversed'
+  | 'table_rule'
+  | 'table_arrow'
+  | 'table_value'
+  /**
+   * An interval drawn on a graduated line (pack B2-line,
+   * `comp.IntervalBuilder`) that is off; his end is the note's `line`: a
+   * piece missing or too many (no `line`), an end on the wrong graduation,
+   * a bracket the wrong way, ∞ where an end should be (or the reverse).
+   */
+  | 'interval_count'
+  | 'interval_end'
+  | 'interval_bracket'
+  | 'interval_inf'
+  /**
+   * Points on the trigonometric circle (pack F2, `comp.TrigCircle`) that
+   * are off; the point is the note's `line`: a point missing (or one too
+   * many, no `line`), a point on the wrong graduation, a name the question
+   * does not have.
+   */
+  | 'circle_count'
+  | 'circle_place'
+  | 'circle_name';
 
 export type MethodNote =
   /** After the plan is ordered: "‹card› comes after ‹cards›, because it uses their results". */

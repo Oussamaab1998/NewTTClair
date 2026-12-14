@@ -22,6 +22,13 @@ import { SecantToTangent } from './analysis/SecantToTangent';
 import { TangentSlope } from './analysis/TangentSlope';
 import { VariationTableBuilder } from './analysis/VariationTableBuilder';
 import { GridPlacer } from './analysis/GridPlacer';
+import { AreaUnderCurve } from './analysis/AreaUnderCurve';
+import { PointPlacer } from './geometry/PointPlacer';
+import { GeometryCanvas } from './geometry/GeometryCanvas';
+import { IntervalBuilder } from './algebra/IntervalBuilder';
+import { TrigCircle } from './trig/TrigCircle';
+import { TableBuilder } from './algebra/TableBuilder';
+import { ComplexPlane } from './complex/ComplexPlane';
 import { ComplementView } from './probability/ComplementView';
 import { EventPicker } from './probability/EventPicker';
 import { LawBuilder } from './probability/LawBuilder';
@@ -75,6 +82,13 @@ export const VIEWS: Partial<Record<ComponentName, AnyView>> = {
   TangentSlope: TangentSlope as AnyView,
   VariationTableBuilder: VariationTableBuilder as AnyView,
   GridPlacer: GridPlacer as AnyView,
+  AreaUnderCurve: AreaUnderCurve as AnyView,
+  PointPlacer: PointPlacer as AnyView,
+  GeometryCanvas: GeometryCanvas as AnyView,
+  IntervalBuilder: IntervalBuilder as AnyView,
+  TrigCircle: TrigCircle as AnyView,
+  TableBuilder: TableBuilder as AnyView,
+  ComplexPlane: ComplexPlane as AnyView,
   PredictReveal: PredictReveal as AnyView,
   CompareTwo: CompareTwo as AnyView,
   ExampleGenerator: ExampleGenerator as AnyView,

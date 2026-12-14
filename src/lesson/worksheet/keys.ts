@@ -23,7 +23,7 @@ import type { Key } from '../lines/editor';
 import type { KeyId } from '../lines/MathEditor';
 
 /** The relation and limit keys, by their trace and i18n names. */
-export type NotationKey = 'lt' | 'le' | 'gt' | 'ge' | 'iff' | 'inf' | 'alpha';
+export type NotationKey = 'lt' | 'le' | 'gt' | 'ge' | 'iff' | 'inf' | 'alpha' | 'vec0';
 export type PadKey = KeyId | NotationKey | 'back' | 'left' | 'right';
 
 /** What a notation key writes in the line (the editor's symbol). */
@@ -35,6 +35,8 @@ export const EDITOR_KEY: Readonly<Record<NotationKey, Key>> = {
   iff: '\u21D4',
   inf: '\u221E',
   alpha: '\u03B1',
+  // Pack V1: →0, the zero vector, in one tap.
+  vec0: { insert: [{ k: 'group', fn: 'vec', body: [{ k: 'sym', v: '0' }] }], via: 'variant' },
 };
 
 /** The editor key a pad key presses. */
@@ -84,6 +86,17 @@ export const NUMBER_RELATION_ROW: readonly PadKey[] = ['lt', 'le', 'gt', 'ge'];
 export const REAL_ROW: readonly PadKey[] = ['e', 'pow', 'ln'];
 /** An exact value (pack A, `line.exact_real`: 2 − 2 ln 2, 4√3, 27π): √ and π too. */
 export const EXACT_ROW: readonly PadKey[] = ['sqrt', '\u03C0', 'e', 'pow', 'ln'];
+/** Pack F: an exact value with cos, sin or tan (cos(\u03C0/12), sin 2a): their keys. */
+export const TRIG_ROW: readonly PadKey[] = ['sin', 'cos', 'tan'];
+/** Pack F2: an angle line «29π/3 ≡ −π/3 [2π]»: ≡ and the modulus brackets. */
+export const CONGRUENCE_ROW: readonly PadKey[] = ['\u2261', '[', ']'];
+/** Pack F2: an equation line «x = π/6 + 2kπ, k ∈ ℤ»: ℤ, and π beside k. */
+export const INTEGER_ROW: readonly PadKey[] = ['\u2124', '\u03C0'];
+/**
+ * Pack J: a complex line (`line.complex`): i, the modulus |□|, √, π and e^□,
+ * only on a step that declares it (graph.ts `notationOf`, `complex`).
+ */
+export const COMPLEX_ROW: readonly PadKey[] = ['i' as PadKey, 'conj', 'abs', 'sqrt', 'π', 'e', 'pow'];
 
 /** An expression with x: its structure keys first, six keys a row (a 280 pt card). */
 const FX_ROWS: PadRows = [
@@ -138,7 +151,51 @@ export interface PadOptions {
     rootLetter?: string;
     /** Pack B1: a ⇔ chain that may end on a set: SET_ROWS on « f(x) ». */
     sets?: boolean;
+    /** Pack F: sin, cos and tan on the exact calculator (TRIG_ROW). */
+    trig?: boolean;
+    /** Pack F2: an angle line: ≡ [ ] on the calculator (CONGRUENCE_ROW). */
+    congruence?: boolean;
+    /** Pack F2: an equation line in x and k: ℤ and π on « f(x) » (INTEGER_ROW). */
+    integers?: boolean;
+    /** Pack J: a complex line (COMPLEX_ROW). */
+    complex?: boolean;
+    /**
+     * Pack G1: a step about a figure. Its point names (six keys a row), then
+     * ∠, ° and 𝒜 on a value line (`angles`), or ∥, ⊥, ∈, [ and ] on a claim
+     * line (`claims`), under the calculator.
+     */
+    geo?: { points: readonly string[]; angles?: boolean; claims?: boolean; words?: readonly string[]; vectors?: boolean; named?: readonly string[]; scalar?: boolean; greek?: readonly string[]; repere?: boolean; xy?: boolean };
   } | null;
+}
+
+/** Pack G1: a value line about a figure: the angle mark, degrees, the area. */
+export const GEO_VALUE_ROW: readonly PadKey[] = ['\u2220', '\u00B0', '\u{1D49C}', 'sqrt', 'pow', '\u03C0'];
+/** Pack G1: a claim line: parallel, perpendicular, «appartient à», segment brackets. */
+export const GEO_CLAIM_ROW: readonly PadKey[] = ['\u2225', '\u22A5', '\u2208', '[', ']'];
+
+/** Pack V1 (mockup A «Flèche sur le pad»): the → key (a group with its arrow) and →0. */
+export const VECTOR_ROW: readonly PadKey[] = ['vec', 'vec0'];
+/** Pack V4: a scalar-product line: ·, the norm ‖□‖, cos and cos⁻¹, √, the power and π. */
+export const PS_ROW: readonly PadKey[] = ['\u00B7', 'norm', 'cos', 'arccos', 'sqrt', 'pow', '\u03C0'];
+/** Pack V2 (mockup A): a repère line: the column of components, «;» (a point A(−2 ; 1)), det, √ and the power. */
+export const REPERE_ROW: readonly PadKey[] = ['col', ';', 'det', 'sqrt', 'pow'];
+
+/** Pack G1: the figure's point names, six keys a row. */
+function pointRows(points: readonly string[]): PadKey[][] {
+  const rows: PadKey[][] = [];
+  for (let i = 0; i < points.length; i += 6) {
+    rows.push(points.slice(i, i + 6) as PadKey[]);
+  }
+  return rows;
+}
+
+/** Pack G1: the claim words (« parallélogramme », « médiatrice de »), three keys a row. */
+function wordRows(words: readonly string[]): PadKey[][] {
+  const rows: PadKey[][] = [];
+  for (let i = 0; i < words.length; i += 3) {
+    rows.push(words.slice(i, i + 3) as PadKey[]);
+  }
+  return rows;
 }
 
 /** The letter keys a pad adds (pack B1): written as the editor's symbols. */
@@ -151,6 +208,27 @@ export function padLayers({
   letters,
   notation,
 }: PadOptions): PadLayer[] {
+  const geo = notation?.geo;
+  if (geo && !letters) {
+    return [
+      {
+        id: 'calc',
+        rows: [
+          ...CALC_ROWS,
+          // Pack V1: → and →0 first (he taps → then two letters), the named vectors beside.
+          ...(geo.vectors ? [[...VECTOR_ROW, ...((geo.named ?? []) as PadKey[]), ...((geo.greek ?? []) as PadKey[])]] : []),
+          ...pointRows(geo.points),
+          // Pack V2: the repère row, with x and y when the step has an unknown point or an equation.
+          ...(geo.repere ? [geo.xy ? [...REPERE_ROW, 'x', 'y'] as PadKey[] : REPERE_ROW] : []),
+          // Pack V4: the scalar-product row replaces the angle row (radians, no °).
+          ...(geo.scalar ? [PS_ROW] : geo.angles ? [GEO_VALUE_ROW] : []),
+          ...(geo.claims ? [GEO_CLAIM_ROW] : []),
+          // The claim words of the step (geoWords.ts), three keys a row.
+          ...wordRows(geo.words ?? []),
+        ],
+      },
+    ];
+  }
   if (letters === 'x') {
     const third = notation?.limits
       ? LIMIT_ROW
@@ -175,7 +253,17 @@ export function padLayers({
           ];
     const sets = notation?.sets ? SET_ROWS : [];
     return [
-      { id: 'fx', rows: [...fx, ...(third ? [third] : []), ...sets] },
+      {
+        id: 'fx',
+        rows: [
+          ...fx,
+          ...(third ? [third] : []),
+          ...sets,
+          ...(notation?.integers ? [INTEGER_ROW] : []),
+          // Pack J: a complex line in z, x, y or θ.
+          ...(notation?.complex ? [COMPLEX_ROW] : []),
+        ],
+      },
       { id: 'digits', rows: DIGIT_ROWS },
       { id: 'fn', rows: more.length > 0 ? [...FN_ROWS, more] : FN_ROWS },
     ];
@@ -195,6 +283,7 @@ export function padLayers({
             : NUMBER_RELATION_ROW,
           // A claim between numbers (pack B1): √, π, e, ln, and the constants.
           ...(notation.exact ? [EXACT_ROW] : []),
+          ...(notation.trig ? [TRIG_ROW] : []),
           ...(consts.length > 0 ? [consts] : []),
         ],
       },
@@ -235,6 +324,9 @@ export function padLayers({
   const rows = [
     ...CALC_ROWS,
     ...(extra ? [extra] : []),
+    ...(notation?.trig && !letters ? [TRIG_ROW] : []),
+    ...(notation?.congruence && !letters ? [CONGRUENCE_ROW] : []),
+    ...(notation?.complex && !letters ? [COMPLEX_ROW] : []),
     // Lines on the exercise's constants (pack B1): α, φ, a and b as keys.
     ...(consts.length > 0 ? [consts] : []),
   ];
@@ -272,6 +364,7 @@ export type A11yName =
   | 'arctan'
   | 'log'
   | 'floor'
+  | 'conj'
   | 'pi'
   | 'lim'
   | 'lt'
@@ -291,7 +384,21 @@ export type A11yName =
   | 'braceClose'
   | 'bracketOpen'
   | 'bracketClose'
-  | 'semicolon';
+  | 'semicolon'
+  | 'angle'
+  | 'degree'
+  | 'area'
+  | 'parallel'
+  | 'perpendicular'
+  | 'congruent'
+  | 'integers'
+  | 'vec'
+  | 'vec0'
+  | 'dot'
+  | 'norm'
+  | 'arccos'
+  | 'column'
+  | 'det';
 
 /** Spoken names of the keys that are not digits (i18n worksheet.key.*). */
 export const A11Y: Partial<Record<PadKey, A11yName>> = {
@@ -325,6 +432,7 @@ export const A11Y: Partial<Record<PadKey, A11yName>> = {
   arctan: 'arctan',
   log: 'log',
   floor: 'floor',
+  conj: 'conj',
   '\u03C0': 'pi',
   lim: 'lim',
   lt: 'lt',
@@ -345,6 +453,20 @@ export const A11Y: Partial<Record<PadKey, A11yName>> = {
   '[': 'bracketOpen',
   ']': 'bracketClose',
   ';': 'semicolon',
+  '\u2220': 'angle',
+  '\u00B0': 'degree',
+  '\u{1D49C}': 'area',
+  '\u2225': 'parallel',
+  '\u22A5': 'perpendicular',
+  '\u2261': 'congruent',
+  '\u2124': 'integers',
+  vec: 'vec',
+  vec0: 'vec0',
+  '\u00B7': 'dot',
+  norm: 'norm',
+  arccos: 'arccos',
+  col: 'column',
+  det: 'det',
 };
 
 export const a11yName = (k: PadKey): A11yName | null => A11Y[k] ?? null;

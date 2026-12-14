@@ -309,6 +309,37 @@ function NodeView({
           </View>
         );
       }
+      if (node.fn === 'conj') {
+        // z\u0304: the conjugate as a bar over its group, as on paper.
+        return (
+          <View style={styles.group} testID="editor-fn-conj">
+            <View style={styles.conjBar}>{body}</View>
+          </View>
+        );
+      }
+      if (node.fn === 'vec') {
+        // Pack V1: →AB, the arrow over its group, as on paper.
+        return (
+          <View style={styles.group} testID="editor-fn-vec">
+            <View style={styles.conjBar}>
+              {body}
+              <View
+                style={[styles.vecHead, node.lock && styles.vecHeadLocked]}
+              />
+            </View>
+          </View>
+        );
+      }
+      if (node.fn === 'norm') {
+        // Pack V4: ‖u‖, the norm between double bars, as on paper.
+        return (
+          <View style={styles.group} testID="editor-fn-norm">
+            {glyph('\u2016')}
+            {body}
+            {glyph('\u2016')}
+          </View>
+        );
+      }
       if (node.fn === 'abs') {
         return (
           <View style={styles.group} testID="editor-fn-abs">
@@ -381,6 +412,20 @@ function NodeView({
       );
     }
     case 'choose':
+      if (node.f === 'V') {
+        // Pack V2: a vector's components as a column between tall parentheses (x on top).
+        const tall = { fontSize: size * 2, lineHeight: size * 2.4 };
+        return (
+          <View style={styles.group} testID="editor-col">
+            <Text style={[styles.sym, node.lock && styles.locked, tall]}>{PAREN.open}</Text>
+            <View style={styles.colArgs}>
+              <Slot nodes={node.n} path={at('n')} depth={depth} ctx={ctx} />
+              <Slot nodes={node.r} path={at('r')} depth={depth} ctx={ctx} />
+            </View>
+            <Text style={[styles.sym, node.lock && styles.locked, tall]}>{PAREN.close}</Text>
+          </View>
+        );
+      }
       return (
         <View style={styles.group}>
           <Text
@@ -597,6 +642,17 @@ const LABEL: Record<string, string> = {
   log: 'log',
   // The partie entière, written floor(x) for the parser, shown E(x).
   floor: 'E',
+  // Pack J: the conjugate key, a box under a bar.
+  conj: '\u25A1\u0305',
+  // Pack V1: the vector key, a box under an arrow (the pad's → moves the cursor).
+  vec: '\u25A1\u20D7',
+  vec0: '0\u20D7',
+  // Pack V4: the norm key, a box between double bars; cos⁻¹ as on the calculator.
+  norm: '\u2016\u25A1\u2016',
+  arccos: 'cos\u207B\u00B9',
+  // Pack V2: the column of components (two boxes, one above the other) and det.
+  col: '(\u22EE)',
+  det: 'd\u00E9t',
   lim: 'lim',
   // The pad's relation keys (keys.ts) and the symbols the line draws.
   lt: '<',
@@ -612,7 +668,10 @@ const LABEL: Record<string, string> = {
 /** How a function group is shown when its name is not its parser name. */
 const FN_GLYPH: Partial<Record<string, string>> = {
   arctan: 'tan\u207B\u00B9',
+  // Pack V4: written cos⁻¹ like tan⁻¹ (the calculator's name in Tunisian books).
+  arccos: 'cos\u207B\u00B9',
   floor: 'E',
+  det: 'd\u00E9t',
 };
 
 export type KeyId =
@@ -624,6 +683,7 @@ export type KeyId =
   | 'group'
   | 'choose'
   | 'arrange'
+  | 'col'
   | 'lim'
   | 'close';
 
@@ -886,6 +946,21 @@ const styles = StyleSheet.create({
   },
   group: { flexDirection: 'row', alignItems: 'center' },
   // The radicand of √: the bar over it is its top border.
+  // Pack J: z\u0304, the conjugate's bar over its group.
+  conjBar: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    borderTopWidth: E.barHeight,
+    borderTopColor: theme.color.inkEdge,
+  },
+  // Pack V1: the head of the vector's arrow, at the right end of its bar.
+  vecHead: {
+    position: 'absolute',
+    ...theme.mathSide.endEdge(-theme.space.xxxs),
+    top: -(theme.space.xxxs + E.barHeight),
+    ...theme.mathSide.endPointer(theme.space.xxs, theme.space.xxxs, theme.color.inkEdge),
+  },
+  vecHeadLocked: theme.mathSide.endPointer(theme.space.xxs, theme.space.xxxs, theme.color.inkMuted),
   radicand: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -908,6 +983,8 @@ const styles = StyleSheet.create({
     marginHorizontal: theme.space.xxxs,
   },
   chooseArgs: { alignItems: 'flex-start', gap: theme.space.xxxs },
+  // Pack V2: the column's two components, centred one above the other.
+  colArgs: { alignItems: 'center', gap: theme.space.xxxs, direction: 'ltr' },
   // lim over « x → point », as on paper.
   lim: {
     alignItems: 'center',

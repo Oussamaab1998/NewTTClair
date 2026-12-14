@@ -11,7 +11,8 @@ export type MathNode =
   | { t: 'frac'; num: MathNode; den: MathNode }
   | { t: 'binom'; n: MathNode; k: MathNode }
   | { t: 'sqrt'; body: MathNode }
-  | { t: 'overline'; body: MathNode }
+  /** A bar over its body; `arrow`: a vector's arrow (\overrightarrow, pack V1). */
+  | { t: 'overline'; body: MathNode; arrow?: true }
   | { t: 'fenced'; open: string; close: string; body: MathNode }
   | { t: 'scripts'; base: MathNode; sup?: MathNode; sub?: MathNode }
   | { t: 'limits'; base: MathNode; over?: MathNode; under?: MathNode };
@@ -75,6 +76,8 @@ const SYMBOLS: Record<string, string> = {
   zeta: 'ζ',
   // The sample space, as the exam copy writes card(Ω).
   Omega: 'Ω',
+  // The discriminant of a trinôme (pack B2.2).
+  Delta: 'Δ',
   cdot: '·',
   times: '×',
   div: '÷',
@@ -105,6 +108,13 @@ const SYMBOLS: Record<string, string> = {
   ' ': ' ',
   quad: '\u2003',
   qquad: '\u2003\u2003',
+  // Plane geometry (pack G1): (AB) \u2225 (CD), (AB) \u22a5 (AD), \u2220BAD = 90\u00b0.
+  parallel: '\u2225',
+  perp: '\u22a5',
+  angle: '\u2220',
+  circ: '\u00b0',
+  // Pack F2: 29π/3 \u2261 \u2212π/3 [2π].
+  equiv: '\u2261',
 };
 
 const FUNCTIONS = new Set(['ln', 'log', 'exp', 'sin', 'cos', 'tan', 'arctan']);
@@ -129,6 +139,8 @@ const DELIMITERS: Record<string, string> = {
   '[': '[',
   ']': ']',
   '|': '|',
+  // Pack V4: the norm of a vector, \left\| u \right\|.
+  '\\|': '‖',
   '.': '',
   '\\{': '{',
   '\\}': '}',
@@ -149,6 +161,9 @@ const RELATIONS = new Set([
   '⟺',
   '∈',
   '∉',
+  '∥',
+  '⊥',
+  '\u2261',
 ]);
 const BINARY = new Set(['+', '−', '×', '·', '±', '÷']);
 
@@ -306,6 +321,9 @@ class Parser {
       case 'bar':
       case 'overline':
         return { t: 'overline', body: this.parseArg() };
+      case 'overrightarrow':
+      case 'vec':
+        return { t: 'overline', body: this.parseArg(), arrow: true };
       case 'text':
       case 'textrm':
       case 'mathrm':
@@ -456,7 +474,7 @@ function normalize(node: MathNode): MathNode {
     case 'sqrt':
       return { t: 'sqrt', body: normalize(node.body) };
     case 'overline':
-      return { t: 'overline', body: normalize(node.body) };
+      return { t: 'overline', body: normalize(node.body), ...(node.arrow && { arrow: true as const }) };
     case 'fenced':
       return { ...node, body: normalize(node.body) };
     case 'scripts':

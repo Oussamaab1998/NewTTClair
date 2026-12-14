@@ -41,6 +41,10 @@ import {
 import { partContext, type LoadedExercise } from '../../../content/loader';
 import { HELP_SOURCES } from '../../../content/help/help';
 import { appPaperQuestions, pinnedMath } from '../../../content/paper';
+import { ComponentHost } from '../../../components/ComponentHost';
+import type { ComponentEvent } from '../../../components/contract';
+import { pinnedFigure } from '../../../hybrid/figure';
+import { boardVectorArrows, withArrows } from '../../../hybrid/vectorArrows';
 import type { Mover, Templates } from '../../../hybrid/mover';
 import type { DoneRecord } from '../../../state/doneParts';
 import type { KeyValueStore } from '../../../storage/kv';
@@ -74,6 +78,9 @@ import {
   type TeacherAi,
 } from './teacher';
 import { useHybridSession } from './useHybridSession';
+
+/** A figure the registry refuses shows its neutral fallback; the board goes on. */
+const noFigureError = () => {};
 import { AiHelpContext, useAiHelp } from './aihelp/useAiHelp';
 import type { AiBudget } from '../../../ai/budget/monthly';
 import type { Event } from '../../../telemetry/events';
@@ -467,6 +474,30 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
   const pinnedDefinition =
     writing || s.frame?.type === 'cards' ? definition : null;
   const pinnedGoal = writing ? s.target : null;
+  // A plane figure (pack G1, mockup A «Figure épinglée»): pinned as a strip
+  // above the board on every step; a tap opens it, a tap on a point or a
+  // segment writes its name on his line. Its events go to the board's log.
+  const geoFigure = useMemo(
+    () => pinnedFigure(p.loaded, p.questionId),
+    [p.loaded, p.questionId],
+  );
+  const figureAt = useRef({ note: s.note, stepId: 'solo', questionId: '' });
+  figureAt.current = {
+    note: s.note,
+    stepId: s.solo ? 'solo' : s.frame?.frameId ?? 'solo',
+    questionId: s.ctx.questionId,
+  };
+  const onFigureEvent = useCallback((e: ComponentEvent) => {
+    const f = figureAt.current;
+    f.note({
+      t: 'component_event',
+      questionId: f.questionId,
+      stepId: f.stepId,
+      component: e.component,
+      name: e.name,
+      payload: e.payload,
+    });
+  }, []);
   // The line step the solo sheet writes for (its keys: C(n,k), x...).
   const soloKey = useMemo(() => {
     const done = s.state.solo?.done ?? [];
@@ -478,6 +509,16 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
     }
     return null;
   }, [s.ctx, s.state]);
+  // Pack V1 (mockup A): after «Vérifier» on a vector step, the pinned figure
+  // draws his last line's arrows (a wrong side dashed); never while he types.
+  const vectorKey = s.solo ? soloKey : step?.frame.type === 'lines' ? step.frame.key : null;
+  const pinnedSpec = useMemo(() => {
+    if (!geoFigure) {
+      return null;
+    }
+    const arrows = boardVectorArrows(s.ctx.pack.main?.graph, vectorKey, s.solo ? s.sheet : s.card);
+    return withArrows(geoFigure, arrows);
+  }, [geoFigure, s.ctx, vectorKey, s.solo, s.sheet, s.card]);
   // His solo lines that finished a step (the hand-over's green card).
   const soloLines = s.sheet
     .filter(x => x.reason === 'solo_credit')
@@ -539,6 +580,17 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
               onSelect={setTab}
             />
           </View>
+          {!touring && pinnedSpec && (
+            <View style={styles.figureStrip} testID="hybrid-figure">
+              <ComponentHost
+                spec={pinnedSpec}
+                defaultInstanceId="pinned-figure"
+                mode="interactive"
+                onEvent={onFigureEvent}
+                onError={noFigureError}
+              />
+            </View>
+          )}
           {/* What the statement asks to show, pinned while he writes lines (D97). */}
           {!touring &&
             !(solo && handoff) &&
@@ -865,6 +917,10 @@ const styles = StyleSheet.create({
     writingDirection: 'ltr',
   },
   goalMath: { flex: 1 },
+  figureStrip: {
+    marginHorizontal: theme.layout.gutter,
+    marginBottom: theme.space.xs,
+  },
   main: { flex: 1 },
   mainContent: {
     padding: theme.layout.gutter,

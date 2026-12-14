@@ -79,6 +79,8 @@ Within reach this way: 4sab-int-3 B2a, B2b, B3b, B4b, B5b; 4sab-int-4 B2a, B3b; 
 
 ## 7. `comp.AreaUnderCurve`: mockup only
 
+*2026-12-11, owner «Yes, A for both»: build mockup A «Les quatre bords», with B's tap-to-hatch as a mode; C later (DECISIONS, D128 notes).*
+
 A new screen (the shaded region between a curve, the axis or another curve, and two vertical lines; its sign, its unit square). Not built: three options in one static HTML file, `docs/content/mockups/area-under-curve-mockups.html`, on real exercises, for the owner's yes. Until then the area's **value** is played by `int_value` with `area` and `unit` (the computation lines); the region itself is the screen's job.
 
 ## 8. Shared files touched (small, targeted edits)

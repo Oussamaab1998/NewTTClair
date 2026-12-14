@@ -48,10 +48,12 @@
  */
 
 import {
+  PLACEHOLDERS,
   parseExpression,
   precedence,
   type Node as Expr,
 } from '../../engine/expression';
+import { GEO_WORDS } from '../../engine/geoWords';
 
 export type Node =
   | { k: 'sym'; v: string; lock?: true }
@@ -67,8 +69,10 @@ export type Node =
   /**
    * C(n, r): r chosen among n, drawn C with n below and r above (C_n^r).
    * With `f: 'A'` it is A(n, r), the arrangements, drawn and read the same way.
+   * With `f: 'V'` (pack V2) it is a vector's components as a column, n on
+   * top (x) and r below (y), written col(x;y).
    */
-  | { k: 'choose'; n: Node[]; r: Node[]; f?: 'A'; lock?: true }
+  | { k: 'choose'; n: Node[]; r: Node[]; f?: 'A' | 'V'; lock?: true }
   /** A blank of a scaffold: he writes in it; it is never locked. */
   | { k: 'hole'; fill: Node[] }
   /**
@@ -197,6 +201,8 @@ export const SYMBOLS = [
   '\u03BC',
   '\u03C6',
   '\u03C9',
+  // Pack B2.2 (`tpl.polynomial`): Δ, on a trinôme step only (keys.ts).
+  '\u0394',
   // Pack B1 (`line.solution_set`): sets as the books write them, on a step
   // that reads sets only (keys.ts SET_ROWS). ∨ is «ou» (drawn «ou»).
   '\u2228',
@@ -218,6 +224,53 @@ export const SYMBOLS = [
   'J',
   'K',
   'L',
+  // Pack B2 (`line.capital_letters`): the paper's capital unknowns (X = x²,
+  // a system in X and Y, a length L, a bound M, P = −5,5X + 92,2) and
+  // Cramer's determinants D, Dx, Dy; one key each, shown only on a step that
+  // declares them (lineLetters.ts CAPITAL_LETTERS).
+  'X',
+  'Y',
+  'Z',
+  'M',
+  'P',
+  'D',
+  // Pack G1 (`tpl.geo_values`, `tpl.geo_claims`, `tpl.areas`): the figure's
+  // other point names, the angle mark ∠ABC, °, the area 𝒜(ABC), and the
+  // claims' ∥ and ⊥; shown only on a step about a figure (keys.ts GEO).
+  'A',
+  'B',
+  'C',
+  'E',
+  'F',
+  'G',
+  'H',
+  'N',
+  'O',
+  'Q',
+  'R',
+  'T',
+  'U',
+  'V',
+  'W',
+  '∠',
+  '°',
+  '\u{1D49C}',
+  '∥',
+  '⊥',
+  // Pack F (`line.angle`, `line.trig_solve`): ≡ … [2π] on an angle line,
+  // «k ∈ ℤ» on an equation line, and the vectors u, v, w of a pair chip
+  // «(−u,2v)» (pairTiles.ts); shown only on those steps (keys.ts).
+  '\u2261',
+  '\u2124',
+  'u',
+  'v',
+  'w',
+  // Pack V4 (`tpl.ps_values`): the scalar product «→AB · →AC», on a
+  // scalar-product step only (keys.ts PS_ROW).
+  '\u00B7',
+  // Pack G1: the claim words (« parallélogramme », « médiatrice de »), one
+  // token each with its spaces, shown only on a step whose claims use them.
+  ...GEO_WORDS,
 ] as const;
 export type Sym = (typeof SYMBOLS)[number];
 
@@ -237,6 +290,15 @@ export const FN_KEYS = [
   'arctan',
   'log',
   'floor',
+  // Pack J: the conjugate, written conj(z), shown z with a bar (complex steps only).
+  'conj',
+  // Pack V1: the vector, written vec(AB), shown AB with its arrow (vector steps only).
+  'vec',
+  // Pack V4: the norm ‖u‖ (written norm(u)) and cos⁻¹ (written arccos(x)), scalar-product steps only.
+  'norm',
+  'arccos',
+  // Pack V2: det(→u ; →v), repère steps only.
+  'det',
 ] as const;
 export type Fn = (typeof FN_KEYS)[number];
 export const isFnKey = (k: unknown): k is Fn =>
@@ -254,6 +316,8 @@ export type Key =
   | 'choose'
   /** An empty A(n, r) (arrangements), the cursor in n. */
   | 'arrange'
+  /** Pack V2: an empty column of components, the cursor on top. */
+  | 'col'
   /** « lim » with an empty subscript, the cursor in it. */
   | 'lim'
   | 'left'
@@ -347,7 +411,7 @@ function setSlot(
 }
 
 const make = (
-  key: 'frac' | 'pow' | 'group' | 'choose' | 'arrange' | 'lim' | Fn,
+  key: 'frac' | 'pow' | 'group' | 'choose' | 'arrange' | 'col' | 'lim' | Fn,
 ): Node =>
   key === 'lim'
     ? { k: 'lim', at: [] }
@@ -359,12 +423,14 @@ const make = (
     ? { k: 'choose', n: [], r: [] }
     : key === 'arrange'
     ? { k: 'choose', n: [], r: [], f: 'A' }
+    : key === 'col'
+    ? { k: 'choose', n: [], r: [], f: 'V' }
     : isFnKey(key)
     ? { k: 'group', body: [], fn: key }
     : { k: 'group', body: [] };
 
 /** The letter of a C(n, r) node: C, or A for arrangements. */
-const chooseLetter = (n: { f?: 'A' }): 'C' | 'A' => n.f ?? 'C';
+const chooseLetter = (n: { f?: 'A' | 'V' }): 'C' | 'A' | 'col' => (n.f === 'V' ? 'col' : n.f ?? 'C');
 
 const isSym = (n: Node | undefined, ...vs: string[]) =>
   n?.k === 'sym' && vs.includes(n.v);
@@ -380,8 +446,8 @@ export const RELATION_SYMS = [
   '\u21D4',
   '\u21D2',
 ] as const;
-/** "=" and the relations: what splits a written line into sides. */
-const EDGES: readonly string[] = ['=', ...RELATION_SYMS];
+/** "=" and the relations: what splits a written line into sides (pack F2: ≡ … [2π] too). */
+const EDGES: readonly string[] = ['=', '\u2261', ...RELATION_SYMS];
 const isEdgeKey = (key: unknown): boolean =>
   typeof key === 'string' && EDGES.includes(key);
 
@@ -666,11 +732,21 @@ function down(s: EditorState): EditorState {
     if (step.slot === 'num') {
       return moveTo(s, [...outer, { i: step.i, slot: 'den' }]);
     }
-    if (step.slot === 'r') {
+    // Pack V2: a column has x on top (n), y below (r).
+    if (step.slot === 'n' && isColumn(root, outer, step.i)) {
+      return moveTo(s, [...outer, { i: step.i, slot: 'r' }]);
+    }
+    if (step.slot === 'r' && !isColumn(root, outer, step.i)) {
       return moveTo(s, [...outer, { i: step.i, slot: 'n' }]);
     }
   }
   return s;
+}
+
+/** Is the node at `i` of the slot `path` a column of components (pack V2)? */
+function isColumn(root: Node[], path: readonly PathStep[], i: number): boolean {
+  const n = getSlot(root, path)[i];
+  return n?.k === 'choose' && n.f === 'V';
 }
 
 /** ↑: enter the exponent next to the cursor, or go from a denominator to its
@@ -700,8 +776,12 @@ function up(s: EditorState): EditorState {
         { i: step.i, slot: 'num' },
       ]);
     }
-    if (step.slot === 'n') {
-      return moveTo(s, [...cursor.path.slice(0, k), { i: step.i, slot: 'r' }]);
+    const outer = cursor.path.slice(0, k);
+    if (step.slot === 'r' && isColumn(root, outer, step.i)) {
+      return moveTo(s, [...outer, { i: step.i, slot: 'n' }]);
+    }
+    if (step.slot === 'n' && !isColumn(root, outer, step.i)) {
+      return moveTo(s, [...outer, { i: step.i, slot: 'r' }]);
     }
   }
   return s;
@@ -752,6 +832,10 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
   // "=" and the relations live at the top level: typed in a slot, they leave every structure.
   if (isEdgeKey(key) && path.length > 0) {
     return applyPlain({ root, cursor: { path: [], at: path[0]!.i + 1 } }, key);
+  }
+  // Pack V2: «;» on a column's top component goes down to the second one.
+  if (key === ';' && last?.slot === 'n' && isColumn(root, parent, last.i)) {
+    return down(s);
   }
   // In a lim's subscript, + or − after a number or a ")" is the side: ⁺ or ⁻.
   if (
@@ -833,6 +917,7 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
     case 'group':
     case 'choose':
     case 'arrange':
+    case 'col':
     case 'lim':
     case 'ln':
     case 'sqrt':
@@ -842,7 +927,12 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
     case 'tan':
     case 'arctan':
     case 'log':
-    case 'floor': {
+    case 'floor':
+    case 'conj':
+    case 'vec':
+    case 'norm':
+    case 'arccos':
+    case 'det': {
       if (!writable(root, path)) {
         return s;
       }
@@ -860,7 +950,8 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
         cursor: { path: [...path, { i: at, slot: slotsOf(node)[0]! }], at: 0 },
         // The undo chip of the analysis lines (no C(n, r) or A(n, r) key there).
         ...(key !== 'choose' &&
-          key !== 'arrange' && {
+          key !== 'arrange' &&
+          key !== 'col' && {
             change:
               key === 'frac'
                 ? ('fraction' as const)
@@ -1246,7 +1337,8 @@ export function toLine(nodes: readonly Node[]): string {
         case 'group':
           return `${n.fn ?? n.name ?? ''}(${toLine(n.body)})`;
         case 'choose':
-          return `${chooseLetter(n)}(${toLine(n.n)},${toLine(n.r)})`;
+          // Pack V2: the column's two components, «;» between them (a comma may be a decimal).
+          return n.f === 'V' ? `col(${toLine(n.n)};${toLine(n.r)})` : `${chooseLetter(n)}(${toLine(n.n)},${toLine(n.r)})`;
         case 'hole':
           return oneAtom(n.fill) ? toLine(n.fill) : `(${toLine(n.fill)})`;
         case 'lim':
@@ -1293,6 +1385,24 @@ export function deserialize(raw: string): Node[] | null {
       if (c === undefined || c === ')' || c === '/') {
         return nodes;
       }
+      // A claim word (pack G1), before the letters it is made of.
+      const word = GEO_WORDS.find(w => raw.startsWith(w, i));
+      if (word) {
+        nodes.push({ k: 'sym', v: word });
+        i += word.length;
+        continue;
+      }
+      // Pack V2: a column "col((x),(y))", before the symbols.
+      if (raw.startsWith('col((', i)) {
+        i += 3;
+        expect('(');
+        const n = slot();
+        expect(',');
+        const r = slot();
+        expect(')');
+        nodes.push({ k: 'choose', n, r, f: 'V' });
+        continue;
+      }
       // A function group, before the symbols ("tan(" is not t, a, n).
       const fn = FN_KEYS.find(f => raw.startsWith(`${f}(`, i));
       if (fn) {
@@ -1317,9 +1427,13 @@ export function deserialize(raw: string): Node[] | null {
         nodes.push({ k: 'group', body: slot(), name: c });
         continue;
       }
-      if (symbols.includes(c)) {
-        nodes.push({ k: 'sym', v: c });
-        i += 1;
+      // "C((n),(r))" before the point names C and A (pack G1).
+      const choose = (c === 'C' || c === 'A') && raw.startsWith('((', i + 1);
+      // 𝒜 is two UTF-16 units (pack G1).
+      const wide = raw.codePointAt(i)! > 0xffff ? String.fromCodePoint(raw.codePointAt(i)!) : c;
+      if (!choose && symbols.includes(wide)) {
+        nodes.push({ k: 'sym', v: wide });
+        i += wide.length;
       } else if (c === '^') {
         i += 1;
         nodes.push({ k: 'pow', exp: slot() });
@@ -1573,8 +1687,12 @@ interface AstCtx {
 
 const PLAIN: AstCtx = { parts: new Map(), comma: false };
 
-/** Names the parser reads as variables while a C( ) or a "!" is held aside. */
-const HELD = ['Q', 'U', 'V', 'W', 'Y', 'Z', 'B', 'D', 'F', 'G', 'H', 'J'];
+/**
+ * Names the parser reads as variables while a C( ), a "!", ∞, α or a
+ * printed f(…) is held aside: private-use characters no student types (pack
+ * B2, `line.capital_letters`: X, Y, L are his own letters on some steps).
+ */
+const HELD = PLACEHOLDERS;
 
 /** Index of the ")" that closes the "(" at `open`, or -1. */
 function closing(s: string, open: number): number {

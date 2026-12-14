@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntervalBuilder: three mockups (pack B2)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1150px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt.rec h2::after { content: "  \2605  recommandé"; color: #1f6b33; font-size: 13px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 90px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 14px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 4px; font-size: 15px; line-height: 1.4; }
+  .tutor { margin: 6px 16px 4px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 15px; direction: rtl; text-align: right; line-height: 1.5; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #998; font-size: 11px; }
+  .math { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; text-align: center; padding: 2px 0 6px; }
+  .bar { display: flex; gap: 8px; padding: 8px 16px 16px; }
+  .btn { flex: 1; text-align: center; padding: 12px 0; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1.5px solid #2f5ea8; color: #2f5ea8; background: #fff; }
+  .btn.main { background: #2f5ea8; color: #fff; }
+  .btn.sm { flex: none; padding: 10px 12px; font-size: 13px; }
+  .fb { margin: 4px 16px 6px; padding: 8px 10px; border-radius: 10px; font-size: 14px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.35; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .fb.no { background: #fbe9e4; color: #9a3412; }
+  .fb .ic { font-weight: 700; font-size: 16px; width: 20px; text-align: center; flex: none; }
+  .legend { font-size: 12px; color: #666; padding: 0 16px 6px; line-height: 1.4; }
+  .tools { display: flex; gap: 6px; padding: 2px 16px 4px; flex-wrap: wrap; }
+  .tool { padding: 7px 10px; border-radius: 9px; border: 1px solid #ccd; background: #fff; font-size: 13px; }
+  .tool.on { border: 2px solid #2f5ea8; background: #eef2fa; }
+  .tool b { font-family: "Times New Roman", serif; font-size: 16px; }
+  .typed { margin: 4px 16px; padding: 8px 10px; border: 1.5px solid #7a8aa8; border-radius: 10px; background: #fff; direction: ltr; font-family: "Times New Roman", serif; font-size: 17px; }
+  .typed .cur { display: inline-block; width: 1.5px; height: 18px; background: #2f5ea8; vertical-align: middle; }
+  .pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 4px 16px 4px; }
+  .pad div { text-align: center; padding: 9px 0; border-radius: 9px; background: #fff; border: 1px solid #ccd; font-size: 16px; font-family: "Times New Roman", serif; }
+  .pad div.k { background: #eef2fa; font-family: sans-serif; font-size: 13px; }
+  .note { font-size: 12.5px; color: #555; margin-top: 2px; line-height: 1.45; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; }
+  .reco { background: #fff; border: 2px solid #2e8b47; border-radius: 12px; padding: 14px 16px; max-width: 1150px; font-size: 14px; line-height: 1.5; margin-top: 10px; }
+  .reco ul { margin: 6px 0 0; padding-left: 20px; }
+  code { background: #f3f1ea; padding: 0 4px; border-radius: 4px; font-size: 12.5px; }
+  svg { display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<h1>«Représenter sur une droite graduée»: three options (comp.IntervalBuilder, pack B2, not built)</h1>
+<p class="lead">Two real questions from our own exercises. <b>1s-num2-1</b> Q 6a (1ère): from −1 ≤ 2x − 3 ≤ 1/2, show that x ∈ [1 ; 7/4], then <i>represent this interval on a graduated line</i>. <b>1s-eq-3</b> Q 1b (1ère): solve |x + 1| &gt; 2 and give the solutions as intervals, which is ]−∞ ; −3[ ∪ ]1 ; +∞[. The engine computes the set; the content only says which line to draw (its window and its step). A closed end is a bracket turned towards the inside and an open end a bracket turned outside, as on the Tunisian paper, with the word «fermé / ouvert» under it: shape and text, not colour alone. Nothing is computed while a finger moves: a tap puts or changes one end, and the engine judges on «Vérifier». Derja lines are drafts: <b>reviewed: false</b>.</p>
+
+<div class="row">
+
+<!-- ======================= A ======================= -->
+<div class="opt rec">
+  <h2>A. Poser les bornes</h2>
+  <p class="why">The line is drawn with its ticks (here every 1/4). He taps a tick to put an end, and taps the end again to turn it from «fermé» to «ouvert»; a third tap removes it. The part between two ends is shaded. «← −∞» and «+∞ →» give an end that runs off the line, and «+ morceau» starts the second piece of a union. ◀ ▶ move the chosen end by one tick, for small fingers.</p>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 1 · Q 6a · droite</span><span>2 bornes</span></div>
+    <div class="q">Représenter l'intervalle sur une droite graduée :</div>
+    <div class="math">x ∈ [1 ; 7/4]</div>
+    <svg width="343" height="118" viewBox="0 0 343 118" font-family="Times New Roman, serif">
+      <line x1="10" y1="56" x2="332" y2="56" stroke="#333" stroke-width="1.6"/>
+      <polygon points="333,56 325,52 325,60" fill="#333"/>
+      <!-- ticks every 1/4 from -1/2 to 5/2 ; 1 unit = 100 px ; x=0 at 60 -->
+      <g stroke="#333">
+        <line x1="10" y1="51" x2="10" y2="61"/><line x1="35" y1="51" x2="35" y2="61"/>
+        <line x1="60" y1="47" x2="60" y2="65" stroke-width="1.6"/><line x1="85" y1="51" x2="85" y2="61"/><line x1="110" y1="51" x2="110" y2="61"/><line x1="135" y1="51" x2="135" y2="61"/>
+        <line x1="160" y1="47" x2="160" y2="65" stroke-width="1.6"/><line x1="185" y1="51" x2="185" y2="61"/><line x1="210" y1="51" x2="210" y2="61"/><line x1="235" y1="51" x2="235" y2="61"/>
+        <line x1="260" y1="47" x2="260" y2="65" stroke-width="1.6"/><line x1="285" y1="51" x2="285" y2="61"/><line x1="310" y1="51" x2="310" y2="61"/>
+      </g>
+      <g font-size="14" text-anchor="middle" fill="#333"><text x="60" y="84">0</text><text x="160" y="84">1</text><text x="260" y="84">2</text></g>
+      <!-- shaded [1 ; 7/4] -->
+      <rect x="160" y="50" width="75" height="12" fill="#2f5ea8" opacity="0.28"/>
+      <line x1="160" y1="56" x2="235" y2="56" stroke="#2f5ea8" stroke-width="4"/>
+      <!-- bracket [ at 1 (closed: turned inside) -->
+      <path d="M 166 40 L 160 40 L 160 72 L 166 72" fill="none" stroke="#2f5ea8" stroke-width="3"/>
+      <!-- bracket ] at 7/4 (closed), selected -->
+      <circle cx="235" cy="56" r="19" fill="none" stroke="#9cc0f5" stroke-width="3"/>
+      <path d="M 229 40 L 235 40 L 235 72 L 229 72" fill="none" stroke="#2f5ea8" stroke-width="3"/>
+      <g font-size="12" font-family="sans-serif" text-anchor="middle" fill="#555"><text x="160" y="104">1 · fermé</text><text x="235" y="104">7/4 · fermé</text></g>
+    </svg>
+    <div class="tools"><span class="tool">← −∞</span><span class="tool">+∞ →</span><span class="tool">+ morceau</span><span class="tool"><b>◀</b></span><span class="tool"><b>▶</b></span></div>
+    <div class="fb ok"><span class="ic">✓</span><span>Juste : les deux bornes sont fermées.</span></div>
+    <div class="tutor">باهي. توّا اكتبو كيما تكتبو في الورقة.<small>derja draft, reviewed: false</small></div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Vérifier</div></div>
+  </div>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 3 · Q 1b · droite</span><span>2 morceaux</span></div>
+    <div class="q">Résoudre dans ℝ, puis représenter les solutions :</div>
+    <div class="math">|x + 1| &gt; 2</div>
+    <svg width="343" height="118" viewBox="0 0 343 118" font-family="Times New Roman, serif">
+      <line x1="10" y1="56" x2="332" y2="56" stroke="#333" stroke-width="1.6"/>
+      <polygon points="333,56 325,52 325,60" fill="#333"/>
+      <!-- 1 unit = 40 px ; x=0 at 186 ; ticks -4..3 -->
+      <g stroke="#333"><line x1="26" y1="50" x2="26" y2="62"/><line x1="66" y1="50" x2="66" y2="62"/><line x1="106" y1="50" x2="106" y2="62"/><line x1="146" y1="50" x2="146" y2="62"/><line x1="186" y1="46" x2="186" y2="66" stroke-width="1.6"/><line x1="226" y1="50" x2="226" y2="62"/><line x1="266" y1="50" x2="266" y2="62"/><line x1="306" y1="50" x2="306" y2="62"/></g>
+      <g font-size="14" text-anchor="middle" fill="#333"><text x="26" y="84">−4</text><text x="66" y="84">−3</text><text x="106" y="84">−2</text><text x="146" y="84">−1</text><text x="186" y="84">0</text><text x="226" y="84">1</text><text x="266" y="84">2</text><text x="306" y="84">3</text></g>
+      <!-- piece 1: ]-inf ; -3[  -->
+      <rect x="10" y="50" width="56" height="12" fill="#2f5ea8" opacity="0.28"/><line x1="10" y1="56" x2="66" y2="56" stroke="#2f5ea8" stroke-width="4"/>
+      <path d="M 72 40 L 66 40 L 66 72 L 72 72" fill="none" stroke="#c2410c" stroke-width="3"/>
+      <rect x="58" y="24" width="20" height="14" rx="7" fill="#c2410c"/><text x="68" y="35" font-size="11" fill="#fff" text-anchor="middle" font-family="sans-serif">✗</text>
+      <!-- piece 2: ]1 ; +inf[ -->
+      <rect x="226" y="50" width="106" height="12" fill="#2f5ea8" opacity="0.28"/><line x1="226" y1="56" x2="330" y2="56" stroke="#2f5ea8" stroke-width="4"/>
+      <path d="M 220 40 L 226 40 L 226 72 L 220 72" fill="none" stroke="#2f5ea8" stroke-width="3"/>
+      <g font-size="12" font-family="sans-serif" text-anchor="middle" fill="#555"><text x="24" y="104">−∞</text><text x="92" y="104">−3 · fermé</text><text x="226" y="104">1 · ouvert</text><text x="314" y="104">+∞</text></g>
+    </svg>
+    <div class="tools"><span class="tool">← −∞</span><span class="tool">+∞ →</span><span class="tool on">+ morceau</span><span class="tool"><b>◀</b></span><span class="tool"><b>▶</b></span></div>
+    <div class="fb no"><span class="ic">✗</span><span>La borne −3 : est-ce que x = −3 vérifie l'inéquation ?</span></div>
+    <div class="math">|−3 + 1| = 2</div>
+    <div class="tutor">هنا <bdi dir="ltr">inégalité stricte</bdi>، والعدد هذا يعطي المساواة بالضبط: إذن ما يدخلش.<small>derja draft, reviewed: false</small></div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Vérifier</div></div>
+  </div>
+
+  <div class="note"><b>What the engine checks:</b>
+    <ul>
+      <li>His drawing is read into the same set the typed lines use (<code>src/engine/intervals.ts</code>, pack B1), then compared with the engine's set (<code>sameTruthSet</code>).</li>
+      <li>A wrong end gets the reason in words: an end on the wrong tick («l'abscisse 7/4 tombe entre 1,5 et 2»), closed in place of open (the test of that very number, as above), a piece missing, ∞ on the wrong side.</li>
+      <li>A tap snaps to the nearest tick of the content's step (1, 1/2, 1/4); an end that is not on a tick (√3) is put by a typed value and drawn at its place, with its label.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================= B ======================= -->
+<div class="opt">
+  <h2>B. Garder les morceaux</h2>
+  <p class="why">The line is already cut at the key values (the ones he found in the lines before, or the ones the paper gives). Each piece between two values, and each value itself, is a button. He taps the pieces and the points that are solutions. It is quick and there is nothing to aim at, but the values are given, so placing 7/4 on the line (the point of Q 6a) is no longer his work.</p>
+  <div class="phone">
+    <div class="top"><span>Ex. 3 · Q 1b · droite</span><span>morceaux</span></div>
+    <div class="q">Touche les morceaux qui sont solutions :</div>
+    <div class="math">|x + 1| &gt; 2</div>
+    <svg width="343" height="150" viewBox="0 0 343 150" font-family="Times New Roman, serif">
+      <line x1="10" y1="40" x2="332" y2="40" stroke="#333" stroke-width="1.6"/>
+      <polygon points="333,40 325,36 325,44" fill="#333"/>
+      <g stroke="#333"><line x1="110" y1="32" x2="110" y2="48" stroke-width="1.6"/><line x1="230" y1="32" x2="230" y2="48" stroke-width="1.6"/></g>
+      <g font-size="15" text-anchor="middle" fill="#333"><text x="110" y="24">−3</text><text x="230" y="24">1</text></g>
+      <!-- piece buttons -->
+      <rect x="12" y="62" width="80" height="40" rx="10" fill="#dfe8f7" stroke="#2f5ea8" stroke-width="2"/><text x="52" y="87" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1d2433">✓ gardé</text>
+      <rect x="130" y="62" width="80" height="40" rx="10" fill="#fff" stroke="#b8bcc6" stroke-dasharray="4 3"/><text x="170" y="87" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#9aa0ab">non</text>
+      <rect x="248" y="62" width="84" height="40" rx="10" fill="#dfe8f7" stroke="#2f5ea8" stroke-width="2"/><text x="290" y="87" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#1d2433">✓ gardé</text>
+      <!-- point buttons -->
+      <circle cx="110" cy="82" r="15" fill="#fff" stroke="#b8bcc6" stroke-dasharray="4 3"/><text x="110" y="86" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#9aa0ab">non</text>
+      <circle cx="230" cy="82" r="15" fill="#fff" stroke="#b8bcc6" stroke-dasharray="4 3"/><text x="230" y="86" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#9aa0ab">non</text>
+      <g font-size="12" font-family="sans-serif" text-anchor="middle" fill="#555"><text x="55" y="122">x &lt; −3</text><text x="110" y="122">−3</text><text x="170" y="122">entre</text><text x="230" y="122">1</text><text x="288" y="122">x &gt; 1</text></g>
+      <!-- result line -->
+      <line x1="10" y1="140" x2="110" y2="140" stroke="#2f5ea8" stroke-width="4"/><line x1="230" y1="140" x2="332" y2="140" stroke="#2f5ea8" stroke-width="4"/>
+    </svg>
+    <div class="fb ok"><span class="ic">✓</span><span>Juste. Écris maintenant S avec des intervalles.</span></div>
+    <div class="tutor">جرّب عدد من كل قطعة: إذا يخدم، القطعة الكل تخدم.<small>derja draft, reviewed: false</small></div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Vérifier</div></div>
+  </div>
+  <div class="note"><b>Same engine.</b> Each piece is tested by the engine at one inner point and each cut value on its own, so a wrong piece can be named. It fits an inequation (its key values come from his own work), less a «représenter l'intervalle» question. It could be the help picture of A («ما نعرفش», level 2).</div>
+</div>
+
+<!-- ======================= C ======================= -->
+<div class="opt">
+  <h2>C. Écrire, puis voir</h2>
+  <p class="why">He types the set with the keys we already have (pack B1: [ ] ; ∪ ∞), and the line is drawn from what he typed, when he stops typing. The engine judges the typed set, and the drawing helps him read it back. It is the least new work, but it turns the question around: the paper asks him to draw, and here he only looks at a drawing.</p>
+  <div class="phone">
+    <div class="top"><span>Ex. 1 · Q 6a · droite</span><span>écrire</span></div>
+    <div class="q">Écris l'intervalle ; la droite le montre :</div>
+    <div class="typed">x ∈ [1 ; 7/4[<span class="cur"></span></div>
+    <svg width="343" height="96" viewBox="0 0 343 96" font-family="Times New Roman, serif">
+      <line x1="10" y1="40" x2="332" y2="40" stroke="#333" stroke-width="1.6"/>
+      <polygon points="333,40 325,36 325,44" fill="#333"/>
+      <g stroke="#333"><line x1="60" y1="31" x2="60" y2="49" stroke-width="1.6"/><line x1="160" y1="31" x2="160" y2="49" stroke-width="1.6"/><line x1="260" y1="31" x2="260" y2="49" stroke-width="1.6"/><line x1="235" y1="35" x2="235" y2="45"/></g>
+      <g font-size="14" text-anchor="middle" fill="#333"><text x="60" y="68">0</text><text x="160" y="68">1</text><text x="260" y="68">2</text></g>
+      <rect x="160" y="34" width="75" height="12" fill="#2f5ea8" opacity="0.28"/><line x1="160" y1="40" x2="235" y2="40" stroke="#2f5ea8" stroke-width="4"/>
+      <path d="M 166 24 L 160 24 L 160 56 L 166 56" fill="none" stroke="#2f5ea8" stroke-width="3"/>
+      <path d="M 241 24 L 235 24 L 235 56 L 241 56" fill="none" stroke="#c2410c" stroke-width="3"/>
+      <g font-size="12" font-family="sans-serif" text-anchor="middle" fill="#555"><text x="160" y="88">1 · fermé</text><text x="238" y="88">7/4 · ouvert ✗</text></g>
+    </svg>
+    <div class="fb no"><span class="ic">✗</span><span>7/4 : regarde l'inégalité du départ, large ou stricte ?</span></div>
+    <div class="pad"><div>[</div><div>]</div><div>;</div><div>∪</div><div>∞</div><div class="k">⌫</div><div>1</div><div>4</div><div>7</div><div>/</div><div>−</div><div class="k">OK</div></div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Vérifier</div></div>
+  </div>
+  <div class="note"><b>Almost nothing new:</b> the typed set is today's <code>line.solution_set</code>; only the drawing is new. Good as the picture under every typed set in 1ère and 2ème, but it does not answer «représenter».</div>
+</div>
+
+</div>
+
+<div class="reco"><b>Recommended: A «Poser les bornes».</b>
+<ul>
+  <li><b>It is what the paper asks:</b> «représenter sur une droite graduée» means placing the ends and choosing the brackets; A makes him do exactly that, and placing 7/4 between 1 and 2 is part of the skill.</li>
+  <li><b>It is light:</b> one tap per end, one tap to switch fermé / ouvert, ◀ ▶ for small fingers; nothing moves under the finger, and the engine judges on «Vérifier».</li>
+  <li><b>It reuses what we have:</b> the drawing is read into the sets of <code>src/engine/intervals.ts</code> (pack B1) and judged by <code>sameTruthSet</code>; the tap and snap are pack C's <code>GridPlacer</code> rule on one axis, as G0's line has it.</li>
+  <li><b>It sits on pack G0's graduated line</b> (placing a point on a line, <code>comp.PointPlacer</code>, being built now): A adds the brackets and the shaded pieces on top of it.</li>
+  <li>B's pieces can be the help picture of an inequation step, and C's drawing can sit under a typed set in 1ère, both later and only if students need them.</li>
+</ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,820 @@
+[
+  {
+    "id": "s3_same_sign_coeffs",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "Coefficients made equal instead of opposite before adding.",
+    "signature": "6y + 6y = 12y",
+    "title": "Des coefficients égaux au lieu d'opposés",
+    "why": "Pour qu'une lettre disparaisse en additionnant, ses deux coefficients doivent être opposés : un positif et un négatif.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي تزيدهم، الحرف يتنحّى؟"
+        }
+      ],
+      "simple": "En additionnant, la lettre disparaît-elle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "يلزم "
+        },
+        {
+          "fr": "opposés"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "+"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "−"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Il faut des opposés : un plus et un moins."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_check_one",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "The couple checked in one equation only (the one already used).",
+    "signature": "contrôle dans la seconde seulement",
+    "title": "Vérifier dans une seule équation",
+    "why": "Un couple solution vérifie les deux équations ; l'équation qui a servi à le trouver est toujours vérifiée, le vrai contrôle est dans l'autre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّبت "
+        },
+        {
+          "fr": "le couple"
+        },
+        {
+          "ar": " في الزوز "
+        },
+        {
+          "fr": "équations"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "As-tu essayé le couple dans les deux équations ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le contrôle"
+        },
+        {
+          "ar": " في الزوز "
+        },
+        {
+          "fr": "équations"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le contrôle se fait dans les deux équations."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_no_check",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "No check of the couple found.",
+    "signature": "S = {(2 ; 3)} sans contrôle",
+    "title": "Ne pas vérifier le couple",
+    "why": "Le contrôle prend une ligne et trouve une erreur de calcul avant qu'elle ne coûte la question.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عوّضت "
+        },
+        {
+          "fr": "le couple"
+        },
+        {
+          "ar": " باش تتأكد؟"
+        }
+      ],
+      "simple": "As-tu remplacé le couple pour vérifier ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نعوّضو "
+        },
+        {
+          "fr": "le couple"
+        },
+        {
+          "ar": " في الزوز."
+        }
+      ],
+      "simple": "On remplace le couple dans les deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_pose_plain",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "X = x and Y = y posed: the new system is not the solved one.",
+    "signature": "X = x, Y = y pour 2|x| + 3y² = 13",
+    "title": "Poser X = x",
+    "why": "Le changement d'inconnues sert à retrouver le système déjà résolu : X remplace tout ce qui est à la place de x, ici |x|, 1/(x − 1) ou x + y.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بـ "
+        },
+        {
+          "fr": "X"
+        },
+        {
+          "ar": " هذا، يرجع "
+        },
+        {
+          "fr": "(Σ)"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Avec ce X, retrouve-t-on (Σ) ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "X"
+        },
+        {
+          "ar": " هو اللي في بلاصة "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "X est ce qui est à la place de x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_pose_half",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "Only one of the two letters changed (Y = y instead of y²).",
+    "signature": "X = |x|, Y = y",
+    "title": "Changer une seule lettre",
+    "why": "Chaque inconnue du système résolu est remplacée : si y² est à la place de y, alors Y = y², sinon le système n'est pas le même.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف "
+        },
+        {
+          "fr": "3y²"
+        },
+        {
+          "ar": ": شنوّة في بلاصة "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Regarde 3y² : qu'est-ce qui est à la place de y ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "Y = y²"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Y = y²."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_signs_paired",
+    "skillId": "absolute-value",
+    "category": "math",
+    "description": "Only the couples with matching signs kept.",
+    "signature": "(2 ; √3) et (−2 ; −√3) seulement",
+    "title": "Garder les signes ensemble",
+    "why": "x et y sont trouvés séparément : chaque valeur de x va avec chaque valeur de y, ce qui donne tous les couples.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب "
+        },
+        {
+          "fr": "(2 ; −√3)"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "(Σ1)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Essaie (2 ; −√3) dans (Σ1)."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " مع كل "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Chaque x avec chaque y."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_pose_inverse",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "X = x − 1 posed for 2/(x − 1).",
+    "signature": "X = x − 1",
+    "title": "Oublier l'inverse",
+    "why": "Diviser par une expression, c'est multiplier par son inverse : le nouveau X est l'inverse de x − 1, pas x − 1.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "2/(x − 1)"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "2 × (x − 1)"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "2/(x − 1) vaut-il 2 × (x − 1) ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "X = 1/(x − 1)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "X = 1/(x − 1)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_no_condition",
+    "skillId": "writing-domain-check",
+    "category": "math",
+    "description": "The conditions x ≠ 1 and y ≥ 0 not checked at the end.",
+    "signature": "S écrit sans regarder x ≠ 1, y ≥ 0",
+    "title": "Oublier les conditions",
+    "why": "Une valeur interdite (dénominateur nul, nombre négatif sous la racine) ne peut pas être solution : on vérifie les conditions avant d'écrire S.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يخلّي المقام صفر؟"
+        }
+      ],
+      "simple": "x annule-t-il le dénominateur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نتأكدو: "
+        },
+        {
+          "fr": "x ≠ 1"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "y ≥ 0"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On vérifie : x ≠ 1, y ≥ 0."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_sqrt_inverse",
+    "skillId": "radicals",
+    "category": "math",
+    "description": "From √y = 3, y = √3 taken.",
+    "signature": "√y = 3 donne y = √3",
+    "title": "Prendre la racine au lieu du carré",
+    "why": "Si √y vaut un nombre positif, y est le carré de ce nombre : on élève au carré, on ne prend pas la racine.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "احسب "
+        },
+        {
+          "fr": "√"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": " اللي لقيتو."
+        }
+      ],
+      "simple": "Calcule la racine du y trouvé."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "√y = 3"
+        },
+        {
+          "ar": " تعطي "
+        },
+        {
+          "fr": "y = 3²"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "√y = 3 donne y = 3²."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_pose_swapped",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "X and Y swapped in the change of unknowns.",
+    "signature": "X = x − y, Y = x + y",
+    "title": "Échanger X et Y",
+    "why": "X prend la place de x dans le système résolu : c'est l'expression multipliée par le premier coefficient de chaque équation.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة مضروب في "
+        },
+        {
+          "fr": "2"
+        },
+        {
+          "ar": " في الأولى؟"
+        }
+      ],
+      "simple": "Qu'est-ce qui est multiplié par 2 dans la première ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "X = x + y"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "X = x + y."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_capitals_as_answer",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "The couple (X ; Y) given as the solution in x and y.",
+    "signature": "S = {(2 ; 3)} pour (Σ3)",
+    "title": "Donner (X ; Y) comme réponse",
+    "why": "X et Y sont des expressions de x et y : après les avoir trouvés, on revient à x et y.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "x = 2"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "x + y = 2"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "x = 2 ou x + y = 2 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نرجعو لـ "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On revient à x et y."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_isolate_divide",
+    "skillId": "algebraic-fractions",
+    "category": "math",
+    "description": "y isolated by dividing the wrong way.",
+    "signature": "2y = mx donne y = (2/m)x",
+    "title": "Diviser à l'envers",
+    "why": "Pour isoler y, on divise les deux membres par le coefficient de y : ce coefficient va au dénominateur, m reste au numérateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون قدّام "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Qui est devant y ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو على "
+        },
+        {
+          "fr": "le coefficient"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On divise par le coefficient de y."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_one_value_proof",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "One value of m tried taken as a proof for every m.",
+    "signature": "pour m = 2 ça marche",
+    "title": "Prouver avec une seule valeur",
+    "why": "Une valeur de m qui marche ne dit rien des autres ; pour tout m, on calcule avec la lettre m.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "valeur"
+        },
+        {
+          "ar": " وحدة تحكي على الكل؟"
+        }
+      ],
+      "simple": "Une valeur parle-t-elle de toutes ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحسبو بـ "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": " حرف."
+        }
+      ],
+      "simple": "On calcule avec la lettre m."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_solved_not_equiv",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "«Montrer que … équivaut» read as «résoudre».",
+    "signature": "on a trouvé x et y",
+    "title": "Confondre équivaut et résoudre",
+    "why": "Montrer que deux systèmes sont équivalents, c'est montrer qu'ils ont les mêmes solutions, sans les calculer : chaque étape se fait dans les deux sens.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السؤال يطلب "
+        },
+        {
+          "fr": "les solutions"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "équivalence"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La question demande les solutions ou l'équivalence ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "équivaut"
+        },
+        {
+          "ar": ": نفس "
+        },
+        {
+          "fr": "les solutions"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Équivaut : les mêmes solutions."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_m_zero",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "m = 0 taken as the value with no solution.",
+    "signature": "m = 0",
+    "title": "Croire que m nul empêche la solution",
+    "why": "Le système n'a pas de solution quand le coefficient de x s'annule, pas quand m s'annule ; on cherche la valeur de m qui annule ce coefficient.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب "
+        },
+        {
+          "fr": "m = 0"
+        },
+        {
+          "ar": ": فما "
+        },
+        {
+          "fr": "solution"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Essaie m = 0 : y a-t-il une solution ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحلّو "
+        },
+        {
+          "fr": "coefficient = 0"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On résout coefficient = 0."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_parallel_same",
+    "skillId": "writing-interpretation",
+    "category": "math",
+    "description": "Parallel distinct lines and the same line confused.",
+    "signature": "parallèles ou confondues",
+    "title": "Confondre parallèles et confondues",
+    "why": "Même coefficient directeur et même ordonnée à l'origine : la même droite ; seule l'ordonnée à l'origine change : deux droites parallèles distinctes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قارن "
+        },
+        {
+          "fr": "l'ordonnée à l'origine"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Compare l'ordonnée à l'origine."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نفس "
+        },
+        {
+          "fr": "a"
+        },
+        {
+          "ar": ": نقارنو "
+        },
+        {
+          "fr": "b"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Même a : on compare b."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "s3_lines_cross",
+    "skillId": "writing-interpretation",
+    "category": "math",
+    "description": "Lines with the same coefficient directeur said to cross.",
+    "signature": "sécantes en O",
+    "title": "Croire sécantes deux droites de même coefficient directeur",
+    "why": "Deux droites de même coefficient directeur sont parallèles : elles ne se coupent jamais, ou elles sont confondues.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قارن "
+        },
+        {
+          "fr": "les coefficients directeurs"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Compare les coefficients directeurs."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نفس "
+        },
+        {
+          "fr": "le coefficient directeur"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "parallèles"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Même coefficient directeur : parallèles."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-sys-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector lines: three mockups (pack V)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1180px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 110px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 18px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 2px; font-size: 15px; line-height: 1.5; }
+  .tutor { margin: 6px 16px 8px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 14px; direction: rtl; text-align: right; line-height: 1.6; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #998; font-size: 11px; }
+  .math { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 17px; text-align: center; padding: 2px 0 6px; }
+  .tutor .math { font-size: 15px; padding: 4px 0 0; }
+  svg { display: block; margin: 0 auto; }
+  .bar { display: flex; gap: 8px; padding: 8px 16px 16px; }
+  .btn { flex: 1; text-align: center; padding: 11px 0; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1.5px solid #2f5ea8; color: #2f5ea8; background: #fff; }
+  .btn.main { background: #2f5ea8; color: #fff; }
+  .btn.ghost { border-style: dashed; color: #555; border-color: #999; }
+  .fb { margin: 0 16px 6px; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .fb.no { background: #fbe9e4; color: #9a3412; }
+  .fb.info { background: #e8eef8; color: #24467e; }
+  .fb .ic { font-weight: 700; font-size: 16px; width: 20px; text-align: center; flex: none; }
+  .chip { display: inline-block; padding: 4px 9px; border-radius: 8px; background: #fff; border: 1px solid #bbb; font-size: 14px; margin: 0 4px 5px 0; font-family: "Times New Roman", serif; font-style: italic; }
+  .chips { padding: 2px 16px 2px; direction: ltr; }
+  .strip { margin: 4px 16px 4px; border: 1px solid #e0dccf; border-radius: 12px; background: #fff; position: relative; padding: 18px 0 6px; }
+  .strip.big { margin: 4px 8px; }
+  .strip .tag { position: absolute; right: 8px; top: 4px; font-size: 11px; color: #777; }
+  .legend { margin: 0 16px 4px; font-size: 12px; color: #555; direction: ltr; }
+  .sw { display: inline-block; width: 16px; height: 0; border-top: 3px solid #2e8b47; vertical-align: middle; margin-right: 3px; }
+  .sw.o { border-top: 3px dashed #c2410c; margin-left: 6px; }
+  .step { margin: 6px 16px; padding: 8px 10px; border: 1px solid #e0dccf; border-radius: 10px; background: #fff; font-size: 13px; }
+  .step .lbl { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .03em; display: flex; justify-content: space-between; }
+  .step .line { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 17px; padding: 6px 0 0; }
+  .step.ok { border-color: #2e8b47; }
+  .step.now { border: 2px solid #2f5ea8; }
+  .step.bad { border: 2px dashed #c2410c; }
+  .mark { font-style: normal; font-family: -apple-system, system-ui, sans-serif; font-size: 12px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+  .mark.ok { color: #1f6b33; }
+  .mark.no { color: #9a3412; }
+  .pad { margin: 6px 12px 4px; padding: 8px; background: #e9e7df; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; direction: ltr; }
+  .key { min-width: 30px; padding: 7px 6px; text-align: center; background: #fff; border-radius: 7px; font-size: 15px; font-family: "Times New Roman", serif; box-shadow: 0 1px 0 #bbb; }
+  .key.op { background: #f6f4ee; }
+  .key.hot { background: #2f5ea8; color: #fff; font-weight: 700; }
+  .key.hot2 { outline: 2px solid #2f5ea8; }
+  /* the arrow over a vector's name, as on paper */
+  .v { position: relative; display: inline-block; padding-top: 7px; line-height: 1; font-style: italic; }
+  .v::before { content: ""; position: absolute; left: 1px; right: 3px; top: 2px; border-top: 1.3px solid currentColor; }
+  .v::after { content: ""; position: absolute; right: -1px; top: -1px; border: 3.5px solid transparent; border-left: 6px solid currentColor; border-right: 0; }
+  /* components as a column, as in the textbook */
+  .colv { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; padding: 0 7px; margin: 0 2px; border-left: 1.4px solid #1d2433; border-right: 1.4px solid #1d2433; border-radius: 9px; font-size: 14px; line-height: 1.25; }
+  .colv.k { font-style: normal; color: #2f5ea8; font-size: 12px; line-height: 1.05; border-color: #2f5ea8; padding: 0 5px; }
+  .cursor { display: inline-block; width: 1.5px; height: 17px; background: #2f5ea8; margin-left: 2px; vertical-align: -3px; }
+  .tmpl { margin: 6px 16px; padding: 8px 10px; background: #fff; border: 2px solid #2f5ea8; border-radius: 10px; direction: ltr; }
+  .tl { font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; padding: 4px 0; }
+  .box { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1.5px solid #2f5ea8; border-radius: 6px; text-align: center; font-style: normal; }
+  .box.e { border-style: dashed; color: #999; }
+  .box.f { background: #eef3fb; }
+  .note { font-size: 12px; color: #555; margin-top: 2px; line-height: 1.45; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; }
+  table.cmp { border-collapse: collapse; font-size: 13px; background: #fff; max-width: 1180px; margin-top: 8px; }
+  table.cmp th, table.cmp td { border: 1px solid #d8d4c8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cmp th { background: #f1ece0; }
+  .reco { max-width: 1180px; background: #fff; border: 2px solid #2f5ea8; border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.5; margin-top: 18px; }
+  .qs { max-width: 1180px; background: #fff; border: 1px solid #d8d4c8; border-radius: 12px; padding: 10px 16px; font-size: 14px; line-height: 1.55; margin-top: 14px; }
+</style>
+</head>
+<body>
+<h1>How a student writes and sees a vector line: three mockups (pack V)</h1>
+<p class="lead">Nothing here is built; you choose a version first (<code>docs/content/PACK_V_PLAN.md</code>, question 1). Each version is shown on the same two questions of our own exercises: <b>1s-somvec-1 3a</b> (Chasles: show that <span class="v">ED</span> = 2<span class="v">AB</span>, with a wrong second line <span class="v">EC</span> = <span class="v">BA</span>) and <b>1s-repere-3 Q2</b> (the components of <span class="v">AB</span> and <span class="v">BC</span>, with the slip x<sub>B</sub> − x<sub>C</sub>). In all three, the engine judges the line: each vector is computed on the figure (in 6 positions for a free triangle), never from what the content says. The figure is G1's pinned GeometryCanvas (your mockup A of pack G). The derja is <code>reviewed: false</code>; maths stays in French, left to right, on its own line.</p>
+
+<div class="row">
+<div class="opt">
+<h2>A «Flèche sur le pad» (recommended)</h2>
+<p class="why">He writes the line as on paper: the → key, then two letters, typed on the pad or tapped on the pinned figure (G1 already writes a tapped point's letter). After «Vérifier», the figure draws the arrows of his line head to tail; a wrong line shows the two arrows going opposite ways. In a repère, components are typed in a column key and drawn as a staircase on the grid.</p>
+
+<div class="phone">
+ <div class="top"><span>1s-somvec-1 · 3a</span><span>Somme de vecteurs</span></div>
+ <div class="q">Montrer que</div>
+ <div class="math"><span class="v">ED</span> = 2<span class="v">AB</span></div>
+ <div class="strip"><span class="tag">appuie pour agrandir</span><svg width="290" height="150" viewBox="0 0 290 150" role="img"><defs><marker id="ba1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2f5ea8"/></marker><marker id="ga1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b47"/></marker><marker id="oa1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c2410c"/></marker></defs><polygon points="110,120 200,120 140,50" fill="#f4f1e8" stroke="#555" stroke-width="1.4"/><line x1="200" y1="120" x2="230" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="140" y1="50" x2="230" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="110" y1="120" x2="50" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="50" y1="50" x2="140" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="57.0" y1="50.0" x2="133.0" y2="50.0" stroke="#2e8b47" stroke-width="2.6" marker-end="url(#ga1)"/><line x1="147.0" y1="50.0" x2="223.0" y2="50.0" stroke="#2e8b47" stroke-width="2.6" marker-end="url(#ga1)"/><line x1="52.0" y1="34.0" x2="228.0" y2="34.0" stroke="#2e8b47" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ga1)"/><line x1="193.0" y1="134.0" x2="117.0" y2="134.0" stroke="#c2410c" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#oa1)"/><circle cx="110" cy="120" r="3.6" fill="#1d2433"/><text x="104" y="138" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">A</text><circle cx="200" cy="120" r="3.6" fill="#1d2433"/><text x="204" y="138" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">B</text><circle cx="140" cy="50" r="3.6" fill="#1d2433"/><text x="136" y="41" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">C</text><circle cx="230" cy="50" r="3.6" fill="#1d2433"/><text x="236" y="42" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">D</text><circle cx="50" cy="50" r="3.6" fill="#1d2433"/><text x="36" y="42" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">E</text></svg></div>
+ <div class="legend"><span class="sw g"></span>ta ligne 1 : <span class="v">EC</span> + <span class="v">CD</span> = <span class="v">ED</span> &nbsp; <span class="sw o"></span><span class="v">BA</span></div>
+ <div class="step ok"><div class="lbl"><span>Ligne 1</span><span class="mark ok">✓ juste</span></div><div class="line"><span class="v">ED</span> = <span class="v">EC</span> + <span class="v">CD</span></div></div>
+ <div class="step now bad"><div class="lbl"><span>Ligne 2</span><span class="mark no">✗ pas juste</span></div><div class="line"><span class="v">EC</span> = <span class="v">BA</span></div></div>
+ <div class="fb no"><span class="ic">✗</span><span>Même longueur, mais pas le même sens : <span class="v">EC</span> va de E vers C, <span class="v">BA</span> va de B vers A.</span></div>
+ <div class="tutor">شوف الرسمة: السهم الأخضر و السهم البرتقالي ماشين عكس بعضهم.<div class="math"><span class="v">EC</span> = −<span class="v">BA</span></div><small>derja, reviewed: false</small></div>
+ <div class="pad"><span class="key hot">→</span><span class="key">A</span><span class="key">B</span><span class="key">C</span><span class="key">D</span><span class="key">E</span><span class="key">I</span><span class="key op">+</span><span class="key op">−</span><span class="key op">=</span><span class="key"><span class="v">0</span></span><span class="key">2</span><span class="key op">⌫</span></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Vérifier</div></div>
+</div>
+
+<div class="phone">
+ <div class="top"><span>1s-repere-3 · Q2</span><span>Activités dans un repère</span></div>
+ <div class="q">A(−2 ; 1), B(2 ; 3), C(4 ; −1). Calculer les composantes de <span class="v">AB</span>, <span class="v">BC</span> et <span class="v">AC</span>.</div>
+ <div class="strip"><span class="tag">appuie pour agrandir</span><svg width="248" height="248" viewBox="0 0 248 248" role="img"><defs><marker id="ba2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2f5ea8"/></marker><marker id="ga2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b47"/></marker><marker id="oa2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c2410c"/></marker></defs><line x1="12" y1="12" x2="12" y2="236" stroke="#e4e0d4"/><line x1="12" y1="236" x2="236" y2="236" stroke="#e4e0d4"/><line x1="40" y1="12" x2="40" y2="236" stroke="#e4e0d4"/><line x1="12" y1="208" x2="236" y2="208" stroke="#e4e0d4"/><line x1="68" y1="12" x2="68" y2="236" stroke="#e4e0d4"/><line x1="12" y1="180" x2="236" y2="180" stroke="#e4e0d4"/><line x1="96" y1="12" x2="96" y2="236" stroke="#e4e0d4"/><line x1="12" y1="152" x2="236" y2="152" stroke="#e4e0d4"/><line x1="124" y1="12" x2="124" y2="236" stroke="#e4e0d4"/><line x1="12" y1="124" x2="236" y2="124" stroke="#e4e0d4"/><line x1="152" y1="12" x2="152" y2="236" stroke="#e4e0d4"/><line x1="12" y1="96" x2="236" y2="96" stroke="#e4e0d4"/><line x1="180" y1="12" x2="180" y2="236" stroke="#e4e0d4"/><line x1="12" y1="68" x2="236" y2="68" stroke="#e4e0d4"/><line x1="208" y1="12" x2="208" y2="236" stroke="#e4e0d4"/><line x1="12" y1="40" x2="236" y2="40" stroke="#e4e0d4"/><line x1="236" y1="12" x2="236" y2="236" stroke="#e4e0d4"/><line x1="12" y1="12" x2="236" y2="12" stroke="#e4e0d4"/><line x1="12" y1="124" x2="236" y2="124" stroke="#555" stroke-width="1.4"/><line x1="96" y1="236" x2="96" y2="12" stroke="#555" stroke-width="1.4"/><text x="85" y="138" font-size="10" fill="#555">O</text><text x="121" y="138" font-size="10" fill="#777">1</text><text x="86" y="100" font-size="10" fill="#777">1</text><line x1="40" y1="96" x2="152" y2="96" stroke="#2e8b47" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="152" y1="96" x2="152" y2="40" stroke="#2e8b47" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="45.4" y1="93.3" x2="146.6" y2="42.7" stroke="#2e8b47" stroke-width="2.6" marker-end="url(#ga2)"/><text x="88.0" y="110" font-size="12" font-weight="700" fill="#2e8b47">+4</text><text x="128" y="72.0" font-size="12" font-weight="700" fill="#2e8b47">+2</text><line x1="152" y1="40" x2="208" y2="40" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="208" y1="40" x2="208" y2="152" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="154.7" y1="45.4" x2="205.3" y2="146.6" stroke="#c2410c" stroke-width="2.6" marker-end="url(#oa2)"/><text x="172.0" y="34" font-size="12" font-weight="700" fill="#c2410c">+2</text><text x="213" y="100.0" font-size="12" font-weight="700" fill="#c2410c">−4</text><circle cx="40" cy="96" r="4" fill="#1d2433"/><text x="18" y="90" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">A</text><circle cx="152" cy="40" r="4" fill="#1d2433"/><text x="158" y="34" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">B</text><circle cx="208" cy="152" r="4" fill="#1d2433"/><text x="214" y="168" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">C</text></svg></div>
+ <div class="step ok"><div class="lbl"><span><span class="v">AB</span></span><span class="mark ok">✓ juste</span></div><div class="line"><span class="v">AB</span> <span class="colv "><span>2 − (−2)</span><span>3 − 1</span></span> = <span class="colv "><span>4</span><span>2</span></span></div></div>
+ <div class="step now bad"><div class="lbl"><span><span class="v">BC</span></span><span class="mark no">✗ pas juste</span></div><div class="line"><span class="v">BC</span> <span class="colv "><span>2 − 4</span><span>3 − (−1)</span></span> = <span class="colv "><span>−2</span><span>4</span></span></div></div>
+ <div class="fb no"><span class="ic">✗</span><span>C'est <span class="v">CB</span>, pas <span class="v">BC</span> : on part de B, on arrive à C. Dans l'ordre : x<sub>C</sub> − x<sub>B</sub>.</span></div>
+ <div class="tutor">من <span dir="ltr">B</span> لـ <span dir="ltr">C</span>: نمشيو لليمين و نهبطو. شوف الدروج البرتقالي.<div class="math">x<sub>C</sub> − x<sub>B</sub> , &nbsp;y<sub>C</sub> − y<sub>B</sub></div><small>derja, reviewed: false</small></div>
+ <div class="pad"><span class="key hot">→</span><span class="key">A</span><span class="key">B</span><span class="key">C</span><span class="key hot2"><span class="colv k"><span>□</span><span>□</span></span></span><span class="key">( ; )</span><span class="key op">−</span><span class="key op">=</span><span class="key">7</span><span class="key">8</span><span class="key">9</span><span class="key op">⌫</span></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Vérifier</div></div>
+</div>
+<div class="note"><ul>
+ <li>Green = his right line, orange dashed = the vector that does not match: shape (dashes) and words, not only colour.</li>
+ <li>Nothing is drawn while he types; the picture comes with the verdict, so it never gives the answer away.</li>
+ <li>Slips named: Chasles reversed, →BA for →AB, the components in the wrong order, the 2 of the midpoint forgotten.</li>
+</ul></div>
+</div>
+
+<div class="opt">
+<h2>B «Deux taps sur la figure»</h2>
+<p class="why">On a vector step, the figure opens wide. A tap on the origin, then on the end, writes →EC on his line and draws the arrow at once. The pad keeps only + − = and numbers. He sees the direction while he writes, but the figure takes most of the screen, small points are hard to hit on a cheap phone, and on paper he will have to write the letters himself.</p>
+
+<div class="phone">
+ <div class="top"><span>1s-somvec-1 · 3a</span><span>Somme de vecteurs</span></div>
+ <div class="q">Montrer que</div>
+ <div class="math"><span class="v">ED</span> = 2<span class="v">AB</span></div>
+ <div class="strip big"><span class="tag">appui 1 : origine · appui 2 : extrémité</span><svg width="330" height="170" viewBox="0 0 290 150" role="img"><defs><marker id="bb1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2f5ea8"/></marker><marker id="gb1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b47"/></marker><marker id="ob1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c2410c"/></marker></defs><polygon points="110,120 200,120 140,50" fill="#f4f1e8" stroke="#555" stroke-width="1.4"/><line x1="200" y1="120" x2="230" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="140" y1="50" x2="230" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="110" y1="120" x2="50" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="50" y1="50" x2="140" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="57.0" y1="50.0" x2="133.0" y2="50.0" stroke="#2f5ea8" stroke-width="2.6" marker-end="url(#bb1)"/><line x1="193.0" y1="120.0" x2="117.0" y2="120.0" stroke="#c2410c" stroke-width="2.6" marker-end="url(#ob1)"/><circle cx="110" cy="120" r="11" fill="none" stroke="#2f5ea8" stroke-width="2"/><circle cx="110" cy="120" r="3.6" fill="#1d2433"/><text x="104" y="138" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">A</text><circle cx="200" cy="120" r="11" fill="none" stroke="#2f5ea8" stroke-width="2"/><circle cx="200" cy="120" r="3.6" fill="#1d2433"/><text x="204" y="138" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">B</text><circle cx="140" cy="50" r="3.6" fill="#1d2433"/><text x="136" y="41" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">C</text><circle cx="230" cy="50" r="3.6" fill="#1d2433"/><text x="236" y="42" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">D</text><circle cx="50" cy="50" r="3.6" fill="#1d2433"/><text x="36" y="42" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">E</text></svg></div>
+ <div class="step ok"><div class="lbl"><span>Ligne 1</span><span class="mark ok">✓ juste</span></div><div class="line"><span class="v">ED</span> = <span class="v">EC</span> + <span class="v">CD</span></div></div>
+ <div class="step now"><div class="lbl"><span>Ligne 2 (en cours)</span><span class="mark">B puis A touchés</span></div><div class="line"><span class="v">EC</span> = <span class="v">BA</span><span class="cursor"></span></div></div>
+ <div class="fb info"><span class="ic">i</span><span>Les deux flèches sont dessinées dès les deux appuis : il voit lui-même qu'elles vont en sens contraire, avant «Vérifier».</span></div>
+ <div class="pad"><span class="key op">+</span><span class="key op">−</span><span class="key op">=</span><span class="key"><span class="v">0</span></span><span class="key">2</span><span class="key">½</span><span class="key op">⌫</span></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Vérifier</div></div>
+</div>
+
+<div class="phone">
+ <div class="top"><span>1s-repere-3 · Q2</span><span>Activités dans un repère</span></div>
+ <div class="q">Calculer les composantes de <span class="v">AB</span>, <span class="v">BC</span> et <span class="v">AC</span>.</div>
+ <div class="strip big"><span class="tag">touche B, puis C</span><svg width="248" height="248" viewBox="0 0 248 248" role="img"><defs><marker id="bb2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2f5ea8"/></marker><marker id="gb2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b47"/></marker><marker id="ob2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c2410c"/></marker></defs><line x1="12" y1="12" x2="12" y2="236" stroke="#e4e0d4"/><line x1="12" y1="236" x2="236" y2="236" stroke="#e4e0d4"/><line x1="40" y1="12" x2="40" y2="236" stroke="#e4e0d4"/><line x1="12" y1="208" x2="236" y2="208" stroke="#e4e0d4"/><line x1="68" y1="12" x2="68" y2="236" stroke="#e4e0d4"/><line x1="12" y1="180" x2="236" y2="180" stroke="#e4e0d4"/><line x1="96" y1="12" x2="96" y2="236" stroke="#e4e0d4"/><line x1="12" y1="152" x2="236" y2="152" stroke="#e4e0d4"/><line x1="124" y1="12" x2="124" y2="236" stroke="#e4e0d4"/><line x1="12" y1="124" x2="236" y2="124" stroke="#e4e0d4"/><line x1="152" y1="12" x2="152" y2="236" stroke="#e4e0d4"/><line x1="12" y1="96" x2="236" y2="96" stroke="#e4e0d4"/><line x1="180" y1="12" x2="180" y2="236" stroke="#e4e0d4"/><line x1="12" y1="68" x2="236" y2="68" stroke="#e4e0d4"/><line x1="208" y1="12" x2="208" y2="236" stroke="#e4e0d4"/><line x1="12" y1="40" x2="236" y2="40" stroke="#e4e0d4"/><line x1="236" y1="12" x2="236" y2="236" stroke="#e4e0d4"/><line x1="12" y1="12" x2="236" y2="12" stroke="#e4e0d4"/><line x1="12" y1="124" x2="236" y2="124" stroke="#555" stroke-width="1.4"/><line x1="96" y1="236" x2="96" y2="12" stroke="#555" stroke-width="1.4"/><text x="85" y="138" font-size="10" fill="#555">O</text><text x="121" y="138" font-size="10" fill="#777">1</text><text x="86" y="100" font-size="10" fill="#777">1</text><line x1="40" y1="96" x2="152" y2="96" stroke="#2e8b47" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="152" y1="96" x2="152" y2="40" stroke="#2e8b47" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="45.4" y1="93.3" x2="146.6" y2="42.7" stroke="#2e8b47" stroke-width="2.6" marker-end="url(#gb2)"/><line x1="154.7" y1="45.4" x2="205.3" y2="146.6" stroke="#2f5ea8" stroke-width="2.6" marker-end="url(#bb2)"/><circle cx="40" cy="96" r="4" fill="#1d2433"/><text x="18" y="90" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">A</text><circle cx="152" cy="40" r="11" fill="none" stroke="#2f5ea8" stroke-width="2"/><circle cx="152" cy="40" r="4" fill="#1d2433"/><text x="158" y="34" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">B</text><circle cx="208" cy="152" r="11" fill="none" stroke="#2f5ea8" stroke-width="2"/><circle cx="208" cy="152" r="4" fill="#1d2433"/><text x="214" y="168" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">C</text></svg></div>
+ <div class="step ok"><div class="lbl"><span><span class="v">AB</span></span><span class="mark ok">✓ juste</span></div><div class="line"><span class="v">AB</span> = <span class="colv "><span>4</span><span>2</span></span></div></div>
+ <div class="step now"><div class="lbl"><span><span class="v">BC</span> (écrit par les deux appuis)</span><span class="mark">…</span></div><div class="line"><span class="v">BC</span> = <span class="colv k"><span>□</span><span>□</span></span></div></div>
+ <div class="fb info"><span class="ic">i</span><span>Les composantes, il les tape lui-même ; la flèche ne les affiche pas (sinon elle donne la réponse).</span></div>
+ <div class="pad"><span class="key"><span class="colv k"><span>□</span><span>□</span></span></span><span class="key op">−</span><span class="key op">=</span><span class="key">1</span><span class="key">2</span><span class="key">3</span><span class="key">4</span><span class="key op">⌫</span></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Vérifier</div></div>
+</div>
+<div class="note"><ul>
+ <li>Self-correction before «Vérifier» is the strength: the two arrows are already drawn.</li>
+ <li>A vector between two points that are not on the figure (→0, u→ of the statement) still needs a key.</li>
+ <li>Tap targets 30 px around a point (G1's defaults); two close points (I and the midpoint marks) become hard to pick.</li>
+</ul></div>
+</div>
+
+<div class="opt">
+<h2>C «Puces de vecteurs»</h2>
+<p class="why">Chips of the figure's vectors above the pad (→AB, →BA, →EC…), like the pair chips of pack F2 and the z_A chips of pack J. In a repère, a mould «arrivée − départ» with boxes filled from coordinate chips. The most guided and the fastest to type, for a student who is struggling; but the chips show which vectors to use, and the mould removes the very mistake he must learn to avoid.</p>
+
+<div class="phone">
+ <div class="top"><span>1s-somvec-1 · 3a</span><span>Somme de vecteurs</span></div>
+ <div class="q">Montrer que</div>
+ <div class="math"><span class="v">ED</span> = 2<span class="v">AB</span></div>
+ <div class="strip"><span class="tag">appuie pour agrandir</span><svg width="290" height="150" viewBox="0 0 290 150" role="img"><defs><marker id="bc1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2f5ea8"/></marker><marker id="gc1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b47"/></marker><marker id="oc1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c2410c"/></marker></defs><polygon points="110,120 200,120 140,50" fill="#f4f1e8" stroke="#555" stroke-width="1.4"/><line x1="200" y1="120" x2="230" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="140" y1="50" x2="230" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="110" y1="120" x2="50" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="50" y1="50" x2="140" y2="50" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="110" cy="120" r="3.6" fill="#1d2433"/><text x="104" y="138" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">A</text><circle cx="200" cy="120" r="3.6" fill="#1d2433"/><text x="204" y="138" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">B</text><circle cx="140" cy="50" r="3.6" fill="#1d2433"/><text x="136" y="41" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">C</text><circle cx="230" cy="50" r="3.6" fill="#1d2433"/><text x="236" y="42" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">D</text><circle cx="50" cy="50" r="3.6" fill="#1d2433"/><text x="36" y="42" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">E</text></svg></div>
+ <div class="step ok"><div class="lbl"><span>Ligne 1</span><span class="mark ok">✓ juste</span></div><div class="line"><span class="v">ED</span> = <span class="v">EC</span> + <span class="v">CD</span></div></div>
+ <div class="step now bad"><div class="lbl"><span>Ligne 2</span><span class="mark no">✗ pas juste</span></div><div class="line"><span class="v">EC</span> = <span class="v">BA</span></div></div>
+ <div class="fb no"><span class="ic">✗</span><span><span class="v">EC</span> et <span class="v">BA</span> sont opposés. Choisis l'autre puce.</span></div>
+ <div class="chips"><span class="chip vc"><span class="v">AB</span></span><span class="chip vc"><span class="v">BA</span></span><span class="chip vc"><span class="v">AC</span></span><span class="chip vc"><span class="v">CD</span></span><span class="chip vc"><span class="v">DC</span></span><span class="chip vc"><span class="v">CE</span></span><span class="chip vc"><span class="v">EC</span></span><span class="chip vc"><span class="v">ED</span></span><span class="chip vc"><span class="v">DE</span></span><span class="chip vc"><span class="v">AI</span></span><span class="chip vc"><span class="v">0</span></span></div>
+ <div class="pad"><span class="key op">+</span><span class="key op">−</span><span class="key op">=</span><span class="key">2</span><span class="key">½</span><span class="key op">⌫</span></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Vérifier</div></div>
+</div>
+
+<div class="phone">
+ <div class="top"><span>1s-repere-3 · Q2</span><span>Activités dans un repère</span></div>
+ <div class="q">Calculer les composantes de <span class="v">BC</span>.</div>
+ <div class="strip"><span class="tag">appuie pour agrandir</span><svg width="248" height="248" viewBox="0 0 248 248" role="img"><defs><marker id="bc2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2f5ea8"/></marker><marker id="gc2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b47"/></marker><marker id="oc2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c2410c"/></marker></defs><line x1="12" y1="12" x2="12" y2="236" stroke="#e4e0d4"/><line x1="12" y1="236" x2="236" y2="236" stroke="#e4e0d4"/><line x1="40" y1="12" x2="40" y2="236" stroke="#e4e0d4"/><line x1="12" y1="208" x2="236" y2="208" stroke="#e4e0d4"/><line x1="68" y1="12" x2="68" y2="236" stroke="#e4e0d4"/><line x1="12" y1="180" x2="236" y2="180" stroke="#e4e0d4"/><line x1="96" y1="12" x2="96" y2="236" stroke="#e4e0d4"/><line x1="12" y1="152" x2="236" y2="152" stroke="#e4e0d4"/><line x1="124" y1="12" x2="124" y2="236" stroke="#e4e0d4"/><line x1="12" y1="124" x2="236" y2="124" stroke="#e4e0d4"/><line x1="152" y1="12" x2="152" y2="236" stroke="#e4e0d4"/><line x1="12" y1="96" x2="236" y2="96" stroke="#e4e0d4"/><line x1="180" y1="12" x2="180" y2="236" stroke="#e4e0d4"/><line x1="12" y1="68" x2="236" y2="68" stroke="#e4e0d4"/><line x1="208" y1="12" x2="208" y2="236" stroke="#e4e0d4"/><line x1="12" y1="40" x2="236" y2="40" stroke="#e4e0d4"/><line x1="236" y1="12" x2="236" y2="236" stroke="#e4e0d4"/><line x1="12" y1="12" x2="236" y2="12" stroke="#e4e0d4"/><line x1="12" y1="124" x2="236" y2="124" stroke="#555" stroke-width="1.4"/><line x1="96" y1="236" x2="96" y2="12" stroke="#555" stroke-width="1.4"/><text x="85" y="138" font-size="10" fill="#555">O</text><text x="121" y="138" font-size="10" fill="#777">1</text><text x="86" y="100" font-size="10" fill="#777">1</text><circle cx="40" cy="96" r="4" fill="#1d2433"/><text x="18" y="90" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">A</text><circle cx="152" cy="40" r="4" fill="#1d2433"/><text x="158" y="34" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">B</text><circle cx="208" cy="152" r="4" fill="#1d2433"/><text x="214" y="168" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">C</text></svg></div>
+ <div class="tmpl"><div class="tl"><span class="v">BC</span> = ( x<sub>C</sub> − x<sub>B</sub> ; y<sub>C</sub> − y<sub>B</sub> )</div>
+ <div class="tl"><span class="v">BC</span> = ( <span class="box f">4</span> − <span class="box f">2</span> ; <span class="box f">−1</span> − <span class="box e">□</span> )</div></div>
+ <div class="chips"><span class="chip">x<sub>B</sub> = 2</span><span class="chip">y<sub>B</sub> = 3</span><span class="chip">x<sub>C</sub> = 4</span><span class="chip">y<sub>C</sub> = −1</span></div>
+ <div class="fb info"><span class="ic">i</span><span>Le moule montre déjà l'ordre «arrivée − départ» : l'erreur x<sub>B</sub> − x<sub>C</sub> ne peut plus arriver, mais il ne l'apprend pas non plus.</span></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Vérifier</div></div>
+</div>
+<div class="note"><ul>
+ <li>Ten chips already for a five-point figure; with G, G′, I, J the row needs to scroll.</li>
+ <li>Could come back later as the first level of «ما نعرفش» (the help ladder), not as the way to write.</li>
+</ul></div>
+</div>
+</div>
+
+<table class="cmp">
+<tr><th></th><th>A «Flèche sur le pad»</th><th>B «Deux taps sur la figure»</th><th>C «Puces de vecteurs»</th></tr>
+<tr><td>What he does</td><td>types → and two letters (or taps the letters on the figure)</td><td>taps origin then end on the figure</td><td>taps a vector chip; fills a mould in a repère</td></tr>
+<tr><td>Like the paper copy</td><td>yes, the same line</td><td>the line yes, the gesture no</td><td>no: picking, not writing</td></tr>
+<tr><td>Gives hints</td><td>no; arrows come with the verdict</td><td>the arrow shows the direction while he writes</td><td>yes: the chips and the mould</td></tr>
+<tr><td>Cheap Android</td><td>static figure, redrawn once per «Vérifier»</td><td>a redraw per tap (fine), small tap targets</td><td>static</td></tr>
+<tr><td>Reuses</td><td>the conj-bar key of pack J2 (a mark over a group), G1's canvas and its tap-to-name, pack G0's grid</td><td>G1's canvas taps, plus a «vector» tap mode</td><td>F2 pair chips, J4 name chips</td></tr>
+<tr><td>Works in space later (SolidViewer)</td><td>yes, the same key and line</td><td>hard: taps on a 3D drawing</td><td>yes</td></tr>
+</table>
+
+<div class="reco"><b>Recommended: A.</b> The line he types is the line he writes in the devoir, so nothing has to be re-learnt on paper, and the picture of his own arrows comes only after he commits, so it explains without giving away. It reuses the J2 key pattern and G1's canvas as built; B's tap-to-write is already half there (a tap on a point writes its letter after the → key). C stays a candidate for a help level for struggling students.</div>
+
+<div class="qs"><b>Questions (each has a default; «OK» keeps it):</b><ol>
+ <li>How the student writes a vector: A, B or C? <i>Default: A.</i></li>
+ <li>Components shown as a column, as in the textbook; points stay A(−2 ; 1); «;» and «,» both accepted. <i>Default: yes.</i></li>
+ <li>Sets of points (lieux) before LocusTracer: he picks the set among cards the engine tests by sampling, instead of waiting for pack H. <i>Default: yes</i> (8 more exercises).</li>
+ <li>The scalar product (3ème) inside this pack, slice V4: it fills the most empty slots (4). <i>Default: yes.</i></li>
+ <li>An arccos key on scalar-product steps only. <i>Default: yes.</i></li>
+ <li>Order: V1, then V4 and V2 at the same time, then V3. <i>Default: yes.</i></li>
+</ol></div>
+</body>
+</html>

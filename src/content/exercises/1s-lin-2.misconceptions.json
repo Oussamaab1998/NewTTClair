@@ -1,0 +1,441 @@
+[
+  {
+    "id": "mut.li2_part_only",
+    "skillId": "percentages",
+    "category": "math",
+    "description": "Only the percentage part kept (0.08x for a rise of 8 %).",
+    "signature": "f(x) = 0.08x",
+    "title": "Garder seulement la part du pourcentage",
+    "why": "Après une hausse, le nouveau prix contient l'ancien prix plus la hausse : on garde x et on lui ajoute la part.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السوم الجديد فيه السوم القديم ولا لا؟"
+        }
+      ],
+      "simple": "Le nouveau prix contient-il l'ancien prix ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السوم الجديد هو القديم وزيد "
+        },
+        {
+          "fr": "la hausse"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le nouveau prix, c'est l'ancien plus la hausse."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.li2_no_hundred",
+    "skillId": "percentages",
+    "category": "math",
+    "description": "The rate used without dividing by a hundred (x + 8x).",
+    "signature": "f(x) = x + 8x",
+    "title": "Oublier de diviser par cent",
+    "why": "Un pourcentage t % veut dire t centièmes : on divise t par cent avant de multiplier.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "8 %"
+        },
+        {
+          "ar": " قدّاش بالفاصل؟"
+        }
+      ],
+      "simple": "8 % vaut combien en décimal ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "8 % = 8/100 = 0.08"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "8 % = 8/100 = 0.08."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "li2_rate_as_amount",
+    "skillId": "percentages",
+    "category": "math",
+    "description": "The rate added as an amount in dinars (x + 8).",
+    "signature": "f(x) = x + 8",
+    "title": "Prendre le pourcentage pour une somme",
+    "why": "Un pourcentage est une part du prix : il change avec le prix, ce n'est pas un nombre de dinars fixe.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "8 %"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "8 D"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "une part"
+        },
+        {
+          "ar": " من السوم؟"
+        }
+      ],
+      "simple": "8 % c'est 8 D ou une part du prix ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "8 % une part"
+        },
+        {
+          "ar": " من السوم."
+        }
+      ],
+      "simple": "8 % est une part du prix."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "li2_nature_sum",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "f judged not linear because it is written as a sum x + 0.08x.",
+    "signature": "x + 0.08x : pas linéaire",
+    "title": "Juger la nature sur une forme non réduite",
+    "why": "On réduit d'abord : x plus une part de x fait un seul terme ax, donc la fonction est linéaire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نجمو نزيدو "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "0.08x"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Peut-on additionner x et 0.08x ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "x + 0.08x = 1.08x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "x + 0.08x = 1.08x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "li2_image_antecedent",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Image and antecedent swapped (dividing for an image, multiplying for an antecedent).",
+    "signature": "f(432) au lieu de 1.08x = 432",
+    "title": "Confondre image et antécédent",
+    "why": "L'image se calcule en multipliant par le coefficient ; l'antécédent se trouve en résolvant, donc en divisant par le coefficient.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السوم هذا يدخل لـ "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " ولا يخرج منها؟"
+        }
+      ],
+      "simple": "Ce prix entre dans f ou en sort ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السوم القديم يدخل، السوم الجديد يخرج."
+        }
+      ],
+      "simple": "L'ancien prix entre, le nouveau sort."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "li2_reverse_rate",
+    "skillId": "percentages",
+    "category": "math",
+    "description": "A rise undone by removing the same percentage of the new price.",
+    "signature": "432 − 0.08 × 432",
+    "title": "Enlever le même pourcentage au nouveau prix",
+    "why": "La hausse a été calculée sur l'ancien prix : on revient en divisant par le coefficient, pas en retirant le pourcentage du nouveau prix.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "les 8 %"
+        },
+        {
+          "ar": " تحسبو على أنهو سوم؟"
+        }
+      ],
+      "simple": "Les 8 % portent sur quel prix ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "على السوم القديم: نقسمو على "
+        },
+        {
+          "fr": "1.08"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Sur l'ancien prix : on divise par 1.08."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.li2_multiply_back",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "The antecedent computed by multiplying by the coefficient.",
+    "signature": "x = 432 × 1.08",
+    "title": "Multiplier au lieu de diviser",
+    "why": "Pour isoler x dans ax = k, on divise les deux membres par a : multiplier fait une hausse de plus.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش نعزلو "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "1.08x"
+        },
+        {
+          "ar": "، نضربو ولا نقسمو؟"
+        }
+      ],
+      "simple": "Pour isoler x dans 1.08x, on multiplie ou on divise ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو على "
+        },
+        {
+          "fr": "1.08"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On divise par 1.08."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.li2_forget_f",
+    "skillId": "percentages",
+    "category": "math",
+    "description": "The second percentage applied to x instead of the price after the first change.",
+    "signature": "h(x) = 0.75x",
+    "title": "Appliquer la remise au mauvais prix",
+    "why": "La remise porte sur le prix de janvier, déjà augmenté : on l'applique à f(x), pas à x.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la remise"
+        },
+        {
+          "ar": " على سوم "
+        },
+        {
+          "fr": "janvier"
+        },
+        {
+          "ar": " ولا على "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La remise porte sur le prix de janvier ou sur x ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "على سوم "
+        },
+        {
+          "fr": "janvier"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "f(x)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Sur le prix de janvier : f(x)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.li2_add_rates",
+    "skillId": "percentages",
+    "category": "math",
+    "description": "Successive percentages added (+8 % then −25 % read as −17 %).",
+    "signature": "−25 % + 8 % = −17 %",
+    "title": "Additionner des pourcentages successifs",
+    "why": "Chaque pourcentage porte sur un prix différent : on multiplie les coefficients, on n'additionne pas les pourcentages.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "les 25 %"
+        },
+        {
+          "ar": " تحسبت على نفس السوم متاع "
+        },
+        {
+          "fr": "les 8 %"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Les 25 % portent-ils sur le même prix que les 8 % ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: نضربو "
+        },
+        {
+          "fr": "les coefficients"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Non : on multiplie les coefficients."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "li2_rest_as_drop",
+    "skillId": "percentages",
+    "category": "math",
+    "description": "The kept part 0.81 read as the drop (81 %).",
+    "signature": "baisse de 81 %",
+    "title": "Lire ce qui reste comme la baisse",
+    "why": "Le coefficient dit ce qui reste du prix ; la baisse est l'écart entre un et ce coefficient.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "0.81x"
+        },
+        {
+          "ar": " هو اللي قعد ولا اللي هبط؟"
+        }
+      ],
+      "simple": "0.81x est ce qui reste ou ce qui a baissé ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اللي هبط: "
+        },
+        {
+          "fr": "x − 0.81x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Ce qui a baissé : x − 0.81x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-lin-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

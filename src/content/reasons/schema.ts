@@ -18,6 +18,8 @@ export const REASON_SUBJECTS = [
   'transformations',
   'geometry',
   'space',
+  // Pack G0 (proof.reasons_lower): the order and algebra rules of 1ère to 3ème.
+  'algebra',
 ] as const;
 export type ReasonSubject = (typeof REASON_SUBJECTS)[number];
 

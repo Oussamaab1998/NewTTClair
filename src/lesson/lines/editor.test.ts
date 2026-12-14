@@ -1013,7 +1013,11 @@ describe('editor: function keys (ln, √, |x|, sin, cos, tan)', () => {
     expect(read(s.root)).toBe(true);
   });
   it('every function round-trips and the parser reads its products', () => {
-    for (const fn of FN_KEYS) {
+    // conj (pack J) is read by the complex reader only (complexExpr.ts),
+    // vec (pack V1) by the vector reader only (src/engine/vectors.ts),
+    // norm and arccos (pack V4) by the scalar-product reader only,
+    // det (pack V2) by the repère reader only (src/engine/repere.ts).
+    for (const fn of FN_KEYS.filter(f => f !== 'conj' && f !== 'vec' && f !== 'norm' && f !== 'arccos' && f !== 'det')) {
       const keys: Key[] = ['x', fn, '1', '+', 'x', 'right', '*', 'e', 'pow', 'x'];
       const s = run(keys);
       expect(serialize(s.root)).toBe(`x${fn}(1+x)*e^(x)`);

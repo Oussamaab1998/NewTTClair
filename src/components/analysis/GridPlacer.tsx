@@ -29,6 +29,7 @@ import {
   type Placed,
   type Pt,
 } from '../../engine/placement';
+import type { ComponentName } from '../contract';
 import { useEmit, type ViewProps } from '../host';
 import { ActionButton, Note, styles as ui } from '../probability/ui';
 import { PlotCanvas } from './PlotCanvas';
@@ -65,7 +66,11 @@ const PLUS = '+';
 const without = (all: Record<string, Placed>, id: string): Record<string, Placed> =>
   Object.fromEntries(Object.entries(all).filter(([k]) => k !== id));
 
-export function GridPlacer(p: ViewProps<GridPlacerProps>) {
+/**
+ * `emitAs`: PointPlacer (pack G0) shows its repère with this grid and sends
+ * the events under its own name.
+ */
+export function GridPlacer(p: ViewProps<GridPlacerProps> & { emitAs?: ComponentName }) {
   const { t } = useTranslation();
   const { objects, curves, lines, points, targets } = p.props;
   const grid = useMemo<Grid>(
@@ -78,7 +83,7 @@ export function GridPlacer(p: ViewProps<GridPlacerProps>) {
     [p.props.grid],
   );
   const live = p.mode === 'interactive';
-  const emit = useEmit('GridPlacer', p);
+  const emit = useEmit(p.emitAs ?? 'GridPlacer', p);
 
   const initial = useMemo(() => {
     const s = SnapshotSchema.safeParse(p.snapshot);

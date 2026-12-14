@@ -162,6 +162,246 @@ const CASES: DemoCase[] = [
     replay: { snapshot: { placed: '(T):(2;0)(3;2)' } },
   },
   {
+    // Pack J4, comp.ComplexPlane (4s-ct-cpx-1 2a): A(2 + 3i), B(1 − 2i), C(−4 − i).
+    title: 'ComplexPlane (task: place three affixes)',
+    spec: {
+      component: 'ComplexPlane',
+      props: {
+        grid: { re: [-5, 4], im: [-3, 5] },
+        points: [{ id: 'O', re: 0, im: 0 }],
+        place: [{ id: 'A' }, { id: 'B' }, { id: 'C' }],
+        targets: [
+          { id: 'A', re: 2, im: 3 },
+          { id: 'B', re: 1, im: -2 },
+          { id: 'C', re: -4, im: -1 },
+        ],
+      },
+    },
+    replay: { snapshot: { placed: 'A(2;3) B(1;-2) C(-4;-1)' } },
+  },
+  {
+    // Pack G0, comp.PointPlacer (1s-repere-1 1a.ii): A, B, C of abscissas −3, 1/2 and 2.
+    title: 'PointPlacer (task: a graduated line)',
+    spec: {
+      component: 'PointPlacer',
+      props: {
+        axis: 'line',
+        line: { from: -4, to: 4, step: 0.5 },
+        points: [{ label: 'O', x: 0 }],
+        objects: [
+          { id: 'A', label: 'A' },
+          { id: 'B', label: 'B' },
+          { id: 'C', label: 'C' },
+        ],
+        targets: [
+          { id: 'A', x: -3 },
+          { id: 'B', x: 0.5 },
+          { id: 'C', x: 2 },
+        ],
+      },
+    },
+  },
+  {
+    // Pack D, comp.AreaUnderCurve, mockup A (4sab-int-5 3b): 𝒫 : y = −x² + 3x over D : y = x on [0, 2].
+    title: 'AreaUnderCurve A (task: the four borders)',
+    spec: {
+      component: 'AreaUnderCurve',
+      props: {
+        window: { x: [-1, 4], y: [-1.5, 3] },
+        curves: [
+          { id: 'P', label: '\u{1D4AB}', fn: 'expr:-x^2+3*x', print: '−x² + 3x' },
+          { id: 'D', label: 'D', fn: 'expr:x', print: 'x' },
+        ],
+        cuts: [
+          { id: '0', label: '0', x: 0 },
+          { id: '2', label: '2', x: 2 },
+          { id: '3', label: '3', x: 3 },
+        ],
+        unit: { x: 2, y: 2 },
+        target: { top: 'P', bottom: 'D', from: '0', to: '2' },
+      },
+    },
+    replay: { snapshot: { region: 'haut=P; bas=D; x=0..2' } },
+  },
+  {
+    // Mockup B as a mode: tap inside (C) : y = (1 − x)eˣ over the axis on [0, 1].
+    title: 'AreaUnderCurve B (task: tap to hatch)',
+    spec: {
+      component: 'AreaUnderCurve',
+      props: {
+        mode: 'hatch',
+        window: { x: [-1, 2], y: [-1, 1.5] },
+        curves: [{ id: 'C', label: '(C)', fn: 'expr:(1-x)*e^x' }],
+        cuts: [
+          { id: '0', label: '0', x: 0 },
+          { id: '1', label: '1', x: 1 },
+        ],
+        unit: { x: 2, y: 2 },
+        target: { top: 'C', bottom: 'axe', from: '0', to: '1' },
+      },
+    },
+    replay: { snapshot: { region: 'haut=C; bas=axe; x=0..1' } },
+  },
+  {
+    // Pack G1, comp.GeometryCanvas, mockup A (1s-thales-2 Q4): P on the cable [BD], Q on the pole [AB].
+    title: 'GeometryCanvas A (task: place P and Q; a tap names a point)',
+    spec: {
+      component: 'GeometryCanvas',
+      props: {
+        points: [
+          { id: 'A', at: [0, 0] },
+          { id: 'D', at: [9, 0] },
+          { id: 'B', at: [0, 6] },
+          { id: 'C', at: [9, 3] },
+          { id: 'O', inter: [['B', 'D'], ['A', 'C']] },
+          { id: 'H', foot: { of: 'O', on: ['A', 'D'] } },
+          { id: 'P', hidden: true, along: ['B', 'D'], k: 1 / 3 },
+          { id: 'Q', hidden: true, along: ['A', 'B'], k: 4 / 6 },
+        ],
+        objects: [
+          { segment: ['A', 'B'], style: 'thick' },
+          { segment: ['D', 'C'], style: 'thick' },
+          { segment: ['A', 'D'] },
+          { segment: ['B', 'D'] },
+          { segment: ['A', 'C'], style: 'dashed' },
+          { segment: ['O', 'H'], style: 'thin' },
+        ],
+        marks: [
+          { right: ['B', 'A', 'D'] },
+          { right: ['A', 'D', 'C'] },
+          { right: ['A', 'H', 'O'] },
+          { text: '6 m', at: ['A', 'B'] },
+          { text: '3 m', at: ['D', 'C'] },
+          { text: '9 m', at: ['A', 'D'] },
+        ],
+        place: [
+          { id: 'P', on: { segment: ['B', 'D'] } },
+          { id: 'Q', on: { segment: ['A', 'B'] } },
+        ],
+        check: true,
+        pick: true,
+      },
+    },
+    replay: { snapshot: { placed: 'P[BD]4/12 Q[AB]8/12' } },
+  },
+  {
+    // A construction one step at a time: the triangle with sides 6, 5 and 4 (compass).
+    title: 'GeometryCanvas A (construction steps)',
+    spec: {
+      component: 'GeometryCanvas',
+      props: {
+        points: [
+          { id: 'A', at: [0, 0] },
+          { id: 'B', at: [6, 0] },
+          { id: 'C', circles: [{ centre: 'A', radius: 5 }, { centre: 'B', radius: 4 }], side: 'left' },
+        ],
+        objects: [
+          { id: 'ab', segment: ['A', 'B'] },
+          { id: 'c1', circle: { centre: 'A', radius: 5 }, style: 'dashed' },
+          { id: 'c2', circle: { centre: 'B', radius: 4 }, style: 'dashed' },
+          { id: 'tri', polygon: ['A', 'B', 'C'] },
+        ],
+        steps: [
+          { text: 'Tracer [AB] avec AB = 6 cm.', show: ['ab', 'A', 'B'] },
+          { text: 'Tracer le cercle de centre A et de rayon 5 cm.', show: ['c1'] },
+          { text: 'Tracer le cercle de centre B et de rayon 4 cm.', show: ['c2'] },
+          { text: 'C est un point commun aux deux cercles : tracer le triangle ABC.', show: ['C', 'tri'] },
+        ],
+        folded: false,
+      },
+    },
+    replay: { snapshot: { step: 3 } },
+  },
+  {
+    // Pack V1, mockup A «Flèche sur le pad» (1s-somvec-1 3a): his line →EC = →BA
+    // after «Vérifier»: →EC plain, →BA dashed, going the other way.
+    title: 'GeometryCanvas A + vectors (V1: →EC = →BA checked)',
+    spec: {
+      component: 'GeometryCanvas',
+      props: {
+        points: [
+          { id: 'A', at: [0, 0] },
+          { id: 'B', at: [6, 0] },
+          { id: 'C', at: [2, 4] },
+          { id: 'D', translate: { of: 'B', by: ['A', 'C'] } },
+          { id: 'E', translate: { of: 'A', by: ['B', 'C'] } },
+        ],
+        objects: [
+          { polygon: ['A', 'B', 'C'] },
+          { segment: ['B', 'D'], style: 'dashed' },
+          { segment: ['C', 'D'], style: 'dashed' },
+          { segment: ['A', 'E'], style: 'dashed' },
+          { segment: ['E', 'C'], style: 'dashed' },
+        ],
+        vectors: [
+          { from: 'E', to: 'C', tone: 'ok' },
+          { from: 'B', to: 'A', tone: 'off' },
+        ],
+        pick: true,
+        folded: false,
+      },
+    },
+  },
+  {
+    // Pack V2, mockup A (1s-repere-3 Q2): a repère; →AB right (+4, +2) and
+    // →BC after the slip x_B − x_C: dashed, with its true staircase (+2, −4).
+    title: 'GeometryCanvas A + grid (V2: components as a staircase)',
+    spec: {
+      component: 'GeometryCanvas',
+      props: {
+        points: [
+          { id: 'A', at: [-2, 1] },
+          { id: 'B', at: [2, 3] },
+          { id: 'C', at: [4, -1] },
+        ],
+        objects: [],
+        grid: { x: [-3, 5], y: [-2, 4] },
+        vectors: [
+          { from: 'A', to: 'B', tone: 'ok' },
+          { from: 'B', to: 'C', tone: 'off' },
+        ],
+        pick: true,
+        folded: false,
+      },
+    },
+  },
+  {
+    // Pack B2-line, comp.IntervalBuilder, mockup A (1s-num2-1 6a): [1 ; 7/4] on a line in quarters.
+    title: 'IntervalBuilder A (task: [1 ; 7/4])',
+    spec: {
+      component: 'IntervalBuilder',
+      props: { line: { from: 0, to: 2, step: '1/4', labelEvery: 2 }, target: '[1;7/4]' },
+    },
+    replay: { snapshot: { placed: '[1;7/4[' } },
+  },
+  {
+    // A union of two pieces with ∞ (|x + 1| > 2).
+    title: 'IntervalBuilder A (free: a union)',
+    spec: {
+      component: 'IntervalBuilder',
+      props: { line: { from: -4, to: 3 }, maxPieces: 2 },
+    },
+    replay: { snapshot: { placed: ']-∞;-3[∪]1;+∞[' } },
+  },
+  {
+    // Pack F2, comp.TrigCircle, mockup A (3s-gp-tr-3 Q1): the images of 47π/6, −22π/3, 1001π/4.
+    title: 'TrigCircle A (task: A, B, C)',
+    spec: {
+      component: 'TrigCircle',
+      props: { names: ['A', 'B', 'C'], target: 'A(-π/6) B(2π/3) C(π/4)' },
+    },
+    replay: { snapshot: { placed: 'A(-π/6) B(2π/3) C(π/4)' } },
+  },
+  {
+    // The points of ordinate 1/2, with no names.
+    title: 'TrigCircle A (free: two points)',
+    spec: {
+      component: 'TrigCircle',
+      props: { maxPoints: 2 },
+    },
+    replay: { snapshot: { placed: '(π/6) (5π/6)' } },
+  },
+  {
     title: 'PredictReveal (reveal: StepThrough)',
     spec: {
       component: 'PredictReveal',

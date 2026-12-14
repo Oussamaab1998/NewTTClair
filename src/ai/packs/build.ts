@@ -401,6 +401,49 @@ export function exprNodeLine(n: GraphNode): string {
   if (n.limit) {
     return limitNodeLine(n);
   }
+  if (n.system) {
+    // Pack B2: what his lines show, never the solution.
+    const sy = n.system;
+    return `- ${n.id}: a linear system in ${sy.unknowns.join(', ')}: ${sy.equations.join(' ; ')}. One equation per line, each must follow from the system (the engine checks it exactly); ${
+      sy.equivalentTo ? `finished when he reaches ${sy.equivalentTo.join(' ; ')}` : 'finished by the solution set S = {(…)}, S = ∅ or a family'
+    }. Plan card: ${n.planCard}.`;
+  }
+  if (n.poly) {
+    // Pack B2: what his lines show, never the values.
+    const names = n.poly.quantities.filter(q => q.goal).map(q => q.labels.filter(l => l !== '*')[0] ?? 'a calculation').join(', ');
+    return `- ${n.id}: named lines (${names} = …) with their calculation; a, b, c and Δ may be used in a side. The engine checks every side by value and names the known slips (Δ = b² + 4ac, Δ in place of √Δ, b in place of −b, 2 in place of 2a). Plan card: ${n.planCard}.`;
+  }
+  if (n.table) {
+    // Pack B2: the table screen, never its cells.
+    const m = n.table.board.model;
+    return `- ${n.id}: a ${m.kind} table built row by row on TableBuilder (${n.table.board.typedX ? 'he types the values of x first, in order' : 'the row of x is printed'}; then ${m.kind === 'sign' ? `the rows ${m.rows.map(r => r.label).join(', ')}, + / − in each interval, 0 or ‖ under each value` : 'the arrows and the values'}). The engine checks each row. Plan card: ${n.planCard}.`;
+  }
+  if (n.complex) {
+    // Pack J: what his lines show, never the answer.
+    const c = n.complex;
+    const form = c.form && c.form !== 'any' ? `, ending in ${c.form} form` : '';
+    return `- ${n.id}: complex lines (i, |z|, conj, arg) from ${c.ref} as a chain of =${
+      c.angle ? ' and ≡ … [2π], compared modulo 2π' : ''
+    }${c.solutions ? ', ending on the solution set S = {…}' : form}. Plan card: ${n.planCard}. The engine checks every link.`;
+  }
+  if (n.vector) {
+    // Pack V1: what his lines show, never the answer.
+    const v = n.vector;
+    return `- ${n.id}: vector lines (→ key, written vec(AB)) from ${v.ref} as a chain of =, each link checked on the figure in every position; ${
+      v.basis ? `ending on a combination of ${v.basis.join(', ')}` : 'ending on its final form'
+    }. Plan card: ${n.planCard}. The engine names →BA for →AB, Chasles turned round, the midpoint without its 2, Chasles with letters that do not meet.`;
+  }
+  if (n.trig) {
+    // Pack F: what his lines show, never the answer.
+    const t = n.trig;
+    return t.kind === 'angle'
+      ? `- ${n.id}: a measure of the angle ${t.target} with π, as a chain of = and ≡ … [2π]${
+          t.principal ? ', ending on its principal measure (in ]−π, π])' : ''
+        }. Plan card: ${n.planCard}. The engine checks every link.`
+      : `- ${n.id}: the equation ${t.equation} solved as a chain of ⇔${
+          t.on ? ', ending on its solutions in the interval of the question' : ', ending on its solution families x = … + 2kπ (or kπ)'
+        }. Plan card: ${n.planCard}. The engine checks every statement's solution set.`;
+  }
   const e = n.expr!;
   return `- ${n.id}: lines in ${e.variable}, from ${
     e.ref
@@ -443,6 +486,12 @@ function relationNodeLine(n: GraphNode): string {
       ? `the sign of the function at the bounds of the encadrement, relations on numbers`
       : r.kind === 'numbers'
       ? `a claim between numbers (${r.claim}): chains of numbers joined by = < ≤ > ≥, each link checked`
+      : r.kind === 'region'
+      ? `a claim in ${r.pair.join(' and ')} with ${r.pair.join(' ≤ ')} both in ${intervalText(
+          r.on,
+        )}; each link of his lines is checked on that region (no value of the answer)`
+      : r.kind === 'image'
+      ? `the image of a curve: M(x ; y) and its image M'(X ; Y) (x', y' read as X, Y); equations of the first curve, of the map and of the image joined by ⇔, each checked`
       : `the encadrement of ${r.constant ?? 'α'} between two numbers, amplitude ${r.amplitude[0]}/${r.amplitude[1]}`;
   return `- ${n.id}: relation lines, ${what}. Plan card: ${n.planCard}. The engine checks every relation.`;
 }
@@ -472,7 +521,7 @@ function limitNodeLine(n: GraphNode): string {
 }
 
 function nodeLine(n: GraphNode, g: Graph): string {
-  if (n.expr || n.relation || n.limit) {
+  if (n.expr || n.relation || n.limit || n.system || n.trig || n.poly || n.table || n.complex || n.vector) {
     return exprNodeLine(n);
   }
   const meaning = nodeMeaning(g, n);

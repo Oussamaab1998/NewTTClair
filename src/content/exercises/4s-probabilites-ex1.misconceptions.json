@@ -1,0 +1,266 @@
+[
+  {
+    "id": "pf1_round_two_places",
+    "skillId": "fractions-simplify",
+    "description": "Rounds to two decimals when the paper asks for 10⁻³.",
+    "signature": "10⁻³ → 0,01",
+    "title": "Arrondir à deux chiffres au lieu de trois",
+    "why": "« À un millième près » veut dire qu'on garde trois chiffres après la virgule.",
+    "repairComponent": "PartWholeBar",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "10⁻³"
+        },
+        {
+          "ar": " قدّاش من رقم بعد "
+        },
+        {
+          "fr": "la virgule"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "10⁻³, combien de chiffres après la virgule ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثلاثة أرقام بعد "
+        },
+        {
+          "fr": "la virgule"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Trois chiffres après la virgule."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pf1_rounds_early",
+    "skillId": "fractions-simplify",
+    "description": "Rounds the numbers before dividing, then rounds the quotient again.",
+    "signature": "arrondir avant de diviser",
+    "title": "Arrondir trop tôt",
+    "why": "On arrondit une seule fois, à la fin, sur la valeur exacte. Arrondir avant de diviser peut changer le dernier chiffre.",
+    "repairComponent": "PartWholeBar",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وقتاش ندوّرو؟"
+        }
+      ],
+      "simple": "Quand arrondit-on ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في الآخر برك، على "
+        },
+        {
+          "fr": "la valeur exacte"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Seulement à la fin, sur la valeur exacte."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pf1_equals_for_approx",
+    "skillId": "fractions-simplify",
+    "description": "Writes the rounded value with an equals sign, as if it were the exact value.",
+    "signature": "p = 0,391",
+    "title": "Écrire = pour un arrondi",
+    "why": "L'arrondi n'est pas la valeur exacte, il en est seulement proche : on écrit le signe ≈.",
+    "repairComponent": "PartWholeBar",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'arrondi"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "la valeur exacte"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "L'arrondi est-il la valeur exacte ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: نكتبو "
+        },
+        {
+          "fr": "≈"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Non : on écrit ≈."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pf1_unequal_read_as_independent",
+    "skillId": "conditional-probability",
+    "description": "Concludes that two events are independent although p(A ∩ D) differs from p(A) × p(D).",
+    "signature": "différents donc indépendants",
+    "title": "Conclure indépendants sans l'égalité",
+    "why": "Indépendants veut dire que l'intersection est égale au produit. Si les deux nombres sont différents, les événements ne sont pas indépendants.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "les deux nombres"
+        },
+        {
+          "ar": " كيف كيف؟"
+        }
+      ],
+      "simple": "Les deux nombres sont-ils égaux ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: موش "
+        },
+        {
+          "fr": "indépendants"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Non : ils ne sont pas indépendants."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pf1_decimal_compare",
+    "skillId": "fractions-operations",
+    "description": "Compares decimals by the number of digits (0,028 read as bigger than 0,0322).",
+    "signature": "0,028 > 0,0322",
+    "title": "Comparer des décimaux par leur longueur",
+    "why": "On compare les décimaux chiffre par chiffre, après avoir écrit le même nombre de chiffres après la virgule. Le nombre le plus long n'est pas toujours le plus grand.",
+    "repairComponent": "PartWholeBar",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "0,0280"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "0,0322"
+        },
+        {
+          "ar": ": شكون الأكبر؟"
+        }
+      ],
+      "simple": "0,0280 et 0,0322 : lequel est le plus grand ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "0,0322"
+        },
+        {
+          "ar": " هو الأكبر."
+        }
+      ],
+      "simple": "0,0322 est le plus grand."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "pf1_incompatible_for_independent",
+    "skillId": "conditional-probability",
+    "description": "Confuses independent events with incompatible events (empty intersection).",
+    "signature": "indépendants = incompatibles",
+    "title": "Confondre indépendants et incompatibles",
+    "why": "Incompatibles veut dire que les événements n'arrivent jamais ensemble. Indépendants veut dire que l'intersection est égale au produit : ce n'est pas la même chose.",
+    "repairComponent": "EventAreaModel",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "p(A ∩ D)"
+        },
+        {
+          "ar": " صفر ولا لا؟"
+        }
+      ],
+      "simple": "p(A ∩ D) est-elle nulle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "موش صفر: "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "D"
+        },
+        {
+          "ar": " موش "
+        },
+        {
+          "fr": "incompatibles"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Elle n'est pas nulle : A et D ne sont pas incompatibles."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-probabilites-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

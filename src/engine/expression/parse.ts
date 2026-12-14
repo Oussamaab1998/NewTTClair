@@ -41,6 +41,23 @@ export const GREEK_LETTERS = [
 ] as const;
 const isGreekLetter = (c: string): boolean =>
   (GREEK_LETTERS as readonly string[]).includes(c);
+
+/**
+ * Names the line readers give what they hold aside before parsing (a C( ),
+ * a «!», ∞, α, a printed f(…)): Unicode private-use characters U+E000 to
+ * U+E01F, which no key writes and no student types, so a capital letter (X,
+ * Y, L: pack B2, `line.capital_letters`) never meets one. A caller names
+ * them as variables like a Greek letter.
+ */
+export const PLACEHOLDERS: readonly string[] = Array.from({ length: 32 }, (_, i) =>
+  String.fromCharCode(0xe000 + i),
+);
+export const isPlaceholder = (c: string): boolean => {
+  const k = c.length === 1 ? c.charCodeAt(0) : -1;
+  return k >= 0xe000 && k <= 0xe01f;
+};
+/** A one-character name read alone, never split from a run of letters. */
+const isSingleName = (c: string): boolean => isGreekLetter(c) || isPlaceholder(c);
 export type ConstName = (typeof CONSTANTS)[number];
 
 export type BinaryOp = '+' | '-' | '*' | '/' | '^';
@@ -134,7 +151,7 @@ function tokenize(input: string, opts: Required<ParseOptions>): Token[] {
       word: name,
       make: (index: number): Token => ({ kind: 'const', name, index }),
     })),
-    ...opts.variables.filter(name => !isGreekLetter(name)).map(name => ({
+    ...opts.variables.filter(name => !isSingleName(name)).map(name => ({
       word: name,
       make: (index: number): Token => ({ kind: 'var', name, index }),
     })),
@@ -161,8 +178,9 @@ function tokenize(input: string, opts: Required<ParseOptions>): Token[] {
     } else if (ch === PI_CHAR && opts.constants.includes('pi')) {
       tokens.push({ kind: 'const', name: 'pi', index: i });
       i++;
-    } else if (isGreekLetter(ch) && opts.variables.includes(ch)) {
-      // A Greek letter the caller named (B1): one variable, never split.
+    } else if (isSingleName(ch) && opts.variables.includes(ch)) {
+      // A Greek letter the caller named (B1), or a reader's placeholder: one
+      // variable, never split.
       tokens.push({ kind: 'var', name: ch, index: i });
       i++;
     } else if (LETTER.test(ch)) {
@@ -367,7 +385,7 @@ export function parseExpression(
   };
   for (const v of opts.variables) {
     if (
-      !(/^[A-Za-z]$/.test(v) || isGreekLetter(v)) ||
+      !(/^[A-Za-z]$/.test(v) || isSingleName(v)) ||
       (CONSTANTS as readonly string[]).includes(v) ||
       v === 'i'
     ) {

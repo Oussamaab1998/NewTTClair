@@ -12,6 +12,13 @@ import analysisLibrary from '../content/methodMutations.analysis.misconceptions.
 import countLibrary from '../content/methodMutations.count.misconceptions.json';
 import drawsLibrary from '../content/methodMutations.draws.misconceptions.json';
 import proofLibrary from '../content/methodMutations.proof.misconceptions.json';
+import functions2Library from '../content/methodMutations.functions2.misconceptions.json';
+import trigLibrary from '../content/methodMutations.trig.misconceptions.json';
+import complexLibrary from '../content/methodMutations.complex.misconceptions.json';
+import numbersLibrary from '../content/methodMutations.numbers.misconceptions.json';
+import vectorsLibrary from '../content/methodMutations.vectors.misconceptions.json';
+import scalarLibrary from '../content/methodMutations.scalar.misconceptions.json';
+import repereLibrary from '../content/methodMutations.repere.misconceptions.json';
 // Registers the domain templates (Question 2, 3) the moment the library is loaded.
 import './templatesUrn';
 import './templatesBinomial';
@@ -26,6 +33,7 @@ import './templatesLetters';
 import './templatesCalculus';
 import './templatesCurve';
 import './templatesDraw';
+import './templatesGeoPlace';
 import './templatesCount';
 import './templatesCountFormulas';
 import './templatesEvents';
@@ -39,6 +47,31 @@ import './templatesContinuous';
 import './templatesSequence';
 // Pack D: integrals (docs/content/D_PACK_PLAN.md).
 import './templatesIntegral';
+import './templatesArea';
+// Pack B2: algebra (docs/content/PACK_B2_PLAN.md).
+import './templatesSystem';
+import './templatesSystemChange';
+// Pack B2.2: polynomials and the trinôme (tpl.polynomial), the table (comp.TableBuilder).
+import './templatesPolynomial';
+import './templatesTable';
+// Pack B2.4: functions without a derivative (affine, variations, reference curves).
+import './templatesFunctions2';
+import './templatesTrig';
+// Pack J: complex numbers (docs/content/PACK_J_PLAN.md).
+import './templatesComplex';
+import './templatesComplexGeo';
+// Pack B2-line: numbers, absolute value (docs/content/PACK_B2_PLAN.md).
+import './templatesNumbers';
+import './templatesAbs';
+import './templatesInterval';
+// Pack G1: values, claims and areas of a figure (docs/content/PACK_G_PLAN.md).
+import './templatesGeo';
+// Pack V1: vectors and Chasles (docs/content/PACK_V_PLAN.md).
+import './templatesVector';
+// Pack V4: scalar product and sets of points (docs/content/PACK_V_PLAN.md).
+import './templatesPs';
+// Pack V2: dans un repère, coordinates and equations (docs/content/PACK_V_PLAN.md).
+import './templatesRepere';
 
 export const MUTATION_LIBRARIES: readonly unknown[][] = [
   baseLibrary,
@@ -50,6 +83,13 @@ export const MUTATION_LIBRARIES: readonly unknown[][] = [
   countLibrary,
   drawsLibrary,
   proofLibrary,
+  trigLibrary,
+  complexLibrary,
+  functions2Library,
+  numbersLibrary,
+  vectorsLibrary,
+  scalarLibrary,
+  repereLibrary,
 ];
 
 export const mutationLibrary = (): unknown[] => MUTATION_LIBRARIES.flat();

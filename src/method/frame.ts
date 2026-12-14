@@ -17,8 +17,19 @@ import {
   type PlanCardKey,
 } from './graph';
 import { judgeLimitLine, type LimitNoteCode } from './limitLine';
+import { judgeAreaLine, type AreaCode } from './areaLine';
 import { judgePlaceLine, type PlaceCode } from './placeLine';
 import { judgeRelationLine } from './relationLine';
+import { judgeSystemLine } from './systemLine';
+import { judgeTrigLine } from './trigLine';
+import { judgeComplexBoardLine } from './complexLine';
+import { judgePolyLine } from './polyLine';
+import { judgeTableLine } from './tableLine';
+import { judgeGeoClaimLine, type GeoClaimCode } from './geoLine';
+import { judgeVectorLine } from './vectorLine';
+import type { TableCode } from '../engine/signTable';
+import { judgeIntervalLine, type IntervalCode } from './intervalLine';
+import { judgeCircleLine, type CircleCode } from './circleLine';
 import { evalChain, mismatchLine, type ChainFailure } from './lineChain';
 import {
   matchLine,
@@ -108,8 +119,17 @@ export type LineOutcome =
       kind: 'expr_wrong';
       where?: 'numerator' | 'denominator' | 'both' | 'whole';
       parentheses?: 'numerator' | 'denominator';
-      /** A placement that is off (pack C): what is off, and the object (`B`, `(T)`). */
-      place?: { code: PlaceCode; label: string };
+      /**
+       * A placement that is off (pack C): what is off, and the object (`B`,
+       * `(T)`); an area region that is off (pack D): what is off, and the
+       * border or lines (empty: an open part).
+       */
+      place?: { code: PlaceCode | AreaCode | TableCode | GeoClaimCode | IntervalCode | CircleCode | 'vec_false'; label: string };
+      /**
+       * Pack G1: a claim true on some positions of a free figure only («pas
+       * toujours vrai»): the position where it fails, for the canvas.
+       */
+      figureAt?: number;
     }
   /**
    * A goal he knew before writing, reached with no calculation shown
@@ -121,7 +141,7 @@ export type LineOutcome =
    * (src/method/relationLine.ts): an encadrement wider than asked, or < and
    * > mixed in one statement. Nothing is credited or counted.
    */
-  | { kind: 'relation_note'; node: GraphNode; code: 'rel_wide' | 'rel_mixed' }
+  | { kind: 'relation_note'; node: GraphNode; code: 'rel_wide' | 'rel_mixed' | 'geo_other' }
   /** A relation between numbers that is false (a sign read wrong, bounds reversed): wrong, no slip named. */
   | { kind: 'relation_wrong'; node: GraphNode }
   /**
@@ -190,6 +210,61 @@ export function evaluateLine(input: {
     return {
       readback: null,
       outcome: placeOutcome(lineNode, input.graph, input.credited, input.raw),
+    };
+  }
+  if (lineNode?.area) {
+    return {
+      readback: null,
+      outcome: areaOutcome(lineNode, input.graph, input.credited, input.raw),
+    };
+  }
+  if (lineNode?.geoClaim) {
+    // Pack G1 (`tpl.geo_claims`): a claim about the figure.
+    return {
+      readback: null,
+      outcome: geoClaimOutcome(lineNode, input.graph, input.credited, input.accepted ?? [], input.raw),
+    };
+  }
+  if (lineNode?.vector) {
+    // Pack V1 (`line.vector`): a chain of vectors on the figure.
+    return {
+      readback: null,
+      outcome: vectorOutcome(lineNode, input.graph, input.credited, input.accepted ?? [], input.raw),
+    };
+  }
+  if (lineNode?.interval) {
+    // Pack B2-line (comp.IntervalBuilder): his drawing, end by end.
+    return {
+      readback: null,
+      outcome: intervalOutcome(lineNode, input.graph, input.credited, input.raw),
+    };
+  }
+  if (lineNode?.circle) {
+    // Pack F2 (comp.TrigCircle): his points, modulo 2π.
+    return {
+      readback: null,
+      outcome: circleOutcome(lineNode, input.graph, input.credited, input.raw),
+    };
+  }
+  if (lineNode?.table) {
+    // Pack B2 (comp.TableBuilder): his table, row by row.
+    return {
+      readback: null,
+      outcome: tableOutcome(lineNode, input.graph, input.credited, input.raw),
+    };
+  }
+  if (lineNode?.system || lineNode?.trig || lineNode?.poly || lineNode?.complex) {
+    // Pack F (`line.angle`, `tpl.trig` equations) and pack B2 (`tpl.polynomial`):
+    // the same outcomes, with their own judge.
+    return {
+      readback: null,
+      outcome: systemOutcome(
+        lineNode,
+        input.graph,
+        input.credited,
+        input.accepted ?? [],
+        input.raw,
+      ),
     };
   }
   if (lineNode?.limit) {
@@ -289,6 +364,7 @@ export function reviewLine(
   // A similar question written with a letter: a line in the goal's form
   // settles its step (a goal he knew, after its calculation), a known wrong
   // line is its slip.
+  let repWork = false;
   for (const n of graph.nodes.filter(x => x.main && x.expr)) {
     const before = onTheWay.get(n.id) ?? [];
     const v = judgeExprLine(n.expr!, before, raw);
@@ -297,6 +373,7 @@ export function reviewLine(
     }
     if (v.kind === 'accepted') {
       onTheWay.set(n.id, [...before, raw]);
+      repWork ||= n.expr!.geo?.rep !== undefined;
     }
     if (v.kind === 'wrong' && v.slip) {
       return {
@@ -307,24 +384,126 @@ export function reviewLine(
       };
     }
   }
-  // A step written with relations: the same, with the relation judge.
+  // A right line on the way in a repère (pack V2: →AD = (x + 2 ; y − 1) for an
+  // unknown D) counts, with no step settled, as it does on the board.
+  if (repWork) {
+    // «L = B» for a meeting point L is also right on the way to L: a claim
+    // the question asks (pack G1) settles its own step first (2s-gan-1 5.b).
+    const claim = graph.nodes.find(
+      x => x.main && x.geoClaim && judgeGeoClaimLine(x.geoClaim, [], raw).kind === 'right',
+    );
+    return claim ? { outcome: 'credit', nodeId: claim.id } : { outcome: 'credit' };
+  }
+  // A step written with relations: the same, with the relation judge. With
+  // two relation steps (f(a) ≤ f(b) before the vertex, f(a) ≥ f(b) after it,
+  // pack B2.4) a line right for one is a slip for the other: a step it is
+  // right for wins, and a step already settled only takes a line that settles
+  // it again (so his next value line reaches its own step).
+  let relationWork = false;
+  let relationSlip: ReviewedLine | undefined;
   for (const n of graph.nodes.filter(x => x.main && x.relation)) {
     const before = onTheWay.get(n.id) ?? [];
     const v = judgeRelationLine(n.relation!, before, raw);
+    if (credited.has(n.id)) {
+      relationWork ||= v.kind === 'accepted' && v.final;
+      continue;
+    }
     if (v.kind === 'accepted' && v.final) {
       return { outcome: 'credit', nodeId: n.id };
     }
     if (v.kind === 'accepted') {
       onTheWay.set(n.id, [...before, raw]);
+      relationWork = true;
     }
-    if (v.kind === 'wrong' && v.slip) {
-      return {
+    if (v.kind === 'wrong' && v.slip && relationSlip === undefined) {
+      relationSlip = {
         outcome: 'slip',
         id: v.slip,
         nodeId: n.id,
         strength: 'confirmed',
       };
     }
+  }
+  if (relationSlip && !relationWork) {
+    return relationSlip;
+  }
+  // A right line on the way (f(x) + 49/8 = 2(x − 5/4)², pack B2.2) counts,
+  // with no step settled, as it does on the board.
+  if (relationWork) {
+    return { outcome: 'credit' };
+  }
+  // A table (pack B2.2, comp.TableBuilder): his whole table settles its step.
+  for (const n of graph.nodes.filter(x => x.main && x.table)) {
+    const v = judgeTableLine(n.table!, raw);
+    if (v.kind === 'right' && v.done) {
+      return { outcome: 'credit', nodeId: n.id };
+    }
+  }
+  // A system step (pack B2): the same, with the system judge.
+  let systemWork = false;
+  for (const n of graph.nodes.filter(x => x.main && (x.system || x.trig || x.poly || x.complex))) {
+    const before = onTheWay.get(n.id) ?? [];
+    const v = n.system
+      ? judgeSystemLine(n.system, before, raw)
+      : n.poly
+      ? judgePolyLine(n.poly, before, raw)
+      : n.complex
+      ? judgeComplexBoardLine(n.complex, before, raw)
+      : judgeTrigLine(n.trig!, before, raw);
+    if (v.kind === 'accepted' && v.final) {
+      return { outcome: 'credit', nodeId: n.id };
+    }
+    if (v.kind === 'accepted') {
+      onTheWay.set(n.id, [...before, raw]);
+      systemWork = true;
+    }
+    if (v.kind === 'wrong' && v.slip) {
+      return { outcome: 'slip', id: v.slip, nodeId: n.id, strength: 'confirmed' };
+    }
+  }
+  // A right line on the way (y = 2x − 1, an equation times a number) counts,
+  // with no step settled: a system has no value node to match.
+  if (systemWork) {
+    return { outcome: 'credit' };
+  }
+  // Points placed on a grid or a plane (packs C and J): his whole placement settles its step.
+  for (const n of graph.nodes.filter(x => x.main && x.place)) {
+    if (judgePlaceLine(n.place!, raw).kind === 'right') {
+      return { outcome: 'credit', nodeId: n.id };
+    }
+  }
+  // A claim about a figure (pack G1): the claim the step asks settles it.
+  for (const n of graph.nodes.filter(x => x.main && x.geoClaim)) {
+    const v = judgeGeoClaimLine(n.geoClaim!, [], raw);
+    if (v.kind === 'right') {
+      return { outcome: 'credit', nodeId: n.id };
+    }
+    if (v.kind === 'false' && v.slip !== undefined) {
+      return { outcome: 'slip', id: v.slip, nodeId: n.id, strength: 'confirmed' };
+    }
+  }
+  // A vector chain on a figure (pack V1): a right line on the way counts, its final form settles the step.
+  let vectorWork = false;
+  let vectorSlip: ReviewedLine | null = null;
+  for (const n of graph.nodes.filter(x => x.main && x.vector)) {
+    const before = onTheWay.get(n.id) ?? [];
+    const v = judgeVectorLine(n.vector!, before, raw);
+    if (v.kind === 'accepted' && v.final) {
+      return { outcome: 'credit', nodeId: n.id };
+    }
+    if (v.kind === 'accepted') {
+      onTheWay.set(n.id, [...before, raw]);
+      vectorWork = true;
+    }
+    if (v.kind === 'wrong' && v.slip !== undefined && !vectorSlip) {
+      vectorSlip = { outcome: 'slip', id: v.slip, nodeId: n.id, strength: 'confirmed' };
+    }
+  }
+  if (vectorWork) {
+    return { outcome: 'credit' };
+  }
+  if (vectorSlip) {
+    return vectorSlip;
   }
   // A limit step: its rewriting and its value may end on one line.
   const limitNodes = graph.nodes.filter(x => x.main && x.limit);
@@ -490,6 +669,75 @@ function creditOf(
       };
 }
 
+/** A claim about a figure (pack G1, `tpl.geo_claims`), as an outcome of the board. */
+function geoClaimOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  accepted: readonly string[],
+  raw: string,
+): LineOutcome {
+  const v = judgeGeoClaimLine(node.geoClaim!, accepted, raw);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'unchanged':
+      return { kind: 'repeat', node };
+    case 'right':
+      return creditOf(node, graph, credited);
+    case 'other':
+      // True on the figure, but not what the step asks: nothing counted.
+      return { kind: 'relation_note', node, code: 'geo_other' };
+    case 'sometimes':
+      return { kind: 'expr_wrong', where: 'whole', place: { code: 'geo_sometimes', label: '' }, figureAt: v.failsAt };
+    case 'false':
+      return v.slip !== undefined
+        ? {
+            kind: 'mutation',
+            id: v.slip as MutationId,
+            nodeId: node.id,
+            strength: 'confirmed',
+            misconceptionId: `mut.${v.slip}`,
+          }
+        : { kind: 'expr_wrong', where: 'whole', place: { code: 'geo_false', label: '' } };
+  }
+}
+
+/** A vector line (pack V1, `line.vector`), as an outcome of the board. */
+function vectorOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  accepted: readonly string[],
+  raw: string,
+): LineOutcome {
+  const v = judgeVectorLine(node.vector!, accepted, raw);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'unchanged':
+      return { kind: 'repeat', node };
+    case 'skipped':
+      return { kind: 'skipped', node, what: 'start' };
+    case 'accepted':
+      return v.final ? creditOf(node, graph, credited) : { kind: 'support', node, derivation: 'exact' };
+    case 'mismatch':
+      return { kind: 'mismatch', at: v.at, shown: mismatchLine(raw, v.at) };
+    case 'sometimes':
+      return { kind: 'expr_wrong', where: 'whole', place: { code: 'geo_sometimes', label: '' }, figureAt: v.failsAt };
+    case 'wrong':
+      return v.slip !== undefined
+        ? {
+            kind: 'mutation',
+            id: v.slip as MutationId,
+            nodeId: node.id,
+            strength: 'confirmed',
+            misconceptionId: `mut.${v.slip}`,
+          }
+        : { kind: 'expr_wrong', where: 'whole', place: { code: 'vec_false', label: '' } };
+  }
+}
+
 /** A line on a limit step, as an outcome of the board. */
 function limitOutcome(
   node: GraphNode,
@@ -551,6 +799,119 @@ function placeOutcome(
       return creditOf(node, graph, credited);
     case 'wrong':
       return { kind: 'expr_wrong', where: 'whole', place: { code: v.code, label: v.label } };
+  }
+}
+
+/** An area region (pack D, comp.AreaUnderCurve), as an outcome of the board. */
+function areaOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  raw: string,
+): LineOutcome {
+  const v = judgeAreaLine(node.area!, raw);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'right':
+      return creditOf(node, graph, credited);
+    case 'wrong':
+      return { kind: 'expr_wrong', where: 'whole', place: { code: v.code, label: v.label } };
+  }
+}
+
+/** A table (pack B2, comp.TableBuilder), as an outcome of the board. */
+function tableOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  raw: string,
+): LineOutcome {
+  const v = judgeTableLine(node.table!, raw);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'right':
+      return v.done
+        ? creditOf(node, graph, credited)
+        : { kind: 'support', node, derivation: 'exact' };
+    case 'wrong':
+      return { kind: 'expr_wrong', where: 'whole', place: { code: v.code, label: v.label } };
+  }
+}
+
+/** A drawing on a graduated line (pack B2-line, comp.IntervalBuilder), as an outcome of the board. */
+function intervalOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  raw: string,
+): LineOutcome {
+  const v = judgeIntervalLine(node.interval!, raw);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'right':
+      return creditOf(node, graph, credited);
+    case 'wrong':
+      return { kind: 'expr_wrong', where: 'whole', place: { code: v.code, label: v.label } };
+  }
+}
+
+/** Points on the trigonometric circle (pack F2, comp.TrigCircle), as an outcome of the board. */
+function circleOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  raw: string,
+): LineOutcome {
+  const v = judgeCircleLine(node.circle!, raw);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'right':
+      return creditOf(node, graph, credited);
+    case 'wrong':
+      return { kind: 'expr_wrong', where: 'whole', place: { code: v.code, label: v.label } };
+  }
+}
+
+/** A line on a system step (pack B2, `line.system`), as an outcome of the board. */
+function systemOutcome(
+  node: GraphNode,
+  graph: Graph,
+  credited: ReadonlySet<string>,
+  accepted: readonly string[],
+  raw: string,
+): LineOutcome {
+  const v = node.system
+    ? judgeSystemLine(node.system, accepted, raw)
+    : node.poly
+    ? judgePolyLine(node.poly, accepted, raw)
+    : node.complex
+    ? judgeComplexBoardLine(node.complex, accepted, raw)
+    : judgeTrigLine(node.trig!, accepted, raw);
+  switch (v.kind) {
+    case 'unreadable':
+      return { kind: 'unreadable', reason: 'syntax' };
+    case 'unchanged':
+      return { kind: 'repeat', node };
+    case 'skipped':
+      return { kind: 'skipped', node, what: 'start' };
+    case 'accepted':
+      return v.final
+        ? creditOf(node, graph, credited)
+        : { kind: 'support', node, derivation: 'exact' };
+    case 'wrong':
+      return v.slip
+        ? {
+            kind: 'mutation',
+            id: v.slip as MutationId,
+            nodeId: node.id,
+            strength: 'confirmed',
+            misconceptionId: `mut.${v.slip}`,
+          }
+        : { kind: 'expr_wrong', where: 'whole' };
   }
 }
 

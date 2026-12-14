@@ -40,6 +40,9 @@ import {
   type TermSpec,
 } from './sequenceTerms';
 import { judgeWithIntegrals, plainIntegralSpec, expandIntegrals } from './integralLine';
+import { geoEqualsRef, judgeGeoValueLine, type GeoFigureArg } from './geoLine';
+import { judgePsLine, psEqualsRef } from './psLine';
+import { judgeRepLine, repEqualsRef } from './repLine';
 import {
   constantNames,
   letterRange,
@@ -98,6 +101,12 @@ export interface ExprSpec {
    */
   exact?: boolean;
   /**
+   * 'x' only (pack B2-line, `tpl.numbers`): sides too large for a float
+   * (a²⁰²⁶ × b²⁰²⁵) are compared on a log scale (src/engine/logScale.ts).
+   * Absent: off.
+   */
+  logScale?: boolean;
+  /**
    * 'x' only (pack B1, `line.letters` and `line.param`): the line's letters
    * as the paper writes them (`[{ name: 'a' }, { name: 'b' }]`, x and a
    * parameter m, a whole s), each sampled on its own interval or whole
@@ -146,6 +155,14 @@ export interface ExprSpec {
    * Absent: off.
    */
   integrals?: Readonly<Record<string, string>>;
+  /**
+   * Pack G1 (`tpl.geo_values`, `tpl.areas`): a value line about a figure.
+   * `ref` names the asked quantity with point names (`BD`, `ang(BAC)`,
+   * `aire(ABC)`); each side is read with the point-name reader and each « = »
+   * must hold in every position of the figure (src/method/geoLine.ts).
+   * Absent: off.
+   */
+  geo?: GeoFigureArg;
 }
 
 export type ExprVerdict =
@@ -186,6 +203,9 @@ const FUNCTIONS = new Set([
   'sin',
   'cos',
   'tan',
+  // Pack G1: an angle and an area of a figure are values, not labels.
+  'ang',
+  'aire',
 ]);
 
 /**
@@ -377,7 +397,12 @@ function same(a: Side, b: Side, spec: ExprSpec, loose = false): Same {
     return sameUpToConstant(a, b, spec);
   }
   if (spec.variable === 'x') {
-    const r = checkEquivalence(a.ast!, b.ast!, options(spec));
+    const o = options(spec);
+    const r = checkEquivalence(
+      a.ast!,
+      b.ast!,
+      spec.logScale === true ? { ...o, logScale: true } : o,
+    );
     return r.verdict === 'equivalent'
       ? 'yes'
       : r.verdict === 'different'
@@ -432,6 +457,18 @@ export function judgeExprLine(
   accepted: readonly string[],
   raw: string,
 ): ExprVerdict {
+  if (spec.geo?.rep) {
+    // Pack V2: a repère line, coordinates or an equation (repLine.ts).
+    return judgeRepLine(spec, accepted, raw);
+  }
+  if (spec.geo?.ps) {
+    // Pack V4: a scalar-product line on the figure (psLine.ts).
+    return judgePsLine(spec, accepted, raw);
+  }
+  if (spec.geo) {
+    // Pack G1: a value line about a figure, judged on its positions.
+    return judgeGeoValueLine(spec, accepted, raw);
+  }
   if (spec.integrals) {
     // Pack D: the question's integrals by name, put in as their values.
     return judgeWithIntegrals(spec, accepted, raw, judgeExprLine);
@@ -557,6 +594,15 @@ function wrongLine(
 
 /** Does a written expression equal the spec's question at every sample (content checks)? */
 export function equalsRef(spec: ExprSpec, expr: string): boolean {
+  if (spec.geo?.rep) {
+    return repEqualsRef(spec, expr);
+  }
+  if (spec.geo?.ps) {
+    return psEqualsRef(spec, expr);
+  }
+  if (spec.geo) {
+    return geoEqualsRef(spec, expr);
+  }
   if (spec.integrals) {
     return equalsRef(plainIntegralSpec(spec), expandIntegrals(expr, spec.integrals));
   }

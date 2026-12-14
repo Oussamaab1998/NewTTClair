@@ -1,0 +1,1590 @@
+[
+  {
+    "id": "gn1_somme_coordonnees",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The components of a vector taken as the sum of the coordinates.",
+    "signature": "→AB(x_A + x_B ; y_A + y_B)",
+    "title": "Additionner au lieu de soustraire",
+    "why": "Les composantes d'un vecteur disent de combien on avance et on monte : c'est l'arrivée moins le départ.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "من "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " لـ "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " قدّاش نمشيو؟"
+        }
+      ],
+      "simple": "De A vers B, de combien on avance ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'arrivée"
+        },
+        {
+          "ar": " ناقص "
+        },
+        {
+          "fr": "le départ"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "L'arrivée moins le départ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.gn1_det_plus",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The determinant computed with a plus between the cross products.",
+    "signature": "dét(→AB, →AC) = 4 × (−2) + 6 × 2",
+    "title": "Un plus dans le déterminant",
+    "why": "Le déterminant est la différence des produits en croix : xy′ − x′y, jamais une somme.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le déterminant"
+        },
+        {
+          "ar": " فيه زايد ولا ناقص؟"
+        }
+      ],
+      "simple": "Le déterminant : un plus ou un moins ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le déterminant"
+        },
+        {
+          "ar": " فيه ناقص."
+        }
+      ],
+      "simple": "Le déterminant a un moins."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_det_ordre",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The cross products subtracted in the wrong order (x′y − xy′).",
+    "signature": "dét(→AB, →AC) = 6 × 2 − 4 × (−2)",
+    "title": "Le déterminant dans le mauvais ordre",
+    "why": "On commence par l'abscisse du premier vecteur multipliée par l'ordonnée du second : xy′ − x′y.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون "
+        },
+        {
+          "fr": "le premier vecteur"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Quel est le premier vecteur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نبداو بـ "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "le premier vecteur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On commence par le x du premier vecteur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_det_nul_colineaire",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "A non-zero determinant read as colinear vectors.",
+    "signature": "dét ≠ 0 donc colinéaires",
+    "title": "Lire le déterminant à l'envers",
+    "why": "Les vecteurs sont colinéaires quand le déterminant est nul ; un déterminant non nul dit qu'ils forment une base.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "colinéaires"
+        },
+        {
+          "ar": " كي صفر ولا كي موش صفر؟"
+        }
+      ],
+      "simple": "Colinéaires quand il est nul, ou non nul ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "colinéaires"
+        },
+        {
+          "ar": " كي "
+        },
+        {
+          "fr": "le déterminant"
+        },
+        {
+          "ar": " صفر."
+        }
+      ],
+      "simple": "Colinéaires quand le déterminant est nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_det_signe",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The sign of the determinant taken as what decides a basis.",
+    "signature": "dét < 0 donc pas une base",
+    "title": "Le signe du déterminant",
+    "why": "Pour une base, seul compte que le déterminant ne soit pas nul ; son signe ne change rien.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": " يهمّ؟"
+        }
+      ],
+      "simple": "Le signe compte-t-il ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المهمّ موش صفر."
+        }
+      ],
+      "simple": "Il compte seulement qu'il ne soit pas nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_axe_abscisses",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "A point of the x-axis written with a zero abscissa.",
+    "signature": "E(0 ; x)",
+    "title": "Le point de l'axe des abscisses mal écrit",
+    "why": "Sur l'axe des abscisses, c'est l'ordonnée qui est nulle, et l'abscisse est l'inconnue.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'axe des abscisses"
+        },
+        {
+          "ar": ": شكون اللي صفر؟"
+        }
+      ],
+      "simple": "Sur l'axe des abscisses, qui est nul ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'ordonnée"
+        },
+        {
+          "ar": " صفر."
+        }
+      ],
+      "simple": "L'ordonnée est nulle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_aligne_egal",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Aligned points taken as equal vectors.",
+    "signature": "→AE = →AB",
+    "title": "Alignés pris pour égaux",
+    "why": "Des points alignés donnent des vecteurs colinéaires, pas forcément égaux : on écrit que le déterminant est nul.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "alignés"
+        },
+        {
+          "ar": " يعني "
+        },
+        {
+          "fr": "égaux"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Alignés veut-il dire égaux ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "alignés"
+        },
+        {
+          "ar": " يعني "
+        },
+        {
+          "fr": "colinéaires"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Alignés veut dire colinéaires."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_signe_equation",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "A sign slip when solving the linear equation.",
+    "signature": "−2x − 8 = 0 donc x = 4",
+    "title": "Une erreur de signe en résolvant",
+    "why": "En passant un terme de l'autre côté puis en divisant par un nombre négatif, on garde le bon signe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ثبّت "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "As-tu vérifié le signe ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عوّض "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "l'équation"
+        },
+        {
+          "ar": " باش تثبّت."
+        }
+      ],
+      "simple": "Remplace x dans l'équation pour vérifier."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_equation_point",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "An equation of a line checked on one point only.",
+    "signature": "x + 2y = 0 (vérifiée par A seulement)",
+    "title": "Une équation vérifiée par un seul point",
+    "why": "Une équation de la droite doit être vérifiée par tous ses points : on contrôle au moins avec l'autre point connu.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عوّضت "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " زادة؟"
+        }
+      ],
+      "simple": "As-tu aussi remplacé B ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "une équation"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "(AB)"
+        },
+        {
+          "ar": " يحقّقها "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une équation de (AB) est vérifiée par A et B."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_normal_directeur",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "A normal vector used as a direction vector, or the reverse.",
+    "signature": "→AB normal à (AB)",
+    "title": "Normal et directeur confondus",
+    "why": "Un vecteur directeur est porté par la droite ; un vecteur normal lui est perpendiculaire.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le vecteur"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "perpendiculaire"
+        },
+        {
+          "ar": " عليها؟"
+        }
+      ],
+      "simple": "Le vecteur est-il sur la droite ou perpendiculaire ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "directeur"
+        },
+        {
+          "ar": " عليها، "
+        },
+        {
+          "fr": "normal perpendiculaire"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Directeur : sur elle ; normal : perpendiculaire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_reduite_x",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "The reduced equation written by isolating x.",
+    "signature": "x = 2y − 4",
+    "title": "Isoler x au lieu de y",
+    "why": "L'équation réduite d'une droite non verticale s'écrit y = mx + p : c'est y qu'on isole.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون يتكتب وحدو؟"
+        }
+      ],
+      "simple": "Qui s'écrit seul ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "y"
+        },
+        {
+          "ar": " وحدو."
+        }
+      ],
+      "simple": "y seul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_transposition_signe",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "A term moved to the other side without changing its sign.",
+    "signature": "x − 2y + 4 = 0 ⟹ −2y = x + 4",
+    "title": "Changer de côté sans changer de signe",
+    "why": "Quand un terme passe de l'autre côté du signe égal, son signe change.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": " تبدّل؟"
+        }
+      ],
+      "simple": "Le signe a-t-il changé ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي ننقلو، "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": " يتبدّل."
+        }
+      ],
+      "simple": "En changeant de côté, le signe change."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_reduite_signe",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "The slope of y = ½x + 2 read as 2.",
+    "signature": "y = ½x + 2 : m = 2",
+    "title": "Mal lire le coefficient directeur",
+    "why": "Le coefficient directeur est le nombre entier qui multiplie x dans y = mx + p, fraction comprise.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة العدد اللي قدّام "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Quel nombre est devant x ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "m"
+        },
+        {
+          "ar": " هو العدد اللي قدّام "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "m est le nombre devant x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_vecteur_directeur",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "A direction vector of ax + by + c = 0 taken as (a ; b).",
+    "signature": "x − 2y + 4 = 0 : u(1 ; 2)",
+    "title": "Le vecteur directeur mal lu",
+    "why": "Pour une droite d'équation cartésienne de coefficients a, b, c, un vecteur directeur est (−b ; a) ; le vecteur (a ; b) est normal.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "(a ; b) directeur"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "normal"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "(a ; b) est-il directeur ou normal ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "un vecteur directeur"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "(−b ; a)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un vecteur directeur est (−b ; a)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_parallele_point",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "The parallel line written through the wrong point.",
+    "signature": "Δ : x − 2y + 4 = 0",
+    "title": "La parallèle par le mauvais point",
+    "why": "La parallèle garde le vecteur directeur mais passe par le point donné, pas par un point de l'autre droite.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "منين تتعدّى "
+        },
+        {
+          "fr": "Δ"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Par où passe Δ ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "Δ"
+        },
+        {
+          "ar": " تتعدّى بـ "
+        },
+        {
+          "fr": "C"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Δ passe par C."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_pente_ordre",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "The slope computed upside down or with mixed orders.",
+    "signature": "m′ = (x_C − x_B)/(y_C − y_B)",
+    "title": "Le coefficient directeur à l'envers",
+    "why": "Le coefficient directeur est la différence des ordonnées sur la différence des abscisses, dans le même ordre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة في البسط؟"
+        }
+      ],
+      "simple": "Qu'y a-t-il au numérateur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "البسط فيه "
+        },
+        {
+          "fr": "les ordonnées"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Au numérateur, les ordonnées."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_ordonnee_origine",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "The intercept p taken as the ordinate of a point of the line.",
+    "signature": "(BC) : y = −2x + 3",
+    "title": "L'ordonnée à l'origine mal prise",
+    "why": "L'ordonnée à l'origine se calcule avec un point de la droite ; ce n'est pas l'ordonnée de ce point.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عوّضت "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "l'équation"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "As-tu remplacé B dans l'équation ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نكتبو "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": " من "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On écrit la droite à partir de B."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_perp_produit",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "Perpendicular lines taken as having opposite slopes.",
+    "signature": "m′ = −m",
+    "title": "Perpendiculaires : opposés au lieu du produit",
+    "why": "Dans un repère orthonormé, des droites sont perpendiculaires quand le produit de leurs coefficients directeurs vaut −1.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le produit"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "opposés"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Le produit, ou opposés ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le produit"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "m′"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le produit de m et m′."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_parallele_perp",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "Parallel and perpendicular lines confused.",
+    "signature": "m = m′ donc perpendiculaires",
+    "title": "Parallèles et perpendiculaires confondues",
+    "why": "Le même coefficient directeur donne des droites parallèles ; perpendiculaires demande le produit égal à −1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نفس "
+        },
+        {
+          "fr": "le coefficient directeur"
+        },
+        {
+          "ar": " شنوّة يعطي؟"
+        }
+      ],
+      "simple": "Le même coefficient directeur donne quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نفس "
+        },
+        {
+          "fr": "m"
+        },
+        {
+          "ar": " يعني "
+        },
+        {
+          "fr": "parallèles"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le même m veut dire parallèles."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.gn1_angle_sommet",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The right angle (or the apex) put at the wrong vertex.",
+    "signature": "ABC rectangle isocèle en A",
+    "title": "Le mauvais sommet",
+    "why": "L'angle droit est au sommet commun des côtés perpendiculaires ; le sommet d'un triangle isocèle est entre les côtés égaux.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون "
+        },
+        {
+          "fr": "le sommet"
+        },
+        {
+          "ar": " المشترك؟"
+        }
+      ],
+      "simple": "Quel est le sommet commun ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " بين "
+        },
+        {
+          "fr": "BA"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "BC"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "B est entre BA et BC."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_distance_somme",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "A distance taken as the sum of the components.",
+    "signature": "BA = (−4) + (−2)",
+    "title": "Additionner les composantes pour une distance",
+    "why": "Les marches forment un angle droit : la distance vient de Pythagore, avec les carrés et la racine.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "les marches"
+        },
+        {
+          "ar": " على نفس "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Les marches sont-elles sur la même droite ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " متاع مجموع "
+        },
+        {
+          "fr": "les carrés"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La racine de la somme des carrés."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_nature_incomplete",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The nature of the triangle given without the right angle.",
+    "signature": "ABC isocèle en B",
+    "title": "Une nature incomplète",
+    "why": "La nature complète dit tout ce qu'on a montré : les côtés égaux et l'angle droit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نسيت حاجة؟"
+        }
+      ],
+      "simple": "As-tu oublié quelque chose ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'angle droit"
+        },
+        {
+          "ar": " زادة."
+        }
+      ],
+      "simple": "L'angle droit aussi."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_point_vecteur",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "A point taken equal to the components of a vector.",
+    "signature": "D(2 ; −4)",
+    "title": "Un point pris pour un vecteur",
+    "why": "Les composantes d'un vecteur disent un déplacement ; pour trouver le point, on fait ce déplacement à partir du point de départ.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "منين يبدا "
+        },
+        {
+          "fr": "le vecteur"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "D'où part le vecteur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نبداو من "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On part de A."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.gn1_ordre_sommets",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The quadrilateral named out of the order of its vertices.",
+    "signature": "ABDC carré",
+    "title": "Nommer le quadrilatère dans le désordre",
+    "why": "On nomme un quadrilatère en suivant son tour : les lettres voisines du nom sont reliées par un côté.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "تبّع "
+        },
+        {
+          "fr": "le tour"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Tu suis le tour ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le tour"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "C"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "D"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le tour : A, B, C, D."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.gn1_dist_racine",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "The distance to a line divided by a² + b² without the root.",
+    "signature": "d = 10/5",
+    "title": "La racine oubliée au dénominateur",
+    "why": "Le dénominateur est la norme du vecteur normal : la racine carrée de la somme des carrés de a et b.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وين "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Où est la racine ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المقام: "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "a² + b²"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le dénominateur : la racine de a² + b²."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.gn1_dist_abs",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "The distance to a line written without the absolute value.",
+    "signature": "d = −2√5",
+    "title": "La valeur absolue oubliée",
+    "why": "Une distance est toujours positive : le numérateur est en valeur absolue.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la distance"
+        },
+        {
+          "ar": " تنجم تكون سالبة؟"
+        }
+      ],
+      "simple": "Une distance peut-elle être négative ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la valeur absolue"
+        },
+        {
+          "ar": " في البسط."
+        }
+      ],
+      "simple": "La valeur absolue au numérateur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_projete",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "The equality d(C, (AB)) = BC not explained by the orthogonal projection.",
+    "signature": "d(C, (AB)) = BC par hasard",
+    "title": "Le projeté orthogonal pas vu",
+    "why": "La distance d'un point à une droite est la longueur jusqu'à son projeté orthogonal ; ici ce projeté est B.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وين "
+        },
+        {
+          "fr": "l'angle droit"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Où est l'angle droit ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "(BC) perpendiculaire"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "(AB)"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "(BC) est perpendiculaire à (AB) en B."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_aire_cote",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The area of the square taken as its side.",
+    "signature": "aire = 2√5",
+    "title": "L'aire prise pour le côté",
+    "why": "L'aire d'un carré est le côté au carré ; le côté seul est une longueur.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "une longueur"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "une aire"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Une longueur ou une aire ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le côté au carré"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le côté au carré."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_aire_perimetre",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The area of the square taken as its perimeter.",
+    "signature": "aire = 4AB",
+    "title": "L'aire prise pour le périmètre",
+    "why": "Le périmètre fait le tour ; l'aire mesure la surface : côté fois côté.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le tour"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "la surface"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Le tour ou la surface ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la surface"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "côté"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "côté"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La surface : côté fois côté."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_aire_diagonale",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The area of the square taken as the square of its diagonal.",
+    "signature": "aire = AC²",
+    "title": "La diagonale prise pour le côté",
+    "why": "Dans l'aire du carré, on élève le côté au carré, pas la diagonale.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "AC côté"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "diagonale"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "AC est-il un côté ou une diagonale ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "AC la diagonale"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "AC est la diagonale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_secantes_paralleles",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "A non-zero ab′ − a′b read as parallel lines.",
+    "signature": "ab′ − a′b ≠ 0 donc parallèles",
+    "title": "Sécantes lues comme parallèles",
+    "why": "Les droites sont parallèles quand ab′ − a′b est nul ; non nul, elles sont sécantes.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "parallèles"
+        },
+        {
+          "ar": " كي صفر ولا كي موش صفر؟"
+        }
+      ],
+      "simple": "Parallèles quand c'est nul, ou non nul ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "parallèles"
+        },
+        {
+          "ar": " كي صفر."
+        }
+      ],
+      "simple": "Parallèles quand c'est nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_secantes_constantes",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "Secant lines decided by comparing the constant terms.",
+    "signature": "c ≠ c′ donc sécantes",
+    "title": "Comparer les constantes",
+    "why": "La direction d'une droite se lit sur a et b ; la constante c ne fait que la déplacer.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "c"
+        },
+        {
+          "ar": " يقول "
+        },
+        {
+          "fr": "la direction"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "c dit-il la direction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نشوفو "
+        },
+        {
+          "fr": "a"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "b"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On regarde a et b."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_mediatrice_mediane",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "The perpendicular bisector confused with a median.",
+    "signature": "Δ′ médiane",
+    "title": "Médiatrice et médiane confondues",
+    "why": "La médiatrice d'un segment passe par son milieu et lui est perpendiculaire ; une médiane joint un sommet au milieu du côté opposé.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "perpendiculaire"
+        },
+        {
+          "ar": " ولا لا؟"
+        }
+      ],
+      "simple": "Perpendiculaire ou non ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la médiatrice perpendiculaire"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "le milieu"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La médiatrice est perpendiculaire au milieu."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "gn1_diagonale_cote",
+    "skillId": "line-circle-equations",
+    "category": "math",
+    "description": "A diagonal of the square taken as one of its sides.",
+    "signature": "Δ′ = (BC)",
+    "title": "La diagonale prise pour un côté",
+    "why": "Une diagonale joint des sommets opposés ; B et D sont opposés dans le carré ABCD.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "D voisins"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "opposés"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "B et D sont-ils voisins ou opposés ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "D opposés"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "la diagonale"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "B et D sont opposés : la diagonale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-gan-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

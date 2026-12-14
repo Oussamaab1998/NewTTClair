@@ -1,0 +1,950 @@
+[
+  {
+    "id": "rc1_asymptote_axis",
+    "skillId": "limit-at-infinity",
+    "category": "math",
+    "description": "Reads a finite limit at +∞ as a vertical asymptote.",
+    "signature": "x = 1 asymptote",
+    "title": "Confondre asymptote horizontale et verticale",
+    "why": "Une limite finie L en +∞ donne la droite horizontale y = L. Une asymptote verticale vient d'une limite infinie en un nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يمشي لـ "
+        },
+        {
+          "fr": "+∞"
+        },
+        {
+          "ar": " ولا لعدد؟"
+        }
+      ],
+      "simple": "x tend-il vers +∞ ou vers un nombre ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يمشي لـ "
+        },
+        {
+          "fr": "+∞"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " لعدد: "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": " مبطوحة."
+        }
+      ],
+      "simple": "x tend vers +∞ et f vers un nombre : la droite est horizontale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_fi_numerator",
+    "skillId": "forme-indeterminee",
+    "category": "math",
+    "description": "Takes only the numerator into account for ∞/∞.",
+    "signature": "lim x²/(x² + 1) = +∞",
+    "title": "Regarder seulement le numérateur",
+    "why": "Le numérateur et le dénominateur grandissent tous les deux : c'est une forme indéterminée. On factorise, puis on lit la limite.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le dénominateur"
+        },
+        {
+          "ar": " يكبر زادة؟"
+        }
+      ],
+      "simple": "Le dénominateur grandit-il aussi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "∞/∞"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "forme indéterminée"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "on factorise"
+        },
+        {
+          "ar": " الأوّل."
+        }
+      ],
+      "simple": "∞/∞ est une forme indéterminée : on factorise d'abord."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_continuous_derivable",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Concludes dérivable from continue.",
+    "signature": "continue donc dérivable",
+    "title": "Déduire dérivable de continue",
+    "why": "Une fonction continue peut avoir un coin ou une tangente verticale : continue ne suffit pas pour être dérivable.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": " تكفي باش تكون "
+        },
+        {
+          "fr": "dérivable"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Continue suffit-il pour être dérivable ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": " ما تكفيش: نلزمو "
+        },
+        {
+          "fr": "le cours"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Continue ne suffit pas : il faut le cours sur la dérivée."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_sign_change_at_end",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Treats the end of the interval as a point where f′ changes sign.",
+    "signature": "f′ change de signe en 0",
+    "title": "Voir un changement de signe au bout de l'intervalle",
+    "why": "Au bout de l'intervalle, il n'y a rien avant : f′ peut s'y annuler sans changer de signe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فما "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " قبل الطرف متاع "
+        },
+        {
+          "fr": "l'intervalle"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Y a-t-il des x avant le bout de l'intervalle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الطرف هو البداية: ما فماش حاجة قبلو."
+        }
+      ],
+      "simple": "Le bout est le début : rien avant."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_limit_reached",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Treats the limit at an open end as a value reached (maximum, closed bracket).",
+    "signature": "J = [0, 1] ou max f = 1",
+    "title": "Prendre la limite pour une valeur atteinte",
+    "why": "f(x) s'approche de sa limite sans jamais l'atteindre : la limite n'est pas une image, le crochet reste ouvert.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "f(x)"
+        },
+        {
+          "ar": " تساوي واحد في حتّى "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "f(x) vaut-il 1 pour un x ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "x²"
+        },
+        {
+          "ar": " ديما أصغر من "
+        },
+        {
+          "fr": "x² + 1"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "f(x)"
+        },
+        {
+          "ar": " أصغر من واحد."
+        }
+      ],
+      "simple": "x² est toujours plus petit que x² + 1 : f(x) est plus petit que 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_bij_needs_monotone",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Gives dérivable (or anything else) as the reason for a bijection.",
+    "signature": "f dérivable donc bijection",
+    "title": "Oublier « strictement monotone » pour une bijection",
+    "why": "Le théorème demande deux choses : f continue et f strictement monotone sur l'intervalle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة الزوز حاجات اللي يطلبهم "
+        },
+        {
+          "fr": "le cours"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Quelles sont les deux choses que demande le cours ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "continue"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "strictement monotone"
+        },
+        {
+          "ar": ": هذوما اللي يعطيو "
+        },
+        {
+          "fr": "bijection"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Continue et strictement monotone : c'est ce qui donne une bijection."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_J_is_I",
+    "skillId": "variation-table",
+    "category": "math",
+    "description": "Takes J (the images) equal to the starting interval I.",
+    "signature": "J = [0, +∞[",
+    "title": "Confondre l'intervalle de départ et J",
+    "why": "J contient les images f(x), pas les x : on le lit sur la ligne de f du tableau.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "J"
+        },
+        {
+          "ar": " فيه "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "f(x)"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "J contient-il les x ou les f(x) ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "J"
+        },
+        {
+          "ar": " نقراوه على السطر متاع "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "le tableau"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "J se lit sur la ligne de f du tableau."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_inverse_as_reciprocal",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Takes f⁻¹(b) as 1/f(b) (or as f(b)).",
+    "signature": "f⁻¹(x) = 1/f(x)",
+    "title": "Confondre réciproque et inverse",
+    "why": "f⁻¹ défait f : f⁻¹(b) est le nombre a tel que f(a) = b. Ce n'est pas 1 sur f(b).",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "f⁻¹"
+        },
+        {
+          "ar": " تفسخ "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " ولا تقسم عليها؟"
+        }
+      ],
+      "simple": "f⁻¹ défait-elle f ou divise-t-elle par f ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "f⁻¹"
+        },
+        {
+          "ar": " ترجّع "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " من "
+        },
+        {
+          "fr": "f(x)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "f⁻¹ redonne x à partir de f(x)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_negative_antecedent",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Keeps a solution outside the interval of f.",
+    "signature": "f⁻¹(4/5) = ±2",
+    "title": "Garder une solution hors de l'intervalle",
+    "why": "f est étudiée sur l'intervalle de départ seulement : une solution négative est en dehors.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'intervalle"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "f"
+        },
+        {
+          "ar": " فيه أعداد "
+        },
+        {
+          "fr": "négatifs"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "L'intervalle de f contient-il des nombres négatifs ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نخلّيو كان الحلّ اللي في "
+        },
+        {
+          "fr": "l'intervalle"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On garde seulement la solution dans l'intervalle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_den_dropped",
+    "skillId": "distributivity",
+    "category": "math",
+    "description": "Drops the denominator instead of multiplying both sides by it.",
+    "signature": "y² = x",
+    "title": "Faire disparaître le dénominateur",
+    "why": "Pour enlever un dénominateur, on multiplie les deux membres par lui : il ne disparaît pas tout seul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ضربت الزوز جهات في "
+        },
+        {
+          "fr": "le dénominateur"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "As-tu multiplié les deux membres par le dénominateur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نضربو الزوز جهات في "
+        },
+        {
+          "fr": "y² + 1"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On multiplie les deux membres par y² + 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rc1_minus_root",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Keeps the negative root (or ±) although y ≥ 0.",
+    "signature": "f⁻¹(x) = −√(x/(1 − x))",
+    "title": "Garder la mauvaise racine",
+    "why": "f⁻¹(x) est dans l'intervalle de départ, donc positif : seule la racine positive convient.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "y positif"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "y est-il positif ou négatif ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "y ≥ 0"
+        },
+        {
+          "ar": ": ناخذو "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " الموجبة."
+        }
+      ],
+      "simple": "y ≥ 0 : on prend la racine positive."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rc1_root_forgotten",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Stops at y² and writes it as y.",
+    "signature": "f⁻¹(x) = x/(1 − x)",
+    "title": "Oublier la racine carrée",
+    "why": "On a trouvé y au carré : il reste à prendre la racine pour avoir y.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "لقيت "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "y²"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "As-tu trouvé y ou y² ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ناخذو "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " باش نلقاو "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On prend la racine pour trouver y."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_derivative_at_b",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Evaluates f′ at b instead of a = f⁻¹(b).",
+    "signature": "f′(1/2) au lieu de f′(1)",
+    "title": "Se tromper de point pour la dérivée",
+    "why": "Pour (f⁻¹)′(b), on calcule f′ au point a tel que f(a) = b, pas au point b.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في أنهي نقطة تحسب "
+        },
+        {
+          "fr": "f'"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "En quel point calcules-tu f′ ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحسبو "
+        },
+        {
+          "fr": "f'"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "a"
+        },
+        {
+          "ar": " اللي "
+        },
+        {
+          "fr": "f(a) = b"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On calcule f′ en a, là où f(a) = b."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rc1_slope_not_inverted",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Uses f′(a) as the slope of the reciprocal at b.",
+    "signature": "y = x/2 + 3/4",
+    "title": "Prendre f′(a) pour la pente de f⁻¹",
+    "why": "La pente de la courbe de f⁻¹ en b est 1 sur f′(a) : la symétrie par rapport à y = x inverse la pente.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قلبت "
+        },
+        {
+          "fr": "f'(a)"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "As-tu inversé f′(a) ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la pente"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "f⁻¹"
+        },
+        {
+          "ar": " هي واحد على "
+        },
+        {
+          "fr": "f'(a)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La pente de f⁻¹ est 1 sur f′(a)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.rc1_point_swapped",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "Uses the point (a ; b) of 𝒞 instead of (b ; a) on 𝒞′.",
+    "signature": "y = 2x − 1",
+    "title": "Prendre le point de 𝒞 au lieu de celui de 𝒞′",
+    "why": "Le point (a ; b) de 𝒞 devient (b ; a) sur 𝒞′ : on échange les deux coordonnées.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " متاعك على "
+        },
+        {
+          "fr": "𝒞"
+        },
+        {
+          "ar": " ولا على "
+        },
+        {
+          "fr": "𝒞′"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Ton point est-il sur 𝒞 ou sur 𝒞′ ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نبدّلو "
+        },
+        {
+          "fr": "les coordonnées"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "(a ; b)"
+        },
+        {
+          "ar": " تولّي "
+        },
+        {
+          "fr": "(b ; a)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On échange les coordonnées : (a ; b) devient (b ; a)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_mirror_axis",
+    "skillId": "writing-interpretation",
+    "category": "math",
+    "description": "Uses the wrong axis of symmetry for the curve of f⁻¹.",
+    "signature": "symétrie par rapport à O",
+    "title": "Se tromper d'axe de symétrie",
+    "why": "f⁻¹ échange x et y : sa courbe est la symétrique par rapport à la droite y = x.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة تبدّل "
+        },
+        {
+          "fr": "f⁻¹"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Qu'échange f⁻¹ ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "f⁻¹"
+        },
+        {
+          "ar": " تبدّل "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "y = x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "f⁻¹ échange x et y : la droite est y = x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_asymptote_kept",
+    "skillId": "writing-interpretation",
+    "category": "math",
+    "description": "Keeps the horizontal asymptote of 𝒞 for 𝒞′.",
+    "signature": "y = 1 asymptote à 𝒞′",
+    "title": "Garder la même asymptote pour 𝒞′",
+    "why": "La symétrie par rapport à y = x retourne aussi les droites : une asymptote horizontale y = L devient verticale x = L.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la symétrie"
+        },
+        {
+          "ar": " تقلب "
+        },
+        {
+          "fr": "les droites"
+        },
+        {
+          "ar": " زادة؟"
+        }
+      ],
+      "simple": "La symétrie retourne-t-elle aussi les droites ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "y = L"
+        },
+        {
+          "ar": " تولّي "
+        },
+        {
+          "fr": "x = L"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "y = L devient x = L."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "rc1_vertical_vs_horizontal",
+    "skillId": "writing-interpretation",
+    "category": "math",
+    "description": "Keeps a horizontal tangent of 𝒞 horizontal on 𝒞′.",
+    "signature": "tangente horizontale en O pour 𝒞′",
+    "title": "Confondre tangente verticale et horizontale",
+    "why": "La symétrie par rapport à y = x échange horizontal et vertical : une tangente horizontale de 𝒞 devient verticale sur 𝒞′.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la symétrie"
+        },
+        {
+          "ar": " شنوّة تعمل لخطّ مبطوح؟"
+        }
+      ],
+      "simple": "Que fait la symétrie à une droite horizontale ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خطّ مبطوح يولّي واقف."
+        }
+      ],
+      "simple": "Une droite horizontale devient verticale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-reciproques-ex1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

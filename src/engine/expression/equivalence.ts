@@ -4,6 +4,7 @@
  * heuristic, not a proof (see README.md).
  */
 import { equals, toNumber } from '../rational';
+import { evaluateLog, sameOnLogScale } from '../logScale';
 import { evaluateExact, evaluateReal } from './evaluate';
 import type { Node } from './parse';
 
@@ -39,6 +40,12 @@ export interface EquivalenceOptions {
    * sample is read in every case, so a line holds only when it holds in all.
    */
   cases?: readonly Readonly<Record<string, number>>[];
+  /**
+   * Pack B2-line (`tpl.numbers`): a value too large or too small for a float
+   * (a²⁰²⁶ × b²⁰²⁵) is compared on a log scale (src/engine/logScale.ts)
+   * instead of being skipped. Absent: off, as before.
+   */
+  logScale?: boolean;
 }
 
 export type EquivalenceResult =
@@ -167,6 +174,16 @@ export function checkEquivalence(
       const vb = evaluateReal(b, scope);
       const fa = Number.isFinite(va);
       const fb = Number.isFinite(vb);
+      if (options.logScale === true && !(fa && fb && va !== 0 && vb !== 0)) {
+        const s = sameOnLogScale(evaluateLog(a, scope), evaluateLog(b, scope), relTol);
+        if (s === 'no') {
+          return { verdict: 'different', counterexample: { scope, a: va, b: vb } };
+        }
+        if (s === 'yes') {
+          checked++;
+          continue;
+        }
+      }
       if (fa !== fb) {
         domainDiffers = true;
       }

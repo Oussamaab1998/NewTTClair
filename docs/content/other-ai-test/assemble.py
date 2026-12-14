@@ -52,8 +52,8 @@ def dump(value):
     return SPECIAL.sub(lambda m: '\\u%04x' % ord(m.group(0)), text)
 
 
-# A fence of 3+ backticks or tildes; the plan (Markdown) uses a longer fence than any inside it.
-BLOCK = re.compile(r'^=== FILE: (\S+) ===[ \t]*\n(`{3,}|~{3,})[^\n]*\n(.*?)\n\2[ \t]*$', re.S | re.M)
+# A fence of 3+ backticks or tildes (blank lines allowed after the header); the plan (Markdown) uses a longer fence than any inside it.
+BLOCK = re.compile(r'^=== FILE: (\S+) ===[ \t]*\n(?:[ \t]*\n)*(`{3,}|~{3,})[^\n]*\n(.*?)\n\2[ \t]*$', re.S | re.M)
 
 
 def read_blocks(folder):
@@ -133,10 +133,12 @@ def build(args):
              'overview': overview, 'questions': trip_qs}
     helpf = {'exerciseId': ex_id, 'contentVersion': version, 'reviewed': False,
              'ladders': ladders, 'glossary': glossary}
-    plan = load(blocks, 'plan.md')
+    plan = load(blocks, 'plan.md', required=False)
     p = paths(root, ex_id)
     out = {p['exercise']: dump(exercise), p['misconceptions']: dump(mis),
-           p['trips']: dump(trips), p['help']: dump(helpf), p['plan']: plan.rstrip() + '\n'}
+           p['trips']: dump(trips), p['help']: dump(helpf)}
+    if plan is not None:
+        out[p['plan']] = plan.rstrip() + '\n'
     for f, text in out.items():
         os.makedirs(os.path.dirname(f), exist_ok=True)
         with open(f, 'w', encoding='utf8') as fh:
@@ -149,6 +151,8 @@ def build(args):
                     - {f'{k}.{q}.json' for q in order for k in ('part', 'trip', 'help', 'misconceptions')})
     if unused:
         print('blocks not used (their question id is not in paper.parts): ' + ', '.join(unused))
+    if plan is None:
+        print('NO PLAN: the replies hold no plan.md (the plan doc with its Tutor notes is not written)')
     if missing:
         print('MISSING: ' + ', '.join(missing))
         sys.exit(2)

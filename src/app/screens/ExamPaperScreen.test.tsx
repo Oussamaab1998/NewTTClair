@@ -13,6 +13,9 @@ import {
 import { fixedClock } from '../../telemetry/log';
 import { LessonScreen } from './LessonScreen';
 
+// The first test renders the whole app with the full catalogue (~20 s on a cold cache).
+jest.setTimeout(60_000);
+
 // The old lesson's screens are tested on the frozen ex2 0.5.0 (questions 1.b
 // and 2.a): ex2 1.0.0 moved to the hybrid board (docs/EX2_EX4_UPGRADE_PROGRESS.md).
 jest.mock('../../content/exercises/bac2022c-ex2.json', () =>

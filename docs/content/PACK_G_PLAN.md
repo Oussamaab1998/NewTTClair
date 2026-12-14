@@ -187,7 +187,7 @@ The solo sheet stays as D87, D100 and D115 made it. Only the figure and the clai
 
 Each one has a default. «OK» keeps it.
 
-1. **The screen.** Which mockup: A «Figure épinglée», B «Figure vivante» or C «La copie d'abord»? *Default: A.* It reuses the proof chain and the grid placing you chose for pack C, and nothing is computed while a finger moves, which matters on cheap Android phones.
+1. **The screen.** *Answered 2026-12-11 (owner «Yes, A for both»): A.* Which mockup: A «Figure épinglée», B «Figure vivante» or C «La copie d'abord»? *Default: A.* It reuses the proof chain and the grid placing you chose for pack C, and nothing is computed while a finger moves, which matters on cheap Android phones.
 2. **The order.** G0 needs no new screen and costs 2. Should it wait for its turn after B2, or be built earlier, when a builder is free? *Default: keep the order (D → B2 → G); G0 is the first thing done when G starts.*
 3. **Free figures** («ABC est un triangle»). On screen, the figure always looks like the paper's, and the 6 positions only check behind it. When his claim is true on the drawing but not always, should we show him a figure where it fails? *Default: yes.*
 4. **«Construire» and «Faire une figure».** He puts the construction steps in order, then places the point; there is no compass tool. *Default: yes. We add a compass only if students ask for it.*

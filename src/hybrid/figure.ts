@@ -67,6 +67,28 @@ const specOf = (spec: ComponentSpec, props: TreeProps): ComponentSpec => ({
 const edgesOf = (branches: readonly Edge[]): Edge[] =>
   branches.flatMap(b => [b, ...(b.children ? edgesOf(b.children) : [])]);
 
+const GEO = 'GeometryCanvas';
+
+/**
+ * A plane figure (pack G1, mockup A «Figure épinglée»): the question's (or
+ * the exercise's) GeometryCanvas, pinned above the board as a folded strip
+ * that a tap opens; a tap on a point or a segment then writes its name on
+ * his line. Null for any other figure (a tree stays on the step card).
+ */
+export function pinnedFigure(
+  loaded: LoadedExercise,
+  questionId: string,
+): ComponentSpec | null {
+  const q = questionFigure(loaded, questionId);
+  if (!q || q.figure.spec.component !== GEO) {
+    return null;
+  }
+  return {
+    ...q.figure.spec,
+    props: { ...q.figure.spec.props, folded: true, pick: true },
+  };
+}
+
 /** The exercise figure exactly as authored (blank branches stay blank), or null. */
 export function printedFigure(ctx: {
   loaded: LoadedExercise;
@@ -272,7 +294,8 @@ export function stepFigure(
     };
   }
   const q = questionFigure(ctx.loaded, ctx.questionId);
-  if (!q) {
+  // A plane figure is pinned above the board instead (pinnedFigure).
+  if (!q || q.figure.spec.component === GEO) {
     return null;
   }
   const cardKey = cardKeyOf(ctx, step);

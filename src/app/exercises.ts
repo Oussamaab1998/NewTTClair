@@ -513,6 +513,252 @@ export const CATALOG: readonly CatalogEntry[] = [
     () =>
       require('../content/exercises/4s-reciproques-ex2.misconceptions.json'),
   ),
+  entry(
+    '4sab-int-5',
+    () => require('../content/exercises/4sab-int-5.json'),
+    () => require('../content/exercises/4sab-int-5.misconceptions.json'),
+  ),
+  entry(
+    '1s-num2-3',
+    () => require('../content/exercises/1s-num2-3.json'),
+    () => require('../content/exercises/1s-num2-3.misconceptions.json'),
+  ),
+  entry(
+    '4s-diffeq-ex3',
+    () => require('../content/exercises/4s-diffeq-ex3.json'),
+    () => require('../content/exercises/4s-diffeq-ex3.misconceptions.json'),
+  ),
+  entry(
+    'bac2022p-sc-ex4',
+    () => require('../content/exercises/bac2022p-sc-ex4.json'),
+    () => require('../content/exercises/bac2022p-sc-ex4.misconceptions.json'),
+  ),
+  entry(
+    '4s-diffeq-ex1',
+    () => require('../content/exercises/4s-diffeq-ex1.json'),
+    () => require('../content/exercises/4s-diffeq-ex1.misconceptions.json'),
+  ),
+  entry(
+    '4s-reciproques-ex1',
+    () => require('../content/exercises/4s-reciproques-ex1.json'),
+    () =>
+      require('../content/exercises/4s-reciproques-ex1.misconceptions.json'),
+  ),
+  entry(
+    '4s-probabilites-ex1',
+    () => require('../content/exercises/4s-probabilites-ex1.json'),
+    () =>
+      require('../content/exercises/4s-probabilites-ex1.misconceptions.json'),
+  ),
+  entry(
+    '4s-etude-ex2',
+    () => require('../content/exercises/4s-etude-ex2.json'),
+    () => require('../content/exercises/4s-etude-ex2.misconceptions.json'),
+  ),
+  entry(
+    '1s-sys-1',
+    () => require('../content/exercises/1s-sys-1.json'),
+    () => require('../content/exercises/1s-sys-1.misconceptions.json'),
+  ),
+  entry(
+    'bac2023p-st-ex4',
+    () => require('../content/exercises/bac2023p-st-ex4.json'),
+    () => require('../content/exercises/bac2023p-st-ex4.misconceptions.json'),
+  ),
+  entry(
+    'bac2022c-sc-ex4',
+    () => require('../content/exercises/bac2022c-sc-ex4.json'),
+    () => require('../content/exercises/bac2022c-sc-ex4.misconceptions.json'),
+  ),
+  entry(
+    'bac2023p-si-ex4',
+    () => require('../content/exercises/bac2023p-si-ex4.json'),
+    () => require('../content/exercises/bac2023p-si-ex4.misconceptions.json'),
+  ),
+  entry(
+    '3s-stsi-fonctions-ex3',
+    () => require('../content/exercises/3s-stsi-fonctions-ex3.json'),
+    () =>
+      require('../content/exercises/3s-stsi-fonctions-ex3.misconceptions.json'),
+  ),
+  entry(
+    'bac2026c-si-ex4',
+    () => require('../content/exercises/bac2026c-si-ex4.json'),
+    () => require('../content/exercises/bac2026c-si-ex4.misconceptions.json'),
+  ),
+  entry(
+    '1s-thales-2',
+    () => require('../content/exercises/1s-thales-2.json'),
+    () => require('../content/exercises/1s-thales-2.misconceptions.json'),
+  ),
+  entry(
+    '2s-t1-ch02-1',
+    () => require('../content/exercises/2s-t1-ch02-1.json'),
+    () => require('../content/exercises/2s-t1-ch02-1.misconceptions.json'),
+  ),
+  entry(
+    '1s-aff-1',
+    () => require('../content/exercises/1s-aff-1.json'),
+    () => require('../content/exercises/1s-aff-1.misconceptions.json'),
+  ),
+  entry(
+    '1s-ang-3',
+    () => require('../content/exercises/1s-ang-3.json'),
+    () => require('../content/exercises/1s-ang-3.misconceptions.json'),
+  ),
+  entry(
+    '1s-num2-1',
+    () => require('../content/exercises/1s-num2-1.json'),
+    () => require('../content/exercises/1s-num2-1.misconceptions.json'),
+  ),
+  entry(
+    '1s-sys-3',
+    () => require('../content/exercises/1s-sys-3.json'),
+    () => require('../content/exercises/1s-sys-3.misconceptions.json'),
+  ),
+  entry(
+    '2s-fref-1',
+    () => require('../content/exercises/2s-fref-1.json'),
+    () => require('../content/exercises/2s-fref-1.misconceptions.json'),
+  ),
+  entry(
+    '1s-num2-2',
+    () => require('../content/exercises/1s-num2-2.json'),
+    () => require('../content/exercises/1s-num2-2.misconceptions.json'),
+  ),
+  entry(
+    '1s-alg-2',
+    () => require('../content/exercises/1s-alg-2.json'),
+    () => require('../content/exercises/1s-alg-2.misconceptions.json'),
+  ),
+  entry(
+    '1s-alg-3',
+    () => require('../content/exercises/1s-alg-3.json'),
+    () => require('../content/exercises/1s-alg-3.misconceptions.json'),
+  ),
+  entry(
+    '1s-lin-2',
+    () => require('../content/exercises/1s-lin-2.json'),
+    () => require('../content/exercises/1s-lin-2.misconceptions.json'),
+  ),
+  entry(
+    '1s-lin-1',
+    () => require('../content/exercises/1s-lin-1.json'),
+    () => require('../content/exercises/1s-lin-1.misconceptions.json'),
+  ),
+  entry(
+    '4s-ct-cpx-1',
+    () => require('../content/exercises/4s-ct-cpx-1.json'),
+    () => require('../content/exercises/4s-ct-cpx-1.misconceptions.json'),
+  ),
+  entry(
+    '1s-aff-2',
+    () => require('../content/exercises/1s-aff-2.json'),
+    () => require('../content/exercises/1s-aff-2.misconceptions.json'),
+  ),
+  entry(
+    '1s-eq-3',
+    () => require('../content/exercises/1s-eq-3.json'),
+    () => require('../content/exercises/1s-eq-3.misconceptions.json'),
+  ),
+  entry(
+    '1s-thales-3',
+    () => require('../content/exercises/1s-thales-3.json'),
+    () => require('../content/exercises/1s-thales-3.misconceptions.json'),
+  ),
+  entry(
+    '2s-t1-ch01-1',
+    () => require('../content/exercises/2s-t1-ch01-1.json'),
+    () => require('../content/exercises/2s-t1-ch01-1.misconceptions.json'),
+  ),
+  entry(
+    '2s-gen-1',
+    () => require('../content/exercises/2s-gen-1.json'),
+    () => require('../content/exercises/2s-gen-1.misconceptions.json'),
+  ),
+  entry(
+    '2s-fref-2',
+    () => require('../content/exercises/2s-fref-2.json'),
+    () => require('../content/exercises/2s-fref-2.misconceptions.json'),
+  ),
+  entry(
+    '3s-gp-tr-6',
+    () => require('../content/exercises/3s-gp-tr-6.json'),
+    () => require('../content/exercises/3s-gp-tr-6.misconceptions.json'),
+  ),
+  entry(
+    '2s-fref-3',
+    () => require('../content/exercises/2s-fref-3.json'),
+    () => require('../content/exercises/2s-fref-3.misconceptions.json'),
+  ),
+  entry(
+    '4s-primitives-ex2',
+    () => require('../content/exercises/4s-primitives-ex2.json'),
+    () => require('../content/exercises/4s-primitives-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-etude-ex2',
+    () => require('../content/exercises/3s-etude-ex2.json'),
+    () => require('../content/exercises/3s-etude-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-fonctions-trigo-ex3',
+    () => require('../content/exercises/3s-fonctions-trigo-ex3.json'),
+    () =>
+      require('../content/exercises/3s-fonctions-trigo-ex3.misconceptions.json'),
+  ),
+  entry(
+    '3s-fonctions-trigo-ex2',
+    () => require('../content/exercises/3s-fonctions-trigo-ex2.json'),
+    () =>
+      require('../content/exercises/3s-fonctions-trigo-ex2.misconceptions.json'),
+  ),
+  entry(
+    '3s-gp-tr-3',
+    () => require('../content/exercises/3s-gp-tr-3.json'),
+    () => require('../content/exercises/3s-gp-tr-3.misconceptions.json'),
+  ),
+  entry(
+    '3s-gp-tr-7',
+    () => require('../content/exercises/3s-gp-tr-7.json'),
+    () => require('../content/exercises/3s-gp-tr-7.misconceptions.json'),
+  ),
+  entry(
+    '3s-fonctions-trigo-ex4',
+    () => require('../content/exercises/3s-fonctions-trigo-ex4.json'),
+    () =>
+      require('../content/exercises/3s-fonctions-trigo-ex4.misconceptions.json'),
+  ),
+  entry(
+    '1s-somvec-1',
+    () => require('../content/exercises/1s-somvec-1.json'),
+    () => require('../content/exercises/1s-somvec-1.misconceptions.json'),
+  ),
+  entry(
+    '3s-gp-ps-3',
+    () => require('../content/exercises/3s-gp-ps-3.json'),
+    () => require('../content/exercises/3s-gp-ps-3.misconceptions.json'),
+  ),
+  entry(
+    '1s-repere-3',
+    () => require('../content/exercises/1s-repere-3.json'),
+    () => require('../content/exercises/1s-repere-3.misconceptions.json'),
+  ),
+  entry(
+    '3s-gp-ps-1',
+    () => require('../content/exercises/3s-gp-ps-1.json'),
+    () => require('../content/exercises/3s-gp-ps-1.misconceptions.json'),
+  ),
+  entry(
+    '2s-t1-ch05-1',
+    () => require('../content/exercises/2s-t1-ch05-1.json'),
+    () => require('../content/exercises/2s-t1-ch05-1.misconceptions.json'),
+  ),
+  entry(
+    '2s-gan-1',
+    () => require('../content/exercises/2s-gan-1.json'),
+    () => require('../content/exercises/2s-gan-1.misconceptions.json'),
+  ),
   // new-exercise: entries (npm run new-exercise -- <id> --register writes above)
 ];
 

@@ -39,6 +39,8 @@ import {
   pieceTiles,
   type Variant,
 } from '../../../lesson/worksheet/pieces';
+import { complexNameTiles } from '../../../lesson/worksheet/complexTiles';
+import { pairTiles } from '../../../lesson/worksheet/pairTiles';
 import type { StepNotation } from '../../../method/graph';
 import { buildTiles, MAX_TILES } from '../../../lesson/worksheet/tiles';
 import { Worksheet } from '../../../lesson/worksheet/Worksheet';
@@ -135,6 +137,10 @@ export function LineEntry(p: LineEntryProps) {
     const names = [
       ...termTiles(notation?.terms ?? []),
       ...nameTiles(notation?.names ?? [], p.letters),
+      // Pack J4: z_A, z_B … on a complex step.
+      ...complexNameTiles(notation?.complexNames ?? []),
+      // Pack F2: the pairs of vectors (u, v), (−u, 2v) on an angle step.
+      ...pairTiles(notation?.pairs ?? []),
     ];
     const numbers = buildTiles(
       // Equal values are shown once (buildTiles), whichever list they are in.

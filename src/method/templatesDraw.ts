@@ -15,9 +15,11 @@
  * place), never the targets.
  */
 import { fnOf, pieceFn, slopeAt, type RealFn } from '../engine/curve';
-import { snap, type Grid, type PlaceTarget, type Pt } from '../engine/placement';
+import { axisGrid, snap, type Axis, type Grid, type PlaceTarget, type Pt } from '../engine/placement';
+import { makeSystem, termValue, type SequenceSystem } from '../engine/sequences';
 import { EngineError } from '../engine/rational';
 import { GridPlacerPropsSchema } from '../components/analysis/gridSchema';
+import { PointPlacerPropsSchema } from '../components/geometry/pointPlacerSchema';
 import type { Graph, GraphNode } from './graph';
 import {
   astOf,
@@ -29,7 +31,7 @@ import {
   usedCards,
   type Constants,
 } from './packCArgs';
-import { boardLine, type PlaceBoard, type PlaceObject, type PlaceSpec } from './placeLine';
+import { boardLine, placeComponentOf, type PlaceBoard, type PlaceObject, type PlaceSpec } from './placeLine';
 import { CURVE_READ_CARDS } from './templatesCurve';
 import { registerTemplate, templateOf, type Args } from './templates';
 import { graphOf } from './templatesFunction';
@@ -72,7 +74,32 @@ function curveOf(o: Record<string, unknown>, name: string, constants: Constants,
   return { name, f: fnOf(astOf(o.expr, what)), pieces: [{ expr: o.expr, from: on.from, to: on.to }] };
 }
 
+/**
+ * Pack G0 (`comp.PointPlacer`): a graduated line in place of the grid,
+ * `axis: {from, to, step}`. Points only, each placed by its abscissa.
+ */
+function axisOf(args: Args): Axis | null {
+  if (args.axis === undefined) {
+    return null;
+  }
+  const a = rec(args.axis, 'curve_draw axis');
+  const from = a.from;
+  const to = a.to;
+  const step = a.step ?? 1;
+  if (typeof from !== 'number' || typeof to !== 'number' || typeof step !== 'number' || !(from < to) || !(step > 0)) {
+    throw new EngineError('curve_draw axis must be {from, to, step} with from < to and step > 0');
+  }
+  if (args.grid !== undefined || args.expr !== undefined || args.pieces !== undefined || args.curves !== undefined || args.lines !== undefined) {
+    throw new EngineError('curve_draw axis is a graduated line: no grid, curve or line');
+  }
+  return { from, to, step };
+}
+
 function gridOf(args: Args): Grid {
+  const axis = axisOf(args);
+  if (axis) {
+    return axisGrid(axis);
+  }
   const g = rec(args.grid, 'curve_draw grid');
   const pair = (v: unknown, what: string): [number, number] => {
     if (!Array.isArray(v) || v.length !== 2 || !v.every(n => typeof n === 'number' && Number.isFinite(n)) || v[0] >= v[1]) {
@@ -90,7 +117,10 @@ const inGrid = (g: Grid, p: Pt) => p.x >= g.x[0] && p.x <= g.x[1] && p.y >= g.y[
 
 function buildCurveDraw(args: Args): Graph {
   const constants = constantsOf(args);
+  const axis = axisOf(args);
   const grid = gridOf(args);
+  // Pack G0: the points (n ; uₙ) of a sequence, each term from the engine.
+  const sequences: SequenceSystem | null = args.sequences === undefined ? null : makeSystem(args.sequences);
   const name = typeof args.name === 'string' ? args.name : 'f';
   const curves: DrawnCurve[] = [];
   if (args.expr !== undefined || args.pieces !== undefined) {
@@ -116,6 +146,26 @@ function buildCurveDraw(args: Args): Graph {
   };
   /** A point's y: the text, checked against the curve when it names one; else the curve's value. */
   const yOf = (o: Record<string, unknown>, x: number, what: string): number => {
+    if (axis) {
+      if (o.y !== undefined || o.on !== undefined || o.term !== undefined) {
+        throw new EngineError(`${what}: a point of a graduated line has its abscissa only`);
+      }
+      return 0;
+    }
+    if (o.term !== undefined) {
+      const seq = String(o.term);
+      if (!sequences || !Number.isInteger(x) || x < 0) {
+        throw new EngineError(`${what}: a term needs sequences and a whole index (${x})`);
+      }
+      const y = termValue(sequences, seq, x);
+      if (!Number.isFinite(y)) {
+        throw new EngineError(`${what}: ${seq}(${x}) has no value`);
+      }
+      if (o.y !== undefined && !close(typeof o.y === 'number' ? o.y : numberOfText(String(o.y), constants, `${what} y`), y, 1e-9)) {
+        throw new EngineError(`${what}: y = ${String(o.y)} is not ${seq}(${x}) = ${y}`);
+      }
+      return y;
+    }
     if (o.y !== undefined) {
       const y = typeof o.y === 'number' ? o.y : numberOfText(String(o.y), constants, `${what} y`);
       if (o.on !== undefined) {
@@ -178,11 +228,11 @@ function buildCurveDraw(args: Args): Graph {
         const target = { kind: 'point' as const, id, x, y: yOf(o, x, what) };
         targets.push(target);
         objects.push({ id, label, kind: 'point' });
-      } else if (o.kind === 'line') {
+      } else if (o.kind === 'line' && !axis) {
         targets.push(lineTarget(o, id, what));
         objects.push({ id, label, kind: 'line' });
       } else {
-        throw new EngineError(`${what}: kind must be point or line`);
+        throw new EngineError(axis ? `${what}: a graduated line takes points only` : `${what}: kind must be point or line`);
       }
     }
     for (const t of targets) {
@@ -195,9 +245,9 @@ function buildCurveDraw(args: Args): Graph {
         reachable(grid, t);
       }
     }
-    const board: PlaceBoard = { grid, curves: boardCurves, lines, points, objects };
+    const board: PlaceBoard = { grid, curves: boardCurves, lines, points, objects, ...(axis && { axis }) };
     // The screen validates the same props: a board it would refuse is refused here.
-    const ok = GridPlacerPropsSchema.safeParse(board);
+    const ok = (axis ? PointPlacerPropsSchema : GridPlacerPropsSchema).safeParse(placeComponentOf(board).props);
     if (!ok.success) {
       throw new EngineError(`curve_draw place[${i}]: the grid refuses this board (${ok.error.issues[0]?.message ?? ''})`);
     }

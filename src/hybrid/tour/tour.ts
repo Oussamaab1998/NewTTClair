@@ -92,6 +92,54 @@ import ex4sDerivabiliteEx3 from '../../content/trips.4s-derivabilite-ex3.json';
 import ex4sExpEx3 from '../../content/trips.4s-exp-ex3.json';
 import exBac2025pSiEx4 from '../../content/trips.bac2025p-si-ex4.json';
 import ex4sReciproquesEx2 from '../../content/trips.4s-reciproques-ex2.json';
+import ex4sabInt5 from '../../content/trips.4sab-int-5.json';
+import ex1sNum23 from '../../content/trips.1s-num2-3.json';
+import ex4sDiffeqEx3 from '../../content/trips.4s-diffeq-ex3.json';
+import exBac2022pScEx4 from '../../content/trips.bac2022p-sc-ex4.json';
+import ex4sDiffeqEx1 from '../../content/trips.4s-diffeq-ex1.json';
+import ex4sReciproquesEx1 from '../../content/trips.4s-reciproques-ex1.json';
+import ex4sProbabilitesEx1 from '../../content/trips.4s-probabilites-ex1.json';
+import ex4sEtudeEx2 from '../../content/trips.4s-etude-ex2.json';
+import ex1sSys1 from '../../content/trips.1s-sys-1.json';
+import exBac2023pStEx4 from '../../content/trips.bac2023p-st-ex4.json';
+import exBac2022cScEx4 from '../../content/trips.bac2022c-sc-ex4.json';
+import exBac2023pSiEx4 from '../../content/trips.bac2023p-si-ex4.json';
+import ex3sStsiFonctionsEx3 from '../../content/trips.3s-stsi-fonctions-ex3.json';
+import exBac2026cSiEx4 from '../../content/trips.bac2026c-si-ex4.json';
+import ex1sThales2 from '../../content/trips.1s-thales-2.json';
+import ex2sT1Ch021 from '../../content/trips.2s-t1-ch02-1.json';
+import ex1sAff1 from '../../content/trips.1s-aff-1.json';
+import ex1sAng3 from '../../content/trips.1s-ang-3.json';
+import ex1sNum21 from '../../content/trips.1s-num2-1.json';
+import ex1sSys3 from '../../content/trips.1s-sys-3.json';
+import ex2sFref1 from '../../content/trips.2s-fref-1.json';
+import ex1sNum22 from '../../content/trips.1s-num2-2.json';
+import ex1sAlg2 from '../../content/trips.1s-alg-2.json';
+import ex1sAlg3 from '../../content/trips.1s-alg-3.json';
+import ex1sLin2 from '../../content/trips.1s-lin-2.json';
+import ex1sLin1 from '../../content/trips.1s-lin-1.json';
+import ex4sCtCpx1 from '../../content/trips.4s-ct-cpx-1.json';
+import ex1sAff2 from '../../content/trips.1s-aff-2.json';
+import ex1sEq3 from '../../content/trips.1s-eq-3.json';
+import ex1sThales3 from '../../content/trips.1s-thales-3.json';
+import ex2sT1Ch011 from '../../content/trips.2s-t1-ch01-1.json';
+import ex2sGen1 from '../../content/trips.2s-gen-1.json';
+import ex2sFref2 from '../../content/trips.2s-fref-2.json';
+import ex3sGpTr6 from '../../content/trips.3s-gp-tr-6.json';
+import ex2sFref3 from '../../content/trips.2s-fref-3.json';
+import ex4sPrimitivesEx2 from '../../content/trips.4s-primitives-ex2.json';
+import ex3sEtudeEx2 from '../../content/trips.3s-etude-ex2.json';
+import ex3sFonctionsTrigoEx3 from '../../content/trips.3s-fonctions-trigo-ex3.json';
+import ex3sFonctionsTrigoEx2 from '../../content/trips.3s-fonctions-trigo-ex2.json';
+import ex3sGpTr3 from '../../content/trips.3s-gp-tr-3.json';
+import ex3sGpTr7 from '../../content/trips.3s-gp-tr-7.json';
+import ex3sFonctionsTrigoEx4 from '../../content/trips.3s-fonctions-trigo-ex4.json';
+import ex1sSomvec1 from '../../content/trips.1s-somvec-1.json';
+import ex3sGpPs3 from '../../content/trips.3s-gp-ps-3.json';
+import ex1sRepere3 from '../../content/trips.1s-repere-3.json';
+import ex3sGpPs1 from '../../content/trips.3s-gp-ps-1.json';
+import ex2sT1Ch051 from '../../content/trips.2s-t1-ch05-1.json';
+import ex2sGan1 from '../../content/trips.2s-gan-1.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import type { QuestionCtx } from '../conductor/conductor';
 import type { ActOut, ConductorState, Reason } from '../conductor/types';
@@ -186,6 +234,54 @@ const SOURCES: readonly unknown[] = [
   ex4sExpEx3,
   exBac2025pSiEx4,
   ex4sReciproquesEx2,
+  ex4sabInt5,
+  ex1sNum23,
+  ex4sDiffeqEx3,
+  exBac2022pScEx4,
+  ex4sDiffeqEx1,
+  ex4sReciproquesEx1,
+  ex4sProbabilitesEx1,
+  ex4sEtudeEx2,
+  ex1sSys1,
+  exBac2023pStEx4,
+  exBac2022cScEx4,
+  exBac2023pSiEx4,
+  ex3sStsiFonctionsEx3,
+  exBac2026cSiEx4,
+  ex1sThales2,
+  ex2sT1Ch021,
+  ex1sAff1,
+  ex1sAng3,
+  ex1sNum21,
+  ex1sSys3,
+  ex2sFref1,
+  ex1sNum22,
+  ex1sAlg2,
+  ex1sAlg3,
+  ex1sLin2,
+  ex1sLin1,
+  ex4sCtCpx1,
+  ex1sAff2,
+  ex1sEq3,
+  ex1sThales3,
+  ex2sT1Ch011,
+  ex2sGen1,
+  ex2sFref2,
+  ex3sGpTr6,
+  ex2sFref3,
+  ex4sPrimitivesEx2,
+  ex3sEtudeEx2,
+  ex3sFonctionsTrigoEx3,
+  ex3sFonctionsTrigoEx2,
+  ex3sGpTr3,
+  ex3sGpTr7,
+  ex3sFonctionsTrigoEx4,
+  ex1sSomvec1,
+  ex3sGpPs3,
+  ex1sRepere3,
+  ex3sGpPs1,
+  ex2sT1Ch051,
+  ex2sGan1,
   // new-exercise: sources
 ];
 export const TRIP_FILE_ISSUES: string[] = [];

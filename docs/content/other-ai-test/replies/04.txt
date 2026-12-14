@@ -1,0 +1,361 @@
+Question 1b · Limite en −∞ · ox3Q1b1 · 12 questions restantes après celle-ci.
+
+=== FILE: part.ox3Q1b1.json ===
+
+```
+{
+  "id":"ox3Q1b1",
+  "goal":{"fr":"Calculer la limite de f en moins l'infini.","math":"\\lim_{x\\to-\\infty}f(x)"},
+  "expected":"ox3rLimNeg",
+  "uses":["ox3rDomain"],
+  "groups":[{
+    "id":"g1",
+    "steps":[
+      {
+        "id":"s1","blockId":"ox3Q1b1-intro","kind":"text","skills":["limit-at-infinity"],
+        "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"},
+        "text":{"ar":[{"ar":"نمشيوا بعيد على اليسار. البسط والمقام الزوز ما يقربوش لعدد، لذلك باش نبدّلو كتابة الكسر."}],"simple":"On part loin vers la gauche. Le numérateur et le dénominateur tendent chacun vers un infini. On va réécrire le quotient."}
+      },
+      {
+        "id":"mox3Q1b1","blockId":"ox3Q1b1-method","kind":"method","skills":["limit-at-infinity"],
+        "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"},
+        "opening":{
+          "route":[
+            {"ar":[{"ar":"عيّن الجهة اللي يطلبها السؤال."}],"simple":"Repère la direction demandée."},
+            {"ar":[{"ar":"بدّل كتابة الكسر باش يبان شنوّة يبقى بعد التبسيط."}],"simple":"Réécris le quotient pour faire apparaître ce qui reste après simplification."},
+            {"ar":[{"ar":"اقرا "},{"fr":"la limite"},{"ar":" من الكتابة الجديدة."}],"simple":"Lis la limite à partir de la nouvelle écriture."},
+            {"ar":[{"ar":"اربط نتيجتك بالطرف الأيسر متاع "},{"fr":"la courbe"},{"ar":"."}],"simple":"Relie ton résultat à l'extrémité gauche de la courbe."}
+          ],
+          "help":{"ar":[{"ar":"تنجم تفتح المعاونة في الخطوة اللي وقفت فيها."}],"simple":"Tu peux ouvrir l'aide de l'étape où tu bloques."}
+        },
+        "plan":{
+          "short":{"ar":[{"ar":"خطة الحساب"}],"simple":"Plan du calcul"},
+          "header":{
+            "now":{"ar":[{"ar":"نرتّبو الخدمة"}],"simple":"On organise le travail"},
+            "why":{"ar":[{"ar":"الكتابة الأولى فيها "},{"fr":"une forme indéterminée"}],"simple":"L'écriture initiale donne une forme indéterminée"},
+            "next":{"ar":[{"ar":"نعيّنو الجهة"}],"simple":"On repère la direction"}
+          },
+          "prompt":{"ar":[{"ar":"رتّب تبديل الكتابة، حساب "},{"fr":"la limite"},{"ar":"، وقرايتها على الرسم."}],"simple":"Ordonne la réécriture, le calcul de la limite et sa lecture sur le graphe."},
+          "hints":[
+            {"ar":[{"ar":"قبل ما تقرا النتيجة، يلزمك كتابة تنجم تستعملها."}],"simple":"Avant de lire le résultat, il faut une écriture qui permette de conclure."},
+            {"ar":[{"ar":"الكلام على "},{"fr":"la branche"},{"ar":" يجي بعد الحساب."}],"simple":"La description de la branche vient après le calcul."}
+          ],
+          "cards":[
+            {
+              "id":"c_rewrite","key":"rewrite","needs":[],
+              "short":{"ar":[{"fr":"La factorisation"}],"simple":"La factorisation"},
+              "text":{"ar":[{"ar":"نخرّجو أعلى قوّة من البسط ومن المقام ونبسّطو."}],"simple":"On met la plus haute puissance en facteur au numérateur et au dénominateur, puis on simplifie."},
+              "header":{
+                "now":{"ar":[{"ar":"نعاودو نكتبو الكسر"}],"simple":"On réécrit le quotient"},
+                "why":{"ar":[{"ar":"بعد التبسيط يبان شنوّة يبقى خارج الكسر"}],"simple":"La simplification fait apparaître le facteur qui reste devant le quotient"},
+                "next":{"ar":[{"fr":"La limite"}],"simple":"La limite"}
+              },
+              "prompt":{"ar":[{"ar":"اكتب الكسر على شكل "},{"fr":"produit"},{"ar":". خلّي أعلى قوّة تخرج من البسط ومن المقام قبل التبسيط."}],"simple":"Réécris le quotient sous forme de produit. Commence par mettre la plus haute puissance en facteur en haut et en bas."},
+              "hints":[
+                {"ar":[{"ar":"ما نخرّجوش نفس القوّة من البسط ومن المقام."}],"simple":"Les puissances à mettre en facteur sont différentes.","math":"x^2+3=x^2\\left(1+\\frac{3}{x^2}\\right)"},
+                {"ar":[{"ar":"في المقام نخرّجو "},{"fr":"x"},{"ar":" من الزوز "},{"fr":"termes"},{"ar":"."}],"simple":"Au dénominateur, on met x en facteur dans les deux termes.","math":"x-1=x\\left(1-\\frac{1}{x}\\right)"},
+                {"ar":[{"ar":"بسّط القوى اللي خرّجتهم وخلي اللي يبقى قدّام الكسر."}],"simple":"Simplifie les puissances sorties et garde le facteur restant devant le quotient."}
+              ]
+            },
+            {
+              "id":"c_limit","key":"limit","needs":["c_rewrite"],
+              "short":{"ar":[{"fr":"La limite"}],"simple":"La limite"},
+              "text":{"ar":[{"ar":"نحسبو "},{"fr":"la limite du produit"},{"ar":"."}],"simple":"On calcule la limite du produit."},
+              "header":{
+                "now":{"ar":[{"ar":"نقراو الكتابة الجديدة"}],"simple":"On lit la nouvelle écriture"},
+                "why":{"ar":[{"ar":"توّا نعرفو وين يمشي كلّ "},{"fr":"facteur"}],"simple":"On connaît maintenant la limite de chaque facteur"},
+                "next":{"ar":[{"ar":"نقراو "},{"fr":"la branche"}],"simple":"On décrit la branche"}
+              },
+              "prompt":{"ar":[{"ar":"استعمل الكتابة اللي لقيتها واكتب سطر "},{"fr":"la limite"},{"ar":" في الجهة المطلوبة."}],"simple":"Utilise ta réécriture et écris la limite dans la direction demandée.","math":"\\lim_{x\\to-\\infty}f(x)"},
+              "hints":[
+                {"ar":[{"ar":"اقرا الكسر اللي بين القوسين وحدو."}],"simple":"Lis d'abord le quotient entre parenthèses."},
+                {"ar":[{"ar":"بعد ارجع لـ "},{"fr":"le facteur"},{"ar":" اللي قدّامو. في الطرف الأيسر راهو "},{"fr":"négatif"},{"ar":"."}],"simple":"Reviens au facteur placé devant. À l'extrémité gauche, il est négatif."}
+              ]
+            },
+            {
+              "id":"c_interpret","key":"interpret","needs":["c_limit"],
+              "short":{"ar":[{"fr":"La branche gauche"}],"simple":"La branche gauche"},
+              "text":{"ar":[{"ar":"نوصفو وين تمشي "},{"fr":"la branche"},{"ar":" كي نتبعوها على اليسار."}],"simple":"On décrit où va la branche quand on la suit vers la gauche."},
+              "header":{
+                "now":{"ar":[{"ar":"نربطو الحساب بالرسم"}],"simple":"On relie le calcul au graphe"},
+                "why":{"ar":[{"fr":"La limite"},{"ar":" تحكيلنا على "},{"fr":"les ordonnées"}],"simple":"La limite décrit les ordonnées"},
+                "next":{"ar":[{"ar":"نلخّصو الطريقة"}],"simple":"On résume la méthode"}
+              },
+              "prompt":{"ar":[{"ar":"اختار الجملة اللي توافق "},{"fr":"la limite"},{"ar":" اللي كتبتها."}],"simple":"Choisis la description qui correspond à ta limite."},
+              "hints":[{"ar":[{"ar":"الجهة اللي تمشيلها على المحور الأفقي معطاة. نتيجتك تقول شنوّة يصير للارتفاع."}],"simple":"Le déplacement horizontal est donné. Ton résultat dit ce qui arrive à la hauteur."}]
+            }
+          ]
+        },
+        "builtFrames":["c_rewrite","c_limit"],
+        "read":{
+          "short":{"ar":[{"ar":"جهة الحساب"}],"simple":"Direction de la limite"},
+          "header":{
+            "now":{"ar":[{"ar":"نعيّنو الطرف المطلوب"}],"simple":"On repère l'extrémité demandée"},
+            "why":{"ar":[{"ar":"نفس الكسر باش ندرسوه من جهات أخرى"}],"simple":"Le même quotient sera étudié dans d'autres directions"},
+            "next":{"ar":[{"fr":"La factorisation"}],"simple":"La factorisation"}
+          },
+          "sentence":"Calculer la limite de f en moins l'infini.",
+          "prompt":{"ar":[{"ar":"اضغط على الكلمة اللي تفرّق بين الطرف الأيسر والطرف الأيمن."}],"simple":"Touche le mot qui distingue l'extrémité gauche de l'extrémité droite."},
+          "hints":[
+            {"ar":[{"ar":"لوّج في آخر الجملة."}],"simple":"Cherche vers la fin de la phrase."},
+            {"ar":[{"ar":"الكلمة تجي قدّام "},{"fr":"l'infini"},{"ar":"."}],"simple":"Le mot se trouve juste avant « l'infini »."},
+            {"ar":[{"ar":"اضغط على "},{"fr":"moins"},{"ar":"."}],"simple":"Touche « moins »."}
+          ],
+          "targets":[{"token":"moins","effect":{"leftEnd":true}}],
+          "notOrderWord":{"ar":[{"ar":"اقرا آخر الجملة وثبّت في الجهة."}],"simple":"Relis la fin de la phrase pour repérer la direction."}
+        },
+        "paper":{
+          "short":{"ar":[{"ar":"التحرير"}],"simple":"La rédaction"},
+          "header":{
+            "now":{"ar":[{"ar":"نكتبو الحساب في الورقة"}],"simple":"On rédige le calcul"},
+            "why":{"ar":[{"ar":"يلزم يبان كيفاش خرجنا من "},{"fr":"la forme indéterminée"}],"simple":"La copie doit montrer comment on lève la forme indéterminée"},
+            "next":{"ar":[{"ar":"تطبّق وحدك"}],"simple":"Tu appliques seul"}
+          }
+        },
+        "graph":{
+          "template":"fn_limit_lines",
+          "args":{
+            "expr":"(x^2+3)/(x-1)","name":"f","at":"-inf","value":"-inf",
+            "goals":["x*((1+3/x^2)/(1-1/x))"],
+            "knownWrong":[{"expr":"(1+3/x^2)/(1-1/x)","id":"ox3_missing_x"}],
+            "valueSlips":[{"value":"+inf","id":"inf_sign"}],
+            "lemmas":[{"expr":"1/x"},{"expr":"3/x^2"},{"expr":"(1+3/x^2)/(1-1/x)"}]
+          },
+          "names":{
+            "limit_form":{"ar":[{"ar":"الكسر بعد "},{"fr":"la factorisation"}],"simple":"Le quotient après factorisation"},
+            "limit":{"ar":[{"fr":"La limite"},{"ar":" في الطرف الأيسر"}],"simple":"La limite à l'extrémité gauche"}
+          }
+        },
+        "picks":[{
+          "id":"c_interpret","after":"c_interpret","evaluator":"pick","args":{},
+          "short":{"ar":[{"fr":"La branche gauche"}],"simple":"La branche gauche"},
+          "header":{
+            "now":{"ar":[{"ar":"نقراو الارتفاع على اليسار"}],"simple":"On lit la hauteur à gauche"},
+            "why":{"ar":[{"ar":"هاذي أوّل خانة في "},{"fr":"le tableau de variation"}],"simple":"Cela donnera la première case du tableau de variation"},
+            "next":{"ar":[{"ar":"نحتفظو بالطريقة"}],"simple":"On retient la méthode"}
+          },
+          "prompt":{"ar":[{"ar":"تبع "},{"fr":"la courbe"},{"ar":" بعيد على اليسار واختار الوصف اللي يوافق سطرك."}],"simple":"Suis la courbe loin vers la gauche et choisis la description correspondant à ta ligne."},
+          "hints":[{"ar":[{"ar":"عاود اقرا النتيجة اللي بعد "},{"fr":"le signe égal"},{"ar":" في سطر "},{"fr":"la limite"},{"ar":"."}],"simple":"Relis le résultat situé après le signe égal dans ta ligne de limite."}],
+          "cards":[
+            {"id":"up","truth":"false","text":{"ar":[{"ar":"على اليسار "},{"fr":"la branche"},{"ar":" تطلع فوق أيّ ارتفاع نختاروه."}],"simple":"À gauche, la branche finit par dépasser toute hauteur fixée.","math":"x\\to-\\infty,\\quad f(x)\\to+\\infty"},"feedback":{"ar":[{"ar":"ثبّت في "},{"fr":"le signe"},{"ar":" اللي لقيتو للارتفاع."}],"simple":"Vérifie le signe obtenu pour les ordonnées."},"copy":"À l'extrémité gauche, les ordonnées tendent vers plus l'infini."},
+            {"id":"level","truth":"false","text":{"ar":[{"ar":"على اليسار "},{"fr":"la branche"},{"ar":" تقرب للمحور الأفقي."}],"simple":"À gauche, la branche se rapproche de l'axe des abscisses.","math":"x\\to-\\infty,\\quad f(x)\\to\\val{denPole}"},"feedback":{"ar":[{"ar":"ارجع للحساب الكامل، فيه "},{"fr":"un facteur"},{"ar":" خارج الكسر."}],"simple":"Reprends le calcul entier, avec le facteur placé devant le quotient."},"copy":"À l'extrémité gauche, les ordonnées tendent vers zéro."},
+            {"id":"down","truth":"true","text":{"ar":[{"ar":"على اليسار "},{"fr":"la branche"},{"ar":" تهبط تحت أيّ ارتفاع نختاروه."}],"simple":"À gauche, la branche finit par passer sous toute hauteur fixée.","math":"x\\to-\\infty,\\quad f(x)\\to-\\infty"},"copy":"En allant vers la gauche, les ordonnées deviennent inférieures à tout nombre fixé."}
+          ],
+          "copy":{"title":"La branche à gauche"}
+        }],
+        "extras":[],
+        "mistakePictures":[{
+          "on":"mut.ox3_missing_x",
+          "prompt":{"ar":[{"ar":"في المثال هذا الكسر اللي بين القوسين يقرب لعدد، أمّا "},{"fr":"le produit"},{"ar":" يكمل يبعد."}],"simple":"Dans cet exemple, le facteur entre parenthèses approche un nombre fini, tandis que le produit continue de s'en éloigner."},
+          "component":{"component":"FunctionPlot","props":{"fn":"expr:x*(2+5/x^2)","name":"g","domain":[-18,-5],"range":[-40,-7]}}
+        }],
+        "recipe":{
+          "short":{"ar":[{"ar":"خطوات الحساب"}],"simple":"Méthode de calcul"},
+          "header":{
+            "now":{"ar":[{"ar":"نحتفظو بطريقة للكسر"}],"simple":"On retient une méthode pour le quotient"},
+            "why":{"ar":[{"ar":"تنفع كي البسط والمقام يمشيو لـ "},{"fr":"l'infini"}],"simple":"Elle sert quand le numérateur et le dénominateur tendent vers un infini"},
+            "next":{"ar":[{"ar":"التحرير"}],"simple":"La rédaction"}
+          },
+          "prompt":{"ar":[{"ar":"اختار الخطوات اللي تبرّر الحساب ورتّبهم."}],"simple":"Choisis et ordonne les étapes qui justifient le calcul."},
+          "hints":[],
+          "pool":[
+            {"id":"detect","kind":"step","text":{"ar":[{"ar":"نقراو "},{"fr":"la limite"},{"ar":" متاع البسط والمقام كلّ واحد وحدو."}],"simple":"On lit séparément les limites du numérateur et du dénominateur."}},
+            {"id":"factor","kind":"step","text":{"ar":[{"ar":"نخرّجو أعلى قوّة من كلّ طرف في الكسر."}],"simple":"On met la puissance dominante en facteur dans chaque polynôme."}},
+            {"id":"retain","kind":"step","text":{"ar":[{"ar":"نبسّطو القوى ونحتفظو باللي يبقى."}],"simple":"On simplifie les puissances et on garde le facteur restant."}},
+            {"id":"combine","kind":"step","text":{"ar":[{"ar":"نجمعو "},{"fr":"les limites des facteurs"},{"ar":" حسب جهة الحساب."}],"simple":"On utilise les limites des facteurs dans la direction demandée pour conclure sur leur produit."}},
+            {"id":"discard","kind":"distractor","text":{"ar":[{"ar":"ننحّيو القوى الكلّ حتى كان موش كيف كيف."}],"simple":"On supprime toutes les puissances même si leurs exposants diffèrent."}},
+            {"id":"swap","kind":"distractor","text":{"ar":[{"ar":"ناخذو نتيجة الطرف الآخر من غير ما نثبّتو في "},{"fr":"le signe"},{"ar":"."}],"simple":"On reprend le résultat à l'autre extrémité sans vérifier le signe."}}
+          ],
+          "clean":["detect","factor","retain","combine"]
+        },
+        "methodCard":{
+          "type":{"ar":[{"fr":"Limite"},{"ar":" متاع كسر بين زوز "},{"fr":"polynômes"},{"ar":" في "},{"fr":"l'infini"}],"simple":"Limite d'un quotient de polynômes à l'infini"},
+          "steps":[
+            {"ar":[{"ar":"اقرا أعلى قوّة في كلّ "},{"fr":"polynôme"},{"ar":"."}],"simple":"Repère la plus haute puissance de chaque polynôme."},
+            {"ar":[{"ar":"خرّج القوى وبسّط القسمة بينهم."}],"simple":"Mets ces puissances en facteur et simplifie leur quotient."},
+            {"ar":[{"ar":"احسب "},{"fr":"la limite"},{"ar":" متاع كلّ "},{"fr":"facteur"},{"ar":" وبعد متاع "},{"fr":"le produit"},{"ar":"."}],"simple":"Lis la limite de chaque facteur, puis celle du produit."}
+          ],
+          "checks":[{"ar":[{"ar":"عاود وزّع باش تتأكّد اللي الكتابة الجديدة تعطي نفس الكسر."}],"simple":"Redéveloppe pour vérifier que la nouvelle écriture redonne le quotient initial."},{"ar":[{"ar":"ثبّت في "},{"fr":"le signe"},{"ar":" متاع القوّة اللي بقات، في الجهة المطلوبة."}],"simple":"Vérifie le signe de la puissance restante dans la direction demandée."}]
+        },
+        "findings":[],
+        "skeleton":[
+          {"id":"form","fr":"Le numérateur tend vers plus l'infini et le dénominateur vers moins l'infini. Factorisons pour lever cette forme indéterminée.","math":"\\his{limit_form}"},
+          {"id":"product","fr":"Le quotient entre parenthèses tend vers","math":"\\val{denPrime}"},
+          {"id":"limit","fr":"Le facteur extérieur est x. Il vient","math":"\\his{limit}"}
+        ],
+        "similar":[
+          {"id":"same","kind":"same_structure","statement":{"fr":"Calculer la limite de g en moins l'infini.","math":"g(x)=\\frac{3x^2+8}{x+6}"},"graph":{"template":"fn_limit_lines","args":{"name":"g","expr":"(3*x^2+8)/(x+6)","at":"-inf","value":"-inf","goals":["x*((3+8/x^2)/(1+6/x))"]}},"allow":[]},
+          {"id":"twist","kind":"twist","statement":{"fr":"Calculer la limite de h en moins l'infini. Examiner la puissance qui reste après simplification.","math":"h(x)=\\frac{3x^2+8}{2x^2+5}"},"graph":{"template":"fn_limit_lines","args":{"name":"h","expr":"(3*x^2+8)/(2*x^2+5)","at":"-inf","value":"3/2","goals":["(3+8/x^2)/(2+5/x^2)"]}},"allow":[]}
+        ]
+      }
+    ]
+  }],
+  "writeup":{
+    "elements":["forme indéterminée","factorisation","limite du produit"],
+    "modelFr":["En moins l'infini, le numérateur tend vers plus l'infini et le dénominateur vers moins l'infini.","Pour x négatif, f(x) = x(1 + 3/x²)/(1 − 1/x). Le quotient qui multiplie x tend vers \\val{denPrime}.","Par produit, la limite de f en moins l'infini est moins l'infini."]
+  }
+}
+```
+
+=== FILE: trip.ox3Q1b1.json ===
+
+```
+{
+  "changed":{"ar":[{"ar":"عرفنا وين الكسر ينحسب. توّا نتبعوه بعيد على اليسار."}],"simple":"On sait où le quotient est défini. On étudie maintenant son comportement loin vers la gauche."},
+  "have":[
+    {"says":{"ar":[{"ar":"نعرفو العدد اللي يصفّر المقام من حساب "},{"fr":"le domaine"},{"ar":"."}],"simple":"Le calcul du domaine a donné l'unique valeur qui annule le dénominateur."},"carried":{"from":"ox3Q1a","node":"equiv"}},
+    {"says":{"ar":[{"ar":"عندنا عبارة الكسر اللي باش نبدّلو كتابتها."}],"simple":"On dispose du quotient à réécrire.","math":"f(x)=\\frac{x^2+3}{x-1}"}}
+  ],
+  "goal":{"says":{"ar":[{"ar":"نلقاو وين تمشي "},{"fr":"la fonction"},{"ar":" كي نمشيو بعيد على اليسار."}],"simple":"On cherche vers quoi tend la fonction quand on part loin vers la gauche.","math":"x\\to-\\infty"}},
+  "steps":[
+    {"card":"c_rewrite","title":{"ar":[{"fr":"La factorisation"}],"simple":"La factorisation"},"says":{"ar":[{"ar":"نخرّجو أعلى قوّة من كلّ "},{"fr":"polynôme"},{"ar":" ونخلّيو اللي يبقى بعد التبسيط قدّام الكسر."}],"simple":"On met en facteur la plus haute puissance de chaque polynôme et on garde devant le quotient ce qui reste après simplification."}},
+    {"card":"c_limit","title":{"ar":[{"fr":"La limite"}],"simple":"La limite"},"says":{"ar":[{"ar":"نقراو كلّ "},{"fr":"facteur"},{"ar":" وحدو ونكتبو نتيجة "},{"fr":"le produit"},{"ar":"."}],"simple":"On lit la limite de chaque facteur et on écrit celle du produit."}},
+    {"card":"c_interpret","title":{"ar":[{"fr":"La branche gauche"}],"simple":"La branche gauche"},"says":{"ar":[{"ar":"نقولو شنوّة يصير للارتفاع على الطرف الأيسر."}],"simple":"On décrit les ordonnées à l'extrémité gauche de la courbe."}}
+  ],
+  "finish":{"says":{"ar":[{"ar":"نثبّتو اللي "},{"fr":"le signe"},{"ar":" متاع النتيجة يوافق البسط والمقام وقت نمشيو بعيد على اليسار."}],"simple":"On vérifie que le signe du résultat correspond aux signes du numérateur et du dénominateur loin à gauche."}},
+  "after":[
+    {"kind":"recipe","says":{"ar":[{"ar":"تحتفظ بخطوات "},{"fr":"la factorisation"},{"ar":" وحساب "},{"fr":"la limite"},{"ar":"."}],"simple":"Tu retiens les étapes de factorisation et de calcul de la limite."}},
+    {"kind":"similar","says":{"ar":[{"ar":"تجرّب كسرين وحدك وتثبّت في القوّة اللي تبقى في كلّ مرّة."}],"simple":"Tu essaies seul avec deux autres quotients en surveillant la puissance restante."}}
+  ]
+}
+```
+
+=== FILE: help.ox3Q1b1.json ===
+
+```
+{
+  "mox3Q1b1.c_rewrite":{
+    "idea":{"text":[
+      {"ar":[{"ar":"البسط يمشي لـ "},{"fr":"plus l'infini"},{"ar":" والمقام يمشي لـ "},{"fr":"moins l'infini"},{"ar":". القسمة تعطينا "},{"fr":"une forme indéterminée"},{"ar":"."}],"simple":"Le numérateur tend vers plus l'infini et le dénominateur vers moins l'infini. Leur quotient présente une forme indéterminée.","math":"\\frac{+\\infty}{-\\infty}"},
+      {"ar":[{"ar":"نخرّجو أعلى قوّة من كلّ طرف. كي نبسّطو القوى، يبقى "},{"fr":"un facteur"},{"ar":" قدّام الكسر."}],"simple":"On met la plus haute puissance en facteur de chaque côté. La simplification laisse un facteur devant le quotient.","math":"\\frac{x^2}{x}=x"}
+    ],"legend":[
+      {"math":"x^2+3\\to+\\infty","text":{"ar":[{"ar":"البسط في الطرف الأيسر"}],"simple":"Numérateur à l'extrémité gauche"}},
+      {"math":"x-1\\to-\\infty","text":{"ar":[{"ar":"المقام في الطرف الأيسر"}],"simple":"Dénominateur à l'extrémité gauche"}}
+    ]},
+    "example":{
+      "story":[{"ar":[{"ar":"في المثال هذا أعلى قوّة في البسط أكبر من أعلى قوّة في المقام."}],"simple":"Dans cet exemple, le degré du numérateur dépasse celui du dénominateur.","math":"h(x)=\\frac{-8x^2+9}{x+5}"}],
+      "lines":[
+        {"say":{"ar":[{"ar":"نخرّجو القوى."}],"simple":"On met les puissances en facteur."},"math":"h(x)=\\frac{x^2(-8+9/x^2)}{x(1+5/x)}"},
+        {"say":{"ar":[{"ar":"نبسّطو ونخلّيو اللي يبقى."}],"simple":"On simplifie et on conserve le facteur restant."},"math":"h(x)=x\\frac{-8+9/x^2}{1+5/x}"},
+        {"say":{"ar":[{"ar":"على اليسار الكسر يقرب لعدد سالب."}],"simple":"À gauche, le facteur fractionnaire tend vers un nombre négatif."},"math":"\\lim_{x\\to-\\infty}\\frac{-8+9/x^2}{1+5/x}=-8"},
+        {"say":{"ar":[{"ar":"العاملين سالبين بعيد على اليسار. نكملو الحساب."}],"simple":"Les deux facteurs sont négatifs loin à gauche. On en déduit la limite du produit."},"math":"\\lim_{x\\to-\\infty}h(x)=+\\infty"}
+      ],
+      "rule":{"ar":[{"ar":"كي نبسّطو القوى، نحتفظو بالقوّة اللي تبقى باش نعرفو "},{"fr":"la limite du produit"},{"ar":"."}],"simple":"Après simplification, la puissance restante compte dans la limite du produit."},
+      "bridge":{"ar":[{"ar":"في التمرين، اعمل نفس التبسيط واقرا "},{"fr":"le signe"},{"ar":" من عبارتك إنت."}],"simple":"Dans l'exercice, fais la même simplification et lis le signe dans ta propre expression."}
+    },
+    "method":{
+      "text":[{"ar":[{"ar":"في البسط خرّج أعلى قوّة وفي المقام خرّج "},{"fr":"x"},{"ar":". اقسم اللي خرج من البسط على اللي خرج من المقام."}],"simple":"Mets la plus haute puissance en facteur au numérateur et x au dénominateur. Divise ensuite les deux facteurs que tu as sortis."}],
+      "formula":"\\frac{x^2(1+3/x^2)}{x(1-1/x)}",
+      "fill":{"template":"f(x)={}*((1+3/{})/(1-1/x))","chips":["x","x^2","1"],"answer":["x","x^2"]}
+    },
+    "kinds":{
+      "idea":{
+        "picture":{"say":[{"ar":[{"ar":"في المثال المرسوم، الكسر يتبع تقريبًا خطّ مايل بعيد على اليسار، خاطر تبقى قوّة بعد التبسيط."}],"simple":"Dans ce modèle, le quotient suit presque une droite inclinée loin à gauche car un facteur en x subsiste."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:(2*x^2+5)/(x+4)","name":"g","domain":[-35,-15],"range":[-85,-35]}}},
+        "example":{"lines":[{"say":{"ar":[{"ar":"في المثال العددي هذا يبقى نفس العدد بعد القسمة."}],"simple":"Dans ce calcul numérique, la division laisse un facteur."},"math":"\\frac{(-9)^2}{-9}=-9"}]}
+      },
+      "example":{
+        "picture":{"say":[{"ar":[{"ar":"هذا مثال آخر فيه "},{"fr":"un facteur négatif"},{"ar":" يضرب في "},{"fr":"x"},{"ar":" بعيد على اليسار."}],"simple":"Dans cet autre exemple, un facteur négatif multiplie x loin à gauche."},{"ar":[{"ar":"تبع الرسم من اليمين لليسار وشوف الارتفاع كيفاش يتبدّل."}],"simple":"Suis la courbe de droite à gauche et observe comment la hauteur change."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:(-8*x^2+9)/(x+5)","name":"h","domain":[-40,-18],"range":[170,380]}}},
+        "rule":{"lines":[{"say":{"ar":[{"ar":"نقسّمو كلّ "},{"fr":"terme"},{"ar":" على القوّة اللي خرّجناها."}],"simple":"Chaque terme à l'intérieur des parenthèses est divisé par la puissance sortie."},"math":"ax^2+b=x^2\\left(a+\\frac{b}{x^2}\\right)"},{"say":{"ar":[{"ar":"نفس الفكرة للمقام."}],"simple":"On procède de même au dénominateur."},"math":"cx+d=x\\left(c+\\frac{d}{x}\\right)"}]}
+      }
+    },
+    "questions":[
+      {"id":"indet","ask":{"ar":[{"ar":"كي نعرف "},{"fr":"le signe"},{"ar":" متاع الكسر، علاش ما نجمش نكمّل طول؟"}],"simple":"Si je connais le signe du quotient, pourquoi le calcul reste-t-il à faire ?"},"answer":{"text":[{"ar":[{"fr":"Le signe"},{"ar":" يقولك من أيّ جهة متاع الصفر تكون النتيجة. باش تعرف قداش تبعد، يلزم تقارن أعلى القوى."}],"simple":"Le signe situe le quotient par rapport à zéro. Pour savoir si sa valeur absolue grandit, il faut comparer les puissances dominantes."}]}},
+      {"id":"lost","misconception":"mut.ox3_missing_x","ask":{"ar":[{"ar":"علاش يبقى "},{"fr":"un facteur"},{"ar":" قدّام الكسر؟"}],"simple":"Pourquoi reste-t-il un facteur devant le quotient ?"},"answer":{"text":[{"ar":[{"ar":"في البسط القوّة أكبر. القسمة تنحّي كان القوى اللي موجودة في الزوز."}],"simple":"La puissance au numérateur est plus élevée. La simplification ne retire que les facteurs communs."}],"lines":[{"math":"\\frac{t^5}{t^3}=t^2,\\quad t\\ne0"}]}},
+      {"id":"near","ask":{"ar":[{"ar":"نجم نقسم على "},{"fr":"x"},{"ar":" في الحساب هذا؟"}],"simple":"Puis-je diviser par x dans ce calcul ?"},"answer":{"text":[{"ar":[{"ar":"إي. بعيد على اليسار نخدمو بأعداد سالبة، وبالتالي القسمة عليهم ممكنة."}],"simple":"Oui. Loin vers la gauche, les abscisses sont négatives et on peut diviser par elles."}]}}
+    ]
+  },
+  "mox3Q1b1.c_limit":{
+    "idea":{"text":[
+      {"ar":[{"ar":"داخل الكسر الجديد، الزوز زيادات اللي فيهم قسمة على قوّة يمشيو للصفر."}],"simple":"Dans le quotient réécrit, les deux termes divisés par une puissance de x tendent vers zéro."},
+      {"ar":[{"ar":"الكسر اللي يضرب في "},{"fr":"x"},{"ar":" يقرب للواحد. إذن "},{"fr":"le produit"},{"ar":" يتبع "},{"fr":"x"},{"ar":" في نفس الجهة."}],"simple":"Le facteur qui multiplie x tend vers un. Le produit part donc dans la même direction que x."}
+    ],"legend":[
+      {"math":"\\frac{3}{x^2}\\to\\val{denPole}","text":{"ar":[{"ar":"الزيادة في البسط"}],"simple":"Terme ajouté au numérateur"}},
+      {"math":"\\frac{1}{x}\\to\\val{denPole}","text":{"ar":[{"ar":"العدد المطروح في المقام"}],"simple":"Terme soustrait au dénominateur"}},
+      {"math":"\\frac{1+3/x^2}{1-1/x}\\to\\val{denPrime}","text":{"ar":[{"fr":"Le facteur"},{"ar":" اللي يضرب في "},{"fr":"x"}],"simple":"Facteur qui multiplie x"}}
+    ]},
+    "example":{
+      "story":[{"ar":[{"ar":"ناخذو كتابة فيها "},{"fr":"un facteur"},{"ar":" يقرب لعدد سالب ونمشيو على اليسار."}],"simple":"Partons vers la gauche avec un facteur qui approche un nombre négatif.","math":"h(x)=x\\left(-7+\\frac{8}{x^2}\\right)"}],
+      "lines":[
+        {"say":{"ar":[{"ar":"القسمة على قوّة كبيرة تعطينا عدد قريب للصفر."}],"simple":"Le terme divisé par le carré tend vers zéro."},"math":"\\lim_{x\\to-\\infty}\\frac{8}{x^2}=0"},
+        {"say":{"ar":[{"ar":"نقراو اللي بين القوسين."}],"simple":"On en déduit la limite de la parenthèse."},"math":"\\lim_{x\\to-\\infty}\\left(-7+\\frac{8}{x^2}\\right)=-7"},
+        {"say":{"ar":[{"ar":"الضرب يعطي أعداد موجبة تكبر."}],"simple":"Le produit donne des valeurs positives qui grandissent."},"math":"\\lim_{x\\to-\\infty}h(x)=+\\infty"}
+      ],
+      "rule":{"ar":[{"ar":"بعيد على اليسار، "},{"fr":"le signe"},{"ar":" متاع العدد اللي تقربلو القوس يحدّد جهة "},{"fr":"le produit"},{"ar":" كي العدد هذا موش صفر."}],"simple":"À gauche, lorsque la parenthèse a une limite finie non nulle, son signe détermine la direction du produit avec x."},
+      "bridge":{"ar":[{"ar":"قارن "},{"fr":"le signe"},{"ar":" متاع القوس في المثال باللي لقيتو إنت."}],"simple":"Compare le signe de la parenthèse du modèle avec celui de ton facteur."}
+    },
+    "method":{
+      "text":[{"ar":[{"ar":"اكتب سطر "},{"fr":"la limite"},{"ar":" بالجهة المطلوبة واستعمل نتيجة القوس مع "},{"fr":"le facteur"},{"ar":" اللي قدّامها."}],"simple":"Écris la ligne de limite dans la direction demandée. Combine la limite du quotient entre parenthèses avec celle du facteur extérieur."}],
+      "fill":{"template":"lim(x→-∞)(x*((1+3/x^2)/(1-1/x)))={}","chips":["+∞","-∞","1"],"answer":["-∞"]}
+    },
+    "kinds":{
+      "idea":{
+        "picture":{"say":[{"ar":[{"ar":"شوف الكسر اللي يضرب في "},{"fr":"x"},{"ar":" في المثال هذا، على اليسار يقرب لارتفاع موجب."}],"simple":"Observe ce modèle du facteur qui multiplie x. À gauche, il approche une hauteur positive."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:(2+5/x^2)/(1+4/x)","name":"g","domain":[-80,-20],"range":[1.8,2.7],"markers":[{"type":"hline","at":2}]}}},
+        "example":{"lines":[{"say":{"ar":[{"ar":"عدد سالب كبير في "},{"fr":"valeur absolue"},{"ar":" يضرب في كسر موجب."}],"simple":"On multiplie un nombre négatif de grande valeur absolue par un facteur positif."},"math":"(-72)\\times\\frac{7}{8}=-63"}]}
+      },
+      "example":{
+        "picture":{"say":[{"ar":[{"ar":"اللي بين القوسين في المثال هذا يقرب لعدد سالب."}],"simple":"Dans ce modèle, la parenthèse tend vers un nombre négatif."},{"ar":[{"ar":"كي تمشي على اليسار، "},{"fr":"le produit"},{"ar":" يطلع."}],"simple":"En partant vers la gauche, le produit monte."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:x*(-7+8/x^2)","name":"h","domain":[-24,-6],"range":[30,175]}}},
+        "rule":{"lines":[{"say":{"ar":[{"ar":"نحدّدو "},{"fr":"le signe"},{"ar":" متاع الزوز عوامل قبل ما نكتب النتيجة."}],"simple":"On détermine le signe des deux facteurs avant de conclure."},"math":"(-\\infty)\\times(-7)=+\\infty"}]}
+      }
+    },
+    "questions":[
+      {"id":"den_side","ask":{"ar":[{"ar":"الكسر الصغير في المقام سالب، ينجم يمشي للصفر؟"}],"simple":"Le petit terme au dénominateur est négatif. Peut-il tendre vers zéro ?"},"answer":{"text":[{"ar":[{"ar":"إي. ينجم يبقى سالب ويقرب للصفر أكثر وأكثر."}],"simple":"Oui. Il peut rester négatif tout en se rapprochant de plus en plus de zéro."}],"lines":[{"math":"-\\frac{1}{80}<-\\frac{1}{800}<0"}]}},
+      {"id":"parenthesis","ask":{"ar":[{"ar":"نكتب نتيجة القوس وحدها في آخر السطر؟"}],"simple":"Est-ce que j'écris seulement la limite de la parenthèse à la fin ?"},"answer":{"text":[{"ar":[{"ar":"كمّل بـ "},{"fr":"le facteur"},{"ar":" اللي يضرب فيها. القوس وحدها تعطيك جزء من الحساب."}],"simple":"Tiens aussi compte du facteur qui la multiplie. La parenthèse donne seulement une partie du calcul."}]}},
+      {"id":"square_sign","ask":{"ar":[{"ar":"علاش "},{"fr":"le carré"},{"ar":" يبقى موجب كي نمشي على اليسار؟"}],"simple":"Pourquoi le carré reste-t-il positif à gauche ?"},"answer":{"text":[{"ar":[{"ar":"تضرب عدد سالب في روحو. الزوز إشارات يعطيو عدد موجب."}],"simple":"Tu multiplies un nombre négatif par lui-même. Les deux signes donnent un produit positif."}],"lines":[{"math":"(-9)^2=81"}]}}
+    ]
+  },
+  "mox3Q1b1.c_interpret":{
+    "idea":{"text":[
+      {"ar":[{"ar":"اللي تحت "},{"fr":"le symbole de limite"},{"ar":" يقولنا وين نمشيو على المحور الأفقي. النتيجة تقولنا شنوّة يصير للارتفاع."}],"simple":"L'indication sous le symbole de limite donne le déplacement horizontal. Le résultat décrit la hauteur de la courbe."},
+      {"ar":[{"ar":"نتبعو الطرف الأيسر ونقارن الارتفاع بأيّ مستوى ثابت."}],"simple":"On suit l'extrémité gauche et on compare les ordonnées à une hauteur fixe."}
+    ]},
+    "example":{
+      "story":[{"ar":[{"ar":"في مثال آخر، نمشيو ديما على اليسار أمّا الارتفاع يقرب لمستوى ثابت."}],"simple":"Dans cet autre exemple, on part aussi vers la gauche, mais la hauteur s'approche d'un niveau fixe.","math":"h(x)=8+\\frac{9}{x}"}],
+      "lines":[
+        {"say":{"ar":[{"ar":"نحسبو ارتفاعين على نفس الجهة."}],"simple":"On lit deux hauteurs du même côté."},"math":"h(-9)=7,\\qquad h(-90)=\\frac{79}{10}"},
+        {"say":{"ar":[{"ar":"القسمة الصغيرة تقرب للصفر."}],"simple":"Le terme ajouté tend vers zéro."},"math":"\\lim_{x\\to-\\infty}\\frac{9}{x}=0"},
+        {"say":{"ar":[{"ar":"الارتفاع يقرب للمستوى المرسوم."}],"simple":"Les ordonnées s'approchent du niveau de la droite horizontale."},"math":"\\lim_{x\\to-\\infty}h(x)=8"}
+      ],
+      "rule":{"ar":[{"ar":"جهة المشي على المحور الأفقي وحدها ما تعطيش نتيجة الارتفاع."}],"simple":"La direction horizontale seule ne détermine pas les ordonnées."},
+      "bridge":{"ar":[{"ar":"باش توصف الرسم متاع السؤال، اقرا النتيجة من سطرك إنت."}],"simple":"Pour décrire la courbe de l'exercice, lis le résultat sur ta propre ligne."}
+    },
+    "method":{"text":[
+      {"ar":[{"ar":"اقرا سطرك على مرّتين. ابدا باللي تحت "},{"fr":"le symbole de limite"},{"ar":" باش تختار الطرف."}],"simple":"Lis ta ligne en deux temps. Commence sous le symbole de limite pour choisir l'extrémité."},
+      {"ar":[{"ar":"بعد اقرا اللي كتبتو بعد التساوي وقارنو باتجاه الارتفاع في كلّ بطاقة."}],"simple":"Lis ensuite ce qui suit le signe égal et compare-le au mouvement vertical décrit sur chaque carte."}
+    ]},
+    "kinds":{
+      "idea":{
+        "picture":{"say":[{"ar":[{"ar":"تبع المثال من اليمين لليسار وراقب المسافة بين "},{"fr":"la courbe"},{"ar":" والخطّ الأفقي."}],"simple":"Suis ce modèle de droite à gauche en observant l'écart entre la courbe et la droite horizontale."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:8+9/x","name":"h","domain":[-40,-5],"range":[5.5,8.6],"markers":[{"type":"hline","at":8}]}}},
+        "example":{"lines":[{"say":{"ar":[{"ar":"هنا نمشيو على اليسار والارتفاع يزيد."}],"simple":"Ici on va vers la gauche et l'ordonnée augmente."},"math":"h(-18)=\\frac{15}{2},\\qquad h(-36)=\\frac{31}{4}"}]}
+      },
+      "example":{
+        "picture":{"say":[{"ar":[{"ar":"الخطّ الأفقي يبيّن الارتفاع اللي تقربلو "},{"fr":"la branche"},{"ar":" في المثال."}],"simple":"La droite horizontale indique la hauteur approchée par la branche du modèle."},{"ar":[{"ar":"المسافة تصغر كلّ ما تبعد أكثر على اليسار."}],"simple":"L'écart diminue lorsqu'on part plus loin vers la gauche."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:8+9/x","name":"h","domain":[-60,-6],"range":[6,8.5],"markers":[{"type":"hline","at":8}]}}},
+        "rule":{"lines":[{"say":{"ar":[{"ar":"هنا نمشيو على اليسار ونقراو ارتفاع يقرب لعدد."}],"simple":"Cette écriture décrit un départ vers la gauche et des ordonnées qui approchent un nombre fini."},"math":"\\lim_{x\\to-\\infty}h(x)=L"}]}
+      }
+    },
+    "questions":[
+      {"id":"direction","ask":{"ar":[{"ar":"كي يقولولي نمشي على اليسار، هذا وحدو يعني "},{"fr":"la courbe"},{"ar":" تهبط؟"}],"simple":"Partir vers la gauche suffit-il pour dire que la courbe descend ?"},"answer":{"text":[{"ar":[{"ar":"اليسار يخصّ "},{"fr":"les abscisses"},{"ar":". باش تعرف شنوّة يصير لـ "},{"fr":"les ordonnées"},{"ar":"، اقرا نتيجة الحساب."}],"simple":"La gauche concerne les abscisses. Pour savoir ce qui arrive aux ordonnées, lis le résultat du calcul."}]}},
+      {"id":"horizontal","ask":{"ar":[{"ar":"وقتاش نجم نحكي على "},{"fr":"une asymptote horizontale"},{"ar":" على اليسار؟"}],"simple":"Quand peut-on parler d'une asymptote horizontale à gauche ?"},"answer":{"text":[{"ar":[{"ar":"كي الارتفاع يقرب لعدد ثابت وقت تبعد على اليسار. العدد هذا يعطينا ارتفاع "},{"fr":"la droite"},{"ar":"."}],"simple":"Quand les ordonnées tendent vers un nombre fini à l'extrémité gauche. Ce nombre donne la hauteur de la droite."}]}},
+      {"id":"one_point","ask":{"ar":[{"ar":"يكفيني نجرّب عدد سالب كبير في "},{"fr":"valeur absolue"},{"ar":"؟"}],"simple":"Une seule abscisse négative de grande valeur absolue suffit-elle ?"},"answer":{"text":[{"ar":[{"ar":"التجربة تعاونك تثبّت في "},{"fr":"le signe"},{"ar":". أمّا وصف الطرف الكلّ يجي من حساب "},{"fr":"la limite"},{"ar":"."}],"simple":"Un essai aide à vérifier le signe. C'est le calcul de la limite qui justifie le comportement à l'extrémité de la courbe."}]}}
+    ]
+  }
+}
+```
+
+=== FILE: misconceptions.ox3Q1b1.json ===
+
+```
+[
+  {
+    "id":"mut.ox3_missing_x",
+    "skillId":"limit-at-infinity",
+    "category":"math",
+    "description":"Drops the residual power of x when factoring a polynomial quotient at infinity.",
+    "signature":"Keeps only the quotient of the normalized polynomials when their degrees differ.",
+    "title":"Supprimer le facteur restant après simplification",
+    "why":"Il faut aussi diviser les puissances sorties des deux polynômes. Si les degrés diffèrent, cette division laisse un facteur qui intervient dans la limite.",
+    "feedback":{"ar":[{"ar":"اكتب القوى اللي خرّجتهم وحدهم فوق بعضهم وثبّت شنوّة يبقى بعد القسمة."}],"simple":"Écris séparément le quotient des puissances sorties et vérifie ce qui reste après division."},
+    "feedbackConfirmed":{"ar":[{"ar":"بسّطت القوسين ونسيت اللي قدّامهم. رجّع "},{"fr":"le facteur"},{"ar":" اللي يبقى من قسمة القوى."}],"simple":"Tu as conservé les parenthèses et perdu leur facteur extérieur. Rétablis le facteur issu du quotient des puissances."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  }
+]
+```

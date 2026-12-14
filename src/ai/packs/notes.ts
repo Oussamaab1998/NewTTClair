@@ -13858,4 +13858,8389 @@ export const TUTOR_NOTES: Readonly<
       ],
     },
   },
+  '4sab-int-5': {
+    i51a: {
+      hybridOnly: true,
+      route: [
+        'Compute A = ∫₀² (3x² − 2x + 1) dx. Rule (card form, a pick): a polynomial, term by term. Write (card primitive, a line): any primitive F. Write (card value, a line): F(2) − F(0) = …. Conclude (card conclude, a pick): A is a number.',
+        'F(x) = x³ − x² + x, so A = F(2) − F(0). Confusions: the derivative instead, 6x − 2 (i5_derive_instead); the power not divided (i5_power_no_divide); F(0) − F(2), the bounds swapped (i5_bounds_swapped).',
+        'Never first: the value of A.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'powers-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'AreaUnderCurve', when: 'read-only: the area under a model w(x) = 4x³ + 1 from 1 to 2 (region haut=w; bas=axe), «the integral of a positive w is the area under its curve»; never the integrand of A' },
+        { name: 'FunctionPlot', when: 'a model primitive W(x) = x⁴ + x: its slope is w' },
+      ],
+    },
+    i51b: {
+      hybridOnly: true,
+      route: [
+        'Compute B = ∫₀¹ 2x/(x² + 1)² dx. Rule (card form, a pick): u′/u² with u = x² + 1. Write (card primitive, a line): F(x) = −1/(x² + 1). Write (card value, a line): F(1) − F(0) = …. Conclude (card conclude, a pick): B is a number.',
+        'Confusions: the minus of −1/u lost (i5_sign_inverse); the bounds swapped (i5_bounds_swapped). Suggest deriving 1/u to see the minus.',
+        'Never first: the value of B.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model W(x) = −1/(x² + 4) (name W): it increases where w = 2x/(x² + 4)² is positive' },
+        { name: 'AreaUnderCurve', when: 'read-only: the area under the model w from 0 to 2' },
+      ],
+    },
+    i51c: {
+      hybridOnly: true,
+      route: [
+        'Compute C = ∫₀⁴ √(2x + 1) dx. Rule (card form, a pick): √(2x + 1) = ½ u′ u^{1/2} with u = 2x + 1. Write (card primitive, a line): F(x) = (1/3)(2x + 1)^{3/2}. Write (card value, a line): F(4) − F(0) = …. Conclude (card conclude, a pick).',
+        'Confusions: forgetting to divide by u′ = 2, (2/3)(2x + 1)^{3/2} (i5_inner_factor); the bounds swapped.',
+        'Never first: the value of C.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'powers-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model W(x) = (2/9)(3x + 1)^{3/2}: deriving it gives √(3x + 1)' },
+        { name: 'AreaUnderCurve', when: 'read-only: the area under the model √(3x + 1) from 0 to 5' },
+      ],
+    },
+    i51d: {
+      hybridOnly: true,
+      route: [
+        'Compute D = ∫₀^{π/2} sin x cos²x dx. Rule (card form, a pick): −u′u² with u = cos x. Write (card primitive, a line): F(x) = −cos³x/3. Write (card value, a line): F(π/2) − F(0) = …. Conclude (card conclude, a pick).',
+        'Confusions: (cos x)′ = sin x, so cos³x/3 (i5_cos_sign); a primitive of each factor (i5_product_primitive).',
+        'Never first: the value of D.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model W(x) = −cos⁴x/4: its slope is sin x cos³x' },
+        { name: 'AreaUnderCurve', when: 'read-only: the area under sin x cos³x from 0 to π/3 (cut label π/3)' },
+      ],
+    },
+    i52a: {
+      hybridOnly: true,
+      route: [
+        'Compute K = ∫₀^{π/2} x cos x dx by parts. Choice (a pick before the plan): u = x, v′ = cos x. Lines: u′(x) = 1; v(x) = sin x; the crochet u(π/2)v(π/2) − u(0)v(0) = …; the new integral G(π/2) − G(0) = … with G = −cos; K = crochet − new integral. Conclusion (a pick after the result): K = [uv] − ∫ u′v.',
+        'Confusions: v = −sin x (i5_cos_primitive_sign); u = cos x, v′ = x, harder (i5_ipp_wrong_choice); [uv] + ∫ u′v (i5_ipp_sign); ∫u × ∫v′ (i5_product_primitive).',
+        'Never first: the value of K.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'the curve of sin with cos: each is the slope of the other, with a sign; or a model x cos x on [0, π] (name h) for «no direct primitive»' },
+      ],
+    },
+    i52b: {
+      hybridOnly: true,
+      route: [
+        'Compute L = ∫₀^{π} x sin x dx by parts, same plan as K: u = x, v′ = sin x, so v(x) = −cos x; crochet u(π)v(π) − u(0)v(0); new integral G(π) − G(0) with G = −sin; L = crochet − new integral.',
+        'Confusions: v = cos x (i5_cos_primitive_sign); the minus of the formula (i5_ipp_sign); cos π = −1 read wrong.',
+        'Never first: the value of L.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'the curve of cos with the point at π/3 marked: read cos and sin on a model, never at π' },
+      ],
+    },
+    i53a: {
+      hybridOnly: true,
+      route: [
+        '𝒫: y = −x² + 3x and D: y = x. Equation (card rewrite, a pick): −x² + 3x = x ⇔ −x² + 2x = 0. Solve (card solve, a line): one chain of ⇔ to S = {0 ; 2}. Position (card conclude, a pick): on [0, 2], (−x² + 3x) − x = x(2 − x) ≥ 0, 𝒫 above D.',
+        'Confusions: dividing by x and losing 0 (i5_divide_by_x); −x² + 3x = 0, the axis instead of D (i5_axis_not_line); the sign read the wrong way (i5_position_sign).',
+        'Never first: the solutions.',
+      ],
+      notationAfter: null,
+      skills: ['product-zero', 'sign-of-product'],
+      prerequisites: ['product-zero'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model parabola y = −x² + 5x with its points at 0 and 3 marked, or the difference h(x) = x(3 − x) coloured by sign; never 𝒫 itself' },
+      ],
+    },
+    i53b: {
+      hybridOnly: true,
+      route: [
+        'Area 𝒜 in cm² between 𝒫 and D. Borders (card region, a line from the AreaUnderCurve screen): haut = 𝒫, bas = D, x = 0 and x = 2 (from 3.a). Rule (card form, a pick): ∫₀² ((−x² + 3x) − x) dx. Write F, then F(2) − F(0) = I (u.a.). Area (card area, a line): 1 u.a. = 2 cm × 2 cm = 4 cm², I × 4 = …. Conclusion (a pick after the area).',
+        'Confusions: D − 𝒫 (i5_area_order); 𝒫 alone, down to the axis (i5_area_one_curve); I × 2, the side of the unit (i5_unit_side); I left in u.a. (i5_unit_forgot).',
+        'Never first: the area.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'AreaUnderCurve', when: 'the step itself (borders mode, 𝒫 and D, cuts 0, 2, 3, unit 2 cm); in help read-only on a model y = −x² + 5x over y = 2x from 0 to 3, or one unit square of 3 cm for the cm² step' },
+      ],
+    },
+    i54: {
+      hybridOnly: true,
+      route: [
+        'Mean value of sin on [0, π]. Primitive (card integrate1, a pick): −cos x. Write (card mean, a line): (1/π)(F(π) − F(0)) = …. Conclusion (card conclude, a pick): μ = (1/(π − 0)) ∫₀^π sin x dx.',
+        'Confusions: cos x as a primitive of sin (i5_cos_primitive_sign); no division by b − a (i5_mean_no_divide); (sin 0 + sin π)/2 (i5_mean_endpoints).',
+        'Never first: the mean value.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'AreaUnderCurve', when: 'read-only: the area under sin from 0 to π/2 (a model interval), «the mean value is the height of the rectangle with the same area»' },
+      ],
+    },
+  },
+  '1s-num2-3': {
+    n23Q1a: {
+      hybridOnly: true,
+      route: [
+        'a = √5 + 2 and b = √5 − 2. Idea (card idea, a pick): the identity (u + v)(u − v) = u² − v² with u = √5, v = 2. Confusions: u² + v² (mut.n23_sq_sum), u² − v (mut.n23_two_not_squared).',
+        'Compute (card compute, a line written after the printed «ab =»): (√5 + 2)(√5 − 2) = (√5)² − 2² = 5 − 4 = 1. Slips: 5 + 4 (mut.n23_sq_sum), 5 − 2 (mut.n23_two_not_squared). He does not retype «ab =».',
+        'Conclude (card conclude, a pick): ab = 1, so a and b are inverses (1/a = b). Confusion: opposites (n23_inverse_opposite).',
+        'Never first: ab = 1.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: model g(x) = (x + 7)(x − 7), the same curve as x² − 49, crossing the axis at ±7 (never √5 or 2).' },
+      ],
+    },
+    n23Q1b: {
+      hybridOnly: true,
+      route: [
+        'a = √5 + 2, b = √5 − 2, ab = 1 (question 1.a). Idea (card idea, a pick): aⁿ × bⁿ = (ab)ⁿ, with one a set apart. Confusions: adding the exponents (n23_exp_add), the calculator.',
+        'A (card compute, num_power with a and b as constants, his line after the printed «A = a²⁰²⁶ × b²⁰²⁵ =»): a²⁰²⁵ × b²⁰²⁵ × a = (ab)²⁰²⁵ × a = a = √5 + 2. Slip: A = 1 (mut.n23_power_one).',
+        'B (card compute2): a⁻⁶ × b⁻⁵ = (ab)⁻⁵ × a⁻¹ = 1/a = b = √5 − 2. Slip: B = 1 (mut.n23_power_one).',
+        'Conclude (card conclude, a pick): A = √5 + 2 and B = √5 − 2. Confusion: A and B swapped.',
+        'Never first: A = √5 + 2 or B = √5 − 2.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x³ on [−2, 2] with 1 marked (1 to any power stays 1), or g(x) = 1/x for a negative exponent; model numbers 2 and 0,5 (never a, b or √5).' },
+      ],
+    },
+    n23Q1c: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a² + b² = (a + b)² − 2ab. Confusions: a² + b² = (a + b)² (n23_sq_of_sum), the difference of two squares.',
+        'a + b (card compute): √5 + 2 + √5 − 2 = 2√5.',
+        'a² + b² (card compute2): (a + b)² − 2ab = (2√5)² − 2 × 1 = 18. Slip: 20 (mut.n23_sq_of_sum).',
+        '1/a + 1/b (card compute3): 1/a = b and 1/b = a, so b + a = 2√5. Confusion: 1/(a + b) (n23_inverse_of_sum).',
+        'Conclude (card conclude, a pick): the three numbers. Never first: 18 or 2√5.',
+      ],
+      notationAfter: null,
+      skills: ['radicals', 'powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x² with 3 and 4 marked (3² + 4² = 25, not 49), or g(x) = 1/x for inverses; model c = √10 + 3, d = √10 − 3 (never √5).' },
+      ],
+    },
+    n23Q2a: {
+      hybridOnly: true,
+      route: [
+        'Start (card idea, a pick): 4 < 5 < 9, so √5 is framed by known roots. Confusion: the calculator value as a proof (n23_calculator_proof).',
+        'Frame a (card compare, num_claim): 2 < √5 < 3 is a step on the way; 2 + 2 < √5 + 2 < 3 + 2 finishes. The claim 4 < a < 5 typed alone finishes nothing.',
+        'Proof (card conclude, a chain with reason cards): s1 «2 < √5 < 3» [la racine carrée garde l\'ordre]; s2 his line [step 1 + ajouter un même nombre]; s3 «b = 1/a» [question 1.a + deux nombres inverses]; s4 «0 < b < 1/4» [steps 2 and 3 + passage aux inverses]. Confusions: 4 < √5 < 9 (n23_root_not_taken), b = −a (n23_inverse_opposite), b > 1/4 (n23_inverse_keeps_order).',
+        'Never first: 4 < a < 5 or 0 < b < 1/4.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x on [0, 180] with 144 and 169 marked (12 < √150 < 13), or g(x) = 1/x on [0,1; 8] to show that inverses reverse the order (never 4, 5 or √5).' },
+      ],
+    },
+    n23Q2b: {
+      hybridOnly: true,
+      route: [
+        'Given 2,236 < √5 < 2,237. Idea (card idea, a pick): a² = (√5 + 2)² = 9 + 4√5, √5 once. Confusion: 5 + 4 (n23_lost_term).',
+        'b (card compare, num_bounds: every inequality he writes with √5 must hold for the whole given interval): 2,236 − 2 < √5 − 2 < 2,237 − 2, so 0,236 < b < 0,237.',
+        'a² (card compare2): 8,944 < 4√5 < 8,948, then 17,944 < a² < 17,948. Squaring 4,236 < a < 4,237 gives a wider true encadrement: a step, not the end.',
+        'Conclude (card conclude, a pick): both encadrements. Confusions: a calculator value (n23_calculator_proof), a² near 9 (n23_lost_term).',
+        'Never first: 0,236 < b < 0,237 or 17,944 < a² < 17,948.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x on [0, 16] with 9 and 10 marked, or the line g(x) = 6x + 19 (an increasing function keeps the order); model 3,162 < √10 < 3,163 (never √5).' },
+      ],
+    },
+    n23Q3a: {
+      hybridOnly: true,
+      route: [
+        'x > 0 and y > 0. Idea (card idea, a pick): everything over the common denominator xy. Confusion: adding numerators and denominators (n23_add_fractions).',
+        'Compute (card compute, letter_lines, the goal is given): x/y + y/x − 2 = (x² + y² − 2xy)/(xy) = (x − y)²/(xy). Copying the goal alone finishes nothing. Slip: (x + y)²/(xy) (mut.n23_identity_sign).',
+        'Proof (card conclude): s1 his line; s2 «(x − y)² ≥ 0» [un carré est positif]; s3 «xy > 0» [the statement + signe d\'un produit]; s4 «(x − y)²/(xy) ≥ 0» [steps 2, 3 + signe d\'un quotient]; s5 «x/y + y/x ≥ 2» [steps 1, 4 + comparer par la différence, or ajouter un même nombre]. Confusion: a square strictly positive (n23_square_strict).',
+        'Never first: x/y + y/x ≥ 2 as a fact.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'inequalities'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = (x − 12)² on [0, 24], or g(x) = x², a square that touches zero once and stays above the axis (never t + 1/t, which draws the answer).' },
+      ],
+    },
+    n23Q3b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): expand, four products x/x + x/y + y/x + y/y. Confusions: the product equals 1 (n23_inverse_of_sum), two products only (n23_lost_term).',
+        'Compute (card compute, letter_lines, the goal is given): (x + y)(1/x + 1/y) = x/x + x/y + y/x + y/y = 2 + x/y + y/x. Slip: 1 + x/y + y/x (mut.n23_one_not_two).',
+        'Proof (card conclude): s1 his line; s2 «(x + y)(1/x + 1/y) ≥ 4» [step 1 + question 3.a + ajouter un même nombre]; s3 «1/x + 1/y ≥ 4/(x + y)» [step 2 + multiplier par un positif]; s4 «égalité si et seulement si x = y» [question 3.a + un carré nul]. Confusion: the order changed when dividing by x + y (n23_divide_flips).',
+        'Never first: 1/x + 1/y ≥ 4/(x + y) or x = y.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = 12/x on [0,5; 12], a positive quantity, or g(x) = x² for the case of equality (a square is zero only at zero).' },
+      ],
+    },
+    n23Q3c: {
+      hybridOnly: true,
+      route: [
+        'a and b > 0, ab = 1. Idea (card idea, a pick): a/b = a × 1/b = a². Confusion: a/b = 1 (n23_inverse_opposite).',
+        'Compute (card compute, num_power with a and b as constants): a/b + b/a = a² + b² = 18 (question 1.c).',
+        'Check (card conclude, a pick): 18 ≥ 2, so 3.a holds for x = a, y = b; no equality since a ≠ b.',
+        'Never first: 18.',
+      ],
+      notationAfter: null,
+      skills: ['radicals', 'inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x + 1/x on [0,2; 6], at least 2 and equal to 2 only at x = 1 (after his computation only), model numbers 2 and 0,5.' },
+      ],
+    },
+  },
+  '4s-reciproques-ex1': {
+    rc11a: {
+      hybridOnly: true,
+      route: [
+        'Compute the limit of f(x) = x²/(x² + 1) at +∞ and interpret it. Write (card rewrite, a line): lim f(x) = lim 1/(1 + 1/x²). Write (card limit, a line): that limit is 1. Interpret (card interpret, a pick): y = 1 is a horizontal asymptote to 𝒞 at +∞.',
+        '∞/∞ is a forme indéterminée: factor the denominator by x², then 1/x² → 0. A finite limit L at +∞ gives the horizontal asymptote y = L. Confusions: «+∞ because the numerator grows» (rc1_fi_numerator), «x = 1 vertical asymptote» (rc1_asymptote_axis).',
+        'Never first: the limit 1 itself.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'forme-indeterminee'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model q(x) = 5x²/(x² + 3) (name q) with an asymptote marker at 5; never f of the exercise' },
+      ],
+    },
+    rc11b1: {
+      hybridOnly: true,
+      route: [
+        'Show that f′(x) = 2x/(x² + 1)² on [0, +∞[. Pick (card rule): f is a quotient of polynomials and x² + 1 > 0. Write (card inner, a line): (x² + 1)′ = 2x. Write (card derive, a line): f′(x) = [2x(x² + 1) − x²·2x]/(x² + 1)² = 2x/(x² + 1)².',
+        'The quotient rule (u/v)′ = (u′v − uv′)/v². «Montrer que» asks for the calculation, not the result copied. Confusions: the denominator not squared (den_not_squared), the order u′v − uv′ reversed (quotient_sign), «continue donc dérivable» (rc1_continuous_derivable).',
+        'Never first: f′(x) written out.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'TangentSlope', when: 'help: a model k(x) = x²/(x² + 9) (name k) at x0 = 3; never f of the exercise' },
+      ],
+    },
+    rc11b2: {
+      hybridOnly: true,
+      route: [
+        'Draw the variation table of f on [0, +∞[. Pick (card sign): f′ is 0 at 0 and positive after. Write (card top, a line): f(0) = 0. Pick (card ends): f(0) = 0 and the limit 1 at +∞. Pick (card table): f strictly increasing from 0 towards 1.',
+        'The denominator of f′ is a square: the sign is that of 2x. 0 is the closed end: f′ vanishes there without changing sign. 1 is a limit, never reached. Confusions: a sign change at the end (rc1_sign_change_at_end), «maximum 1» (rc1_limit_reached).',
+        'Never first: the whole table.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model m(x) = 3x²/(x² + 2) (name m) from its point at 0, with its asymptote marker at 3; never f of the exercise' },
+      ],
+    },
+    rc12: {
+      hybridOnly: true,
+      route: [
+        'Show that f is a bijection from [0, +∞[ onto J. Pick (card monotone): f continue and strictement croissante. Write (card start, a line): f(0) = 0. Write (card end, a line): lim f = 1 at +∞. Pick (card image): J = [0, 1[. Pick (card conclude): the bijection sentence.',
+        'Continue + strictement monotone on an interval gives a bijection onto [f(0), lim[; the bracket at 1 is open because the limit is not an image. Confusions: J = [0, +∞[ (rc1_J_is_I), J = [0, 1] (rc1_limit_reached), «dérivable suffit» (rc1_bij_needs_monotone).',
+        'Never first: J itself.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'writing-conclusion'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model m(x) = 3x²/(x² + 2) (name m) with its start point and asymptote: every horizontal line between them cuts the curve once' },
+      ],
+    },
+    rc13: {
+      hybridOnly: true,
+      route: [
+        'Compute f⁻¹(1/2) and f⁻¹(4/5). Pick (card antecedent): f⁻¹(b) = a ⇔ f(a) = b with a ≥ 0. Pick (card image): f(1) = 1/2, so f⁻¹(1/2) = 1. Write (card value, a line): f⁻¹(4/5) = 2. Pick (card conclude): both values.',
+        'Solve x²/(x² + 1) = 4/5: 5x² = 4x² + 4, x² = 4, and x ≥ 0 keeps 2. Confusions: f⁻¹(b) read as 1/f(b) (rc1_inverse_as_reciprocal), −2 kept (rc1_negative_antecedent).',
+        'Never first: the values 1 and 2.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model m(x) = 3x²/(x² + 2) (name m) with points at 2 and 4 (m(2) = 2, m(4) = 8/3), read from y back to x' },
+      ],
+    },
+    rc14: {
+      hybridOnly: true,
+      route: [
+        'Show that f⁻¹(x) = √(x/(1 − x)) on J. Pick (card antecedent): f(y) = x ⇔ y²(1 − x) = x. Pick (card image): 1 − x > 0 and y ≥ 0 keep the positive root. Write (card formula, a line): f⁻¹(x) = √(x/(1 − x)). Pick (card conclude): for every x in J = [0, 1[.',
+        'Multiply both sides by y² + 1, put y² in factor, divide by 1 − x (non zero since x < 1), take the root (y ≥ 0). Confusions: the denominator dropped (rc1_den_dropped), the negative root (rc1_minus_root), y² taken for y (rc1_root_forgotten), «for x ≥ 0» instead of J (rc1_J_is_I).',
+        'Never first: the formula of f⁻¹.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: n(x) = √(2x/(3 − x)) (name n), the reciprocal of the model m(x) = 3x²/(x² + 2); never f⁻¹ of the exercise' },
+      ],
+    },
+    rc15: {
+      hybridOnly: true,
+      route: [
+        'Show that f⁻¹ is dérivable at 1/2, compute (f⁻¹)′(1/2) and the tangent to 𝒞′ there. Write (lines): f⁻¹(1/2) = 1 (card antecedent), f′(1) = 1/2 (card slope), (f⁻¹)′(1/2) = 2 (card value), y = 2(x − 1/2) + 1 = 2x (card tangent). Pick (card conclude): f dérivable at 1 with f′(1) ≠ 0.',
+        '(f⁻¹)′(b) = 1/f′(a) when f(a) = b and f′(a) ≠ 0; the point of 𝒞′ is (b ; a) = (1/2 ; 1). Confusions: slope not inverted, y = x/2 + 3/4 (rc1_slope_not_inverted); the point of 𝒞 used, y = 2x − 1 (rc1_point_swapped); f′ taken at 1/2 (rc1_derivative_at_b).',
+        'Never first: (f⁻¹)′(1/2) or the tangent.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'TangentSlope', when: 'help: the model m(x) = 3x²/(x² + 2) (name m) at x0 = 2, and its reciprocal n(x) = √(2x/(3 − x)) (name n) at x0 = 2: the slope inverts' },
+      ],
+    },
+    rc16: {
+      hybridOnly: true,
+      route: [
+        'Draw 𝒞, 𝒞′ and their asymptotes. Pick (card symmetry): 𝒞′ is the mirror of 𝒞 in Δ: y = x. Write (card point, a line): f(2) = 4/5, so (4/5 ; 2) is on 𝒞′. Pick (card image): y = 1 becomes the vertical asymptote x = 1. Pick (card conclude): 𝒞′ starts at O with a vertical half-tangent.',
+        '(a ; b) on 𝒞 ⇔ (b ; a) on 𝒞′; a horizontal line or tangent becomes vertical. Confusions: the wrong axis (rc1_mirror_axis), y = 1 kept for 𝒞′ (rc1_asymptote_kept), «tangente horizontale» on 𝒞′ (rc1_vertical_vs_horizontal), the point not swapped (rc1_point_swapped).',
+        'Never first: the description of 𝒞′.',
+      ],
+      notationAfter: null,
+      skills: ['writing-interpretation'],
+      prerequisites: ['writing-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: two frames, the model m(x) = 3x²/(x² + 2) (name m) and its reciprocal n(x) = √(2x/(3 − x)) (name n); no component draws both curves with Δ' },
+      ],
+    },
+  },
+  '4s-diffeq-ex1': {
+    dq11a: {
+      hybridOnly: true,
+      route: [
+        'Solve (E1): y′ + 3y = 2. Pick (card form): write it y′ = −3y + 2, so a = −3 and b = 2. Write (card general, a line): y(x) = k e^(−3x) + 2/3. Pick (card conclude): the solutions are x ↦ k e^(−3x) + 2/3 for every real k.',
+        'Moving 3y across flips its sign: a = −3, not 3 (dq1_sign_a). The constant is −b/a, the constant solution (slips: −2/3 dq1_sign_ba, 2 dq1_b_not_ba). No condition here: k stays free (dq1_one_solution).',
+        'Never first: the general solution written out.',
+      ],
+      notationAfter: null,
+      skills: ['chain-rule-exp'],
+      prerequisites: ['chain-rule-exp'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model solution w(x) = 7e^(−x) + 5 of w′ = −w + 5 (name w) with an asymptote marker at 5: every solution settles on the constant solution y = −b/a; never the exercise\'s equation' },
+      ],
+    },
+    dq11b: {
+      hybridOnly: true,
+      route: [
+        'Find the solution f with f(0) = 1. Pick (card form): replace x by 0 in the general solution. Write (card general, a line): f(x) = k e^(−3x) + 2/3. Write (card initial, the bare value or a calculation ending in it): k = 1/3 («k =» is printed). Write (card solution, a line): f(x) = (1/3)e^(−3x) + 2/3. Pick (card conclude): one solution.',
+        'e⁰ = 1, so k + 2/3 = 1. Confusions: point and value swapped (dq1_condition_swapped), the condition put in the equation (dq1_condition_on_equation), 2/3 added instead of subtracted (dq1_k_sum), k left as 1 (dq1_k_one).',
+        'Never first: the value of k or f(x).',
+      ],
+      notationAfter: null,
+      skills: ['chain-rule-exp'],
+      prerequisites: ['chain-rule-exp'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model w(x) = 7e^(−x) + 5 (name w) with a point marker at x = 0 showing w(0) = 12: the condition picks the one curve through that point; never f of the exercise' },
+      ],
+    },
+    dq11c: {
+      hybridOnly: true,
+      route: [
+        'Compute lim f(x) at +∞ with f(x) = (1/3)e^(−3x) + 2/3. Pick (card rewrite): −3x → −∞ so e^(−3x) → 0, no forme indéterminée. Write (card limit, a lim line): the limit is 2/3. Pick (card interpret): y = 2/3 is a horizontal asymptote at +∞.',
+        'The minus sign of the exponent decides. Confusions: +∞ (dq1_exp_inf), 1 = f(0) (dq1_lim_f0), a vertical asymptote (dq1_asym_kind).',
+        'Never first: the limit value.',
+      ],
+      notationAfter: null,
+      skills: ['exp-limits'],
+      prerequisites: ['exp-limits'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model g(x) = 6e^(−x/2) + 5 (name g) with an asymptote marker at 5, the curve settling from above; never f of the exercise' },
+      ],
+    },
+    dq12a: {
+      hybridOnly: true,
+      route: [
+        'Vrai ou faux: y(x) = cos 2x + sin 2x is the solution of y″ + 4y = 0 with y(0) = 1 and y′(0) = 2. Write (card substitute, a line): y″ + 4y down to 0, with y′ = −2 sin 2x + 2 cos 2x and y″ = −4 cos 2x − 4 sin 2x. Write (card value, a calculation ending in its value): y(0) = 1. Write (card slope): y′(0) = 2. Pick (card conclude): Vrai.',
+        'cos 0 = 1 and sin 0 = 0 (dq1_derivative_at_zero). Two derivatives bring cos back with a minus (dq1_second_sign). «Vrai» needs all three plus the uniqueness of the solution with y(0), y′(0) given; the equation alone is not enough (dq1_conditions_forgotten).',
+        'Never first: the verdict.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model w(x) = cos 4x + sin 4x (name w, solution of w″ + 16w = 0) or v(x) = cos 4x − sin 4x (name v) with a point marker at 0: its value and whether it rises or falls there; never y of the exercise' },
+      ],
+    },
+    dq12b: {
+      hybridOnly: true,
+      route: [
+        'Vrai ou faux: y(x) = cos 2x − sin 2x is the solution of y″ + 4y = 0 with y(0) = 1 and y′(0) = 2. Write (card substitute, a line): y″ + 4y down to 0, with y′ = −2 sin 2x − 2 cos 2x and y″ = −4 cos 2x + 4 sin 2x. Write (card value, a calculation ending in its value): y(0) = 1. Write (card slope): y′(0) = −2. Pick (card conclude): Faux.',
+        'cos 0 = 1 and sin 0 = 0 (dq1_derivative_at_zero). Two derivatives bring cos back with a minus (dq1_second_sign). y′(0) = −2 ≠ 2: one failed condition is enough for «Faux», even though y″ + 4y = 0 and y(0) = 1 hold (dq1_conditions_forgotten if he says vrai).',
+        'Never first: the verdict.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model w(x) = cos 4x + sin 4x (name w, solution of w″ + 16w = 0) or v(x) = cos 4x − sin 4x (name v) with a point marker at 0: its value and whether it rises or falls there; never y of the exercise' },
+      ],
+    },
+    dq12c: {
+      hybridOnly: true,
+      route: [
+        'Vrai ou faux: y(x) = 3cos(x/2) is a solution of 4y″ + y = 0. Pick (card form): compute y″ and replace in 4y″ + y, for every x. Write (card substitute, a line): 4(−(3/4)cos(x/2)) + 3cos(x/2) = 0. Pick (card conclude): Vrai.',
+        'The factor 1/2 comes out at each of the two derivatives: y″ = −(3/4)cos(x/2) (dq1_chain_half if once). The 4 does not break the form: divide by 4, y″ + (1/4)y = 0 (dq1_coefficient_four). No condition: one point is not a check (dq1_one_point).',
+        'Never first: the verdict or y″.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model u(x) = 2cos(x/4) (name u), a solution of 16u″ + u = 0, slow waves; never y of the exercise' },
+      ],
+    },
+    dq12d: {
+      hybridOnly: true,
+      route: [
+        'Vrai ou faux: for every real x, cos 2x + sin 2x = √2 cos(2x − π/4). Pick (card idea): start from √2 cos(2x − π/4) and expand cos(a − b). Write (card rewrite, one chain of = from the left side): √2(cos 2x·√2/2 + sin 2x·√2/2) = cos 2x + sin 2x. Pick (card conclude): Vrai.',
+        'cos(a − b) = cos a cos b + sin a sin b, a plus in the middle (dq1_cos_diff_sign); cos does not distribute (dq1_cos_linear); cos(π/4) = sin(π/4) = √2/2 and √2·√2/2 = 1 (dq1_lost_root). An identity is proved by the calculation for every x, never by trying one x (dq1_one_point). The target alone is a copy.',
+        'Never first: the simplified chain.',
+      ],
+      notationAfter: null,
+      skills: ['distributivity'],
+      prerequisites: ['distributivity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model h(x) = cos(x − π/6) (name h) with a point marker at π/6, its maximum: the same curve as (√3/2)cos x + (1/2)sin x; never the exercise\'s identity' },
+      ],
+    },
+  },
+  '4s-probabilites-ex1': {
+    /*
+     * 4ème, probabilités (docs/exercises/4S-PROBABILITES-EX1.md). Two chains
+     * A (70 %) and B make pieces; D = «la pièce est défectueuse», p(D/A) = 4 %,
+     * p(D/B) = 6 %. Tree, total probability, p(B/D) and p(A/D̄) rounded to
+     * 10⁻³, independence of A and D. The board holds the tree as 1000 pieces
+     * (700 from A, 28 defective; 18 defective from B): never shown as data.
+     * Help examples use a model tree p(A) = 0,62, p(B/A) = 0,02,
+     * p(B/Ā) = 0,08 and model roundings 5/7, 5/9; never ours.
+     */
+    pf1q1: {
+      hybridOnly: true,
+      route: [
+        'First (a line): p(B) = 1 − p(A) = 0,3. Then the branch D under B: 6 % of the pieces of B, a conditional probability, 0,06.',
+        'Complements (lines): p(D̄/A) = 1 − 0,04 = 0,96 and p(D̄/B) = 1 − 0,06 = 0,94: the branches leaving one node add up to 1. Confusions: 1 − p(D/A) written under B (complement_across_nodes); the two D branches made to add to 1 (sums_a_column).',
+        'Never first: the whole tree.',
+      ],
+      notationAfter: null,
+      skills: ['probability-tree', 'conditional-probability'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree 0,62, 0,02, 0,08, the branches of one node marked' },
+      ],
+    },
+    pf1q2: {
+      hybridOnly: true,
+      route: [
+        'Paths (lines): p(A ∩ D) = 0,7 × 0,04 = 0,028 and p(B ∩ D) = 0,3 × 0,06 = 0,018: a path is the product of its branches. The board prints p(Ā ∩ D) for p(B ∩ D): B is Ā here. Confusion: the branches of a path added (adds_along_path).',
+        'Sum (a line): D is reached by two paths, p(D) = 0,028 + 0,018 = 0,046. «Montrer que»: the calculation counts, not 0,046 alone.',
+        'Never first: 0,046.',
+      ],
+      notationAfter: null,
+      skills: ['total-probability', 'probability-tree'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree, the two paths to one event marked' },
+      ],
+    },
+    pf1q3: {
+      hybridOnly: true,
+      route: [
+        'Which (a pick): «la pièce est défectueuse» is what we know, so D goes after the slash: p(B/D), not p(D/B) (pf1 wrong pick k_dgb).',
+        'Recipe (a pick, then a line): p(B/D) = p(B ∩ D)/p(D) = 0,018/0,046 = 9/23, with the product written on top. The part over the whole.',
+        'Never first: 9/23.',
+      ],
+      notationAfter: null,
+      skills: ['reverse-conditional', 'conditional-probability', 'fractions-simplify'],
+      prerequisites: ['total-probability', 'fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree, both paths to one event marked, one highlighted' },
+        { name: 'EventAreaModel', when: 'a model event split in two parts: the part over the whole' },
+      ],
+    },
+    pf1q3r: {
+      hybridOnly: true,
+      route: [
+        'Places (a pick): 10⁻³ means three decimals; the fourth decides.',
+        'Round (lines): 9/23 = 0,3913…, so ≈ 0,391, written with ≈, rounded once at the end from the exact fraction. Confusions: two decimals (pf1_round_two_places); rounding early (pf1_rounds_early); = for ≈ (pf1_equals_for_approx).',
+        'Never first: 0,391.',
+      ],
+      notationAfter: null,
+      skills: ['fractions-simplify'],
+      prerequisites: ['fractions-operations'],
+      components: [],
+    },
+    pf1q4: {
+      hybridOnly: true,
+      route: [
+        'Compute (lines): p(A ∩ D) = 0,028 and p(A) × p(D) = 0,7 × 0,046 = 0,0322.',
+        'Compare (a pick): with the same number of digits, 0,0280 < 0,0322 (pf1_decimal_compare). Conclude (a pick): different, so A and D are not independent. Confusions: unequal read as independent (pf1_unequal_read_as_independent); independent confused with incompatible (pf1_incompatible_for_independent): p(A ∩ D) is not 0.',
+        'Never first: «non indépendants».',
+      ],
+      notationAfter: null,
+      skills: ['conditional-probability', 'probability-tree'],
+      prerequisites: ['total-probability'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree, one path marked' },
+        { name: 'EventAreaModel', when: 'a model A ∩ B not empty: independent is not incompatible' },
+      ],
+    },
+    pf1q5: {
+      hybridOnly: true,
+      route: [
+        'Not D (a line): p(D̄) = 1 − 0,046 = 0,954.',
+        'Path (a line): p(A ∩ D̄) = 0,7 × 0,96 = 0,672; the branch D̄ under A comes from question 1.',
+        'Quotient (a line): p(A/D̄) = 0,672/0,954 = 112/159. Never first: 112/159.',
+      ],
+      notationAfter: null,
+      skills: ['reverse-conditional', 'conditional-probability', 'fractions-simplify'],
+      prerequisites: ['total-probability', 'fractions-operations'],
+      components: [
+        { name: 'ProbabilityTree', when: 'the model tree, the two paths to the complement marked, one highlighted' },
+      ],
+    },
+    pf1q5r: {
+      hybridOnly: true,
+      route: [
+        'Places (a pick): three decimals. Round (lines): 112/159 = 0,7044…, so ≈ 0,704: the fourth decimal is small, the third stays. Same confusions as pf1q3r.',
+        'Never first: 0,704.',
+      ],
+      notationAfter: null,
+      skills: ['fractions-simplify'],
+      prerequisites: ['fractions-operations'],
+      components: [],
+    },
+  },
+  '4s-diffeq-ex3': {
+    dq3A1: {
+      hybridOnly: true,
+      route: [
+        'Solve q′ = −kq with q(0) = 15 (k > 0, t in hours). Pick (card form): the form y′ = ay with a = −k. Write (card general, a line): y(t) = c e^{−kt}. Write (card initial, a line): t = 0 gives c = 15 (the bare value). Write (card solution, a line): q(t) = 15e^{−kt}. Pick (card conclude): the only solution with q(0) = 15.',
+        'e⁰ = 1, so the condition reads c = 15. Confusions: a = k, giving c e^{kt} (dq3_exp_sign); the condition put into the equation (dq3_condition_in_equation); stopping at the general solution (dq3_no_condition); a linear decrease (dq3_linear).',
+        'Never first: q(t) = 15e^{−kt} written out.',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model decay 10e^(−x/2) with a point marker at 0 (its value at the start); never q of the exercise' },
+      ],
+    },
+    dq3A2: {
+      hybridOnly: true,
+      route: [
+        'Find k from «loses 40 % in one hour»: q(1) = 9. Pick (card rewrite): 60 % is left, so q(1) = 9. Write (card solve, a line): 15e^{−k} = 9 ⇔ e^{−k} = 3/5 ⇔ −k = ln(3/5) ⇔ k = ln(5/3). Pick (card conclude): k = ln(5/3) ≈ 0,51.',
+        'Losing 40 % leaves 60 %. Confusions: 40 % taken as what is left (dq3_percent_left); k = ln(3/5), a negative k (dq3_ln_inverse).',
+        'Never first: k = ln(5/3).',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model 20e^(−kx) with an hline marker at its value after one hour; never q of the exercise' },
+      ],
+    },
+    dq3A3a: {
+      hybridOnly: true,
+      route: [
+        'Show q(t) = 15 × 0,6^t. Pick (card idea): e^{−kt} = (e^{−k})^t. Write (card compute, a line): 15e^{−kt} = 15(e^{−k})^t = 15 × 0,6^t. Pick (card conclude): the same function, written with a power.',
+        'e^{−k} = 3/5 = 0,6 from the previous question. Confusion: e^{−kt} split into a product or sum of separate pieces (dq3_exp_product_as_sum).',
+        'Never first: the line 15 × 0,6^t.',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model 2 × 0,5^x, the same curve as 2e^(−x ln 2); never q of the exercise' },
+      ],
+    },
+    dq3A3b: {
+      hybridOnly: true,
+      route: [
+        'When does q(t) < 2? Pick (card rewrite): the inequation 15 × 0,6^t < 2. Write (card solve, a line): 0,6^t < 2/15 ⇔ t ln(0,6) < ln(2/15) ⇔ t > ln(2/15)/ln(0,6). Pick (card conclude): t ≈ 3,94 h, about 3 h 57 min.',
+        'ln(0,6) < 0, so dividing flips the sense. 0,94 h × 60 ≈ 57 min. Confusions: the sense kept (dq3_sense_flip, slip ineq_direction); 0,94 h read as 94 min (dq3_decimal_minutes).',
+        'Never first: the threshold t ≈ 3,94.',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model decay with an hline marker at the threshold and a vline at the crossing; never q of the exercise' },
+      ],
+    },
+    dq3B1: {
+      hybridOnly: true,
+      route: [
+        'Solve p′ = −kp + 3 with p(0) = 0. Pick (card form): y′ = ay + b with a = −k, b = 3. Write (card general, a line): y(t) = c e^{−kt} + 3/k. Write (card initial, a line): c = −3/k (the bare value). Write (card solution, a line): p(t) = (3/k)(1 − e^{−kt}). Pick (card conclude): the only solution with p(0) = 0.',
+        'The constant solution is −b/a = 3/k (two minus signs). Confusions: −3/k (dq3_particular_sign); b forgotten, solving as in part A (dq3_forgot_b); no condition (dq3_no_condition).',
+        'Never first: p(t) = (3/k)(1 − e^{−kt}).',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model h(x) = 1,5(1 − e^(−4x)), solution of y′ = −4y + 6, y(0) = 0, with an asymptote marker at 1,5; never p of the exercise' },
+      ],
+    },
+    dq3B2a1: {
+      hybridOnly: true,
+      route: [
+        'Show p′(t) = 3e^{−kt} and the variation of p. Pick (card idea): (e^{u})′ = u′e^{u} with u = −kt. Write (card compute, a line): p′(t) = (3/k)(k e^{−kt}) = 3e^{−kt}. Pick (card conclude): p′ > 0, p strictly increasing.',
+        'Two minus signs give plus; 3/k × k = 3. Confusions: (e^{−kt})′ = e^{−kt} (dq3_chain_forgot); −3e^{−kt} (dq3_chain_sign); e^{−kt} negative because of its exponent (dq3_sign_from_exponent).',
+        'Never first: p′(t) = 3e^{−kt}.',
+      ],
+      notationAfter: null,
+      skills: ['chain-rule-exp', 'derivative-meaning'],
+      prerequisites: ['chain-rule-exp'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model g(x) = 2(1 − e^(−x)), always rising; never p of the exercise' },
+      ],
+    },
+    dq3B2a2: {
+      hybridOnly: true,
+      route: [
+        'Limit of p at +∞ and its meaning. Pick (card rewrite): −kt → −∞, e^{−kt} → 0. Write (card limit, a line): lim (3/k)(1 − e^{−kt}) = (3/k)(1 − 0) = 3/k. Pick (card interpret): about 5,87 mg after a long time, never reached.',
+        'No forme indéterminée. p increases toward 3/k and stays below it. Confusions: e^{−kt} → +∞ (dq3_exp_limit_sign); increasing means unbounded (dq3_increasing_unbounded).',
+        'Never first: the limit 3/k.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'writing-interpretation'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model e^(−x) with an asymptote marker at 0, then 2(1 − e^(−x)) with an asymptote marker at 2; never p of the exercise' },
+      ],
+    },
+    dq3B2b: {
+      hybridOnly: true,
+      route: [
+        'When does p(t) ≥ 5 (efficace)? Pick (card rewrite): «dépasse» is ≥. Write (card solve, a line): (3/k)(1 − e^{−kt}) ≥ 5 ⇔ e^{−kt} ≤ 1 − 5k/3 ⇔ −kt ≤ ln(1 − 5k/3) ⇔ t ≥ −ln(1 − 5k/3)/k. Pick (card conclude): t ≈ 3,73 h, about 3 h 44 min.',
+        'Dividing by −k < 0 flips the sense; 1 − 5k/3 > 0 because the limit 5,87 is above 5. Confusions: the sense kept (dq3_sense_flip); 0,73 h read as 73 min (dq3_decimal_minutes).',
+        'Never first: the threshold t ≈ 3,73.',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model 2(1 − e^(−x)) with an hline marker at 1 and a point marker at ln 2; never p of the exercise' },
+      ],
+    },
+    dq3B3a: {
+      hybridOnly: true,
+      route: [
+        'Compute ∫₀¹⁰ p(t) dt. Pick (card form): F(10) − F(0) with a primitive F. Write (card primitive, a line): F(t) = (3/k)(t + e^{−kt}/k). Write (card value, a line): F(10) − F(0) = (3/k)(10 − (1 − e^{−10k})/k). Pick (card conclude): a number, ≈ 47,30.',
+        'A primitive of e^{−kt} is −e^{−kt}/k; F(0) = 3/k² is not zero. Confusions: F(0) taken as zero (dq3_forgot_lower); substituting into p, not F (dq3_integral_of_f).',
+        'Never first: the value of the integral.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'exp-rules'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model 2 − 2e^(−x) on [0, 1] with a point marker at 1 (its integral is 2/e); never p of the exercise' },
+      ],
+    },
+    dq3B3b: {
+      hybridOnly: true,
+      route: [
+        'Deduce the mean quantity on [0, 10]. Pick (card integrate1): the integral just computed, on the same interval. Write (card mean, a line): (1/10) × (3/k)(10 − (1 − e^{−10k})/k) = (3/k)(1 − (1 − e^{−10k})/(10k)). Pick (card conclude): ≈ 4,73 mg.',
+        'Divide by the length b − a = 10. A mean above the limit 3/k shows the division was forgotten (dq3_mean_no_divide).',
+        'Never first: the mean ≈ 4,73.',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'fractions-operations'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model g(x) = 6x on [0, 2] with an hline marker at its mean 6; never p of the exercise' },
+      ],
+    },
+  },
+  '4s-etude-ex2': {
+    eu2Q1a: {
+      hybridOnly: true,
+      route: [
+        'f(x) = x + √(x² + 2x + 2). Rewrite (one line): forme canonique x² + 2x + 2 = (x + 1)² + 1. Slip: (x + 1)² + 2, the constant not corrected (mut.eu2_square_constant).',
+        'Compare (one line): (x + 1)² + 1 ≥ 1 > 0. Confusion: «(x + 1)² < 0 when x + 1 < 0» (eu2_square_sign).',
+        'Conclude (a pick): f is defined on ℝ.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-domain-check'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model q(x) = x² + 10x + 89 with its lowest point at −5; never the question\'s expression' },
+      ],
+    },
+    eu2Q1b1: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): (−∞) + (+∞) is a forme indéterminée; multiply and divide by the conjugate, then divide numerator and denominator by x.',
+        'Rewrite (one line, on ]−∞, 0[): x + √(x² + 2x + 2) = (2x + 2)/(√(x² + 2x + 2) − x) = (2 + 2/x)/(−√(1 + 2/x + 2/x²) − 1). Slips: √(x²) = x kept for x < 0 (mut.eu2_abs_forgotten), the conjugate with the wrong sign (mut.eu2_conj_sign).',
+        'Conclude (a pick): for x < 0, √(x²) = −x, which is where the minus comes from.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'forme-indeterminee'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model k(x) = x + √(x² + 10x + 89) on the left, with the horizontal line y = −5; and r(x) = √(x²)' },
+      ],
+    },
+    eu2Q1b2: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (one line): lim f in −∞ = lim of the divided form (from 1.b, no forme indéterminée left).',
+        'Limit (one line): numerator → 2, denominator → −2, so lim f = −1. Slips: 0 (mut.eu2_fi_zero), +1 (mut.eu2_minus_lost).',
+        'Interpret (a pick): y = −1 is an asymptote horizontale near −∞. Confusion: a vertical asymptote (eu2_asym_axis).',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model k on the left with y = −5 (hline marker)' },
+      ],
+    },
+    eu2Q1c1: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): the gap is √A − (x + 1); the conjugate turns it into a fraction whose numerator is a number.',
+        'Rewrite (one line): f(x) − (2x + 1) = √(x² + 2x + 2) − (x + 1) = 1/(√(x² + 2x + 2) + x + 1). Slip: a sum in the numerator (mut.eu2_conj_plus). Confusion: √(a + b) = √a + √b (eu2_sqrt_split).',
+        'Conclude (a pick): the equality holds for every real x (the denominator never vanishes).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'forme-indeterminee'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model gap d(x) = √((x + 5)² + 64) − (x + 5) with the axis (hline 0); there is no oblique-line marker' },
+      ],
+    },
+    eu2Q1c2: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (one line): lim (f(x) − (2x + 1)) in +∞ = lim 1/(√(x² + 2x + 2) + x + 1).',
+        'Limit (one line): the denominator → +∞, so the gap → 0. Slip: 1, the numerator (mut.eu2_numerator_limit).',
+        'Interpret (a pick): D : y = 2x + 1 is an asymptote oblique near +∞. Confusion: horizontal (eu2_asym_axis).',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model gap d falling to the axis on the right' },
+      ],
+    },
+    eu2Q1c3: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (one line): f(x) − (2x + 1) = √((x + 1)² + 1) − (x + 1).',
+        'Compare (one line): √((x + 1)² + 1) − (x + 1) > |x + 1| − (x + 1) ≥ 0.',
+        'Conclude (a pick): 𝒞_f is above D everywhere, never touching it. Confusion: the reading reversed (eu2_position_reversed), «above only near +∞».',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-interpretation'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model gap d, always above the axis' },
+      ],
+    },
+    eu2Q2a1: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): (√u)′ = u′/(2√u) with u = x² + 2x + 2 > 0. Slips: u′/√u (mut.eu2_sqrt_half), u′ forgotten (mut.eu2_inner_forgotten).',
+        'Inner (one line): u′(x) = 2x + 2.',
+        'Derive (one line, given result): f′(x) = 1 + (2x + 2)/(2√(x² + 2x + 2)) = 1 + (x + 1)/√((x + 1)² + 1).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'fractions-operations'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model k and g = k′ (between 0 and 2)' },
+      ],
+    },
+    eu2Q2a2: {
+      hybridOnly: true,
+      route: [
+        'Fact (a pick): |x + 1| < √((x + 1)² + 1), so −1 < (x + 1)/√((x + 1)² + 1) < 1.',
+        'Upper bound (one line): f′(x) < 1 + 1 = 2. Lower bound (one line): f′(x) > 1 − 1 = 0.',
+        'Conclude (a pick): 0 < f′(x) < 2 for every real x. Confusion: «≤ 2» (2 is only a limit).',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'fractions-operations'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model g = k′ with the axis; it reaches neither 0 nor 2' },
+      ],
+    },
+    eu2Q2b1: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): f′(x) > 0 on ℝ. Confusion: a sign change at −1 (eu2_sign_at_vertex; the fraction is 0 there, f′(−1) = 1).',
+        'Ends (a pick): −1 in −∞ and +∞ in +∞ (from 1.b and 1.c). Confusion: limits reached (eu2_limit_reached).',
+        'Table (a pick): f strictly increasing from −1 to +∞. Pick-only question, no similar question.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['derivative-meaning', 'limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model k always rising, and g = k′ above the axis' },
+      ],
+    },
+    eu2Q2b2: {
+      hybridOnly: true,
+      route: [
+        'Theorem (a pick): f continue and strictement croissante on ℝ. Confusion: «dérivable suffit» (eu2_bij_needs_monotone).',
+        'Start (one line): lim f in −∞ = −1. End (one line): lim f in +∞ = +∞.',
+        'Image (a pick): J = ]−1, +∞[, open bounds. Confusions: J closed at −1 (eu2_limit_reached), J = ℝ (eu2_J_is_I).',
+        'Conclude (a pick): f is a bijection from ℝ onto J.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'writing-conclusion'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model k; every horizontal line above y = −5 cuts the curve once' },
+      ],
+    },
+    eu2Q3a: {
+      hybridOnly: true,
+      route: [
+        'Value (one line): f(−1) = −1 + √1 = 0, so A(−1 ; 0).',
+        'Slope (one line): f′(−1) = 1 + 0/√(0 + 1) = 1.',
+        'Line (one line): T : y = 1(x + 1) + 0 = x + 1. Slips: x − 1 (mut.tangent_sign), the point forgotten y = x (mut.eu2_point_forgotten). Confusion: T taken for an asymptote (eu2_tangent_asymptote).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'fractions-operations'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'TangentSlope', when: 'help: TangentSlope on model k at −5 (k(−5) = 3, tangent y = x + 8)' },
+      ],
+    },
+    eu2Q3b: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (one line): f(x) − (x + 1) = √((x + 1)² + 1) − 1.',
+        'Compare (one line): √((x + 1)² + 1) − 1 ≥ √1 − 1 = 0, equal to 0 only at −1.',
+        'Conclude (a pick): 𝒞_f is above T and touches it only at A. Confusion: «traverse T» (eu2_touch_cross).',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-interpretation'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model gap e(x) = √((x + 5)² + 64) − 8 touching the axis at −5, then TangentSlope on k' },
+        { name: 'TangentSlope', when: 'the tangent T at A on the model k (x0 = −5), to see the curve stay above it' },
+      ],
+    },
+    eu2Q4a: {
+      hybridOnly: true,
+      route: [
+        'φ(x) = √(x² + 2x + 2) − 2x (so f(x) = 3x ⇔ φ(x) = 0). Theorem (a pick): φ continue and strictement décroissante on ℝ (φ′ = f′ − 3 < 0 since f′ < 2). Confusion: «continue suffit» (eu2_unique_needs_monotone).',
+        'Signs (one line): φ(1,5) < 0 < φ(1), by comparing squares (√5 > 2, √7,25 < 3).',
+        'Frame (one line): 1 < α < 1,5. Conclude (a pick): one solution α. Confusion: α = the midpoint (eu2_alpha_midpoint).',
+      ],
+      notationAfter: null,
+      skills: ['ivt-encadrement', 'sign-of-product'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model p(x) = √(x² + 10x + 89) − 2x on [0 ; 12], crossing the axis once between 7 and 8' },
+      ],
+    },
+    eu2Q4b: {
+      hybridOnly: true,
+      route: [
+        'Condition (a pick): α > 1, so both sides of √(x² + 2x + 2) = 2x are positive and squaring is an equivalence. Confusion: «on peut toujours élever au carré» (eu2_square_both_signs).',
+        'Chain (lines joined by ⇔, on ]0, +∞[): x + √(x² + 2x + 2) = 3x ⇔ √(x² + 2x + 2) = 2x ⇔ x² + 2x + 2 = 4x² ⇔ 3x² − 2x − 2 = 0 ⇔ x = (1 + √7)/3.',
+        'Conclude (a pick): α = (1 + √7)/3, the positive root. Confusion: the negative root kept (eu2_negative_root).',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-interpretation'],
+      prerequisites: ['ivt-encadrement'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model p; its root (5 + 2√73)/3 ≈ 7,36' },
+      ],
+    },
+    eu2Q5: {
+      hybridOnly: true,
+      route: [
+        'Asymptotes (a pick): y = −1 near −∞ and D : y = 2x + 1 near +∞. Confusion: swapped, or T called an asymptote.',
+        'Point and tangent (a pick): A(−1 ; 0) with T of slope 1.',
+        'Curve (a pick): always rising, above D and above T, through (0 ; √2). Confusion: a minimum at A. Pick-only question, no similar question.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'writing-interpretation'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model k with y = −5 and the point (−5 ; 3), then TangentSlope at −5' },
+        { name: 'TangentSlope', when: 'the tangent T at A on the model k (x0 = −5), to see the curve stay above it' },
+      ],
+    },
+  },
+  'bac2022p-sc-ex4': {
+    /*
+     * Bac Sc. exp. 2022 principale, exercise 4
+     * (docs/exercises/BAC2022P-SC-EX4.md). u(x) = 1 + xeˣ > 0; f(x) = −x +
+     * ln(1 + xeˣ) = ln(x + e⁻ˣ), Δ : y = −x at −∞, minimum f(0) = 0,
+     * inflection points at α ≈ −1,84 and β ≈ 1,15 (zeros of x + 2 − eˣ);
+     * area 𝒜_λ between ln-based bounds. Hybrid lesson only; the engine
+     * computes and judges every value.
+     */
+    b22se4A1: {
+      hybridOnly: true,
+      route: [
+        'Sign (card sign, a pick): u′(x) = eˣ + xeˣ = (1 + x)eˣ by the product rule, and eˣ > 0, so u′ has the sign of 1 + x. Slip: the term eˣ·1 forgotten (mut.b22se4_product_rule).',
+        'Top (card top, a line): u(−1) = 1 − e⁻¹, the minimum (1 − 1/e is support only). Slip: the sign of the top value (mut.b22se4_top_sign).',
+        'Ends and table (picks): u decreases on ]−∞, −1], increases on [−1, +∞[.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'derivative-meaning'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model v(x) = (x − 2)eˣ with its minimum marked; never u itself' },
+      ],
+    },
+    b22se4A2: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): use the minimum of 1.',
+        'Compare (a line): 1 + xeˣ ≥ 1 − e⁻¹ > 0 for every x. Confusion: a minimum that is only ≥ 0 is not enough (b22se4_min_not_positive).',
+        'Conclude (a pick): 1 + xeˣ > 0 on ℝ, so f is defined on ℝ.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model w(x) = 2 + (x − 1)eˣ, its minimum above the axis' },
+      ],
+    },
+    b22se4B1a: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): xeˣ → 0 at −∞ (cours), so ln(1 + xeˣ) → ln 1 = 0; no forme indéterminée.',
+        'Limit (a lim line): lim f(x) = +∞ at −∞. Slip: −x taken to −∞ (b22se4_b1_minus_x_sign).',
+        'Interpret (a pick): no horizontal asymptote.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'exp-limits'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model eˣ close to y = 0 on the left, then g(x) = 2x + eˣ' },
+      ],
+    },
+    b22se4B1b: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a lim line): f(x) − (−x) = ln(1 + xeˣ).',
+        'Limit (a lim line): ln(1 + xeˣ) → 0 at −∞. Slip: ln 1 = 1 (mut.b22se4_b1_ln_one).',
+        'Interpret (a pick): Δ : y = −x is an asymptote of (ζ) at −∞.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'limit-at-infinity'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model k(x) = 2x + 3 + eˣ with its oblique asymptote; ln x model for ln 1 = 0' },
+      ],
+    },
+    b22se4B1c: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): f(x) − (−x) = ln(1 + xeˣ).',
+        'Solve (an ⇔ line): ln(1 + xeˣ) > 0 ⇔ 1 + xeˣ > 1 ⇔ xeˣ > 0 ⇔ x > 0.',
+        'Conclude (a pick): (ζ) above Δ for x > 0, below for x < 0, common point O.',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model d(x) = ln(x + 2) with colorBySign; ln is positive after 1' },
+      ],
+    },
+    b22se4B2a: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): −x = ln(e⁻ˣ).',
+        'Rewrite (a line from −x + ln(1 + xeˣ) or f(x)): ln(e⁻ˣ) + ln(1 + xeˣ) = ln(e⁻ˣ(1 + xeˣ)) = ln(x + e⁻ˣ). Confusion: the factor forgotten (b22se4_b2_factor_forgotten).',
+        'Conclude (a pick): f(x) = ln(x + e⁻ˣ) for every x.',
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'writing-conclusion'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model p(x) = −2x + ln(3 + e²ˣ)' },
+      ],
+    },
+    b22se4B2b1: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): x + e⁻ˣ → +∞ at +∞.',
+        'Limit (a lim line): lim f(x) = +∞ at +∞.',
+        'Interpret (a pick): no horizontal asymptote, so f(x)/x comes next.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'exp-limits'],
+      prerequisites: ['exp-limits'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model q(x) = ln(x + 1 + e⁻ˣ)' },
+      ],
+    },
+    b22se4B2b2: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): factorise x inside ln: x + e⁻ˣ = x(1 + e⁻ˣ/x).',
+        'Rewrite (a line): f(x)/x = ln x/x + (1/x) ln(1 + e⁻ˣ/x).',
+        'Conclude (a pick): ln x/x → 0 (cours), the second term → 0, so f(x)/x → 0: branche parabolique de direction (O, i⃗).',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['forme-indeterminee'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model m(x) = ln(x + 1), then m(x)/x' },
+      ],
+    },
+    b22se4B3a: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): (ln v)′ = v′/v, v = 1 + xeˣ.',
+        'Inner (a line): v′(x) = (1 + x)eˣ.',
+        'Derive (a line): f′(x) = −1 + (1 + x)eˣ/(1 + xeˣ) = (eˣ − 1)/(1 + xeˣ). Slip: v′ forgotten (b22se4_b3_inner_forgotten).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'algebraic-fractions'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'TangentSlope', when: 'help: model p(x) = −x + ln(2 + eˣ)' },
+      ],
+    },
+    b22se4B3b: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): 1 + xeˣ > 0 (2), so f′ has the sign of eˣ − 1: negative before 0, positive after.',
+        'Top (a line): f(0) = 0, the minimum.',
+        'Ends and table (picks): +∞ at both ends.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model r(x) = eˣ − x with its minimum, and eˣ − 1 coloured by sign' },
+      ],
+    },
+    b22se4B4a: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): read on the given table of h: increasing then decreasing.',
+        'Top (a line): h(0) = 0 + 2 − e⁰ = 1 (the value alone, no h(0) = on the line).',
+        'Ends (a pick), then a proof chain: on ]−∞, 0] h is continuous and strictly increasing, a bijection onto ]−∞, 1] ∋ 0, one solution α; same on [0, +∞[ for β; so α < 0 < β. Confusion: one solution only (b22se4_b4_one_solution).',
+      ],
+      notationAfter: null,
+      skills: ['ivt-encadrement', 'writing-conclusion'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model v(x) = 3 − x², a hump crossing the axis once on each side' },
+      ],
+    },
+    b22se4B4b: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): the quotient rule on f′ = (eˣ − 1)/(1 + xeˣ).',
+        'Inner (a line): (1 + xeˣ)′ = (1 + x)eˣ.',
+        'Derive (a line ending on the stated f″): f″(x) = (x + 2 − eˣ)eˣ/(1 + xeˣ)². Slips: the denominator not squared (mut.b22se4_b4_den_not_squared), the sign in u′v − uv′ (mut.b22se4_b4_quotient_sign).',
+      ],
+      notationAfter: null,
+      skills: ['quotient-rule', 'derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model w(x) = x/(1 + x²) and its derivative, coloured by sign' },
+      ],
+    },
+    b22se4B4c: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): eˣ > 0 and the square > 0.',
+        'Solve (an ⇔ line, the whole fraction on the left): f″(x) > 0 ⇔ x + 2 − eˣ > 0.',
+        'Proof chain: f″ has the sign of h (4.b); h vanishes and changes sign at α and β (4.a); so f″ does, and (ζ) has two inflection points A(α, f(α)) and B(β, f(β)). Confusion: f″ = 0 is enough (b22se4_b4_zero_enough).',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'writing-conclusion'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model 1 − x² coloured by sign with points at ±1, and x³ for an inflection point' },
+      ],
+    },
+    b22se4B5a: {
+      hybridOnly: true,
+      route: [
+        'Look (a pick): Δ, T_A, T_B and α, β are drawn.',
+        'Place (on the grid): A at (−2 ; 1,5) and B at (1 ; 0,5), as the grid snaps.',
+        'Conclude (a pick): at A and B, (ζ) crosses its tangent. No similar question.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'writing-interpretation'],
+      prerequisites: ['asymptote-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model x²/2 − 1 with a point and a vertical line at 2, and x³ for a curve crossing its tangent' },
+        { name: 'GridPlacer', when: 'the board: place A and B' },
+      ],
+    },
+    b22se4B5b: {
+      hybridOnly: true,
+      route: [
+        'Asymptote (a pick): Δ at −∞ only, branche parabolique at +∞.',
+        'Top (a line): f(0) = 0, the minimum (the value alone). Confusion: the minimum misplaced (b22se4_b5_min_misplaced).',
+        'Shape (a pick): down to O, then up, below Δ for x < 0.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model e⁻ˣ + x − 2 (oblique asymptote, lowest point marked), and ln' },
+      ],
+    },
+    b22se4B6a: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): f(x) = ln(x + e⁻ˣ), ln increasing: compare what is inside.',
+        'Compare (a line): x ≥ 1 gives e⁻ˣ ≤ e⁻¹ ≤ xe⁻¹, so f(x) ≤ ln(x(1 + e⁻¹)) = ln x + ln(1 + e⁻¹). Slip: ln of a sum split (b22se4_b6_ln_sum).',
+        'Bound (a line): f(x) ≥ ln x since e⁻ˣ > 0. Conclude (a pick): the encadrement on [1, +∞[.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'exp-rules'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model k(x) = ln(x + 3), between ln x and ln x + ln 4 on [1, +∞[' },
+      ],
+    },
+    b22se4B6b1: {
+      hybridOnly: true,
+      route: [
+        'Form (a pick): integration by parts with u = ln x, v′ = 1 (the board says «IPP»).',
+        'Primitive (a line): F(x) = x ln x − x. Slip: 1/x, the derivative (b22se4_b6_primitive_ln).',
+        'Value (a line): F(λ) − F(1) = λ ln λ − λ + 1 (F(1) = −1). Conclude (a pick).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'limit-at-infinity'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model q(x) = xeˣ and its primitive p(x) = (x − 1)eˣ' },
+      ],
+    },
+    b22se4B6b2: {
+      hybridOnly: true,
+      route: [
+        'Lower and upper (picks): f ≥ ln x ≥ 0 on [1, λ], so 𝒜_λ = ∫₁^λ f (b22se4_b6_area_sign); integrate the encadrement, 1 < λ keeps the order.',
+        'Integrate (two lines): F(λ) − F(1) = λ ln λ − λ + 1, then the same + (λ − 1) ln(1 + e⁻¹).',
+        'Conclude (a pick): the encadrement of 𝒜_λ.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'derivative-meaning'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model g(x) = 2 + e⁻ˣ between y = 1 and y = 3 (rectangles)' },
+      ],
+    },
+    b22se4B6b3: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a lim line): λ ln λ − λ + 1 = λ(ln λ − 1) + 1 (forme indéterminée otherwise; the direct line is not explained).',
+        'Limit (a lim line): → +∞.',
+        'Interpret (a pick): 𝒜_λ is above it, so 𝒜_λ → +∞.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'forme-indeterminee'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model r(x) = x ln x − 2x' },
+      ],
+    },
+    b22se4B6b4: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): divide the encadrement by λ ln λ > 0.',
+        'Limit (a lim line): 1 − 1/ln λ + 1/(λ ln λ) → 1.',
+        'Interpret (a pick): the upper bound → 1 too, so 𝒜_λ/(λ ln λ) → 1 (gendarmes; b22se4_b6_squeeze).',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'inequalities'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model s(x) = 1 − 2/ln x approaching y = 1' },
+      ],
+    },
+  },
+  '1s-sys-1': {
+    s1Q1: {
+      hybridOnly: true,
+      route: [
+        '(Σ1): 3x − y = 7 and 5x + 2y = 8. Method (card c_method, a pick): substitution, isolate y from the first equation (no number in front of y). Confusion: isolating a letter with a coefficient (fractions for nothing).',
+        'Solve (card c_solve, his lines, each judged as a consequence of the system): y = 3x − 7, then 5x + 2(3x − 7) = 8, 11x = 22, x = 2, y = −1. Slips: y = 3x + 7 (mut.sys_sign_moved), −y = 7 − 3x then y = 7 − 3x (s1_minus_y). The set line S = {(2 ; −1)} finishes; (−1 ; 2) is mut.sys_couple_swapped.',
+        'Conclude (card c_conclude, a pick): check the couple in BOTH equations. Confusion: checking only the equation used to isolate (s1_check_one), no check at all (s1_no_check).',
+        'Never first: the couple (2 ; −1).',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'distributivity'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only picture of two lines crossing at one point (our own example (3 ; 6) or (7 ; −2)), never the point (2 ; −1).' },
+      ],
+    },
+    s1Q2: {
+      hybridOnly: true,
+      route: [
+        '(Σ2): 4x + 3y = 1 and 6x − 5y = 30. Method (card c_method, a pick): elimination, multiply so that one letter gets opposite coefficients (×5 and ×3 for y, or ×3 and ×−2 for x). Confusion: same-sign coefficients then adding (s1_same_sign_coeffs).',
+        'Solve (card c_solve): 20x + 15y = 5 and 18x − 15y = 90, add: 38x = 95, x = 5/2, then y = −3. Slips: only one side multiplied (mut.sys_rhs_not_multiplied), a sign lost when adding (mut.sys_combination_sign), only one equation multiplied (s1_one_multiplied). The set S = {(5/2 ; −3)} finishes.',
+        'Conclude (card c_conclude, a pick): check in the ORIGINAL equations, not in the multiplied ones (s1_check_derived).',
+        'Never first: x = 5/2.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only picture of two lines and their crossing, on our own numbers (never (5/2 ; −3)).' },
+      ],
+    },
+    s1Q3a: {
+      hybridOnly: true,
+      route: [
+        '(Σ3): x/2 + y/3 = 2 and (x + 1)/3 − (y − 1)/2 = 0. Method (card c_method, a pick): multiply each equation by the lcd of its denominators (6 and 6). Confusion: the sum of the denominators (s1_lcd_sum), multiplying by 0 (s1_multiply_zero).',
+        'Rewrite (card c_solve): 6(x/2 + y/3) = 12, 3x + 2y = 12; 2(x + 1) − 3(y − 1) = 0, 2x − 3y = −5. The printed system 3x + 2y = 12 and 2x − 3y = −5 finishes only after his work; copied first it finishes nothing. Slip: the right side not multiplied (mut.sys_rhs_not_multiplied).',
+        'Conclude (card c_conclude, a pick): multiplying by a non-zero number gives the same solutions (equivalent systems). Confusion: «a new writing gives new solutions» (s1_new_writing_new_solutions).',
+        'Never first: the printed system.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'fractions-operations'],
+      prerequisites: ['linear-systems'],
+      components: [],
+    },
+    s1Q3b: {
+      hybridOnly: true,
+      route: [
+        'The system of 3.a: 3x + 2y = 12 and 2x − 3y = −5. Method (card c_method, a pick): elimination, ×3 and ×2 so that y gets 6y and −6y.',
+        'Solve (card c_solve): 9x + 6y = 36 and 4x − 6y = −10, add: 13x = 26, x = 2, y = 3. Slips as in question 2. The set S = {(2 ; 3)} finishes; it is also the set of (Σ3) by 3.a.',
+        'Conclude (card c_conclude, a pick): check in both equations of (Σ3) or of the system.',
+        'Never first: (2 ; 3).',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only picture of two lines crossing, our own example (3 ; 2).' },
+      ],
+    },
+    s1Q4a: {
+      hybridOnly: true,
+      route: [
+        '(Σ4): 2x − y = 3 and −4x + 2y = 1. Method (card c_method, a pick): reach a false equality. Confusion: one couple that fails is not a proof (s1_one_couple_proof), a drawing is not a proof (s1_drawing_proof).',
+        'Prove (card c_solve): 2 × (first) + second gives 0 = 7, false, so S = ∅. A couple as a set is not credited; S = ∅ finishes.',
+        'Interpret (card c_conclude, a pick): two parallel distinct lines (same coefficient directeur 2, different ordonnées à l\'origine −3 and 1/2). Confusions: parallel means equal (s1_parallel_same), slope sign read wrong (s1_slope_sign).',
+        'Never first: S = ∅.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'writing-interpretation'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only picture of two parallel lines (our own x − y = 1 and −2x + 2y = 6), never the lines of (Σ4).' },
+      ],
+    },
+    s1Q4b: {
+      hybridOnly: true,
+      route: [
+        '(Σ5): x + 2y = 4 and 3x + 6y = 12. Method (card c_method, a pick): compare: the second is 3 times the first. Confusion: «× 3» read as «+ 3» (s1_times_vs_plus).',
+        'Describe (card c_solve): the system is the single equation x + 2y = 4, y = −x/2 + 2; the set line S = {(x ; −x/2 + 2), x ∈ ℝ} finishes (his «show me» gives this one). Confusions: one couple as the answer (s1_one_solution), S = ∅ is not a family.',
+        'Interpret (card c_conclude, a pick): the two lines are the same line (confondues).',
+        'Never first: the family set.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'writing-interpretation'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only picture of one line drawn twice (our own x − y = 3 and 4x − 4y = 12).' },
+      ],
+    },
+    s1Q5a: {
+      hybridOnly: true,
+      route: [
+        'D1: y = −x + 4 and D2: y = 0,5x + 1. Read (card c_look, a pick): coefficient directeur and ordonnée à l\'origine of each line. Confusions: the two swapped (s1_slope_intercept_swap), −x read as slope 1 (s1_minus_x_slope).',
+        'Draw (cards c_place1, c_place2, on the grid): D1 through (0 ; 4) and (4 ; 0); D2 through (0 ; 1) and (2 ; 2); then K at the crossing, K(2 ; 2). A K off one of the lines is refused (s1_point_one_line).',
+        'Conclude (card c_conclude, a pick): K is on both lines, so its coordinates satisfy both equations. No similar question: a drawing is not reviewed in a similar.',
+        'Never first: K(2 ; 2).',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'writing-interpretation'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'the step itself (placing the lines and K); help: read-only pictures on our own lines y = x + 2 and y = −x + 6, crossing at (2 ; 4).' },
+      ],
+    },
+    s1Q5b: {
+      hybridOnly: true,
+      route: [
+        'The system of K: y = −x + 4 and y = 0,5x + 1. Method (card c_method, a pick): y is isolated in both, so set them equal (substitution).',
+        'Solve (card c_solve): −x + 4 = 0,5x + 1, 1,5x = 3, x = 2, y = 2. The set S = {(2 ; 2)} finishes.',
+        'Conclude (card c_conclude, a pick): the computation confirms the reading of 5.a (a reading alone is not a proof).',
+        'Never first: (2 ; 2).',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'writing-conclusion'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only picture of y = 3x − 1 and y = −x + 7 crossing at (2 ; 5).' },
+      ],
+    },
+  },
+  'bac2022c-sc-ex4': {
+    /*
+     * Bac Sc. exp. 2022 contrôle, exercise 4
+     * (docs/exercises/BAC2022C-SC-EX4.md). f(x) = x ln x − ½ ln²x on
+     * ]0, +∞[, curve (ζ); tangent (T): y = x − 1 at A(1, 0), an inflection
+     * point; Δ: y = x meets (ζ) only at (α, α), 3,3 < α < 3,4; f is a
+     * bijection onto ℝ, (Γ) its mirror; area by parts and symmetry,
+     * 𝒜 = (e² − 2e + 5)/4. Hybrid lesson only; the engine computes and
+     * judges every value. Help pictures use models of their own numbers.
+     */
+    b22cse4Q1a: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): x ln x → 0 at 0⁺ (cours) and ln²x → +∞ (a square is positive); no forme indéterminée. Slips: mut.b22cse4_xlnx_zero, mut.b22cse4_square_sign, mut.b22cse4_fi_stop.',
+        'Limit (a lim line): lim f(x) = −∞ at 0⁺.',
+        'Interpret (a pick): vertical asymptote x = 0.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation'],
+      prerequisites: ['asymptote-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: models a(x) = x² ln x (flat near 0) and m(x) = ln x; never f itself' },
+      ],
+    },
+    b22cse4Q1b: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a lim line): ∞ − ∞, so factor x ln x: lim f(x) = lim x ln x (1 − ½ ln x / x). Slip: stopping at the forme indéterminée (mut.b22cse4_fi_stop).',
+        'Limit (a lim line): ln x / x → 0 (croissances comparées), so f → +∞. Slip: ln x / x → ∞ (mut.b22cse4_lnx_over_x).',
+        'Interpret (a pick): no horizontal asymptote; f(x)/x comes next.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation'],
+      prerequisites: ['asymptote-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: models b(x) = x − ln x and r(x) = ln x / x' },
+      ],
+    },
+    b22cse4Q1c: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a lim line): f(x)/x = ln x − ½ ln²x / x.',
+        'Limit (a lim line): ln²x / x → 0, so f(x)/x → +∞.',
+        'Interpret (a pick): branche parabolique de direction (O, j⃗). Slip: (O, i⃗) (b22cse4_branch_direction).',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation'],
+      prerequisites: ['asymptote-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: s(x) = x² (direction (O, j⃗)) against m(x) = ln x (direction (O, i⃗))' },
+      ],
+    },
+    b22cse4Q2a: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): product rule and derivative of a square.',
+        'Inner (a line): (ln²x)′ = 2 ln x / x. Slip: 2 ln x (mut.b22cse4_chain_ln2).',
+        'Derive (a line, the work shown since f′ is given): f′(x) = ln x + 1 − ln x / x = 1 + (x − 1) ln x / x. Slip: (x ln x)′ = 1/x (mut.b22cse4_product_rule).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model d(x) = x² − 2 ln x and its derivative z(x) = 2x − 2/x coloured by sign' },
+      ],
+    },
+    b22cse4Q2b: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): two cases, x ≥ 1 (both factors ≥ 0) and 0 < x ≤ 1 (both ≤ 0). Confusion: reading one factor only (b22cse4_case_one_factor).',
+        'Compare (a line): (x − 1) ln x ≥ 0.',
+        'Conclude (a pick): f′(x) ≥ 1 > 0.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: m(x) = ln x coloured by sign, changing sign at 1 like x − 1' },
+      ],
+    },
+    b22cse4Q2c: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): f′ > 0 on ]0, +∞[. Slip: sign_arrow_mismatch.',
+        'Top (a line): f(1) = 0, written in the table, not an extremum (extremum_without_sign_change, b22cse4_table_extremum).',
+        'Ends and table (picks): f increases from −∞ to +∞.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model d and its derivative z' },
+      ],
+    },
+    b22cse4Q3: {
+      hybridOnly: true,
+      route: [
+        'Slope (a line): f′(1) = 1.',
+        'Value (a line): f(1) = 0. Slip: slope and value swapped (mut.b22cse4_tangent_swap).',
+        'Line (a line): (T): y = x − 1, parallel to Δ.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model d with its horizontal tangent at 1; example t(x) = x² + ln x gives y = 3x − 2' },
+      ],
+    },
+    b22cse4Q4a: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): g′ = f′ − 1 = (x − 1) ln x / x ≥ 0.',
+        'Top (a line): g(1) = 0.',
+        'Table (a pick): g increasing, g < 0 on ]0, 1[, g > 0 on ]1, +∞[. Slips: b22cse4_g_sign_swap, b22cse4_table_extremum.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: m(x) = ln x coloured by sign (same sign pattern)' },
+      ],
+    },
+    b22cse4Q4b: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): g(x) = f(x) − (x − 1) is the gap to (T); it changes sign at 1.',
+        'Point (a line): f(1) = 0, so A(1, 0).',
+        'Conclude (a pick): (ζ) crosses (T) at A, an inflection point. Confusion: f(1) = 0 as the reason (b22cse4_inflexion_f_zero).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'writing-conclusion'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model w(x) = x³ − 3x and its tangent y = −3x at 0; the gap q(x) = x³ coloured by sign' },
+      ],
+    },
+    b22cse4Q4c: {
+      hybridOnly: true,
+      route: [
+        'TVI (a pick): g continuous and strictly increasing from −∞ to +∞, both needed (b22cse4_tvi_no_monotone).',
+        'Signs (a line): on h = g − 1 = f(x) − x, h(3,3) < 0 < h(3,4). Slip: g(x) = 0 (b22cse4_g_equals_one_zero).',
+        'Frame (a line): 3,3 < α < 3,4.',
+        'Conclude (a pick): g(x) = 1 has one solution α.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model c(x) = x³ + x − 1 with 0,6 and 0,7 marked, coloured by sign' },
+      ],
+    },
+    b22cse4Q5a: {
+      hybridOnly: true,
+      route: [
+        'Equation (a pick): a common point satisfies f(x) = x. Slip: f(x) = 0 (b22cse4_inter_solve_alpha).',
+        'Solve (an equivalence line): f(x) = x ⇔ f(x) − x + 1 = 1 ⇔ x = α.',
+        'Conclude (a pick): the only common point is (α, α).',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-conclusion'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model s(x) = x² meeting y = x at 0 and 1' },
+      ],
+    },
+    b22cse4Q5b: {
+      hybridOnly: true,
+      route: [
+        'Symmetry (a pick): none, the domain is not symmetric (b22cse4_sketch_symmetry).',
+        'Asymptotes (a pick): x = 0, and a branche parabolique (O, j⃗).',
+        'Point (a line): f(1) = 0, A on (T); then the drawing on paper with (α, α) on Δ.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['asymptote-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: m(x) = ln x and w(x) = x³ − 3x crossing its tangent' },
+      ],
+    },
+    b22cse4Q6a: {
+      hybridOnly: true,
+      route: [
+        'Monotone (a pick): f continuous and strictly increasing.',
+        'Start and end (lim lines): −∞ at 0⁺, +∞ at +∞.',
+        'Image and conclude (picks): a bijection of ]0, +∞[ onto ℝ. Slip: onto ]0, +∞[ (b22cse4_bij_onto_I).',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'writing-conclusion'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: model n(x) = x + ln x, another bijection onto ℝ' },
+      ],
+    },
+    b22cse4Q6b: {
+      hybridOnly: true,
+      route: [
+        'Symmetry (a pick): (Γ) is the reflection of (ζ) about Δ. Slip: about an axis (b22cse4_mirror_axis).',
+        'Point (a line): f(1) = 0, so (0, 1) is on (Γ).',
+        'Conclude (a pick): x = 0 becomes the asymptote y = 0 of (Γ) at −∞; draw on paper.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: h(x) = eˣ and m(x) = ln x, a reflected pair' },
+      ],
+    },
+    b22cse4Q7a: {
+      hybridOnly: true,
+      route: [
+        'Choice (a pick before the plan): u = ln x, v′ = x. Slip: the other choice (b22cse4_ipp_choice).',
+        'Lines: u′ = 1/x, v = x²/2, the crochet e²/2, the integral of u′v = (e² − 1)/4.',
+        'Result (a line): I = e²/2 − (e² − 1)/4 = (e² + 1)/4; conclude (a pick). Slip: plus instead of minus (mut.b22cse4_ipp_sign).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'writing-conclusion'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'AreaUnderCurve', when: 'help: read-only borders under model p(x) = x sin x on [0, π]' },
+      ],
+    },
+    b22cse4Q7b: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): show a primitive by deriving u.',
+        'Inner (a line): (x ln²x)′ = ln²x + 2 ln x. Slip: ln²x only (mut.b22cse4_u_product).',
+        'Derive (a line, the work shown): u′(x) = ln²x + 2 ln x − (2 ln x + 2) + 2 = ln²x.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: k(x) = x eˣ, derivative of model W(x) = x eˣ − eˣ' },
+      ],
+    },
+    b22cse4Q7c: {
+      hybridOnly: true,
+      route: [
+        'Region (an AreaUnderCurve line): the symmetry about Δ sends the region near (Γ) to the region under (ζ), x from 1 to e, down to the axis.',
+        'Form (a pick): 𝒜 = ∫₁ᵉ f(x) dx (f ≥ 0 on [1, e]). Slip: integrating f⁻¹ (b22cse4_area_gamma_direct).',
+        'Value (a line): (e² + 1)/4 − ½(e − 2) = (e² − 2e + 5)/4; conclude (a pick). Slip: plus the half (mut.b22cse4_area_half_sign).',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'writing-conclusion'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'AreaUnderCurve', when: 'board: the region step; help: models under eˣ on [0, 1] and ln x on [1, e]' },
+      ],
+    },
+  },
+  'bac2023p-si-ex4': {
+    b23si41a1: {
+      hybridOnly: true,
+      route: [
+        "g(x) = e²ˣ − 2x. Rule (card rule, a pick): a difference, each term derived alone. Inner (card inner, a line): (e²ˣ)′ = 2e²ˣ. Derive (card derive, a line): g′(x) = 2e²ˣ − 2. Confusions: the factor 2 of (e²ˣ)′ forgotten (b23si4_chain_forgotten); e²ˣ derived as a power (b23si4_exp_as_power); the sign of −2x lost (b23si4_exp_term_sign). Never first: g′(x).",
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'derivative-meaning'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: "help: a model h(x) = e^{3x} + 5x and e^{3x} (its slope is three times itself); never g" },
+      ],
+    },
+    b23si41a2: {
+      hybridOnly: true,
+      route: [
+        "Sign of g′ (card rewrite, a pick): g′(x) = 2(e²ˣ − 1) and 2 > 0, so read e²ˣ − 1. Solve (card solve, a line): 2e²ˣ − 2 > 0 ⇔ e²ˣ > 1 ⇔ 2x > 0 ⇔ x > 0. Conclude (card conclude, a pick): negative before 0, zero at 0, positive after. Confusions: the sign reversed (b23si4_sign_reversed); e⁰ taken as 0 (b23si4_exp_zero). Never first: x > 0.",
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'exp-rules'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model e^{x−1} − 1, below the axis then above, crossing at 1; never g′" },
+      ],
+    },
+    b23si41a3: {
+      hybridOnly: true,
+      route: [
+        "Sign (card sign, a pick): g′ < 0 then > 0. Top (card top, a line): g(0) = e⁰ − 0 = 1. Ends (card ends, a pick): −∞ and +∞ with no limits asked. Table (card table, a pick): decreasing then increasing, minimum 1. Then the board's read-only plot of g. Confusions: minimum read as maximum (b23si4_min_max); the table started at 0 (b23si4_table_from_zero).",
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'exp-rules'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: "help: a model parabola x² − 4x + 1 with its lowest point at 2; on the board, the read-only plot of g after the table" },
+      ],
+    },
+    b23si41b: {
+      hybridOnly: true,
+      route: [
+        "Minimum (card rewrite, a pick): g goes down to its minimum then up, so g(x) ≥ g(0). Compare (card compare, a line): g(x) ≥ 1 > 0. Conclude (card conclude, a pick): g(x) > 0 for every real x. Confusion: one value tested instead of all x (b23si4_one_point). Never first: the chain g(x) ≥ 1 > 0.",
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'inequalities'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model x² − 2x + 3, lowest point (1 ; 2) above the axis" },
+      ],
+    },
+    b23si42a1: {
+      hybridOnly: true,
+      route: [
+        "f(x) = ½e²ˣ − x² + ½ at −∞. Terms (card rewrite, a pick): e²ˣ → 0, −x² → −∞, no indeterminate form. Limit (card limit, a line): lim f = −∞. Interpret (card interpret, a pick): no horizontal asymptote, look at f(x)/x next. Confusions: e²ˣ → 0 taken as the limit (b23si4_exp_minf); the kind of asymptote (b23si4_asym_kind).",
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model e^x + x going down on the left" },
+      ],
+    },
+    b23si42a2: {
+      hybridOnly: true,
+      route: [
+        "f(x)/x at −∞. Rewrite (card rewrite, a line): f(x)/x = e²ˣ/(2x) − x + 1/(2x). Limit (card limit, a line): → +∞. Interpret (card interpret, a pick): parabolic branch along the y-axis. Then the board's read-only plot. Confusions: the axes swapped (b23si4_branch_axis_swap); an oblique asymptote (b23si4_oblique); the sign of the ratio (b23si4_ratio_sign).",
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'asymptote-interpretation'],
+      prerequisites: ['forme-indeterminee'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the models e^x/x and e^x − x (rising almost vertically)" },
+      ],
+    },
+    b23si42b: {
+      hybridOnly: true,
+      route: [
+        "Prove x²[½(eˣ/x)² − 1] + ½ = f(x) for x ≠ 0 (engine: on ]0 ; +∞[). Idea (card idea, a pick): develop the bracket, (eˣ)² = e²ˣ, x² cancels. Rewrite (card rewrite, a line): x²(½(eˣ/x)² − 1) + ½ = ½e²ˣ − x² + ½. Conclude (card conclude, a pick): true for every x ≠ 0. Confusions: the denominator not squared (b23si4_square_denominator); x = 0 forgotten (b23si4_domain_zero); (eˣ)² as e^(x²) (b23si4_exp_square).",
+      ],
+      notationAfter: null,
+      skills: ['exp-rules'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model e^x − x, the same curve under another writing" },
+      ],
+    },
+    b23si42c1: {
+      hybridOnly: true,
+      route: [
+        "f at +∞, an indeterminate form. Rewrite (card rewrite, a line): lim f = lim x²(½(eˣ/x)² − 1) + ½, using 2.b. Limit (card limit, a line): +∞ since eˣ/x → +∞. Interpret (card interpret, a pick): no horizontal asymptote. Confusions: ∞ − ∞ added directly; the ½ taken as the limit.",
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'limit-at-infinity'],
+      prerequisites: ['forme-indeterminee'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model e^x − x rising on the right" },
+      ],
+    },
+    b23si42c2: {
+      hybridOnly: true,
+      route: [
+        "f(x)/x at +∞. Rewrite (card rewrite, a line): x(½(eˣ/x)² − 1) + 1/(2x). Limit (card limit, a line): +∞. Interpret (card interpret, a pick): parabolic branch along the y-axis. Then the board's read-only plot. Confusions: the axes swapped (b23si4_branch_axis_swap); 1/(2x) taken as the limit (b23si4_ratio_zero).",
+      ],
+      notationAfter: null,
+      skills: ['forme-indeterminee', 'asymptote-interpretation'],
+      prerequisites: ['forme-indeterminee'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the models e^x/x and e^x − x" },
+      ],
+    },
+    b23si43a: {
+      hybridOnly: true,
+      route: [
+        "f′ = g. Rule (card rule, a pick): each term derivable on ℝ, derived alone. Inner (card inner, a line): (e²ˣ)′ = 2e²ˣ. Derive (card derive, a line): f′(x) = ½·2e²ˣ − 2x = e²ˣ − 2x. Confusions: the ½ kept after the chain (b23si4_half_chain); the constant ½ kept in f′ (b23si4_constant_kept).",
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'derivative-meaning'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model h(x) = e^{3x} + 5x" },
+      ],
+    },
+    b23si43b: {
+      hybridOnly: true,
+      route: [
+        "Sign (card sign, a pick): f′ = g > 0 from 1.b. Ends (card ends, a pick): −∞ at left, +∞ at right (question 2). Table (card table, a pick): strictly increasing on ℝ. Then the board's read-only plot of f. Picks only, no similar question. Confusions: g mixed with g′ (b23si4_g_vs_gprime); the ends swapped (b23si4_ends_swapped).",
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the models x² − 2x + 3 (always above the axis) and x³/3 + x (always rising)" },
+      ],
+    },
+    b23si43c: {
+      hybridOnly: true,
+      route: [
+        "Bijection (card tvi, a pick): f continuous, strictly increasing, 0 between its limits: one solution α. Signs (card signs, a line): f(−0,8) < 0 < f(−0,7). Frame (card frame, a line): −0,8 < α < −0,7. Conclude (card conclude, a pick): (C) meets the x-axis once, at α. Confusions: uniqueness without monotony (b23si4_tvi_unique); α «computed» (b23si4_alpha_calc).",
+      ],
+      notationAfter: null,
+      skills: ['ivt-encadrement', 'sign-of-product'],
+      prerequisites: ['ivt-encadrement'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model x³ + x − 1 crossing the axis between 0,6 and 0,7" },
+      ],
+    },
+    b23si44a: {
+      hybridOnly: true,
+      route: [
+        "Sign (card sign, a pick): f″ = g′ is negative before 0, zero at 0, positive after. Point (card point, a line): f(0) = e⁰/2 − 0 + ½ = 1. Conclude (card conclude, a pick): f″ vanishes and changes sign, I(0 ; 1) is an inflection point. Then the board's plot with the point. Confusions: f″(0) = 0 alone (b23si4_inflection_zero_only); f′ used instead of f″ (b23si4_inflection_fprime).",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'sign-of-product'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model x³ − 3x² with its inflection point (1 ; −2)" },
+      ],
+    },
+    b23si44b: {
+      hybridOnly: true,
+      route: [
+        "Slope (card slope, a line): f′(0) = g(0) = 1. Value (card value, a line): f(0) = 1. Line (card line, a line): y = 1(x − 0) + 1 = x + 1. Confusions: the point forgotten (b23si4_point_forgotten); the slope taken as f(0); the side of T (b23si4_tangent_side). Never first: y = x + 1.",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'exp-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model x² + 3x with its tangent at x = 1" },
+      ],
+    },
+    b23si45: {
+      hybridOnly: true,
+      route: [
+        "The sketch as picks: branches (card asym): two parabolic branches along the y-axis; points (card top): I and α with T; curve (card curve): always rising, under T before I and above after. Then the board's read-only plot of f. Picks only, no similar question.",
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['asymptote-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model x³/3 + x; on the board, the read-only plot of f with I" },
+      ],
+    },
+    b23si46: {
+      hybridOnly: true,
+      route: [
+        "Area of the part under (C) from x = 0 to x = 1. Region (card region, a line on the AreaUnderCurve screen): top (C), bottom the axis, x = 0..1. Form (card form, a pick): f ≥ 0 on [0 ; 1] since α < 0, so 𝒜 = ∫₀¹ f. Primitive (card primitive, a line): F(x) = e²ˣ/4 − x³/3 + x/2. Value (card value, a line): F(1) − F(0) = e²/4 − 1/12. Conclude (off-plan pick): 𝒜 in u.a. Confusions: the area of g (b23si4_area_g); the sign of f on [0 ; 1] (b23si4_area_sign); bounds swapped (b23si4_bounds_swapped); the chain forgotten in the primitive (b23si4_primitive_chain); derived instead of integrated (b23si4_derive_instead).",
+      ],
+      notationAfter: null,
+      skills: ['exp-rules', 'powers-rules'],
+      prerequisites: ['exp-rules'],
+      components: [
+        { name: 'AreaUnderCurve', when: "the step c_region is the AreaUnderCurve screen itself; help: read-only, the area under a model w = e^x from 0 to 2 (haut=w; bas=axe), never f" },
+      ],
+    },
+  },
+  'bac2023p-st-ex4': {
+    b23st4A1a: {
+      hybridOnly: true,
+      route: [
+        'lim g at 0⁺, g(x) = x² + 2 − ln x. Terms (card rewrite, a pick): not an indeterminate form, −ln x → +∞. Write (card limit, a line): lim(x→0⁺)g(x) = +∞. Interpret (card interpret, a pick): x = 0 vertical asymptote.',
+        'Confusions: ln x taken positive near 0 (b23st4_ln_zero_sign); stopping at «FI» (b23st4_fi_stop).',
+        'Never first: +∞.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model r(x) = x − ln x near 0, and ln near 0; never g' },
+      ],
+    },
+    b23st4A1b: {
+      hybridOnly: true,
+      route: [
+        'lim g at +∞ = +∞. Factorisation (card rewrite, a pick): g(x) = x²(1 + 2/x² − ln x/x²). Write (card limit, a line). Interpret (card interpret, a pick): no horizontal asymptote.',
+        'Confusions: +∞ − ∞ left as it is (b23st4_fi_stop). Hint: ln x/x² → 0.',
+        'Never first: the factorised form.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'forme-indeterminee'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model r(x) = x − ln x to the right' },
+      ],
+    },
+    b23st4A2a: {
+      hybridOnly: true,
+      route: [
+        'g′(x) = 2x − 1/x = 2(x − √2/2)(x + √2/2)/x. Rule (card rule, a pick): term by term. Write (card inner, a line): (ln x)′ = 1/x. Write (card derive, a line): g′(x) = 2x − 1/x = the factorised form (sqrt(2) on the keypad).',
+        'Confusions: (ln x)′ = x or ln x (mut.b23st4_lnx_derivative). Hint: a² − b² with 2x² − 1 = 2(x² − 1/2).',
+        'Never first: the factorised form.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'fractions-operations'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'TangentSlope', when: 'on the model r(x) = x − ln x and on ln: the slope is the derivative' },
+      ],
+    },
+    b23st4A2b: {
+      hybridOnly: true,
+      route: [
+        'Table of g. Sign (card sign, a pick): sign of x − √2/2. Write (card top, a line): g(√2/2) = 5/2 + ln(2)/2 ≈ 2,85. Bounds (card ends, a pick): +∞ at both ends. Table (card table, a pick): ↘ min ↗.',
+        'Confusions: −ln(√2/2) taken negative, giving 5/2 − ½ ln 2 (mut.b23st4_ln_half_sign); arrows against the sign (sign_arrow_mismatch).',
+        'Never first: the minimum value.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'the derivative of the model, 1 − 1/x, coloured by sign; the model r with its minimum point (1 ; 1)' },
+      ],
+    },
+    b23st4A2c: {
+      hybridOnly: true,
+      route: [
+        'g(x) > 0 on ]0, +∞[. Minimum (card rewrite, a pick): g has a minimum 5/2 + ½ ln 2 at √2/2. Write (card compare, a line): x² + 2 − ln x ≥ 5/2 + ln(2)/2 > 0. Conclude (card conclude, a pick).',
+        'Confusions: a minimum read without its sign (b23st4_min_not_positive). Used later for the sign of f′.',
+        'Never first: the inequality line.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'variation-table'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model r with its minimum point: the whole curve above it' },
+      ],
+    },
+    b23st4B1a: {
+      hybridOnly: true,
+      route: [
+        'lim f at 0⁺ = −∞, f(x) = (x² − 1 + ln x)/x. Terms (card rewrite, a pick): numerator → −∞, denominator → 0⁺. Write (card limit, a line). Interpret (card interpret, a pick): x = 0 vertical asymptote.',
+        'Confusions: «∞/0 is FI», or +∞ (b23st4_quotient_zero).',
+        'Never first: −∞.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model q(x) = x + 2 ln x/x near 0; never f' },
+      ],
+    },
+    b23st4B1b1: {
+      hybridOnly: true,
+      route: [
+        'lim f at +∞ = +∞. Writing (card rewrite, a pick): f(x) = x − 1/x + ln x/x. Write (card limit, a line). Interpret (card interpret, a pick): no horizontal asymptote, look for an oblique one.',
+        'Hint: ln x/x → 0 (cours).',
+        'Never first: +∞.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model q to the right: it climbs like y = x' },
+      ],
+    },
+    b23st4B1b2: {
+      hybridOnly: true,
+      route: [
+        'Δ : y = x asymptote at +∞. Write (card rewrite, a line): lim(x→+∞)(f(x) − x) = lim(x→+∞)(ln x/x − 1/x). Write (card limit, a line): … = 0. Interpret (card interpret, a pick).',
+        'Confusions: Δ said asymptote at −∞ too (b23st4_asym_wrong_side): f lives on ]0, +∞[.',
+        'Never first: the difference simplified.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'limit-at-infinity'],
+      prerequisites: ['asymptote-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model difference 2 ln x/x tending to 0' },
+      ],
+    },
+    b23st4B1c: {
+      hybridOnly: true,
+      route: [
+        'Position of C_f and Δ. Difference (card rewrite, a pick): f(x) − x = (ln x − 1)/x, x > 0. Write (card solve, a line): (ln x − 1)/x > 0 ⇔ ln x − 1 > 0 ⇔ x > e. Conclude (card conclude, a pick): below on ]0, e[, above on ]e, +∞[, common point (e ; e).',
+        'Confusions: positive read as below (b23st4_position_swap); ln x = 1 at x = 1 (b23st4_ln_equals_one).',
+        'Never first: e.',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'inequalities'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model difference 2 ln x/x coloured by sign (changes at 1, not e)' },
+      ],
+    },
+    b23st4B2a: {
+      hybridOnly: true,
+      route: [
+        'f′(x) = g(x)/x². Rule (card rule, a pick): term by term from B1b. Write (card inner, a line): (ln x/x)′ = (1 − ln x)/x². Write (card derive, a line): f′(x) = 1 + 1/x² + (1 − ln x)/x² = (x² + 2 − ln x)/x².',
+        'Confusions: quotient rule upside down, (ln x − 1)/x² (mut.b23st4_lnx_over_x); only the numerator derived.',
+        'Never first: the final fraction.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'fractions-operations'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'TangentSlope', when: 'on the model q: the slope is always positive' },
+      ],
+    },
+    b23st4B2b: {
+      hybridOnly: true,
+      route: [
+        'Table of f, picks only. Sign (card sign, a pick): g > 0 (Partie A) and x² > 0, so f′ > 0. Bounds (card ends, a pick): −∞, +∞. Table (card table, a pick): one rising arrow.',
+        'Confusions: a sign change at 1 or e (b23st4_sign_from_g); a minimum (extremum_without_sign_change).',
+        'Never first: the table.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model derivative (x² + 2 − 2 ln x)/x² above the axis; the model q rising' },
+      ],
+    },
+    b23st4B3: {
+      hybridOnly: true,
+      route: [
+        'f bijection of ]0, +∞[ onto ℝ. Sense (card monotone, a pick): continuous and strictly increasing. Write (card start, a line): lim(x→0⁺)f(x) = −∞. Write (card end, a line): lim(x→+∞)f(x) = +∞. Image (card image, a pick): ℝ. Conclude (card conclude, a pick).',
+        'Confusions: image ]0, +∞[ or closed brackets (b23st4_image_closed); continuity alone.',
+        'Never first: ℝ.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'writing-conclusion'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model q taking every value once; eˣ as a known bijection' },
+      ],
+    },
+    b23st4B4: {
+      hybridOnly: true,
+      route: [
+        'Draw C_f and C_{f⁻¹}. Symmetry (card symmetry, a pick): about Δ, orthonormal frame. Write (card point, a line): f(1), the bare value 0. Asymptote (card image, a pick): x = 0 becomes y = 0 at −∞. Tracé (card conclude, a pick): (0 ; 1), (e ; e), above Δ before e.',
+        'Confusions: mirror about O or an axis (b23st4_mirror_axis); position not swapped (b23st4_position_swap).',
+        'Never first: the point (0 ; 1).',
+      ],
+      notationAfter: null,
+      skills: ['writing-interpretation', 'asymptote-interpretation'],
+      prerequisites: ['writing-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: 'eˣ and ln with a marked point: (a ; b) becomes (b ; a); never f' },
+      ],
+    },
+    b23st4B5a: {
+      hybridOnly: true,
+      route: [
+        'F primitive of f. Rule (card rule, a pick): show F′ = f. Write (card inner, a line): ((ln x)²/2)′ = ln x/x. Write (card derive, a line): F′(x) = x − 1/x + ln x/x = (x² − 1 + ln x)/x.',
+        'Confusions: the chain rule forgotten on u² (mut.b23st4_lnsq_derivative); deriving f instead.',
+        'Never first: F′(x).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'TangentSlope', when: 'on a model W(x) = x ln x + x²/2: its slope is its derivative' },
+      ],
+    },
+    b23st4B5b: {
+      hybridOnly: true,
+      route: [
+        'S = ∫₁ᵉ f. Region (card region, a line on the AreaUnderCurve screen): haut=C; bas=axe; x=1..e. Rule (card form, a pick): S = F(e) − F(1). Write (card value, a line): F(e) − F(1) = e²/2 − 1. Conclude (card conclude, a pick): S ≈ 2,69.',
+        'Confusions: bounds swapped, 1 − e²/2 (mut.b23st4_bounds_swapped); replacing in f. Hint: ln e = 1, ln 1 = 0.',
+        'Never first: e²/2 − 1.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'writing-interpretation'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'AreaUnderCurve', when: 'the step c_region is the AreaUnderCurve screen itself; help: read-only, the area under 1/x from 1 to 3, never f' },
+      ],
+    },
+    b23st4B5c1: {
+      hybridOnly: true,
+      route: [
+        '𝒜 in terms of S. Symmetry (card look, a pick): Δ cuts the region in two equal pieces. Region (card c_tri, a line on AreaUnderCurve): haut=D; bas=axe; x=0..e, the triangle e²/2. Region (card c_S, a line): haut=C; bas=axe; x=1..e, the region of S. Conclude (card conclude, a pick): 𝒜 = 2(e²/2 − S) = e² − 2S.',
+        'Confusions: 𝒜 = S or 2S (b23st4_area_one_curve); the factor 2 forgotten (b23st4_area_half). f⁻¹ has no formula: never integrate it.',
+        'Never first: e² − 2S.',
+      ],
+      notationAfter: null,
+      skills: ['writing-interpretation', 'asymptote-interpretation'],
+      prerequisites: ['writing-interpretation'],
+      components: [
+        { name: 'AreaUnderCurve', when: 'the two region steps are the AreaUnderCurve screen; help: read-only √x and x² on [0, 1], the triangle under y = x' },
+      ],
+    },
+    b23st4B5c2: {
+      hybridOnly: true,
+      route: [
+        '𝒜 = 2. Idea (card idea, a pick): replace S in 𝒜 = e² − 2S. Write (card c_calc, a line, I is S): e² − 2(e²/2 − 1) = 2. Conclude (card conclude, a pick): 2 u.a.',
+        'Confusions: e² − 2 (that is 2S); 1 (one piece, b23st4_area_half).',
+        'Never first: 2.',
+      ],
+      notationAfter: null,
+      skills: ['writing-interpretation'],
+      prerequisites: ['writing-interpretation'],
+      components: [
+        { name: 'AreaUnderCurve', when: 'read-only √x and x² on [0, 1]' },
+      ],
+    },
+  },
+  'bac2026c-si-ex4': {
+    b26csi4I1: {
+      hybridOnly: true,
+      route: [
+        "f(x) = (ax + b) ln(x + 3) on ]−3, +∞[, a and b plain numbers. Idea (card idea, a pick): a product, (uv)′ = u′v + uv′ and (ln u)′ = u′/u. Compute (card compute, a line): f′(x) = a ln(x + 3) + (ax + b)·1/(x + 3). Conclude (card conclude, a pick): dérivable on ]−3, +∞[ since x + 3 > 0. Confusions: (ln(x + 3))′ written 1/x (b26csi4_ln_inner); the product derived factor by factor (b26csi4_product_rule).",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'quotient-rule'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the models h(x) = x ln(x + 5) and ln(x + 5) (domain x > −5); never f" },
+      ],
+    },
+    b26csi4I2a1: {
+      hybridOnly: true,
+      route: [
+        "Conditions (card idea, a pick): O on (𝒞) gives f(0) = 0; the slope −2 of T gives f′(−2) = −2. Compute (card compute, a line): a ln 1 + (−2a + b)/1 = −2a + b. Conclude (card conclude, a pick): −2a + b = −2. Confusions: the slope read as f(−2) (b26csi4_value_slope_swap); ln 1 read as 1 (b26csi4_ln_one).",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'linear-systems'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model x²/4 with its tangent at x = 2 (slope 1), and ln(x + 5) crossing the axis at −4" },
+      ],
+    },
+    b26csi4I2a2: {
+      hybridOnly: true,
+      route: [
+        "Method (card method, a pick): f(0) = b ln 3 = 0 and ln 3 ≠ 0, so b = 0, then substitution. Solve (card solve, lines of the system): −2a = −2, a = 1, S = {(1 ; 0)}. Conclude (card conclude, a pick): f(x) = x ln(x + 3). Confusions: ln 3 taken as 0 (b26csi4_ln3_zero); the couple (a ; b) swapped.",
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'sign-of-product'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'FunctionPlot', when: "help: ln(x + 5) above the axis at 0 (a ln other than ln 1 is not zero)" },
+      ],
+    },
+    b26csi4I2b1: {
+      hybridOnly: true,
+      route: [
+        "f(x) = x ln(x + 3) at +∞. Factors (card rewrite, a pick): x → +∞ and ln(x + 3) → +∞, a product, no forme indéterminée. Limit (card limit, a line): +∞. Next (card interpret, a pick): no horizontal asymptote, study f(x)/x. Confusion: ∞ × ∞ taken as a forme indéterminée (b26csi4_fi_false).",
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'sign-of-product'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model h(x) = x ln(x + 5) rising on the right" },
+      ],
+    },
+    b26csi4I2b2: {
+      hybridOnly: true,
+      route: [
+        "f(x)/x at +∞. Rewrite (card rewrite, a lim line): f(x)/x = ln(x + 3). Limit (card limit, a lim line): +∞. Interpret (card interpret, a pick): parabolic branch along the y-axis (O, j⃗). Confusions: the axes swapped (b26csi4_branch_axis_swap); an oblique asymptote (b26csi4_oblique).",
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: "help: ln(x + 5) growing slowly without bound, and h(x) = x ln(x + 5) rising faster than any line" },
+      ],
+    },
+    b26csi4I2c: {
+      hybridOnly: true,
+      route: [
+        "At −3 from the right. Factors (card rewrite, a pick): x → −3 (negative), ln(x + 3) → −∞, no forme indéterminée. Limit (card limit, a line): (−3)(−∞) = +∞. Interpret (card interpret, a pick): vertical asymptote x = −3. Confusions: the sign of x forgotten, −∞ (b26csi4_minus3_sign); y = −3 instead of x = −3 (b26csi4_asym_axis).",
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'sign-of-product'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: "help: ln(x + 5) diving near −5 and h(x) = x ln(x + 5) rising near −5" },
+      ],
+    },
+    b26csi4II1a: {
+      hybridOnly: true,
+      route: [
+        "(Γ) in the annex is the curve of f′, not of f. Look (card look, a pick): A(α ; 0) on (Γ), its ordinate is f′(α). Then the board's read-only plot of (Γ). Read (card read1, a value): f′(α) = 0. Interpret (card conclude, a pick): horizontal tangent to 𝒞 at B(α, f(α)), not to (Γ) at A. Confusion: (Γ) read as the curve of f (b26csi4_curve_mixup).",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'asymptote-interpretation'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: "on the board, (Γ) itself (ln(x + 3) + x/(x + 3), no name); help: the model u = h′ = ln(x + 5) − 1 crossing the axis" },
+      ],
+    },
+    b26csi4II1b: {
+      hybridOnly: true,
+      route: [
+        "Look (card look, a pick): (Γ) below the axis on ]−3, α[, above on ]α, +∞[. Then the plot of (Γ). At α (card read1, a pick): f′(α) = 0 and f′ changes sign. Sign (card conclude, a pick): f′ < 0 then > 0. Picks only, no similar question. Confusions: the sign reversed (b26csi4_sign_reversed); rising read as positive (b26csi4_curve_mixup).",
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'derivative-meaning'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        { name: 'FunctionPlot', when: "the plot of (Γ); help: the model u = ln(x + 5) − 1, under then above the axis" },
+      ],
+    },
+    b26csi4II2: {
+      hybridOnly: true,
+      route: [
+        "Sign (card sign, a pick): from II.1b. Ends (card ends, a pick): +∞ at −3⁺ (I.2c) and +∞ at +∞ (I.2b). Table (card table, a pick): decreasing on ]−3, α], increasing on [α, +∞[, minimum f(α) kept as a symbol (≈ −0,72). Then the read-only plot of f. Picks only. Confusions: minimum read as maximum (b26csi4_min_max); wrong ends (b26csi4_ends_mixup).",
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: "the plot of f with its lowest point near α; help: the model (x + 5)ln(x + 5) − (x + 5), minimum at −4" },
+      ],
+    },
+    b26csi4II3: {
+      hybridOnly: true,
+      route: [
+        "The sketch as picks: points (card top): O, (−2 ; 0) where T touches 𝒞, B under the axis; branches (card asymptote): x = −3 and the parabolic branch (O, j⃗); curve (card symmetry): down from +∞ to B, then up, above T. Then the read-only plot of f. Picks only. Confusions: A put on 𝒞 (b26csi4_curve_mixup); T crossing 𝒞.",
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'variation-table'],
+      prerequisites: ['asymptote-interpretation'],
+      components: [
+        { name: 'FunctionPlot', when: "the plot of f with the point (−2 ; 0); help: the model x²/4 above its tangent" },
+      ],
+    },
+    b26csi4II4a: {
+      hybridOnly: true,
+      route: [
+        "Integration by parts, I = ∫₋₂⁰ f, J = ∫₋₂⁰ x²/(x + 3). Choice (off-plan pick): u = ln(x + 3), v′ = x. du (a line): 1/(x + 3). v (a line): x²/2. Boundary (a line): u(0)v(0) − u(−2)v(−2) = 0 − 2 ln 1 = 0. Result (a line): I = 0 − ½J. Conclude (off-plan pick). Confusions: u and v′ swapped (b26csi4_parts_choice); v = x² (b26csi4_v_no_half); the minus forgotten, I = ½J (b26csi4_parts_sign); 1/x (b26csi4_ln_inner).",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'fractions-operations'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: "help: x ln x on [1, 2] (its own numbers) and x²/2 for v; never f" },
+      ],
+    },
+    b26csi4II4b: {
+      hybridOnly: true,
+      route: [
+        "Idea (card idea, a pick): start from the right side, same denominator x + 3. Rewrite (card rewrite, a line): x − 3 + 9/(x + 3) = ((x − 3)(x + 3) + 9)/(x + 3) = (x² − 9 + 9)/(x + 3) = x²/(x + 3). Conclude (card conclude, a pick): true on ]−3, +∞[. Confusion: the 9 lost (b26csi4_nine_dropped).",
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'fractions-operations'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: "help: the model x²/(x + 4) = x − 4 + 16/(x + 4), the same curve for both writings" },
+      ],
+    },
+    b26csi4II4c1: {
+      hybridOnly: true,
+      route: [
+        "J with 4.b. Form (card form, a pick): integrate x − 3 + 9/(x + 3) term by term. Primitive (card primitive, a line): F(x) = x²/2 − 3x + 9 ln(x + 3). Value (card value, a line): F(0) − F(−2) = 9 ln 3 − 8. Conclude (off-plan pick). Confusions: bounds swapped (b26csi4_bounds_swapped); 9 ln x (b26csi4_ln_inner).",
+      ],
+      notationAfter: null,
+      skills: ['fractions-operations', 'derivative-meaning'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'FunctionPlot', when: "help: x²/(x + 4) on [0, 1] and ln x" },
+      ],
+    },
+    b26csi4II4c2: {
+      hybridOnly: true,
+      route: [
+        "Area between 𝒞 and the axis, x = −2 and x = 0 (board name K). Region (card region, a line on the AreaUnderCurve screen): top the axis, bottom 𝒞, x = −2..0. Form (card form, a pick): x ≤ 0 and ln(x + 3) ≥ 0, so f ≤ 0 and 𝒜 = −I. Value (card value, a line): K = −I = ½J = (9/2) ln 3 − 4 ≈ 0,94. Conclude (off-plan pick): in u.a. Confusions: 𝒜 = I, negative (b26csi4_area_sign, b26csi4_area_card); the ½ forgotten.",
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'derivative-meaning'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'AreaUnderCurve', when: "the step c_region is the AreaUnderCurve screen itself; help: read-only, the region between the axis and a model w = x² − 3x on [0, 3] (haut=axe; bas=w), never f" },
+      ],
+    },
+  },
+  '3s-stsi-fonctions-ex3': {
+    sf3Q1a1: {
+      hybridOnly: true,
+      route: [
+        'f(x) = ax³ + bx + c with letters a, b, c. Idea (a pick): the letters are fixed numbers, derive in x only. Confusion: a letter derived like x (sf4_letter_as_variable).',
+        'Compute (one line): f′(x) = 3ax² + b. Confusions: c kept (mut.sf3_constant_kept), the exponent kept 3ax³ (mut.sf3_power_kept).',
+        'Conclude (a pick): f′ holds a and b only; c is gone.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'powers-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model cubic g(x) = x³ − 12x: the method of a polynomial, letters or not; never f' },
+      ],
+    },
+    sf3Q1a2: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): on the y-axis x = 0, so the condition is f(0) = 2. Confusions: axes swapped f(2) = 0 (sf3_axes_swapped), a slope f′(0) = 2 (sf3_value_as_slope).',
+        'Compute (one line): f(0) = a·0³ + b·0 + c = c. Confusion: a + b + c (mut.sf3_zero_as_one).',
+        'Conclude (a pick): c = 2.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model with a marked point on the y-axis (markers point at 0); never f' },
+      ],
+    },
+    sf3Q1a3: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): B(−1, 4) on 𝒞, so f(−1) = 4. Confusion: coordinates swapped (sf3_coords_swapped).',
+        'Compute (one line): f(−1) = a(−1)³ + b(−1) + c = −a − b + c. Confusion: (−1)³ taken positive (mut.sf3_cube_of_negative).',
+        'Conclude (a pick): −a − b + c = 4.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model with a marked point: the abscissa goes in, the ordinate comes out; never f' },
+      ],
+    },
+    sf3Q1a4: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): a horizontal tangent at 1 has slope 0, so f′(1) = 0. Confusion: f(1) = 0 (sf3_slope_as_value).',
+        'Compute (one line): f′(1) = 3a·1² + b = 3a + b. Confusion: the 3 dropped (mut.sf3_coef_dropped).',
+        'Conclude (a pick): 3a + b = 0.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model with a flat tangent at a top (markers hline + point); never f' },
+      ],
+    },
+    sf3Q1b: {
+      hybridOnly: true,
+      route: [
+        'System c = 2, −a − b + c = 4, 3a + b = 0. Method (a pick): replace c = 2 in the second equation: −a − b = 2. Slips: the 2 moved without its sign (mut.sys_sign_moved), the minus of −a − b dropped (sf3_minus_dropped).',
+        'Solve (his lines, each a consequence of the system): a + b = −2, subtract from 3a + b = 0: 2a = 2, a = 1, b = −3; the set S = {(1 ; −3 ; 2)} finishes.',
+        'Conclude (a pick): f(x) = x³ − 3x + 2. Confusions: b written without its sign (sf3_minus_dropped), c forgotten (sf3_c_forgotten).',
+        'Never first: the triple (1 ; −3 ; 2).',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'distributivity'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'no curve needed: write the three equations one under the other; if a picture helps, our own two lines crossing, never this system' },
+      ],
+    },
+    sf3Q2a1: {
+      hybridOnly: true,
+      route: [
+        'Form (one line): at −∞, x³ and −3x go opposite ways, (−∞) + (+∞): factorise, f(x) = x³(1 − 3/x² + 2/x³).',
+        'Limit (one line): the bracket → 1, x³ → −∞, so −∞. Confusions: the form taken as a value (fi_as_value), the sign of x³ at −∞ (dominant_term_wrong).',
+        'Interpret (a pick): no horizontal asymptote.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model cubic showing both ends; never f' },
+      ],
+    },
+    sf3Q2a2: {
+      hybridOnly: true,
+      route: [
+        'Form (one line): at +∞, (+∞) + (−∞): factorise by x³.',
+        'Limit (one line): the bracket → 1, x³ → +∞, so +∞.',
+        'Interpret (a pick): no horizontal asymptote.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model cubic showing both ends; never f' },
+      ],
+    },
+    sf3Q2b1: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): f is a polynomial, derive term by term.',
+        'Inner (one line): (x³)′ = 3x².',
+        'Derive (one line, from the terms derived): 3x² − 3·1 = 3(x − 1)(x + 1). Confusions: the constant 2 kept (mut.sf3_constant_derived), −3x derived as −3x (mut.sf3_linear_kept).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'powers-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'f′ as a model parabola with its two roots; never this f′' },
+      ],
+    },
+    sf3Q2b2: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): 3 > 0, f′ has the sign of (x − 1)(x + 1): + 0 − 0 +.',
+        'Tops (two lines): f(−1) = −1 + 3 + 2 = 4, f(1) = 1 − 3 + 2 = 0. Slips: (−1)³ positive (cube_of_negative), −3·(−1) negative (mut.sf3_minus_times_minus).',
+        'Ends (a pick): the limits of 2.a. Table (a pick): up to the max 4, down to the min 0, up again. Confusion: extrema given as abscissas (sf1_extremum_is_abscissa).',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model cubic with its two tops (hlines at the tops); never f' },
+      ],
+    },
+    sf3Q3a1: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): f″ is the derivative of f′ = 3x² − 3, a polynomial.',
+        'Inner (one line): (3x²)′ = 6x.',
+        'Derive (one line): f″(x) = 6x. Confusions: f derived again instead of f′, the constant kept 6x − 3 (mut.sf3_constant_derived).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'powers-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model f′ and its slope; never f' },
+      ],
+    },
+    sf3Q3a2: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): f″(x) = 6x has the sign of x: negative, then positive.',
+        'Point (one line): f(0) = 2.',
+        'Conclude (a pick): f″ vanishes AND changes sign at 0, so I(0, 2) is an inflection point. Confusions: f″(0) = 0 alone, f′(0) = 0 used.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'sign-of-product'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'the extras frame: g(x) = x³ − 12x around 0, its bending changes; never f' },
+      ],
+    },
+    sf3Q3b: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): with I(0, 2), show f(2·0 − x) + f(x) = 2·2, i.e. f(−x) = 4 − f(x). Confusion: I being on 𝒞 taken as proof.',
+        'Rewrite (one line, from f(−x)): (−x)³ − 3(−x) + 2 = −x³ + 3x + 2 = 4 − f(x). Slip: a sign of −3(−x) lost (mut.sf3_minus_times_minus).',
+        'Conclude (a pick): I is a centre of symmetry. Confusion: an axis of symmetry announced.',
+      ],
+      notationAfter: null,
+      skills: ['domain-symmetric', 'powers-rules'],
+      prerequisites: ['domain-symmetric'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model cubic with its centre (a half-turn about its inflection point); never f' },
+      ],
+    },
+    sf3Q3c1: {
+      hybridOnly: true,
+      route: [
+        'Slope (one line): f′(0) = 3(0 − 1)(0 + 1) = −3.',
+        'Value (one line): f(0) = 2.',
+        'Line (one line): (−3)(x − 0) + 2 = −3x + 2, so T : y = −3x + 2. Confusions: slope and value swapped (sf1_slope_value_swapped), the sign of f(0) (tangent_sign).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'TangentSlope', when: 'a model with its tangent at its inflection point; never f' },
+      ],
+    },
+    sf3Q3c2: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): f(x) − (−3x + 2) = x³ has the sign of x. Confusions: the minus before the bracket on one term only (sf3_difference_sign), x³ always positive (et3_cube_positive).',
+        'Solve (one chain): x³ − 3x + 2 − (−3x + 2) > 0 ⇔ x³ > 0 ⇔ x > 0.',
+        'Conclude (a pick): 𝒞 below T on ]−∞, 0[, above on ]0, +∞[: it crosses T at I.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'sign-of-product'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model crossing its tangent at its inflection point: below then above; never f' },
+      ],
+    },
+    sf3Q4a1: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): develop the factored side and compare with f(x), for every x. Confusion: one value of x as proof.',
+        'Rewrite (one line, from x³ − 3x + 2): = (x − 1)²(x + 2), with (x − 1)² = x² − 2x + 1. Slip: the double product forgotten (mut.sf3_square_no_double).',
+        'Conclude (a pick): f(x) = (x − 1)²(x + 2) for every x (no shift).',
+      ],
+      notationAfter: null,
+      skills: ['distributivity', 'powers-rules'],
+      prerequisites: ['distributivity'],
+      components: [
+        { name: 'FunctionPlot', when: 'no curve needed; if asked, a model cubic touching the x-axis at a double root' },
+      ],
+    },
+    sf3Q4a2: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): simplify f(x) − 4, develop (x + 1)²(x − 2), compare.',
+        'Rewrite (one line, from x³ − 3x + 2 − 4): = x³ − 3x − 2 = (x + 1)²(x − 2). Slip: 4 added (mut.sf3_shift_sign).',
+        'Conclude (a pick): it is f(x) − 4, not f(x) (et3_shift_forgotten).',
+      ],
+      notationAfter: null,
+      skills: ['distributivity', 'powers-rules'],
+      prerequisites: ['distributivity'],
+      components: [
+        { name: 'FunctionPlot', when: 'no curve needed; if asked, a model cubic touching a horizontal line at its top' },
+      ],
+    },
+    sf3Q4b1: {
+      hybridOnly: true,
+      route: [
+        'Look (a pick): count the points of 𝒞 on the horizontal line y = m (the extras frame shows y = 0 and y = 4).',
+        'Counts (three lines): m < 0: 1; m = 0: 2 (touches the min (1, 0), cuts at −2, f(x) = (x − 1)²(x + 2)); 0 < m < 4: 3.',
+        'Conclude (a pick). Confusions: a top counted twice (sf3_double_root_twice), no solution below the min (sf3_no_solution_below).',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'f with hlines y = 0 and y = 4 (the extras frame); help: g(x) = x³ − 12x with a moving y = m' },
+      ],
+    },
+    sf3Q4b2: {
+      hybridOnly: true,
+      route: [
+        'Look (a pick): the same line y = m.',
+        'Counts (two lines): m = 4: 2 (touches the max (−1, 4), cuts at 2, f(x) − 4 = (x + 1)²(x − 2)); m > 4: 1.',
+        'Conclude (a pick): m < 0 or m > 4: 1; m = 0 or m = 4: 2; 0 < m < 4: 3.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'f with hlines y = 0 and y = 4 (the extras frame); help: a model with a line touching its top' },
+      ],
+    },
+    sf3Q4c: {
+      hybridOnly: true,
+      route: [
+        'Asymptotes (a pick): none, f is defined on ℝ with infinite limits. Confusion: y = 4 taken as an asymptote (et3_top_as_asymptote).',
+        'Symmetry (a pick): about I(0, 2), not a vertical axis.',
+        'Curve (a pick): points (−2, 0), (−1, 4), I(0, 2), (1, 0), (2, 4); flat tangents at the tops; crosses T at I.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: 'FunctionPlot', when: 'the extras frame: f with its five points; help: a model cubic' },
+      ],
+    },
+  },
+  '2s-t1-ch02-1': {
+    /*
+     * 2ème Sciences, premier et second degré (docs/exercises/2S-T1-CH02-1.md),
+     * the pack B2.2 pilot. f(x) = 2x² − 5x − 3 = 2(x − 5/4)² − 49/8, Δ = 49,
+     * roots −1/2 and 3, f(x) = 2(x + 1/2)(x − 3); then X = x², X = √x, the
+     * bicarrée inequation, and sum/product. Hybrid lesson only; the engine
+     * computes and judges every value. Help examples use other trinômes.
+     */
+    t1c2Q1a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a = 2 in factor of the x terms only, −3 stays outside. Confusions: −3 put inside too (t1c2_factor_all), b not divided by a (t1c2_factor_half).',
+        'Rewrite (card rewrite, a line): f(x) = 2(x − 5/4)² − 49/8, by completing the square (half of 5/2 is 5/4, its square retracted then multiplied by 2). Slip: −49/16, β not multiplied by a (t1c2_beta_not_times_a).',
+        'Conclude (card conclude, a pick): the form that develops back to 2x² − 5x − 3. Confusion: α with the wrong sign (t1c2_alpha_sign).',
+        'Never first: α = 5/4 or β = −49/8.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model parabola x² − 2x − 8 with its lowest point (1, −9) marked: α and β are its coordinates (never 5/4 or −49/8).' },
+      ],
+    },
+    t1c2Q1b: {
+      hybridOnly: true,
+      route: [
+        'Start (card rewrite, a pick): use the canonical form, not examples. Confusions: testing values (t1c2_examples_proof), dropping a term (t1c2_drop_term).',
+        'Compare (card compare, lines): f(x) + 49/8 = 2(x − 5/4)², a square is ≥ 0, times 2 > 0, so f(x) ≥ −49/8. Only the last line finishes; the first ones are steps on the way.',
+        'Conclude (card conclude, a pick): equality only at x = 5/4.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'x² with the axis, or the model parabola with a horizontal line at its minimum: the curve never goes below it.' },
+      ],
+    },
+    t1c2Q2a: {
+      hybridOnly: true,
+      route: [
+        'Δ (card delta, a line): Δ = (−5)² − 4 × 2 × (−3) = 49. Slips: + 4ac (mut.poly_delta_plus), (−5)² read −25.',
+        'Roots (card roots, a line or the set): x₁ = (5 − 7)/4 = −1/2, x₂ = (5 + 7)/4 = 3, or S = {−1/2 ; 3}. Slips: Δ instead of √Δ (mut.poly_root_no_sqrt), b instead of −b (mut.poly_root_minus_b), divided by a (mut.poly_root_two_a).',
+        'Conclude (card conclude, a pick): S = {−1/2 ; 3}. Confusions: one root only (t1c2_one_root), √Δ given as a root (t1c2_sqrt_delta_roots).',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model parabola cutting the axis twice (Δ > 0) next to one above the axis (Δ < 0); never f itself.' },
+      ],
+    },
+    t1c2Q2b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a(x − x₁)(x − x₂). Confusions: a forgotten (t1c2_factor_no_a), root signs kept (t1c2_factor_signs).',
+        'Rewrite (card rewrite, a line): f(x) = 2(x + 1/2)(x − 3), or (2x + 1)(x − 3).',
+        'Conclude (card conclude, a pick): the product that develops back to f(x).',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model parabola x² − 2x − 8 = (x + 2)(x − 4) with its two roots marked.' },
+      ],
+    },
+    t1c2Q3a: {
+      hybridOnly: true,
+      route: [
+        'Values (card values, a pick): the roots −1/2 and 3, in order. Confusions: α placed in the table (t1c2_table_alpha), 0 added (t1c2_table_f0).',
+        'Table (card table, TableBuilder): + 0 − 0 + (sign of a = 2 outside the roots).',
+        'Solve (card solve, a line): S = [−1/2 ; 3], closed because ≤ keeps the zeros.',
+        'Conclude (card conclude, a pick): sign of a outside the roots, opposite between. Confusions: inside and outside swapped (t1c2_sign_rule_inside), always the sign of a (t1c2_sign_always_a).',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'TableBuilder', when: 'a model table of x² + 2x − 35 (roots −7 and 5), or −x² + 2x + 35 for a < 0, with reveal on.' },
+        { name: 'FunctionPlot', when: 'the model parabola: below the axis between its roots.' },
+      ],
+    },
+    t1c2Q3b: {
+      hybridOnly: true,
+      route: [
+        'Values (card values, a pick): −1/2, 1 and 3, with 1 the forbidden value. Confusions: the denominator forgotten (t1c2_den_forgotten), 0 at the forbidden value (t1c2_forbidden_zero).',
+        'Table (card table, TableBuilder): a row for f(x), a row for x − 1, the quotient − 0 + ‖ − 0 +.',
+        'Solve (card solve, a line): S = [−1/2 ; 1[ ∪ [3 ; +∞[. Confusion: 1 included (t1c2_forbidden_included).',
+        'Conclude (card conclude, a pick): 0 gives a closed bracket with ≥, ‖ always an open one.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'TableBuilder', when: 'the model quotient (x² + 2x − 35)/(x + 4): one row per factor, ‖ under −4.' },
+      ],
+    },
+    t1c2Q4a: {
+      hybridOnly: true,
+      route: [
+        'Change (card rewrite, a pick): X = x² gives 2X² − 5X − 3 = 0, with X ≥ 0. Confusion: a coefficient lost (t1c2_change_coeff).',
+        'Solve in X (card solve, a line): X = −1/2 or X = 3 (the same trinôme as question 2).',
+        'Conclude (card conclude, a pick): x² = −1/2 has no solution, x² = 3 gives ±√3; S = {−√3 ; √3}. Confusions: S given in X (t1c2_stay_in_X), only √3 (t1c2_sqrt_one_sign).',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'x² with a horizontal line y = k: two points when k > 0, none when k < 0; or the model x⁴ − 10x² + 9 with its four roots.' },
+      ],
+    },
+    t1c2Q4b: {
+      hybridOnly: true,
+      route: [
+        'Change (card rewrite, a pick): X = √x ≥ 0 and x = X², so 2X² − 5X − 3 = 0 with X ≥ 0. Confusions: the wrong expression replaced (t1c2_change_wrong), X ≥ 0 forgotten (t1c2_forget_positive).',
+        'Solve in X (card solve, a line): X = 3 only (−1/2 < 0 is rejected).',
+        'Conclude (card conclude, a pick): √x = 3 so x = 9. Confusion: x = √3 (t1c2_back_sqrt_wrong).',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: '√x, never below the axis; or the model x − 6√x + 8 cutting the axis at 4 and 16.' },
+      ],
+    },
+    t1c2Q4c: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (card rewrite, a pick): with X = x², the table of question 3 gives −1/2 < x² < 3. Confusions: ≤ instead of < (t1c2_strict_lost), outside the roots (t1c2_sign_rule_inside).',
+        'Solve (card solve, lines): −1/2 < x² always holds, x² < 3, then S = ]−√3 ; √3[ (he types sqrt(3)). Confusion: x < √3 only (t1c2_sqrt_one_sign).',
+        'Conclude (card conclude, a pick): open brackets, symmetric around 0.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'x² under the line y = 9 between −3 and 3 (a model, never y = 3).' },
+      ],
+    },
+    t1c2Q5a: {
+      hybridOnly: true,
+      route: [
+        'Method (card method, a pick): put 1 in, no Δ (the question forbids it). Confusions: Δ computed (t1c2_delta_forbidden), a − b + c used (t1c2_abc_minus).',
+        'Check (card check, a line): 3 × 1² + 7 × 1 − 10 = 0.',
+        'Other root (card other, a line): 1 × x₂ = c/a, x₂ = −10/3. Slip: 10/3 (mut.poly_product_sign).',
+        'Conclude (card conclude, a pick): S = {1 ; −10/3}; the sum −b/a = −7/3 is a control. Confusion: −b/a taken as the root (t1c2_sum_as_root).',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model 5x² − 12x + 7 through (1, 0), its other root 7/5.' },
+      ],
+    },
+    t1c2Q5b: {
+      hybridOnly: true,
+      route: [
+        'Equation (card equation, a pick): X² − 7X + 11 = 0. Confusions: + S (mut.poly_sum_sign), sum and product swapped (t1c2_sum_product_swap).',
+        'Δ (card delta, a line): (−7)² − 4 × 11 = 5.',
+        'Roots (card roots, a line or the set): (7 − √5)/2 and (7 + √5)/2; √5 stays. Slips: mut.poly_root_no_sqrt, mut.poly_root_two_a.',
+        'Conclude (card conclude, a pick): the two numbers, checked by sum and product.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model parabola cutting the axis twice: its roots are the two numbers.' },
+      ],
+    },
+    t1c2Q5c: {
+      hybridOnly: true,
+      route: [
+        'Equation (card equation, a pick): X² − 7X + 13 = 0.',
+        'Δ (card delta, a line): (−7)² − 4 × 13 = −3 < 0.',
+        'Roots (card roots, a pick): no real root. Confusions: √3 taken for √(−3) (t1c2_abs_delta), a double root 7/2 (t1c2_double_root_wrong).',
+        'Conclude (card conclude, a pick): no such reals; 7/2 × 7/2 ≠ 13. Confusion: S and P real so u and v exist (t1c2_given_reals).',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model x² − 2x + 4 entirely above the axis (Δ < 0), next to x² − 6x + 9 touching it (Δ = 0).' },
+      ],
+    },
+  },
+  '1s-thales-2': {
+    th2Q1a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): two lines perpendicular to the same line are parallel. Confusion: «perpendicular to each other» (mut.th2_parallele_perpendiculaire).',
+        'Claim (card claim, a line): (AB) // (DC), judged on the figure by engine.geo2d. Slip: (AB) ⟂ (DC).',
+        'Conclude (card conclude, a pick): both perpendicular to (AD), so parallel. Confusion: one perpendicular is enough (th2_une_perpendiculaire).',
+      ],
+      notationAfter: null,
+      skills: ['parallel-lines'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: two segments standing on a line (E F) with right-angle marks, never the poles A B C D.' },
+      ],
+    },
+    th2Q1b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): Pythagore in BAD right-angled at A, BD the hypotenuse. Confusion: the hypotenuse taken as a leg (mut.th2_hypotenuse).',
+        'Compute (card compute, a line): BD² = 36 + 81 = 117, BD = √117 = 3√13. Slip: BD = AB + AD (mut.th2_pythagore_sans_carres).',
+        'Approx (card approx, a line): 10,82 (rounding to 0,01, th2_valeur_approchee).',
+        'Compute2: AC = √(81 + 9) = √90 = 3√10 in ADC right-angled at D. Conclude (a pick): the exact values and BD ≈ 10,82.',
+      ],
+      notationAfter: null,
+      skills: ['pythagore-theorem', 'radicals'],
+      prerequisites: ['pythagore-theorem', 'radicals'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a right triangle E F G with legs 5 and 7 (never 6 and 9).' },
+      ],
+    },
+    th2Q2a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): Thalès with O between the points (crossing figure), (AB) // (DC) from 1.a.',
+        'Compute (card compute, a line): OD/OB = DC/AB = 3/6 = 1/2. Slips: the inverted ratio AB/DC (mut.th2_rapport_inverse), the whole cable BD in the ratio (mut.th2_rapport_tout).',
+        'Compute2: OC/OA = 1/2. Conclude (a pick): both ratios equal 1/2.',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: the crossing at I with bars 7 and 3 (ratio 3/7), never 6 and 3.' },
+      ],
+    },
+    th2Q2b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): O on [BD] and OB = 2 OD, so BD = 3 OD. Confusion: BD = 2 OD (mut.th2_rapport_tout).',
+        'Compute (lines): OD = BD/3 = √13 ≈ 3,61; OB = 2 OD = 2√13 ≈ 7,21; OC = AC/3 = √10 ≈ 3,16 (and OA = 2√10 ≈ 6,32 in the conclusion). Slips: OD = BD/2 (mut.th2_rapport_tout), OB = BD/3 (mut.th2_rapport_inverse).',
+        'Conclude (a pick): the four lengths, exact and rounded.',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem', 'radicals'],
+      prerequisites: ['thales-theorem', 'radicals'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a crossing at I with FG = 21 split into IG = 7 and IF = 14.' },
+      ],
+    },
+    th2Q3a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): (OH) ⟂ (AD) and (AB) ⟂ (AD). Confusion: perpendicular to each other (mut.th2_parallele_perpendiculaire).',
+        'Claim (card claim, a line): (OH) // (AB). Conclude (a pick): both perpendicular to (AD), so parallel; one alone is not enough (th2_une_perpendiculaire).',
+      ],
+      notationAfter: null,
+      skills: ['parallel-lines'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: two segments standing on (E F) with right-angle marks.' },
+      ],
+    },
+    th2Q3b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): Thalès in DAB from D, (OH) // (AB), whole sides in the denominators. Confusion: pieces over pieces (th2_rapport_morceaux).',
+        'Compute (lines): DH = DA/3 = 3, OH = AB/3 = 2, AH = AD − DH = 6. Slips: the ratio from the wrong vertex (mut.th2_sommet), AH = AD + DH (mut.th2_ah_somme), the old ratio 1/2 (mut.th2_rapport_ancien).',
+        'Conclude (a pick): DH = 3, OH = 2, AH = 6 (m).',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a triangle E F G with M N parallel to F G at the ratio 3/7.' },
+      ],
+    },
+    th2Q3c: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): Thalès in ADC from A, (OH) // (DC); AO/AC = 2/3 from 2.b. Confusions: the ratio from C (mut.th2_sommet), pieces over pieces (th2_rapport_morceaux).',
+        'Compute (card compute, a line): OH = (2/3) × DC = 2. Slip: OH = DC/3 (mut.th2_sommet).',
+        'Conclude (a pick): the same OH = 2 as in 3.b; two methods, one length.',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a triangle E F G with M N parallel to F G at the ratio 5/8 and F G = 16.' },
+      ],
+    },
+    th2Q4a: {
+      hybridOnly: true,
+      route: [
+        'Its own figure: P on [BD] with BP = BD/3, Q on [BA] with AQ = 4 (so BQ = 2). Idea (card idea, a pick): the converse of Thalès in BAD from B. Confusion: the direct theorem (th2_direct_reciproque).',
+        'Compute (card compute, a line): BQ/BA = (6 − 4)/6 = 1/3 = BP/BD. Slip: AQ/AB (mut.th2_sommet).',
+        'Claim (card claim, a line): (PQ) // (AD). Slip: (PQ) // (DC) (mut.th2_cote_oppose). Conclude (a pick): two equal ratios, same order of points (th2_un_rapport).',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a triangle E F G with M, N at 3/7 and 9/21, (M N) dashed until proved.' },
+      ],
+    },
+    th2Q4b: {
+      hybridOnly: true,
+      route: [
+        'Its own figure: as 4.a, plus K the foot of P on (AD), the rectangle AQPK. Idea (card idea, a pick): AQPK has three right angles, so PK = AQ. Confusion: PK = BQ (mut.th2_hauteur_bq).',
+        'Compute (lines): PK = AQ = 4; PQ = AD/3 = 3 by Thalès in BAD (BQ/BA = 1/3). Slips: PK = BQ (mut.th2_hauteur_bq), PQ = 2 AD/3 (mut.th2_sommet).',
+        'Conclude (a pick): the ring is 4 m above the ground and 3 m from the first pole.',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a pole E G with Q at height 5, a rectangle E Q N K with the dashed height N K.' },
+      ],
+    },
+  },
+  '1s-aff-1': {
+    af1Q1a: {
+      hybridOnly: true,
+      route: [
+        'f affine with f(−2) = 7 and f(4) = −2. Slope (card c_slope, a value line): a = (f(4) − f(−2))/(4 − (−2)) = −3/2, numerator and denominator in the same order; never a prefix «a =» on the line. Slip: Δx/Δy (mut.affine_slope_inverted).',
+        'Intercept (card c_intercept, a value line): b = f(−2) − a × (−2) = 4. Slip: + a·x₁ instead of − (mut.affine_intercept_sign).',
+        'The function (card c_function, a line in x): f(x) = −3/2 x + 4 (−1,5x + 4 finishes too).',
+        'Never first: a = −3/2.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model line y = 3x − 4 through A(1 ; −1) and B(3 ; 5) (our own numbers, never f).' },
+      ],
+    },
+    af1Q1b: {
+      hybridOnly: true,
+      route: [
+        'Replace (card c_replace, a pick): x replaced by 6 with the multiplication kept, in parentheses. Confusion: adding 6 to the coefficient (af1_replace_add), solving f(x) = 6 instead (af1_image_antecedent).',
+        'Value (card c_value, a value line): (−3/2) × 6 + 4 = −5; write the product with parentheses (an ambiguous 3/2*6 is read back).',
+        'Conclude (card c_conclude, a pick): f(6) = −5, the image of 6.',
+        'Never first: −5.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = −5/2 x + 1 with its point at 4.' },
+      ],
+    },
+    af1Q1b2: {
+      hybridOnly: true,
+      route: [
+        'Same as 1.b at 1/3: (−3/2) × (1/3) + 4 = −1/2 + 4 = 7/2 (card c_value). Fraction times fraction: numerators together, denominators together, then simplify.',
+        'Picks c_replace and c_conclude as in 1.b (af1_replace_add, af1_image_antecedent).',
+        'Never first: 7/2.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'fractions-operations'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = −5/2 x + 1 with its point at 1/5.' },
+      ],
+    },
+    af1Q1c: {
+      hybridOnly: true,
+      route: [
+        'Equation (card c_rewrite, a pick): the antecedent of 10 solves f(x) = 10. Confusion: computing f(10) (af1_image_antecedent).',
+        'Solve (card c_solve, a chain of ⇔): −3/2 x + 4 = 10 ⇔ −3/2 x = 6 ⇔ x = −4.',
+        'Conclude (card c_conclude, a pick): the antecedent of 10 is −4.',
+        'Never first: x = −4.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = 2/3 x − 1 with its point at height 5.' },
+      ],
+    },
+    af1Q1c2: {
+      hybridOnly: true,
+      route: [
+        'Same as 1.c with 0: −3/2 x + 4 = 0 ⇔ −3/2 x = −4 ⇔ x = 8/3 (card c_solve). Watch the sign of 4 when it moves.',
+        'Picks c_rewrite and c_conclude as in 1.c.',
+        'Never first: x = 8/3.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = 2/3 x − 1 crossing the x-axis at 3/2.' },
+      ],
+    },
+    af1Q1d: {
+      hybridOnly: true,
+      route: [
+        'Slope (card c_slope, a value line): a = −3/2 again.',
+        'Rule (card c_rule, a pick): f(x) − f(x′) = a(x − x′) for an affine f. Confusion: adding instead (af1_rule_sum), computing f(103) and f(100) (af1_compute_both, the question forbids it).',
+        'Difference (card c_difference, a value line): (−3/2) × (103 − 100) = −9/2; the bare value is not credited. Slip: (100 − 103) (mut.affine_difference_order).',
+        'Never first: −9/2.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = 7x − 60 between 10 and 12.' },
+      ],
+    },
+    af1Q2: {
+      hybridOnly: true,
+      route: [
+        'g from A(−2 ; −9) and B(4 ; 6), as 1.a: slope (6 − (−9))/(4 − (−2)) = 5/2 (card c_slope), b = −9 − (5/2)(−2) = −4 (card c_intercept), g(x) = 5/2 x − 4 (card c_function).',
+        'Slips: mut.affine_slope_inverted, mut.affine_intercept_sign.',
+        'Never first: g(x) = 5/2 x − 4.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model line y = −2x + 4 with two of its points.' },
+      ],
+    },
+    af1Q3a: {
+      hybridOnly: true,
+      route: [
+        'Axes (card c_rewrite, a pick): (OJ) is x = 0 (the point (0 ; b)), (OI) is y = 0 (solve g(x) = 0). Confusion: the root put on (OJ) (af1_root_on_oj).',
+        'Solve (card c_solve): 5/2 x − 4 = 0 ⇔ x = 8/5; D: (0 ; 4) and (8/3 ; 0) carried from 1.c.',
+        'Conclude (card c_conclude, a pick): the four points (0 ; 4), (8/3 ; 0), (0 ; −4), (8/5 ; 0). Confusion: coordinates swapped on an axis (af1_axis_swap).',
+        'Never first: (8/5 ; 0).',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model line y = 3x − 7 and its two axis points.' },
+      ],
+    },
+    af1Q3b: {
+      hybridOnly: true,
+      route: [
+        'Look (card c_look, a pick): two points per line, e.g. its point on (OJ) and one more. Confusion: one point only (af1_one_point).',
+        'Place (card c_place1, the grid, component CurveDraw): D through (0 ; 4) with slope −3/2, Δ through (0 ; −4) with slope 5/2.',
+        'Conclude (card c_conclude, a pick): D and Δ are secant (−3/2 ≠ 5/2). No similar questions (a drawing).',
+        'Never first: the drawn lines.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model line y = −2x + 5 through (0 ; 5) and (1 ; 3).' },
+      ],
+    },
+    af1Q4a: {
+      hybridOnly: true,
+      route: [
+        'Method (card c_method, a pick): E is on both lines, so equal the two expressions of y. Confusion: a point on one line only (af1_point_one_line).',
+        'Solve (card c_solve, system lines): −3/2 x + 4 = 5/2 x − 4, −4x = −8, x = 2, then y = 1; the set S = {(2 ; 1)} finishes.',
+        'Conclude (card c_conclude, a pick): check E in BOTH equations (af1_check_one).',
+        'Never first: E(2 ; 1).',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'linear-systems'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model lines y = x − 1 and y = −2x + 17 meeting at M(6 ; 5).' },
+      ],
+    },
+    af1Q4b: {
+      hybridOnly: true,
+      route: [
+        'Reading (card c_rewrite, a pick): f(x) ≤ g(x) where D is under Δ, x ≥ 2. Confusion: reading where D is above (af1_read_above).',
+        'Solve (card c_solve, a chain of ⇔): −3/2 x + 4 ≤ 5/2 x − 4 ⇔ −4x ≤ −8 ⇔ x ≥ 2 (dividing by −4 changes the sense).',
+        'Conclude (card c_conclude, a pick): S = [2 ; +∞[, 2 included. Confusion: ]2 ; +∞[ (af1_open_bound).',
+        'Never first: x ≥ 2.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'inequalities'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model lines y = −x + 8 and y = 2x − 7 with their crossing.' },
+      ],
+    },
+    af1Q5a: {
+      hybridOnly: true,
+      route: [
+        'h(0) = 3 and h(2) = 8, as 1.a: slope (8 − 3)/(2 − 0) = 5/2, b = h(0) = 3 read at once, h(x) = 5/2 x + 3.',
+        'Slips: mut.affine_slope_inverted, mut.affine_intercept_sign.',
+        'Never first: h(x) = 5/2 x + 3.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model line y = 3x − 1 with its point on (OJ).' },
+      ],
+    },
+    af1Q5b: {
+      hybridOnly: true,
+      route: [
+        'Equation (card c_rewrite, a pick): h(x) = g(x) written in full.',
+        'Solve (card c_solve): 5/2 x + 3 = 5/2 x − 4 ⇔ 3 = −4, false for every x: S = ∅. Confusion: S = {0} (af1_empty_zero).',
+        'Conclude (card c_conclude, a pick): Δ and Δ′ are parallel, and it was foreseeable: same slope, different intercepts. Confusion: secant (af1_secant).',
+        'Never first: S = ∅.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model parallel lines y = 3x − 1 and y = 3x + 2.' },
+      ],
+    },
+  },
+  '1s-ang-3': {
+    an3Q0: {
+      hybridOnly: true,
+      route: [
+        'Faire une figure (a placement on the GeometryCanvas): idea (card look, a pick): C is a point of the circle (C). Place (card place1): he taps the circle where ABC = 60° (C above (AB), nearer B, BC = the radius); the point snaps every 15°. Conclude (a pick): the vertex of ABC is B. Confusion: reading the angle at O or at A (an3_sommet_angle).',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction', 'inscribed-angles'],
+      prerequisites: ['geometric-construction', 'inscribed-angles'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: the circle of centre K with E F a diameter and G on it with EFG = 25° (never 60° or the letters A B C).' },
+      ],
+    },
+    an3Q1a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): a triangle inscribed in a circle with a diameter as a side is right-angled at the third vertex.',
+        'Claim (a line): ABC rectangle en C. Slip: «rectangle en B» (mut.an3_angle_droit_sommet).',
+        'Conclude (a pick). Paper 1.a is split: this part is the claim, an3Q1a2 the angle.',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles'],
+      prerequisites: ['inscribed-angles'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: the circle of centre K with the diameter [EF] and G on it, right angle at G.' },
+      ],
+    },
+    an3Q1a2: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): the angle sum of ABC. Confusion: BAC + ABC = 180 (mut.an3_somme_oubli).',
+        'Compute (a line): ∠BAC = 180 − 90 − 60 = 30. Slip: 120 (the right angle left out).',
+        'Conclude (a pick): BAC = 30°.',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels'],
+      prerequisites: ['angles-and-parallels'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a triangle right-angled at F with 40° at E (so 50° at G).' },
+      ],
+    },
+    an3Q1b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): OB = OC (radii) and OBC = ABC = 60°: isosceles with 60°, so equilateral. Confusion: isosceles alone is enough.',
+        'Claim (a line): OBC équilatéral. Slip: «OBC rectangle en O» (mut.an3_equilateral_rectangle).',
+        'Conclude (a pick). Paper 1.b is split: this part is the claim, an3Q1b2 the values.',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles'],
+      prerequisites: ['inscribed-angles'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: an isosceles triangle K E F with 60° at K.' },
+      ],
+    },
+    an3Q1b2: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): BC = the radius; AOC and BOC are supplementary (A, O, B aligned).',
+        'Compute (lines): BC = OB = 4; ∠AOC = 180 − 60 = 120. Slips: BC = 8 (mut.an3_diametre_rayon), AOC = 60 (mut.an3_supplementaire_oubli).',
+        'Conclude (a pick): BC = 4 cm, AOC = 120°.',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles', 'angles-and-parallels'],
+      prerequisites: ['inscribed-angles', 'angles-and-parallels'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a line E K F with 50° and 130° on either side of [KG).' },
+      ],
+    },
+    an3Q2a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): O and I are each at equal distance from A and C (OA = OC radii, IA = IC midpoint), so (OI) is the médiatrice. Confusion: I alone is enough.',
+        'Claim (a line): (OI) médiatrice de [AC]. Slip: «médiatrice de [AB]» (mut.an3_mediatrice_segment).',
+        'Conclude (a pick).',
+      ],
+      notationAfter: null,
+      skills: ['parallel-lines'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: M and N on the médiatrice of [EF], with tick marks.' },
+      ],
+    },
+    an3Q2b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): (OI) ⟂ (AC) (médiatrice) and (BC) ⟂ (AC) (1.a): two perpendiculars to one line are parallel.',
+        'Claim (a line): (OI) // (BC). Slip: (OI) ⟂ (BC) (mut.an3_perpendiculaire_parallele).',
+        'Conclude (a pick); one perpendicular alone is not enough (an3_une_perpendiculaire).',
+      ],
+      notationAfter: null,
+      skills: ['parallel-lines'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: two segments standing on (EF) with right-angle marks.' },
+      ],
+    },
+    an3Q2c: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): corresponding angles on the parallels (OI) and (BC) cut by (AB).',
+        'Compute (a line): ∠AOI = ∠ABC = 60. Slips: 120 (the neighbour angle, mut.an3_angle_voisin), 30 (halving, mut.an3_moitie).',
+        'Conclude (a pick).',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels'],
+      prerequisites: ['angles-and-parallels'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: two parallels (EG) and (FH) cut by (EF), with two equal arcs.' },
+      ],
+    },
+    an3Q3a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): OA = OD, AOD = AOI = 60°; OC = OD, DOC = 120 − 60 = 60°.',
+        'Claims (lines): OAD équilatéral, then OCD équilatéral. Slip: «OAD rectangle en O».',
+        'Conclude (a pick): both equilateral, all sides 4.',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles'],
+      prerequisites: ['inscribed-angles'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: an isosceles triangle K E F with 60° at K.' },
+      ],
+    },
+    an3Q3b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): the four sides OA, AD, DC, CO are equal (3.a).',
+        'Claim (a line): OADC losange. Slip: «OADC carré» (mut.an3_losange_carre).',
+        'Conclude (a pick): a rhombus, not a square (no right angle).',
+      ],
+      notationAfter: null,
+      skills: ['parallel-lines'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a rhombus EFGH of side 5 with ticks on the four sides.' },
+      ],
+    },
+    an3Q4a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): an inscribed angle is half the central angle of the same arc.',
+        'Compute (a line): ∠ABD = ∠AOD/2 = 30. Slip: 60 (mut.an3_inscrit_centre).',
+        'Claim (a line): [BD) bissectrice de ABC^ (DBC = 30 too). Confusion: one half-angle is enough (an3_bissectrice_un_angle).',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles'],
+      prerequisites: ['inscribed-angles'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: the central angle 100° and the inscribed angle 50° on one arc of the circle of centre K.' },
+      ],
+    },
+    an3Q4b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): two ways: ACD and ABD intercept the same arc AD; OAC is isosceles with AOC = 120°.',
+        'Compute (lines): ∠ACD = ∠ABD = 30; ∠OCA = (180 − 120)/2 = 30. Slips: ACD = 60 (mut.an3_inscrit_centre), OCA = 60 (mut.an3_isocele_base).',
+        'Conclude (a pick): OCD − OCA = 60 − 30 = 30, the same as the first way.',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles'],
+      prerequisites: ['inscribed-angles'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only models: two inscribed angles of 50° on one arc; an isosceles triangle with 100° at K (base angles 40°).' },
+      ],
+    },
+    an3Q5a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): a point is on (C’) when its distance to D equals the radius DO. Confusion: distances from O (mut.an3_centre_cercle).',
+        'Claims (lines): DA = DO, then DC = DO (from 3.a). The board takes equal lengths: «A ∈ (C’)» cannot be typed.',
+        'Conclude (a pick): A and C are on (C’).',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles'],
+      prerequisites: ['inscribed-angles'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: the circle of centre K with F at a radius and G inside.' },
+      ],
+    },
+    an3Q5b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): [OE] is a diameter of (C’) and A is on (C’), so OAE is right-angled at A.',
+        'Claims (lines): OAE rectangle en A; then (AE) ⟂ (AB) since (AO) = (AB). Slip: «rectangle en E» (mut.an3_angle_droit_sommet).',
+        'Conclude (a pick).',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles', 'parallel-lines'],
+      prerequisites: ['inscribed-angles', 'parallel-lines'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: the circle of centre K with the diameter [EF] and the right angle at G.' },
+      ],
+    },
+    an3Q5c: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): AEC is inscribed in (C’); its central angle is ADC = AOC = 120° (opposite angles of the rhombus).',
+        'Compute (a line): ∠AEC = 120/2 = 60. Slip: 120 (mut.an3_inscrit_centre).',
+        'Conclude (a pick).',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles'],
+      prerequisites: ['inscribed-angles'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: the central angle 100° and the inscribed angle 50°.' },
+      ],
+    },
+    an3Q5d: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): E is on (OI), the médiatrice of [AC], so EA = EC; with AEC = 60° the triangle is equilateral.',
+        'Claim (a line): ACE équilatéral. Slip: «ACE rectangle en A» (mut.an3_equilateral_rectangle).',
+        'Conclude (a pick). Paper 5.d is split: this part is the claim, an3Q5d2 the Pythagore check.',
+      ],
+      notationAfter: null,
+      skills: ['inscribed-angles'],
+      prerequisites: ['inscribed-angles'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: an isosceles triangle K E F with 60° at K.' },
+      ],
+    },
+    an3Q5d2: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): Pythagore in OAE (right at A, OE = 8, OA = 4) and in ABC (right at C, AB = 8, BC = 4).',
+        'Compute (lines): AE = √(64 − 16) = √48 = 4√3; AC the same. Slip: √80 (squares added, mut.an3_hypotenuse_somme).',
+        'Conclude (a pick): AE = AC = 4√3 cm.',
+      ],
+      notationAfter: null,
+      skills: ['pythagore-theorem', 'radicals'],
+      prerequisites: ['pythagore-theorem', 'radicals'],
+      components: [
+        { name: 'GeometryCanvas', when: 'read-only model: a right triangle E F G with legs 5 and 12, hypotenuse 13.' },
+      ],
+    },
+  },
+  '1s-num2-1': {
+    n21Q1a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): write 6³ = 2³ × 3³ and 4³ = (2²)³ = 2⁶. Confusions: (2²)³ = 2⁵ (n21_power_of_power), computing 6³ and 4³ first.',
+        'Compute (card compute, num_power): A = (2⁵ × 2³ × 3⁻² × 3³)/(2⁶ × 3) = 2⁸ × 3/(2⁶ × 3) = 2² = 4. Slips: 8 (mut.n21_power_of_power), 36 (mut.n21_negative_exponent).',
+        'Conclude (card conclude, a pick): A = 4.',
+        'Never first: A = 4.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x³ on [−2, 2]; model numbers powers of 2 and 5 (never A or the numbers of the question).' },
+      ],
+    },
+    n21Q1b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): 0,00045 = 4,5 × 10⁻⁴. Confusions: 4,5 × 10⁴ (n21_sci_sign), 45 × 10⁻⁵ (n21_sci_form).',
+        'Compute (card compute, num_sci): B = (4,5 × 2,4)/0,6 × 10⁻⁴⁺⁷⁺² = 18 × 10⁵ = 1,8 × 10⁶.',
+        'Order (card approx): 2 × 10⁶. Confusion: 1 × 10⁶ (n21_order_truncated).',
+        'Conclude (a pick): 1,8 × 10⁶ and 2 × 10⁶.',
+        'Never first: 1,8 × 10⁶.',
+      ],
+      notationAfter: null,
+      skills: ['scientific-notation'],
+      prerequisites: ['scientific-notation'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = 10x on [0, 1]; model numbers 0,0032 and 3,7 × 10⁻² (never B).' },
+      ],
+    },
+    n21Q2a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): √75 = √(25 × 3) = 5√3. Confusions: √75 = √72 + √3 (n21_root_of_sum), 3√25.',
+        'Compute (card compute, num_radical): C = 5√3 − 4√3 + 3√3 = 4√3. Slips: √54 (mut.n21_root_of_sum), 6√3 (mut.n21_coeff_lost).',
+        'Conclude (a pick): C = 4√3, m = 4.',
+        'Never first: m = 4.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x² on [−4, 4]; model numbers √20, √50 and √8 (never C).' },
+      ],
+    },
+    n21Q2b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): multiply by the conjugate √3 + 1. Confusions: by √3 − 1 (n21_conjugate_sign), by √3.',
+        'Product (card compute, num_power): (√3 − 1)(√3 + 1) = 3 − 1 = 2. Slip: 4 (mut.n21_conjugate_plus).',
+        'D (card compute2, the `more` value): 2(√3 + 1)/2 = √3 + 1.',
+        'Conclude (a pick): product 2 and D = √3 + 1.',
+        'Never first: D = √3 + 1.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x²; model numbers √5 − 2 and √7 − 2 (never √3).' },
+      ],
+    },
+    n21Q2c: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): 2√3 = √12 and 3√2 = √18. Confusions: comparing 2 and 3 only (n21_compare_coefficients), 2√3 = √6 (n21_enter_unsquared).',
+        'Compare (card compare, num_claim): 2√3 = √12 < √18 = 3√2.',
+        'Conclude (a pick): 2√3 < 3√2.',
+        'Never first: which one is bigger.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x on [0, 20]; model numbers 3√2 and 2√5 (never 2√3).' },
+      ],
+    },
+    n21Q3a: {
+      hybridOnly: true,
+      route: [
+        'a = √3 − 1. Idea (card idea, a pick): 1 < 3 < 4. Confusions: the calculator (n21_calculator_proof), 2 < 3 < 9.',
+        'Encadrement (card compare, num_claim with a as a constant): 1 < √3 < 2, then 0 < a < 1.',
+        'Proof (card conclude, a chain): 1 < √3 < 2 (root keeps order; slip 1 < √3 < 4, n21_root_not_taken), then 0 < a < 1 (retract 1).',
+        'Never first: 0 < a < 1 with its reasons.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x on [0, 10] with 4, 5, 9; model number √5 − 2 (never √3).' },
+      ],
+    },
+    n21Q3b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (u − v)² = u² − 2uv + v². Confusions: u² − v² (n21_square_two_terms), a plus in the middle.',
+        'Compute (card compute, num_exact, given): (√3 − 1)² = 3 − 2√3 + 1 = 4 − 2√3. Slip: 2 (mut.n21_square_two_terms).',
+        'Conclude (a pick).',
+        'Never first: the three terms.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x²; model numbers (√6 − 1)² and (5 − 2)² (never √3).' },
+      ],
+    },
+    n21Q3c: {
+      hybridOnly: true,
+      route: [
+        'Uses 0 < a < 1 (3.a). Idea (card idea, a pick): a − a² = a(1 − a) > 0. Confusions: the square is always bigger (n21_square_bigger), the calculator.',
+        'Order (card compare, num_claim): a² < a, a < √a, √a < 1 < 1/a, then a² < a < √a < 1/a.',
+        'Proof (card conclude, a chain of four): a² < a; a < √a; 1 < 1/a (slip 1/a < 1, n21_inverse_keeps_order); the order.',
+        'Never first: the order of the four.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x − x² on [0, 1] with 0,5 marked; model number 0,5 (never a).' },
+      ],
+    },
+    n21Q3d: {
+      hybridOnly: true,
+      route: [
+        'Uses a² = 4 − 2√3 (3.b) and a² < a (3.c). Idea (card idea, a pick): it is a² < a.',
+        'Difference (card compare, num_claim): (√3 − 1) − (4 − 2√3) = 3√3 − 5, and 5 = √25 < √27 = 3√3.',
+        'Conclude (a pick): 4 − 2√3 < √3 − 1. Confusion: 5 > 3√3 because 5 > 3 (n21_compare_coefficients).',
+        'Never first: the sign of the difference.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x; model numbers 3 and 2√2 (never 5 and 3√3).' },
+      ],
+    },
+    n21Q4: {
+      hybridOnly: true,
+      route: [
+        'Uses 1 < √3 < 2 (3.a). Signs (card sign, a pick): √3 − 2 < 0 and 1 − √3 < 0. Confusion: bars removed without the sign (n21_abs_sign).',
+        'Compute (card compute, abs_number): F = 2 − √3 + √3 − 1 = 1.',
+        'Conclude (a pick): F = 1.',
+        'Never first: F = 1.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x − 2 on [0, 4]; model numbers |√5 − 3| and |2 − 7| (never F).' },
+      ],
+    },
+    n21Q5a: {
+      hybridOnly: true,
+      route: [
+        'Given 1,732 < √3 < 1,733; uses a² = 4 − 2√3 (3.b). Idea (card idea, a pick): × (−2) reverses the order: −3,466 < −2√3 < −3,464. Confusion: order kept (n21_negative_keeps_order).',
+        'a (card compare, num_bounds): 0,732 < a < 0,733.',
+        'a² (card compare2, via 4 − 2√3): 0,534 < a² < 0,536.',
+        'Conclude (a pick).',
+        'Never first: the bounds.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = −2x on [0, 3]; model encadrement 2,449 < √6 < 2,45 (never √3).' },
+      ],
+    },
+    n21Q5b: {
+      hybridOnly: true,
+      route: [
+        'Uses the product 2 (2.b). Idea (card idea, a pick): 1/a = (√3 + 1)/2 by the conjugate. Confusion: 1/√3 − 1 (n21_inverse_split).',
+        'Encadrement (card compare, num_bounds via (√3 + 1)/2): 2,732 < √3 + 1 < 2,733, so 1,366 < 1/a < 1,3665.',
+        'Conclude (a pick): 1/a ≈ 1,366 to 10⁻³, rounded to the hundredth 1,37. Confusion: 1,36 (n21_round_truncated).',
+        'Never first: 1,37.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = (x + 1)/2 on [1, 3]; model encadrement 2,2245 < u < 2,225 (never 1/a).' },
+      ],
+    },
+    n21Q6a: {
+      hybridOnly: true,
+      route: [
+        '−1 ≤ 2x − 3 ≤ 1/2. Solve (card solve, his ⇔ chain): 2 ≤ 2x ≤ 7/2 ⇔ 1 ≤ x ≤ 7/4. Confusion: stop at 2x (n21_forgot_divide).',
+        'Draw (card draw, the IntervalBuilder on a line graduated in quarters from 0 to 2): [1 ; 7/4], both ends closed.',
+        'Conclude (a pick): x ∈ [1 ; 7/4]. Confusion: open brackets (n21_bracket_open).',
+        'Never first: the interval.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'IntervalBuilder', when: 'the card draw itself (never with the answer drawn)' }, { name: 'FunctionPlot', when: 'when needed: g(x) = 2x − 3 on [0, 2,5]; model 2 ≤ 4x − 2 ≤ 6 (never the question).' },
+      ],
+    },
+    n21Q6b: {
+      hybridOnly: true,
+      route: [
+        'Uses 1 ≤ x ≤ 7/4 (6.a). Start (card rewrite, a pick): −7/2 ≤ −2x ≤ −2. Confusion: order kept (n21_negative_keeps_order).',
+        'Upper (card compare, fn_relation): 5 − 2x ≤ 5 − 2 = 3.',
+        'Lower (card bound): 5 − 2x ≥ 5 − 7/2 = 3/2.',
+        'Conclude (a pick): 3/2 ≤ 5 − 2x ≤ 3.',
+        'Never first: the two bounds.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = 5 − 2x on [0, 2,5] with 1 and 1,75; model 3 − x on [1, 2] (never 5 − 2x values).' },
+      ],
+    },
+    n21Q6c: {
+      hybridOnly: true,
+      route: [
+        'Uses 1 ≤ x ≤ 7/4 (6.a). Sign (card sign, a pick): −1 ≤ x − 2 ≤ −1/4 < 0. Confusion: positive (n21_abs_sign).',
+        'Rewrite (card compute, abs_on): |x − 2| = −(x − 2) = 2 − x.',
+        'Upper (card compare): 2 − x ≤ 2 − 1 = 1. Lower (card bound): 2 − x ≥ 2 − 7/4 = 1/4.',
+        'Conclude (a pick): |x − 2| = 2 − x and 1/4 ≤ |x − 2| ≤ 1.',
+        'Never first: the bounds.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = 2 − x on [0, 2]; model |x − 4| on [0, 1] (never |x − 2|).' },
+      ],
+    },
+  },
+  '1s-sys-3': {
+    s3Q1: {
+      hybridOnly: true,
+      route: [
+        '(Σ): 2x + 3y = 13 and 3x − 2y = 0, by elimination. Method (card c_method, a pick): multiply the first by 2 and the second by 3 so that 6y and −6y cancel when added. Confusion: equal coefficients instead of opposite ones (s3_same_sign_coeffs).',
+        'Solve (card c_solve, his lines, each judged as a consequence of the system): 4x + 6y = 26, 9x − 6y = 0, add: 13x = 26, x = 2, y = 3. Slip: 4x + 6y = 13 (mut.sys_rhs_not_multiplied). The set line S = {(2 ; 3)} finishes; (3 ; 2) is mut.sys_couple_swapped.',
+        'Conclude (card c_conclude, a pick): check the couple in BOTH equations. Confusion: checking only one (s3_check_one), no check at all (s3_no_check).',
+        'Never first: the couple (2 ; 3). Questions 2.a, 2.b and 2.c reuse it.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only picture of two lines crossing at one point, on our own example 3x + 2y = 16 and 5x − 3y = 14 meeting at P(4 ; 2), never the point (2 ; 3).' },
+      ],
+    },
+    s3Q2a: {
+      hybridOnly: true,
+      route: [
+        'Uses S = {(2 ; 3)} of (Σ) (question 1). (Σ1): 2|x| + 3y² = 13 and 3|x| − 2y² = 0. Pose (card c_pose, a pick): X = |x| and Y = y² give (Σ) again. Confusions: Y = y (s3_pose_half), X = x and Y = y (s3_pose_plain).',
+        'Solve (card c_solve, one line): (X ; Y) = (2 ; 3), read from question 1, no new calcul.',
+        'Back (card c_back, his lines): |x| = 2 so x = 2 or x = −2; y² = 3 so y = √3 or y = −√3. Slip: one root kept (mut.sys_root_lost). The set of the four couples finishes.',
+        'Conclude (card c_conclude, a pick): four couples, every x with every y. Confusion: only the couples with matching signs (s3_signs_paired).',
+        'Never first: the four couples.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'absolute-value'],
+      prerequisites: ['linear-systems', 'absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: y = |x| and y = x², each cut by a horizontal line in two points (two roots), on our own heights, never 2 or 3.' },
+        { name: 'GridPlacer', when: 'help: our own system in X, Y (2X + Y = 7, X − Y = 2 meeting at (3 ; 1)), or four points placed for four couples.' },
+      ],
+    },
+    s3Q2b: {
+      hybridOnly: true,
+      route: [
+        'Uses S = {(2 ; 3)} of (Σ) (question 1). (Σ2): 2/(x − 1) + 3√y = 13 and 3/(x − 1) − 2√y = 0, with x ≠ 1 and y ≥ 0. Pose (card c_pose, a pick): X = 1/(x − 1) and Y = √y. Confusion: X = x − 1 (s3_pose_inverse), X = x and Y = y (s3_pose_plain).',
+        'Solve (card c_solve, one line): (X ; Y) = (2 ; 3).',
+        'Back (card c_back, his lines): 1/(x − 1) = 2 so x − 1 = 1/2, x = 3/2; √y = 3 so y = 9. Confusion: y = √3 (s3_sqrt_inverse). The set S = {(3/2 ; 9)} finishes.',
+        'Conclude (card c_conclude, a pick): x = 3/2 ≠ 1 and y = 9 ≥ 0, so S = {(3/2 ; 9)}. Confusion: the conditions not looked at (s3_no_condition).',
+        'Never first: (3/2 ; 9).',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'algebraic-fractions', 'radicals'],
+      prerequisites: ['linear-systems', 'radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: y = 1/(x + 2) and y = √x, each cut once by a horizontal line (one root), on our own functions, never 1/(x − 1).' },
+      ],
+    },
+    s3Q2c: {
+      hybridOnly: true,
+      route: [
+        'Uses S = {(2 ; 3)} of (Σ) (question 1). (Σ3): 2(x + y) + 3(x − y) = 13 and 3(x + y) − 2(x − y) = 0. Pose (card c_pose, a pick): X = x + y and Y = x − y. Confusion: X and Y swapped (s3_pose_swapped).',
+        'Solve (card c_solve, one line): (X ; Y) = (2 ; 3).',
+        'Back (card c_back, his lines): a new linear system x + y = 2 and x − y = 3; add: 2x = 5, x = 5/2, y = −1/2. The set S = {(5/2 ; −1/2)} finishes; (−1/2 ; 5/2) is mut.sys_couple_swapped. Developing first (5x − y = 13, x + 5y = 0) also works.',
+        'Conclude (card c_conclude, a pick): S = {(5/2 ; −1/2)}. Confusion: (X ; Y) = (2 ; 3) given as the answer in x, y (s3_capitals_as_answer).',
+        'Never first: (5/2 ; −1/2).',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: our own lines x + y = 3 and x − y = 1 meeting at (2 ; 1), beside the picture of the system in X, Y; never (5/2 ; −1/2).' },
+      ],
+    },
+    s3Q3a: {
+      hybridOnly: true,
+      route: [
+        '(Tm): 2x + 3y = 13 and mx − 2y = 0, m a real. Show it is equivalent to y = (m/2)x and (m/2 + 2/3)x = 13/3. Method (card c_method, a pick): isolate y in the second equation (no division by m). Confusions: y = (2/m)x (s3_isolate_divide), y = −(m/2)x (mut.sys_sign_moved).',
+        'Solve (card c_solve, his lines, judged at eight sample values of m): 2y = mx, y = (m/2)x, 2x + 3(m/2)x = 13, (m/2 + 2/3)x = 13/3. The step finishes when both printed equations are reached after his work; y = (m/2)x copied first finishes nothing, so start from 2y = mx.',
+        'Conclude (card c_conclude, a pick): each step (replace y, divide by 3) goes both ways, for every m. Confusions: one value of m tried as a proof (s3_one_value_proof), solving instead of showing (s3_solved_not_equiv).',
+        'Never first: the printed system.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'algebraic-fractions'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: our own example with m = 2, y = −3x + 5 and y = 2x meeting at (1 ; 2): one value of m gives two lines that cross.' },
+      ],
+    },
+    s3Q3b: {
+      hybridOnly: true,
+      route: [
+        'Uses (Tm) equivalent to y = (m/2)x and (m/2 + 2/3)x = 13/3 (3.a). Method (card c_method, a pick): no solution when the coefficient of x is zero, m/2 + 2/3 = 0, m = −4/3. Confusions: m = 4/3 (mut.sys_sign_moved), m = 0 (s3_m_zero: then y = 0 and x = 13/2).',
+        'Solve (card c_solve, his lines with m = −4/3): 0x = 13/3, no x works; the line S = ∅ finishes. A couple is refused.',
+        'Conclude (card c_conclude, a pick): y = −(2/3)x + 13/3 and y = −(2/3)x have the same coefficient directeur and different ordonnées à l\'origine: parallel and distinct lines. Confusions: the same line (s3_parallel_same), lines that cross (s3_lines_cross).',
+        'Never first: m = −4/3.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems', 'writing-interpretation'],
+      prerequisites: ['linear-systems'],
+      components: [
+        { name: 'GridPlacer', when: 'help: our own example with m = −3, two parallel lines y = −3x + 5 and y = −3x, never the lines of (T−4/3).' },
+      ],
+    },
+  },
+  '2s-fref-1': {
+    fr1QA1a: {
+      hybridOnly: true,
+      route: [
+        'f(x) = −2x² + 8x − 6. Form (card c_form, a chain of =): −2(x² − 4x) − 6 = −2[(x − 2)² − 4] − 6 = −2(x − 2)² + 2. Help: half the coefficient of x once a is out.',
+        'Vertex (card c_vertex, two value lines): x_S = 2, y_S = 2 (e.g. −8/(2×(−2)) = 2, then f(2) = 2). Slip: x_S = −2, the sign of the bracket (mut.vertex_sign).',
+        'Axis (card c_axis, a value line): x = 2. Conclude (card c_conclude, a pick): S(2 ; 2), axis x = 2; confusion: (0 ; −6), which is f(0).',
+        'Never first: S(2 ; 2).',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'distributivity'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = 2x² + 4x − 1 = 2(x + 1)² − 3 with its vertex (−1 ; −3), never f.' },
+      ],
+    },
+    fr1QA1b: {
+      hybridOnly: true,
+      route: [
+        'P₀: y = x², P₁: y = −2x², homothety h of centre O and ratio −1/2. Formulas (card c_map, a pick): x = −2X, y = −2Y (X, Y stand for x′, y′). Slip: x = −X/2 (mut.curve_ratio_inverted).',
+        'Image (card c_image, a chain of ⇔): y = x² ⇔ −2Y = 4X² ⇔ Y = −2X².',
+        'Conclude (card c_conclude, a pick): h(P₀) = P₁, since every point is the image of exactly one point. Confusion: h(P₁) = P₀ (fr1_image_reversed).',
+        'Never first: Y = −2X².',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model y = 4x², the image of y = x² by the homothety of ratio 1/4.' },
+      ],
+    },
+    fr1QA1c: {
+      hybridOnly: true,
+      route: [
+        'Translation of vector OS = 2i + 2j. Formulas (card c_map, a pick): x = X − 2, y = Y − 2. Slip: x = X + 2 (mut.curve_opposite_vector).',
+        'Image (card c_image): y = −2x² ⇔ Y − 2 = −2(X − 2)² ⇔ Y = −2X² + 8X − 6 = f(X).',
+        'Conclude (card c_conclude, a pick): P is the image of P₁; the vertex O goes to S. Confusion: S goes to O, or P₁ image of P (fr1_image_reversed).',
+        'Never first: Y = f(X).',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model y = x² − 2x + 4, the image of y = x² by the vector i + 3j, with its vertex (1 ; 3).' },
+      ],
+    },
+    fr1QA2a: {
+      hybridOnly: true,
+      route: [
+        'Before the vertex (card c_sign, relation lines): a ≤ b ≤ 2 ⇒ a − 2 ≤ b − 2 ≤ 0 ⇒ (a − 2)² ≥ (b − 2)² (negatives: squares reverse the order) ⇒ −2(a − 2)² ≤ −2(b − 2)² ⇒ f(a) ≤ f(b).',
+        'After the vertex (card c_sign2): 2 ≤ a ≤ b ⇒ (a − 2)² ≤ (b − 2)² ⇒ f(a) ≥ f(b). Slip: the sense kept when multiplying by −2 (mut.ineq_direction).',
+        'Maximum (card c_top, a value line): f(2) = 2. Conclude (card c_conclude, a pick): max f = 2 at 2. Confusion: a minimum (fr1_max_min).',
+        'Never first: f(a) ≤ f(b).',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'inequalities'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = −3(x − 1)² + 4 with its top (1 ; 4).' },
+      ],
+    },
+    fr1QA2b: {
+      hybridOnly: true,
+      route: [
+        'Axes: f(0) = −6 for the y-axis; f(x) = 0 for the x-axis. Δ (card c_delta, a value line): Δ = 8² − 4(−2)(−6) = 16.',
+        'Roots (card c_roots): x₁ = (−8 + 4)/(−4) = 1, x₂ = (−8 − 4)/(−4) = 3. Slips: dividing by a not 2a (mut.poly_root_two_a), Δ instead of √Δ (mut.poly_root_no_sqrt).',
+        'Points (card c_conclude, a pick): (0 ; −6), (1 ; 0), (3 ; 0). Confusion: (−6 ; 0), coordinates swapped on an axis (fr1_axis_swap).',
+        'Never first: the roots 1 and 3.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'fractions-operations'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = −x² + 6x − 8 with its roots 2 and 4.' },
+      ],
+    },
+    fr1QA2b2: {
+      hybridOnly: true,
+      route: [
+        'Points (card c_look, a pick): the vertex S(2 ; 2) and the axis points (1 ; 0), (3 ; 0), (0 ; −6). Confusion: one point only; S(−2 ; 2) (mut.vertex_sign).',
+        'Place (card c_place1, the grid, component CurveDraw): S, A, B, C.',
+        'Sign (card c_conclude, a pick): P is turned down, above the x-axis between the roots: f(x) ≥ 0 on [1 ; 3], < 0 outside. Confusion: positive outside (fr1_sign_reversed), the roots excluded. No similar questions (a drawing).',
+        'Never first: the sign of f.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'writing-interpretation'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model parabola −x² + 6x − 8 (vertex (3 ; 1), roots 2 and 4).' },
+      ],
+    },
+    fr1QA2c: {
+      hybridOnly: true,
+      route: [
+        'P′ is the curve of −f. Formulas (card c_map, a pick): symmetry about the x-axis, x = X, y = −Y. Slip: x changed instead (mut.curve_wrong_symmetry).',
+        'Image (card c_image): −Y = f(X) ⇔ Y = 2X² − 8X + 6. Vertex (card c_vertex, two value lines): S′(2 ; −2). Axis (card c_axis): x = 2.',
+        'Conclude (card c_conclude, a pick): S′(2 ; −2), same axis x = 2, P′ turned up.',
+        'Never first: S′(2 ; −2).',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model −x² + 4x − 1, symmetric of x² − 4x + 1, vertex (2 ; 3).' },
+      ],
+    },
+    fr1QB1a: {
+      hybridOnly: true,
+      route: [
+        'g(x) = √(x + 4). Condition (card c_rewrite, a pick): x + 4 ≥ 0. Confusions: > 0 (fr1_sqrt_strict), x ≥ 0 (fr1_domain_x).',
+        'Solve (card c_solve): x + 4 ≥ 0 ⇔ x ≥ −4.',
+        'Domain (card c_conclude, a pick): D_g = [−4 ; +∞[, −4 included since √0 = 0.',
+        'Never first: [−4 ; +∞[.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'inequalities'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model √(x − 5), which starts at x = 5.' },
+      ],
+    },
+    fr1QB1a2: {
+      hybridOnly: true,
+      route: [
+        'Comparison (card c_sign, relation lines): −4 ≤ a ≤ b ⇒ 0 ≤ a + 4 ≤ b + 4 ⇒ √(a + 4) ≤ √(b + 4) (the square root keeps the order on [0 ; +∞[) ⇒ g(a) ≤ g(b).',
+        'Minimum (card c_top, a value line): g(−4) = √0 = 0.',
+        'Conclude (card c_conclude, a pick): g increasing on [−4 ; +∞[. Confusion: from 0 only (fr1_domain_x).',
+        'Never first: g(a) ≤ g(b).',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'inequalities'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model √(x + 1), rising from (−1 ; 0).' },
+      ],
+    },
+    fr1QB1b: {
+      hybridOnly: true,
+      route: [
+        'Translation of vector −4i. Formulas (card c_map, a pick): x = X + 4, y = Y. Slip: x = X − 4 (mut.curve_opposite_vector).',
+        'Image (card c_image): y = √x ⇔ Y = √(X + 4); X ≥ −4 when x ≥ 0.',
+        'Conclude (card c_conclude, a pick): Γ is the image of Γ₀, it starts at (−4 ; 0). Confusions: (4 ; 0); Γ₀ image of Γ (fr1_image_reversed).',
+        'Never first: Y = √(X + 4).',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model √(x + 3), the image of √x by −3i, with (−3 ; 0), (1 ; 2), (6 ; 3).' },
+      ],
+    },
+    fr1QB1b2: {
+      hybridOnly: true,
+      route: [
+        'Shift (card c_look, a pick): (0 ; 0), (4 ; 2), (9 ; 3) of Γ₀ go to (−4 ; 0), (0 ; 2), (5 ; 3). Confusion: shifted right (mut.curve_opposite_vector) or up.',
+        'Place (card c_place1, the grid, component CurveDraw): A(−4 ; 0), B(0 ; 2), C(5 ; 3).',
+        'Reading (card c_conclude, a pick): Γ starts at (−4 ; 0) and rises. No similar questions (a drawing).',
+        'Never first: the placed points.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'writing-interpretation'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model √(x + 3) with its three points.' },
+      ],
+    },
+    fr1QB2a: {
+      hybridOnly: true,
+      route: [
+        'Condition (card c_rewrite, a pick): a square root is ≥ 0, so x + 2 ≥ 0 first, then square. Confusion: squaring at once (fr1_square_no_condition).',
+        'Solve (card c_solve, a chain of ⇔): for x ≥ −2, x + 4 = (x + 2)² ⇔ x² + 3x = 0 ⇔ x(x + 3) = 0 ⇔ x = 0.',
+        'Conclude (card c_conclude, a pick): S = {0}, −3 rejected (−3 < −2: √1 = 1 but −3 + 2 = −1).',
+        'Never first: x = 0.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'inequalities'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model √(x + 5) meeting y = x − 1 at x = 4.' },
+      ],
+    },
+    fr1QB2b: {
+      hybridOnly: true,
+      route: [
+        'Reading (card c_rewrite, a pick): Γ above D for −4 ≤ x < 0. Confusions: below (fr1_read_below), from −2 only (fr1_case_forgotten).',
+        'Solve (card c_solve): for x ≥ −2, √(x + 4) > x + 2 ⇔ x + 4 > (x + 2)² ⇔ x(x + 3) < 0 ⇔ −2 ≤ x < 0. Without the condition: ]−3 ; 0[ (fr1_square_no_condition).',
+        'Conclude (card c_conclude, a pick): for −4 ≤ x < −2, x + 2 < 0 ≤ √(x + 4) is always true; S = [−4 ; −2[ ∪ [−2 ; 0[ = [−4 ; 0[, as read.',
+        'Never first: S = [−4 ; 0[.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'inequalities'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model √(x + 5) above y = x − 1 on [−5 ; 4[.' },
+      ],
+    },
+  },
+  '1s-num2-2': {
+    n22Q1a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): 4⁻² = (2²)⁻² = 2⁻⁴ and 8 = 2³. Confusions: 4⁻² = −16 (n22_negative_power), (2²)⁻² = 2⁰ (n22_power_of_power).',
+        'Compute (card compute, num_power): A = (2³ × 2⁻⁴ × 2³)/2⁻¹ = 2²/2⁻¹ = 2³ = 8. Slip: 2 (mut.n22_divide_negative).',
+        'Conclude (card conclude, a pick): A = 8.',
+        'Never first: A = 8.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules'],
+      prerequisites: ['powers-rules'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x³ on [−2, 2]; model numbers powers of 7 (never A or the numbers of the question).' },
+      ],
+    },
+    n22Q1b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): 0,0012 = 1,2 × 10⁻³. Confusions: 1,2 × 10³ (n22_sci_sign), 12 × 10⁻⁴ (n22_sci_form).',
+        'Compute (card compute, num_sci): 1,2 × 10⁻³ × 5 × 10⁵ = 6 × 10², then B = (6 × 10²)/(3 × 10⁻²) = 2 × 10⁴.',
+        'Conclude (a pick): B = 2 × 10⁴. Confusions: 2 × 10⁰ (n22_divide_negative), 20 × 10³ (n22_sci_form).',
+        'Never first: B = 2 × 10⁴.',
+      ],
+      notationAfter: null,
+      skills: ['scientific-notation'],
+      prerequisites: ['scientific-notation'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = 10x on [0, 1]; model number (0,004 × 6 × 10⁶)/(3 × 10⁻¹) (never B).' },
+      ],
+    },
+    n22Q2a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): √50 = √(25 × 2) = 5√2. Confusions: √49 + √1 (n22_root_of_sum), 2√5.',
+        'Compute (card compute, num_radical): C = 5√2 − 3 × 2√2 + 3√2 = 2√2. Slip: 5√2 (mut.n22_coeff_lost).',
+        'Conclude (a pick): C = 2√2, m = 2.',
+        'Never first: m = 2.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x on [0, 60]; model numbers √28 and √63 (never C).' },
+      ],
+    },
+    n22Q2b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): multiply top and bottom by the conjugate √2 − 1. Confusions: by √2 + 1 (n22_conjugate_sign), by √2.',
+        'Compute (card compute, num_power): D = 3(√2 − 1)/((√2 + 1)(√2 − 1)) = 3(√2 − 1)/1 = 3√2 − 3. Slip: √2 − 1, a denominator of 3 (mut.n22_conjugate_plus).',
+        'Conclude (a pick): D = 3√2 − 3.',
+        'Never first: D = 3√2 − 3.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x² on [−4, 4]; model 1/(√5 + 2) = √5 − 2 (never D).' },
+      ],
+    },
+    n22Q2c: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): one root each, 3√5 = √45 and 5√2 = √50. Confusions: compare 3 and 5 only (n22_compare_coefficients), 3√5 = √15 (n22_enter_unsquared).',
+        'Compare (card compare, num_claim): 3√5 = √45 < √50 = 5√2, the root keeps the order.',
+        'Conclude (a pick): 3√5 < 5√2.',
+        'Never first: the order.',
+      ],
+      notationAfter: null,
+      skills: ['radicals', 'inequalities'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x on [0, 60] with 45 and 50; model 2√6 and 3√3 (never the question).' },
+      ],
+    },
+    n22Q3: {
+      hybridOnly: true,
+      route: [
+        'Sign (card sign, a pick): √2 − 2 < 0 (√2 < √4) and 3 − 2√2 > 0 (2√2 = √8 < √9). Confusion: a wrong sign (n22_abs_sign).',
+        'Compute (card compute, abs_number): E = 2 − √2 + 3 − 2√2 = 5 − 3√2. Slip: √2 − 1, both signs changed (mut.n22_abs_sign).',
+        'Conclude (a pick): E = 5 − 3√2.',
+        'Never first: E = 5 − 3√2.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value'],
+      prerequisites: ['radicals', 'absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x on [0, 30] with 6 and 9; model |√6 − 3| + |2√6 − 4| (never E).' },
+      ],
+    },
+    n22Q4a: {
+      hybridOnly: true,
+      route: [
+        '|x − 1| ≤ 3. Solve (card solve, his ⇔ chain, may start from the bars): −3 ≤ x − 1 ≤ 3 ⇔ −2 ≤ x ≤ 4. Confusion: subtracting 1 (n22_abs_shift).',
+        'Draw (card draw, the IntervalBuilder on a line graduated in units from −3 to 5): [−2 ; 4], both ends closed.',
+        'Conclude (a pick): x ∈ [−2 ; 4]. Confusions: open brackets (n22_bracket_open), [−4 ; 2] (n22_abs_shift).',
+        'Never first: the interval.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value', 'inequalities'],
+      prerequisites: ['absolute-value', 'inequalities'],
+      components: [
+        { name: 'IntervalBuilder', when: 'the card draw itself (never with the answer drawn)' }, { name: 'FunctionPlot', when: 'when needed: g(x) = x − 3 on [0, 6]; model |x − 3| ≤ 2 (never the question).' },
+      ],
+    },
+    n22Q4b: {
+      hybridOnly: true,
+      route: [
+        'Uses −2 ≤ x ≤ 4 (4.a). Start (card rewrite, a pick): −4 ≤ 2x ≤ 8. Confusion: order reversed (n22_positive_flips).',
+        'Upper (card compare, fn_relation): 2x + 1 ≤ 2 × 4 + 1 = 9.',
+        'Lower (card bound): 2x + 1 ≥ 2 × (−2) + 1 = −3.',
+        'Conclude (a pick): −3 ≤ 2x + 1 ≤ 9. Confusion: −4 and 8, the + 1 forgotten (n22_forgot_add).',
+        'Never first: the two bounds.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = 4x + 3 on [0, 3] with 1 and 2; model 4x + 3 on [1, 2] (never 2x + 1 values).' },
+      ],
+    },
+  },
+  '1s-alg-2': {
+    /*
+     * 1ère, activités algébriques (docs/exercises/1S-ALG-2.md): develop A, B, C;
+     * factor D, E, F, G; H(x) = (x − 2)² − 9 factored (x − 5)(x + 1), developed
+     * x² − 4x − 5, and H(0), H(−1), H(√2) with the best form. Lines for A to G are the
+     * expression alone. Hybrid lesson only; the engine judges every line. Help
+     * examples use 7, 6, 49 (never the exercise's numbers).
+     */
+    al2Q1A: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (a − b)² = a² − 2ab + b². Confusions: a² − b² (al2_square_no_middle), the identity of (a − b)(a + b) (al2_wrong_identity).',
+        'Rewrite (card rewrite, a line): the expression alone, no «A =»: x² − 6x + 9. Slips: x² − 9, x² + 6x + 9 (al2_middle_sign).',
+        'Conclude (card conclude, a pick): check with x = 1, (1 − 3)² = 4.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model g(x) = x² − 14x + 49 = (x − 7)² touching the axis at 7: developing keeps the same curve (never A itself).' },
+      ],
+    },
+    al2Q1B: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (a + b)(a − b) = a² − b², a = 2x, b = 1. Confusion: the square of a sum (al2_wrong_identity).',
+        'Rewrite (card rewrite, a line): 4x² − 1; the coefficient is squared too. Slip: 2x² − 1 (al2_coeff_not_squared).',
+        'Conclude (card conclude, a pick): check with x = 0 or x = 1.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model x² − 49 cutting the axis at −7 and 7 (never B).' },
+      ],
+    },
+    al2Q1C: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (a + b)³ = a³ + 3a²b + 3ab² + b³ (coefficients 1, 3, 3, 1). Confusion: a³ + b³ (al2_cube_two_terms).',
+        'Rewrite (card rewrite, a line): x³ + 6x² + 12x + 8. Slip: x³ + 8.',
+        'Conclude (card conclude, a pick): check with x = 0 (gives 8) or x = 1 (gives 27); 3ab² = 12x, only b squared.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model (x + 7)³ written expanded, crossing the axis at −7 (never C).' },
+      ],
+    },
+    al2Q2D: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a difference of two squares; no common factor, no double product.',
+        'Rewrite (card rewrite, lines): (3x)² − 4² on the way, then (3x − 4)(3x + 4) (either order). Slip: (9x − 16)(9x + 16) (al2_not_square).',
+        'Conclude (card conclude, a pick): develop back to 9x² − 16; (3x − 4)² gives a −24x in excess.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model x² − 49 with its roots ±7, the two factors (never D).' },
+      ],
+    },
+    al2Q2E: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): the square of a sum: squares at the ends, middle term = 2ab.',
+        'Rewrite (card rewrite, lines): x² + 2·x·5 + 5² on the way, then (x + 5)². Slips: (x + 10)² (al2_square_trinomial), (x − 5)² (al2_middle_sign).',
+        'Conclude (card conclude, a pick): develop back to x² + 10x + 25.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model x² − 14x + 49 touching the axis once: a perfect square (never E).' },
+      ],
+    },
+    al2Q2F: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): the common factor x + 1 (not x − 2, not 3: al2_common_factor). Look for a common factor before identities.',
+        'Rewrite (card rewrite, lines): (x + 1)(x − 2 + 3) on the way (no square brackets: the judge cannot read them), then (x + 1)². Slip: (x + 1)(3x − 6) (what remains is added, not multiplied).',
+        'Conclude (card conclude, a pick): (x + 1)(x + 1) written as a square.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model (x + 7)(x − 4), zero at the common factor root −7 (never F).' },
+      ],
+    },
+    al2Q2G: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a³ − b³ = (a − b)(a² + ab + b²), 27 = 3³. Confusions: (a − b)³ (al2_diff_cubes_as_cube), a² − b².',
+        'Rewrite (card rewrite, lines): x³ − 3³ on the way, then (x − 3)(x² + 3x + 9). Slips: (x − 3)(x² − 3x + 9) (al2_cube_sign), (x − 3)³.',
+        'Conclude (card conclude, a pick): check with x = 1: −26.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model x³ − 343 crossing the axis once at 7 (never G).' },
+      ],
+    },
+    al2Q3a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): H(x) = (x − 2)² − 3², a difference of two squares with a = the whole parenthesis.',
+        'Rewrite (card rewrite, lines): H(x) = (x − 2)² − 3², H(x) = (x − 2 − 3)(x − 2 + 3), then H(x) = (x − 5)(x + 1). Slip: (x − 11)(x + 7), 9 kept instead of 3 (al2_nine_not_square).',
+        'Conclude (card conclude, a pick): check with x = 0: −5.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model g(x) = (x − 1)² − 49 = (x − 8)(x + 6), roots −6 and 8 (never H).' },
+      ],
+    },
+    al2Q3b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (x − 2)² = x² − 4x + 4. Confusions: x² − 4 (al2_square_no_middle), +4x (al2_middle_sign).',
+        'Rewrite (card rewrite, lines): H(x) = x² − 4x + 4 − 9, then H(x) = x² − 4x − 5. Slip: x² − 5.',
+        'Conclude (card conclude, a pick): it equals 3.a developed: (x − 5)(x + 1) = x² − 4x − 5.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'the same model g(x) = x² − 2x − 48 (never H).' },
+      ],
+    },
+    al2Q3c1: {
+      hybridOnly: true,
+      route: [
+        'Form (card replace, a pick): the developed form, every x term vanishes at 0. The other forms are right but longer (al2_form_choice).',
+        'Value (card value, a line): H(0) = −5 (H(0) = 0² − 4×0 − 5 on the way).',
+        'Conclude (card conclude, a pick): −5; check with (0 − 5)(0 + 1).',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model g(x) = x² − 2x − 48 with g(0) = −48 on the vertical axis (never H).' },
+      ],
+    },
+    al2Q3c2: {
+      hybridOnly: true,
+      route: [
+        'Form (card replace, a pick): the factored form, x = −1 cancels x + 1, so the product is 0 without calculation. Developed and first forms: right but longer (al2_form_choice).',
+        'Value (card value, a line): H(−1) = 0 ((−1 − 5)(−1 + 1) on the way). Slip: −2 with (−1)² taken as −1 (al2_neg_square).',
+        'Conclude (card conclude, a pick): 0; −1 is a root.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model g, its curve crossing the axis at −6 and 8 (never H).' },
+      ],
+    },
+    al2Q3c3: {
+      hybridOnly: true,
+      route: [
+        'Form (card replace, a pick): the developed form, since (√2)² = 2; factored and first forms need a product or a squared difference (al2_form_choice).',
+        'Value (card value, a line): H(√2) = −3 − 4√2 exact (2 − 4√2 − 5 on the way); no decimal. Slip: −1 − 4√2 with (√2)² = 4 (al2_root_square).',
+        'Conclude (card conclude, a pick): −3 − 4√2; a number and a root are not added.',
+        'Never first: the result of the question.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'the model g with g(√7) = −41 − 2√7 (never H(√2)).' },
+      ],
+    },
+  },
+  '1s-alg-3': {
+    al3Q1a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (x² − 5)² is a squared difference, three terms: x⁴ − 10x² + 25. Slips: x⁴ − 25 (double product forgotten, al3_square_no_double), −25 (al3_square_sign_b2).',
+        'Develop (card rewrite, a line): start from the given form, (x² − 5)² − 16 = x⁴ − 10x² + 25 − 16 = x⁴ − 10x² + 9. Copying the printed form finishes nothing (given).',
+        'Conclude (card conclude, a pick): equal for every x; one value tried is not a proof (al3_example_proof).',
+        'Never first: the expanded line.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'NumericTwin',
+          when: 'template (x-6)^2 against x^2-12*x+36 (equal), then against x^2-36 (not equal): the double product is needed.',
+        },
+      ],
+    },
+    al3Q1b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): 16 = 4², so a² − b² with a = x² − 5 and b = 4 (not b = 16, al3_diff_sq_b2; not a square, al3_diff_sq_as_square).',
+        'Factor (card rewrite, a line): (x² − 9)(x² − 1) is a step on the way, then (x − 3)(x + 3)(x − 1)(x + 1). Slip: (x − 9)(x + 9)… (al3_sqrt_forgotten).',
+        'Conclude (card conclude, a pick): four first-degree factors; stopping at two factors is al3_stop_early.',
+        'Never first: the four factors.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the model g = (x² − 1)(x² − 16) crossing the axis at ±1 and ±4: one factor per crossing (never P).',
+        },
+      ],
+    },
+    al3Q1c: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): N = P(2027), use the factored form; no long computation (al3_brute_force), not P(2024) (al3_wrong_x).',
+        'Compute (card compute, a line typed after the label N =): (2027 − 3)(2027 + 3)(2027 − 1)(2027 + 1) = 2024 × 2030 × 2026 × 2028. A line starting «N =» does not read.',
+        'Conclude (card conclude, a pick): N = 2024 × an integer, so divisible by 2024; «even» is not enough (al3_even_not_enough), the direction matters (al3_div_reversed).',
+        'Never first: the product.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'NumericTwin',
+          when: 'template x^2-1 against (x-1)*(x+1) at 11, 21, 101: 101² − 1 = 100 × 102 without a calculator.',
+        },
+      ],
+    },
+    al3Q2a1: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a³ − b³ = (a − b)(a² + ab + b²), all plus signs in the second factor (al3_cube_middle_sign), not (a − b)³ (al3_cube_as_power).',
+        'Factor (card rewrite, a line): x³ − 8 = x³ − 2³ = (x − 2)(x² + 2x + 4).',
+        'Conclude (card conclude, a pick): b² = 4, not 2 (al3_b2_not_squared); x + 2 in front is the sum of cubes (al3_cube_sum_diff).',
+        'Never first: the factored form.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'NumericTwin',
+          when: 'template x^3-64 against (x-4)*(x^2+4*x+16), equal for every x.',
+        },
+        {
+          name: 'FunctionPlot',
+          when: 'the model g = x³ − 64 crossing the axis once, at 4.',
+        },
+      ],
+    },
+    al3Q2a2: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a² − b² = (a − b)(a + b), not a square (al3_diff_sq_as_square).',
+        'Factor (card rewrite, a line): x² − 4 = (x − 2)(x + 2); b = 2, not 4 (al3_diff_sq_b2).',
+        'Conclude (card conclude, a pick): (x − 2)(x + 2); it is the denominator of F in 2.b.',
+        'Never first: the factored form.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'NumericTwin', when: 'template x^2-49 against (x-7)*(x+7).' },
+        { name: 'FunctionPlot', when: 'the model g = x² − 49 with ±7 marked.' },
+      ],
+    },
+    al3Q2b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): replace numerator and denominator by their factored forms; never split the fraction term by term (al3_split_fraction) or cancel x³ with x² (al3_simplify_sum).',
+        'Rewrite (card rewrite, a line): F(x) = (x − 2)(x² + 2x + 4)/((x − 2)(x + 2)) = (x² + 2x + 4)/(x + 2). Slip: simplified by x + 2 (al3_wrong_factor).',
+        'Conclude (card conclude, a pick): x ≠ 2 so x − 2 ≠ 0, and we simplify; F(2) has no meaning (al3_forbidden_value).',
+        'Never first: the simplified form.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'NumericTwin',
+          when: 'template (x^2-9)/(x-3) against x+3: equal everywhere except at 3.',
+        },
+        {
+          name: 'FunctionPlot',
+          when: 'the model g = (x² − 9)/(x − 3): a line with a hole at x = 3 (the forbidden value).',
+        },
+      ],
+    },
+    al3Q2c: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): multiply top and bottom by the conjugate 2 − √3, since (2 + √3)(2 − √3) = 1. Slips: the same sign (al3_conjugate_same), only the denominator (al3_multiply_one_side).',
+        'Compute (card compute, lines, typed with sqrt(3)): F(√3) = (7 + 2√3)/(2 + √3) on the way, then 8 − 3√3. Slip: 8, the middle products forgotten (al3_product_no_middle).',
+        'Conclude (card conclude, a pick): 8 − 3√3; a root left below is al3_radical_left.',
+        'Never first: the result.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'NumericTwin',
+          when: 'template (x+1)*(x-1) against x^2-1: why the conjugate removes the root.',
+        },
+        {
+          name: 'FunctionPlot',
+          when: 'the model g = √x with √4 and √7 marked: √3 is not a whole number.',
+        },
+      ],
+    },
+    al3Q3a1: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a² + b² = (a + b)² − 2ab; a and b are never found (al3_guess_values); not (a + b)² (al3_square_sum).',
+        'Compute (card compute, a line): 5² − 2 × 3 = 19. Slips: 25 (al3_square_sum), 31 (al3_double_sign).',
+        'Conclude (card conclude, a pick): 19.',
+        'Never first: the value.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'NumericTwin',
+          when: 'letter a: (a+2)^2 against a^2+4 (gap 4a), then (a+2)^2-4*a against a^2+4 (equal).',
+        },
+      ],
+    },
+    al3Q3a2: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (a − b)² = a² + b² − 2ab, with a² + b² from 3.a; not a² − b² (al3_square_diff_as_diff), not + 2ab (al3_double_sign).',
+        'Compute (card compute, a line): 19 − 6 = 13 (or (a + b)² − 4ab = 25 − 12).',
+        'Conclude (card conclude, a pick): (a − b)² = 13, not a − b = 13 (al3_square_dropped).',
+        'Never first: the value.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'NumericTwin', when: 'letter a: (a-2)^2 against a^2+4-4*a.' },
+      ],
+    },
+    al3Q3b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (a + b)³ = a³ + 3a²b + 3ab² + b³, coefficients 1, 3, 3, 1 (al3_cube_coeff), not a³ + b³ (al3_cube_sum).',
+        'Compute (card compute, a line): a³ + b³ = (a + b)³ − 3ab(a + b) = 125 − 45 = 80. A line equal to (a + b)³ alone is not on this step. Slips: 125 (al3_cube_sum), 110 (al3_forget_sum_factor).',
+        'Conclude (card conclude, a pick): 80.',
+        'Never first: the value.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'NumericTwin',
+          when: 'letter a: (a+1)^3 against a^3+3*a^2+3*a+1 (equal) and against a^3+1 (not equal).',
+        },
+      ],
+    },
+    al3Q3c: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a² − ab + b² = 19 − 3 = 16 from 3.a. Slips: 19 + 3 (al3_sign_ab), 25 − 3 (al3_square_sum).',
+        'Compute (card compute, a line): a³ + b³ = (a + b)(a² − ab + b²) = 5 × 16 = 80. Slips: 110 (al3_sign_ab), 95 (al3_forget_ab).',
+        'Conclude (card conclude, a pick): 80, the same as 3.b: two methods agree.',
+        'Never first: the value.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'NumericTwin',
+          when: 'letter a: a^3+8 against (a+2)*(a^2-2*a+4).',
+        },
+      ],
+    },
+  },
+  '1s-lin-2': {
+    li2Q1a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a rise of 8 % keeps the old price and adds 8/100 of it: f(x) = x + (8/100)x. Slips: 8/100 x alone (li2_part_only), x + 8 (8 D instead of 8 %, li2_rate_as_amount).',
+        'Rewrite (card rewrite, a line): f(x) = x + 8/100 x = x + 0.08x = 1.08x. Copying the printed f(x) = 1.08x finishes nothing (given). Slip: x + 8x (li2_no_hundred).',
+        'Conclude (card conclude, a pick): f is linear of coefficient 1.08, read on the final form ax; «not linear because of the +» is li2_nature_sum, 0.08 is li2_part_only.',
+        'Never first: the coefficient 1.08.',
+      ],
+      notationAfter: null,
+      skills: ['percentages', 'affine-functions'],
+      prerequisites: ['percentages'],
+      components: [
+        {
+          name: 'PartWholeBar',
+          when: 'mode fraction_of_quantity, whole 60, fraction 2/5: the rise is a part of the price, added to the whole price (never 8 % of the exercise).',
+        },
+        {
+          name: 'FunctionPlot',
+          when: 'the model k(x) = 1.06x through O: a linear function is a line through the origin (never f).',
+        },
+      ],
+    },
+    li2Q1b: {
+      hybridOnly: true,
+      route: [
+        'Replace (card replace, a pick): the old price is known, so multiply: f(850) = 1.08 × 850. Dividing by 1.08 swaps image and antecedent (li2_image_antecedent); 850 + 8 is li2_rate_as_amount.',
+        'Compute (card value, a line): f(850) = 1.08 × 850 = 918 (or 850 + 0.08 × 850 = 850 + 68).',
+        'Conclude (card conclude, a pick): the fridge costs 918 D in January. Not f(918) = 850 (swap), not 68 D (the rise alone, li2_part_only).',
+        'Never first: 918.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'percentages'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the model k(x) = 1.06x with the point at 150 (k(150) = 159): the new price is the height of the line above the old price.',
+        },
+      ],
+    },
+    li2Q1c: {
+      hybridOnly: true,
+      route: [
+        'Equation (card rewrite, a pick): the old price x is unknown, the new price is f(x): 1.08x = 432. Computing f(432) is li2_image_antecedent; removing 8 % of 432 is li2_reverse_rate (the 8 % were taken on the old price).',
+        'Solve (card solve, a line): 1.08x = 432 ⇔ x = 432/1.08 ⇔ x = 400. Multiplying by 1.08 is li2_multiply_back.',
+        'Conclude (card conclude, a pick): the oven cost 400 D before the rise; check 1.08 × 400 = 432 and 400 < 432.',
+        'Never first: 400.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'percentages'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the model k(x) = 1.06x with the hline at 212 and the point at 200: from the height back down to the old price.',
+        },
+      ],
+    },
+    li2Q2a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): the July discount applies to the January price f(x): h(x) = 0.75 × f(x). 0.75x is li2_forget_f; adding +8 and −25 is li2_add_rates.',
+        'Rewrite (card rewrite, a line): h(x) = 0.75 × 1.08x = 0.81x. Slips: 0.83x (li2_add_rates), 0.75x (li2_forget_f), 0.27x (the discount alone, li2_part_only).',
+        'Conclude (card conclude, a pick): the discount is on the January price; successive percentages multiply their coefficients.',
+        'Never first: 0.81.',
+      ],
+      notationAfter: null,
+      skills: ['percentages', 'affine-functions'],
+      prerequisites: ['percentages'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the model g(x) = 0.99x (+10 % then −10 %) with the point (100 ; 99): two opposite percentages do not cancel.',
+        },
+        {
+          name: 'PartWholeBar',
+          when: 'mode fraction_of_quantity, whole 60, fraction 2/5: what stays after a discount is a part of the price just before it.',
+        },
+      ],
+    },
+    li2Q2b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): compare h(x) to x: h(x) = x − (1 − 0.81)x. 25 − 8 = 17 is li2_add_rates; reading 0.81 as the fall is li2_rest_as_drop.',
+        'Compute (card compute, a line with no x): 1 − 0.81 = 0.19. The line x − 0.81x = 0.19x does not read on this card.',
+        'Conclude (card conclude, a pick): the seller is wrong, the July price is 19 % below x, not 17 %. Check with 100 D: 108 D, then 81 D.',
+        'Never first: 19 %.',
+      ],
+      notationAfter: null,
+      skills: ['percentages'],
+      prerequisites: ['percentages'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'the model g(x) = 0.99x with the point (100 ; 99): the fall is the gap between y = x and the line, 1 D on 100 D.',
+        },
+      ],
+    },
+  },
+  '1s-lin-1': {
+    li1Q1a: {
+      hybridOnly: true,
+      route: [
+        'f linear (f(x) = ax) with f(−4) = 6. Rule (card c_rule, a pick): −4a = 6. Confusions: 6a = −4 (li1_image_antecedent), a b added −4a + b = 6 (li1_affine_b).',
+        'Slope (card c_slope, a value line): 6/(−4) = −3/2 (−1,5 finishes too). Slip: −4/6 (mut.affine_slope_inverted).',
+        'The function (card c_function, a line in x): f(x) = −1,5x (−3/2 x finishes too).',
+        'Never first: a = −1,5.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'fractions-operations'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'help: the model k(x) = −7x through O and (−3 ; 21) (our own numbers, never f).',
+        },
+      ],
+    },
+    li1Q1b: {
+      hybridOnly: true,
+      route: [
+        'Replace (card c_replace, a pick): x replaced by 2, multiplied by −1,5. Confusions: −1,5 + 2 (li1_replace_add), solving f(x) = 2 (li1_image_antecedent).',
+        'Value (card c_value, a value line): −1,5 × 2 = −3.',
+        'Conclude (card c_conclude, a pick): f(2) = −3. Confusion: f(−3) = 2 (li1_image_antecedent).',
+        'Never first: −3.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'help: the model k(x) = −7x with its point at 3.',
+        },
+      ],
+    },
+    li1Q1b2: {
+      hybridOnly: true,
+      route: [
+        'Same as 1.b.i at −1/3: −1,5 × (−1/3) = 0,5 (card c_value; 1/2 finishes too). A negative times a negative is positive; the sign of −1/3 is kept in parentheses.',
+        'Picks c_replace and c_conclude as in 1.b.i.',
+        'Never first: 0,5.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'fractions-operations'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'help: the model k(x) = 9x with its point at −2/9.',
+        },
+      ],
+    },
+    li1Q1b3: {
+      hybridOnly: true,
+      route: [
+        'Same as 1.b.i at 0,8: −1,5 × 0,8 = −1,2 (card c_value). The decimal point counts (not 8, not −12).',
+        'Picks c_replace and c_conclude as in 1.b.i.',
+        'Never first: −1,2.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'fractions-operations'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'help: the model k(x) = −0,7x with its point at 0,3.',
+        },
+      ],
+    },
+    li1Q1c: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (card c_rewrite, a pick): f(x) = 9, i.e. −1,5x = 9. Confusions: computing f(9) (li1_image_antecedent), x = −1,5 × 9 (li1_divide_multiply).',
+        'Solve (card c_solve, a chain of ⇔): −1,5x = 9 ⇔ x = 9/(−1,5) ⇔ x = −6. Divide by the coefficient; the quotient is negative.',
+        'Conclude (card c_conclude, a pick): the antecedent of 9 is −6 (f(−6) = 9).',
+        'Never first: −6.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'fractions-operations'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'help: the model k(x) = −0,7x with its point at height 2,1 (x = −3).',
+        },
+      ],
+    },
+    li1Q1c2: {
+      hybridOnly: true,
+      route: [
+        'Same as 1.c.i with −2,25: −1,5x = −2,25 ⇔ x = −2,25/(−1,5) ⇔ x = 1,5 (card c_solve; 3/2 finishes too). A negative over a negative is positive.',
+        'Picks c_rewrite and c_conclude as in 1.c.i.',
+        'Never first: 1,5.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'fractions-operations'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'help: the model k(x) = −0,7x with its point at 0,9.',
+        },
+      ],
+    },
+    li1Q2: {
+      hybridOnly: true,
+      route: [
+        'The sum (card c_replace, a pick): 2,8 = 2 + 0,8 and f(x + x′) = f(x) + f(x′), so f(2,8) = f(2) + f(0,8). Confusions: a product of images (li1_sum_product), −1,5 × 2,8 (li1_ignore_constraint: the question forbids the coefficient).',
+        'Value (card c_value, a value line): −3 + (−1,2) = −4,2; he writes the numbers (a line with f(2) in it is not read). Slip: −3 + 1,2 = −1,8 (mut.li1_add_inside).',
+        'Conclude (card c_conclude, a pick): f(2,8) = −4,2.',
+        'Never first: −4,2.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'fractions-operations'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'help: the model k(x) = 0,7x with its points at 3, 0,9 and 3,9 (2,1 + 0,63 = 2,73).',
+        },
+      ],
+    },
+    li1Q3a: {
+      hybridOnly: true,
+      route: [
+        'g linear and B(5 ; 2) on Δ. Rule (card c_rule, a pick): g(5) = 2, i.e. 5a = 2. Confusions: 2a = 5 (li1_coord_swap), a b added (li1_affine_b).',
+        'Slope (card c_slope, a value line): 2/5 = 0,4. The function (card c_function): g(x) = 0,4x.',
+        'Never first: g(x) = 0,4x.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'help: the model k(x) = 2/7 x through (7 ; 2).',
+        },
+      ],
+    },
+    li1Q3b: {
+      hybridOnly: true,
+      route: [
+        'Criterion (card c_replace, a pick): C(−7,5 ; −3) ∈ Δ ⇔ −3 = g(−7,5). Confusion: g of the ordinate (li1_coord_swap).',
+        'Value (card c_value, a value line): 0,4 × (−7,5) = −3.',
+        'Verdict (card c_conclude, a pick): g(−7,5) = −3, so C ∈ Δ.',
+        'Never first: C ∈ Δ.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'help: read-only line y = 0,7x with the point A(−3 ; −2,1) on it.',
+        },
+      ],
+    },
+    li1Q3b2: {
+      hybridOnly: true,
+      route: [
+        'Same criterion for E(12 ; 5) (card c_replace). Value (card c_value): 0,4 × 12 = 4,8.',
+        'Verdict (card c_conclude, a pick): 4,8 ≠ 5, so E ∉ Δ. Confusion: 4,8 ≈ 5 accepted (li1_close_enough): the equality must be exact.',
+        'Never first: E ∉ Δ.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'help: read-only line y = 0,7x with B(9 ; 6) just off it (k(9) = 6,3).',
+        },
+      ],
+    },
+    li1Q4a: {
+      hybridOnly: true,
+      route: [
+        'Points (card c_look, a pick): O and a second point for each line: (2 ; −3) on D (from 1.b), B(5 ; 2) on Δ. Confusions: O alone (li1_one_point), coordinates swapped (li1_coord_swap).',
+        'Drawing (card c_place1, curve_draw on the grid): D through O with slope −3/2, Δ through O with slope 2/5.',
+        'Reading (card c_conclude, a pick): both pass through O and cross there (−1,5 ≠ 0,4). No similar questions (a drawing).',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'writing-interpretation'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'help: read-only line y = −3x through O and A(1 ; −3), then y = −3x with y = 0,75x crossing at O.',
+        },
+      ],
+    },
+    li1Q4b: {
+      hybridOnly: true,
+      route: [
+        'Equation (card c_rewrite, a pick): M(x ; y) common ⇔ y = −1,5x and y = 0,4x, so −1,5x = 0,4x. Confusion: stopping at «O is common» (li1_only_one): «le seul» needs the equation.',
+        'Solve (card c_solve, a chain of ⇔): −1,5x = 0,4x ⇔ −1,9x = 0 ⇔ x = 0 (−1,9 ≠ 0).',
+        'Conclude (card c_conclude, a pick): y = 0, the only common point is O(0 ; 0). Confusion: x = 0 read as S = ∅ (li1_zero_empty).',
+        'Never first: O alone.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'linear-systems'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'help: read-only lines y = 0,7x and y = −0,2x crossing at O.',
+        },
+      ],
+    },
+    li1Q5a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card c_replace, a pick): D passes through O, so show M and N are on D. Confusions: the drawing alone (li1_drawing_proof), M alone (li1_only_one).',
+        'Value (card c_value, a value line): −1,5 × (−6) = 9 (already met in 1.c).',
+        'Verdict (card c_conclude, a pick): f(4) = −6 too, so M and N are on D: O, M, N aligned.',
+        'Never first: aligned.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'writing-interpretation'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'help: read-only line y = 0,7x through O, A(−3 ; −2,1) and B(10 ; 7).',
+        },
+      ],
+    },
+    li1Q5b: {
+      hybridOnly: true,
+      route: [
+        'h linear with P(2 ; 5) on its line. Rule (card c_rule, a pick): h(2) = 5, i.e. 2a = 5 (confusions li1_coord_swap, li1_affine_b).',
+        'Slope (card c_slope): 5/2 = 2,5. The function (card c_function): h(x) = 2,5x.',
+        'Its line passes through O (h(0) = 0) and P (h(2) = 5): it is the line (OP) (in the write-up).',
+        'Never first: h(x) = 2,5x.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'help: the model k(x) = −4/9 x through (9 ; −4).',
+        },
+      ],
+    },
+    li1Q5b2: {
+      hybridOnly: true,
+      route: [
+        'Criterion (card c_replace, a pick): Q(3 ; 7) ∈ (OP) ⇔ 7 = h(3).',
+        'Value (card c_value, a value line): 2,5 × 3 = 7,5 (15/2 finishes too).',
+        'Verdict (card c_conclude, a pick): 7 ≠ 7,5, so Q ∉ (OP): O, P and Q are not aligned. Confusion: 7,5 ≈ 7 accepted (li1_close_enough).',
+        'Never first: not aligned.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'help: read-only line y = 0,7x with B(5 ; 3) off it (k(5) = 3,5).',
+        },
+      ],
+    },
+  },
+  '4s-ct-cpx-1': {
+    cx1Q1a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (a + b)² = a² + 2ab + b², then i² = −1. Confusions: the double product forgotten (cpx1_square_no_double), i² = 1 (cpx1_i_squared).',
+        'Line (card step1): (1 + 5i)² = 1 + 10i + 25i² = 1 + 10i − 25 = −24 + 10i, judged by complexLine (cx_lines). Slip: 26 + 10i (i² = 1).',
+        'Conclude (a pick): the calculation reaches −24 + 10i, so the equality holds.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['complex-numbers'],
+      components: [
+        { name: 'ComplexPlane', when: 'help: read-only points i and −1 (i² lands on −1); the model (2 + 7i)² = −45 + 28i, never (1 + 5i)².' },
+      ],
+    },
+    cx1Q1b: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): Δ, then δ with δ² = Δ, then z = (−b ± δ)/2a; never √ of a complex (cpx1_sqrt_of_complex).',
+        'Delta (a line): Δ = (3 + i)² − 4(8 − i) = −24 + 10i. Slip: +4ac (cpx1_delta_plus).',
+        'Sqrt (a line): δ = 1 + 5i, from 1.a (carried r_Q1a). −δ is accepted too.',
+        'Roots (lines): z₁ = (3 + i + 1 + 5i)/2 = 2 + 3i and z₂ = (3 + i − 1 − 5i)/2 = 1 − 2i; the step waits for both. Slip: not divided by 2 (cpx1_roots_no_half). Conclude (a pick): S = {2 + 3i ; 1 − 2i}.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['complex-numbers'],
+      components: [
+        { name: 'ComplexPlane', when: 'help: the roots of the model z² − (1 + 3i)z − 8 + 4i = 0 (3 + i and −2 + 2i) as points.' },
+      ],
+    },
+    cx1Q2a: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): the affix a + ib is the point (a ; b). Confusions: coordinates swapped (cpx1_affix_swap), the sign of −2i dropped (cpx1_im_sign).',
+        'Place (card place): the ComplexPlane replaces the pad; he places A(2 ; 3), B(1 ; −2), C(−4 ; −1), each point checked with its affix written under the plane.',
+        'Conclude (a pick): the coordinates as placed.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['complex-numbers'],
+      components: [
+        { name: 'ComplexPlane', when: 'the place step (interactive); help: read-only model P(4 + 3i), Q(2i), R(−1 + 6i).' },
+      ],
+    },
+    cx1Q2b: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): BA = |z_A − z_B|, the module of the difference. Confusion: |z_A| − |z_B| (cpx1_modulus_difference).',
+        'Lines: BA = |1 + 5i| = √26, BC = |−5 + i| = √26 (z_A chips type the affixes). Slip: the root forgotten, 26 (cpx1_modulus_no_root).',
+        'Conclude (a pick): BA = BC = √26, used in 2.c.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['complex-numbers'],
+      components: [
+        { name: 'ComplexPlane', when: 'help: read-only segments QP and QR of the model (both √17).' },
+      ],
+    },
+    cx1Q2c: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): Re(z × conj(w)) is the scalar product, so imaginary pure non-zero means perpendicular. Confusion: real means right angle (cpx1_real_for_right).',
+        'Line: (z_C − z_B) conj(z_A − z_B) = (−5 + i)(1 − 5i) = 26i. Slip: 26 (i² = 1).',
+        'Claim (a line, judged on the figure by the G1 engine): ABC rectangle isocèle en B, with BA = BC from 2.b. Conclude (a pick): rectangle and isocèle, not only rectangle.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['complex-numbers'],
+      components: [
+        { name: 'ComplexPlane', when: 'help: the read-only right triangle PQR of the model, right angle at Q.' },
+      ],
+    },
+    cx1Q3: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): ABCD is a square when AB⃗ = DC⃗ (ABC is rectangle isocèle in B). Confusion: AB⃗ = CD⃗ (cpx1_square_order).',
+        'Lines: z_D = z_A + z_C − z_B = −3 + 4i, then OD = |−3 + 4i| = 5. Slips: z_A + z_B − z_C = 7 + 2i, OD = 25.',
+        'Conclude (a pick): z_D = −3 + 4i and OD = 5.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['complex-numbers'],
+      components: [
+        { name: 'ComplexPlane', when: 'help: the read-only square PQRS of the model (S = 3 + 7i).' },
+      ],
+    },
+    cx1Q4a: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): |z − 2 − 3i| = AM and |z − 1 + 2i| = BM. Confusion: OM − OA.',
+        'Set (a pick, its cards checked by sampling): AM = BM is the médiatrice of [AB]. Confusions: a circle (cpx1_set_circle), the line (AB) (cpx1_set_line).',
+        'Conclude (a pick): the ⟺ chain, not only ⇒. No similar questions: the question is only picks.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['complex-numbers'],
+      components: [
+        { name: 'ComplexPlane', when: 'help: read-only [PQ], its médiatrice and a circle of centre P for contrast.' },
+      ],
+    },
+    cx1Q4b: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): with z = x + iy, |a + ib|² = a² + b². Confusion: |x + iy| = x + y (cpx1_xy_no_squares).',
+        'Line (a ⟺ chain in x and y, judged link by link by the plane mode of complexLine): (x − 2)² + (y − 3)² = (x − 1)² + (y + 2)² ⟺ … ⟺ x + 5y − 4 = 0.',
+        'Conclude (a pick): Γ : x + 5y − 4 = 0, a line (no x²).',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['complex-numbers'],
+      components: [
+        { name: 'ComplexPlane', when: 'help: the read-only médiatrice of the model, 8x + 2y − 21 = 0.' },
+      ],
+    },
+    cx1Q4c: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): Ω is the midpoint of the diagonal [AC]. Confusion: the midpoint of a side (cpx1_centre_side).',
+        'Lines: z_Ω = (z_A + z_C)/2 = −1 + i, then −1 + 5 × 1 − 4 = 0 (carried Γ from 4.b).',
+        'Conclude (a pick): Ω ∈ Γ.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['complex-numbers'],
+      components: [
+        { name: 'ComplexPlane', when: 'help: the read-only square PQRS with its diagonals and centre K.' },
+      ],
+    },
+  },
+  '1s-aff-2': {
+    af2Q1a: {
+      hybridOnly: true,
+      route: [
+        'f affine with f(1) = 3 and f(3) = −1. Slope (card c_slope, a value line): a = (f(3) − f(1))/(3 − 1) = (−1 − 3)/2 = −2, numerator and denominator in the same order; never a prefix «a =» on the line. Slip: Δx/Δy (mut.affine_slope_inverted).',
+        'Intercept (card c_intercept, a value line): b = f(1) − a × 1 = 3 + 2 = 5. Slip: b = 3 − 2 (mut.affine_intercept_sign).',
+        'The function (card c_function, a line in x): f(x) = −2x + 5.',
+        'Never first: a = −2.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model line y = 6x − 10 through A(4 ; 14) and B(6 ; 26) (our own numbers, never f).' },
+      ],
+    },
+    af2Q1b: {
+      hybridOnly: true,
+      route: [
+        'Replace (card c_replace, a pick): x replaced by −2 with the product kept, in parentheses. Confusion: adding −2 to the coefficient (af2_replace_add), solving f(x) = −2 instead (af2_image_antecedent).',
+        'Value (card c_value, a value line): −2 × (−2) + 5 = 9.',
+        'Conclude (card c_conclude, a pick): f(−2) = 9, the image of −2.',
+        'Never first: 9.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = −3x + 8 with its point at −4.' },
+      ],
+    },
+    af2Q1b2: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (card c_rewrite, a pick): the antecedent of 0 solves −2x + 5 = 0. Confusion: computing f(0) = 5 instead (af2_image_antecedent).',
+        'Solve (card c_solve, a chain of ⇔): −2x + 5 = 0 ⇔ −2x = −5 ⇔ x = 5/2 (2,5 finishes too). Slip: −2x = 5, the sign kept when 5 changes side (af2_sign_pass).',
+        'Conclude (card c_conclude, a pick): the antecedent of 0 is 5/2.',
+        'Never first: x = 5/2.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = −3x + 8 with its point at 8/3 on the x-axis.' },
+      ],
+    },
+    af2Q1b3: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (card c_rewrite, a pick): the antecedent of 7 solves −2x + 5 = 7. Confusion: f(7) computed (af2_image_antecedent).',
+        'Solve (card c_solve, a chain of ⇔): −2x + 5 = 7 ⇔ −2x = 2 ⇔ x = −1. Slip: b forgotten, −2x = 7 (af2_drop_b).',
+        'Conclude (card c_conclude, a pick): the antecedent of 7 is −1.',
+        'Never first: x = −1.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = −3x + 8 with its point at −5 (height 23).' },
+      ],
+    },
+    af2Q1c: {
+      hybridOnly: true,
+      route: [
+        'Criterion (card c_replace, a pick): M(4 ; −3) ∈ D ⇔ −3 = f(4). Confusion: f(−3) computed (af2_coord_swap).',
+        'Value (card c_value, a value line): −2 × 4 + 5 = −3.',
+        'Conclude (card c_conclude, a pick): equal, so M ∈ D.',
+        'Never first: M ∈ D.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model line y = −3x + 8 with A(−4 ; 20) on it.' },
+      ],
+    },
+    af2Q1c2: {
+      hybridOnly: true,
+      route: [
+        'Criterion (card c_replace, a pick): N(−1 ; 6) ∈ D ⇔ 6 = f(−1). Confusion: f(6) computed (af2_coord_swap).',
+        'Value (card c_value, a value line): −2 × (−1) + 5 = 7.',
+        'Conclude (card c_conclude, a pick): 7 ≠ 6, so N ∉ D. Confusion: «close enough» (af2_close_enough).',
+        'Never first: N ∉ D.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model line y = −3x + 8 with B(5 ; −6) just off it (k(5) = −7).' },
+      ],
+    },
+    af2Q1d: {
+      hybridOnly: true,
+      route: [
+        'Look (card c_look, a pick): two points are needed, (0 ; 5) from b and (5/2 ; 0) from 1.b′. Confusion: one point is enough (af2_one_point).',
+        'Place (card c_place1, the grid): D through (0 ; 5) with slope −2 («avance 1, descend 2»). Slip: (5 ; 0) for (0 ; 5) (af2_coord_swap).',
+        'Conclude (card c_conclude, a pick): the check with the given points (1 ; 3) and (3 ; −1).',
+        'No similar questions (a drawing).',
+        'Never first: the drawn line.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model line y = −3x + 8 through A(0 ; 8) and B(4 ; −4).' },
+      ],
+    },
+    af2Q2a: {
+      hybridOnly: true,
+      route: [
+        'Look (card c_look, a pick): two points of Δ, (0 ; −1) and (1 ; 0). Confusion: af2_one_point, af2_coord_swap.',
+        'Place (card c_place1, the grid): Δ through (0 ; −1) with slope 1, beside the printed D.',
+        'Conclude (card c_conclude, a pick): D and Δ are sécantes, slopes −2 ≠ 1.',
+        'No similar questions (a drawing).',
+        'Never first: the drawn line.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model lines y = −3x + 8 and y = 3x + 6, then both crossing.' },
+      ],
+    },
+    af2Q2b: {
+      hybridOnly: true,
+      route: [
+        'Method (card c_method, a pick): E is on both lines, so −2x + 5 = x − 1. Confusion: y = 0 posed, a point on one line only (af2_point_one_line).',
+        'Solve (card c_solve, system lines): −2x + 5 = x − 1, −3x = −6, x = 2, then y = 1; the set S = {(2 ; 1)} finishes.',
+        'Conclude (card c_conclude, a pick): check E in BOTH equations, f(2) = g(2) = 1 (af2_check_one).',
+        'Never first: E(2 ; 1).',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'linear-systems'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model lines y = 2x + 1 and y = −x + 19 meeting at M(6 ; 13).' },
+      ],
+    },
+    af2Q2c: {
+      hybridOnly: true,
+      route: [
+        'Look (card c_look, a pick): f(x) ≥ g(x) where D is above Δ or on it. Confusion: reading below (af2_read_side).',
+        'Place (card c_place1): E(2 ; 1) placed where the drawn D and Δ cross.',
+        'Read (card c_read1, a line read on the drawing): S = ]−∞ ; 2] (x ≤ 2 finishes too). Slips: [2 ; +∞[ (af2_read_side), ]−∞ ; 2[ (af2_open_bound).',
+        'Conclude (card c_conclude, a pick): the check −2x + 5 ≥ x − 1 ⇔ 6 ≥ 3x ⇔ x ≤ 2. Confusion: x ≥ 2 after dividing by 3 (af2_flip_positive). No similar questions (a reading on the figure).',
+        'Never first: S = ]−∞ ; 2].',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'inequalities'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: read-only model lines y = −x + 9 and y = 2x − 3 meeting at M(4 ; 5); the first is above on the left.' },
+      ],
+    },
+  },
+  '1s-eq-3': {
+    e13Q1a: {
+      hybridOnly: true,
+      route: [
+        'Distance (card distance, a pick): |2x − 5| = 2|x − 5/2|, so the distance from x to 5/2 is at most 3/2. Confusions: centre 5 (e13_abs_centre_coef), centre −5/2 (e13_abs_centre_sign).',
+        'Solve (card solve, abs_solve ⇔ chain): |2x − 5| ≤ 3 ⇔ −3 ≤ 2x − 5 ≤ 3 ⇔ 2 ≤ 2x ≤ 8 ⇔ 1 ≤ x ≤ 4; the same operation on the three members. Slip: one side only, 2x − 5 ≤ 3 (e13_abs_one_side).',
+        'Conclude (card conclude, a pick): S = [1 ; 4], closed because ≤. Confusions: ]1 ; 4[ (e13_abs_bracket), the outside (e13_abs_inside_outside).',
+        'Never first: S = [1 ; 4].',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value', 'inequalities'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the V curve g(x) = |x − 7| on [−5, 19] with an hline at y = 9 and points at −2 and 16 (never the numbers of the question).' },
+        { name: 'IntervalBuilder', when: 'when needed: a read-only model interval [−2 ; 16] on a graduated line.' },
+      ],
+    },
+    e13Q1b: {
+      hybridOnly: true,
+      route: [
+        'Solve (card solve, ⇔ chain): |x + 1| > 2 ⇔ x + 1 < −2 ou x + 1 > 2 ⇔ x < −3 ou x > 1 (> means far from −1). Slip: one side only (e13_abs_one_side).',
+        'Draw (card draw, IntervalBuilder): two pieces to infinity, open at −3 and 1; the drawing arrives as ]−∞ ; −3[ ∪ ]1 ; +∞[.',
+        'Conclude (card conclude, a pick): S = ]−∞ ; −3[ ∪ ]1 ; +∞[. Confusions: ]−3 ; 1[ (e13_abs_inside_outside), closed brackets (e13_abs_bracket).',
+        'Never first: S.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value', 'inequalities'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: g(x) = |x − 7| with the hline y = 9: the parts above the line are the solutions of |x − 7| > 9.' },
+        { name: 'IntervalBuilder', when: 'the board step draw; a model union ]−∞ ; −2[ ∪ ]16 ; +∞[ when needed.' },
+      ],
+    },
+    e13Q2a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): a² − b² = (a − b)(a + b) with a = 3x − 2, b = x + 4 (whole brackets). Confusions: a = 3x (e13_ab_part), developing first (e13_ab_develop).',
+        'Rewrite (card rewrite, poly_rewrite factored): (3x − 2 − x − 4)(3x − 2 + x + 4) = (2x − 6)(4x + 2); the minus changes both signs of b.',
+        'Conclude (card conclude, a pick): check with x = 0. Confusions: (2x + 2)(4x + 2) (e13_minus_bracket), (4x + 2)² (e13_ab_sum_square).',
+        'Never first: (2x − 6)(4x + 2).',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: h(x) = (x + 9)² − 64 on [−20, 4], zeros −17 and −1 marked: the factors show where it cuts the axis.' },
+      ],
+    },
+    e13Q2b: {
+      hybridOnly: true,
+      route: [
+        'Values (card values, a pick): by 2.a the inequation is (2x − 6)(4x + 2) ≤ 0; 2x − 6 = 0 for 3, 4x + 2 = 0 for −1/2. Confusions: −3 and 1/2 (e13_root_sign), 6 and −2 (e13_root_no_divide).',
+        'Table (card table, TableBuilder): one row per factor, product row + 0 − 0 +.',
+        'Solve (card solve): S = [−1/2 ; 3]. Slip: open brackets.',
+        'Conclude (card conclude, a pick): the rule of signs. Confusions: adding signs (e13_sign_add), one factor only (e13_sign_one_factor).',
+        'Never first: S.',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'inequalities', 'polynomials'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        { name: 'TableBuilder', when: 'help: read-only table of p(x) = (x − 7)(3x + 8) (values −8/3 and 7).' },
+        { name: 'FunctionPlot', when: 'help: the curve of (x − 7)(3x + 8), under the axis between its zeros.' },
+      ],
+    },
+    e13Q3a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): write 2 as 2(x + 2)/(x + 2), x ≠ −2. Confusions: 2 taken from the numerator only (e13_frac_whole), from top and bottom (e13_frac_both).',
+        'Rewrite (card rewrite, fn_rewrite): (x − 1 − 2(x + 2))/(x + 2) = (x − 1 − 2x − 4)/(x + 2) = (−x − 5)/(x + 2).',
+        'Conclude (card conclude, a pick): the numerator −x − 5. Confusions: −x + 3 (e13_minus_bracket), −x − 3 (e13_distrib_half).',
+        'Never first: the numerator.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'fractions-operations'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: q(x) = (x + 9)/(x − 7) − 3 on [−10, 24], horizontal asymptote y = −2: both writings draw the same curve.' },
+      ],
+    },
+    e13Q3b: {
+      hybridOnly: true,
+      route: [
+        'Values (card values, a pick): (x − 1)/(x + 2) ≥ 2 ⇔ (−x − 5)/(x + 2) ≥ 0 by 3.a; −5 from the numerator, −2 forbidden. Confusions: 5 (e13_root_sign), the denominator forgotten (e13_den_forgotten).',
+        'Table (card table, TableBuilder): −x − 5 is + then − (negative coefficient), x + 2 is − then +, quotient − 0 + ‖ −.',
+        'Solve (card solve): S = [−5 ; −2[. Never multiply both sides by x + 2 (its sign changes).',
+        'Conclude (card conclude, a pick): −5 included, −2 excluded. Confusions: [−5 ; −2] (e13_forbidden_included), the − cases (e13_sign_read_wrong).',
+        'Never first: S.',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'inequalities', 'algebraic-fractions'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        { name: 'TableBuilder', when: 'help: read-only table of r(x) = (9 − x)/(x − 7), a negative leading coefficient and a ‖ column at 7; also (x − 8)/(x + 7).' },
+      ],
+    },
+    e13Q4a: {
+      hybridOnly: true,
+      route: [
+        'Equation (card rewrite, a pick): (x + 4)(x − 3) = (x − 1)². Confusions: perimeters (e13_area_perimeter), the side as the area (e13_area_square_side).',
+        'Solve (card solve, fn_equiv on ]3 ; +∞[): x² + x − 12 = x² − 2x + 1 ⇔ 3x = 13 ⇔ x = 13/3; x² cancels.',
+        'Conclude (card conclude, a pick): 13/3 > 3, it fits. Confusions: rejecting a non-whole x (e13_condition_whole), no check (e13_condition_skip).',
+        'Never first: x = 13/3.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'distributivity'],
+      prerequisites: ['distributivity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: d(x) = 12x − 112 on [7, 12], the difference of a model rectangle (x + 7)(x − 9) and square (x − 7)²; zero where the areas are equal.' },
+      ],
+    },
+    e13Q4c: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): the area is (13/3 − 1)². Confusions: (13/3)² (e13_area_wrong_side), 13/3 − 1 (e13_area_square_side).',
+        'Compute (card compute, num_exact): (13/3 − 1)² = (10/3)² = 100/9.',
+        'Conclude (card conclude, a pick): 100/9 cm², checked by (25/3)(4/3). Confusions: 100/3 (e13_frac_square_den), 20/3 (e13_square_times2).',
+        'Never first: 100/9.',
+      ],
+      notationAfter: null,
+      skills: ['fractions-operations'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: k(c) = c² on [0, 4], the area of a square from its side; model side 7/3, area 49/9.' },
+      ],
+    },
+    e13Q4b: {
+      hybridOnly: true,
+      route: [
+        'Inequation (card rewrite, a pick): (x + 4)(x − 3) > (x − 1)². Confusions: ≥ (e13_strict_large), < (e13_ineq_reversed).',
+        'Solve (card solve, fn_equiv on ]3 ; +∞[ with sets): 3x > 13 ⇔ x > 13/3 (dividing by 3 > 0 keeps the sense).',
+        'Conclude (card conclude, a pick): S = ]13/3 ; +∞[. Confusions: ]3 ; +∞[ (e13_condition_only), 13/3 included (e13_bound_equal).',
+        'Never first: S.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'distributivity'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the same d(x) = 12x − 112, positive to the right of its zero 28/3.' },
+      ],
+    },
+  },
+  '1s-thales-3': {
+    th3Q1a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (card idea, a pick): Thalès in CBA from the vertex C, (KM) // (BA): CK/CB = CM/CA = KM/BA. Confusions: pieces in the denominator (mut.th3_rapport_morceaux), ratios from B (th3_sommet).',
+        'Compute (a line): CK = CL + LK = 8 (two pieces). Slip: CK = BK (mut.th3_mauvais_morceau).',
+        'Compute2, compute3 (lines): CM = 9 × 8/12 = 6, KM = 6 × 8/12 = 4. Slips: AC/3 = 3 (one piece, mut.th3_mauvais_morceau), the ratio upside down 13.5 (mut.th3_rapport_inverse). Conclude (a pick): CM = 6, KM = 4.',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem', 'parallel-lines'],
+      prerequisites: ['thales-theorem', 'parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle.',
+        },
+      ],
+    },
+    th3Q1b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): M ∈ [AC], so AM = AC − CM. Confusion: adding (mut.th3_somme).',
+        'Compute (a line): AM = 9 − 6 = 3, with CM = 6 from 1.a. Conclude (a pick): AM = 3 (M is not the midpoint).',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a segment [UV] = 20 cut at W (13 + 7), never 9 or 6.',
+        },
+      ],
+    },
+    th3Q2: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): Thalès in BCA from B, (LN) // (CA), BL = 8 so BL/BC = 2/3. Confusions: the ratio upside down, ratios from C.',
+        'Compute, compute2 (lines): BN = 6 × 8/12 = 4, LN = 9 × 8/12 = 6. Slip: one piece (AB/3, AC/3, mut.th3_mauvais_morceau).',
+        'Compute3: AN = AB − BN = 2. Slip: AB + BN (mut.th3_somme). Conclude (a pick): BN = 4, LN = 6, AN = 2.',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem', 'parallel-lines'],
+      prerequisites: ['thales-theorem', 'parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle.',
+        },
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a segment [UV] = 20 cut at W (13 + 7), never 9 or 6.',
+        },
+      ],
+    },
+    th3Q3a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): the converse of Thalès in ABC from A (the parallel is what we prove). Confusion: Thalès itself (th3_direct_reciproque).',
+        'Compute, compute2 (lines): AN/AB = 2/6 = 1/3, AM/AC = 3/9 = 1/3. Slip: AN/NB, AM/MC (mut.th3_rapport_morceaux).',
+        'Claim (a line): (MN) // (BC). Slip: (MN) // (AC) (mut.th3_mauvaise_droite). Conclude (a pick): two equal ratios, same order, converse. Confusion: one ratio alone (th3_un_rapport).',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem', 'parallel-lines'],
+      prerequisites: ['thales-theorem', 'parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: R S T with RP/RS = RQ/RT = 7/11 (RP = 7, RS = 11, RQ = 14, RT = 22).',
+        },
+      ],
+    },
+    th3Q3b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): now (MN) // (BC) is known, Thalès from A: NM/BC = AN/AB.',
+        'Compute (a line): MN = 12/3 = 4. Slips: AN/NB gives 6 (mut.th3_rapport_morceaux), inverse gives 36. Conclude (a pick): MN = 4.',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle.',
+        },
+      ],
+    },
+    th3Q3c: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): a non-crossed quadrilateral with two opposite sides parallel and of the same length is a parallelogram; (NM) // (KL) because (BC) is (KL). Confusion: parallel alone, a trapezoid (th3_parallelogramme_parallele).',
+        'Compute (a line): KL = BC/3 = 4 = NM. Claim (a line): NMLK parallélogramme; the pad has no word keys, so this line is written with a keyboard or a help fill chip only.',
+        'Conclude (a pick): parallel and equal, so parallelogram (not a losange: four equal sides would be needed).',
+      ],
+      notationAfter: null,
+      skills: ['parallel-lines'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a parallelogram E F G H with arrows and ticks on [EF] and [HG] (EF = HG = 7).',
+        },
+      ],
+    },
+    th3Q4a: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): J = B*C so BJ = 6, and BK = 4 < 6 < 8 = BL: J is between K and L.',
+        'Compute, compute2 (lines): JK = BJ − BK = 2, JL = BL − BJ = 2. Claim (a line): J = K*L.',
+        'Conclude (a pick): J ∈ [KL] and JK = JL. Confusion: equal distances alone (th3_milieu_distance).',
+      ],
+      notationAfter: null,
+      skills: ['parallel-lines'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a segment [UV] = 36 with its midpoint I between P and Q (IP = IQ = 7).',
+        },
+      ],
+    },
+    th3Q4b: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): Thalès in JBA from J, (KG₁) // (BA): JG₁/JA = JK/JB.',
+        'Compute (a line, given goal): JG1/JA = JK/JB = 2/6 = 1/3 (G₁ is typed G then 1). Slip: JK/KB = 1/2 (mut.th3_rapport_morceaux). Conclude (a pick): JG₁ = (1/3) JA, not 2/3 (ratios from A).',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle.',
+        },
+      ],
+    },
+    th3Q4c: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): Thalès in JCA from J, (LG₂) // (CA): JG₂/JA = JL/JC.',
+        'Compute (a line, given goal): JG2/JA = JL/JC = 2/6 = 1/3. Slip: JL/LC = 1/2 (mut.th3_rapport_morceaux). Conclude (a pick): JG₂ = (1/3) JA.',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle.',
+        },
+      ],
+    },
+    th3Q4d: {
+      hybridOnly: true,
+      route: [
+        'The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): G₁ and G₂ are on [JA] at the same distance from J, so one point; it is on (KM) and (LN), so it is G. Confusion: two different points (th3_deux_points).',
+        'Compute (a line): AG/AJ = 1 − 1/3 = 2/3. Slip: AG/AJ = JG/JA, measured from the wrong end (mut.th3_gravite_tiers).',
+        'Claim (a line): G centre de gravité de ABC (no word keys on the pad). Conclude (a pick): [AJ] is the median from A and AG = (2/3) AJ.',
+      ],
+      notationAfter: null,
+      skills: ['thales-theorem'],
+      prerequisites: ['thales-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'read-only model: a triangle R S T with medians [RI] and [SH] meeting at G (RI = 21, RG = 14, GI = 7).',
+        },
+      ],
+    },
+  },
+  '2s-t1-ch01-1': {
+    c21Q1a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): (u − v)² = u² − 2uv + v². Confusions: u² − v² (c21_square_two_terms), a plus in the middle.',
+        'Compute (card compute, num_exact): (√5 − 1)² = 5 − 2√5 + 1 = 6 − 2√5. Slips: 4 (mut.c21_square_two_terms), 6 (mut.c21_middle_term_lost).',
+        'Conclude (a pick): 6 − 2√5.',
+        'Never first: 6 − 2√5.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x² on [−3, 3] (a square is positive); model numbers (√6 − 1)² = 7 − 2√6, (√11 − 2)² (never √5, √3 or √7).' },
+      ],
+    },
+    c21Q1b: {
+      hybridOnly: true,
+      route: [
+        'Uses 1.a. Idea (card idea, a pick): A = √((√5 − 1)²) and √5 − 1 > 0. Confusions: √6 − √(2√5) (c21_root_of_difference), A = 1 − √5 (c21_root_sign).',
+        'Compute (card compute, num_radical): √(6 − 2√5) = √((√5 − 1)²) = √5 − 1. Slip: 1 − √5 (mut.c21_root_sign).',
+        'Conclude (a pick): A = √5 − 1.',
+        'Never first: A = √5 − 1.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x on [0, 40] (a root is never negative); model √(7 − 2√6) = √6 − 1 (never √5).' },
+      ],
+    },
+    c21Q2: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): multiply by the conjugate √5 + 1. Confusions: by √5 − 1 (c21_conjugate_sign), by √5.',
+        'B (card compute, num_power): 4(√5 + 1)/((√5 − 1)(√5 + 1)) = 4(√5 + 1)/4 = √5 + 1.',
+        'B − A (card compute2): (√5 + 1) − (√5 − 1) = 2. Slip: 2√5 (mut.c21_minus_parenthesis).',
+        'Conclude (a pick): B = √5 + 1 and B − A = 2.',
+        'Never first: B = √5 + 1.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x − 1,5 (a sign); model 5/(√6 − 1) = √6 + 1 and 1/(√2 + 1) = √2 − 1 (never √5, √3 or √7).' },
+      ],
+    },
+    c21Q3a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): 4 < 5 < 9. Confusions: the calculator (c21_calculator_proof), √5 = 5/2 (c21_root_is_half).',
+        'Encadrement (card compare, num_claim): √4 < √5 < √9, so 2 < √5 < 3.',
+        'Proof (card conclude, a chain): 4 < 5 < 9 (calc), then 2 < √5 < 3 (step 1 + the root keeps the order).',
+        'Never first: 2 < √5 < 3 with its reasons.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'radicals'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x on [0, 40] with 25 and 36 marked; model 5 < √30 < 6 (never √5 or √10).' },
+      ],
+    },
+    c21Q3b: {
+      hybridOnly: true,
+      route: [
+        'Uses 2 < √5 < 3 (3.a). Signs (card sign, a pick): 2 − √5 < 0 and 3 − √5 > 0. Confusion: both negative or both positive (c21_abs_sign).',
+        'Compute (card compute, abs_number): C = (√5 − 2) − (3 − √5) = 2√5 − 5. Slips: −1 (bars dropped, abs_sign_kept), 1 (mut.c21_minus_parenthesis).',
+        'Conclude (a pick): C = 2√5 − 5 (negative: it is a difference).',
+        'Never first: C = 2√5 − 5.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x − 1,5 (negative before 1,5); model |1 − √6| = √6 − 1 (never √5 or √7).' },
+      ],
+    },
+    c21Q4a: {
+      hybridOnly: true,
+      route: [
+        'Uses A (1.b) and B (2). Idea (card idea, a pick): MN = |x_N − x_M|. Confusions: the sum of abscissas (c21_distance_sum), the signed difference (c21_distance_sign).',
+        'EF (card compute, num_power): |(√5 + 1) − (√5 − 1)| = 2. KE (compute2): |−1| = 1. KF (compute3): 1.',
+        'Conclude (a pick): KE = KF and K between E and F, so K is the midpoint of [EF] (c21_midpoint_missed).',
+        'Never first: the three distances.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value', 'radicals'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: h(x) = |x − 0,5| on [−1, 2], the V of a distance; model points 1/4, 1 and 7/4 (never √5).' },
+      ],
+    },
+    c21Q4b1: {
+      hybridOnly: true,
+      route: [
+        'Uses KE = KF = 1 (4.a). Reading (card rewrite, a pick): |x − √5| = KM, so KM = 1. Confusions: OM (c21_distance_centre), one case only (c21_abs_one_case).',
+        'Solve (card solve, fn_equiv with set): x − √5 = 1 ou x − √5 = −1 ⟺ x = √5 + 1 ou x = √5 − 1.',
+        'Conclude (a pick): the points E and F. Confusion: the whole segment (c21_equal_vs_less).',
+        'Never first: E and F.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: h(x) = |x − 0,5| with −0,25 and 1,25 marked; model |x − 1/2| = 3/4 (never √5 or 1).' },
+      ],
+    },
+    c21Q4b2: {
+      hybridOnly: true,
+      route: [
+        'Uses 4.b equation. Reading (card rewrite, a pick): KM ≤ 1. Confusions: KM ≥ 1 (c21_ineq_reversed), only two points (c21_equal_vs_less).',
+        'Solve (card solve, fn_equiv with set): −1 ≤ x − √5 ≤ 1 ⟺ √5 − 1 ≤ x ≤ √5 + 1.',
+        'Conclude (a pick): the segment [EF], x ∈ [√5 − 1 ; √5 + 1]. Confusion: open brackets (c21_bracket_open).',
+        'Never first: the segment [EF].',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value', 'inequalities'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: h(x) = |x − 0,5|, the part under y = 0,75; model |x − 1/2| ≤ 3/4 (never √5). No IntervalBuilder: √5 ± 1 are not graduations.' },
+      ],
+    },
+    c21Q5a1: {
+      hybridOnly: true,
+      route: [
+        'Uses 2 < √5 < 3 (3.a). Idea (card idea, a pick): from 3.a, retract 2. Confusions: the calculator (c21_calculator_proof), only the middle member (c21_one_member).',
+        'Encadrement (card compare, num_claim, constant t): 2 − 2 < √5 − 2 < 3 − 2.',
+        'Conclude (a pick): 0 < t < 1.',
+        'Never first: 0 < t < 1.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = √x with 25 and 36; model 0 < √30 − 5 < 1 (never √5 or √10).' },
+      ],
+    },
+    c21Q5a2: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): multiply by the conjugate √5 + 2. Confusions: 1/√5 − 1/2 (c21_inverse_of_difference), the calculator.',
+        'Product (card compute, num_power): (√5 − 2)(√5 + 2) = 5 − 4 = 1. Slip: 9 (mut.c21_conjugate_plus).',
+        'Inverse (card compute2): 1/(√5 − 2) = (√5 + 2)/1 = √5 + 2.',
+        'Conclude (a pick): the product is 1, so 1/t = √5 + 2.',
+        'Never first: 1/t = √5 + 2.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['radicals'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = 1/x on [0,2, 4] with 0,5 and 2; model (√2 − 1)(√2 + 1) = 1 (never √5, √7 or √10).' },
+      ],
+    },
+    c21Q5b: {
+      hybridOnly: true,
+      route: [
+        'Uses 0 < t < 1 and 1/t = √5 + 2 (5.a). Idea (card idea, a pick): multiply t < 1 by t > 0. Confusions: the square is always bigger (c21_square_bigger), the calculator.',
+        'Order (card compare, num_claim): t² < t, t < √t, √t < 1 < 1/t, then t² < t < √t < 1/t.',
+        'Proof (card conclude, a chain of four): t² < t; t < √t; √t < 1/t (slip 1/t < √t, c21_inverse_keeps_order); the order.',
+        'Never first: the order of the four.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x − x² on [0, 1] with 0,5 marked, or g(x) = 1/x; model numbers 0,5 and 0,25 (never t).' },
+      ],
+    },
+    c21Q6a: {
+      hybridOnly: true,
+      route: [
+        'Uses 1/t = √5 + 2 (5.a). Idea (card idea, a pick): retract 2, then add 2. Confusion: inverting 0,236 < t < 0,237 without reversing (c21_inverse_keeps_order).',
+        't (card compare, num_bounds): 2,236 − 2 < √5 − 2 < 2,237 − 2, so 0,236 < t < 0,237.',
+        '1/t (card compare2, via √5 + 2): 4,236 < 1/t < 4,237.',
+        'Conclude (a pick): the two encadrements.',
+        'Never first: the two encadrements.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = 1/x (inverses reverse the order); model 1,414 < √2 < 1,415 (never √5, √7 or √10).' },
+      ],
+    },
+    c21Q6b: {
+      hybridOnly: true,
+      route: [
+        'Uses 0,236 < t < 0,237 (6.a). Idea (card idea, a pick): positive members, squaring keeps the order. Confusions: via 9 − 4√5, looser (c21_wrong_route), order reversed (c21_square_reverses).',
+        'Encadrement (card compare, num_bounds via (√5 − 2)²): 0,236² < t² < 0,237².',
+        'Conclude (a pick): 0,055696 < t² < 0,056169. Confusion: 0,472 (c21_square_as_double).',
+        'Never first: the encadrement of t².',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x² on [0, 1] (increasing there); model 0,414 < r < 0,415 (never t).' },
+      ],
+    },
+    c21Q6c: {
+      hybridOnly: true,
+      route: [
+        'Uses 0,055696 < t² < 0,056169 (6.b). Idea (card idea, a pick): par défaut = a ≤ t² < a + 0,01. Confusions: by excess (c21_default_excess), rounding = truncation (c21_round_truncate).',
+        'Encadrement (card compare, num_claim): 0,055 < 0,055696 < t² < 0,056169 < 0,06.',
+        'Conclude (a pick): 0,05 by default at 10⁻², arrondi 0,06.',
+        'Never first: the two values.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: g(x) = x near zero with 0,03 and 0,04 marked; model 0,0368 (never t²).' },
+      ],
+    },
+  },
+  '2s-gen-1': {
+    /*
+     * 2nde Sciences, généralités sur les fonctions (docs/exercises/2S-GEN-1.md).
+     * f(x) = (x² − 1)/(x² + 1): domain, images, antecedents, parity, the form
+     * 1 − 2/(x² + 1), variations by f(a) − f(b), minimum −1, no maximum (a proof
+     * by contradiction), extremums on [−2, 3], f(x) ≤ 3/5 and its reading.
+     * Hybrid lesson only; the engine computes and judges every value.
+     */
+    ge1Q1a: {
+      hybridOnly: true,
+      route: [
+        'f(x) = (x² − 1)/(x² + 1). Rewrite (card rewrite, a pick): only the denominator must not be 0. Confusion: the numerator x² − 1 (−1 and 1 removed).',
+        'Compare (card compare, a line): x² + 1 ≥ 1 > 0 for every real x.',
+        'Conclude (a pick): D_f = ℝ.',
+        'Never first: x² + 1 > 0.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'inequalities'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: the model parabola y = x² + 6 staying above the x-axis, lowest point at x = 0 (never f).' },
+      ],
+    },
+    ge1Q1b: {
+      hybridOnly: true,
+      route: [
+        'Replace (card replace, a pick): x is replaced in both places, (√3)² = 3.',
+        'Value (card value, a line): (3 − 1)/(3 + 1) = 2/4 = 1/2. Slip: (√3)² read as √3.',
+        'Conclude (a pick): f(√3) = 1/2. f(0) = −1 and f(2) = 3/5 are in the wording only; ask them aloud if he is quick.',
+      ],
+      notationAfter: null,
+      skills: ['radicals', 'fractions-operations'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model quotient h(x) = 5/(x² + 6) with its point above √a (never f).' },
+      ],
+    },
+    ge1Q1c: {
+      hybridOnly: true,
+      route: [
+        'Replace (card replace, a pick): the abscissa 3 goes into f, the ordinate 9/10 is compared.',
+        'Value (card value, a line): (9 − 1)/(9 + 1) = 8/10 = 4/5.',
+        'Conclude (a pick): 4/5 = 8/10 ≠ 9/10, C is not on the curve; close is not equal. A and B are on it by the same method.',
+      ],
+      notationAfter: null,
+      skills: ['fractions-operations', 'writing-conclusion'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model curve, a point and an hline at its ordinate passing beside the curve (never f).' },
+      ],
+    },
+    ge1Q2: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (card rewrite, a pick): multiply by x² + 1, which is > 0.',
+        'Solve (card solve, an ⇔ chain): 2(x² − 1) = x² + 1 ⇔ x² = 3 ⇔ x = −√3 ou x = √3. Slip: the negative root forgotten.',
+        'Conclude (a pick): the antecedents of 1/2 are −√3 and √3. k = 0 works the same (x² = 1).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'radicals'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model curve with an hline at the value; the intersections are the antecedents (never f).' },
+      ],
+    },
+    ge1Q2b: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (card rewrite, a pick): multiply by x² + 1 > 0.',
+        'Solve (card solve, an ⇔ chain): x² − 1 = x² + 1 ⇔ −1 = 1, always false.',
+        'Conclude (a pick): 1 has no antecedent (not x = 0, not ℝ). k = −1 gives 2x² = 0, one antecedent 0.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'radicals'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model curve and an hline at the value it never reaches (never f).' },
+      ],
+    },
+    ge1Q3: {
+      hybridOnly: true,
+      route: [
+        'Domain (card domain, a pick): ℝ is symmetric about 0.',
+        'f(−x) (card rewrite, a line from the formula): ((−x)² − 1)/((−x)² + 1) = (x² − 1)/(x² + 1). Write the expression, not f(x).',
+        'Conclude (a pick): f is even, its curve is symmetric about the y-axis (not about O).',
+      ],
+      notationAfter: null,
+      skills: ['domain-symmetric', 'function-parity'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: an even model with two points at −a and a at the same height (never f).' },
+      ],
+    },
+    ge1Q4a: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): x² − 1 = (x² + 1) − 2, then split the fraction.',
+        'Rewrite (card rewrite, a chain from f(x)): (x² − 1)/(x² + 1) = (x² + 1 − 2)/(x² + 1) = 1 − 2/(x² + 1). Slip: x² cancelled across a sum.',
+        'Conclude (a pick).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'fractions-operations'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model curve under the hline y = 1, the gap is the fraction (never f).' },
+      ],
+    },
+    ge1Q4b: {
+      hybridOnly: true,
+      route: [
+        'Uses 4.a. Idea (card idea, a pick): the 1s cancel and the order flips: 2/(b² + 1) − 2/(a² + 1).',
+        'Compute (card compute, a line): common denominator, a² − b² = (a − b)(a + b): 2(a − b)(a + b)/((a² + 1)(b² + 1)).',
+        'Conclude (a pick).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'fractions-operations'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model curve with two points at two abscissas a and b (never f).' },
+      ],
+    },
+    ge1Q4c: {
+      hybridOnly: true,
+      route: [
+        'Uses 4.b; the denominator is positive, so f(a) − f(b) has the sign of (a − b)(a + b).',
+        'Sign on [0, +∞[ (card sign, a line): 0 ≤ a ≤ b gives f(a) − f(b) ≤ 0, increasing. Sign on ]−∞, 0] (card sign2): f(a) − f(b) ≥ 0, decreasing.',
+        'Conclude (a pick): the table ↘ −1 ↗ with minimum −1 at 0. Confusion: the directions swapped.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'variation-table'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model curve with its lowest point at x = 0 (never f).' },
+      ],
+    },
+    ge1Q5a: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (card rewrite, a chain from the formula): (x² − 1)/(x² + 1) + 1 = 2x²/(x² + 1). Write the quotient, not f(x) + 1.',
+        'Compare (card compare, a line): 2x²/(x² + 1) ≥ 0.',
+        'Conclude (a pick): f(x) ≥ −1 and f(0) = −1, so −1 is the minimum; a minimum needs the bound and a point where it is reached.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'inequalities'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model curve touching an hline at its minimum once (never f).' },
+      ],
+    },
+    ge1Q5b: {
+      hybridOnly: true,
+      route: [
+        'Uses 4.a. Rewrite (card rewrite, a line): 1 − (1 − 2/(x² + 1)) = 2/(x² + 1).',
+        'Compare (card compare, a line): 2/(x² + 1) > 0, strict.',
+        'Conclude (a pick): f(x) < 1 for every x; 1 is never reached (question 2), so it is a bound, not a maximum.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'inequalities'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model curve approaching an hline from below (never f).' },
+      ],
+    },
+    ge1Q5b2: {
+      hybridOnly: true,
+      route: [
+        'Idea (card idea, a pick): b = |a| + 1, to the right of |a| where f increases.',
+        'Compute (card compute, a line with a): f(|a| + 1) − f(|a|) = 2(2|a| + 1)/(((|a| + 1)² + 1)(a² + 1)) by 4.b.',
+        'The proof by contradiction (card conclude, proof shape contradiction): suppose f has a maximum at a; f(|a|) = f(a) because f is even (q 3); the difference is > 0 (q 4.b); so f(|a| + 1) > f(a): absurd with the maximum. Confusions: the wrong supposition (no maximum supposed), f(|a|) = −f(a) (centre taken for the axis).',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value', 'algebraic-fractions'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: an increasing bounded model (e.g. 1 − 1/(x² + 1) on [0, +∞[) with a point always higher to the right (never f).' },
+      ],
+    },
+    ge1Q5c: {
+      hybridOnly: true,
+      route: [
+        'Uses the table of 4.c. Replace (card replace, a pick): compare f(−2), f(0) and f(3).',
+        'Value (card value, a line): f(3) = (9 − 1)/(9 + 1) = 4/5 (f(−2) = 3/5, f(0) = −1).',
+        'Conclude (a pick): max 4/5 at 3, min −1 at 0, not at an end.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'fractions-operations'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a parabola model on an interval with its two ends and its vertex marked (never f).' },
+      ],
+    },
+    ge1Q6a: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (card rewrite, a pick): multiply by 5(x² + 1) > 0, the sense is kept.',
+        'Solve (card solve, an ⇔ chain): 5(x² − 1) ≤ 3(x² + 1) ⇔ 2x² ≤ 8 ⇔ x² ≤ 4 ⇔ −2 ≤ x ≤ 2. Slip: x ≤ 2 only.',
+        'Conclude (a pick): S = [−2 ; 2], closed brackets.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'radicals'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'when needed: a model curve with an hline at the bound and its two intersection points (never f).' },
+      ],
+    },
+    ge1Q6b: {
+      hybridOnly: true,
+      route: [
+        'Look (card look, a pick), then the board shows the curve of f with the hline y = 3/5 (x_plot, FunctionPlot).',
+        'Read the value at 2 (card read1): 3/5. Read the solutions (card read2): S = [−2 ; 2], where the curve is on or under the line; A(−2, 3/5) and A′(2, 3/5) by parity.',
+        'Conclude (a pick). Confusions: reading above the line, or outside [−2, 2].',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-interpretation'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'already on the board: f with the hline y = 3/5 and the points at −2 and 2.' },
+      ],
+    },
+  },
+  '2s-fref-2': {
+    fr2Q1a: {
+      hybridOnly: true,
+      route: [
+        "φ(x) = 10x/(x − 10) for x ≠ 10. Idea (card c_idea, a pick): put 10 + 100/(x − 10) on one denominator or split 10x = 10(x − 10) + 100. Slip: adding numerators and denominators (fr2_add_denominators).",
+        "Rewrite (card c_rewrite, a chain of =): 10x/(x − 10) = (10(x − 10) + 100)/(x − 10) = 10 + 100/(x − 10).",
+        "Conclude (card c_conclude, a pick): true for every x ≠ 10. Confusion: x = 10 allowed (fr2_forbidden_value).",
+        "Never first: 10 + 100/(x − 10).",
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'reference-functions'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model k(x) = 7x/(x − 7) = 7 + 49/(x − 7) (focal length 7), never φ." },
+      ],
+    },
+    fr2Q1b: {
+      hybridOnly: true,
+      route: [
+        "φ(x) = 10 + 100/(x − 10): β + k/(x − α). Centre (card c_centre, two value lines): x_Ω = 10, y_Ω = 10. Slip: y_Ω = 100, k taken as β (fr2_k_as_beta); x_Ω = −10 (mut.asymptote_sign).",
+        "Asymptotes (card c_asymptotes, two value lines): x = 10 and y = 10.",
+        "Conclude (card c_conclude, a pick): H is a hyperbola of centre Ω(10 ; 10), asymptotes x = 10 and y = 10.",
+        "Never first: Ω(10 ; 10).",
+      ],
+      notationAfter: null,
+      skills: ['reference-functions'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model k(x) = 7 + 49/(x − 7) with its centre (7 ; 7) and its asymptotes, never φ." },
+      ],
+    },
+    fr2Q1c: {
+      hybridOnly: true,
+      route: [
+        "Difference (card c_difference, a chain of =): for 10 < a < b, φ(a) − φ(b) = 100/(a − 10) − 100/(b − 10) = 100(b − a)/((a − 10)(b − 10)).",
+        "Sign (card c_sign, a line): φ(a) > φ(b), every factor positive. Slip: φ(a) < φ(b) (mut.ineq_direction).",
+        "Conclude (card c_conclude, a pick): φ strictly decreasing on ]10 ; +∞[.",
+        "Never first: φ(a) > φ(b).",
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'inequalities'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model k with two points a < b, k(a) above k(b)." },
+      ],
+    },
+    fr2Q2a: {
+      hybridOnly: true,
+      route: [
+        "Rewrite (card c_rewrite, a chain of =): φ(x) − 10 = (10x − 10(x − 10))/(x − 10) = 100/(x − 10).",
+        "Compare (card c_compare, a line): φ(x) − 10 > 0 since x − 10 > 0. Slip: below (fr2_position_reversed), «not always true» (mut.ineq_false_somewhere).",
+        "Conclude (card c_conclude, a pick): H above the line y = 10 on ]10 ; +∞[.",
+        "Never first: H above y = 10.",
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'inequalities'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model k with its horizontal asymptote y = 7." },
+      ],
+    },
+    fr2Q2a2: {
+      hybridOnly: true,
+      route: [
+        "Look (card c_look, a pick): draw the two asymptotes first, then points of H. Confusion: points only.",
+        "Asymptotes (card c_place1, the grid): the vertical line x = 10 and the horizontal line y = 10 (comp CurveDraw).",
+        "Points (card c_place2, the grid): A(15 ; 30), B(20 ; 20), C(30 ; 15), computed with φ. Slip: images swapped (mut.curve_ratio_inverted).",
+        "Conclude (card c_conclude, a pick): H stays above y = 10 and falls toward it. No similar questions (a drawing).",
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'writing-interpretation'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model k(x) = 7x/(x − 7) = 7 + 49/(x − 7) (focal length 7), never φ." },
+      ],
+    },
+    fr2Q2b: {
+      hybridOnly: true,
+      route: [
+        "Rewrite (card c_rewrite, a chain of =): φ(x) − x = (10x − x(x − 10))/(x − 10) = x(20 − x)/(x − 10).",
+        "Compare (card c_compare, a line): φ(x) − x > 0 on ]10 ; 20[ (x > 0, 20 − x > 0, x − 10 > 0). Slip: below (fr2_position_reversed).",
+        "Conclude (card c_conclude, a pick): H above Δ on ]10 ; 20[, below on ]20 ; +∞[. Confusion: above everywhere (fr2_domain_forgotten).",
+        "Never first: x(20 − x)/(x − 10).",
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'inequalities'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model k with the line y = x, crossing at 14." },
+      ],
+    },
+    fr2Q2b2: {
+      hybridOnly: true,
+      route: [
+        "Equation (card c_rewrite, a pick): φ(x) = x ⇔ φ(x) − x = 0, the form of 2.b.",
+        "Solve (card c_solve, a chain of ⇔): φ(x) = x ⇔ x(20 − x)/(x − 10) = 0 ⇔ x = 20 (x = 0 refused, x > 10). Slip: x = 0 kept (fr2_domain_forgotten), a root dropped (fr2_root_dropped).",
+        "Conclude (card c_conclude, a pick): S = {20}, the object at 20 cm gives an image at 20 cm.",
+        "Never first: x = 20.",
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'writing-domain-check'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model k with y = x, the meeting point (14 ; 14)." },
+      ],
+    },
+    fr2Q3a: {
+      hybridOnly: true,
+      route: [
+        "γ = φ(x)/x, named g(x). Form (card c_form, a chain of =): 10x/(x(x − 10)) = 10/(x − 10) (given). Slip: x cancelled inside x − 10 (fr2_cancel_term).",
+        "Centre (card c_centre, two value lines): x_Ω = 10, y_Ω = 0. Slip: the centre of H again (fr2_k_as_beta).",
+        "Asymptotes (card c_asymptotes, two value lines): x = 10 and y = 0. Conclude (card c_conclude, a pick).",
+        "Never first: 10/(x − 10).",
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'algebraic-fractions'],
+      prerequisites: ['fractions-simplify'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model g(x) = 7/(x − 7) with centre (7 ; 0), never γ." },
+      ],
+    },
+    fr2Q3b: {
+      hybridOnly: true,
+      route: [
+        "Equation (card c_rewrite, a pick): «deux fois plus grande» means g(x) = 2. Confusion: g(x) = 1/2.",
+        "Solve (card c_solve, a chain of ⇔): 10/(x − 10) = 2 ⇔ x − 10 = 5 ⇔ x = 15. Slip: x = 5, x − 10 read as x (fr2_domain_forgotten).",
+        "Conclude (card c_conclude, a pick): the object at 15 cm.",
+        "Never first: x = 15.",
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'algebraic-fractions'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model g(x) = 7/(x − 7) with the line y = 1/3." },
+      ],
+    },
+    fr2Q3b2: {
+      hybridOnly: true,
+      route: [
+        "Replace (card c_replace, a pick): the image is at φ(15), not γ. Confusion: g(15).",
+        "Value (card c_value, a line): φ(15) = 10×15/(15 − 10) = 30. Slip: x = 10 put in (fr2_forbidden_value).",
+        "Conclude (card c_conclude, a pick): the image at 30 cm.",
+        "Never first: 30.",
+      ],
+      notationAfter: null,
+      skills: ['reference-functions'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model k(x) = 7x/(x − 7) = 7 + 49/(x − 7) (focal length 7), never φ." },
+      ],
+    },
+    fr2Q4a: {
+      hybridOnly: true,
+      route: [
+        "d(x) named h(x) = x + φ(x). Idea (card c_idea, a pick): one denominator x − 10. Slip: fr2_add_denominators.",
+        "Rewrite (card c_rewrite, a chain of =): h(x) = (x(x − 10) + 10x)/(x − 10) = x²/(x − 10).",
+        "Conclude (card c_conclude, a pick): h(x) = x²/(x − 10) for x > 10.",
+        "Never first: x²/(x − 10).",
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions'],
+      prerequisites: ['fractions-operations', 'distributivity'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model x²/(x − 7), never h." },
+      ],
+    },
+    fr2Q4b: {
+      hybridOnly: true,
+      route: [
+        "Rewrite (card c_rewrite, a chain of =): h(x) − 40 = (x² − 40x + 400)/(x − 10) = (x − 20)²/(x − 10).",
+        "Compare (card c_compare, a line): h(x) − 40 ≥ 0, a square over a positive. Slip: > instead of ≥ (mut.strict_needed).",
+        "Conclude (card c_conclude, a pick): the distance is at least 40 cm, reached at x = 20 (the minimum).",
+        "Never first: (x − 20)².",
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'inequalities'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model x²/(x − 7) with the line y = 28 and its lowest point (14 ; 28)." },
+      ],
+    },
+    fr2Q4c: {
+      hybridOnly: true,
+      route: [
+        "Equation (card c_equation, a pick): h(x) = 45 ⇔ x² − 45x + 450 = 0 (x > 10).",
+        "Δ (card c_delta, a line): Δ = 45² − 4×450 = 225. Roots (card c_roots, a line): x1 = 15 et x2 = 30. Slip: one root kept (fr2_root_dropped).",
+        "Conclude (card c_conclude, a pick): two positions, 15 cm and 30 cm, both > 10.",
+        "Never first: 15 and 30.",
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model x² − 21x + 98 with its roots 7 and 14." },
+      ],
+    },
+    fr2Q4c2: {
+      hybridOnly: true,
+      route: [
+        "Equation (card c_equation, a pick): h(x) = 35 ⇔ x² − 35x + 350 = 0.",
+        "Δ (card c_delta, a line): Δ = 35² − 4×350 = −175 < 0. Roots (card c_roots, a pick): none. Slip: roots computed anyway (fr2_delta_negative).",
+        "Conclude (card c_conclude, a pick): no position; 35 < 40, the minimum of 4.b.",
+        "Never first: no solution.",
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'writing-interpretation'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model x² − 5x + 11, above the axis." },
+      ],
+    },
+  },
+  '3s-gp-tr-6': {
+    tr6A1: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): the shape sin p cos q − cos p sin q is sin(p − q), with p = 2x and q = 3x.",
+        "Rewrite (card c_rewrite, a line): sin 2x cos 3x − cos 2x sin 3x = sin(2x − 3x) = sin(−x) = −sin x. Slip: sin 5x, the sum formula (mut.tr6_sum_for_difference).",
+        "Conclude (card c_conclude, a pick): answer b), −sin x.",
+        "Never first: b) or −sin x.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin on [−π, π] drawn by sign, to show sin(−x) = −sin x." },
+      ],
+    },
+    tr6A2: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): remove one full turn, 7π/2 = 3π/2 + 2π.",
+        "Rewrite (card c_rewrite, a line): cos(x + 3π/2) = cos x cos(3π/2) − sin x sin(3π/2) = sin x. Slip: sin(3π/2) taken as 1, giving −sin x (mut.tr6_sin_bottom).",
+        "Conclude (card c_conclude, a pick): answer a), sin x.",
+        "Never first: a) or sin x.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos over several turns, to show the period 2π; never the question's angle." },
+      ],
+    },
+    tr6A3: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): cos² a − sin² a = cos 2a (not 1, which is the sum of squares).",
+        "Compute (card c_compute, a line): cos²(π/8) − sin²(π/8) = cos(π/4) = √2/2. Slip: 1 (mut.tr6_squares_minus).",
+        "Conclude (card c_conclude, a pick): answer a), √2/2.",
+        "Never first: √2/2.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos 2x, the same curve as cos²x − sin²x; the model angle is π/6." },
+      ],
+    },
+    tr6A4: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): (a + b)² = a² + 2ab + b², the double product included.",
+        "Rewrite (card c_rewrite, a line): (sin x + cos x)² = sin²x + 2 sin x cos x + cos²x = 1 + sin 2x. Slip: 1, the double product forgotten (mut.tr6_square_no_double).",
+        "Conclude (card c_conclude, a pick): answer b), 1 + sin 2x.",
+        "Never first: 1 + sin 2x.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry', 'distributivity'],
+      prerequisites: ['distributivity'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin²x + cos²x, a flat line at 1." },
+      ],
+    },
+    tr6B1: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): cos² a + sin² a = 1. Sign (card c_sign, a pick): cos a < 0 on ]π/2, π[.",
+        "Compute (card c_compute, a line): cos a = −√(1 − 9/25) = −4/5. Slip: 4/5, the sign forgotten (mut.tr6_sign_from_interval).",
+        "Compute (card c_compute2, a line): tan a = sin a / cos a = −3/4. Slip: cos/sin (mut.tr6_tan_inverted).",
+        "Conclude (card c_conclude, a pick): cos a = −4/5 and tan a = −3/4.",
+        "Never first: −4/5 or −3/4.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos on [0, π] drawn by sign (below the axis after π/2); tan on ]π/2, π[. Model angle: sin b = 8/17." },
+      ],
+    },
+    tr6B2: {
+      hybridOnly: true,
+      route: [
+        "Uses cos a = −4/5 from B1. Idea (card c_idea, a pick): sin 2a = 2 sin a cos a, cos 2a = cos² a − sin² a.",
+        "Compute (card c_compute, a line): sin 2a = −24/25. Slip: the factor 2 forgotten (mut.tr6_double_forgot_two); sin 2a = 2 sin a (tr6_double_angle_times).",
+        "Compute (card c_compute2, a line): cos 2a = 7/25. Slip: sin² − cos² (mut.tr6_cos_double_order). Compute (card c_compute3, a line): tan 2a = −24/7.",
+        "Conclude (card c_conclude, a pick): the three values.",
+        "Never first: −24/25, 7/25 or −24/7.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos 2x on [0, π] drawn by sign; the model angle b with sin b = 8/17." },
+      ],
+    },
+    tr6B3: {
+      hybridOnly: true,
+      route: [
+        "Uses cos a = −4/5 from B1. Idea (card c_idea, a pick): cos(p + q) = cos p cos q − sin p sin q; sin(p − q) = sin p cos q − cos p sin q.",
+        "Compute (card c_compute, a line): cos(a + π/3) = −(4 + 3√3)/10. Slip: + between the products (mut.tr6_addition_sign); cos a + cos(π/3) (tr6_cos_linear).",
+        "Compute (card c_compute2, a line): sin(a − π/4) = 7√2/10.",
+        "Conclude (card c_conclude, a pick): the two values.",
+        "Never first: either value.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos and sin on [0, π]; the model is cos(b − π/6) with sin b = 8/17." },
+      ],
+    },
+  },
+  '2s-fref-3': {
+    fr3Q1a: {
+      hybridOnly: true,
+      route: [
+        'f(x) = (2x + 1)/(x − 1). Condition (card c_rewrite, a pick): the denominator x − 1 ≠ 0. Confusion: the numerator 2x + 1 ≠ 0 (fr3_forbidden_numerator).',
+        'Solve (card c_solve, a chain of ⇔): x − 1 = 0 ⇔ x = 1. Conclude (card c_conclude, a pick): D = ]−∞ ; 1[ ∪ ]1 ; +∞[; confusion: a half-line (fr3_domain_half_line).',
+        'Never first: D = ℝ minus 1.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model h(x) = (x + 5)/(2x + 3), cut at x = −3/2 and crossing the x-axis at −5 with no hole; never f.' },
+      ],
+    },
+    fr3Q1b: {
+      hybridOnly: true,
+      route: [
+        'Idea (card c_idea, a pick): write 2x + 1 = 2(x − 1) + 3, then split the fraction. Slip: adding the denominators (fr3_add_denominators).',
+        'Rewrite (card c_rewrite, a chain of =): f(x) = (2(x − 1) + 3)/(x − 1) = 2 + 3/(x − 1). Conclude (card c_conclude, a pick).',
+        'Never first: 2 + 3/(x − 1) is in the question; never write the split line for him.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'algebraic-fractions'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = (4x + 1)/(x + 3) = 4 − 11/(x + 3), both curves on one picture; never f.' },
+      ],
+    },
+    fr3Q1c: {
+      hybridOnly: true,
+      route: [
+        'From f(x) = 2 + 3/(x − 1): C is the image of y = 3/x by the translation of vector (1 ; 2).',
+        'Centre (card c_centre, two bare value lines): (1) then (2), Ω(1 ; 2). Asymptotes (card c_asymptotes, two bare value lines): x = 1 then y = 2, typed (1) and (2). Slips: the axes swapped (fr3_axes_swapped), k = 3 taken as β (fr3_k_as_beta).',
+        'Conclude (card c_conclude, a pick). Never first: Ω(1 ; 2).',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model k(x) = 4 − 11/(x + 3) with its dashed asymptotes x = −3 and y = 4 and its centre; never f.' },
+      ],
+    },
+    fr3Q2a: {
+      hybridOnly: true,
+      route: [
+        'a and b in D. Idea (card c_idea, a pick): use the reduced form 2 + 3/(x − 1), the 2 cancels.',
+        'Compute (card c_compute, a chain of =): f(a) − f(b) = 3/(a − 1) − 3/(b − 1) = 3(b − a)/((a − 1)(b − 1)). Slip: f(b) − f(a), the order reversed (fr3_difference_order).',
+        'Conclude (card c_conclude, a pick).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'fractions-operations'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: two points a < b on the same branch of the model k, to show what f(a) − f(b) compares; never f.' },
+      ],
+    },
+    fr3Q2b: {
+      hybridOnly: true,
+      route: [
+        'With a < b in the same interval: b − a > 0 and (a − 1)(b − 1) > 0 (same sign).',
+        'Left of 1 (card c_sign, a line): f(a) > f(b). Right of 1 (card c_sign2, a line): f(a) > f(b). Slip: the sign of a value taken for the sign of the difference (fr3_value_sign).',
+        'Conclude (card c_conclude, a pick): decreasing on ]−∞ ; 1[ and on ]1 ; +∞[, a double bar at 1. Confusions: decreasing on the union (fr3_decreasing_on_union), the table without its double bar (fr3_table_no_bar).',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'variation-table'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: f with a point on each side of 1, f(0) = −1 < f(2) = 5, to show why the union is not decreasing.' },
+      ],
+    },
+    fr3Q3: {
+      hybridOnly: true,
+      route: [
+        'How to compute (card c_look, a pick): replace x in f(x).',
+        'Points (card c_place1, on the grid, decimals): A(−2 ; 1) B(−1 ; 0.5) C(0 ; −1) D(2 ; 5) E(3 ; 3.5) F(4 ; 3). Slip: a point with no ordinate (fr3_point_no_ordinate).',
+        'Asymptotes (card c_place2, two lines on the grid): x = 1 and y = 2. Reading (card c_conclude, a pick). No similar question.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'fractions-operations'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: the model m(x) = 42/(x + 1), a few of its points placed; never the points of f.' },
+      ],
+    },
+    fr3Q4a: {
+      hybridOnly: true,
+      route: [
+        'D′: y = x − 1. The line (card c_look, a pick): two points of D′, e.g. (0 ; −1) and (1 ; 0).',
+        'D′ on the grid (card c_place1): typed (D) (the grid refuses a prime). The crossing points (card c_place2): A(0 ; −1), B(4 ; 3).',
+        'Reading (card c_conclude, a pick). No similar question.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'writing-interpretation'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'GridPlacer', when: 'help: the model m(x) = 42/(x + 1) with the line y = x, crossing at 6 and −7; never f.' },
+      ],
+    },
+    fr3Q4b: {
+      hybridOnly: true,
+      route: [
+        'Condition (card c_rewrite, a pick): x ≠ 1 before multiplying. Confusion: forgetting it (fr3_forbidden_kept), or forbidding 0 (fr3_forbidden_zero).',
+        'Solve (card c_solve, a chain of ⇔): f(x) = x − 1 ⇔ 2x + 1 = (x − 1)² ⇔ x² − 4x = 0 ⇔ x(x − 4) = 0 ⇔ S = {0 ; 4}.',
+        'Conclude (card c_conclude, a pick): the points of 4.a. Never first: S = {0 ; 4}.',
+      ],
+      notationAfter: null,
+      skills: ['reference-functions', 'polynomials'],
+      prerequisites: ['polynomials'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the model m(x) = 42/(x + 1) and y = x, the crossing points at 6 and −7; never f.' },
+      ],
+    },
+    fr3Q4c: {
+      hybridOnly: true,
+      route: [
+        'The paper writes f(x) − (x − 1); the board calls it g(x). Idea (card c_idea, a pick): one denominator x − 1.',
+        'Rewrite (card c_rewrite, a chain of =): g(x) = (2x + 1 − (x − 1)²)/(x − 1) = (−x² + 4x)/(x − 1) = x(4 − x)/(x − 1).',
+        'Conclude (card c_conclude, a pick).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'polynomials'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: the gap between the model curve m and the line y = x, as a curve of its own; never g.' },
+      ],
+    },
+    fr3Q4c2: {
+      hybridOnly: true,
+      route: [
+        'The zeros (card c_values, a pick): 0, 4 and the forbidden 1.',
+        'Table (card c_table, TableBuilder line): rows x, 4 − x, x − 1, then g(x) = + 0 − ‖ + 0 −. Solve (card c_solve): g(x) > 0 ⇔ S = ]−∞ ; 0[ ∪ ]1 ; 4[.',
+        'Conclude (card c_conclude, a pick): C above D′ where g > 0, below where g < 0. Confusion: the position reversed (fr3_position_reversed). Never first: the table.',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'inequalities'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        { name: 'TableBuilder', when: 'help: the sign table of the model (x + 3)(x − 2)/(x + 1); never the table of g.' },
+      ],
+    },
+  },
+  '4s-primitives-ex2': {
+    pr21a: {
+      hybridOnly: true,
+      route: [
+        'Show that F′(x) = [5ax² + (4a + 3b)x + 2b + c]/(2√(x + 1)) for F(x) = (ax² + bx + c)√(x + 1), x > −1. Letter (card idea, a pick): the product rule with (√u)′ = u′/(2√u). Write (card compute, lines): F′ with the letters a, b, c kept, down to the printed form; the printed form copied alone is not credited. Conclude (card conclude, a pick): the form holds for every x > −1.',
+        'F′(x) = (2ax + b)√(x + 1) + (ax² + bx + c)/(2√(x + 1)), then everything over 2√(x + 1). a, b, c are numbers: never derive them, never give them values here. Confusions: (uv)′ = u′v′ (pr2_product_as_product); (√(x + 1))′ = 1/√(x + 1) (pr2_sqrt_half); saying F is already a primitive of f (pr2_too_early).',
+        'Never first: the full calculation.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'powers-rules'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model w(x) = (x² + 3)√x (name w, x0 = 1): the product rule, then over 2√x, w′(x) = (5x² + 3)/(2√x); never F of the exercise',
+        },
+      ],
+    },
+    pr21b: {
+      hybridOnly: true,
+      route: [
+        'Find a, b, c so that F is a primitive of f. Letter (card method, a pick): F′ = f, f written over 2√(x + 1), the numerators equal for every x, identify the coefficients. Write (card solve, lines): 5a = 2, 4a + 3b = 0, 2b + c = 0, one equation per line, ending with the triplet S = {(a ; b ; c)}. Conclude (card conclude, a pick): F(x) with the numbers.',
+        'a = 2/5, b = −8/15, c = 16/15, so F(x) = (2/15)(3x² − 4x + 8)√(x + 1). Confusions: comparing with x² instead of 2x² (pr2_numerator_half); one value of x only (pr2_one_value); b with the wrong sign (pr2_coef_sign). The three values on one line separated by commas are not read: one equation per line, or the triplet.',
+        'Never first: the three equations or the values.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model p(x) = 3x² − 7 (name p): two expressions equal for every x have the same coefficients; never F or f of the exercise',
+        },
+      ],
+    },
+    pr22a: {
+      hybridOnly: true,
+      route: [
+        'Write H(x), the primitive of f that vanishes at 0. Letter (card form, a pick): H = F + k. Write (card constant, a line): the bare value of k, not «k = …». Write (card result, a line): H(x). Conclude (card conclude, a pick): the only primitive vanishing at 0.',
+        'F(0) = 16/15 (√1 = 1, 8 × 2/15), so k = −16/15 and H(x) = (2/15)(3x² − 4x + 8)√(x + 1) − 16/15. Confusions: H = F (pr2_forget_constant); k = +16/15 (pr2_constant_sign); k added to f (pr2_primitive_vs_function).',
+        'Never first: k or H(x).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model W(x) = (x + 5)√(x + 1), value 5 at 0, then W − 5 (name V) through 0, marker point at 0: the condition picks one curve of the family; never H of the exercise',
+        },
+      ],
+    },
+    pr22b: {
+      hybridOnly: true,
+      route: [
+        'Without H(x), find the variations and the sign of H. Letter (card sign, a pick): H′ = f = x²/√(x + 1) ≥ 0, zero only at 0. Letter (card ends, a pick): H(0) = 0 from the statement. Prove (card table, a proof chain of 3 steps): H′ ≥ 0 (the statement: H is a primitive), H strictly increasing (an.signe-derivee), then the sign (H(0) = 0 and an.signe-monotone-zero).',
+        'H < 0 on ]−1, 0[, H(0) = 0, H > 0 on ]0, +∞[. Confusions: deriving H(x) again (pr2_derive_again); x² negative for x < 0 (pr2_square_negative); f(0) = 0 taken for H(0) = 0 (pr2_condition_on_f); increasing so positive (pr2_increasing_positive). No similar questions.',
+        'Never first: the sign of H.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model g(x) = x³ − 8 (name g, colorBySign, point at 2): it climbs and crosses zero once, negative before, positive after; never H of the exercise',
+        },
+      ],
+    },
+    pr23: {
+      hybridOnly: true,
+      route: [
+        'Find a primitive of k(x) = (x² − 2)/√(x + 1). Letter (card form, a pick): k = f − 2/√(x + 1). Write (card primitive, a line): K(x) = …, any constant number is right; «+ k» is not read because k is the function. Conclude (card conclude, a pick): K is a primitive of k on ]−1, +∞[.',
+        'A primitive of 1/√(x + 1) is 2√(x + 1), so K(x) = F(x) − 4√(x + 1) = (2/15)(3x² − 4x + 8)√(x + 1) − 4√(x + 1). Confusions: k = f − 2 (pr2_split_wrong); primitive of numerator over primitive of denominator (pr2_quotient_split); 2√(x + 1) instead of 4√(x + 1) (pr2_root_half).',
+        'Never first: the primitive itself.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'TangentSlope',
+          when: 'a model w(x) = 6√(x + 2) (name w, x0 = 2): its slope is 3/√(x + 2); never K of the exercise',
+        },
+      ],
+    },
+  },
+  '3s-etude-ex2': {
+    /*
+     * 3ème Maths and Sc. exp., exemples d'étude de fonctions
+     * (docs/exercises/3S-ETUDE-EX2.md). Circle Γ, centre Ω(−1, 0), radius 3;
+     * M(x, 0); MT the tangent length. f(x) = √(x² + 2x − 8) = MT,
+     * D_f = ]−∞, −4] ∪ [2, +∞[, axis x = −1, vertical half-tangents at 2 and
+     * −4, asymptotes y = x + 1 (+∞) and y = −x − 1 (−∞), MT = 4 at x = 4 and
+     * x = −6. Hybrid lesson only; the engine computes and judges every value.
+     */
+    et2Q1a: {
+      hybridOnly: true,
+      route: [
+        'Distance (a pick): ΩM = |x + 1|, both points on the x-axis; M on or outside Γ means ΩM ≥ 3.',
+        'Solve (one line): |x + 1| ≥ 3 ⇔ x + 1 ≤ −3 ou x + 1 ≥ 3 ⇔ x ≤ −4 ou x ≥ 2 ⇔ S = ]−∞; −4] ∪ [2; +∞[. Slips: |x − 1| (centre sign), ≤ instead of ≥ (inside/outside), open brackets.',
+        'Conclude (a pick): the union with closed brackets (on Γ is allowed).',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value', 'inequalities'],
+      prerequisites: [],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model |x − 7| with the line y = 9: the solutions are where the curve is above the line, on both sides; never f',
+        },
+      ],
+    },
+    et2Q1b: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): (MT) tangent at T is perpendicular to [ΩT], so ΩTM is right-angled at T; Pythagore ΩM² = ΩT² + MT². Confusions: MT taken as hypotenuse (et2_pyth_hypotenuse), lengths subtracted without squares (et2_pyth_no_square).',
+        'Rewrite (one line): MT = √((x − (−1))² − 3²) = √(x² + 2x + 1 − 9) = √(x² + 2x − 8). Slip: (x + 1)² = x² + 1 (et2_square_of_sum).',
+        'Conclude (a pick): true for every x of 1.a, and for M on Γ too (MT = 0). Confusion: one side only (et2_one_side).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'writing-conclusion'],
+      prerequisites: ['absolute-value'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'a model h(x) = √(x² − 10x + 21), the tangent length from N(x, 0) to the circle of centre K(5, 0) and radius 2',
+        },
+      ],
+    },
+    et2Q2a: {
+      hybridOnly: true,
+      route: [
+        'Condition (a pick): f(x) exists ⇔ x² + 2x − 8 ≥ 0.',
+        'Solve (one line): x² + 2x − 8 ≥ 0 ⇔ (x − 2)(x + 4) ≥ 0 ⇔ x ≤ −4 ou x ≥ 2 ⇔ S = ]−∞; −4] ∪ [2; +∞[. Slips: the sign between the roots, a strict inequality.',
+        'Conclude (a pick): D_f, the same set as in 1.a.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'sign-of-product'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model x² − 6x and √(x² − 6x): the root exists only where the parabola is above the axis' },
+      ],
+    },
+    et2Q2b: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): x = a is an axis when 2a − x is in D_f and f(2a − x) = f(x); here 2a − x = −2 − x.',
+        'Rewrite (one line): f(−2 − x) = √((−2 − x)² + 2(−2 − x) − 8) = √(4 + 4x + x² − 4 − 2x − 8) = √(x² + 2x − 8). Slip: the minus of 2(−2 − x) lost (et2_minus_bracket).',
+        'Conclude (a pick): Δ is an axis of 𝒞; geometrically, two points M symmetric about Ω give the same MT.',
+      ],
+      notationAfter: null,
+      skills: ['domain-symmetric', 'distributivity'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model √(x² − 6x) with its axis x = 3' },
+      ],
+    },
+    et2Q3a: {
+      hybridOnly: true,
+      route: [
+        'Rate (one line): lim(x→2⁺) (f(x) − f(2))/(x − 2) = lim (x + 4)/√(x² + 2x − 8) (conjugate, then x − 2 simplified).',
+        'Limit (one line): the same, = +∞.',
+        'Interpret (a pick): f not derivable at 2 on the right; 𝒞 has a vertical half-tangent at (2, 0). Confusions: «f(2) = 0 so derivable», the infinite rate read as an asymptote.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'limit-at-a-point'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model √(x² − 6x) near the end of its domain: the secant gets steep' },
+      ],
+    },
+    et2Q3b: {
+      hybridOnly: true,
+      route: [
+        'Rate (one line): lim(x→−4⁻) (f(x) − f(−4))/(x + 4) = lim (x − 2)/√(x² + 2x − 8).',
+        'Limit (one line): the same, = −∞ (deduced from 3.a by the axis x = −1).',
+        'Interpret (a pick): vertical half-tangent at (−4, 0). Confusion: the side of −4.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'limit-at-a-point'],
+      prerequisites: ['domain-symmetric'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model √(x² − 6x) near its left end' },
+      ],
+    },
+    et2Q4a: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): (√u)′ = u′/(2√u) where u > 0.',
+        'u′ (one line): 2x + 2.',
+        'Derive (one line): 2(x + 1)/(2√(x² + 2x − 8)) = (x + 1)/√(x² + 2x − 8); the board judges on ]2, +∞[, the same formula holds on ]−∞, −4[. Slips: u′ forgotten (et2_inner_forgotten), the 2 forgotten (et2_half_forgotten).',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'quotient-rule'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'TangentSlope', when: 'on a model √(x² − 6x): the slope of the tangent is f′' },
+        { name: 'FunctionPlot', when: 'a model x² − 6x, its slope gives u′' },
+      ],
+    },
+    et2Q4b1: {
+      hybridOnly: true,
+      route: [
+        'Form (a pick): at +∞, x² + 2x − 8 → +∞, no forme indéterminée.',
+        'Limit (one line): lim(x→+∞) f(x) = +∞.',
+        'Interpret (a pick): MT grows without end; no horizontal asymptote. Confusion: a horizontal line from an infinite limit.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'forme-indeterminee'],
+      prerequisites: [],
+      components: [
+        { name: 'FunctionPlot', when: 'a model √(x² − 6x + 18) far away: no horizontal line' },
+      ],
+    },
+    et2Q4b2: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (one line): lim(x→−∞) f(x) = lim √(x²(1 + 2/x − 8/x²)).',
+        'Limit (one line): = +∞ (or by the axis x = −1 from 4.b1).',
+        'Interpret (a pick): MT grows without end on the left too. Confusion: a negative limit for a root.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'forme-indeterminee'],
+      prerequisites: ['domain-symmetric'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model √(x² − 6x + 18) far on the left' },
+      ],
+    },
+    et2Q4b3: {
+      hybridOnly: true,
+      route: [
+        'Sign (a pick): f′(x) has the sign of x + 1: negative on ]−∞, −4[, positive on ]2, +∞[.',
+        'Ends (a pick): +∞ at both ends, 0 at −4 and 2, nothing between −4 and 2.',
+        'Table (a pick): decreasing on ]−∞, −4], increasing on [2, +∞[. Confusions: a sign change at −1 inside the gap, the gap filled.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'derivative-meaning'],
+      prerequisites: ['limit-at-infinity'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model g(x) = √(x² − 4) and its derivative x/√(x² − 4): below zero on the left, above on the right, nothing between −2 and 2' },
+      ],
+    },
+    et2Q5a: {
+      hybridOnly: true,
+      route: [
+        'Rule (a pick): develop the right side and compare.',
+        'Rewrite (one line): (x + 1)² − 9 = x² + 2x + 1 − 9 = x² + 2x − 8. Slip: (x + 1)² = x² + 1 (et2_square_of_sum).',
+        'Conclude (a pick): the identity holds for every real x.',
+      ],
+      notationAfter: null,
+      skills: ['domain-symmetric', 'algebraic-fractions'],
+      prerequisites: [],
+      components: [],
+    },
+    et2Q5b: {
+      hybridOnly: true,
+      route: [
+        'Idea (a pick): multiply by the conjugate f(x) + x + 1 (positive for x ≥ 2).',
+        'Rewrite (one line): f(x) − (x + 1) = (x² + 2x − 8 − (x + 1)²)/(f(x) + x + 1) = −9/(f(x) + x + 1), with 5.a. Slip: the conjugate written with a plus (et2_conj_plus).',
+        'Conclude (a pick): true for every x ≥ 2.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'writing-domain-check'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model √(x² − 6x + 18) − (x − 3): it shrinks to 0' },
+      ],
+    },
+    et2Q5c: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (one line): lim(x→+∞) (f(x) − (x + 1)) = lim −9/(√(x² + 2x − 8) + x + 1).',
+        'Limit (one line): = 0.',
+        'Interpret (a pick): D: y = x + 1 is an asymptote at +∞. Position (a pick): f(x) − (x + 1) < 0, so 𝒞 is below D on [2, +∞[. Confusions: the numerator −9 taken for the limit, above/below swapped.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'limit-at-infinity'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        { name: 'FunctionPlot', when: 'f(x) − (x + 1) on [2, 30]: negative, tending to 0' },
+      ],
+    },
+    et2Q5d1: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (one line): lim(x→−∞) (f(x) − (−x − 1)) = lim −9/(√(x²(1 + 2/x − 8/x²)) − x − 1).',
+        'Limit (one line): = 0.',
+        'Interpret (a pick): D′: y = −x − 1 is an asymptote at −∞; (a pick) D′ is the image of D by the symmetry of axis Δ. Confusion: the image by O.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'limit-at-infinity'],
+      prerequisites: ['domain-symmetric'],
+      components: [
+        { name: 'FunctionPlot', when: 'f(x) + x + 1 on [−30, −4]: tending to 0' },
+      ],
+    },
+    et2Q5d2: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (one line): MT − ΩM = √(x² + 2x − 8) − |x + 1|; at +∞ this is −9/(√(x² + 2x − 8) + x + 1).',
+        'Limit (one line): = 0 (−∞ by symmetry, said in words).',
+        'Interpret (a pick): far from Ω, MT and ΩM are almost equal. Confusions: MT tends to the radius 3, MT = ΩM exactly.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'limit-at-infinity'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: '√(x² + 2x − 8) − |x + 1| on [2, 30]: tending to 0' },
+      ],
+    },
+    et2Q6: {
+      hybridOnly: true,
+      route: [
+        'Lines (a pick): the two asymptotes D and D′ and the circle Γ; no vertical asymptote.',
+        'Symmetry (a pick): 𝒞 symmetric about Δ: x = −1.',
+        'Curve (a pick): two branches, vertical half-tangents at (−4, 0) and (2, 0), going up to the asymptotes, nothing between. Confusions: a vertical asymptote x = −1, the branches joined.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'asymptote-interpretation'],
+      prerequisites: ['domain-symmetric'],
+      components: [
+        { name: 'FunctionPlot', when: 'f on [−10, 8] with points at −4, 2, 4, −6 (only 𝒞; Γ, D, D′ said in words); a model g(x) = √(x² − 4) in help' },
+      ],
+    },
+    et2Q7a: {
+      hybridOnly: true,
+      route: [
+        'Rewrite (a pick): MT = 4 ⇔ x² + 2x − 8 = 16 on D_f (both sides positive, squared).',
+        'Solve (one line): x² + 2x − 8 = 16 ⇔ x² + 2x − 24 = 0 ⇔ (x − 4)(x + 6) = 0 ⇔ x = 4 ou x = −6 ⇔ S = {−6; 4}. Slips: only one side squared, one point only.',
+        'Conclude (a pick): M₁(4, 0) and M₂(−6, 0), both in D_f.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'product-zero'],
+      prerequisites: ['inequalities'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model √(x² − 9) with the line y = 4: two crossing points' },
+      ],
+    },
+    et2Q7b: {
+      hybridOnly: true,
+      route: [
+        'Formula (a pick): ΩM = |x + 1|.',
+        'Value (one line): |4 + 1| = 5.',
+        'Conclude (a pick): ΩM = 5 for both points (|−6 + 1| = 5); check 5² = 3² + 4². Confusions: a negative distance, ΩM = MT + ΩT, ΩM = the radius.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions', 'fractions-operations'],
+      prerequisites: ['absolute-value'],
+      components: [
+        { name: 'FunctionPlot', when: 'a model |x − 5| with N(9, 0) and N(1, 0)' },
+      ],
+    },
+  },
+  '3s-fonctions-trigo-ex3': {
+    tf3Q1: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): x ↦ sin(ax + b) and x ↦ cos(ax + b) have period 2π/|a|; b never matters.",
+        "Compute (cards c_compute, c_compute2, c_compute3, lines): T₁ = 2π/3, T₂ = 2π/|−2| = π, T₃ = 2π/(π/2) = 4. The card leads with «T₁ =»: he writes the value (2π/3 or 2π/abs(3) = 2π/3); «T₁ = …» and |3| are not read yet. Slips: 6π (multiplied, mut.tf3_period_times_a), −π (sign kept, mut.tf3_period_sign), 4π (a read as 1/2, π forgotten, mut.tf3_period_pi_lost).",
+        "Conclude (card c_conclude, a pick): the three periods.",
+        "Never first: 2π/3, π or 4.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin x beside sin 7x (the same arc, seven times shorter), or cos(πx/5) whose arc ends at x = 10; never f₁, f₂, f₃." },
+      ],
+    },
+    tf3Q2a1: {
+      hybridOnly: true,
+      route: [
+        "Domain (card c_domain, a pick): for every real x, −x is real.",
+        "Rewrite (card c_rewrite, a line): g(−x) = 3 sin(−2x) = −3 sin 2x, since sin(−u) = −sin u. Slip: g(−x) = g(x) (the minus lost, as with cos).",
+        "Conclude (card c_conclude, a pick): g(−x) = −g(x), so g is odd.",
+        "Never first: −3 sin 2x.",
+      ],
+      notationAfter: null,
+      skills: ['function-parity'],
+      prerequisites: ['function-parity'],
+      components: [
+        { name: "FunctionPlot", when: "help: an odd model h(x) = 5 sin 7x, a half-turn around O gives the same curve." },
+      ],
+    },
+    tf3Q2a2: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): sin comes back after a full turn, sin(u + 2π) = sin u; one or two points prove nothing.",
+        "Rewrite (card c_rewrite, a line): g(x + π) = 3 sin(2x + 2π) = 3 sin 2x. Slip: 3 sin(2x + π), the 2 multiplying x only (mut.tf3_period_shift_once).",
+        "Conclude (card c_conclude, a pick): g is periodic with period π (check with 2π/|a|).",
+        "Never first: 3 sin(2x + 2π).",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: p(x) = 2 sin 6x, the arc repeating every π/3." },
+      ],
+    },
+    tf3Q2b: {
+      hybridOnly: true,
+      route: [
+        "Period (card c_asymptote, a pick): period π, so an interval of length π centred at 0, [−π/2, π/2], is enough.",
+        "Parity (card c_symmetry, a pick): g odd, Γ symmetric with respect to O (not the y-axis: that is for an even function).",
+        "Conclusion (card c_top, a pick): study g on [0, π/2], then complete by the symmetry of centre O, then by the translations of vectors kπ i.",
+        "Never first: [0, π/2].",
+      ],
+      notationAfter: null,
+      skills: ['function-parity'],
+      prerequisites: ['function-parity'],
+      components: [
+        { name: "FunctionPlot", when: "help: k(x) = sin 10x over a few periods, pointing at the arc on [0, π/10]." },
+      ],
+    },
+    tf3Q2c1: {
+      hybridOnly: true,
+      route: [
+        "Rule (card c_rule, a pick): (sin u)′ = u′ cos u, u(x) = 2x.",
+        "Inner (card c_inner, a line): u′(x) = 2.",
+        "Derive (card c_derive, a line): g′(x) = 3 × 2 cos 2x = 6 cos 2x. Slips: 3 cos 2x (inner 2 forgotten, mut.tf3_chain_factor_missing), −6 cos 2x (minus from the cos rule, mut.tf3_sin_derivative_sign).",
+        "Never first: 6 cos 2x.",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin with its slope read as cos; the line y = 4x for the inner derivative; the model p(x) = 7 sin 4x." },
+      ],
+    },
+    tf3Q2c2: {
+      hybridOnly: true,
+      route: [
+        "Sign (card c_sign, a pick): for x in [0, π/2], 2x is in [0, π]: g′ > 0 on [0, π/4[, < 0 on ]π/4, π/2], zero at π/4.",
+        "Top (card c_top, a line): g(π/4) = 3 sin(π/2) = 3. Slip: 3 sin(π/4) = 3√2/2, the angle not doubled (mut.tf3_top_angle_not_doubled).",
+        "Ends (card c_ends, a pick): g(0) = 0 and g(π/2) = 3 sin π = 0.",
+        "Table (card c_table, a pick): g increases on [0, π/4], decreases on [π/4, π/2], maximum 3.",
+        "Never first: 3, or the table.",
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos on [0, π] drawn by sign for the sign step; the model q(x) = 5 sin 10x on [0, π/10] with its top S." },
+      ],
+    },
+    tf3Q2d: {
+      hybridOnly: true,
+      route: [
+        "Slope (card c_slope, a line): g′(0) = 6 cos 0 = 6. Slip: slope 3, the coefficient of sin (mut.tf3_slope_without_chain).",
+        "Value (card c_value, a line): g(0) = 3 sin 0 = 0.",
+        "Line (card c_line, a line): y = 6(x − 0) + 0 = 6x.",
+        "Never first: y = 6x.",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: "FunctionPlot", when: "help: the model k(x) = 4 sin 7x with O marked, its tangent y = 28x." },
+      ],
+    },
+    tf3Q2e: {
+      hybridOnly: true,
+      route: [
+        "Points (card c_top, a pick): on [0, π/2], (0 ; 0), (π/4 ; 3), (π/2 ; 0) and the tangent y = 6x at O.",
+        "Symmetry (card c_symmetry, a pick): centre O gives Γ on [−π/2, 0], minimum −3 at −π/4.",
+        "Translations (card c_asymptote, a pick): vectors −π i and π i give [−π, −π/2] and [π/2, π]; not 2π (slip tf3_translation_vector).",
+        "Then the curve 3 sin 2x on [−π, π] is shown (FunctionPlot extra x_plot); the drawing itself is on paper.",
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: "FunctionPlot", when: "the step's own curve 3 sin 2x on [−π, π] after the last card; in help, the model q(x) = 5 sin 10x." },
+      ],
+    },
+  },
+  '3s-fonctions-trigo-ex2': {
+    /*
+     * 3ème Maths / Sc. exp., fonctions trigonométriques
+     * (docs/exercises/3S-FONCTIONS-TRIGO-EX2.md). f(x) = 2cos(2x + π/3) + 1:
+     * period π, axis x = π/3, f′(x) = −4 sin(2x + π/3), table on [0, π]
+     * (min f(π/3) = −1, max f(5π/6) = 3), horizontal tangents (trig_solve on
+     * [0, π]), f(x) = 0 (trig_solve in ℝ then [0, π]), sign of f, sketch.
+     * Hybrid lesson only; the engine computes and judges every value.
+     */
+    tf2Q1a: {
+      hybridOnly: true,
+      route: [
+        'Pick k_period (cos repeats every 2π), line 2cos(2(x + π) + π/3) + 1 = 2cos(2x + π/3 + 2π) + 1 = 2cos(2x + π/3) + 1, pick k_pi (period π).',
+        'Slips: π shifted only once, 2cos(2x + π + π/3) + 1 (period_shift_once); thinking cos has period π; two points as a proof.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['distributivity'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model cos(4x) with two vertical lines one period apart; never f itself' },
+      ],
+    },
+    tf2Q1b: {
+      hybridOnly: true,
+      route: [
+        'Pick k_sym (the symmetric point of x about π/3 is 2π/3 − x), line 2cos(2(2π/3 − x) + π/3) + 1 = 2cos(5π/3 − 2x) + 1 = 2cos(2x + π/3) + 1 (cos even and 2π-periodic), pick k_axis.',
+        'Slips: π/3 − x, the axis value instead of twice it (axis_point_wrong); believing an axis needs f even; cos taken as odd (cos_odd).',
+      ],
+      notationAfter: null,
+      skills: ['function-parity'],
+      prerequisites: ['domain-symmetric'],
+      components: [
+        { name: 'FunctionPlot', when: 'help: a model cosine with its vertical axis through a top' },
+      ],
+    },
+    tf2Q2a: {
+      hybridOnly: true,
+      route: [
+        "Pick k_chain ((cos u)′ = −u′ sin u), line u′(x) = 2, line f′(x) = 2 × (−2 sin(2x + π/3)) = −4 sin(2x + π/3); the + 1 disappears.",
+        "Slips: u′ forgotten, −2 sin(2x + π/3) (chain_factor_missing); the minus sign lost (cos_derivative_sign); the + 1 kept (tf2_constant_kept); π/3 kept in u′.",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['quotient-rule'],
+      components: [
+        { name: 'TangentSlope', when: 'help: a model cos(ax + b) near a top, where the slope is 0' },
+      ],
+    },
+    tf2Q2b: {
+      hybridOnly: true,
+      route: [
+        'For x ∈ [0, π], u = 2x + π/3 ∈ [π/3, 7π/3]; f′ has the sign opposite to sin u: − on [0, π/3[, + on ]π/3, 5π/6[, − on ]5π/6, π] (pick k_sign).',
+        'Line f(π/3) = 2cos(π) + 1 = −1 (top), line f(5π/6) = 2cos(2π) + 1 = 3 (top2). Pick k_ends (f(0) = f(π) = 2), pick k_table.',
+        'Slips: the + 1 forgotten at a top, −2 or 2 (tf2_plus_one_lost); the sign of sin instead of −sin; u read on [0, π]; arrows reversed.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['sign-of-product', 'derivative-meaning'],
+      components: [
+        { name: 'TrigCircle', when: 'help: u on the circle (division 6), to read the sign of sin u on [π/3, 7π/3]' },
+        { name: 'FunctionPlot', when: 'help: a model cosine with its two tops marked' },
+      ],
+    },
+    tf2Q2c: {
+      hybridOnly: true,
+      route: [
+        "Reduce (pick k_ok): a horizontal tangent means f′(x) = 0 ⇔ sin(2x + π/3) = 0.",
+        "Interval (one line, trig_solve on [0, π], the engine's set): S = {π/3 ; 5π/6}.",
+        "Conclude (pick k_ok): the points (π/3 ; −1) and (5π/6 ; 3), read from the table.",
+        'Mistakes: solving f(x) = 0 instead, a point of the interval missed (trig_points_interval), ordinate 0.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: 'TrigCircle', when: 'help: division 4, the two points where sine is 0' },
+        { name: 'FunctionPlot', when: 'help: a model cosine with horizontal lines at its tops' },
+      ],
+    },
+    tf2Q3a: {
+      hybridOnly: true,
+      route: [
+        "Reduce (pick k_ok): 2cos(2x + π/3) + 1 = 0 ⇔ cos(2x + π/3) = −1/2 = cos(2π/3).",
+        "Solve (one line, trig_solve in ℝ): x = π/6 + kπ ∨ x = −π/2 + kπ, k ∈ ℤ.",
+        "Interval (one line): S = {π/6 ; π/2} on [0, π]. Conclude (pick k_ok).",
+        'Slips named by the judge: a family forgotten (trig_family_missing), 2kπ not divided by 2, a point outside the interval or missed (trig_points_interval); − 1/2 taken as + 1/2.',
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: 'TrigCircle', when: 'help: division 6, the two points with the same cosine (an angle and its opposite)' },
+      ],
+    },
+    tf2Q3b: {
+      hybridOnly: true,
+      route: [
+        'Replace (pick k_ok): a test value between the zeros π/6 and π/2.',
+        'Value (one line): f(π/4) = 2cos(5π/6) + 1 = 1 − √3 < 0. Slip: 1 + √3, the sign of cos(5π/6) lost (tf2_cos_5pi6_sign).',
+        'Conclude (pick k_ok): f ≥ 0 on [0, π/6] ∪ [π/2, π], f ≤ 0 on [π/6, π/2]. Mistakes: the sign from f(0) alone, the sign of f′ taken for f.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: 'TrigCircle', when: 'help: division 6, 5π/6 on the left half, so its cosine is negative' },
+        { name: 'FunctionPlot', when: 'help: a model with one zero, 2cos(x) + √2, drawn by sign' },
+      ],
+    },
+    tf2Q4: {
+      hybridOnly: true,
+      route: [
+        'Pick k_pts ((0 ; 2), (π/6 ; 0), (π/3 ; −1), (π/2 ; 0), (5π/6 ; 3), (π ; 2)), pick k_axis (x = π/3, tangents horizontal at the tops), pick k_trans ([−π, 0] by the translation of vector −π i).',
+        'Mistakes: a full turn 2π instead of the period π; a top drawn as a corner.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: 'FunctionPlot', when: 'fn expr:2cos(2x+pi/3)+1 on [−3.2, 3.2]: the step extra, after the last card' },
+      ],
+    },
+  },
+  '3s-gp-tr-3': {
+    tr3Q1: {
+      hybridOnly: true,
+      route: [
+        "Measure (card c_measure, a line with the ≡ [ ] keys): 47π/6 = 8π − π/6, so 47π/6 ≡ −π/6 [2π]. Slip: a half turn too many, 5π/6 (mut.tr3_odd_turns).",
+        "Measure (card c_measure2): −22π/3 = −8π + 2π/3, so 2π/3.",
+        "Measure (card c_measure3): 1001π/4 = 250π + π/4 = 125 × 2π + π/4, so π/4.",
+        "Place (card c_place, the TrigCircle graduated by π/12): he touches A at −π/6, B at 2π/3, C at π/4; the engine judges the points.",
+        "Conclude (card c_conclude, a pick): the three principal measures.",
+        "Never first: a principal measure, or a point placed for him.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "TrigCircle", when: "the card place itself (task mode, names A, B, C; never with the points placed)." },
+        { name: "FunctionPlot", when: "help: sin or cos over a few turns, own example angles; never the question's numbers." },
+      ],
+    },
+    tr3Q2A: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): the angles associés, each term ± cos x or ± sin x; 3π and 5π/2 lose whole turns first.",
+        "Rewrite (card c_rewrite, a line in x): A(x) = −cos x + cos x − cos x − cos x = −2cos x. Slip: 0, cos(3π + x) taken as cos x (mut.tr3_three_pi).",
+        "Conclude (card c_conclude, a pick): A(x) = −2cos x.",
+        "Never first: −2cos x.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin or cos over a few turns, own example angles; never the question's numbers." },
+      ],
+    },
+    tr3Q2B: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): sin is odd, sin(π − x) = sin x, tan has period π, tan x × cos x = sin x (cos x ≠ 0).",
+        "Rewrite (card c_rewrite, a line in x): B(x) = −sin x + sin x + sin x = sin x. Slips: −sin x (mut.tr3_tan_period), 3 sin x (mut.tr3_sin_odd).",
+        "Conclude (card c_conclude, a pick): B(x) = sin x.",
+        "Never first: sin x.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin or cos over a few turns, own example angles; never the question's numbers." },
+      ],
+    },
+    tr3Q3a: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): 7π/12 = π − 5π/12 and cos(π − a) = −cos a.",
+        "Compute (card c_compute, a line): cos(7π/12) = cos(π − 5π/12) = −cos(5π/12). Slip: cos(5π/12), the sign kept (mut.tr3_supplement_cos).",
+        "Compute (card c_compute2, a line): cos(11π/12) = cos(π − π/12) = −cos(π/12).",
+        "Conclude (card c_conclude, a pick): the two equalities.",
+        "The equalities are printed: the line must show the angle written π − a, not the result alone.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin or cos over a few turns, own example angles; never the question's numbers." },
+      ],
+    },
+    tr3Q3b: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): 5π/12 = π/2 − π/12 and cos(π/2 − a) = sin a.",
+        "Compute (card c_compute, a line): cos(5π/12) = cos(π/2 − π/12) = sin(π/12). Slip: cos(π/12) (mut.tr3_complement).",
+        "Conclude (card c_conclude, a pick): the equality.",
+        "The equality is printed: the line must show π/2 − a.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin or cos over a few turns, own example angles; never the question's numbers." },
+      ],
+    },
+    tr3Q3c: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): by 3.a the squares go in equal pairs, by 3.b cos²(5π/12) = sin²(π/12).",
+        "Compute (card c_compute, a line): S = 2(cos²(π/12) + sin²(π/12)) = 2. Slips: 0, opposite squares cancelled (mut.tr3_squares_cancel); 1, one pair counted (mut.tr3_one_pair).",
+        "Conclude (card c_conclude, a pick): S = 2.",
+        "Never first: 2.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin or cos over a few turns, own example angles; never the question's numbers." },
+      ],
+    },
+    tr3Q4a: {
+      hybridOnly: true,
+      route: [
+        "Reduce (card c_reduce, a pick): cos x = −1/2 = cos(2π/3).",
+        "Interval (card c_interval, a set line): x = ±2π/3 + 2kπ, so on [0, 2π[ S = {2π/3 ; 4π/3}. Slip: a point outside the interval (mut.trig_points_interval).",
+        "Conclude (card c_conclude, a pick): S = {2π/3 ; 4π/3}.",
+        "Never first: the solutions.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: the curve with a horizontal line at the value and its solutions marked, own equation; never the question's." },
+      ],
+    },
+    tr3Q4b: {
+      hybridOnly: true,
+      route: [
+        "Reduce (card c_reduce, a pick): sin x = √3/2 = sin(π/3).",
+        "Interval (card c_interval, a set line): x = π/3 + 2kπ or π − π/3 + 2kπ, so on ]−π, π] S = {π/3 ; 2π/3}. Slip: π − θ forgotten (mut.trig_sin_supplement).",
+        "Conclude (card c_conclude, a pick): S = {π/3 ; 2π/3}.",
+        "Never first: the solutions.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: the curve with a horizontal line at the value and its solutions marked, own equation; never the question's." },
+      ],
+    },
+    tr3Q4c: {
+      hybridOnly: true,
+      route: [
+        "Reduce (card c_reduce, a pick): tan x = −1 = tan(−π/4).",
+        "Interval (card c_interval, a set line): x = −π/4 + kπ, so on ]−π, π] S = {−π/4 ; 3π/4}. Slip: one solution only.",
+        "Conclude (card c_conclude, a pick): S = {−π/4 ; 3π/4}.",
+        "Never first: the solutions.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: the curve with a horizontal line at the value and its solutions marked, own equation; never the question's." },
+      ],
+    },
+    tr3Q4d: {
+      hybridOnly: true,
+      route: [
+        "Reduce (card c_reduce, a pick): cos 2x = √2/2 = cos(π/4); never divide inside the cosine (tr3_divide_first).",
+        "Solve (card c_solve, a line with the ℤ key): 2x = ±π/4 + 2kπ, so x = π/8 + kπ or x = −π/8 + kπ, k ∈ ℤ. Slip: 2kπ not divided (mut.trig_period_not_divided).",
+        "Interval (card c_interval, a set line): on [0, π], S = {π/8 ; 7π/8}.",
+        "Conclude (card c_conclude, a pick): the families and S.",
+        "Never first: the families or the solutions.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: the curve with a horizontal line at the value and its solutions marked, own equation; never the question's." },
+      ],
+    },
+  },
+  '3s-gp-tr-7': {
+    tr7Q1: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): the angle is 2x, so double the number before cos and sin (π/6 → π/3, π/4 → π/2).",
+        "Compute (cards c_compute, c_compute2, c_compute3, lines): f(0) = 1 + cos 0 + √3 sin 0 = 2; f(π/6) = 1 + 1/2 + 3/2 = 3; f(π/4) = 1 + 0 + √3 = 1 + √3. Slips: cos 0 read as 0 (mut.tr7_cos_zero), the number not doubled (mut.tr7_not_doubled).",
+        "Conclude (card c_conclude, a pick): the three exact values; 1 + √3 stays exact, never 2,73.",
+        "Never first: 2, 3 or 1 + √3.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos with hlines y = 1 and y = −1 (cos 0 = 1 at the top, cos(π/2) = 0 on the axis), or a model k(x) = 2 + cos 2x + sin 2x; never f." },
+      ],
+    },
+    tr7Q2a: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): factor √(1² + (√3)²) = 2 out of cos 2x + √3 sin 2x, then read 1/2 = cos(π/3) and √3/2 = sin(π/3).",
+        "Rewrite (card c_rewrite, a line): f(x) = 1 + 2(cos 2x cos(π/3) + sin 2x sin(π/3)) = 1 + 2cos(2x − π/3). Slips: cos(2x + π/3), the sign (mut.tr7_cos_diff_sign); π/6 for π/3, cos and sin swapped (mut.tr7_pi3_pi6); adding the coefficients.",
+        "Conclude (card c_conclude, a pick): the identity holds for every real x; one value of x checks, it does not prove.",
+        "Never first: 1 + 2cos(2x − π/3).",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: a model 2cos(x + π/6) with hlines ±2: two writings, one curve; never f." },
+      ],
+    },
+    tr7Q2b: {
+      hybridOnly: true,
+      route: [
+        "Rewrite (card c_rewrite, a pick): start from −1 ≤ cos(2x − π/3) ≤ 1, using the form of 2.a.",
+        "Compare (card c_compare, a line): f(x) = 1 + 2cos(2x − π/3) ≤ 1 + 2 × 1 = 3 (multiply by 2, positive, the sense stays; add 1).",
+        "Bound (card c_bound, a line): f(x) = 1 + 2cos(2x − π/3) ≥ 1 + 2 × (−1) = −1.",
+        "Conclude (card c_conclude, a pick): −1 ≤ f(x) ≤ 3 for every real x. Slips: the 1 forgotten (−2 ≤ f ≤ 2), cos taken positive, the angle bounded instead of its cosine.",
+        "Never first: −1 ≤ f(x) ≤ 3.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: a model k(x) = 4 + 3cos(2x + π/7) between hlines y = 1 and y = 7, or cos between ±1; never f." },
+      ],
+    },
+    tr7Q2c: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): use the form of 2.a and compute the angle first.",
+        "Compute (cards c_compute, c_compute2, lines): f(π/6) = 1 + 2cos(2π/6 − π/3) = 1 + 2cos 0 = 3; f(2π/3) = 1 + 2cos(4π/3 − π/3) = 1 + 2cos π = −1. Slips: cos 0 read as 0 (mut.tr7_cos_zero), cos π read as 1 (mut.tr7_cos_pi).",
+        "Conclude (card c_conclude, a pick): the bounds of 2.b are reached, so 3 is the maximum and −1 the minimum; f also takes values between (f(0) = 2).",
+        "Never first: 3 or −1.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: a model m(x) = 4 + 3cos(2x − π/2) touching both hlines; never f." },
+      ],
+    },
+    tr7Q3a: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): 1 + cos 2x = 2cos²x and sin 2x = 2 sin x cos x.",
+        "Rewrite (card c_rewrite, a line): f(x) = 2cos²x + 2√3 sin x cos x = 2cos x (cos x + √3 sin x). Slips: the 2 of sin 2x lost (mut.tr7_double_forgot_two), 1 + cos 2x read as 2sin²x (mut.tr7_one_plus_cos_sin; try x = 0).",
+        "Conclude (card c_conclude, a pick): the factored form holds for every real x.",
+        "Never first: 2cos x (cos x + √3 sin x).",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: 1 + cos 2x + sin 2x drawn once: factorising does not change the curve; never f." },
+      ],
+    },
+    tr7Q3b: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): same method as 2.a with x: factor 2, read cos(π/3) and sin(π/3).",
+        "Rewrite (card c_rewrite, a line): cos x + √3 sin x = 2(cos x cos(π/3) + sin x sin(π/3)) = 2cos(x − π/3).",
+        "Conclude (card c_conclude, a pick): «en déduire»: put it into 3.a, f(x) = 2cos x × 2cos(x − π/3) = 4cos x cos(x − π/3).",
+        "Never first: 2cos(x − π/3) or 4cos x cos(x − π/3).",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: a model cos x + sin x = √2 cos(x − π/4) with hlines ±√2; never f." },
+      ],
+    },
+    tr7Q4a: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): compute f(π/12) twice, with the form of 2.a and with the form of 3.b.",
+        "Compute (card c_compute, a line): f(π/12) = 1 + 2cos(π/6 − π/3) = 1 + 2cos(−π/6) = 1 + √3 (cos is even). Slip: cos(−a) = −cos a (mut.tr7_cos_odd).",
+        "Compute (card c_compute2, a line): f(π/12) = 4cos(π/12)cos(−π/4) = 2√2 cos(π/12), keeping cos(π/12) because it is unknown. A line of one form on the other card is only a note.",
+        "Conclude (card c_conclude, a pick): the two values are equal, 2√2 cos(π/12) = 1 + √3. Slips: dropping cos(−π/4), not doubling π/12.",
+        "Never first: 1 + √3 or 2√2 cos(π/12).",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos symmetric about the y-axis (cos(−π/4) = cos(π/4)); never f." },
+      ],
+    },
+    tr7Q4b: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): from 2√2 cos(π/12) = 1 + √3, divide by 2√2.",
+        "Compute (card c_compute, a line): cos(π/12) = (1 + √3)/(2√2) = (√2 + √6)/4 (multiply top and bottom by √2). Slips: (√6 − √2)/4 (mut.tr7_conj_sign), multiplying instead of dividing (mut.tr7_multiply_not_divide).",
+        "Conclude (card c_conclude, a pick): cos(π/12) = (√6 + √2)/4; sanity check, positive and close to 1.",
+        "Never first: (√6 + √2)/4.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos near x = π/12, no value shown." },
+      ],
+    },
+    tr7Q4c: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): π/12 = π/3 − π/4, then cos(a − b) = cos a cos b + sin a sin b.",
+        "Compute (card c_compute, a line): cos(π/3 − π/4) = (1/2)(√2/2) + (√3/2)(√2/2) = (√2 + √6)/4. Slips: a minus in the formula (a negative value), cos split over the difference.",
+        "Conclude (card c_conclude, a pick): same value as 4.b, found another way.",
+        "Never first: (√2 + √6)/4.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos drawn whole: it is not a line, so cos does not distribute over a difference." },
+      ],
+    },
+  },
+  '3s-fonctions-trigo-ex4': {
+    tf4Q1a: {
+      hybridOnly: true,
+      route: [
+        "Domain (card c_domain, a pick): f is defined on ℝ, so −x is real for every real x.",
+        "Rewrite (card c_rewrite, a line): f(−x) = sin²(−x) + cos(−x) = (−sin x)² + cos x = sin² x + cos x. Slip: −sin² x + cos x, the minus kept out of the square (mut.tf4_square_sign).",
+        "Conclude (card c_conclude, a pick): f(−x) = f(x), so f is even.",
+        "Never first: sin² x + cos x.",
+      ],
+      notationAfter: null,
+      skills: ['function-parity'],
+      prerequisites: ['function-parity', 'trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: an even model p(x) = sin² x − 4 cos 3x, its curve symmetric about the y-axis." },
+      ],
+    },
+    tf4Q1b: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): sin and cos come back after a full turn: sin(u + 2π) = sin u, cos(u + 2π) = cos u.",
+        "Rewrite (card c_rewrite, a line): f(x + 2π) = sin²(x + 2π) + cos(x + 2π) = sin² x + cos x. π is not a period (cos(x + π) = −cos x).",
+        "Conclude (card c_conclude, a pick): f is periodic of period 2π.",
+        "Never first: f(x + 2π) = f(x).",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "TrigCircle", when: "help: one full turn brings the point back." },
+        { name: "FunctionPlot", when: "help: r(x) = sin³ x + 2 cos x repeating every 2π." },
+      ],
+    },
+    tf4Q1c: {
+      hybridOnly: true,
+      route: [
+        "Period (card c_asymptote, a pick): period 2π, so an interval of length 2π, [−π, π], is enough.",
+        "Parity (card c_symmetry, a pick): f even, 𝒞 symmetric about the y-axis (not about O: that is for an odd function).",
+        "Conclusion (card c_top, a pick): study f on [0, π], then the axis symmetry, then the translations of vector 2kπ i.",
+        "Never first: [0, π].",
+      ],
+      notationAfter: null,
+      skills: ['function-parity'],
+      prerequisites: ['function-parity', 'trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: k(x) = cos 4x + 2, the arc on [0, π/4] completed by symmetry and translation." },
+      ],
+    },
+    tf4Q2a: {
+      hybridOnly: true,
+      route: [
+        "Rule (card c_rule, a pick): (u²)′ = 2u u′ with u = sin x, and (cos x)′ = −sin x.",
+        "Inner (card c_inner, a line): (sin x)′ = cos x.",
+        "Derive (card c_derive, lines): f′(x) = 2 sin x cos x − sin x (a step on the way), then = sin x (2 cos x − 1). The target alone is a copy of the statement (no credit). Slips: 2 sin x cos x + sin x (mut.tf4_cos_derivative_sign), 2 sin x − sin x (inner derivative lost, mut.tf4_square_chain_missing).",
+        "Never first: sin x (2 cos x − 1).",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning'],
+      prerequisites: ['derivative-meaning', 'trigonometry'],
+      components: [
+        { name: "FunctionPlot", when: "help: w(x) = cos² x and its derivative, the slope vanishing where sin 2x = 0." },
+      ],
+    },
+    tf4Q2b: {
+      hybridOnly: true,
+      route: [
+        "Sign (card c_sign, a pick): on [0, π], sin x ≥ 0; 2 cos x − 1 > 0 on [0, π/3[ and < 0 on ]π/3, π].",
+        "Top (card c_top, a line): f(π/3) = sin²(π/3) + cos(π/3) = 3/4 + 1/2 = 5/4. Slip: 1/4 + 1/2 (sin(π/3) taken as 1/2, mut.tf4_sin_square_value).",
+        "Ends (card c_ends, a pick): f(0) = 1, f(π) = −1.",
+        "Table (card c_table, a pick): f increases on [0, π/3], decreases on [π/3, π].",
+        "Never first: 5/4.",
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['derivative-meaning', 'trigonometry'],
+      components: [
+        { name: "TrigCircle", when: "help: the point at π/3, sin = √3/2, cos = 1/2." },
+        { name: "FunctionPlot", when: "help: q(x) = sin² x + √2 cos x, top at π/4." },
+      ],
+    },
+    tf4Q3a: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): replace sin² x by 1 − cos² x.",
+        "Rewrite (card c_rewrite, a line): f(x) − 1 = 1 − cos² x + cos x − 1 = cos x − cos² x = cos x (1 − cos x). Slip: cos² x + cos x (sin² x = 1 + cos² x, mut.tf4_pythagore_sign).",
+        "Conclude (card c_conclude, a pick): true for every real x.",
+        "Never first: cos x (1 − cos x).",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry', 'distributivity'],
+      components: [
+        { name: "FunctionPlot", when: "help: s(x) = sin² x − 3 cos x and its factored form, one curve." },
+      ],
+    },
+    tf4Q3b1: {
+      hybridOnly: true,
+      route: [
+        "Reduce (card c_reduce, a pick): f(x) = 1 ⇔ cos x (1 − cos x) = 0 ⇔ cos x = 0 or cos x = 1.",
+        "Interval (card c_interval, a line): on [0, π], S = {0 ; π/2}. Watch solutions outside [0, π] (−π/2, 2π).",
+        "Conclude (card c_conclude, a pick): the two solutions.",
+        "Never first: S = {0 ; π/2}.",
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: "TrigCircle", when: "help: the points where cos x = 0 and cos x = 1 on the upper half-circle." },
+      ],
+    },
+    tf4Q3b2: {
+      hybridOnly: true,
+      route: [
+        "Rewrite (card c_rewrite, a line): sin² x + cos x − 1 = cos x (1 − cos x). Known limit: «f(x) − 1 = …» is not read yet on this step (fn_relation passes f only on non-x steps): he writes it expanded.",
+        "Compare (card c_compare, a line): on ]0, π/2[, cos x > 0 and 1 − cos x > 0, so f(x) − 1 > 0.",
+        "Conclude (card c_conclude, a pick): f(x) − 1 has the sign of cos x: positive on ]0, π/2[, negative on ]π/2, π]; 𝒞 above / below y = 1.",
+        "Never first: f(x) − 1 > 0.",
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product', 'inequalities'],
+      prerequisites: ['trigonometry', 'sign-of-product'],
+      components: [
+        { name: "FunctionPlot", when: "help: p(x) = sin x + sin 2x and the axis, the sign read from the factors." },
+      ],
+    },
+    tf4Q4a: {
+      hybridOnly: true,
+      route: [
+        "Rewrite (card c_rewrite, a pick): f(0) = 1, so (f(x) − 1)/x = (f(x) − f(0))/(x − 0), the rate of f at 0.",
+        "Limit (card c_limit, a line): lim_{x→0} (f(x) − f(0))/(x − 0) = f′(0) = 0. The printed limit with its value alone shows no work (no credit). Slip: 1, f(0) given as the limit (mut.tf4_rate_value_f0).",
+        "Interpret (card c_interpret, a pick): f′(0) = 0, a horizontal tangent at (0 ; 1).",
+        "Never first: 0.",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'limit-at-a-point'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: "FunctionPlot", when: "help: k(x) = 2 cos x + 5 sin x and its tangent at 0, slope 5." },
+      ],
+    },
+    tf4Q4b: {
+      hybridOnly: true,
+      route: [
+        "Rewrite (card c_rewrite, a pick): f(π/2) = 1, so the fraction is the rate of f at π/2.",
+        "Limit (card c_limit, a line): lim_{x→π/2} (f(x) − f(π/2))/(x − π/2) = f′(π/2) = −1.",
+        "Interpret (card c_interpret, a pick): the tangent at (π/2 ; 1) has slope −1 (a finite limit is a slope, not an asymptote).",
+        "Never first: −1.",
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'limit-at-a-point'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        { name: "FunctionPlot", when: "after the limit: 𝒞 and its tangent at π/2." },
+        { name: "FunctionPlot", when: "help: k(x) = 4 sin x − 3 cos x, tangent at π/2 of slope 3." },
+      ],
+    },
+    tf4Q5a1: {
+      hybridOnly: true,
+      route: [
+        "Look (card c_look, a pick): solutions of f(x) = m on [0, π] = points where the line y = m cuts the arc.",
+        "Read (cards c_read1 to c_read3, lines): m < −1: 0; m > 5/4: 0; m = 5/4: 1 (π/3).",
+        "Conclude (card c_conclude, a pick): the three cases.",
+        "Never first: a count.",
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: "FunctionPlot", when: "help: p(x) = x² − 4x + 7 on [0, 5] with a moving horizontal line." },
+      ],
+    },
+    tf4Q5a2: {
+      hybridOnly: true,
+      route: [
+        "Look (card c_look, a pick): the same reading, between −1 and 5/4.",
+        "Read (cards c_read1 to c_read3, lines): −1 ≤ m < 1: 1; m = 1: 2 (0 and π/2); 1 < m < 5/4: 2.",
+        "Conclude (card c_conclude, a pick): the cases, m = −1 included in the first.",
+        "Never first: a count.",
+      ],
+      notationAfter: null,
+      skills: ['variation-table'],
+      prerequisites: ['variation-table'],
+      components: [
+        { name: "FunctionPlot", when: "help: the same model curve, the line crossing twice." },
+      ],
+    },
+    tf4Q5b: {
+      hybridOnly: true,
+      route: [
+        "Points (card c_top, a pick): the arc on [0, π] from the table, the top (π/3 ; 5/4) and the horizontal tangents.",
+        "Symmetry (card c_symmetry, a pick): f even, the arc reflected about the y-axis gives [−π, π].",
+        "Translation (card c_asymptote, a pick): translations of vector 2π i give [π, 3π].",
+        "Never first: the whole curve.",
+      ],
+      notationAfter: null,
+      skills: ['function-parity'],
+      prerequisites: ['function-parity', 'variation-table'],
+      components: [
+        { name: "FunctionPlot", when: "after the last card: 𝒞 on [−π, 3π]." },
+        { name: "FunctionPlot", when: "help: p(x) = 2 cos x, the arc then its copies." },
+      ],
+    },
+    tf4Q6a: {
+      hybridOnly: true,
+      route: [
+        "Idea (card c_idea, a pick): multiply by (1 + cos x)/(1 + cos x) to get (1 − cos x)(1 + cos x) = sin² x; 1 + cos x ≠ 0 on ]0, π[.",
+        "Rewrite (card c_rewrite, a line): g(x) = cos x (1 − cos x)/sin x = cos x sin² x/(sin x (1 + cos x)) = cos x sin x/(1 + cos x). Slip: cos x cancelled across the fraction (mut.tf4_fraction_cancel).",
+        "Conclude (card c_conclude, a pick): true on ]0, π[.",
+        "Never first: cos x sin x/(1 + cos x).",
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions', 'trigonometry'],
+      prerequisites: ['trigonometry', 'algebraic-fractions'],
+      components: [
+        { name: "FunctionPlot", when: "help: (1 + cos x)/sin x and sin x/(1 − cos x), one curve." },
+      ],
+    },
+    tf4Q6b1: {
+      hybridOnly: true,
+      route: [
+        "Rewrite (card c_rewrite, a pick): the 6.a form has no 0/0 at 0 (denominator → 2).",
+        "Limit (card c_limit, a line): lim_{x→0⁺} g(x) = 0 (numerator → 0, denominator → 2).",
+        "Interpret (card c_interpret, a pick): a finite limit, 0.",
+        "Never first: 0.",
+      ],
+      notationAfter: null,
+      skills: ['limit-at-a-point'],
+      prerequisites: ['limit-at-a-point'],
+      components: [
+        { name: "FunctionPlot", when: "help: cos x/(2 + sin x) near 0, arriving at 1/2." },
+      ],
+    },
+    tf4Q6b2: {
+      hybridOnly: true,
+      route: [
+        "Rewrite (card c_rewrite, a pick): at π the 6.a form is 0/0; use the 3.a form cos x (1 − cos x)/sin x.",
+        "Limit (card c_limit, a line): numerator → −2, sin x → 0⁺, so lim_{x→π⁻} g(x) = −∞. Slip: +∞ (mut.tf4_limit_sign).",
+        "Interpret (card c_interpret, a pick): the line x = π is a vertical asymptote.",
+        "Never first: −∞.",
+      ],
+      notationAfter: null,
+      skills: ['limit-at-a-point', 'asymptote-interpretation'],
+      prerequisites: ['limit-at-a-point', 'sign-of-product'],
+      components: [
+        { name: "FunctionPlot", when: "help: (cos x + 3)/sin x near 0⁺, climbing along x = 0." },
+      ],
+    },
+    tf4Q6c: {
+      hybridOnly: true,
+      route: [
+        "Limit (card c_limit, a line): lim_{x→0} g(x) = 0 (6.b), finite.",
+        "Extend (card c_extend, a line): G(0) = 0. Slip: G(0) = f(0) = 1 (tf4_extension_value).",
+        "Conclude (card c_conclude, a pick): G(x) = g(x) on ]0, π[, G(0) = 0; G is continuous at 0.",
+        "Never first: G(0) = 0.",
+      ],
+      notationAfter: null,
+      skills: ['limit-at-a-point'],
+      prerequisites: ['limit-at-a-point'],
+      components: [
+        { name: "FunctionPlot", when: "help: sin 3x/x, the hole at (0 ; 3) filled by P(0) = 3." },
+      ],
+    },
+  },
+  '1s-somvec-1': {
+    sv1Q1a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): the parallelogram rule, two vectors from A add along the diagonal [AD]. Confusion: →AB + →AC = →BC (sv1_somme_difference).",
+        "Claim (card claim, a line): «ABDC parallélogramme», judged on the figure by engine.geo2d; reason card gl.regle-parallelogramme. Slip: ABCD (mut.sv1_parallelogramme_ordre, the vertices out of the tour).",
+        "Conclude (card conclude, a pick): ABDC is a parallelogram. Never first: ABDC.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a triangle with two arrows from one point and their sum along the diagonal (prop `vectors`), never the points A B C D." },
+      ],
+    },
+    sv1Q1b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): the diagonals of ABDC share their midpoint, and I is the midpoint of [BC], so of [AD]. Confusion: a parallelogram's diagonals are equal (sv1_diagonales).",
+        "Vector (card vector, a line): →AB + →AC = →AD = 2→AI (the goal is given: a copied goal finishes nothing). Slips: →AI for 2→AI (mut.vec_midpoint_half), →BC (mut.sv1_somme_difference).",
+        "Conclude (card conclude, a pick): →AB + →AC = 2→AI.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a parallelogram with both diagonals and their common midpoint, arrows on one diagonal and its half." },
+      ],
+    },
+    sv1Q2a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Q2 «Construire E» is not on the board («Bientôt»): E is drawn on the figure. Idea (card idea, a pick): BAEC and ABDC are parallelograms, opposite sides are equal vectors read in the same direction.",
+        "Vector (card vector, a line): →CE = →BA. Slip: →CE = →AB (mut.vec_reversed).",
+        "Vector2 (card vector2, a line): →CD = →AB. Reason card gl.regle-parallelogramme.",
+        "Conclude (card conclude, a pick): both equalities. Confusion: equal lengths are enough (sv1_longueur_vecteur).",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a parallelogram with two arrows on opposite sides in the same direction, and a reversed one dashed." },
+      ],
+    },
+    sv1Q2b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): replace with 2.a, then Chasles.",
+        "Vector (card vector, a line): →CD + →CE = →AB + →BA = →AA = →0 (given). Slips: Chasles reversed or without the common point (mut.vec_chasles_reversed, mut.vec_chasles_unchained).",
+        "Claim (card claim, a line): «C = D*E» (C midpoint of [DE]); reason card gl.milieu-vecteurs. Slip: D = C*E (mut.sv1_milieu_point).",
+        "Conclude (card conclude, a pick): C is the midpoint of [DE].",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a segment with its midpoint and two opposite arrows from the midpoint." },
+      ],
+    },
+    sv1Q3a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): Chasles through C, then 2.a.",
+        "Vector (card vector, a line): →ED = →EC + →CD = →AB + →AB = 2→AB (given; may come in two lines, a lone «= …» continues the line before). Slip: →EC = →BA (mut.vec_reversed): after «Vérifier» the pinned figure draws his arrows, the wrong link opposite and dashed.",
+        "Conclude (card conclude, a pick): →ED = 2→AB.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: three points with arrows head to tail and their sum; the student's own arrows appear on the pinned figure after «Vérifier»." },
+      ],
+    },
+    sv1Q3b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): collinear vectors give parallel lines; →ED = 2→AB also gives the lengths.",
+        "Claim (card claim, a line): (AB) // (ED); reason gl.colineaires-paralleles. Slip: ⟂ (mut.sv1_colineaires_perpendiculaires).",
+        "Claim2 (card claim2, a line): ED = 2*AB. Slip: ED = AB (mut.sv1_longueur_double).",
+        "Claim3 (card claim3, a line): «ABDE trapèze». Slip: parallélogramme (mut.sv1_trapeze_parallelogramme).",
+        "Conclude (card conclude, a pick): a trapezoid with bases [AB] and [ED].",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a trapezoid with two parallel arrows, one three times the other (never twice)." },
+      ],
+    },
+    sv1Q4a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): G is on the median [AI] at two thirds from the vertex. Confusion: a third (sv1_centre_tiers).",
+        "Vector (card vector, a line): →AG = (2/3)→AI. Slip: (1/3)→AI (mut.sv1_centre_tiers).",
+        "Vector2 (card vector2, a line): →AG = (1/3)→AD, with →AI = (1/2)→AD from 1.b. Slip: (2/3)→AD (mut.vec_midpoint_half).",
+        "Conclude (card conclude, a pick): both forms.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a triangle with one median and its centre of gravity, arrows from the vertex." },
+      ],
+    },
+    sv1Q4b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): Chasles through I in both vectors, and I is the midpoint of [BC].",
+        "Vector (card vector, a line): →GB + →GC = →GI + →IB + →GI + →IC = 2→GI (given), →IB + →IC = →0; reason gl.milieu-vecteurs. Slip: 2→GI + 2→IC (mut.sv1_milieu_egaux).",
+        "Conclude (card conclude, a pick): →GB + →GC = 2→GI.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a segment with its midpoint and the two opposite arrows from it." },
+      ],
+    },
+    sv1Q4c: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): G is the midpoint of [AG′]: AG = (2/3)AI and GG′ = 2GI = (2/3)AI. The midpoint is argued in this pick, not written as a claim.",
+        "Vector (card vector, a line): →GA + →GB + →GC = →GA + 2→GI = →GA + →GG′ = →0 (given; the point G′ is typed with its prime). Slip: Chasles without the common point (mut.vec_chasles_unchained).",
+        "Conclude (card conclude, a pick): →GA + →GB + →GC = →0.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a median extended past the midpoint with two opposite arrows from the centre of gravity." },
+      ],
+    },
+    sv1Q5a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): BAEC is a parallelogram (2.a); its diagonals [BE] and [AC] share their midpoint.",
+        "Claim (card claim, a line): «J = B*E». Slip: J = A*E (mut.sv1_diagonales).",
+        "Conclude (card conclude, a pick): J is the midpoint of [BE].",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a parallelogram with both diagonals and their common midpoint." },
+      ],
+    },
+    sv1Q5b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC (A B C free, every line judged on 6 positions by src/engine/vectors.ts), I midpoint of [BC], J midpoint of [AC], D with →AD = →AB + →AC, E with →BE = →BA + →BC (both drawn from the start), G the centre of gravity, G′ the symmetric of G about I. Idea (card idea, a pick): G is on the median [BJ] at two thirds from B, and J is the midpoint of [BE].",
+        "Vector (card vector, a line): →BG = (2/3)→BJ = (1/3)→BE (given). Slip: (2/3)→BE (mut.vec_midpoint_half).",
+        "Claim (card claim, a line): «B, G, E alignés»; reason gl.colineaires-alignes. Confusion: collinear means parallel lines (sv1_alignes_paralleles).",
+        "Conclude (card conclude, a pick): B, G, E are aligned.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a segment with two points marked on it and two arrows from the same end." },
+      ],
+    },
+  },
+  '3s-gp-ps-3': {
+    ps3A1: {
+      hybridOnly: true,
+      route: [
+        "Partie A (QCM, no figure): ‖u‖ = 2, ‖v‖ = 3, u·v = −3, θ the angle of u and v; the lines are judged with u, v (and w in A.4) as named vectors on a hidden figure. A.3 (coordinates) is «Bientôt» until slice V2. Idea (card idea, a pick): the definition u·v = ‖u‖‖v‖cos θ, so cos θ = u·v / (‖u‖‖v‖). Confusion: the sine (ps3_sinus).",
+        "Compute (card compute, a line): cos θ = −3/(2×3) = −1/2. Slips: the sign dropped, cos θ = 1/2 (ps3_signe_cos); ‖u‖+‖v‖ in the denominator.",
+        "Compute2 (card compute2, a line): θ = arccos(−1/2) = 2π/3 (the pad's cos⁻¹ key, shown cos⁻¹). A copied «θ = 2π/3» alone finishes nothing. Slip: 5π/6 or 3π/4 (ps3_angle_voisin).",
+        "Conclude (card conclude, a pick): answer b) θ = 2π/3.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a drawn angle between two arrows from one point, with its cosine, never the values of u and v" },
+      ],
+    },
+    ps3A2: {
+      hybridOnly: true,
+      route: [
+        "Partie A (QCM, no figure): ‖u‖ = 2, ‖v‖ = 3, u·v = −3, θ the angle of u and v; the lines are judged with u, v (and w in A.4) as named vectors on a hidden figure. A.3 (coordinates) is «Bientôt» until slice V2. Idea (card idea, a pick): square the norm, ‖u + v‖² = ‖u‖² + 2u·v + ‖v‖², then take the root. Confusions: ‖u + v‖ = ‖u‖ + ‖v‖ (ps3_somme_normes), the double product forgotten (ps3_double_produit).",
+        "Compute (card compute, a line): ‖u + v‖² = 4 − 6 + 9 = 7, then ‖u + v‖ = √7 (a line on the way, then the root). Slips: ‖u + v‖ = 7 (mut.ps_square_root), ‖u‖ − ‖v‖ (ps3_difference_normes).",
+        "Conclude (card conclude, a pick): answer b) √7.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a triangle of two arrows and their sum, with the square of the sum's length developed" },
+      ],
+    },
+    ps3A3: {
+      hybridOnly: true,
+      route: [
+        "Picture: three points of an orthonormal repère, A(1 ; 2), B(3 ; −1), C(4 ; 4), drawn on their own grid (not the figure of part B). Idea (card idea, a pick): in an orthonormal repère, u·v = xx′ + yy′. Confusions: xy′ + yx′ (ps3_coord_croise); xx′ − yy′ (ps3_coord_moins).",
+        "Compute (card compute, a line): →AB(2 ; −3), →AC(3 ; 2), AB·AC = 2 × 3 + (−3) × 2 = 0.",
+        "Conclude (card conclude, a pick): answer a) rectangle en A. Confusions: b) rectangle en B (ps3_rectangle_sommet); c) équilatéral, though BC = √26 and AB = AC = √13 (ps3_equilateral).",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "three points on a grid, two arrows from one of them at a right angle, their coordinates read on the grid" },
+      ],
+    },
+    ps3A4: {
+      hybridOnly: true,
+      route: [
+        "Partie A (QCM, no figure): ‖u‖ = 2, ‖v‖ = 3, u·v = −3, θ the angle of u and v; the lines are judged with u, v (and w in A.4) as named vectors on a hidden figure. A.3 (coordinates) is «Bientôt» until slice V2. Idea (card idea, a pick): move everything to one side, u·v − u·w = u·(v − w) = 0. Confusion: «simplify by u», so v = w (ps3_simplifier_u).",
+        "Compute (card compute, a line): u·(v − w) = u·v − u·w = 0.",
+        "Conclude (card conclude, a pick): answer b) u ⊥ (v − w). Confusion: v ⊥ w (ps3_orthogonal_vw).",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "three arrows from one point and the arrow of a difference, at a right angle to the first" },
+      ],
+    },
+    ps3B1a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): AB·AC = AB × AC × cos(BAC) with the lengths and the angle given.",
+        "Compute (card compute, a line): →AB·→AC = 4 × 3 × cos(π/3) = 6. Slips: 4 × 3 = 12, the cosine left out (mut.ps_lengths_product); «AB·AC = 6» typed without arrows is read as a product of lengths and named the same slip.",
+        "Conclude (card conclude, a pick): →AB·→AC = 6.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: two arrows from one point with the angle between them, its own lengths, never 4, 3 or π/3" },
+      ],
+    },
+    ps3B1b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): Al-Kashi, BC² = AB² + AC² − 2→AB·→AC (reason card gl.al-kashi). Confusion: Pythagoras in a triangle that is not right (ps3_pythagore).",
+        "Compute (card compute, a line): BC² = 16 + 9 − 12 = 13, then BC = √13. Slips: + 2→AB·→AC (mut.ps_dot_sign), BC = 13 (mut.ps_square_root).",
+        "Conclude (card conclude, a pick): BC = √13.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a triangle with two sides and the angle between them, its own numbers" },
+      ],
+    },
+    ps3B2a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): C ∈ Δ₁ means →AB·→AC = 6, which 1.a gave. Confusion: a length condition, AC = 6 (ps3_condition_longueur).",
+        "Compute (card compute, a line): →AB·→AC = 6 (carried from 1.a).",
+        "Conclude (card conclude, a pick): C ∈ Δ₁.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [],
+    },
+    ps3B2b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): Chasles through C in →AM, →AM = →AC + →CM, for every M.",
+        "Compute (card compute, a line): →AB·→AM = →AB·(→AC + →CM) = →AB·→AC + →AB·→CM = 6 + →AB·→CM, judged for the free M on 6 positions (a line true for one M only is refused). Slips: Chasles reversed or unchained (mut.vec_chasles_reversed, mut.vec_chasles_unchained).",
+        "Set (card set, a pick of set cards, each tested by sampling points): M ∈ Δ₁ ⟺ →AB·→CM = 0 ⟺ M on the line through C perpendicular to (AB), the height from C. Wrong cards: the médiatrice of [AB] (ps3_hauteur_mediatrice), the median from C (ps3_hauteur_mediane), a circle.",
+        "Conclude (card conclude, a pick): Δ₁ is the height from C. Reason card gl.projete-produit-scalaire.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a segment with a moving point, its height line in bold and the right angle, never A B C" },
+      ],
+    },
+    ps3B2c: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): K is the projection of C on (AB), so →AB·→AK = →AB·→AC; →AB and →AK go the same way.",
+        "Compute (card compute, a line): →AB·→AK = →AB·→AC = 6.",
+        "Compute2 (card compute2, a line): AB × AK = 6, AK = 6/4 = 3/2. Slips: AK = AC = 3 (ps3_projete_longueur), a negative length (ps3_projete_sens).",
+        "Conclude (card conclude, a pick): AK = 3/2.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a projection: a segment, a point above it and its foot, the two products equal" },
+      ],
+    },
+    ps3B3: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): the same as 2.b with →AC, Chasles through B, →AM = →AB + →BM.",
+        "Compute (card compute, a line): →AC·→AM = →AC·(→AB + →BM) = 6 + →AC·→BM, judged for the free M.",
+        "Set (card set, a pick of set cards): Δ₂ is the line through B perpendicular to (AC), the height from B. Wrong cards: the height from C (ps3_hauteur_b_c), the médiatrice, a median.",
+        "Conclude (card conclude, a pick): Δ₂ is the height from B.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [],
+    },
+    ps3B4a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): H is on Δ₁ and on Δ₂, so both conditions hold for M = H.",
+        "Compute (card compute, a line): →AB·→AH = 6 (either order of the factors; a lone value line is credited, H fixed on the figure).",
+        "Compute2 (card compute2, a line): →AC·→AH = 6.",
+        "Conclude (card conclude, a pick): both products equal 6.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [],
+    },
+    ps3B4b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): →BC = →AC − →AB, so →AH·→BC is the difference of the two products of 4.a.",
+        "Compute (card compute, a line): →AH·→BC = →AH·(→AC − →AB) = →AH·→AC − →AH·→AB = 6 − 6 = 0.",
+        "Claim (card claim, a line): (AH) ⊥ (BC), judged by engine.geo2d. Confusion: the heights are parallel (ps3_concourantes_paralleles).",
+        "Conclude (card conclude, a pick): (AH) is the third height, so the three heights meet at H.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "three heights of its own triangle meeting at one point, never A B C H" },
+      ],
+    },
+  },
+  '1s-repere-3': {
+    rp3Q1: {
+      hybridOnly: true,
+      route: [
+        "Orthonormal repère (O, I, J) on a grid x from −3 to 5, y from −4 to 4. Points A(−2 ; 1), B(2 ; 3), C(4 ; −1). Look (card look, a pick): the abscissa is read on the horizontal axis first, the ordinate on the vertical axis; a minus sign means left or down. Confusion: x and y swapped (mut.rep_swap), a sign dropped (rp3_signe_place).",
+        "Place (card place1, a line, curve_draw): «A(-2;1) B(2;3) C(4;-1)», judged point by point on the grid. A point at the wrong place is refused and stays on the step.",
+        "Conclude (card conclude, a pick): the three points are placed by their two coordinates.",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: [],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with prop `grid`: one point of its own (never A B C) reached from O by its two steps, «les marches»." },
+      ],
+    },
+    rp3Q2: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board, with its grid): A(−2 ; 1), B(2 ; 3), C(4 ; −1). Idea (card idea, a pick): the components of →AB are the arrival minus the start, x with x and y with y, written as a column. Confusion: start minus arrival (mut.rep_order, the opposite vector).",
+        "Coords, coords2, coords3 (lines, judged by src/engine/repere.ts): →AB = (4 ; 2), →BC = (2 ; −4), →AC = (6 ; −2). Slips: x_B − x_C for →BC (mut.rep_order: after «Vérifier» the figure draws his arrow dashed with its staircase, «les marches»), x and y swapped (mut.rep_swap), a sign lost in −(−2).",
+        "Conclude (card conclude, a pick): the three vectors and their components.",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with props `grid` and `vectors`: one arrow of its own with its staircase «+3 →, +2 ↑», never the points A B C." },
+      ],
+    },
+    rp3Q3: {
+      hybridOnly: true,
+      route: [
+        "Same figure (triangle ABC drawn on the grid). Idea (card idea, a pick): in an orthonormal repère AB = √((x_B − x_A)² + (y_B − y_A)²), Pythagoras on the staircase. Confusion: the sum of the components without squares (rp3_sans_carres).",
+        "Coords, coords2, coords3 (lines): AB = √20 = 2√5, BC = √20 = 2√5, AC = √40 = 2√10; the root and its simplification may come on two lines. Slips: the root forgotten (mut.rep_no_root), the components not squared (rp3_sans_carres), a negative squared to a negative.",
+        "Conclude (card conclude, a pick): AB = BC, so ABC is isosceles in B. Never first: the right angle (question 4).",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with prop `grid`: a segment of its own and its staircase as a right triangle (a 3-4-5 one), never A B C." },
+      ],
+    },
+    rp3Q4: {
+      hybridOnly: true,
+      route: [
+        "Same figure. Idea (card idea, a pick): compare the square of the longest side with the sum of the squares of the two others (réciproque de Pythagore). Confusion: comparing the lengths without squares.",
+        "Coords (a line): AB² + BC² = 20 + 20 = 40. Coords2 (a line): AC² = 6² + (−2)² = 40.",
+        "Claim (card claim, a line, engine.geo2d): «ABC rectangle isocèle en B»; reason card gl.pythagore-reciproque. Slip: the right angle at A (rp3_angle_droit_sommet: the right angle is at the vertex opposite the longest side).",
+        "Conclude (card conclude, a pick): ABC is right-angled and isosceles in B.",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with prop `grid`: a right isosceles triangle of its own with its two equal staircases, never A B C." },
+      ],
+    },
+    rp3Q5: {
+      hybridOnly: true,
+      route: [
+        "Same figure (K not drawn yet). Idea (card idea, a pick): the midpoint has the mean of the coordinates, ((x_A + x_C)/2 ; (y_A + y_C)/2). Confusion: the half of the difference (rp3_milieu_difference).",
+        "Coords (a line): K((−2 + 4)/2 ; (1 + (−1))/2) = (1 ; 0). Slip: the sum not divided by two (mut.rep_mid_half).",
+        "Conclude (card conclude, a pick): K(1 ; 0).",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with prop `grid`: a segment of its own with its midpoint halfway along each staircase." },
+      ],
+    },
+    rp3Q6a: {
+      hybridOnly: true,
+      route: [
+        "Same figure with K (D not drawn yet). D is the point with →AD = →BC. Idea (card idea, a pick): name D(x ; y), write →AD with x and y, set its components equal to those of →BC = (2 ; −4). Confusion: D taken as the components of →BC (rp3_point_vecteur).",
+        "Coords (lines, D unknown: every right line on the way counts): →AD = (x + 2 ; y − 1), then (x + 2 ; y − 1) = (2 ; −4), x = 0, y = −3, D(0 ; −3). Slips: start minus arrival in →AD (mut.rep_order), x and y swapped (mut.rep_swap).",
+        "Conclude (card conclude, a pick): D(0 ; −3).",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates', 'vectors-chasles'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with props `grid` and `vectors`: one arrow of its own and the same arrow started at another point." },
+      ],
+    },
+    rp3Q6b: {
+      hybridOnly: true,
+      route: [
+        "The figure: the square ABCD with K and its dashed diagonals. Idea (card idea, a pick): the diagonals [AC] and [BD] have the same midpoint, so ABCD is a parallelogram; with AB = BC (question 3) a losange; with the right angle at B (question 4) a carré. Confusion: the wrong diagonal [AB] (rp3_mauvaise_diagonale).",
+        "Coords (a line): the midpoint of [BD], ((2 + 0)/2 ; (3 + (−3))/2) = (1 ; 0), the same as K. The bare «(1;0)» is not credited (it is given). Slip: not divided by two (mut.rep_mid_half).",
+        "Claim (card claim, a line): «ABCD parallélogramme»; reason card gl.parallelogramme-diagonales. Slip: ABDC (rp3_ordre_sommets, the vertices out of the tour).",
+        "Claim2 (card claim2, a line): «ABCD carré»; reason cards gl.losange then gl.carre (the losange step is in the hints). Confusion: a rectangle only (rp3_rectangle_carre).",
+        "Conclude (card conclude, a pick): ABCD is a square.",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates', 'vectors-chasles'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with prop `grid`: a parallelogram of its own with its diagonals and their common midpoint, never A B C D." },
+      ],
+    },
+  },
+  '3s-gp-ps-1': {
+    ps1Q1a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): AB·AC = AB × AC × cos(BAC), the lengths and the angle are given. Confusion: the sine (ps1_sinus).",
+        "Compute (card compute, a line): →AB·→AC = 4 × 6 × cos(π/3) = 12. Slips: 4 × 6 = 24, the cosine left out (mut.ps_lengths_product); «AB·AC = 12» typed without arrows is named the same slip.",
+        "Conclude (card conclude, a pick): →AB·→AC = 12. Wrong cards: 24 (lengths only), 12√3 (the sine).",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: two arrows from one point with the angle between them, its own lengths, never 4, 6 or π/3" },
+      ],
+    },
+    ps1Q1b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): Al-Kashi, BC² = AB² + AC² − 2→AB·→AC (reason card gl.al-kashi). Confusion: Pythagoras (ps1_pythagore).",
+        "Compute (card compute, a line): BC² = 16 + 36 − 24 = 28 (a line on the way), then BC = 2√7. Slips: BC = 28 (mut.ps_square_root), + 2→AB·→AC (mut.ps_dot_sign).",
+        "Conclude (card conclude, a pick): BC = √28 = 2√7.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a triangle with two sides and the angle between them, its own numbers" },
+      ],
+    },
+    ps1Q2a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): Al-Kashi turned around at B: BA·BC = (BA² + BC² − AC²)/2, the side opposite B subtracted. Confusions: BA·BC = AB·AC (ps1_meme_produit), the wrong side subtracted (ps1_cote_oppose).",
+        "Compute (card compute, a line): →BA·→BC = (16 + 28 − 36)/2 = 4.",
+        "Compute2 (card compute2, a line): →CA·→CB = (36 + 28 − 16)/2 = 24. Slip: the half forgotten, 8 and 48 (ps1_sans_moitie).",
+        "Conclude (card conclude, a pick): BA·BC = 4 and CA·CB = 24 (both positive, which 2.b, «Bientôt», reads as acute angles).",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [],
+    },
+    ps1Q2c: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): cos β = BA·BC / (BA × BC), β = ABC, γ = ACB (the pad has β and γ keys). Confusions: the quotient upside down (ps1_cos_renverse), the angle at A reused (ps1_meme_produit).",
+        "Compute (card compute, a line): cos β = 4/(4 × 2√7) = √7/14 (1/(2√7) is on the way, not finished).",
+        "Compute2 (card compute2, a line): cos γ = 24/(6 × 2√7) = 2√7/7.",
+        "Conclude (card conclude, a pick): β ≈ 1,38 rad and γ ≈ 0,71 rad (the approximations are picked, not typed: the board has no ≈ line). Wrong cards: degrees 79 and 41 (ps1_degres), the two swapped (ps1_cos_ordre). Check: π/3 + 1,38 + 0,71 ≈ π.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [],
+    },
+    ps1Q3a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): H is the projection of C on (AB), so →AB·→AH = →AB·→AC (reason card gl.projete-produit-scalaire). Confusion: AH = AC (ps1_projete_longueur).",
+        "Compute (card compute, a line): →AB·→AH = →AB·→AC = 12.",
+        "Compute2 (card compute2, a line): 12 > 0, →AH and →AB the same way, 4 AH = 12, AH = 12/4 = 3.",
+        "Conclude (card conclude, a pick) of the position: H on the segment [AB] with AH = 3, HB = 1. Wrong cards: H past B (ps1_h_hors_segment), H the midpoint (ps1_projete_milieu).",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a projection: a segment, a point above it and its foot, the two products equal, its own letters" },
+      ],
+    },
+    ps1Q3b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): AHC is right-angled at H, CH² = AC² − AH². Confusions: the wrong hypotenuse (ps1_pythagore_hypotenuse), ABC taken as right-angled (ps1_pythagore).",
+        "Compute (card compute, a line): CH² = 36 − 9 = 27, then CH = 3√3.",
+        "Compute2 (card compute2, a line): the area 1/2 × AB × CH = 1/2 × 4 × 3√3 = 6√3 (the line starts with 1/2×AB×CH: «Aire» is not a word the board reads). Slip: the half forgotten, 12√3 (ps1_aire_sans_moitie).",
+        "Conclude (card conclude, a pick): CH = 3√3, area 6√3.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [],
+    },
+    ps1Q3c: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): K is the projection of A on (BC), so →BC·→BK = →BC·→BA. Confusion: projecting on the wrong line (ps1_projete_cote).",
+        "Compute (card compute, a line): →BC·→BK = →BC·→BA = 4.",
+        "Compute2 (card compute2, a line): BK = 4/(2√7) = 2√7/7.",
+        "Compute3 (card compute3, a line): ABK right-angled at K, AK² = 16 − 4/7 = 108/7, then AK = 6√21/7.",
+        "Conclude (card conclude, a pick): BK = 2√7/7, AK = 6√21/7. Check: (1/2) × BC × AK = 6√3, the area of 3.b.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a projection on a slanted side, its own letters" },
+      ],
+    },
+    ps1Q4a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): the median theorem, AB² + AC² = 2AI² + BC²/2 (reason card gl.mediane). Confusions: BC² not halved (ps1_mediane_formule), AI = BC/2 (ps1_mediane_moitie).",
+        "Compute (card compute, a line): AI² = (52 − 14)/2 = 19, then AI = √19.",
+        "Conclude (card conclude, a pick): AI = √19.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a triangle with a median, its own numbers" },
+      ],
+    },
+    ps1Q4b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): →AI = (1/2)(→AB + →AC) and →BC = →AC − →AB. Slips: →AB − →AC (mut.vec_reversed), a sum (ps1_somme_difference).",
+        "Compute (card compute, a line): →AI·→BC = 1/2(→AB + →AC)·(→AC − →AB) = 1/2(AC² − AB²) = 10.",
+        "Compute2 (card compute2, a line): K and I are the projections of A and I on (BC), so →KI·→BC = 10 > 0, KI = 10/(2√7) = 5√7/7.",
+        "Conclude (card conclude, a pick): AI·BC = 10, KI = 5√7/7. Wrong cards: 20 (the half forgotten, ps1_sans_moitie), −10 (reversed). Check: BK + KI = √7 = BI.",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [],
+    },
+    ps1Q5a: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): Chasles through I in →MB and →MC, with →IC = −→IB. Slip: Chasles reversed (mut.vec_chasles_reversed).",
+        "Compute (card compute, a line): →MB·→MC = (→MI + →IB)·(→MI − →IB) = MI² − IB² = MI² − 7, judged for the free M on 6 positions. The goal MI² − 7 is in the question: a copied «→MB·→MC = MI² − 7» alone finishes nothing.",
+        "Conclude (card conclude, a pick): MB·MC = MI² − 7 for every M. Wrong cards: MI² − 28, IB taken as BC (ps1_ib_carre); MI² + 7 (ps1_identite).",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a segment with its midpoint and a moving point, the two arrows from the moving point" },
+      ],
+    },
+    ps1Q5b: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): with 5.a the condition becomes MI² − 7 = 12, so MI² = 19, MI = √19. Confusions: MI = 19 (ps1_rayon_carre); MI² = 12, the − 7 dropped (ps1_oubli_constante).",
+        "Compute (card compute, a line): M = A in 5.a, AB·AC = AI² − 7 = 19 − 7 = 12 (AI = √19 from 4.a). A line from 1.a alone, AB·AC = 12, is also credited.",
+        "Set (card set, a pick, checked by sampling): Γ is the circle of centre I and radius √19. Wrong cards: the médiatrice of [BC] (ps1_cercle_droite); the circle of centre I through B, radius √7 (ps1_oubli_constante).",
+        "Conclude (card conclude, a pick): Γ = circle(I, √19), and A ∈ Γ. Confusions: A ∉ Γ; radius 19 (ps1_rayon_carre).",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a circle around a midpoint, a moving point on it, its two arrows to the segment's ends" },
+      ],
+    },
+    ps1Q5c: {
+      hybridOnly: true,
+      route: [
+        "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): Chasles through H, →AM = →AH + →HM, since AB·AH = 12 is known from 3.a. Slips: Chasles reversed (mut.vec_chasles_reversed); through B (AB·AB = 16, not 12).",
+        "Compute (card compute, a line): AB·AM = AB·(AH + HM) = AB·AH + AB·HM = 12 + AB·HM, judged for the free M on 6 positions.",
+        "Set (card set, a pick, checked by sampling): Δ is the perpendicular to (AB) at H, the line (CH). Wrong cards: the médiatrice of [AB], H taken as the midpoint (ps1_projete_milieu); the line (AC).",
+        "Conclude (card conclude, a pick): Δ = (CH), and C ∈ Δ since AC·AB = 12. Confusions: Δ = {H}; Δ = (AB).",
+      ],
+      notationAfter: null,
+      skills: ['scalar-product'],
+      prerequisites: ['scalar-product'],
+      components: [
+        { name: "GeometryCanvas", when: "a line at a right angle to a side, through the foot of a height, a moving point on it" },
+      ],
+    },
+  },
+  '2s-t1-ch05-1': {
+    c51Q1: {
+      hybridOnly: true,
+      route: [
+        "Free triangle ABC, M any point (pinned figure, judged in every position). Idea (card idea, a pick): a minus sign turns a vector round, −→MB = →BM. Confusion: the minus forgotten (c51_moins_oublie), so u = 2→AB instead of 2→BA.",
+        "Vector, vector2 (lines, line.vector): u = →BM + →MA + →BC + →CA = 2→BA (M disappears; c51_m_reste if it stays); v = 3→AB − 2→AC + 2→BC = →AB, writing →BC = →BA + →AC (c51_bc_somme for 5→AB).",
+        "Conclude (a pick): u = 2→BA and v = →AB.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with `vectors`: two arrows of its own chained head to tail and their sum, never A B C M." },
+      ],
+    },
+    c51Q2a: {
+      hybridOnly: true,
+      route: [
+        "E and F are defined by equalities: 2→EA + →EB = →0 and →CF = 2→FA. Idea (a pick): pass through A inside the equality (→EB = →EA + →AB), gather the unknown vector, divide.",
+        "Vector, vector2 (lines): 3→EA = −→AB so →AE = (1/3)→AB; →CA + →AF = −2→AF so →AF = (1/3)→AC. Every true equality is a step; given: copying the goal alone finishes nothing. Slip: 2/3 (c51_tiers_cote).",
+        "Conclude (a pick, the construction): E and F are at the first third of [AB] and [AC] from A.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a segment of its own cut in three equal parts, the point at the first mark from its start." },
+      ],
+    },
+    c51Q2b: {
+      hybridOnly: true,
+      route: [
+        "Uses →AE = (1/3)→AB and →AF = (1/3)→AC. Idea (a pick): write →EF through A.",
+        "Vector (a line): →EF = →EA + →AF = −(1/3)→AB + (1/3)→AC = (1/3)→BC. Slip: (1/3)→CB (mut.vec_reversed). Claim (a line): «(EF) // (BC)», reason gl.colineaires-paralleles.",
+        "Conclude (a pick): (EF) is parallel to (BC). Confusion: colinear vectors read as aligned points (c51_paralleles_alignes).",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a small triangle of its own with the segment joining its two «third» points, parallel to the base." },
+      ],
+    },
+    c51Q3a: {
+      hybridOnly: true,
+      route: [
+        "G the centroid: →GA + →GB + →GC = →0. Idea (a pick): pass through A in →GB and →GC.",
+        "Vector (lines): 3→GA + →AB + →AC = →0, then →AG = (1/3)(→AB + →AC) or (1/3)→AB + (1/3)→AC (both ends finish). Slip: 2/3 (c51_centre_deux_tiers, the 2/3 belongs to →AI).",
+        "Conclude (a pick): →AG = (1/3)(→AB + →AC).",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a triangle of its own with one median and its centroid at two thirds from the vertex." },
+      ],
+    },
+    c51Q3b: {
+      hybridOnly: true,
+      route: [
+        "Uses →AE, →AF, →AG. Idea (a pick): the parallelogram rule, →AE + →AF = →AG means AEGF is a parallelogram.",
+        "Vector (a line): →AE + →AF = (1/3)→AB + (1/3)→AC = →AG. Claim (a line): «AEGF parallélogramme» (reason gl.regle-parallelogramme); AEFG is named c51_ordre_sommets (A and G must be opposite).",
+        "Conclude (a pick): AEGF is a parallelogram.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: two arrows from one point of its own, the parallelogram they span and its diagonal as their sum." },
+      ],
+    },
+    c51Q3c: {
+      hybridOnly: true,
+      route: [
+        "J the midpoint of [EF]. Idea (a pick): the diagonals of a parallelogram share their midpoint.",
+        "Claim (a line, geo_claims): «J = A*G». Slip: «G = A*J» (c51_milieu_point).",
+        "Conclude (a pick): J is the midpoint of [AG].",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a parallelogram of its own with both diagonals and their common midpoint." },
+      ],
+    },
+    c51Q3d: {
+      hybridOnly: true,
+      route: [
+        "Uses J = A*G and →AG = (2/3)→AI. Idea (a pick): →AJ = (1/2)→AG.",
+        "Vector (a line): →AJ = (1/2)→AG = (1/3)→AI. Slip: (2/3)→AI (mut.vec_midpoint_half family: a half forgotten).",
+        "Conclude (a pick): →AJ = (1/3)→AI.",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: a median of its own with the centroid at two thirds and the midpoint of the vertex–centroid segment at one third." },
+      ],
+    },
+    c51Q4: {
+      hybridOnly: true,
+      route: [
+        "P the symmetric of A about B (→AP = 2→AB), →AQ = (2/3)→AC. Idea (a pick): write →PI and →PQ with →AB and →AC, then compare.",
+        "Vector (a line, on the basis →AB, →AC): →PI = →PA + →AI = −(3/2)→AB + (1/2)→AC. Vector2: →PQ = −2→AB + (2/3)→AC = (4/3)→PI. Claim: «P, I, Q alignés» (reason gl.colineaires-alignes).",
+        "Conclude (a pick): P, I and Q are aligned. Confusion: colinear read as parallel lines (c51_paralleles_alignes).",
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model: three aligned points of its own and two arrows from the first, one a multiple of the other." },
+      ],
+    },
+    c51Q5a: {
+      hybridOnly: true,
+      route: [
+        "The repère (A, →AB, →AC): M(x ; y) means →AM = x→AB + y→AC, so A(0 ; 0), B(1 ; 0), C(0 ; 1). It is not orthonormal: no distance here. Idea (a pick): read the coordinates from the vector equalities already proved. Confusions: x and y swapped (mut.rep_swap), coordinates as lengths (c51_repere_longueurs).",
+        "Coords ×3 (lines, repere_values): I(1/2 ; 1/2), G(1/3 ; 1/3) (c51_centre_deux_tiers for (2/3 ; 2/3)), E(1/3 ; 0).",
+        "Conclude (a pick): the three points with their coordinates.",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with `grid` on an orthonormal grid of its own (a picture of «so many times →i, so many times →j»), never the slanted repère of the exercise." },
+      ],
+    },
+    c51Q5b: {
+      hybridOnly: true,
+      route: [
+        "Same repère. Idea (a pick): the same reading.",
+        "Coords ×3 (lines): F(0 ; 1/3), P(2 ; 0) (c51_symetrique_sens for (−1 ; 0)), Q(0 ; 2/3).",
+        "Conclude (a pick): the three points.",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with `grid`: a point of its own reached by its two coefficients." },
+      ],
+    },
+    c51Q5c: {
+      hybridOnly: true,
+      route: [
+        "Redo 2.b with coordinates. Idea (a pick): det(→u, →v) = xy′ − yx′, zero means colinear. Confusion: the + (mut.rep_det_plus), rows instead of columns (c51_det_lignes).",
+        "Coords (a line): →EF = (−1/3 ; 1/3). Coords2: det(→EF, →BC) = (−1/3)·1 − (1/3)·(−1) = 0. Claim: «(EF) // (BC)».",
+        "Conclude (a pick): (EF) // (BC). Confusion: a zero det read as perpendicular (c51_det_perpendiculaires).",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with `grid` and `vectors`: two parallel arrows of its own with their staircases." },
+      ],
+    },
+    c51Q5d: {
+      hybridOnly: true,
+      route: [
+        "Redo 4 with coordinates. Idea (a pick): two vectors from the same point P, det = 0 means aligned.",
+        "Coords (a line): det(→PI, →PQ) = (−3/2)(2/3) − (1/2)(−2) = 0. Claim: «P, I, Q alignés».",
+        "Conclude (a pick): P, I and Q are aligned.",
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        { name: "GeometryCanvas", when: "read-only model with `grid`: three aligned points of its own and two arrows from the first." },
+      ],
+    },
+  },
+  '2s-gan-1': {
+    gan1Q1a: {
+      hybridOnly: true,
+      route: [
+        "Orthonormal repère, A(−2 ; 1), B(2 ; 3), C(4 ; −1). Idea (a pick): components = arrival minus start. Confusion: start minus arrival (gn1_ordre / mut.rep_order).",
+        "Coords, coords2 (lines, repere_values): →AB = (2 − (−2) ; 3 − 1) = (4 ; 2), →AC = (6 ; −2).",
+        "Conclude (a pick): the two vectors with their components.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid` and `vectors`: an arrow of its own with its staircase, never A B C.",
+        },
+      ],
+    },
+    gan1Q1b: {
+      hybridOnly: true,
+      route: [
+        "Uses →AB(4 ; 2), →AC(6 ; −2). Idea (a pick): det(→u, →v) = xy′ − yx′. Confusions: the + (gn1_det_plus), the order (gn1_det_ordre).",
+        "Coords (a line): det(→AB, →AC) = 4(−2) − 6 × 2 = −20.",
+        "Conclude (a pick): det ≠ 0, so the vectors are not colinear: (→AB, →AC) is a base and A, B, C are not aligned (1.b; the claims have no negation, so this is the pick).",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid` and `vectors`: two arrows of its own from one point, not parallel.",
+        },
+      ],
+    },
+    gan1Q1c: {
+      hybridOnly: true,
+      route: [
+        "E on the x-axis: E(x ; 0), unknown point with `meet`. Idea (a pick): A, B, E aligned ⟺ det(→AB, →AE) = 0. Confusion: E(0 ; y) on the wrong axis.",
+        "Coords (lines): →AE = (x + 2 ; −1), det = 4(−1) − 2(x + 2) = −2x − 8, −2x − 8 = 0, x = −4, E(−4 ; 0). Every true linear line in x is a step.",
+        "Conclude (a pick): E(−4 ; 0).",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: a line of its own crossing the x-axis, the crossing point marked.",
+        },
+      ],
+    },
+    gan1Q2a: {
+      hybridOnly: true,
+      route: [
+        "Idea (a pick): M(x ; y) ∈ (AB) ⟺ det(→AM, →AB) = 0. Confusion: a normal vector used as a direction vector.",
+        "Equation (a line chain with ⟺, repere_equations, form cartesian): det(→AM, →AB) = 0 ⟺ 2(x + 2) − 4(y − 1) = 0 ⟺ x − 2y + 4 = 0 (any non-zero multiple is right).",
+        "Conclude (a pick): (AB): x − 2y + 4 = 0, checked with A and B.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: a line of its own, a free point M on it, →AM and the direction arrow colinear.",
+        },
+      ],
+    },
+    gan1Q2b: {
+      hybridOnly: true,
+      route: [
+        "Idea (a pick): isolate y. Confusions: a sign lost when moving a term, the slope read as the number without x.",
+        "Equation (a line, form reduced): x − 2y + 4 = 0 ⟺ 2y = x + 4 ⟺ y = ½x + 2.",
+        "Conclude (a pick): slope ½ and a direction vector (2 ; 1).",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: a line of its own with its staircase «+2 to the right, +1 up».",
+        },
+      ],
+    },
+    gan1Q2c: {
+      hybridOnly: true,
+      route: [
+        "Δ through C, parallel to (AB). Idea (a pick): parallel lines share a direction vector (2 ; 1). Confusion: the normal vector taken.",
+        "Equation (a line chain, cartesian): det(→CM, (2 ; 1)) = 0 ⟺ (x − 4) − 2(y + 1) = 0 ⟺ x − 2y − 6 = 0.",
+        "Conclude (a pick): Δ: x − 2y − 6 = 0, same a and b as (AB), another c.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: two parallel lines of its own with the same staircase.",
+        },
+      ],
+    },
+    gan1Q3a: {
+      hybridOnly: true,
+      route: [
+        "Idea (a pick): slope m′ = (y_C − y_B)/(x_C − x_B), then the line through B. Confusion: x over y (inverted), mixed orders.",
+        "Coords (a nameless value, given): (−1 − 3)/(4 − 2) = −2. Equation (reduced): y = −2(x − 2) + 3 ⟺ y = −2x + 7. A line with a letter p does not read: the hints show the point form.",
+        "Conclude (a pick): (BC): y = −2x + 7.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: the staircase between two points of its own, «Δx to the right, Δy down».",
+        },
+      ],
+    },
+    gan1Q3a2: {
+      hybridOnly: true,
+      route: [
+        "Idea (a pick): in an orthonormal repère, perpendicular ⟺ product of the slopes = −1. Confusions: opposite slopes, equal slopes (that is parallel).",
+        "Coords (nameless, given): ½ × (−2) = −1. Claim (geo_claims): «(AB) ⟂ (BC)».",
+        "Conclude (a pick): (AB) ⟂ (BC), the right angle is at B.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: two perpendicular staircases (+2, +1) and (+1, −2) of its own.",
+        },
+      ],
+    },
+    gan1Q3b: {
+      hybridOnly: true,
+      route: [
+        "Idea (a pick): distance = √(Δx² + Δy²). Confusions: the root forgotten, Δx + Δy.",
+        "Coords, coords2 (lines): BA = √((−4)² + (−2)²) = √20 = 2√5, BC = √20 = 2√5. Claim: «ABC rectangle isocèle en B»; «en A» is gn1_angle_sommet.",
+        "Conclude (a pick): right isosceles in B (right angle from 3.a, equal sides).",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: a right isosceles triangle of its own, the equal sides marked.",
+        },
+      ],
+    },
+    gan1Q3c: {
+      hybridOnly: true,
+      route: [
+        "D with ABCD a parallelogram: →AD = →BC. Idea (a pick): write →AD with D(x ; y) unknown. Confusions: vertex order (gn1_ordre_sommets), →AD = →CB.",
+        "Coords (lines): →AD = (x + 2 ; y − 1) = (2 ; −4), x = 0, y = −3, D(0 ; −3). Coords2 (nameless, given): 0 − 2(−3) − 6 = 0 so D ∈ Δ. Claim: «ABCD carré» (a parallelogram with a right angle and two equal adjacent sides).",
+        "Conclude (a pick): D(0 ; −3), ABCD is a square, D ∈ Δ.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: a square of its own on the grid with its vertices in order.",
+        },
+      ],
+    },
+    gan1Q4a: {
+      hybridOnly: true,
+      route: [
+        "Idea (a pick): d(M, ax + by + c = 0) = |ax_M + by_M + c|/√(a² + b²). Confusions: the root forgotten (gn1_dist_racine, 10/5 = 2), the absolute value dropped (gn1_dist_abs).",
+        "Coords (nameless, given): |4 − 2(−1) + 4|/√(1² + (−2)²) = 10/√5 = 2√5.",
+        "Conclude (a pick): d(C, (AB)) = BC, because B is the orthogonal projection of C on (AB) (3.a).",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: a point of its own, a line, and the perpendicular segment from the point to it.",
+        },
+      ],
+    },
+    gan1Q4b: {
+      hybridOnly: true,
+      route: [
+        "Idea (a pick): area of a square = side². Confusions: the side alone, the perimeter, the diagonal squared.",
+        "Coords (a line): AB² = (2√5)² = 20.",
+        "Conclude (a pick): area(ABCD) = 20.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: a square of its own filled with unit squares.",
+        },
+      ],
+    },
+    gan1Q5a: {
+      hybridOnly: true,
+      route: [
+        "Second part: I the midpoint of [AC] (the paper's Ω). Idea (a pick): a line with normal vector (a ; b) is ax + by + c = 0. Confusions: the normal taken as a direction, the midpoint as half of a sum missing (mut.rep_mid_half).",
+        "Coords (a line): I((−2 + 4)/2 ; (1 + (−1))/2) = (1 ; 0). Equation (cartesian): 6(x − 1) − 2(y − 0) = 0 ⟺ 3x − y − 3 = 0. A line with a letter c does not read: the hints show this point form.",
+        "Conclude (a pick): Δ′: 3x − y − 3 = 0.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: a line of its own with a normal arrow standing on it.",
+        },
+      ],
+    },
+    gan1Q5b: {
+      hybridOnly: true,
+      route: [
+        "Idea (a pick): ab′ − a′b ≠ 0 means secant. Confusions: parallel read as secant, the constants compared.",
+        "Coords (nameless, given): 3(−2) − (−1)(1) = −5. Coords2 (unknown L with `meet`): y = 3x − 3, x − 2(3x − 3) + 4 = 0, −5x + 10 = 0, x = 2, y = 3, L(2 ; 3); every linear line true at L is a step. Claim: «L = B».",
+        "Conclude (a pick): the lines meet at B.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+        "line-circle-equations",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: two crossing lines of its own with their meeting point.",
+        },
+      ],
+    },
+    gan1Q5c: {
+      hybridOnly: true,
+      route: [
+        "Idea (a pick): substitute D in Δ′; a line through the midpoint of [AC] and perpendicular to (AC) is its médiatrice. Confusion: médiatrice and médiane.",
+        "Coords (nameless, given): 3 × 0 − (−3) − 3 = 0 so D ∈ Δ′. Claim: «(BD) médiatrice de [AC]».",
+        "Conclude (a pick): Δ′ = (BD), the other diagonal of the square.",
+      ],
+      notationAfter: null,
+      skills: [
+        "repere-coordinates",
+      ],
+      prerequisites: [
+        "repere-coordinates",
+      ],
+      components: [
+        {
+          name: "GeometryCanvas",
+          when: "read-only model with `grid`: a square of its own with both diagonals crossing at right angles.",
+        },
+      ],
+    },
+  },
 };

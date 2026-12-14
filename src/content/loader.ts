@@ -34,6 +34,7 @@ import { expandMethodSteps } from '../method/expand';
 import { buildGraphFor, templateOf, type GraphCtx } from '../method/templates';
 import { mutationLibrary } from '../method/library';
 import { validateCards } from '../method/cards';
+import { geoProofIssues } from '../method/templatesGeo';
 import { ballsOf } from '../method/repair';
 import { kindOf as kindOfReason } from '../proof/judge';
 import { misconceptionsOf, stepsOf, type ProofSpec } from '../proof/schema';
@@ -1553,6 +1554,10 @@ function proofIssues(spec: ProofSpec, graph: Graph): string[] {
       if (kindOfReason(r) === 'theorem' && !reasonById(r)) {
         issues.push(`step ${st.id}: unknown reason ${r}`);
       }
+    }
+    // Pack G1: a geometry card accepted here must be bound to the figure.
+    for (const p of geoProofIssues(graph, st.reasons?.sets.flat() ?? [])) {
+      issues.push(`step ${st.id}: ${p}`);
     }
   }
   return issues;

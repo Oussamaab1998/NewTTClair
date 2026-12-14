@@ -39,6 +39,18 @@ export const COMPONENT_NAMES = [
   'InverseMirror',
   // Pack C (tpl.curve_draw): placing points and lines on the paper's grid.
   'GridPlacer',
+  // Pack G0 (comp.PointPlacer): points only, in a repère or on a graduated line.
+  'PointPlacer',
+  // Pack G1 (comp.GeometryCanvas): the plane figure, mockup A «Figure épinglée».
+  'GeometryCanvas',
+  // Pack B2-line (comp.IntervalBuilder): an interval on a graduated line, mockup A «Poser les bornes».
+  'IntervalBuilder',
+  // Pack F2 (comp.TrigCircle): points on the trigonometric circle, mockup A «Toucher les graduations».
+  'TrigCircle',
+  // Pack B2.2 (comp.TableBuilder): sign, variation and values tables, mockup A «Ligne par ligne».
+  'TableBuilder',
+  // Pack J4 (comp.ComplexPlane): the complex plane, mockup A «Repère + affixes».
+  'ComplexPlane',
   // Generic primitives (COMPONENT_CATALOG.md)
   'ParameterPlayground',
   'PredictReveal',

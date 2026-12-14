@@ -1,0 +1,2704 @@
+# 7. The templates this exercise uses and the rules the stage checks apply
+
+Several repo files merged into one upload. Each starts with a line
+«===== FILE: <repo path> =====».
+
+===== FILE: src/method/templatesComplex.ts =====
+/**
+ * Complex templates (pack J, docs/content/PACK_J_PLAN.md (c) J1 and J2):
+ * `cx_lines`, a question written as complex lines, one step per card:
+ * a value in algebraic form, a modulus, an argument modulo 2π, an
+ * exponential or trigonometric form, a verified identity in z, the roots of
+ * an equation and its solution set. Each step is a `ComplexSpec`
+ * (src/method/complexLine.ts), judged by `judgeComplexLine`.
+ *
+ * Cards: `idea` (a pick), `step1` … `step6` (the lines), `conclude` (a
+ * pick). Cards with no node are picks.
+ *
+ * Every argument is checked by the engine when the graph is built
+ * (`checkComplexSpec`): the ref reads and has a value, each goal equals it
+ * and is in the step's form, each known wrong value is wrong, each solution
+ * of an equation step satisfies its equation. A content mistake throws
+ * (EngineError) and cannot reach a student.
+ */
+import { c, near, type C } from '../engine/complex';
+import { evalC, parseComplex } from '../engine/complexExpr';
+import { EngineError, type Fraction } from '../engine/rational';
+import {
+  checkComplexSpec,
+  complexRefValues,
+  complexReveal,
+  equationProblem,
+  equationRoots,
+  type ComplexForm,
+  type ComplexLetter,
+  type ComplexSpec,
+} from './complexLine';
+import type { Graph, GraphNode } from './graph';
+import { registerTemplate, type Args, type Template } from './templates';
+
+const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
+const NO_VALUE: Fraction = [0, 1];
+
+export const COMPLEX_CARDS = [
+  'idea',
+  'step1',
+  'step2',
+  'step3',
+  'step4',
+  'step5',
+  'step6',
+  'conclude',
+] as const;
+
+const FORMS: readonly ComplexForm[] = ['algebraic', 'exponential', 'trig', 'real', 'imaginary', 'any'];
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+
+function stringList(v: unknown, what: string): string[] | undefined {
+  if (v === undefined) {
+    return undefined;
+  }
+  if (!Array.isArray(v) || !v.every(x => typeof x === 'string' && x.trim() !== '')) {
+    throw new EngineError(`cx_lines: ${what} must be a list of texts`);
+  }
+  return v as string[];
+}
+
+function namesArg(v: unknown): Record<string, string> | undefined {
+  if (v === undefined) {
+    return undefined;
+  }
+  if (!isRecord(v) || !Object.values(v).every(x => typeof x === 'string')) {
+    throw new EngineError('cx_lines: names must map a name to a text');
+  }
+  return v as Record<string, string>;
+}
+
+function lettersArg(v: unknown): ComplexLetter[] | undefined {
+  if (v === undefined) {
+    return undefined;
+  }
+  if (!Array.isArray(v)) {
+    throw new EngineError('cx_lines: letters must be a list');
+  }
+  return v.map(l => {
+    if (!isRecord(l) || typeof l.name !== 'string' || (l.kind !== 'complex' && l.kind !== 'real')) {
+      throw new EngineError('cx_lines: a letter is {name, kind: complex | real}');
+    }
+    const on = l.on;
+    if (on !== undefined && !(Array.isArray(on) && on.length === 2 && on.every(x => typeof x === 'number'))) {
+      throw new EngineError(`cx_lines: the interval of ${l.name} must be [lo, hi]`);
+    }
+    const exclude = stringList(l.exclude, `the excluded values of ${l.name}`);
+    return {
+      name: l.name,
+      kind: l.kind,
+      ...(on !== undefined && { on: on as [number, number] }),
+      ...(exclude && { exclude }),
+    };
+  });
+}
+
+/** The solutions satisfy the step's equation (`equation: "z^2+9=0"`, both sides read in z). */
+function checkSolutions(spec: ComplexSpec, equation: string | undefined, where: string): void {
+  if (!spec.solutions) {
+    return;
+  }
+  if (!equation) {
+    throw new EngineError(`${where}: solutions need their equation`);
+  }
+  const sides = equation.split('=');
+  if (sides.length !== 2) {
+    throw new EngineError(`${where}: ${equation} is not one equation`);
+  }
+  const letter = spec.letters?.find(l => l.kind === 'complex')?.name ?? 'z';
+  const names = [letter, ...Object.keys(spec.names ?? {})];
+  const [l, r] = sides.map(s => parseComplex(s, { names })) as [
+    ReturnType<typeof parseComplex>,
+    ReturnType<typeof parseComplex>,
+  ];
+  if (!l.ok || !r.ok) {
+    throw new EngineError(`${where}: ${equation} does not read`);
+  }
+  const constants: Record<string, C> = {};
+  for (const [k, text] of Object.entries(spec.names ?? {})) {
+    const p = parseComplex(text, { names: Object.keys(constants) });
+    if (!p.ok) {
+      throw new EngineError(`${where}: the name ${k} does not read`);
+    }
+    constants[k] = evalC(p.ast, constants);
+  }
+  for (const s of spec.solutions) {
+    const p = parseComplex(s, { names: Object.keys(constants) });
+    if (!p.ok) {
+      throw new EngineError(`${where}: the solution ${s} does not read`);
+    }
+    const z = evalC(p.ast, constants);
+    const scope = { ...constants, [letter]: z };
+    if (!near(evalC(l.ast, scope), evalC(r.ast, scope), 1e-9)) {
+      throw new EngineError(`${where}: ${s} is not a solution of ${equation}`);
+    }
+  }
+}
+
+function stepSpec(raw: unknown, shared: Args, k: number): ComplexSpec {
+  const where = `cx_lines step${k}`;
+  if (!isRecord(raw) || typeof raw.ref !== 'string') {
+    throw new EngineError(`${where}: a step is {ref, …}`);
+  }
+  const form = raw.form;
+  if (form !== undefined && !FORMS.includes(form as ComplexForm)) {
+    throw new EngineError(`${where}: unknown form ${String(form)}`);
+  }
+  const names = { ...(namesArg(shared.names) ?? {}), ...(namesArg(raw.names) ?? {}) };
+  const letters = lettersArg(raw.letters ?? shared.letters);
+  const goals = stringList(raw.goals, 'goals');
+  const solutions = stringList(raw.solutions, 'solutions');
+  const knownWrong = raw.knownWrong;
+  if (
+    knownWrong !== undefined &&
+    !(Array.isArray(knownWrong) && knownWrong.every(w => isRecord(w) && typeof w.expr === 'string' && typeof w.id === 'string'))
+  ) {
+    throw new EngineError(`${where}: knownWrong is a list of {expr, id}`);
+  }
+  const spec: ComplexSpec = {
+    ref: raw.ref,
+    ...(Object.keys(names).length > 0 && { names }),
+    ...(letters && { letters }),
+    ...(form !== undefined && { form: form as ComplexForm }),
+    ...(goals && { goals }),
+    ...(raw.angle === true && { angle: true }),
+    ...(raw.given === true && { given: true }),
+    ...(solutions && { solutions }),
+    ...(knownWrong !== undefined && { knownWrong: knownWrong as { expr: string; id: string }[] }),
+  };
+  const errors = checkComplexSpec(spec);
+  if (errors.length > 0) {
+    throw new EngineError(`${where}: ${errors.join('; ')}`);
+  }
+  const ref = complexRefValues(spec);
+  if (!ref || !ref.some(v => Number.isFinite(v.re) && Number.isFinite(v.im))) {
+    throw new EngineError(`${where}: the ref ${spec.ref} has no value`);
+  }
+  checkSolutions(spec, typeof raw.equation === 'string' ? raw.equation : undefined, where);
+  return spec;
+}
+
+function buildLines(args: Args): Graph {
+  const steps = args.steps;
+  if (!Array.isArray(steps) || steps.length === 0 || steps.length > 6) {
+    throw new EngineError('cx_lines: steps must be a list of 1 to 6 steps');
+  }
+  const nodes: GraphNode[] = steps.map((raw, i) => {
+    const spec = stepSpec(raw, args, i + 1);
+    const label = isRecord(raw) && typeof raw.label === 'string' ? raw.label : complexReveal({ ref: spec.ref, ...(spec.names && { names: spec.names }), ...(spec.letters && { letters: spec.letters }) });
+    return {
+      id: `cx${i + 1}`,
+      planCard: `step${i + 1}`,
+      role: 'result',
+      unit: 'ratio',
+      value: NO_VALUE,
+      forms: [],
+      bareOk: false,
+      inputs: [],
+      shape: { kind: 'product', of: [] },
+      main: true,
+      label,
+      nameKey: 'complexNode.value',
+      complex: spec,
+    };
+  });
+  return {
+    spec: SPEC,
+    order: 'unordered',
+    nodes,
+    template: 'cx_lines',
+    cards: COMPLEX_CARDS.filter(
+      k => k === 'idea' || k === 'conclude' || nodes.some(n => n.planCard === k),
+    ),
+    domain: 'analysis',
+    mutate: () => [],
+  };
+}
+
+/** Built once per arguments: the graph is read on every act, and never changed. */
+const CACHE = new Map<string, Graph>();
+
+const template = (
+  id: string,
+  cardKeys: readonly string[],
+  build: (args: Args) => Graph,
+): Template => ({
+  id,
+  cardKeys,
+  build(args) {
+    const key = `${id}|${JSON.stringify(args)}`;
+    let g = CACHE.get(key);
+    if (!g) {
+      g = build(args);
+      CACHE.set(key, g);
+    }
+    return g;
+  },
+});
+
+// ---------------------------------------------------------------------------
+// cx_equation (pack J2, tpl.complex_equation)
+
+/**
+ * An equation in ℂ, on its cards:
+ * - road `formula` (degree 2): `delta` (Δ = b² − 4ac, in algebraic form),
+ *   `sqrt` (δ with δ² = Δ: « δ = 1 + 5i » or « Δ = (1 + 5i)² »), `roots`
+ *   (z₁, z₂ by the formula, or S = {…});
+ * - road `chain` (any degree ≤ 6, or a degree 2 by its canonical form): one
+ *   card `solve`, a ⟺ chain ending on « z = … ou z = … », root lines, or S.
+ * Args: `equation` « L = R » in `letter` (default z), `coefficients` [a, b, c]
+ * for the formula road (checked against the equation), `solutions` (checked:
+ * exactly the engine's roots), `deltaGoal`, `sqrtGoal`, `names`, and
+ * `knownWrong` per card ({ delta, sqrt, roots }).
+ */
+export const EQUATION_CARDS = ['idea', 'delta', 'sqrt', 'roots', 'solve', 'conclude'] as const;
+
+const ROOT_LABELS = ['z_1', 'z_2', 'z_3', 'z_0', "z'", "z''"];
+
+function wrongList(v: unknown, where: string): { expr: string; id: string }[] | undefined {
+  if (v === undefined) {
+    return undefined;
+  }
+  if (!(Array.isArray(v) && v.every(w => isRecord(w) && typeof w.expr === 'string' && typeof w.id === 'string'))) {
+    throw new EngineError(`${where}: knownWrong is a list of {expr, id}`);
+  }
+  return v as { expr: string; id: string }[];
+}
+
+function checked(spec: ComplexSpec, where: string): ComplexSpec {
+  const errors = checkComplexSpec(spec);
+  if (errors.length > 0) {
+    throw new EngineError(`${where}: ${errors.join('; ')}`);
+  }
+  const ref = complexRefValues(spec);
+  if (!ref || !ref.some(v => Number.isFinite(v.re) && Number.isFinite(v.im))) {
+    throw new EngineError(`${where}: the ref ${spec.ref} has no value`);
+  }
+  return spec;
+}
+
+const lineNode = (id: string, card: string, spec: ComplexSpec, label: string): GraphNode => ({
+  id,
+  planCard: card,
+  role: 'result',
+  unit: 'ratio',
+  value: NO_VALUE,
+  forms: [],
+  bareOk: false,
+  inputs: [],
+  shape: { kind: 'product', of: [] },
+  main: true,
+  label,
+  nameKey: 'complexNode.value',
+  complex: spec,
+});
+
+function constantOf(text: string, names: Record<string, string>, where: string): C {
+  const scope: Record<string, C> = {};
+  for (const [k, t] of Object.entries(names)) {
+    const p = parseComplex(t, { names: Object.keys(scope) });
+    if (!p.ok) {
+      throw new EngineError(`${where}: the name ${k} does not read`);
+    }
+    scope[k] = evalC(p.ast, scope);
+  }
+  const p = parseComplex(text, { names: Object.keys(scope) });
+  if (!p.ok) {
+    throw new EngineError(`${where}: ${text} does not read`);
+  }
+  return evalC(p.ast, scope);
+}
+
+function buildEquation(args: Args): Graph {
+  const where = 'cx_equation';
+  const equation = args.equation;
+  if (typeof equation !== 'string' || equation.split('=').length !== 2) {
+    throw new EngineError(`${where}: equation must be one « L = R »`);
+  }
+  const letter = typeof args.letter === 'string' ? args.letter : 'z';
+  const names = namesArg(args.names) ?? {};
+  const solutions = stringList(args.solutions, 'solutions');
+  if (!solutions || solutions.length === 0) {
+    throw new EngineError(`${where}: solutions are needed`);
+  }
+  // A real parameter (θ in (E_θ)), sampled on its interval.
+  const params = lettersArg(args.params) ?? [];
+  if (params.some(l => l.kind !== 'real')) {
+    throw new EngineError(`${where}: a parameter is real`);
+  }
+  const letters: ComplexLetter[] = [{ name: letter, kind: 'complex' }, ...params];
+  const base: ComplexSpec = {
+    ref: solutions[0]!,
+    letters,
+    ...(Object.keys(names).length > 0 && { names }),
+    equation,
+    solutions,
+  };
+  // The solutions are exactly the engine's roots.
+  const problem = equationProblem(base);
+  if (problem) {
+    throw new EngineError(`${where}: ${problem}`);
+  }
+  const roots = equationRoots(base) ?? [];
+  const wrong = isRecord(args.knownWrong) ? args.knownWrong : {};
+  const road = args.road === 'chain' ? 'chain' : 'formula';
+  const nodes: GraphNode[] = [];
+  if (road === 'formula') {
+    const co = stringList(args.coefficients, 'coefficients');
+    if (!co || co.length !== 3) {
+      throw new EngineError(`${where}: the formula road needs coefficients [a, b, c]`);
+    }
+    const [a, b, cc] = co as [string, string, string];
+    // a z² + b z + c is the equation's polynomial: same roots, same degree.
+    if (params.length > 0) {
+      throw new EngineError(`${where}: a parameter takes the chain road`);
+    }
+    const own = equationRoots({ ...base, equation: `(${a})${letter}^2+(${b})${letter}+(${cc})=0` });
+    if (!own || !sameRoots(own, roots)) {
+      throw new EngineError(`${where}: the coefficients do not give ${equation}`);
+    }
+    const deltaText = `(${b})^2-4(${a})(${cc})`;
+    const deltaGoal = typeof args.deltaGoal === 'string' ? args.deltaGoal : undefined;
+    const sqrtGoal = typeof args.sqrtGoal === 'string' ? args.sqrtGoal : undefined;
+    const dWrong = wrongList(wrong.delta, `${where} delta`);
+    nodes.push(
+      lineNode(
+        'cxdelta',
+        'delta',
+        checked(
+          {
+            ref: deltaText,
+            ...(Object.keys(names).length > 0 && { names }),
+            form: 'algebraic',
+            ...(deltaGoal && { goals: [deltaGoal] }),
+            label: ['\u0394'],
+            ...(dWrong && { knownWrong: dWrong }),
+          },
+          `${where} delta`,
+        ),
+        '\\Delta',
+      ),
+    );
+    const delta = constantOf(deltaText, names, where);
+    if (sqrtGoal) {
+      const s = constantOf(sqrtGoal, names, where);
+      if (!near(c(s.re * s.re - s.im * s.im, 2 * s.re * s.im), delta, 1e-9)) {
+        throw new EngineError(`${where}: (${sqrtGoal})² is not Δ`);
+      }
+    }
+    const sWrong = wrongList(wrong.sqrt, `${where} sqrt`);
+    nodes.push(
+      lineNode(
+        'cxsqrt',
+        'sqrt',
+        checked(
+          {
+            ref: deltaText,
+            ...(Object.keys(names).length > 0 && { names }),
+            sqrtOf: deltaText,
+            label: ['\u03B4', '\u0394'],
+            ...(sWrong && { knownWrong: sWrong }),
+          },
+          `${where} sqrt`,
+        ),
+        '\\delta^2 = \\Delta',
+      ),
+    );
+    const rWrong = wrongList(wrong.roots, `${where} roots`);
+    nodes.push(
+      lineNode(
+        'cxroots',
+        'roots',
+        checked(
+          {
+            ...base,
+            form: 'algebraic',
+            label: [...ROOT_LABELS, letter],
+            ...(rWrong && { knownWrong: rWrong }),
+          },
+          `${where} roots`,
+        ),
+        'S',
+      ),
+    );
+  } else {
+    const rWrong = wrongList(wrong.roots, `${where} solve`);
+    nodes.push(
+      lineNode(
+        'cxsolve',
+        'solve',
+        checked(
+          { ...base, form: 'algebraic', label: ROOT_LABELS, ...(rWrong && { knownWrong: rWrong }) },
+          `${where} solve`,
+        ),
+        'S',
+      ),
+    );
+  }
+  return {
+    spec: SPEC,
+    order: 'unordered',
+    nodes,
+    template: 'cx_equation',
+    cards: EQUATION_CARDS.filter(
+      k => k === 'idea' || k === 'conclude' || nodes.some(n => n.planCard === k),
+    ),
+    domain: 'analysis',
+    mutate: () => [],
+  };
+}
+
+const sameRoots = (a: readonly C[], b: readonly C[]): boolean =>
+  a.length === b.length && a.every(x => b.some(y => near(x, y, 1e-7)));
+
+export const COMPLEX_TEMPLATE_IDS = ['cx_lines', 'cx_equation'] as const;
+
+registerTemplate(template('cx_lines', COMPLEX_CARDS, buildLines));
+registerTemplate(template('cx_equation', EQUATION_CARDS, buildEquation));
+
+===== FILE: src/method/templatesComplexGeo.ts =====
+/**
+ * Complex geometry (pack J3, `tpl.complex_geometry`, docs/content/PACK_J_PLAN.md
+ * (c) J3): `cx_geometry`, a question on points given by their affixes.
+ *
+ * - `points`: { A: '2+3i', B: '1-2i', … }. Each point P gives the name z_P
+ *   (its affix) to the complex lines, and a fixed point of the figure.
+ * - `steps` (cards step1 … step4): complex lines, as `cx_lines` (lengths
+ *   |z_B − z_A|, affixes of points and vectors, the quotient or the product
+ *   (z_C − z_B)·conj(z_A − z_B), a middle, an image z′ = f(z_P), a check that a
+ *   point is on a set).
+ * - `claims` (cards claim, claim2, claim3): claims about the figure, read and
+ *   judged by pack G1 (`geo_claims`: «ABC rectangle isocèle en B», «(AB) ⊥ (CD)»,
+ *   «A, B, C alignés», «ABCD carré», «OACB losange»), on the figure the affixes
+ *   draw. Claim cards (`cards: [{ text, truth }]`) are checked by G1 too.
+ * - `sets` (card set, a pick): a set of points M(z) given by a condition
+ *   («abs(z-z_A)=abs(z-z_B)», «arg(z-z_A)≡π/4[2π]»), with its cards
+ *   (`{ text, set, truth }`, set = the line (PQ), the médiatrice of [PQ], the
+ *   circle of centre P and radius r or through Q, the circle of diameter
+ *   [PQ], the half-line [PQ), the segment [PQ]). Each card's truth is tested
+ *   by sampling: points of the described set satisfy the condition, points
+ *   off it do not.
+ *
+ * - `place` (card place): points to place on the complex plane (pack J4,
+ *   comp.ComplexPlane): `{ grid: { re: [lo, hi], im: [lo, hi], step? },
+ *   points: ['A', 'B'], show?: ['O'] }`; each target is its affix, which must
+ *   be a crossing of the grid. His line (`A(2;3)`) is judged by placeLine.ts.
+ *
+ * Everything is checked when the graph is built; a content mistake throws.
+ * The ⟺ chain in x and y of a set («AM² = BM² ⟺ … ⟺ x + 5y − 4 = 0») stays
+ * a real chain (proof.equiv), not this template's.
+ */
+import { c, cabs, csub, near, sameAngle, type C } from '../engine/complex';
+import { evalC, parseComplex, type CNode } from '../engine/complexExpr';
+import type { PointDef } from '../engine/geo2d';
+import { snap, type Grid } from '../engine/placement';
+import { ComplexPlanePropsSchema } from '../components/complex/complexPlaneSchema';
+import { placeComponentOf, type PlaceBoard, type PlaceSpec } from './placeLine';
+import { EngineError } from '../engine/rational';
+import { checkComplexSpec, complexRefValues, complexReveal, planeProblem, type ComplexForm, type ComplexSpec } from './complexLine';
+import type { Graph, GraphNode } from './graph';
+import { buildGraphFor, registerTemplate, type Args, type Template } from './templates';
+
+export const CX_GEO_CARDS = [
+  'idea',
+  'place',
+  'step1',
+  'step2',
+  'step3',
+  'step4',
+  'claim',
+  'claim2',
+  'claim3',
+  'set',
+  'conclude',
+] as const;
+
+const FORMS: readonly ComplexForm[] = ['algebraic', 'exponential', 'trig', 'real', 'imaginary', 'any'];
+/** A point name of a G1 figure (geo2d.ts ID). */
+const FIGURE_ID = /^[A-Za-z][A-Za-z0-9_']{0,5}$/;
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+
+function texts(v: unknown, what: string): string[] | undefined {
+  if (v === undefined) {
+    return undefined;
+  }
+  if (!Array.isArray(v) || !v.every(x => typeof x === 'string' && x.trim() !== '')) {
+    throw new EngineError(`cx_geometry: ${what} must be a list of texts`);
+  }
+  return v as string[];
+}
+
+// ---------------------------------------------------------------------------
+// Points and names
+
+interface Plane {
+  /** z_A → '2+3i', and the content's other names. */
+  names: Record<string, string>;
+  /** The affixes, computed. */
+  affix: Record<string, C>;
+}
+
+function planeOf(args: Args): Plane {
+  const pts = args.points;
+  if (!isRecord(pts) || Object.keys(pts).length === 0) {
+    throw new EngineError('cx_geometry: points must map a point to its affix');
+  }
+  const names: Record<string, string> = {};
+  const affix: Record<string, C> = {};
+  const scope: Record<string, C> = {};
+  for (const [p, text] of Object.entries(pts)) {
+    if (typeof text !== 'string') {
+      throw new EngineError(`cx_geometry: the affix of ${p} must be a text`);
+    }
+    const parsed = parseComplex(text, { names: Object.keys(scope) });
+    if (!parsed.ok) {
+      throw new EngineError(`cx_geometry: the affix of ${p} does not read`);
+    }
+    const v = evalC(parsed.ast, scope);
+    if (!Number.isFinite(v.re) || !Number.isFinite(v.im)) {
+      throw new EngineError(`cx_geometry: the affix of ${p} has no value`);
+    }
+    names[`z_${p}`] = text;
+    scope[`z_${p}`] = v;
+    affix[p] = v;
+  }
+  const more = args.names;
+  if (more !== undefined) {
+    if (!isRecord(more) || !Object.values(more).every(x => typeof x === 'string')) {
+      throw new EngineError('cx_geometry: names must map a name to a text');
+    }
+    Object.assign(names, more as Record<string, string>);
+  }
+  return { names, affix };
+}
+
+/** The G1 figure the affixes draw: fixed points (and O when the paper uses it). */
+function figureOfPlane(plane: Plane): PointDef[] {
+  const defs: PointDef[] = Object.entries(plane.affix)
+    .filter(([p]) => FIGURE_ID.test(p))
+    .map(([p, v]) => ({ id: p, at: [v.re, v.im] as const }));
+  if (!defs.some(d => d.id === 'O')) {
+    defs.push({ id: 'O', at: [0, 0], hidden: true });
+  }
+  return defs;
+}
+
+// ---------------------------------------------------------------------------
+// Value steps (complex lines)
+
+function stepSpec(raw: unknown, plane: Plane, k: number): ComplexSpec {
+  const where = `cx_geometry step${k}`;
+  if (!isRecord(raw) || typeof raw.ref !== 'string') {
+    throw new EngineError(`${where}: a step is {ref, …}`);
+  }
+  const form = raw.form;
+  if (form !== undefined && !FORMS.includes(form as ComplexForm)) {
+    throw new EngineError(`${where}: unknown form ${String(form)}`);
+  }
+  const own = isRecord(raw.names) ? (raw.names as Record<string, string>) : {};
+  const goals = texts(raw.goals, 'goals');
+  const label = texts(raw.labels, 'labels');
+  const knownWrong = raw.knownWrong;
+  if (
+    knownWrong !== undefined &&
+    !(Array.isArray(knownWrong) && knownWrong.every(w => isRecord(w) && typeof w.expr === 'string' && typeof w.id === 'string'))
+  ) {
+    throw new EngineError(`${where}: knownWrong is a list of {expr, id}`);
+  }
+  // A set of points in x and y (z = x + iy): his ⟺ chain from `start` to `goal`.
+  const chain = raw.plane;
+  if (chain !== undefined && !(isRecord(chain) && typeof chain.start === 'string' && typeof chain.goal === 'string')) {
+    throw new EngineError(`${where}: plane is {start, goal}`);
+  }
+  const spec: ComplexSpec = {
+    ref: raw.ref,
+    names: { ...(chain ? { z: 'x+i*y' } : {}), ...plane.names, ...own },
+    ...(chain && {
+      letters: [
+        { name: 'x', kind: 'real' as const },
+        { name: 'y', kind: 'real' as const },
+      ],
+      plane: { start: chain.start as string, goal: chain.goal as string },
+    }),
+    ...(form !== undefined && { form: form as ComplexForm }),
+    ...(goals && { goals }),
+    ...(raw.given === true && { given: true }),
+    ...(label && { label }),
+    ...(knownWrong !== undefined && { knownWrong: knownWrong as { expr: string; id: string }[] }),
+  };
+  const errors = checkComplexSpec(spec);
+  const chainError = spec.plane ? planeProblem(spec) : null;
+  if (errors.length > 0 || chainError) {
+    throw new EngineError(`${where}: ${[...errors, ...(chainError ? [chainError] : [])].join('; ')}`);
+  }
+  const ref = complexRefValues(spec);
+  if (!ref || !ref.some(v => Number.isFinite(v.re) && Number.isFinite(v.im))) {
+    throw new EngineError(`${where}: the ref ${spec.ref} has no value`);
+  }
+  return spec;
+}
+
+const lineNode = (k: number, spec: ComplexSpec, label: string): GraphNode => ({
+  id: `cx${k}`,
+  planCard: `step${k}`,
+  role: 'result',
+  unit: 'ratio',
+  value: [0, 1],
+  forms: [],
+  bareOk: false,
+  inputs: [],
+  shape: { kind: 'product', of: [] },
+  main: true,
+  label,
+  nameKey: 'complexNode.value',
+  complex: spec,
+});
+
+// ---------------------------------------------------------------------------
+// Sets of points, tested by sampling
+
+export type PlaneSet =
+  | { line: readonly [string, string] }
+  | { bisector: readonly [string, string] }
+  | { ray: readonly [string, string] }
+  | { segment: readonly [string, string] }
+  | { circle: { centre: string; radius?: string; through?: string } }
+  | { diameter: readonly [string, string] }
+  | { point: string };
+
+const T_ON = [-2.3, -1.1, -0.4, 0.27, 0.61, 1.37, 2.6];
+
+function pointOf(plane: Plane, p: string, where: string): C {
+  const v = plane.affix[p];
+  if (!v) {
+    throw new EngineError(`${where}: ${p} is not a point`);
+  }
+  return v;
+}
+
+const lerp = (a: C, b: C, t: number): C => c(a.re + t * (b.re - a.re), a.im + t * (b.im - a.im));
+const turn = (u: C): C => c(-u.im, u.re);
+
+/** Points of the described set, and points just off it (the set's own neighbours). */
+function samplesOf(set: PlaneSet, plane: Plane, where: string): { on: C[]; off: C[] } {
+  const shift = (ps: C[], u: C, k: number): C[] => {
+    const n = cabs(u) || 1;
+    return ps.map(p => c(p.re + (k * u.re) / n, p.im + (k * u.im) / n));
+  };
+  if ('point' in set) {
+    const p = pointOf(plane, set.point, where);
+    return { on: [p], off: [c(p.re + 0.43, p.im), c(p.re - 0.2, p.im + 0.71), c(p.re + 1.3, p.im - 0.9)] };
+  }
+  if ('circle' in set || 'diameter' in set) {
+    let o: C;
+    let r: number;
+    if ('diameter' in set) {
+      const a = pointOf(plane, set.diameter[0], where);
+      const b = pointOf(plane, set.diameter[1], where);
+      o = lerp(a, b, 0.5);
+      r = cabs(csub(b, a)) / 2;
+    } else {
+      o = pointOf(plane, set.circle.centre, where);
+      if (set.circle.through !== undefined) {
+        r = cabs(csub(pointOf(plane, set.circle.through, where), o));
+      } else if (set.circle.radius !== undefined) {
+        const p = parseComplex(set.circle.radius);
+        r = p.ok ? evalC(p.ast, {}).re : NaN;
+      } else {
+        throw new EngineError(`${where}: a circle needs a radius or a point`);
+      }
+    }
+    if (!(r > 0)) {
+      throw new EngineError(`${where}: the circle has no radius`);
+    }
+    const on = T_ON.map(t => c(o.re + r * Math.cos(t * 1.7), o.im + r * Math.sin(t * 1.7)));
+    const off = [
+      ...T_ON.slice(0, 3).map(t => c(o.re + 1.31 * r * Math.cos(t), o.im + 1.31 * r * Math.sin(t))),
+      ...T_ON.slice(3, 6).map(t => c(o.re + 0.62 * r * Math.cos(t), o.im + 0.62 * r * Math.sin(t))),
+      o,
+    ];
+    return { on, off };
+  }
+  const pair = 'line' in set ? set.line : 'bisector' in set ? set.bisector : 'ray' in set ? set.ray : set.segment;
+  const a = pointOf(plane, pair[0], where);
+  const b = pointOf(plane, pair[1], where);
+  if ('bisector' in set) {
+    const m = lerp(a, b, 0.5);
+    const u = turn(csub(b, a));
+    const on = T_ON.map(t => c(m.re + t * u.re, m.im + t * u.im));
+    return { on, off: [...shift(on.slice(0, 4), csub(b, a), 0.37), a, b] };
+  }
+  const u = csub(b, a);
+  const ts = 'line' in set ? T_ON : 'ray' in set ? T_ON.filter(t => t > 0) : T_ON.filter(t => t > 0 && t < 1);
+  const on = ts.map(t => lerp(a, b, t));
+  const beyond = 'line' in set ? [] : 'ray' in set ? [-0.4, -1.1].map(t => lerp(a, b, t)) : [-0.4, 1.37, 2.6].map(t => lerp(a, b, t));
+  return { on, off: [...shift(on.slice(0, 4), turn(u), 0.37), ...beyond] };
+}
+
+interface Condition {
+  l: CNode;
+  r: CNode;
+  /** Compared modulo this (an argument), or exactly. */
+  mod: number | null;
+}
+
+function conditionOf(text: string, plane: Plane, where: string): Condition {
+  let t = text.replace(/−/g, '-');
+  let mod: number | null = null;
+  const tail = /\s*\[\s*(\d*)\s*(?:π|pi)\s*\]\s*$/.exec(t);
+  if (tail) {
+    mod = (tail[1] ? Number(tail[1]) : 1) * Math.PI;
+    t = t.slice(0, tail.index);
+  }
+  const sides = t.split(/[=≡]/);
+  if (sides.length !== 2) {
+    throw new EngineError(`${where}: «${text}» is not one condition L = R`);
+  }
+  if (mod === null && t.includes('≡')) {
+    mod = 2 * Math.PI;
+  }
+  const names = ['z', ...Object.keys(plane.names)];
+  const l = parseComplex(sides[0]!.trim(), { names });
+  const r = parseComplex(sides[1]!.trim(), { names });
+  if (!l.ok || !r.ok) {
+    throw new EngineError(`${where}: «${text}» does not read`);
+  }
+  return { l: l.ast, r: r.ast, mod };
+}
+
+function scopeOf(plane: Plane): Record<string, C> {
+  const scope: Record<string, C> = {};
+  for (const [k, text] of Object.entries(plane.names)) {
+    const p = parseComplex(text, { names: Object.keys(scope) });
+    if (p.ok) {
+      scope[k] = evalC(p.ast, scope);
+    }
+  }
+  return scope;
+}
+
+/** Does M(z) meet the condition? null where it is not defined (z = z_B in a quotient). */
+function holdsAt(cond: Condition, scope: Record<string, C>, z: C): boolean | null {
+  const s = { ...scope, z };
+  const a = evalC(cond.l, s);
+  const b = evalC(cond.r, s);
+  if (![a.re, a.im, b.re, b.im].every(Number.isFinite)) {
+    return null;
+  }
+  if (cond.mod !== null) {
+    return Math.abs(a.im) < 1e-9 && Math.abs(b.im) < 1e-9 && sameAngle(a.re, b.re, cond.mod);
+  }
+  return near(a, b, 1e-9);
+}
+
+/** Is the described set exactly the condition's set (on its samples)? */
+function setMatches(condition: string, set: PlaneSet, plane: Plane, where = 'cx_geometry set'): boolean {
+  const cond = conditionOf(condition, plane, where);
+  const scope = scopeOf(plane);
+  const { on, off } = samplesOf(set, plane, where);
+  const onOk = on.map(z => holdsAt(cond, scope, z)).filter((h): h is boolean => h !== null);
+  const offOk = off.map(z => holdsAt(cond, scope, z)).filter((h): h is boolean => h !== null);
+  return onOk.length >= 2 && onOk.every(Boolean) && offOk.every(h => !h);
+}
+
+function checkSets(v: unknown, plane: Plane): number {
+  if (v === undefined) {
+    return 0;
+  }
+  if (!Array.isArray(v)) {
+    throw new EngineError('cx_geometry: sets must be a list');
+  }
+  for (const [k, s] of v.entries()) {
+    const where = `cx_geometry set ${k + 1}`;
+    if (!isRecord(s) || typeof s.condition !== 'string' || !Array.isArray(s.cards)) {
+      throw new EngineError(`${where}: a set is {condition, cards: [{ text, set, truth }]}`);
+    }
+    let trueCards = 0;
+    for (const card of s.cards as unknown[]) {
+      if (!isRecord(card) || typeof card.text !== 'string' || !isRecord(card.set) || typeof card.truth !== 'boolean') {
+        throw new EngineError(`${where}: a card is { text, set, truth }`);
+      }
+      const holds = setMatches(s.condition, card.set as unknown as PlaneSet, plane, where);
+      if (holds !== card.truth) {
+        throw new EngineError(`${where}: «${card.text}» is ${holds ? 'the set' : 'not the set'}, not ${String(card.truth)}`);
+      }
+      trueCards += holds ? 1 : 0;
+    }
+    if (trueCards === 0) {
+      throw new EngineError(`${where}: no card is the set of ${s.condition}`);
+    }
+  }
+  return v.length;
+}
+
+// ---------------------------------------------------------------------------
+// Placing points on the complex plane (J4)
+
+function interval(v: unknown, what: string): [number, number] {
+  if (!(Array.isArray(v) && v.length === 2 && v.every(x => typeof x === 'number' && Number.isFinite(x)) && v[0] < v[1])) {
+    throw new EngineError(`cx_geometry place: ${what} must be [lo, hi]`);
+  }
+  return [v[0] as number, v[1] as number];
+}
+
+function placeNodeOf(raw: unknown, plane: Plane): GraphNode {
+  if (!isRecord(raw) || !isRecord(raw.grid)) {
+    throw new EngineError('cx_geometry place: { grid: { re, im, step? }, points: [...] }');
+  }
+  const step = raw.grid.step === undefined ? 1 : raw.grid.step;
+  if (typeof step !== 'number' || !(step > 0)) {
+    throw new EngineError('cx_geometry place: step must be a positive number');
+  }
+  const grid: Grid = { x: interval(raw.grid.re, 're'), y: interval(raw.grid.im, 'im'), stepX: step, stepY: step };
+  const ids = texts(raw.points, 'place points') ?? [];
+  if (ids.length === 0) {
+    throw new EngineError('cx_geometry place: a point to place is needed');
+  }
+  const targets = ids.map(id => {
+    const v = pointOf(plane, id, 'cx_geometry place');
+    const node = snap(grid, v.re, v.im);
+    if (Math.abs(node.x - v.re) > 1e-9 || Math.abs(node.y - v.im) > 1e-9) {
+      throw new EngineError(`cx_geometry place: ${id} (${v.re}, ${v.im}) is not a crossing of the grid`);
+    }
+    return { kind: 'point' as const, id, x: v.re, y: v.im };
+  });
+  const shown = (texts(raw.show, 'place show') ?? []).map(id =>
+    id === 'O' && !plane.affix.O ? { label: 'O', x: 0, y: 0 } : { label: id, x: pointOf(plane, id, 'cx_geometry place').re, y: pointOf(plane, id, 'cx_geometry place').im },
+  );
+  const board: PlaceBoard = {
+    grid,
+    curves: [],
+    lines: [],
+    points: shown,
+    objects: ids.map(id => ({ id, label: id, kind: 'point' as const })),
+    complex: true,
+  };
+  // The screen validates the same props: a board it would refuse is refused here.
+  const ok = ComplexPlanePropsSchema.safeParse(placeComponentOf(board).props);
+  if (!ok.success) {
+    throw new EngineError(`cx_geometry place: the plane refuses this board (${ok.error.issues[0]?.message ?? ''})`);
+  }
+  const place: PlaceSpec = { board, targets };
+  return {
+    id: 'place',
+    planCard: 'place',
+    role: 'result',
+    unit: 'ratio',
+    value: [0, 1],
+    forms: [],
+    bareOk: false,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    label: ids.join(', '),
+    nameKey: 'curveNode.place',
+    place,
+  };
+}
+
+// ---------------------------------------------------------------------------
+
+function buildComplexGeometry(args: Args): Graph {
+  const plane = planeOf(args);
+  const steps = args.steps === undefined ? [] : args.steps;
+  if (!Array.isArray(steps) || steps.length > 4) {
+    throw new EngineError('cx_geometry: steps must be a list of at most 4 steps');
+  }
+  const nodes: GraphNode[] = steps.map((raw, i) => {
+    const spec = stepSpec(raw, plane, i + 1);
+    const label =
+      isRecord(raw) && typeof raw.label === 'string'
+        ? raw.label
+        : complexReveal({ ref: spec.ref, ...(spec.names && { names: spec.names }) });
+    return lineNode(i + 1, spec, label);
+  });
+  if (args.place !== undefined) {
+    nodes.unshift(placeNodeOf(args.place, plane));
+  }
+  // Claims: G1's geo_claims on the figure the affixes draw.
+  if (args.claims !== undefined || args.cards !== undefined) {
+    const figure = figureOfPlane(plane);
+    const geoArgs = {
+      figure,
+      points: figure.filter(d => d.hidden !== true).map(d => d.id),
+      ...(args.claims !== undefined && { claims: args.claims }),
+      ...(args.cards !== undefined && { cards: args.cards }),
+      ...(args.circles !== undefined && { circles: args.circles }),
+      ...(args.reasons !== undefined && { reasons: args.reasons }),
+    };
+    if (args.claims === undefined) {
+      throw new EngineError('cx_geometry: claim cards need a claim');
+    }
+    const g = buildGraphFor({ template: 'geo_claims', args: geoArgs as never }, { inputs: {} });
+    nodes.push(...g.nodes);
+  }
+  const sets = checkSets(args.sets, plane);
+  if (nodes.length === 0 && sets === 0) {
+    throw new EngineError('cx_geometry: a step, a claim or a set is needed');
+  }
+  const used = new Set(nodes.map(n => n.planCard));
+  return {
+    spec: { reds: 0, blacks: 0, k: 0, j: 0 },
+    order: 'unordered',
+    nodes,
+    template: 'cx_geometry',
+    cards: CX_GEO_CARDS.filter(k => k === 'idea' || k === 'conclude' || (k === 'set' ? sets > 0 : used.has(k))),
+    domain: 'analysis',
+    mutate: () => [],
+  };
+}
+
+const CACHE = new Map<string, Graph>();
+
+const template: Template = {
+  id: 'cx_geometry',
+  cardKeys: CX_GEO_CARDS,
+  build(args) {
+    const key = JSON.stringify(args);
+    let g = CACHE.get(key);
+    if (!g) {
+      g = buildComplexGeometry(args);
+      CACHE.set(key, g);
+    }
+    return g;
+  },
+};
+
+export const COMPLEX_GEO_TEMPLATE_IDS = ['cx_geometry'] as const;
+
+registerTemplate(template);
+
+/** The set check alone (tests, content tools): `points` as in the template's args. */
+export const isSetOf = (points: Record<string, string>, condition: string, set: PlaneSet): boolean =>
+  setMatches(condition, set, planeOf({ points }));
+
+===== FILE: src/method/templatesNumbers.ts =====
+/**
+ * Numbers of 1ère and 2ème (pack B2-line, `tpl.numbers`, docs/content/
+ * MISSING_PIECES.md pack A's leftover). Each template knows its answer from
+ * the engine and checks every argument when the exercise loads.
+ *
+ * - `num_power`: powers with the rules as steps, also when the exponents are
+ *   too large for a float (A = a²⁰²⁶ × b²⁰²⁵ = (ab)²⁰²⁵ × a with ab = 1):
+ *   his lines are compared on a log scale (src/engine/logScale.ts), the
+ *   exercise's constants a and b allowed in them. `more` (at most two
+ *   `{ ref, target, goals?, label?, knownWrong? }`) adds the next values of
+ *   the same question on cards compute2 and compute3 (B after A; a + b,
+ *   a² + b², 1/a + 1/b).
+ * - `num_radical`: a number with radicals written in a required form: «a√b»
+ *   with b free of squares (√75 − 2√12 + √27 = 4√3), or with no radical in
+ *   a denominator (3/(√2 + 1) = 3√2 − 3). The content's final forms are
+ *   checked to be in that form.
+ * - `num_sci`: scientific notation a × 10ⁿ with 1 ≤ a < 10, and the «ordre
+ *   de grandeur» (a rounded to one digit) on its own card.
+ * - `num_percent`: t % of a number, a number increased or decreased by t %
+ *   (the coefficient 1 ± t/100); the value is the engine's exact fraction.
+ * - `num_bounds`: an encadrement deduced from a given decimal one («On donne
+ *   2,236 < √5 < 2,237»): each of his links must hold for every value of the
+ *   given number in its interval (src/engine/bounds.ts), so a true claim he
+ *   could not have deduced is refused. One claim per card (compare, compare2).
+ */
+import { boundedCases, givenNode, withLetter, BOUND_LETTER } from '../engine/bounds';
+import { evaluateReal, parseExpression, type Node } from '../engine/expression';
+import { evaluateLog } from '../engine/logScale';
+import { EngineError, frac, type Fraction } from '../engine/rational';
+import { ratToDecimal } from '../engine/rationalFormat';
+import { equalsRef, type ExprSpec } from './exprLine';
+import type { Graph, GraphNode } from './graph';
+import { lineLatex } from './lineChain';
+import { constantsArg } from './lineLetters';
+import { linkHolds, relationContent, type NumbersSpec } from './relationLine';
+import { registerTemplate, type Args, type Template } from './templates';
+import { exprNode, graphOf, slips, str, strs } from './templatesFunction';
+
+const NO_VALUE: Fraction = [0, 1];
+const unique = (xs: string[]): string[] => [...new Set(xs)];
+const hasX = (t: string): boolean => /(?<![A-Za-z])x(?![A-Za-z])/.test(t);
+
+/** A constant expression's AST (the names given may appear), or an EngineError. */
+function parseConst(text: string, what: string, names: readonly string[] = []): Node {
+  const p = parseExpression(text, { variables: [...names] });
+  if (!p.ok) {
+    throw new EngineError(`${what}: ${text} does not read`);
+  }
+  return p.ast;
+}
+
+/** A number argument: a JS number or a decimal text with «,» or «.» («2,236»). */
+function numberArg(v: unknown, what: string): number {
+  const n =
+    typeof v === 'number'
+      ? v
+      : typeof v === 'string' && v.trim() !== ''
+      ? Number(v.replace(',', '.'))
+      : Number.NaN;
+  if (!Number.isFinite(n)) {
+    throw new EngineError(`template argument ${what} must be a number`);
+  }
+  return n;
+}
+
+/** The exact step of these templates: an `expr` node with no x, on card `compute`. */
+export function exactStep(
+  args: Args,
+  base: Omit<ExprSpec, 'variable' | 'exact' | 'goals' | 'goalNames' | 'knownWrong'>,
+  goals: string[],
+  label: string,
+  card = 'compute',
+  id = 'value',
+): GraphNode {
+  const spec: ExprSpec = {
+    ...base,
+    variable: 'x',
+    exact: true,
+    goals,
+    goalNames: [],
+    knownWrong: slips(args, 'knownWrong'),
+    ...(args.given === true && { given: true }),
+  };
+  for (const g of goals) {
+    if (hasX(g)) {
+      throw new EngineError(`the final form ${g} has an x`);
+    }
+    if (!equalsRef(spec, g)) {
+      throw new EngineError(`the final form ${g} is not ${label}`);
+    }
+  }
+  for (const w of spec.knownWrong) {
+    if (equalsRef(spec, w.expr)) {
+      throw new EngineError(`the known wrong ${w.expr} is not wrong`);
+    }
+  }
+  return {
+    ...exprNode(id, card, 'result', spec, label),
+    nameKey: id.startsWith('value') ? 'valueNode.value' : 'valueNode.approx',
+  };
+}
+
+const goalsOf = (args: Args): string[] => unique([str(args, 'target'), ...strs(args, 'goals')]);
+
+// ---------------------------------------------------------------------------
+// num_power.
+
+export const NUM_POWER_CARDS = ['idea', 'compute', 'compute2', 'compute3', 'conclude'] as const;
+
+function buildNumPower(args: Args): Graph {
+  const cases = constantsArg(args);
+  if (cases && cases.length > 1) {
+    throw new EngineError('num_power takes constants with one case');
+  }
+  const scope = cases?.[0] ?? {};
+  const more = args.more ?? [];
+  if (!Array.isArray(more) || more.length > 2) {
+    throw new EngineError('num_power: more takes at most two values');
+  }
+  const parts: Args[] = [args, ...(more as Args[])];
+  const nodes = parts.map((part, i) => {
+    const ref = str(part, 'ref');
+    if (hasX(ref)) {
+      throw new EngineError(`num_power: ${ref} has an x`);
+    }
+    const v = evaluateLog(parseConst(ref, 'num_power ref', Object.keys(scope)), scope);
+    if (Number.isNaN(v.log)) {
+      throw new EngineError(`num_power: ${ref} is not a number`);
+    }
+    const label = typeof part.label === 'string' ? part.label : lineLatex(ref);
+    return exactStep(
+      { ...part, ...(args.given === true && { given: true }) },
+      { ref, logScale: true, ...(cases && { constants: cases }) },
+      goalsOf(part),
+      label,
+      i === 0 ? 'compute' : `compute${i + 1}`,
+      i === 0 ? 'value' : `value${i + 1}`,
+    );
+  });
+  const used = new Set(['idea', 'conclude', ...nodes.map(n => n.planCard)]);
+  return graphOf('num_power', NUM_POWER_CARDS.filter(c => used.has(c)), nodes);
+}
+
+// ---------------------------------------------------------------------------
+// num_radical: the form of a number with radicals.
+
+export type RadicalForm = 'simplest' | 'rationalised';
+
+const isSquareFree = (n: number): boolean => {
+  for (let k = 2; k * k <= n; k++) {
+    if (n % (k * k) === 0) {
+      return false;
+    }
+  }
+  return true;
+};
+
+/**
+ * Is a written number in the form? `simplest`: every √n has n a whole number
+ * > 1 free of squares (4√3, 2 − √3, (√3 + 1)/2). `rationalised`: also no
+ * radical in a denominator (3√2 − 3, not 3/(√2 + 1)).
+ */
+export function inRadicalForm(node: Node, form: RadicalForm, under = false): boolean {
+  switch (node.type) {
+    case 'call':
+      if (node.fn !== 'sqrt') {
+        return inRadicalForm(node.arg, form, under);
+      }
+      if (form === 'rationalised' && under) {
+        return false;
+      }
+      return (
+        node.arg.type === 'num' &&
+        Number.isInteger(node.arg.value) &&
+        node.arg.value > 1 &&
+        isSquareFree(node.arg.value)
+      );
+    case 'unary':
+      return inRadicalForm(node.arg, form, under);
+    case 'binary':
+      return (
+        inRadicalForm(node.left, form, under) &&
+        inRadicalForm(node.right, form, under || node.op === '/')
+      );
+    default:
+      return true;
+  }
+}
+
+export const NUM_RADICAL_CARDS = ['idea', 'compute', 'conclude'] as const;
+
+function buildNumRadical(args: Args): Graph {
+  const ref = str(args, 'ref');
+  if (hasX(ref)) {
+    throw new EngineError(`num_radical: ${ref} has an x`);
+  }
+  const form = args.form ?? 'simplest';
+  if (form !== 'simplest' && form !== 'rationalised') {
+    throw new EngineError('template argument form must be "simplest" or "rationalised"');
+  }
+  const goals = goalsOf(args);
+  for (const g of goals) {
+    if (!inRadicalForm(parseConst(g, 'num_radical goal'), form)) {
+      throw new EngineError(`num_radical: the final form ${g} is not ${form}`);
+    }
+  }
+  const label = typeof args.label === 'string' ? args.label : lineLatex(ref);
+  return graphOf('num_radical', NUM_RADICAL_CARDS, [exactStep(args, { ref }, goals, label)]);
+}
+
+// ---------------------------------------------------------------------------
+// num_sci: scientific notation and the order of magnitude.
+
+/** a × 10ⁿ written with 1 ≤ |a| < 10 (`1.8*10^6`, `-3.2*10^(-4)`, `10^5`): a and n, or null. */
+export function scientificParts(node: Node): { a: number; n: number } | null {
+  const tenPower = (p: Node): number | null => {
+    if (p.type === 'num' && p.value === 10) {
+      return 1;
+    }
+    if (p.type !== 'binary' || p.op !== '^' || p.left.type !== 'num' || p.left.value !== 10) {
+      return null;
+    }
+    const e = p.right.type === 'unary' && p.right.op === '-' && p.right.arg.type === 'num'
+      ? -p.right.arg.value
+      : p.right.type === 'num'
+      ? p.right.value
+      : null;
+    return e !== null && Number.isInteger(e) ? e : null;
+  };
+  const alone = tenPower(node);
+  if (alone !== null) {
+    return { a: 1, n: alone };
+  }
+  let sign = 1;
+  let m = node;
+  if (m.type === 'unary' && m.op === '-') {
+    sign = -1;
+    m = m.arg;
+  }
+  if (m.type !== 'binary' || m.op !== '*' || m.left.type !== 'num') {
+    return null;
+  }
+  const n = tenPower(m.right);
+  const a = m.left.value;
+  return n !== null && a >= 1 && a < 10 ? { a: sign * a, n } : null;
+}
+
+export const NUM_SCI_CARDS = ['idea', 'compute', 'approx', 'conclude'] as const;
+
+function buildNumSci(args: Args): Graph {
+  const ref = str(args, 'ref');
+  if (hasX(ref)) {
+    throw new EngineError(`num_sci: ${ref} has an x`);
+  }
+  const goals = goalsOf(args);
+  const sci = scientificParts(parseConst(goals[0]!, 'num_sci target'));
+  if (!sci) {
+    throw new EngineError(`num_sci: the target ${goals[0]} is not a × 10ⁿ with 1 ≤ a < 10`);
+  }
+  const label = typeof args.label === 'string' ? args.label : lineLatex(ref);
+  const nodes: GraphNode[] = [exactStep(args, { ref, logScale: true }, goals, label)];
+  if (args.order === true) {
+    // The order of magnitude: a rounded to a whole number (1,8 → 2), times 10ⁿ.
+    let a = Math.round(Math.abs(sci.a)) * Math.sign(sci.a);
+    let n = sci.n;
+    if (Math.abs(a) === 10) {
+      a /= 10;
+      n += 1;
+    }
+    const text = `${a}*10^${n < 0 ? `(${n})` : n}`;
+    // His line is the order itself, written a × 10ⁿ (2000000 is a step).
+    nodes.push(
+      exactStep(
+        { knownWrong: slips(args, 'orderSlips') },
+        { ref: text, logScale: true },
+        [text],
+        `${label} \\approx`,
+        'approx',
+        'order',
+      ),
+    );
+  }
+  return graphOf(
+    'num_sci',
+    args.order === true ? NUM_SCI_CARDS : NUM_SCI_CARDS.filter(c => c !== 'approx'),
+    nodes,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// num_percent.
+
+export type PercentKind = 'of' | 'increase' | 'decrease';
+
+/** The exact result: t % of b, or b increased / decreased by t %. */
+export function percentValue(kind: PercentKind, base: Fraction, rate: Fraction): Fraction {
+  const [bn, bd] = base;
+  const [rn, rd] = rate;
+  const part = frac(bn * rn, bd * rd * 100);
+  if (kind === 'of') {
+    return part;
+  }
+  const [pn, pd] = part;
+  const sign = kind === 'increase' ? 1 : -1;
+  return frac(bn * pd + sign * pn * bd, bd * pd);
+}
+
+/** A decimal argument as an exact fraction («2,5» is 5/2). */
+function ratOf(v: unknown, what: string): Fraction {
+  const t = typeof v === 'number' ? String(v) : typeof v === 'string' ? v.trim().replace(',', '.') : '';
+  const m = /^(-?)(\d+)(?:\.(\d{1,6}))?$/.exec(t);
+  if (!m) {
+    throw new EngineError(`template argument ${what} must be a decimal number`);
+  }
+  const dec = m[3] ?? '';
+  const n = Number(m[2]! + dec) * (m[1] === '-' ? -1 : 1);
+  return frac(n, 10 ** dec.length);
+}
+
+export const NUM_PERCENT_CARDS = ['idea', 'compute', 'conclude'] as const;
+
+function buildNumPercent(args: Args): Graph {
+  const kind = args.kind ?? 'of';
+  if (kind !== 'of' && kind !== 'increase' && kind !== 'decrease') {
+    throw new EngineError('template argument kind must be "of", "increase" or "decrease"');
+  }
+  const base = ratOf(args.base, 'base');
+  const rate = ratOf(args.rate, 'rate');
+  const value = percentValue(kind, base, rate);
+  const text = ratToDecimal(value);
+  if (text === null) {
+    throw new EngineError('num_percent: the result is not a short decimal');
+  }
+  const b = String(args.base).replace(',', '.');
+  const t = String(args.rate).replace(',', '.');
+  const ref =
+    kind === 'of' ? `${t}/100*${b}` : `${b}*(1${kind === 'increase' ? '+' : '-'}${t}/100)`;
+  const target = typeof args.target === 'string' ? args.target : text.replace(',', '.');
+  // The slips every percent question shares, kept only when they are wrong here.
+  const own = slips(args, 'knownWrong');
+  const shared = [
+    { expr: `${t}*${b}`, id: 'pct_no_hundred' },
+    ...(kind !== 'of'
+      ? [
+          { expr: `${b}${kind === 'increase' ? '+' : '-'}${t}`, id: 'pct_rate_added' },
+          { expr: `${t}/100*${b}`, id: 'pct_part_only' },
+        ]
+      : []),
+  ];
+  const label = typeof args.label === 'string' ? args.label : lineLatex(ref);
+  const spec0: ExprSpec = { variable: 'x', exact: true, ref, goals: [], goalNames: [], knownWrong: [] };
+  const knownWrong = [...own, ...shared.filter(s => !equalsRef(spec0, s.expr))];
+  const node = exactStep(
+    { ...args, knownWrong },
+    { ref },
+    unique([target, ...strs(args, 'goals')]),
+    label,
+  );
+  return { ...graphOf('num_percent', NUM_PERCENT_CARDS, [node]), printed: [] };
+}
+
+// ---------------------------------------------------------------------------
+// num_bounds: an encadrement deduced from a given one.
+
+export const NUM_BOUNDS_CARDS = ['idea', 'compare', 'compare2', 'conclude'] as const;
+
+function buildNumBounds(args: Args): Graph {
+  const g = (args.given ?? null) as Record<string, unknown> | null;
+  if (g === null || typeof g !== 'object' || typeof g.of !== 'string') {
+    throw new EngineError('template argument given must be { of: "sqrt(5)", from, to }');
+  }
+  const consts = (args.constants ?? {}) as Record<string, unknown>;
+  if (typeof consts !== 'object' || !Object.values(consts).every(v => typeof v === 'string')) {
+    throw new EngineError('template argument constants must be { b: "sqrt(5)-2" }');
+  }
+  const given = { of: g.of, from: numberArg(g.from, 'given.from'), to: numberArg(g.to, 'given.to') };
+  const { at, cases } = boundedCases(given);
+  const of = givenNode(given.of);
+  const definitions = consts as Record<string, string>;
+  const trueValues: Record<string, number> = {};
+  for (const [name, text] of Object.entries(definitions)) {
+    trueValues[name] = evaluateReal(parseConst(text, `num_bounds constant ${name}`));
+  }
+  const raw = args.claims ?? (args.claim !== undefined ? [args.claim] : []);
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > 2) {
+    throw new EngineError('num_bounds takes one claim or two claims');
+  }
+  const nodes = raw.map((item, k) => {
+    const o = (typeof item === 'string' ? { claim: item } : item) as Record<string, unknown>;
+    if (typeof o.claim !== 'string') {
+      throw new EngineError('a num_bounds claim is "0.236<b<0.237" or { claim, via }');
+    }
+    const claim = o.claim;
+    const spec: NumbersSpec = {
+      kind: 'numbers',
+      claim,
+      constants: trueValues,
+      bounded: { of: given.of, at, cases },
+    };
+    let chain: ReturnType<typeof relationContent.claimSides>;
+    try {
+      chain = relationContent.claimSides(spec);
+    } catch {
+      throw new EngineError(`num_bounds: ${claim} is not a claim between numbers`);
+    }
+    const own = { ...trueValues, [BOUND_LETTER]: at };
+    chain.rels.forEach((rel, i) => {
+      if (linkHolds(chain.sides[i]!, rel, chain.sides[i + 1]!, own) !== true) {
+        throw new EngineError(`num_bounds: ${claim} is not true at its link ${i + 1}`);
+      }
+    });
+    if (chain.sides.length === 3 && args.tight !== false) {
+      // The deduced bounds: the way the paper writes the middle (`via`, or a
+      // constant's definition), at the given ends.
+      const mid = chain.sides[1]!;
+      const viaText =
+        typeof o.via === 'string'
+          ? o.via
+          : mid.type === 'var' && definitions[mid.name] !== undefined
+          ? definitions[mid.name]!
+          : null;
+      const via = viaText === null ? mid : withLetter(parseConst(viaText, 'num_bounds via', Object.keys(definitions)), of);
+      if (Math.abs(evaluateReal(via, own) - evaluateReal(mid, own)) > 1e-9 * Math.max(1, Math.abs(evaluateReal(mid, own)))) {
+        throw new EngineError(`num_bounds: ${viaText ?? 'the middle'} is not the middle of ${claim}`);
+      }
+      const ends = [given.from, given.to].map(s => evaluateReal(via, { ...own, [BOUND_LETTER]: s }));
+      const lo = evaluateReal(chain.sides[0]!, own);
+      const hi = evaluateReal(chain.sides[2]!, own);
+      const near = (x: number, y: number) => Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x));
+      if (!near(Math.min(...ends), lo) || !near(Math.max(...ends), hi)) {
+        throw new EngineError(
+          `num_bounds: ${claim} is not the encadrement deduced from the given one (${Math.min(...ends)}, ${Math.max(...ends)})`,
+        );
+      }
+    }
+    const node: GraphNode = {
+      id: k === 0 ? 'bounds' : 'bounds2',
+      planCard: k === 0 ? 'compare' : 'compare2',
+      role: 'result',
+      unit: 'ratio',
+      value: NO_VALUE,
+      forms: [],
+      bareOk: false,
+      inputs: [],
+      shape: { kind: 'product', of: [] },
+      main: true,
+      label: lineLatex(claim),
+      nameKey: 'relationNode.numbers',
+      relation: spec,
+    };
+    return node;
+  });
+  return graphOf(
+    'num_bounds',
+    nodes.length === 2 ? NUM_BOUNDS_CARDS : NUM_BOUNDS_CARDS.filter(c => c !== 'compare2'),
+    nodes,
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+/** Built once per arguments: the graph is read on every act, and never changed. */
+const CACHE = new Map<string, Graph>();
+
+const template = (
+  id: string,
+  cardKeys: readonly string[],
+  build: (args: Args) => Graph,
+): Template => ({
+  id,
+  cardKeys,
+  build(args) {
+    const key = `${id}|${JSON.stringify(args)}`;
+    let g = CACHE.get(key);
+    if (!g) {
+      const built = build(args);
+      // A number to compute is printed (piece chips); a claim is not.
+      const printed = built.printed ?? (typeof args.ref === 'string' ? [args.ref] : []);
+      g = { ...built, printed };
+      CACHE.set(key, g);
+    }
+    return g;
+  },
+});
+
+export const NUMBER_TEMPLATE_IDS = [
+  'num_power',
+  'num_radical',
+  'num_sci',
+  'num_percent',
+  'num_bounds',
+] as const;
+
+registerTemplate(template('num_power', NUM_POWER_CARDS, buildNumPower));
+registerTemplate(template('num_radical', NUM_RADICAL_CARDS, buildNumRadical));
+registerTemplate(template('num_sci', NUM_SCI_CARDS, buildNumSci));
+registerTemplate(template('num_percent', NUM_PERCENT_CARDS, buildNumPercent));
+registerTemplate(template('num_bounds', NUM_BOUNDS_CARDS, buildNumBounds));
+
+===== FILE: src/method/words.ts =====
+/**
+ * Scans for the strings a student reads in a method block (D41, addendum A1
+ * and E (21)). Pure; used by the loader on authored content, by the i18n test
+ * on the method keys and by the tests on planted bad strings.
+ *
+ *  - `banned_word`: "part" / "combine" (and their French and Arabic
+ *    equivalents) hand out the decomposition of "count favourable".
+ *  - header strings (now / why / next, the opening card) also forbid
+ *    `digit` and `math` (so never a value) and `how_word` (the how inside
+ *    "count": orderings, factorial, choose).
+ */
+import type { Rich } from '../content/schema';
+
+export type WordIssue = 'banned_word' | 'how_word' | 'digit' | 'math';
+
+/** Alef forms and hamza unified, diacritics and tatweel dropped. */
+export function normaliseArabic(s: string): string {
+  return s
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627');
+}
+
+const norm = (s: string): string => normaliseArabic(s).toLowerCase();
+
+/** Whole words, compared after normalisation (a prefix «ال» is also tried). */
+const BANNED_FR = [
+  'partie',
+  'parties',
+  'combiner',
+  'combine',
+  'combinent',
+  'combinez',
+];
+const BANNED_AR = ['جزء', 'اجزاء', 'جزءين', 'نجمعو', 'نجمع', 'تجميع'];
+const HOW_FR = [
+  'factorielle',
+  'combinaison',
+  'combinaisons',
+  'parmi',
+  'arrangements',
+];
+const HOW_AR = ['الترتيبات', 'ترتيبات', 'تاليف', 'التاليف', 'مضروب', 'عاملي'];
+
+const words = (s: string): string[] =>
+  norm(s)
+    .split(/[^a-zà-ÿ؀-ۿ]+/)
+    .filter(Boolean);
+const stripAl = (w: string): string => (w.startsWith('ال') ? w.slice(2) : w);
+const hits = (text: string, list: readonly string[]): boolean => {
+  const set = new Set(list.map(norm));
+  return words(text).some(w => set.has(w) || set.has(stripAl(w)));
+};
+
+/** All the text of a Rich, runs joined, math apart. */
+export function richPlain(r: Rich): { text: string; math: string | undefined } {
+  const ar = (r.ar ?? []).map(run => ('ar' in run ? run.ar : run.fr)).join(' ');
+  return { text: [ar, r.fr ?? ''].join(' ').trim(), math: r.math };
+}
+
+export function studentFacingIssues(
+  r: Rich,
+  opts: { header?: boolean } = {},
+): WordIssue[] {
+  const { text, math } = richPlain(r);
+  const out = new Set<WordIssue>();
+  if (hits(text, BANNED_FR) || hits(text, BANNED_AR)) {
+    out.add('banned_word');
+  }
+  if (opts.header) {
+    if (/[0-9٠-٩]/.test(text)) {
+      out.add('digit');
+    }
+    if (math !== undefined || /[=+×÷!]|C_|\\/.test(text)) {
+      out.add('math');
+    }
+    if (hits(text, HOW_FR) || hits(text, HOW_AR)) {
+      out.add('how_word');
+    }
+  }
+  return [...out];
+}
+
+===== FILE: src/content/clarity.ts =====
+/**
+ * Words a student did not understand in the explanations (owner, 2026-11-25,
+ * after the retest of «Logarithme, asymptote et tangente»,
+ * docs/ux-test-2026-11-25-ln/REPORT.md, C4): images (« they fight », « it
+ * wins »), standard Arabic, made-up names, and French nouns that stand for a
+ * symbol he could simply see. Each comes with what to write instead.
+ *
+ * Content only (exercises, misconceptions, maps, help): the AI's own list of
+ * non-Tunisian forms is `src/ai/prompt/lexicon.ts`, kept apart so the AI
+ * prompts do not move. reviewed: false (the owner and a Tunisian teacher
+ * extend it).
+ */
+import type { ExerciseSubject } from './schema';
+
+export interface UnclearWord {
+  /** What the check names. */
+  word: string;
+  /** What to write instead. */
+  use: string;
+  /** Found in a derja run (`ar`) or in a French run inside a derja sentence (`fr`). */
+  in: 'ar' | 'fr';
+  re: RegExp;
+  /**
+   * Only in these subjects: in probability « يربح » is the player who wins
+   * a game, « القطع » can be coins, « la variable » the random variable.
+   */
+  only?: ExerciseSubject;
+}
+
+/** و ف ب ل ك ال glued in front of a derja word. */
+const PREFIX = '(?:ال|بال|وال|فال|لل|و|ف|ب|ل|ك)?';
+const LETTER = 'ء-ي';
+const arWord = (stem: string) =>
+  new RegExp(`(^|[^${LETTER}])${PREFIX}${stem}(?![${LETTER}])`);
+
+/** Only the noun with its article («المعادلة», «في المعادلة»), not «معادلة» alone. */
+const definite = (stem: string) =>
+  new RegExp(
+    `(^|[^${LETTER}])(?:ال|بال|وال|فال|كال|لل|ولل|وبال)${stem}(?![${LETTER}])`,
+  );
+
+/**
+ * Math nouns said in French (owner, D122): Arabic stem, its name, the French
+ * run. «الخط», «العلامة», «الحدث», «الفرع», «العقدة» are left out: they have
+ * other meanings (a fraction bar, a tick, a branch of something).
+ */
+const FRENCH_NOUNS: readonly (readonly [string, string, string])[] = [
+  ['معادل[ةه]', 'المعادلة', "l'équation"],
+  ['متراجح[ةه]', 'المتراجحة', "l'inéquation"],
+  ['قيم[ةه]?', 'القيمة / القيم', 'la valeur / les valeurs'],
+  ['جدول', 'الجدول', 'le tableau'],
+  ['جداء', 'الجداء', 'le produit'],
+  ['مجال', 'المجال', "l'intervalle"],
+  ['ميل', 'الميل', 'le coefficient directeur'],
+  ['مربع(?:ات)?', 'المربّع', 'le carré'],
+  ['منحنى', 'المنحنى', 'la courbe'],
+  ['نقط[ةه]', 'النقطة', 'le point'],
+  ['جذر', 'الجذر', 'la racine'],
+  ['قوس', 'القوس', 'la parenthèse'],
+  ['احتمال', 'الاحتمال', 'la probabilité'],
+  ['شجر[ةه]', 'الشجرة', "l'arbre"],
+  ['تيراج(?:ات)?', 'التيراج', 'le tirage / les tirages'],
+];
+
+export const UNCLEAR_WORDS: readonly UnclearWord[] = [
+  {
+    word: 'القطع / قطعة',
+    use: '« le terme » / « les termes » (fr run), or the terms as math on their own line',
+    in: 'ar',
+    re: arWord('قطع[ةه]?'),
+    only: 'analysis',
+  },
+  {
+    word: 'يتعاركو',
+    use: 'what it means: « forme indéterminée » (fr run), we cannot conclude yet',
+    in: 'ar',
+    re: arWord('[يتن]?تعارك[وا]?'),
+  },
+  {
+    word: 'يربح',
+    use: '« croît plus vite » (fr run), or شكون يكبر أسرع',
+    in: 'ar',
+    re: arWord('[يتن]?ربح[وا]?'),
+    only: 'analysis',
+  },
+  {
+    word: 'عامل مشترك',
+    use: '« on factorise par x » / « facteur commun » (fr run)',
+    in: 'ar',
+    re: /عامل\s+مشترك/,
+  },
+  {
+    word: 'ما لا نهاية / لا نهاية',
+    use: '« l’infini » (fr run), or +∞ / −∞ as math',
+    in: 'ar',
+    re: /لا\s*نهاي[ةه]/,
+  },
+  {
+    word: 'بلا حدّ',
+    use: 'the limit as math on its own line (→ −∞, → +∞)',
+    in: 'ar',
+    re: /بلا\s+حد/,
+  },
+  {
+    word: 'غامض',
+    use: '« indéterminée » (fr run)',
+    in: 'ar',
+    re: arWord('غامض[ةه]?'),
+  },
+  {
+    word: 'كتيبة',
+    use: '« l’écriture » / « la forme » (fr run), or the expression as math',
+    in: 'ar',
+    re: arWord('كتيب[ةه]'),
+  },
+  // Not Tunisian derja (owner, 2026-11-22, D107). `__tests__/derjaWords.test.js`
+  // keeps them out of the whole app at `npm run check`; listed here too so
+  // `check:exercise` names them while a new exercise is written.
+  {
+    word: 'الدالة',
+    use: '« la fonction » (fr run)',
+    in: 'ar',
+    re: arWord('دال[ةه]'),
+  },
+  {
+    word: 'الأُس / الأُسّي',
+    use: '« l’exposant » / « les exposants », « exponentielle » (fr run)',
+    in: 'ar',
+    re: arWord('[أا]س(?:س|ات|ي|ين|يين|ية)?'),
+  },
+  {
+    word: 'المتغيّر',
+    use: '« la variable » (fr run); in analysis, x itself as math',
+    in: 'ar',
+    re: arWord('متغير(?:ة|ات|ين)?'),
+  },
+  // The owner's word review (D122, 2026-11-30, docs/DERJA_PASS.md).
+  {
+    word: 'الفوق والتحت (a fraction)',
+    use: '« البسط والمقام » (« الفوق / التحت » only for above / below)',
+    in: 'ar',
+    re: /(?<!يقلب\s)الفوق\s+والتحت|التحت\s+والفوق/,
+  },
+  {
+    word: 'اللوطة (a fraction)',
+    use: '« المقام »',
+    in: 'ar',
+    re: definite('لوط[ةه]'),
+  },
+  {
+    word: 'الوصفة',
+    use: '« الطريقة » / « طريقتك »',
+    in: 'ar',
+    re: arWord('وصف(?:ة|ه|تك|تنا|تو|تها)'),
+  },
+  {
+    word: 'حمراء / بيضاء (one ball)',
+    use: '« حمرة » / « بيضة »',
+    in: 'ar',
+    re: arWord('(?:حمراء|بيضاء)'),
+  },
+  {
+    word: 'كي درسنا',
+    use: '« كي قرينا »',
+    in: 'ar',
+    re: arWord('درسنا'),
+  },
+  ...FRENCH_NOUNS.map(([stem, word, fr]) => ({
+    word,
+    use: `« ${fr} » (fr run; the Arabic around it agrees with the French gender)`,
+    in: 'ar' as const,
+    re: definite(stem),
+  })),
+  {
+    word: '« la variable » (for x)',
+    use: 'x itself, as math on its own line (« la variable aléatoire » is fine)',
+    in: 'fr',
+    re: /^\s*la variable\s*$/i,
+    only: 'analysis',
+  },
+  {
+    word: '« le logarithme » (for ln x)',
+    use: 'ln x itself, as math on its own line',
+    in: 'fr',
+    re: /^\s*le logarithme\s*$/i,
+    only: 'analysis',
+  },
+];
+
+/** Diacritics (shadda, fatha…) do not change a word. */
+const bare = (s: string) => s.replace(/[ً-ْٰ]/g, '');
+
+/**
+ * The derja runs and the French runs inside derja sentences of any content
+ * JSON: `{"ar": [{"ar": "…"}, {"fr": "…"}]}`. A Rich's own `fr` (the exam's
+ * French) is not a run of a derja sentence and is left out.
+ */
+export function derjaRuns(v: unknown): { ar: string[]; fr: string[] } {
+  const out = { ar: [] as string[], fr: [] as string[] };
+  const walk = (x: unknown): void => {
+    if (Array.isArray(x)) {
+      x.forEach(walk);
+      return;
+    }
+    if (!x || typeof x !== 'object') {
+      return;
+    }
+    for (const [k, val] of Object.entries(x)) {
+      if (k === 'ar' && Array.isArray(val)) {
+        for (const run of val) {
+          if (run && typeof run === 'object') {
+            const r = run as { ar?: unknown; fr?: unknown };
+            if (typeof r.ar === 'string') {
+              out.ar.push(r.ar);
+            }
+            if (typeof r.fr === 'string') {
+              out.fr.push(r.fr);
+            }
+          }
+        }
+      } else if (k === 'ar' && typeof val === 'string') {
+        out.ar.push(val);
+      } else {
+        walk(val);
+      }
+    }
+  };
+  walk(v);
+  return out;
+}
+
+/** Each unclear word found in these texts, how many times, and what to write instead. */
+export function unclearIn(
+  runs: { ar: readonly string[]; fr: readonly string[] },
+  subject?: string,
+): { word: string; use: string; count: number }[] {
+  return UNCLEAR_WORDS.filter(
+    w => w.only === undefined || w.only === subject,
+  ).flatMap(w => {
+    const texts = w.in === 'ar' ? runs.ar.map(bare) : runs.fr;
+    const count = texts.filter(t => w.re.test(t)).length;
+    return count > 0 ? [{ word: w.word, use: w.use, count }] : [];
+  });
+}
+
+/**
+ * The tutor's derja sentences and how many have their simple-French twin
+ * (D114): every `{"ar": [runs]}` sentence of a content file (one with the
+ * exam's French beside it too), the exercise's own title left out (a
+ * finding's or a map step's title counts).
+ */
+export function frenchTwins(v: unknown): { derja: number; twins: number } {
+  let derja = 0;
+  let twins = 0;
+  const walk = (x: unknown, root = false): void => {
+    if (Array.isArray(x)) {
+      x.forEach(y => walk(y));
+      return;
+    }
+    if (!x || typeof x !== 'object') {
+      return;
+    }
+    const o = x as Record<string, unknown>;
+    if (Array.isArray(o.ar)) {
+      derja += 1;
+      if (typeof o.simple === 'string') {
+        twins += 1;
+      }
+    }
+    for (const [k, val] of Object.entries(o)) {
+      // The exercise's own title is a name (D96), not a sentence of the tutor.
+      if (k !== 'ar' && !(root && k === 'title')) {
+        walk(val);
+      }
+    }
+  };
+  walk(v, true);
+  return { derja, twins };
+}
+
+===== FILE: src/ai/prompt/lexicon.ts =====
+/**
+ * Words and phrases that are not Tunisian (Moroccan, Algerian or standard
+ * Arabic forms the models drift to), each with the Tunisian form to use.
+ * One list for the tutor's instructions, the message check (verify) and the
+ * content lint test. «ماشي» alone is Tunisian (going); only «ماشي مشكل» is not.
+ * A `word` entry matches only as a whole word, with or without an attached
+ * و ف ب ل ال (so «مسودّة» and «يتساوواش» are not caught, «السود» is).
+ * «واش» and «سود» banned by the owner, 2026-10-30. reviewed: false (owner and
+ * a Tunisian teacher to extend it).
+ */
+export interface BannedPhrase {
+  phrase: string;
+  use: string;
+  word?: true;
+  /** Only as the number two before a noun («زوج كور»), not a pair («كل زوج»). */
+  count?: true;
+}
+
+export const BANNED_DARIJA: readonly BannedPhrase[] = [
+  { phrase: 'ماشي مشكل', use: 'موش مشكل' },
+  { phrase: 'لماذا', use: 'علاش' },
+  { phrase: 'اثنين', use: 'زوز' },
+  { phrase: 'شحال', use: 'قدّاش' },
+  { phrase: 'سحبة', use: 'تيراج' },
+  { phrase: 'نسحب', use: 'نجبدو' },
+  {
+    phrase: 'واش',
+    use: 'شنوّة for what, كان ... ولا لا for whether',
+    word: true,
+  },
+  { phrase: 'سود', use: 'كحل', word: true },
+  { phrase: 'سودة', use: 'كحلة', word: true },
+  { phrase: 'سوداء', use: 'كحلة', word: true },
+  // Moroccan "two" (found in our own pick feedback by the conductor dry run).
+  { phrase: 'جوج', use: 'زوز', word: true },
+  // "Two" before a noun, as the AI wrote it («نجبدو زوج كور»); «كل زوج» (each pair) is fine.
+  { phrase: 'زوج', use: 'زوز', count: true },
+];
+
+const ARABIC_LETTER = '\u0600-\u06FF';
+const wordPattern = (phrase: string): RegExp =>
+  new RegExp(
+    `(^|[^${ARABIC_LETTER}])(?:و|ف|ب|ل|ال|وال|بال|فال|لل)?${phrase}(?![${ARABIC_LETTER}])`,
+  );
+const PATTERNS = BANNED_DARIJA.map(b =>
+  b.word ? wordPattern(b.phrase) : null,
+);
+
+/** «زوج» as a number before a noun, not after «كل» (each pair). */
+function countBefore(phrase: string, text: string): boolean {
+  const re = new RegExp(
+    `(^|[^${ARABIC_LETTER}])${phrase}(?=\\s+[${ARABIC_LETTER}])`,
+    'g',
+  );
+  for (const m of text.matchAll(re)) {
+    const before = text.slice(0, m.index + m[1]!.length).trimEnd();
+    if (!/(^|\s)كل$/.test(before)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The banned phrases found in a text, with their Tunisian replacements. */
+export function bannedIn(text: string): BannedPhrase[] {
+  return BANNED_DARIJA.filter((b, i) => {
+    if (b.count) {
+      return countBefore(b.phrase, text);
+    }
+    const re = PATTERNS[i];
+    return re ? re.test(text) : text.includes(b.phrase);
+  });
+}
+
+/** The list as one prompt sentence. */
+export function bannedSentence(): string {
+  return `Never these non-Tunisian forms: ${BANNED_DARIJA.map(
+    b => `«${b.phrase}» (say «${b.use}»)`,
+  ).join(', ')}.`;
+}
+
+===== FILE: src/content/help/checks.ts =====
+/**
+ * The rules a help file must follow (schema.ts), as functions that return
+ * what is wrong (an empty list: fine). One place for them: the tests
+ * (help.test.ts) and the per-exercise check (`npm run check:exercise`) run
+ * the same rules, so a rule never passes in one and fails in the other.
+ * Each issue names the question and the step (`t1/mt1.c_path`) so it can be
+ * fixed where it is, without redoing the rest (docs/NEW_EXERCISE.md).
+ */
+import type { StudentAct } from '../../ai/checks/autoCheck';
+import { bannedIn } from '../../ai/prompt/lexicon';
+import { credit } from '../../ai/session/state';
+import { resolveSpec } from '../../components/registry';
+import {
+  act,
+  questionCtx,
+  startQuestion,
+  type QuestionCtx,
+} from '../../hybrid/conductor/conductor';
+import { isTouring } from '../../hybrid/tour/tour';
+import { parseLatexSubset } from '../../lesson/math/latexSubset';
+import { evalChain } from '../../method/lineChain';
+import { latexToPlain } from '../../tutor/verify';
+import { parseRat, sameRat } from '../../engine/rationalFormat';
+import { evaluateReal } from '../../engine/expression/evaluate';
+import { parseExpression } from '../../engine/expression/parse';
+import type { Fraction } from '../../engine/rational';
+import { stepKey, type LoadedExercise, type ResolvedAnswer } from '../loader';
+import { findRunIssues } from '../../lesson/rich/runs';
+import type { Rich } from '../schema';
+import {
+  QUESTIONS_PER_STEP,
+  type HelpFile,
+  type HelpQuestion,
+  type Kinds,
+  type Ladder,
+} from './schema';
+
+/** What the checks read: the exercise as loaded, its JSON, its help file. */
+export interface HelpInput {
+  loaded: LoadedExercise;
+  raw: unknown;
+  help: HelpFile;
+}
+
+/** The kinds of step that need the three levels. */
+const HELPED = new Set(['lines', 'cards', 'proof']);
+
+export function questionsOf(raw: unknown): string[] {
+  const parts = (raw as { parts?: { id: string }[] } | undefined)?.parts;
+  return (parts ?? []).map(p => p.id);
+}
+
+const ctxOf = (input: HelpInput, questionId: string): QuestionCtx =>
+  questionCtx(input.loaded, input.raw as never, questionId);
+
+/** The steps of a question that need a ladder, in his route's order. */
+export function helpedFrames(ctx: QuestionCtx): string[] {
+  return startQuestion(ctx).route.filter(id =>
+    HELPED.has(ctx.frames.get(id)?.frame.type ?? ''),
+  );
+}
+
+const richTexts = (r: Rich): string[] => [
+  ...(r.ar ?? []).map(run => ('ar' in run ? run.ar : run.fr)),
+  ...(r.fr !== undefined ? [r.fr] : []),
+];
+
+/** The texts of the four kind pieces (D125), when the step has them. */
+function kindRich(k: Kinds | undefined): Rich[] {
+  if (!k) {
+    return [];
+  }
+  const { idea, example } = k;
+  return [
+    ...idea.picture.say,
+    ...(idea.picture.legend ?? []).map(x => x.text),
+    ...idea.example.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(idea.example.after ? [idea.example.after] : []),
+    ...example.picture.say,
+    ...(example.picture.legend ?? []).map(x => x.text),
+    ...example.rule.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(example.rule.note ? [example.rule.note] : []),
+  ];
+}
+
+/** The number and rule lines of the kind pieces. */
+const kindLines = (k: Kinds | undefined) =>
+  k ? [...k.idea.example.lines, ...k.example.rule.lines] : [];
+
+function ladderTexts(l: Ladder): string[] {
+  const rich: Rich[] = [
+    ...kindRich(l.kinds),
+    ...l.idea.text,
+    ...(l.idea.legend ?? []).map(x => x.text),
+    ...l.example.story,
+    ...(l.example.legend ?? []).map(x => x.text),
+    ...l.example.lines.flatMap(x => (x.say ? [x.say] : [])),
+    l.example.rule,
+    l.example.bridge,
+    ...l.method.text,
+  ];
+  return rich.flatMap(richTexts);
+}
+
+/**
+ * The numeric sides of a LaTeX line, side by side (a side with letters,
+ * p(A \cap F), is skipped; its numbers are still checked on the others).
+ * A line with \neq says two things differ: it is not an equality.
+ */
+export function numericSides(latex: string): Fraction[] | null {
+  if (/\\neq|≠/.test(latex)) {
+    return null;
+  }
+  return latex.split('=').flatMap(side => {
+    const plain = latexToPlain(side);
+    if (plain === null) {
+      return [];
+    }
+    const r = evalChain(plain.replace(/×/g, '*').replace(/÷/g, '/'));
+    return r.kind === 'bare' || r.kind === 'unfinished' ? [r.value] : [];
+  });
+}
+
+/**
+ * Words the owner refused that the shared lexicon does not list yet (its
+ * lint also reads older content that uses some of them): refused here as
+ * whole words, in the help only.
+ */
+export const MORE_BANNED = [
+  'بس',
+  'لكن',
+  'هل',
+  'مزيان',
+  'دوك',
+  'هاذا',
+  'الاتنين',
+  'علمًا',
+  'علما',
+];
+/** Arabic letters and their marks (a shadda: «بسّط» is not «بس»). */
+const AR_LETTER = 'ء-ي\\u064B-\\u0652';
+export const moreBannedIn = (text: string): string[] =>
+  MORE_BANNED.filter(w =>
+    new RegExp(`(^|[^${AR_LETTER}])(?:و|ف)?${w}(?![${AR_LETTER}])`).test(text),
+  );
+
+const fillLine = (template: string, answer: readonly string[]): string => {
+  let i = 0;
+  return template.replace(/\{\}/g, () => answer[i++] ?? '');
+};
+
+/** The question with the trip passed and every step before `frameId` his. */
+function stateAt(ctx: QuestionCtx, frameId: string) {
+  let s = startQuestion(ctx);
+  if (isTouring(ctx, s)) {
+    s = act(ctx, s, { kind: 'continue' }).state;
+  }
+  const at = s.route.indexOf(frameId);
+  for (const id of s.route.slice(0, at)) {
+    const f = ctx.frames.get(id)?.frame;
+    if (f?.type !== 'lines') {
+      continue;
+    }
+    const answer = ctx.loaded.answers.get(stepKey.main(ctx.questionId, id)) as
+      | ResolvedAnswer
+      | undefined;
+    if (answer?.kind !== 'method' || answer.frame !== 'lines') {
+      continue;
+    }
+    for (const n of answer.graph.nodes) {
+      if (n.planCard === f.key) {
+        credit(s.session, 'main', n.id);
+      }
+    }
+  }
+  s.at = at;
+  return s;
+}
+
+const ladders = (input: HelpInput) =>
+  Object.entries(input.help.ladders).flatMap(([q, byFrame]) =>
+    Object.entries(byFrame).map(([id, l]) => ({ q, id, l })),
+  );
+
+/** Every line, card and proof step has its ladder; a line step's has a line to fill, the others none. */
+export function missingLadders(input: HelpInput): string[] {
+  const out: string[] = [];
+  for (const q of questionsOf(input.raw)) {
+    const ctx = ctxOf(input, q);
+    for (const id of helpedFrames(ctx)) {
+      const l = input.help.ladders[q]?.[id];
+      if (!l) {
+        out.push(`${q}/${id}: no ladder yet`);
+        continue;
+      }
+      const lines = ctx.frames.get(id)?.frame.type === 'lines';
+      if (lines !== (l.method.fill !== undefined)) {
+        out.push(
+          lines
+            ? `${q}/${id}: a line step needs method.fill`
+            : `${q}/${id}: a card step has no method.fill`,
+        );
+      }
+    }
+  }
+  return out;
+}
+
+/** No ladder for a step the exercise does not have (a renamed step, a typo). */
+export function extraLadders(input: HelpInput): string[] {
+  const questions = questionsOf(input.raw);
+  return ladders(input)
+    .filter(({ q, id }) =>
+      questions.includes(q)
+        ? !helpedFrames(ctxOf(input, q)).includes(id)
+        : true,
+    )
+    .map(({ q, id }) => `${q}/${id}: no such step`);
+}
+
+/** The help gives, never asks («؟» "?"), in allowed words. */
+export function textIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const texts = [
+    ...ladders(input).flatMap(({ q, id, l }) =>
+      ladderTexts(l).map(t => ({ where: `${q}/${id}`, t })),
+    ),
+    ...input.help.glossary.flatMap(e =>
+      [...e.meaning, ...(e.use ?? [])]
+        .flatMap(richTexts)
+        .map(t => ({ where: `glossary ${e.id}`, t })),
+    ),
+  ];
+  for (const { where, t } of texts) {
+    if (/[?؟]/.test(t)) {
+      out.push(`${where}: asks a question: ${t}`);
+    }
+    for (const b of bannedIn(t)) {
+      out.push(`${where}: banned «${b.phrase}» (say «${b.use}»): ${t}`);
+    }
+    for (const w of moreBannedIn(t)) {
+      out.push(`${where}: banned «${w}»: ${t}`);
+    }
+  }
+  return out;
+}
+
+const APPROX = /\\approx|≈/;
+
+/**
+ * The real value of a LaTeX expression with numbers only (ln, exp, sqrt
+ * and e allowed): \ln 0{,}001 -> -6.907... ; null when it has a letter
+ * the engine cannot compute.
+ */
+export function latexToReal(latex: string): number | null {
+  let s = latex
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\[,;!: ]/g, '')
+    .replace(/\{,\}/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\\times|\\cdot/g, '*')
+    .replace(/\\ln/g, 'ln')
+    .replace(/\\exp/g, 'exp')
+    .replace(/\\sqrt/g, 'sqrt')
+    .replace(/\\mathrm\{e\}/g, 'e');
+  for (let i = 0; i < 8 && /\\[dt]?frac/.test(s); i += 1) {
+    s = s.replace(
+      /\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,
+      (_m, a: string, b: string) => `((${a})/(${b}))`,
+    );
+  }
+  s = s
+    .replace(/[{}]/g, m => (m === '{' ? '(' : ')'))
+    .replace(/,/g, '.')
+    .replace(/(ln|exp|sqrt)\s*(\d+(?:\.\d+)?)/g, '$1($2)')
+    .trim();
+  if (s === '' || /\\/.test(s)) {
+    return null;
+  }
+  const r = parseExpression(s, { variables: [] });
+  if (!r.ok) {
+    return null;
+  }
+  const v = evaluateReal(r.ast);
+  return Number.isFinite(v) ? v : null;
+}
+
+/**
+ * A «≈» line is right to the decimals it shows: its first side, computed by
+ * the engine, rounds to its last side (\\ln 0{,}1 \\approx -2{,}30;
+ * \\frac{1}{1{,}02} \\approx 1 - 0{,}02 = 0{,}98). null when right. A line
+ * it cannot check (an approximation with letters, k(x) ≈ 3 + x, or a
+ * value the engine cannot name, g(7{,}01)) passes, unless `strict`: the
+ * number lines of the kind pieces (D125) must be ones the engine checks.
+ */
+export function approxIssue(latex: string, strict = false): string | null {
+  const parts = latex.split(APPROX);
+  const first = (parts[0] ?? '').split('=').pop() ?? '';
+  const last = ((parts[parts.length - 1] ?? '').split('=').pop() ?? '')
+    .replace(/\{,\}/g, '.')
+    .replace(/,/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\s/g, '');
+  if (!/^-?\d+(\.\d+)?$/.test(last)) {
+    return strict
+      ? `the value after ≈ is not a decimal number: ${latex}`
+      : null;
+  }
+  const value = latexToReal(first);
+  if (value === null) {
+    return strict
+      ? `the engine cannot compute the side before ≈: ${latex}`
+      : null;
+  }
+  const decimals = last.split('.')[1]?.length ?? 0;
+  const tolerance = 0.5 * 10 ** -decimals + 1e-9;
+  return Math.abs(value - Number(last)) <= tolerance
+    ? null
+    : `false line (${value.toFixed(decimals + 2)}): ${latex}`;
+}
+
+/** Every numeric line of a small example and of the kind pieces is true. */
+export function exampleSumIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  for (const { q, id, l } of ladders(input)) {
+    const strict = new Set(kindLines(l.kinds));
+    for (const line of [...l.example.lines, ...strict]) {
+      if (APPROX.test(line.math)) {
+        const issue = approxIssue(line.math, strict.has(line));
+        if (issue) {
+          out.push(`${q}/${id}: ${issue}`);
+        }
+        continue;
+      }
+      const sides = numericSides(line.math);
+      if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
+        out.push(`${q}/${id}: false line: ${line.math}`);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Levels 1 and 2 come in three kinds (D125): every step of every exercise
+ * has the four kind pieces (the 20 built before D125 were migrated in
+ * stages 4 and 5, docs/HELP_KINDS_PLAN.md).
+ */
+export function kindIssues(input: HelpInput): string[] {
+  return ladders(input)
+    .filter(({ l }) => l.kinds === undefined)
+    .map(
+      ({ q, id }) =>
+        `${q}/${id}: no kinds (Dessin and Exemple for level 1, Dessin and Règle for level 2)`,
+    );
+}
+
+/** No small example gives a value of the similar questions after the steps. */
+export function similarLeaks(input: HelpInput): string[] {
+  const out: string[] = [];
+  // Small numbers and a half come up everywhere: they give nothing away.
+  const trivial = (v: Fraction) =>
+    (v[1] === 1 && Math.abs(v[0]) <= 10) || sameRat(v, [1, 2]);
+  const questions = questionsOf(input.raw);
+  for (const q of Object.keys(input.help.ladders)) {
+    if (!questions.includes(q)) {
+      continue;
+    }
+    const ctx = ctxOf(input, q);
+    const similar = startQuestion(ctx).route.flatMap(id => {
+      const answer = ctx.loaded.answers.get(stepKey.main(q, id)) as
+        | ResolvedAnswer
+        | undefined;
+      return answer?.kind === 'method' && answer.frame === 'similar'
+        ? answer.graph.nodes.map(n => n.value)
+        : [];
+    });
+    for (const [id, l] of Object.entries(input.help.ladders[q] ?? {})) {
+      for (const line of l.example.lines) {
+        for (const v of numericSides(line.math) ?? []) {
+          if (!trivial(v) && similar.some(x => sameRat(x, v))) {
+            out.push(
+              `${q}/${id}: gives a similar question's value: ${line.math}`,
+            );
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** Each line to fill, filled with its answer, earns credit on its step. */
+export function fillIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const questions = questionsOf(input.raw);
+  for (const { q, id, l } of ladders(input)) {
+    const fill = l.method.fill;
+    if (!fill || !questions.includes(q)) {
+      continue;
+    }
+    const ctx = ctxOf(input, q);
+    if (!ctx.frames.has(id)) {
+      continue;
+    }
+    const slots = fill.template.match(/\{\}/g)?.length ?? 0;
+    if (slots !== fill.answer.length) {
+      out.push(`${q}/${id}: ${slots} slots, ${fill.answer.length} answers`);
+      continue;
+    }
+    // Every value but the result is on a chip (the result may be typed).
+    const offChip = fill.answer
+      .slice(0, -1)
+      .filter(v => !fill.chips.includes(v));
+    if (offChip.length > 0) {
+      out.push(`${q}/${id}: not on a chip: ${offChip.join(', ')}`);
+    }
+    const s = stateAt(ctx, id);
+    const before = (s.session.credited.main ?? []).length;
+    const a: StudentAct = {
+      kind: 'line',
+      raw: fillLine(fill.template, fill.answer),
+    };
+    const r = act(ctx, s, a);
+    const after = (r.state.session.credited.main ?? []).length;
+    // A step written in several lines (a letter, x or n): a right step on the way counts.
+    const verdict = r.state.session.lines.at(-1)?.match?.verdict;
+    // A line the board cannot read is refused, whatever the recorder says.
+    if (
+      r.out.reason === 'unreadable' ||
+      (!r.out.advanced &&
+        after <= before &&
+        verdict !== 'support' &&
+        verdict !== 'credit')
+    ) {
+      out.push(
+        `${q}/${id}: the filled line ${a.raw} is not accepted (${r.out.reason})`,
+      );
+    }
+  }
+  return out;
+}
+
+const mathOf = (r: Rich | undefined): string[] =>
+  r?.math !== undefined ? [r.math] : [];
+
+/** Every formula of a ladder (its three levels). */
+function ladderMath(l: Ladder): string[] {
+  return [
+    ...l.idea.text.flatMap(mathOf),
+    ...(l.idea.legend ?? []).map(x => x.math),
+    ...l.example.story.flatMap(mathOf),
+    ...(l.example.legend ?? []).map(x => x.math),
+    ...mathOf(l.example.rule),
+    ...mathOf(l.example.bridge),
+    ...l.example.lines.flatMap(x => [x.math, ...mathOf(x.say)]),
+    ...l.method.text.flatMap(mathOf),
+    ...kindRich(l.kinds).flatMap(mathOf),
+    ...(l.kinds
+      ? [l.kinds.idea.picture, l.kinds.example.picture].flatMap(p =>
+          (p.legend ?? []).map(x => x.math),
+        )
+      : []),
+    ...kindLines(l.kinds).map(x => x.math),
+    ...(l.method.formula !== undefined ? [l.method.formula] : []),
+    ...(l.method.fill?.lead !== undefined ? [l.method.fill.lead] : []),
+  ];
+}
+
+/** Every formula of the help is one the math renderer draws. */
+export function renderIssues(input: HelpInput): string[] {
+  const all = [
+    ...ladders(input).flatMap(({ q, id, l }) =>
+      ladderMath(l).map(m => ({ where: `${q}/${id}`, m })),
+    ),
+    ...input.help.glossary.flatMap(e =>
+      [...e.meaning, ...(e.use ?? [])]
+        .flatMap(mathOf)
+        .map(m => ({ where: `glossary ${e.id}`, m })),
+    ),
+  ];
+  return all.flatMap(({ where, m }) => {
+    try {
+      parseLatexSubset(m);
+      return [];
+    } catch {
+      return [`${where}: the renderer cannot draw ${m}`];
+    }
+  });
+}
+
+/**
+ * A card step's levels never copy its right card's words (the card's
+ * formula may show: it names what he reasons on, the words are the claim).
+ */
+export function giveawayIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const squash = (s: string) => s.replace(/[\s.,:،]/g, '');
+  const questions = questionsOf(input.raw);
+  for (const { q, id, l } of ladders(input)) {
+    if (!questions.includes(q)) {
+      continue;
+    }
+    const f = ctxOf(input, q).frames.get(id)?.frame;
+    if (f?.type !== 'cards') {
+      continue;
+    }
+    const right = f.cards.find(c => c.truth === 'true');
+    const card = right ? squash(richTexts(right.text).join('')) : '';
+    if (card !== '' && ladderTexts(l).some(t => squash(t).includes(card))) {
+      out.push(`${q}/${id}: a level copies the right card`);
+    }
+    // A prepared question or answer never names the right card either (D111).
+    if (
+      card !== '' &&
+      (l.questions ?? [])
+        .flatMap(questionTexts)
+        .some(t => squash(t).includes(card))
+    ) {
+      out.push(`${q}/${id}: a prepared question copies the right card`);
+    }
+  }
+  return out;
+}
+
+/** Every example figure is a picture the component registry draws. */
+export function figureIssues(input: HelpInput): string[] {
+  return ladders(input).flatMap(({ q, id, l }) => {
+    const figures = [
+      { where: 'example', fig: l.example.figure },
+      { where: 'level 1 Dessin', fig: l.kinds?.idea.picture.figure },
+      { where: 'level 2 Dessin', fig: l.kinds?.example.picture.figure },
+    ];
+    return figures.flatMap(({ where, fig }) => {
+      const r = fig ? resolveSpec(fig) : null;
+      return r && !r.ok
+        ? [`${q}/${id}: ${where} figure refused: ${r.detail.slice(0, 160)}`]
+        : [];
+    });
+  });
+}
+
+/** A glossary of at least three entries, ids unique. */
+export function glossaryIssues(input: HelpInput): string[] {
+  const ids = input.help.glossary.map(e => e.id);
+  const out: string[] = [];
+  if (ids.length < 3) {
+    out.push(`glossary: ${ids.length} entries, at least 3 needed`);
+  }
+  const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+  if (dup.length > 0) {
+    out.push(`glossary: repeated ids ${[...new Set(dup)].join(', ')}`);
+  }
+  return out;
+}
+
+/**
+ * Exercises allowed to miss some of their three prepared questions (D111).
+ * Empty since 2026-11-23: all nine exercises have them. Every exercise, the
+ * new ones included, needs them on every step; list one here only while its
+ * questions are being written.
+ */
+export const QUESTIONS_PENDING: ReadonlySet<string> = new Set<string>();
+
+/** Every text of a prepared question and its answer. */
+function questionTexts(x: HelpQuestion): string[] {
+  return [
+    ...richTexts(x.ask),
+    ...x.answer.text.flatMap(richTexts),
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? richTexts(l.say) : [])),
+    ...(x.answer.after ? richTexts(x.answer.after) : []),
+  ];
+}
+
+/** The Arabic runs of a prepared question and its answer (the RTL rules). */
+function questionRuns(x: HelpQuestion) {
+  return [
+    x.ask,
+    ...x.answer.text,
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? [l.say] : [])),
+    ...(x.answer.after ? [x.answer.after] : []),
+  ].flatMap(r => (r.ar ? [r.ar] : []));
+}
+
+/** Every formula of a prepared answer. */
+function answerMath(x: HelpQuestion): string[] {
+  return [
+    ...mathOf(x.ask),
+    ...x.answer.text.flatMap(mathOf),
+    ...(x.answer.lines ?? []).flatMap(l => [l.math, ...mathOf(l.say)]),
+    ...mathOf(x.answer.after),
+  ];
+}
+
+/** The values a prepared answer must never give: the question's own and its similar questions', not the printed ones. */
+function hiddenValues(input: HelpInput, q: string): Fraction[] {
+  const ctx = ctxOf(input, q);
+  const given = ctx.pack.given.flatMap(g => {
+    const v = parseRat(g);
+    return v ? [v] : [];
+  });
+  const values = startQuestion(ctx).route.flatMap(id => {
+    const answer = ctx.loaded.answers.get(stepKey.main(q, id)) as
+      | ResolvedAnswer
+      | undefined;
+    return answer?.kind === 'method' && 'graph' in answer
+      ? answer.graph.nodes.map(n => n.value)
+      : [];
+  });
+  return values.filter(v => !given.some(g => sameRat(g, v)));
+}
+
+/**
+ * «Des questions ?» (D111): three prepared questions on every step (unless
+ * the exercise is still pending); unique ids; a question is one sentence
+ * ending with «؟»; an answer gives and never asks; Tunisian words; no
+ * letter, digit or symbol inside Arabic; every formula drawn; every
+ * numeric "=" true; no value of the question nor of its similar questions
+ * (small numbers and a half give nothing away); a named mistake exists.
+ */
+export function questionIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const pending = QUESTIONS_PENDING.has(input.help.exerciseId);
+  const questions = questionsOf(input.raw);
+  const trivial = (v: Fraction) =>
+    (v[1] === 1 && Math.abs(v[0]) <= 10) || sameRat(v, [1, 2]);
+  const hidden = new Map<string, Fraction[]>();
+  for (const { q, id, l } of ladders(input)) {
+    const where = `${q}/${id}`;
+    const qs = l.questions;
+    if (!qs) {
+      if (!pending) {
+        out.push(
+          `${where}: no prepared questions (${QUESTIONS_PER_STEP} needed, D111)`,
+        );
+      }
+      continue;
+    }
+    const ids = qs.map(x => x.id);
+    if (new Set(ids).size !== ids.length) {
+      out.push(`${where}: question ids repeat`);
+    }
+    if (!hidden.has(q) && questions.includes(q)) {
+      hidden.set(q, hiddenValues(input, q));
+    }
+    for (const x of qs) {
+      const at = `${where} ${x.id}`;
+      const ask = richTexts(x.ask).join(' ').trim();
+      if (!/[؟?]$/.test(ask)) {
+        out.push(`${at}: the question does not end with «؟»: ${ask}`);
+      }
+      const answerTexts = [
+        ...x.answer.text.flatMap(richTexts),
+        ...(x.answer.lines ?? []).flatMap(l2 =>
+          l2.say ? richTexts(l2.say) : [],
+        ),
+        ...(x.answer.after ? richTexts(x.answer.after) : []),
+      ];
+      for (const t of answerTexts) {
+        if (/[?؟]/.test(t)) {
+          out.push(`${at}: the answer asks a question: ${t}`);
+        }
+      }
+      for (const t of questionTexts(x)) {
+        for (const b of bannedIn(t)) {
+          out.push(`${at}: banned «${b.phrase}» (say «${b.use}»): ${t}`);
+        }
+        for (const w of moreBannedIn(t)) {
+          out.push(`${at}: banned «${w}»: ${t}`);
+        }
+      }
+      for (const runs of questionRuns(x)) {
+        for (const issue of findRunIssues(runs)) {
+          out.push(
+            `${at}: ${issue.problem} in «${JSON.stringify(runs[issue.index])}»`,
+          );
+        }
+      }
+      for (const m of answerMath(x)) {
+        try {
+          parseLatexSubset(m);
+        } catch {
+          out.push(`${at}: the renderer cannot draw ${m}`);
+        }
+        const sides = numericSides(m);
+        if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
+          out.push(`${at}: false line: ${m}`);
+        }
+        for (const v of sides ?? []) {
+          if (!trivial(v) && (hidden.get(q) ?? []).some(h => sameRat(h, v))) {
+            out.push(`${at}: gives a value of the question: ${m}`);
+          }
+        }
+      }
+      if (
+        x.misconception !== undefined &&
+        !input.loaded.misconceptions.has(x.misconception)
+      ) {
+        out.push(`${at}: unknown misconception ${x.misconception}`);
+      }
+    }
+  }
+  return out;
+}
+
+/** Every rule, in the order an author meets them (coverage first). */
+export const HELP_CHECKS: readonly {
+  id: string;
+  title: string;
+  run: (input: HelpInput) => string[];
+}[] = [
+  {
+    id: 'ladders',
+    title: 'every line and card step has its 3 levels',
+    run: missingLadders,
+  },
+  {
+    id: 'kinds',
+    title: 'levels 1 and 2 come in three kinds: Dessin, Exemple, Règle (D125)',
+    run: kindIssues,
+  },
+  {
+    id: 'extra',
+    title: 'no ladder for a step that does not exist',
+    run: extraLadders,
+  },
+  {
+    id: 'texts',
+    title: 'the help gives, never asks, in allowed words',
+    run: textIssues,
+  },
+  {
+    id: 'render',
+    title: 'every formula is drawn by the math renderer',
+    run: renderIssues,
+  },
+  {
+    id: 'giveaway',
+    title: "no level copies a card step's right card",
+    run: giveawayIssues,
+  },
+  {
+    id: 'sums',
+    title: "the small examples' numeric lines are true",
+    run: exampleSumIssues,
+  },
+  {
+    id: 'similar',
+    title: "no example gives a similar question's value",
+    run: similarLeaks,
+  },
+  {
+    id: 'fills',
+    title: 'each line to fill earns credit on its step',
+    run: fillIssues,
+  },
+  {
+    id: 'figures',
+    title: 'every example figure is drawable',
+    run: figureIssues,
+  },
+  {
+    id: 'glossary',
+    title: 'a glossary of 3+ entries, unique ids',
+    run: glossaryIssues,
+  },
+  {
+    id: 'questions',
+    title: 'every step has its 3 prepared questions (D111), well written',
+    run: questionIssues,
+  },
+];
+

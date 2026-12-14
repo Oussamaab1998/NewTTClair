@@ -1,0 +1,511 @@
+[
+ {
+  "id": "mut.cx_i_squared",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "i² read as +1 in a product: 25i² written 25.",
+  "signature": "(1 + 5i)² = 1 + 10i + 25",
+  "title": "i² = −1",
+  "why": "Par définition, i² = −1 : le terme en i² change de signe.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "قدّاش يساوي "
+    },
+    {
+     "fr": "i²"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الحساب صحيح، أما "
+    },
+    {
+     "fr": "i² = −1"
+    },
+    {
+     "ar": " موش "
+    },
+    {
+     "fr": "+1"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.cx_modulus_no_root",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "The modulus written without its square root: |a + ib| = a² + b².",
+  "signature": "|3 + 4i| = 9 + 16 = 25",
+  "title": "Le module a une racine",
+  "why": "|a + ib| = √(a² + b²) : on prend la racine de la somme des carrés.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شوف "
+    },
+    {
+     "fr": "le module"
+    },
+    {
+     "ar": ": فمّا "
+    },
+    {
+     "fr": "√"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الجمع صحيح، أما "
+    },
+    {
+     "fr": "le module"
+    },
+    {
+     "ar": " هو "
+    },
+    {
+     "fr": "√(a² + b²)"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.cx_modulus_with_i",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "The modulus computed with (ib)²: |a + ib| = √(a² − b²).",
+  "signature": "|1 + 5i| = √(1 − 25)",
+  "title": "Le module sans i",
+  "why": "Dans |a + ib| = √(a² + b²), b est réel : on ajoute b², jamais (ib)².",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "في "
+    },
+    {
+     "fr": "√(a² + b²)"
+    },
+    {
+     "ar": "، "
+    },
+    {
+     "fr": "b"
+    },
+    {
+     "ar": " فيه "
+    },
+    {
+     "fr": "i"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "ما تحطّش "
+    },
+    {
+     "fr": "i"
+    },
+    {
+     "ar": " في "
+    },
+    {
+     "fr": "le module"
+    },
+    {
+     "ar": ": "
+    },
+    {
+     "fr": "a² + b²"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.cx_arg_sign",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "An argument with the wrong sign (θ for −θ).",
+  "signature": "arg(√3 − i) ≡ π/6 [2π]",
+  "title": "Le signe de l'argument",
+  "why": "Un point sous l'axe des réels a un argument négatif.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "النقطة فوق والا تحت "
+    },
+    {
+     "fr": "l'axe des réels"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما "
+    },
+    {
+     "fr": "le signe"
+    },
+    {
+     "ar": " متاع "
+    },
+    {
+     "fr": "l'argument"
+    },
+    {
+     "ar": " موش هو."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.cx_arg_plus_pi",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "An argument off by π: arctan(b/a) taken without the quadrant (a < 0).",
+  "signature": "arg(−1 − i) ≡ π/4 [2π]",
+  "title": "Le quadrant de l'argument",
+  "why": "cos θ et sin θ doivent avoir les signes de a et b : vérifie le quadrant.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شوف "
+    },
+    {
+     "fr": "cos θ"
+    },
+    {
+     "ar": " و "
+    },
+    {
+     "fr": "sin θ"
+    },
+    {
+     "ar": ": عندهم نفس "
+    },
+    {
+     "fr": "le signe"
+    },
+    {
+     "ar": " متاع "
+    },
+    {
+     "fr": "a"
+    },
+    {
+     "ar": " و "
+    },
+    {
+     "fr": "b"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "فمّا "
+    },
+    {
+     "fr": "π"
+    },
+    {
+     "ar": " ناقصة: شوف "
+    },
+    {
+     "fr": "le quadrant"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.cx_opposite",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "The opposite of the value (every sign changed).",
+  "signature": "(1 + 5i)² = 24 − 10i",
+  "title": "Le signe de tout le nombre",
+  "why": "Tout le nombre a changé de signe : regarde le signe devant la parenthèse.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "قارن "
+    },
+    {
+     "fr": "le signe"
+    },
+    {
+     "ar": " متاع الجزئين."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الأرقام صحيحة، أما "
+    },
+    {
+     "fr": "le signe"
+    },
+    {
+     "ar": " مقلوب."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.cx_conjugate",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "The conjugate in place of the number (the sign of the imaginary part).",
+  "signature": "(1 + 5i)² = −24 − 10i",
+  "title": "Le conjugué à la place",
+  "why": "Seul le coefficient de i a changé de signe : c'est le conjugué.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شوف "
+    },
+    {
+     "fr": "le signe"
+    },
+    {
+     "ar": " متاع "
+    },
+    {
+     "fr": "la partie imaginaire"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "هذا "
+    },
+    {
+     "fr": "le conjugué"
+    },
+    {
+     "ar": "، موش العدد."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.cx_negative_modulus",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "A negative number in front of e^(iθ): not an exponential form.",
+  "signature": "−√3 − i = −2e^(iπ/6)",
+  "title": "Un module positif",
+  "why": "Dans r e^(iθ), r est le module : il est strictement positif. −1 = e^(iπ).",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "في "
+    },
+    {
+     "fr": "r e^(iθ)"
+    },
+    {
+     "ar": "، "
+    },
+    {
+     "fr": "r"
+    },
+    {
+     "ar": " لازمو موجب؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "القيمة صحيحة، أما "
+    },
+    {
+     "fr": "r"
+    },
+    {
+     "ar": " سالب: "
+    },
+    {
+     "fr": "−1 = e^(iπ)"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.cx_missing_root",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "A solution set with a root missing.",
+  "signature": "S = {−5i/2}",
+  "title": "Une solution oubliée",
+  "why": "Une équation du second degré dans ℂ a deux solutions (ou une double).",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "قدّاش من حلّ عندها "
+    },
+    {
+     "fr": "l'équation"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الحلّ صحيح، أما ناقص "
+    },
+    {
+     "fr": "une solution"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.cx_sqrt_negative",
+  "skillId": "complex-numbers",
+  "category": "math",
+  "description": "The square root of a negative real written as a number (√(−9) = 3i).",
+  "signature": "z² = −9 donc z = √(−9)",
+  "title": "La racine d'un réel négatif",
+  "why": "Le symbole √ n'existe que pour un réel positif : écris le nombre négatif comme le carré d'un imaginaire.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "الرمز "
+    },
+    {
+     "fr": "√"
+    },
+    {
+     "ar": " يتكتب كان على عدد موجب. اكتب "
+    },
+    {
+     "fr": "−9 = (3i)²"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "ما تكتبش "
+    },
+    {
+     "fr": "√(−9)"
+    },
+    {
+     "ar": "، اكتب العدد كمربع."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-complex-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ }
+]

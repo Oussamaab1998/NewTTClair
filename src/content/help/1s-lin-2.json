@@ -1,0 +1,6104 @@
+{
+  "exerciseId": "1s-lin-2",
+  "contentVersion": "1s-lin-2-0.1.0",
+  "reviewed": false,
+  "ladders": {
+    "li2Q1a": {
+      "mli2Q1a.c_idea": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "une hausse de t %"
+                },
+                {
+                  "ar": ": السوم القديم يقعد، ونزيدو عليه "
+                },
+                {
+                  "fr": "t centièmes"
+                },
+                {
+                  "ar": " منّو."
+                }
+              ],
+              "simple": "Une hausse de t % : l'ancien prix reste, et on lui ajoute t centièmes de ce prix."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "t %"
+                },
+                {
+                  "ar": " هو "
+                },
+                {
+                  "fr": "t/100"
+                },
+                {
+                  "ar": "، يتضرب في السوم."
+                }
+              ],
+              "simple": "t % c'est t/100, qui multiplie le prix."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "سوم "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " يزيد "
+                },
+                {
+                  "fr": "6 %"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Un prix x augmente de 6 % :",
+              "math": "g(x) = x + \\frac{6}{100}x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "50 + \\frac{6}{100} \\times 50 = 53",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "مثال بـ "
+                  },
+                  {
+                    "fr": "50 D"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "Exemple avec 50 D :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "السوم القديم، وزيد عليه "
+              },
+              {
+                "fr": "une part"
+              },
+              {
+                "ar": " منّو."
+              }
+            ],
+            "simple": "L'ancien prix, plus une part de ce prix."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار السوم في "
+              },
+              {
+                "fr": "janvier"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, choisis notre prix de janvier."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اختار الكتابة اللي فيها "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " كامل، وزيد عليه "
+                },
+                {
+                  "fr": "les 8 centièmes"
+                },
+                {
+                  "ar": " متاعو."
+                }
+              ],
+              "simple": "Choisis l'écriture qui contient x en entier, plus ses 8 centièmes."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخط كامل هو السوم، والجزء الملوّن هو "
+                    },
+                    {
+                      "fr": "40 %"
+                    },
+                    {
+                      "ar": " منّو."
+                    }
+                  ],
+                  "simple": "La barre entière est le prix, la zone colorée en est 40 %."
+                }
+              ],
+              "figure": {
+                "component": "PartWholeBar",
+                "props": {
+                  "whole": "60",
+                  "mode": "fraction_of_quantity",
+                  "fraction": "2/5",
+                  "ticks": 5
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "\\frac{40}{100} \\times 60 = 24"
+                },
+                {
+                  "math": "60 + 24 = 84",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "السوم الجديد:"
+                      }
+                    ],
+                    "simple": "Le nouveau prix :"
+                  }
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la hausse"
+                    },
+                    {
+                      "ar": " هي الجزء الملوّن، والسوم الجديد هو الخط كامل وزيد عليه."
+                    }
+                  ],
+                  "simple": "La hausse est la zone colorée, le nouveau prix est la barre entière plus elle."
+                }
+              ],
+              "figure": {
+                "component": "PartWholeBar",
+                "props": {
+                  "whole": "60",
+                  "mode": "fraction_of_quantity",
+                  "fraction": "2/5",
+                  "ticks": 5
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "x + \\frac{t}{100}x",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "السوم القديم ديما يقعد في السوم الجديد."
+                  }
+                ],
+                "simple": "L'ancien prix reste toujours dans le nouveau prix."
+              }
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "part",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما نكتبش "
+                },
+                {
+                  "fr": "8/100 x"
+                },
+                {
+                  "ar": " برك؟"
+                }
+              ],
+              "simple": "Pourquoi pas seulement 8/100 x ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "8/100 x"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la hausse"
+                    },
+                    {
+                      "ar": " وحدها. السوم الجديد فيه حتى السوم القديم."
+                    }
+                  ],
+                  "simple": "8/100 x est la hausse seule. Le nouveau prix contient aussi l'ancien."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "50 + 3 = 53"
+                }
+              ]
+            },
+            "misconception": "mut.li2_part_only"
+          },
+          {
+            "id": "amount",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما نزيدش "
+                },
+                {
+                  "fr": "8"
+                },
+                {
+                  "ar": " للسوم؟"
+                }
+              ],
+              "simple": "Pourquoi ne pas ajouter 8 au prix ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "t %"
+                    },
+                    {
+                      "ar": " تتبدّل مع السوم: "
+                    },
+                    {
+                      "fr": "6 %"
+                    },
+                    {
+                      "ar": " من "
+                    },
+                    {
+                      "fr": "50"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "3"
+                    },
+                    {
+                      "ar": "، ومن "
+                    },
+                    {
+                      "fr": "200"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "12"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "t % change avec le prix : 6 % de 50 font 3, et de 200 font 12."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{6}{100} \\times 200 = 12"
+                }
+              ]
+            },
+            "misconception": "li2_rate_as_amount"
+          },
+          {
+            "id": "cent",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة معناها "
+                },
+                {
+                  "fr": "%"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Que veut dire % ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "%"
+                    },
+                    {
+                      "ar": " معناها "
+                    },
+                    {
+                      "fr": "sur 100"
+                    },
+                    {
+                      "ar": ": نقسمو على "
+                    },
+                    {
+                      "fr": "100"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "% veut dire sur 100 : on divise par 100."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{6}{100} = 0.06"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mli2Q1a.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نكتبو "
+                },
+                {
+                  "fr": "t/100"
+                },
+                {
+                  "ar": " بالفاصل، من بعد نزيدو "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "la hausse"
+                },
+                {
+                  "ar": ": يولّيو "
+                },
+                {
+                  "fr": "terme"
+                },
+                {
+                  "ar": " واحد."
+                }
+              ],
+              "simple": "On écrit t/100 en décimal, puis on additionne x et la hausse : ils font un seul terme."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " هو "
+                },
+                {
+                  "fr": "1x"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "x c'est 1x."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا:"
+                }
+              ],
+              "simple": "On a :",
+              "math": "g(x) = x + \\frac{6}{100}x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(x) = x + 0.06x"
+            },
+            {
+              "math": "g(x) = 1.06x",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذن:"
+                  }
+                ],
+                "simple": "Donc :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "1x + 0.06x"
+              },
+              {
+                "ar": " يعطي "
+              },
+              {
+                "fr": "1.06x"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "1x + 0.06x donne 1.06x."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اكتب "
+              },
+              {
+                "fr": "f(x)"
+              },
+              {
+                "ar": " متاعنا سطر بسطر."
+              }
+            ],
+            "simple": "Maintenant, écris notre f(x) ligne par ligne."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب "
+                },
+                {
+                  "fr": "8/100"
+                },
+                {
+                  "ar": " بالفاصل، من بعد زيد "
+                },
+                {
+                  "fr": "1"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Écris 8/100 en décimal, puis ajoute 1 et le coefficient."
+            }
+          ],
+          "fill": {
+            "template": "f(x)=x+{}x=1.08x",
+            "chips": [
+              "8/100",
+              "8",
+              "0.8"
+            ],
+            "answer": [
+              "8/100"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "، كل سوم يتضرب في نفس العدد."
+                    }
+                  ],
+                  "simple": "Sur la droite de k, chaque prix est multiplié par le même nombre."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "x + 0.06x = 1.06x"
+                },
+                {
+                  "math": "1.06 \\times 150 = 159",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "بـ "
+                      },
+                      {
+                        "fr": "150"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Avec 150 :"
+                  }
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " تعدّي بـ "
+                    },
+                    {
+                      "fr": "O"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "fonction linéaire"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La droite passe par O : fonction linéaire."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "x + \\frac{t}{100}x = \\left(1 + \\frac{t}{100}\\right)x",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "one",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "منين جات "
+                },
+                {
+                  "fr": "1"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "D'où vient le 1 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " وحدو: "
+                    },
+                    {
+                      "fr": "x = 1x"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "De x tout seul : x = 1x."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "x + 0.06x = 1x + 0.06x = 1.06x"
+                }
+              ]
+            }
+          },
+          {
+            "id": "dec",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نكتب "
+                },
+                {
+                  "fr": "8/100"
+                },
+                {
+                  "ar": " بالفاصل؟"
+                }
+              ],
+              "simple": "Comment écrire 8/100 en décimal ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقسمو على "
+                    },
+                    {
+                      "fr": "100"
+                    },
+                    {
+                      "ar": ": الفاصل يمشي زوز خانات لليسار."
+                    }
+                  ],
+                  "simple": "On divise par 100 : la virgule recule de deux rangs."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{6}{100} = 0.06"
+                }
+              ]
+            },
+            "misconception": "mut.li2_no_hundred"
+          },
+          {
+            "id": "why",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نكتبو "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": " في كل سطر؟"
+                }
+              ],
+              "simple": "Pourquoi écrire f(x) à chaque ligne ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "باش كل سطر يقول اللي هو نفس السوم."
+                    }
+                  ],
+                  "simple": "Pour que chaque ligne dise que c'est le même prix."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mli2Q1a.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "fonction linéaire"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "f(x) = ax"
+                },
+                {
+                  "ar": "، بلا عدد يتزاد."
+                }
+              ],
+              "simple": "Fonction linéaire : f(x) = ax, sans nombre ajouté."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " هو العدد اللي قدّام "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " في الشكل الأخير."
+                }
+              ],
+              "simple": "Le coefficient est le nombre devant x dans la forme finale."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "لقينا:"
+                }
+              ],
+              "simple": "On a trouvé :",
+              "math": "g(x) = 1.06x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "1.06",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "g linéaire"
+                  },
+                  {
+                    "ar": "، و "
+                  },
+                  {
+                    "fr": "le coefficient"
+                  },
+                  {
+                    "ar": " متاعها:"
+                  }
+                ],
+                "simple": "g est linéaire, de coefficient :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الشكل "
+              },
+              {
+                "fr": "ax"
+              },
+              {
+                "ar": " يقول "
+              },
+              {
+                "fr": "linéaire"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La forme ax dit linéaire."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار "
+              },
+              {
+                "fr": "la nature"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "f"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, choisis la nature de f."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " على الشكل الأخير متاع "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Lis le coefficient sur la forme finale de f(x)."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "fonction linéaire"
+                    },
+                    {
+                      "ar": " تعدّي ديما بـ "
+                    },
+                    {
+                      "fr": "O"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La droite d'une fonction linéaire passe toujours par O."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "k(0) = 1.06 \\times 0 = 0"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "fr": "0"
+                  },
+                  {
+                    "ar": " يعطي "
+                  },
+                  {
+                    "fr": "0"
+                  },
+                  {
+                    "ar": ": "
+                  },
+                  {
+                    "fr": "la droite"
+                  },
+                  {
+                    "ar": " تعدّي بـ "
+                  },
+                  {
+                    "fr": "O"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "0 donne 0 : la droite passe par O."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le coefficient"
+                    },
+                    {
+                      "ar": " هو قدّاش تطلع "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " كي "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " يزيد "
+                    },
+                    {
+                      "fr": "1"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le coefficient dit de combien la droite monte quand x augmente de 1."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "f(x) = ax \\iff f \\text{ linéaire de coefficient } a",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "sum",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "x + 0.08x"
+                },
+                {
+                  "ar": " فيها زيادة: ما هيش "
+                },
+                {
+                  "fr": "linéaire"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "x + 0.08x contient une addition : elle n'est pas linéaire ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الزيادة تتجمع في "
+                    },
+                    {
+                      "fr": "terme"
+                    },
+                    {
+                      "ar": " واحد "
+                    },
+                    {
+                      "fr": "ax"
+                    },
+                    {
+                      "ar": "، إذن "
+                    },
+                    {
+                      "fr": "linéaire"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'addition se regroupe en un seul terme ax, donc linéaire."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "x + 0.06x = 1.06x"
+                }
+              ]
+            },
+            "misconception": "li2_nature_sum"
+          },
+          {
+            "id": "coef",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " هو "
+                },
+                {
+                  "fr": "0.08"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "1.08"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Le coefficient est 0.08 ou 1.08 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد اللي قدّام "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " في الشكل الأخير، بعد ما نزيدو."
+                    }
+                  ],
+                  "simple": "Le nombre devant x dans la forme finale, après l'addition."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "g(x) = 1.06x"
+                }
+              ]
+            },
+            "misconception": "mut.li2_part_only"
+          },
+          {
+            "id": "affine",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة الفرق مع "
+                },
+                {
+                  "fr": "fonction affine"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Quelle différence avec une fonction affine ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "affine"
+                    },
+                    {
+                      "ar": " فيها "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": " يتزاد: "
+                    },
+                    {
+                      "fr": "ax + b"
+                    },
+                    {
+                      "ar": ". "
+                    },
+                    {
+                      "fr": "linéaire"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "b = 0"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Affine a un b ajouté : ax + b. Linéaire, c'est b = 0."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "3x + 2 \\text{ affine}, \\quad 3x \\text{ linéaire}"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "li2Q1b": {
+      "mli2Q1b.c_replace": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "السوم الجديد هو "
+                },
+                {
+                  "fr": "l'image"
+                },
+                {
+                  "ar": " متاع السوم القديم: نحطّو السوم القديم بلاصة "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le nouveau prix est l'image de l'ancien prix : on met l'ancien prix à la place de x."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "1.08x"
+                },
+                {
+                  "ar": " معناها "
+                },
+                {
+                  "fr": "1.08"
+                },
+                {
+                  "ar": " ضرب "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "1.08x veut dire 1.08 fois x."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا:"
+                }
+              ],
+              "simple": "On a :",
+              "math": "k(x) = 1.06x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "k(150) = 1.06 \\times 150",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "سوم قديم "
+                  },
+                  {
+                    "fr": "150 D"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "Un ancien prix de 150 D :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "السوم القديم يدخل، ويتضرب."
+              }
+            ],
+            "simple": "L'ancien prix entre, et il est multiplié."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الحساب متاعنا."
+              }
+            ],
+            "simple": "Maintenant, choisis notre calcul."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "السوم القديم معروف: يدخل لـ "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " ويتضرب في "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "L'ancien prix est connu : il entre dans f et il est multiplié par le coefficient."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l'image"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la hauteur"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " فوق السوم القديم."
+                    }
+                  ],
+                  "simple": "L'image est la hauteur de la droite au-dessus de l'ancien prix."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "k(150) = 1.06 \\times 150"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "فوق "
+                    },
+                    {
+                      "fr": "150"
+                    },
+                    {
+                      "ar": "، "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "159"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Au-dessus de 150, la droite est à 159."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "f(x_0) = a \\times x_0",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "div",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نضرب ولا نقسم على "
+                },
+                {
+                  "fr": "1.08"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Je multiplie ou je divise par 1.08 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "السوم القديم معروف: نضربو. نقسمو كي نلوّجو على السوم القديم."
+                    }
+                  ],
+                  "simple": "L'ancien prix est connu : on multiplie. On divise quand on cherche l'ancien prix."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "k(150) = 1.06 \\times 150"
+                }
+              ]
+            },
+            "misconception": "li2_image_antecedent"
+          },
+          {
+            "id": "amount",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما نزيدش "
+                },
+                {
+                  "fr": "8 D"
+                },
+                {
+                  "ar": " برك؟"
+                }
+              ],
+              "simple": "Pourquoi ne pas ajouter seulement 8 D ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "8 %"
+                    },
+                    {
+                      "ar": " تتحسب على السوم، موش "
+                    },
+                    {
+                      "fr": "8 D"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "8 % se calcule sur le prix, ce n'est pas 8 D."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{6}{100} \\times 150 = 9"
+                }
+              ]
+            },
+            "misconception": "li2_rate_as_amount"
+          },
+          {
+            "id": "which",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شكون "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " هنا؟"
+                }
+              ],
+              "simple": "Qui est x ici ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " هو السوم قبل "
+                    },
+                    {
+                      "fr": "la hausse"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "x est le prix avant la hausse."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mli2Q1b.c_value": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "1.08 × x"
+                },
+                {
+                  "ar": " هو "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " وزيد "
+                },
+                {
+                  "fr": "0.08 × x"
+                },
+                {
+                  "ar": ": نحسبو "
+                },
+                {
+                  "fr": "la hausse"
+                },
+                {
+                  "ar": " ونزيدوها."
+                }
+              ],
+              "simple": "1.08 × x c'est x plus 0.08 × x : on calcule la hausse et on l'ajoute."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ولّا نضربو مباشرة بالفاصل."
+                }
+              ],
+              "simple": "Ou on multiplie directement avec la virgule."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا:"
+                }
+              ],
+              "simple": "On a :",
+              "math": "k(x) = 1.06x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "k(150) = 1.06 \\times 150 = 150 + 9"
+            },
+            {
+              "math": "k(150) = 159",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذن:"
+                  }
+                ],
+                "simple": "Donc :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "السوم القديم وزيد "
+              },
+              {
+                "fr": "la hausse"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "L'ancien prix plus la hausse."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا احسب السوم متاعنا."
+              }
+            ],
+            "simple": "Maintenant, calcule notre prix."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اضرب السوم القديم في "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Multiplie l'ancien prix par le coefficient de f."
+            }
+          ],
+          "fill": {
+            "template": "f(850)={}*850=918",
+            "chips": [
+              "1.08",
+              "0.08",
+              "8"
+            ],
+            "answer": [
+              "1.08"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " تطلع: السوم الجديد أكبر من القديم."
+                    }
+                  ],
+                  "simple": "La droite monte : le nouveau prix est plus grand que l'ancien."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "0.06 \\times 150 = 9"
+                },
+                {
+                  "math": "150 + 9 = 159"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point (150 ; 159)"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le point (150 ; 159) est sur la droite."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "a \\times x_0 = x_0 + (a - 1) \\times x_0",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة:"
+                      }
+                    ],
+                    "simple": "La méthode :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "dec",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نضرب عدد بالفاصل؟"
+                }
+              ],
+              "simple": "Comment multiplier un nombre à virgule ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو بلا فاصل، من بعد نرجعو الفاصل بقدّ الخانات."
+                    }
+                  ],
+                  "simple": "On multiplie sans virgule, puis on remet la virgule avec autant de rangs."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "1.06 \\times 150 = \\frac{106 \\times 150}{100} = 159"
+                }
+              ]
+            }
+          },
+          {
+            "id": "part",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كي نحسب "
+                },
+                {
+                  "fr": "0.08 × 850"
+                },
+                {
+                  "ar": "، هذاك هو السوم؟"
+                }
+              ],
+              "simple": "Quand je calcule 0.08 × 850, c'est le prix ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا، هذي "
+                    },
+                    {
+                      "fr": "la hausse"
+                    },
+                    {
+                      "ar": " برك. نزيدوها للسوم القديم."
+                    }
+                  ],
+                  "simple": "Non, c'est seulement la hausse. On l'ajoute à l'ancien prix."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "9 + 150 = 159"
+                }
+              ]
+            },
+            "misconception": "mut.li2_part_only"
+          },
+          {
+            "id": "check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكد من النتيجة؟"
+                }
+              ],
+              "simple": "Comment vérifier le résultat ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "السوم الجديد لازم يكون أكبر شويّة من القديم."
+                    }
+                  ],
+                  "simple": "Le nouveau prix doit être un peu plus grand que l'ancien."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "159 > 150"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mli2Q1b.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "النتيجة هي السوم في "
+                },
+                {
+                  "fr": "janvier"
+                },
+                {
+                  "ar": ": نكتبوها بـ "
+                },
+                {
+                  "fr": "D"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le résultat est le prix de janvier : on l'écrit en D."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " متاع السوم القديم تساوي السوم الجديد."
+                }
+              ],
+              "simple": "f de l'ancien prix égale le nouveau prix."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "حسبنا:"
+                }
+              ],
+              "simple": "On a calculé :",
+              "math": "k(150) = 159"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\text{le prix devient } 159 \\text{ D}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نكتبو:"
+                  }
+                ],
+                "simple": "On écrit :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "السوم القديم يدخل، والسوم الجديد يخرج."
+              }
+            ],
+            "simple": "L'ancien prix entre, le nouveau prix sort."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الخلاصة متاعنا."
+              }
+            ],
+            "simple": "Maintenant, choisis notre conclusion."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "السوم القديم بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": "، والسوم الجديد بعد "
+                },
+                {
+                  "fr": "="
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "L'ancien prix entre parenthèses, le nouveau après =."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " السوم القديم، و "
+                    },
+                    {
+                      "fr": "y"
+                    },
+                    {
+                      "ar": " السوم الجديد."
+                    }
+                  ],
+                  "simple": "Le point de la droite : x l'ancien prix, y le nouveau."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "k(150) = 159"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point (150 ; 159)"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "150"
+                    },
+                    {
+                      "ar": " قبل، "
+                    },
+                    {
+                      "fr": "159"
+                    },
+                    {
+                      "ar": " بعد."
+                    }
+                  ],
+                  "simple": "Le point (150 ; 159) : 150 avant, 159 après."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 150,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "f(\\text{ancien}) = \\text{nouveau}",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "swap",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شكون يجي بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Qui va entre parenthèses ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "السوم القديم، اللي يدخل لـ "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'ancien prix, celui qui entre dans f."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "k(150) = 159"
+                }
+              ]
+            },
+            "misconception": "li2_image_antecedent"
+          },
+          {
+            "id": "hausse",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "la hausse"
+                },
+                {
+                  "ar": " ولا السوم الجديد؟"
+                }
+              ],
+              "simple": "J'écris la hausse ou le nouveau prix ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "السؤال يطلب السوم في "
+                    },
+                    {
+                      "fr": "janvier"
+                    },
+                    {
+                      "ar": ": السوم الجديد كامل."
+                    }
+                  ],
+                  "simple": "La question demande le prix de janvier : le nouveau prix entier."
+                }
+              ]
+            },
+            "misconception": "mut.li2_part_only"
+          },
+          {
+            "id": "unit",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "لازم نكتب "
+                },
+                {
+                  "fr": "D"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Faut-il écrire D ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه، السوم بالـ "
+                    },
+                    {
+                      "fr": "dinars"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Oui, le prix est en dinars."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "li2Q1c": {
+      "mli2Q1c.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "السوم القديم ما نعرفوهش: هو "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": ". السوم الجديد معروف: هو "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "L'ancien prix est inconnu : c'est x. Le nouveau prix est connu : c'est f(x)."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نكتبو "
+                },
+                {
+                  "fr": "l'équation"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": " تساوي السوم الجديد."
+                }
+              ],
+              "simple": "On écrit l'équation : f(x) égale le nouveau prix."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا:"
+                }
+              ],
+              "simple": "On a :",
+              "math": "k(x) = 1.06x"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "سوم جديد "
+                },
+                {
+                  "fr": "212 D"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Un nouveau prix de 212 D :",
+              "math": "k(x) = 212"
+            }
+          ],
+          "lines": [
+            {
+              "math": "1.06x = 212"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "l'antécédent"
+              },
+              {
+                "ar": ": نحلّو "
+              },
+              {
+                "fr": "f(x) = k"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "L'antécédent : on résout f(x) = k."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار "
+              },
+              {
+                "fr": "l'équation"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, choisis notre équation."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "السوم الجديد هو اللي يخرج من "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": ": نحطّوه بعد "
+                },
+                {
+                  "fr": "="
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le nouveau prix est ce qui sort de f : on le met après =."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نلوّجو على العدد اللي تحتو "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " توصل للسوم الجديد."
+                    }
+                  ],
+                  "simple": "On cherche le nombre sous lequel la droite atteint le nouveau prix."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 212,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 200,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "k(x) = 212 \\iff 1.06x = 212"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " توصل لـ "
+                    },
+                    {
+                      "fr": "212"
+                    },
+                    {
+                      "ar": " فوق "
+                    },
+                    {
+                      "fr": "200"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La droite atteint 212 au-dessus de 200."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 212,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 200,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "f(x) = k \\iff ax = k",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "image",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما نحسبش "
+                },
+                {
+                  "fr": "f(432)"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi ne pas calculer f(432) ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "f(432)"
+                    },
+                    {
+                      "ar": " يعطي سوم بعد "
+                    },
+                    {
+                      "fr": "hausse"
+                    },
+                    {
+                      "ar": " أخرى. السوم القديم يتلقى بالحل."
+                    }
+                  ],
+                  "simple": "f(432) donne un prix après une autre hausse. L'ancien prix se trouve en résolvant."
+                }
+              ]
+            },
+            "misconception": "li2_image_antecedent"
+          },
+          {
+            "id": "minus",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما ننقصش "
+                },
+                {
+                  "fr": "8 %"
+                },
+                {
+                  "ar": " من السوم الجديد؟"
+                }
+              ],
+              "simple": "Pourquoi ne pas retirer 8 % du nouveau prix ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "les 8 %"
+                    },
+                    {
+                      "ar": " تحسبو على السوم القديم. كي ننقصوها من الجديد ما نرجعوش لنفس السوم."
+                    }
+                  ],
+                  "simple": "Les 8 % ont été calculés sur l'ancien prix. En les retirant du nouveau, on ne revient pas au même prix."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "212 - 0.06 \\times 212 = 199.28 \\neq 200"
+                }
+              ]
+            },
+            "misconception": "li2_reverse_rate"
+          },
+          {
+            "id": "x",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شكون "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "l'équation"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Qui est x dans l'équation ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " هو السوم القديم اللي نلوّجو عليه."
+                    }
+                  ],
+                  "simple": "x est l'ancien prix que l'on cherche."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mli2Q1c.c_solve": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "باش نعزلو "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "ax = k"
+                },
+                {
+                  "ar": "، نقسمو الزوز جيهات على "
+                },
+                {
+                  "fr": "a"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Pour isoler x dans ax = k, on divise les deux membres par a."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "a"
+                },
+                {
+                  "ar": " موش "
+                },
+                {
+                  "fr": "zéro"
+                },
+                {
+                  "ar": "، إذن نجمو نقسمو."
+                }
+              ],
+              "simple": "a n'est pas nul, donc on peut diviser."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا:"
+                }
+              ],
+              "simple": "On a :",
+              "math": "1.06x = 212"
+            }
+          ],
+          "lines": [
+            {
+              "math": "1.06x = 212 \\iff x = \\frac{212}{1.06}"
+            },
+            {
+              "math": "x = 200",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذن:"
+                  }
+                ],
+                "simple": "Donc :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نقسمو على "
+              },
+              {
+                "fr": "le coefficient"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On divise par le coefficient."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا حلّ "
+              },
+              {
+                "fr": "l'équation"
+              },
+              {
+                "ar": " متاعنا سطر بسطر."
+              }
+            ],
+            "simple": "Maintenant, résous notre équation ligne par ligne."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقسم الزوز جيهات على "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Divise les deux membres par le coefficient de f."
+            }
+          ],
+          "fill": {
+            "template": "1.08x=432⇔x=432/{}⇔x=400",
+            "chips": [
+              "1.08",
+              "0.08",
+              "432"
+            ],
+            "answer": [
+              "1.08"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من "
+                    },
+                    {
+                      "fr": "212"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "y"
+                    },
+                    {
+                      "ar": "، نهبطو لـ "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " من بعد لـ "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Depuis 212 sur y, on va à la droite puis on descend vers x."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 212,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 200,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "\\frac{212}{1.06} = \\frac{21200}{106} = 200"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "تحت "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "212"
+                    },
+                    {
+                      "ar": "، نلقاو "
+                    },
+                    {
+                      "fr": "200"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Sous le point de hauteur 212, on trouve 200."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 212,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 200,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "ax = k \\iff x = \\frac{k}{a} \\quad (a \\neq 0)",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "mul",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نقسم وما نضربش؟"
+                }
+              ],
+              "simple": "Pourquoi diviser et pas multiplier ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الضرب يعمل "
+                    },
+                    {
+                      "fr": "hausse"
+                    },
+                    {
+                      "ar": " أخرى. القسمة ترجعنا للسوم القديم."
+                    }
+                  ],
+                  "simple": "Multiplier fait une hausse de plus. Diviser ramène à l'ancien prix."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "212 \\times 1.06 = 224.72"
+                }
+              ]
+            },
+            "misconception": "mut.li2_multiply_back"
+          },
+          {
+            "id": "dec",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نقسم على عدد بالفاصل؟"
+                }
+              ],
+              "simple": "Comment diviser par un nombre à virgule ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو البسط والمقام في "
+                    },
+                    {
+                      "fr": "100"
+                    },
+                    {
+                      "ar": " باش الفاصل يمشي."
+                    }
+                  ],
+                  "simple": "On multiplie en haut et en bas par 100 pour enlever la virgule."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{212}{1.06} = \\frac{21200}{106} = 200"
+                }
+              ]
+            }
+          },
+          {
+            "id": "check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكد؟"
+                }
+              ],
+              "simple": "Comment vérifier ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو النتيجة في "
+                    },
+                    {
+                      "fr": "le coefficient"
+                    },
+                    {
+                      "ar": ": نرجعو للسوم الجديد."
+                    }
+                  ],
+                  "simple": "On multiplie le résultat par le coefficient : on retrouve le nouveau prix."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "1.06 \\times 200 = 212"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mli2Q1c.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " اللي لقيناه هو السوم القديم، بـ "
+                },
+                {
+                  "fr": "D"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le x trouvé est l'ancien prix, en D."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "السوم القديم أصغر من الجديد، على خاطر السوم زاد."
+                }
+              ],
+              "simple": "L'ancien prix est plus petit que le nouveau, car le prix a augmenté."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "لقينا:"
+                }
+              ],
+              "simple": "On a trouvé :",
+              "math": "x = 200"
+            }
+          ],
+          "lines": [
+            {
+              "math": "k(200) = 212",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نكتبو:"
+                  }
+                ],
+                "simple": "On écrit :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "السوم القديم يدخل لـ "
+              },
+              {
+                "fr": "f"
+              },
+              {
+                "ar": " ويعطي الجديد."
+              }
+            ],
+            "simple": "L'ancien prix entre dans f et donne le nouveau."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الخلاصة متاعنا."
+              }
+            ],
+            "simple": "Maintenant, choisis notre conclusion."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الخلاصة تقول السوم القديم اللي لقيناه، وهو أصغر من الجديد."
+                }
+              ],
+              "simple": "La conclusion dit l'ancien prix trouvé, plus petit que le nouveau."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point (200 ; 212)"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "200"
+                    },
+                    {
+                      "ar": " قبل، "
+                    },
+                    {
+                      "fr": "212"
+                    },
+                    {
+                      "ar": " بعد."
+                    }
+                  ],
+                  "simple": "Le point (200 ; 212) : 200 avant, 212 après."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 212,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 200,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "200 < 212"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "قبل "
+                  },
+                  {
+                    "fr": "la hausse"
+                  },
+                  {
+                    "ar": "، السوم أصغر."
+                  }
+                ],
+                "simple": "Avant la hausse, le prix est plus petit."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l'antécédent"
+                    },
+                    {
+                      "ar": " تحت "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "، على "
+                    },
+                    {
+                      "fr": "l'axe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'antécédent est sous le point, sur l'axe des x."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:1.06*x",
+                  "name": "k",
+                  "domain": [
+                    0,
+                    250
+                  ],
+                  "range": [
+                    0,
+                    270
+                  ],
+                  "markers": [
+                    {
+                      "type": "hline",
+                      "at": 212,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 200,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "x_0 = \\frac{k}{a} \\quad \\text{et} \\quad f(x_0) = k",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "swap",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "f(432)"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "f(400)"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "J'écris f(432) ou f(400) ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "السوم القديم يدخل لـ "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "f(ancien) = nouveau"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'ancien prix entre dans f : f(ancien) = nouveau."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "k(200) = 212"
+                }
+              ]
+            },
+            "misconception": "li2_image_antecedent"
+          },
+          {
+            "id": "bigger",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كان لقيت سوم قديم أكبر من الجديد؟"
+                }
+              ],
+              "simple": "Et si je trouve un ancien prix plus grand que le nouveau ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "معناها ضربت عوض ما تقسم: ارجع للحساب."
+                    }
+                  ],
+                  "simple": "Cela veut dire que tu as multiplié au lieu de diviser : reprends le calcul."
+                }
+              ]
+            },
+            "misconception": "li2_image_antecedent"
+          },
+          {
+            "id": "word",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة معناها "
+                },
+                {
+                  "fr": "antécédent"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Que veut dire antécédent ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد اللي يدخل لـ "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": " ويعطي العدد المعطى."
+                    }
+                  ],
+                  "simple": "Le nombre qui entre dans f et donne le nombre donné."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "li2Q2a": {
+      "mli2Q2a.c_idea": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "une remise"
+                },
+                {
+                  "ar": " تتحسب على السوم اللي قبلها مباشرة."
+                }
+              ],
+              "simple": "Une remise se calcule sur le prix juste avant elle."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "une remise de t %"
+                },
+                {
+                  "ar": " تخلّي "
+                },
+                {
+                  "fr": "(1 − t/100)"
+                },
+                {
+                  "ar": " من السوم."
+                }
+              ],
+              "simple": "Une remise de t % laisse (1 − t/100) du prix."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "سوم يزيد "
+                },
+                {
+                  "fr": "10 %"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Un prix augmente de 10 % :",
+              "math": "k(x) = 1.1x"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من بعد "
+                },
+                {
+                  "fr": "remise de 10 %"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "k(x)"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Puis une remise de 10 % sur k(x) :",
+              "math": "g(x) = 0.9 \\times k(x)"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(x) = 0.9 \\times 1.1x"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "la remise"
+              },
+              {
+                "ar": " على السوم الجديد، موش على "
+              },
+              {
+                "fr": "x"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La remise porte sur le nouveau prix, pas sur x."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار سوم "
+              },
+              {
+                "fr": "juillet"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, choisis notre prix de juillet."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la remise"
+                },
+                {
+                  "ar": " تتحسب على سوم "
+                },
+                {
+                  "fr": "janvier"
+                },
+                {
+                  "ar": ": اختار الكتابة اللي فيها "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La remise se calcule sur le prix de janvier : choisis l'écriture avec f(x)."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الخط كامل هو سوم "
+                    },
+                    {
+                      "fr": "janvier"
+                    },
+                    {
+                      "ar": "، والجزء الملوّن هو اللي يقعد بعد "
+                    },
+                    {
+                      "fr": "la remise"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La barre entière est le prix de janvier, la zone colorée est ce qui reste après la remise."
+                }
+              ],
+              "figure": {
+                "component": "PartWholeBar",
+                "props": {
+                  "whole": "60",
+                  "mode": "fraction_of_quantity",
+                  "fraction": "2/5",
+                  "ticks": 5
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "\\text{remise de } 60 \\text{ pour cent} : \\frac{40}{100} \\times 60 = 24"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "يقعد "
+                  },
+                  {
+                    "fr": "40 %"
+                  },
+                  {
+                    "ar": " من السوم."
+                  }
+                ],
+                "simple": "Il reste 40 % du prix."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la remise"
+                    },
+                    {
+                      "ar": " تتحسب على الخط كامل اللي قدّامنا، يعني السوم اللي قبلها."
+                    }
+                  ],
+                  "simple": "La remise se calcule sur toute la barre, c'est-à-dire le prix juste avant."
+                }
+              ],
+              "figure": {
+                "component": "PartWholeBar",
+                "props": {
+                  "whole": "60",
+                  "mode": "fraction_of_quantity",
+                  "fraction": "2/5",
+                  "ticks": 5
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "\\text{remise de } t \\text{ pour cent sur } P : \\left(1 - \\frac{t}{100}\\right)P",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "base",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": " موش "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi f(x) et pas x ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la remise"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "juillet"
+                    },
+                    {
+                      "ar": " على سوم "
+                    },
+                    {
+                      "fr": "janvier"
+                    },
+                    {
+                      "ar": "، اللي زاد قبل."
+                    }
+                  ],
+                  "simple": "La remise de juillet porte sur le prix de janvier, déjà augmenté."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "g(x) = 0.9 \\times 1.1x"
+                }
+              ]
+            },
+            "misconception": "mut.li2_forget_f"
+          },
+          {
+            "id": "rates",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "ما نجمش نزيد "
+                },
+                {
+                  "fr": "+8"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "−25"
+                },
+                {
+                  "ar": " لبعضهم؟"
+                }
+              ],
+              "simple": "Je ne peux pas additionner +8 et −25 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "les 25 %"
+                    },
+                    {
+                      "ar": " تتحسب على سوم أكبر. "
+                    },
+                    {
+                      "fr": "+10 %"
+                    },
+                    {
+                      "ar": " من بعد "
+                    },
+                    {
+                      "fr": "−10 %"
+                    },
+                    {
+                      "ar": " ما ترجعش للسوم."
+                    }
+                  ],
+                  "simple": "Non : les 25 % portent sur un prix plus grand. +10 % puis −10 % ne ramène pas au prix."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "100 \\to 110 \\to 99"
+                }
+              ]
+            },
+            "misconception": "mut.li2_add_rates"
+          },
+          {
+            "id": "keep",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "0.75"
+                },
+                {
+                  "ar": " موش "
+                },
+                {
+                  "fr": "0.25"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi 0.75 et pas 0.25 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "0.25"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la remise"
+                    },
+                    {
+                      "ar": ". السوم اللي يقعد هو "
+                    },
+                    {
+                      "fr": "1 − 0.25"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "0.25 est la remise. Le prix qui reste est 1 − 0.25."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "1 - 0.1 = 0.9"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mli2Q2a.c_rewrite": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعوّضو "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": " بالشكل متاعو، من بعد نضربو "
+                },
+                {
+                  "fr": "les coefficients"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On remplace f(x) par sa forme, puis on multiplie les coefficients."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "a × (bx) = (a × b)x"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "a × (bx) = (a × b)x."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا:"
+                }
+              ],
+              "simple": "On a :",
+              "math": "g(x) = 0.9 \\times k(x), \\quad k(x) = 1.1x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(x) = 0.9 \\times 1.1x"
+            },
+            {
+              "math": "g(x) = 0.99x",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذن:"
+                  }
+                ],
+                "simple": "Donc :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "les coefficients"
+              },
+              {
+                "ar": " يتضربو."
+              }
+            ],
+            "simple": "Les coefficients se multiplient."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اكتب "
+              },
+              {
+                "fr": "h(x)"
+              },
+              {
+                "ar": " متاعنا سطر بسطر."
+              }
+            ],
+            "simple": "Maintenant, écris notre h(x) ligne par ligne."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": " بـ "
+                },
+                {
+                  "fr": "1.08x"
+                },
+                {
+                  "ar": " واضرب في اللي يقعد بعد "
+                },
+                {
+                  "fr": "la remise"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Remplace f(x) par 1.08x et multiplie par ce qui reste après la remise."
+            }
+          ],
+          "fill": {
+            "template": "h(x)={}*1.08x=0.81x",
+            "chips": [
+              "0.75",
+              "0.25",
+              "1.25"
+            ],
+            "answer": [
+              "0.75"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": " تحت "
+                    },
+                    {
+                      "fr": "la droite y = x"
+                    },
+                    {
+                      "ar": ": السوم في الآخر أصغر."
+                    }
+                  ],
+                  "simple": "La droite de g est sous y = x : le prix final est plus petit."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "0.9 \\times 1.1 = 0.99"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "فوق "
+                    },
+                    {
+                      "fr": "100"
+                    },
+                    {
+                      "ar": "، "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "99"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Au-dessus de 100, la droite est à 99."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "b \\times (ax) = (b \\times a)x",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "mult",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نضرب "
+                },
+                {
+                  "fr": "0.75"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "1.08"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment multiplier 0.75 par 1.08 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو بلا فاصل، من بعد نحطّو الفاصل بقدّ الخانات."
+                    }
+                  ],
+                  "simple": "On multiplie sans virgule, puis on place la virgule avec autant de rangs."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "0.9 \\times 1.1 = \\frac{9 \\times 11}{100} = 0.99"
+                }
+              ]
+            }
+          },
+          {
+            "id": "forget",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجم نكتب "
+                },
+                {
+                  "fr": "h(x) = 0.75x"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Puis-je écrire h(x) = 0.75x ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: هذاكا يحسب "
+                    },
+                    {
+                      "fr": "la remise"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": "، وهي على سوم "
+                    },
+                    {
+                      "fr": "janvier"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : cela calcule la remise sur x, alors qu'elle porte sur le prix de janvier."
+                }
+              ]
+            },
+            "misconception": "mut.li2_forget_f"
+          },
+          {
+            "id": "lin",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "h"
+                },
+                {
+                  "ar": " زادة "
+                },
+                {
+                  "fr": "linéaire"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "h est-elle aussi linéaire ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: "
+                    },
+                    {
+                      "fr": "h(x)"
+                    },
+                    {
+                      "ar": " على شكل "
+                    },
+                    {
+                      "fr": "ax"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Oui : h(x) est de la forme ax."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "g(x) = 0.99x"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mli2Q2a.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الخلاصة تقول على أنهو سوم تتحسب "
+                },
+                {
+                  "fr": "la remise"
+                },
+                {
+                  "ar": "، وتعطي الشكل الأخير."
+                }
+              ],
+              "simple": "La conclusion dit sur quel prix porte la remise, et donne la forme finale."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "زوز "
+                },
+                {
+                  "fr": "pourcentages"
+                },
+                {
+                  "ar": " ورا بعضهم: "
+                },
+                {
+                  "fr": "les coefficients"
+                },
+                {
+                  "ar": " يتضربو."
+                }
+              ],
+              "simple": "Deux pourcentages successifs : les coefficients se multiplient."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "لقينا:"
+                }
+              ],
+              "simple": "On a trouvé :",
+              "math": "g(x) = 0.9 \\times 1.1x = 0.99x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\text{la remise porte sur } k(x)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نكتبو:"
+                  }
+                ],
+                "simple": "On écrit :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "les coefficients"
+              },
+              {
+                "ar": " يتضربو، "
+              },
+              {
+                "fr": "les pourcentages"
+              },
+              {
+                "ar": " ما يتزادوش."
+              }
+            ],
+            "simple": "Les coefficients se multiplient, les pourcentages ne s'additionnent pas."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الخلاصة متاعنا."
+              }
+            ],
+            "simple": "Maintenant, choisis notre conclusion."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اختار الجملة اللي تحسب "
+                },
+                {
+                  "fr": "la remise"
+                },
+                {
+                  "ar": " على سوم "
+                },
+                {
+                  "fr": "janvier"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Choisis la phrase qui calcule la remise sur le prix de janvier."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "+10 %"
+                    },
+                    {
+                      "ar": " من بعد "
+                    },
+                    {
+                      "fr": "−10 %"
+                    },
+                    {
+                      "ar": " يعطي "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": "، تحت "
+                    },
+                    {
+                      "fr": "y = x"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "+10 % puis −10 % donne la droite de g, sous y = x."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "100 \\to 110 \\to 99"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "ما رجعناش لـ "
+                  },
+                  {
+                    "fr": "100"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On ne revient pas à 100."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point (100 ; 99)"
+                    },
+                    {
+                      "ar": " يبيّن اللي السوم هبط شويّة."
+                    }
+                  ],
+                  "simple": "Le point (100 ; 99) montre que le prix a un peu baissé."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "\\left(1 + \\frac{t}{100}\\right)\\left(1 - \\frac{s}{100}\\right)x",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "rates",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "0.81"
+                },
+                {
+                  "ar": " موش "
+                },
+                {
+                  "fr": "0.83"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi 0.81 et pas 0.83 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "0.83"
+                    },
+                    {
+                      "ar": " جات من "
+                    },
+                    {
+                      "fr": "+8 − 25"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "pourcentages"
+                    },
+                    {
+                      "ar": " تزادو. لازم نضربو "
+                    },
+                    {
+                      "fr": "les coefficients"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "0.83 vient de +8 − 25 : des pourcentages additionnés. Il faut multiplier les coefficients."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "1.1 \\times 0.9 = 0.99 \\neq 1"
+                }
+              ]
+            },
+            "misconception": "mut.li2_add_rates"
+          },
+          {
+            "id": "order",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كان "
+                },
+                {
+                  "fr": "la remise"
+                },
+                {
+                  "ar": " تجي الأولى، النتيجة تتبدّل؟"
+                }
+              ],
+              "simple": "Si la remise vient d'abord, le résultat change ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: الضرب ما يهمّوش الترتيب."
+                    }
+                  ],
+                  "simple": "Non : la multiplication ne dépend pas de l'ordre."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "0.9 \\times 1.1 = 1.1 \\times 0.9"
+                }
+              ]
+            }
+          },
+          {
+            "id": "forget",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وكان نحسب "
+                },
+                {
+                  "fr": "la remise"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Et si je calcule la remise sur x ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نخسرو "
+                    },
+                    {
+                      "fr": "la hausse"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "janvier"
+                    },
+                    {
+                      "ar": ": السوم يطلع غالط."
+                    }
+                  ],
+                  "simple": "On perd la hausse de janvier : le prix est faux."
+                }
+              ]
+            },
+            "misconception": "mut.li2_forget_f"
+          }
+        ]
+      }
+    },
+    "li2Q2b": {
+      "mli2Q2b.c_idea": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la baisse"
+                },
+                {
+                  "ar": " تتقاس على السوم القديم "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": ": نكتبو السوم الأخير كي "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " ناقص "
+                },
+                {
+                  "fr": "une part"
+                },
+                {
+                  "ar": " منّو."
+                }
+              ],
+              "simple": "La baisse se mesure sur l'ancien prix x : on écrit le prix final comme x moins une part de x."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "ax = x − (1 − a)x"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "ax = x − (1 − a)x."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا:"
+                }
+              ],
+              "simple": "On a :",
+              "math": "g(x) = 0.99x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(x) = x - (1 - 0.99)x"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "اللي قعد "
+              },
+              {
+                "fr": "ax"
+              },
+              {
+                "ar": "، واللي هبط "
+              },
+              {
+                "fr": "(1 − a)x"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Ce qui reste est ax, ce qui a baissé est (1 − a)x."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الكتابة متاعنا."
+              }
+            ],
+            "simple": "Maintenant, choisis notre écriture."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب "
+                },
+                {
+                  "fr": "h(x)"
+                },
+                {
+                  "ar": " كي "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " ناقص حاجة، باش "
+                },
+                {
+                  "fr": "la baisse"
+                },
+                {
+                  "ar": " تبان."
+                }
+              ],
+              "simple": "Écris h(x) comme x moins quelque chose, pour que la baisse se voie."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": " تحت "
+                    },
+                    {
+                      "fr": "y = x"
+                    },
+                    {
+                      "ar": ": الفرق بيناتهم هو "
+                    },
+                    {
+                      "fr": "la baisse"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La droite de g est sous y = x : l'écart entre elles est la baisse."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "0.99x = x - 0.01x"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "فوق "
+                    },
+                    {
+                      "fr": "100"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "y = x"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "100"
+                    },
+                    {
+                      "ar": "، و "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "99"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Au-dessus de 100 : y = x est à 100, et g à 99."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "ax = x - (1 - a)x",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "sub",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما نطرحش "
+                },
+                {
+                  "fr": "25 − 8"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi ne pas faire 25 − 8 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "les 25 %"
+                    },
+                    {
+                      "ar": " تحسبت على سوم "
+                    },
+                    {
+                      "fr": "janvier"
+                    },
+                    {
+                      "ar": "، موش على "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": ": ما يتطرحوش."
+                    }
+                  ],
+                  "simple": "Les 25 % portent sur le prix de janvier, pas sur x : ils ne se soustraient pas."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "100 \\to 110 \\to 99"
+                }
+              ]
+            },
+            "misconception": "mut.li2_add_rates"
+          },
+          {
+            "id": "rest",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "0.81"
+                },
+                {
+                  "ar": " هي "
+                },
+                {
+                  "fr": "la baisse"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "0.81 est la baisse ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا، "
+                    },
+                    {
+                      "fr": "0.81x"
+                    },
+                    {
+                      "ar": " هو اللي قعد من السوم."
+                    }
+                  ],
+                  "simple": "Non, 0.81x est ce qui reste du prix."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "g(x) = 0.99x \\text{ : il reste } 99 \\text{ pour cent}"
+                }
+              ]
+            },
+            "misconception": "li2_rest_as_drop"
+          },
+          {
+            "id": "why",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نقارن بـ "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi comparer à x ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الـ "
+                    },
+                    {
+                      "fr": "vendeur"
+                    },
+                    {
+                      "ar": " يقول "
+                    },
+                    {
+                      "fr": "inférieur au prix d'avant la hausse"
+                    },
+                    {
+                      "ar": ": هذاك "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le vendeur parle du prix d'avant la hausse : c'est x."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mli2Q2b.c_compute": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نحسبو قدّاش ناقص "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "1"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On calcule combien il manque au coefficient pour faire 1."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نتيجة بالفاصل تولّي "
+                },
+                {
+                  "fr": "pourcentage"
+                },
+                {
+                  "ar": " كي نضربو في "
+                },
+                {
+                  "fr": "100"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Un résultat décimal devient un pourcentage en multipliant par 100."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا:"
+                }
+              ],
+              "simple": "On a :",
+              "math": "g(x) = 0.99x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "1 - 0.99 = 0.01"
+            },
+            {
+              "math": "0.01 = \\frac{1}{100}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذن "
+                  },
+                  {
+                    "fr": "la baisse"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "Donc la baisse :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "1 − a"
+              },
+              {
+                "ar": " هي "
+              },
+              {
+                "fr": "la baisse"
+              },
+              {
+                "ar": " بالفاصل."
+              }
+            ],
+            "simple": "1 − a est la baisse en décimal."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا احسب "
+              },
+              {
+                "fr": "la baisse"
+              },
+              {
+                "ar": " متاعنا."
+              }
+            ],
+            "simple": "Maintenant, calcule notre baisse."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "انقص "
+                },
+                {
+                  "fr": "le coefficient"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "h"
+                },
+                {
+                  "ar": " من "
+                },
+                {
+                  "fr": "1"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Retire le coefficient de h à 1."
+            }
+          ],
+          "fill": {
+            "template": "1-{}=0.19",
+            "chips": [
+              "0.81",
+              "0.75",
+              "1.08"
+            ],
+            "answer": [
+              "0.81"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بـ "
+                    },
+                    {
+                      "fr": "100 D"
+                    },
+                    {
+                      "ar": ": الفرق بين "
+                    },
+                    {
+                      "fr": "y = x"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": " هو "
+                    },
+                    {
+                      "fr": "1 D"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Avec 100 D : l'écart entre y = x et g est de 1 D."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "1 - 0.99 = 0.01"
+                },
+                {
+                  "math": "0.01 \\times 100 = 1"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "100 − 99 = 1"
+                    },
+                    {
+                      "ar": ": هبط "
+                    },
+                    {
+                      "fr": "1 D"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "100 D"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "100 − 99 = 1 : il a baissé de 1 D sur 100 D."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "ax = x - (1 - a)x",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "dec",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نطرح عدد بالفاصل من "
+                },
+                {
+                  "fr": "1"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment retirer un nombre à virgule de 1 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نكتبو "
+                    },
+                    {
+                      "fr": "1"
+                    },
+                    {
+                      "ar": " كي "
+                    },
+                    {
+                      "fr": "1.00"
+                    },
+                    {
+                      "ar": " ونطرحو خانة بخانة."
+                    }
+                  ],
+                  "simple": "On écrit 1 comme 1.00 et on soustrait rang par rang."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "1.00 - 0.99 = 0.01"
+                }
+              ]
+            }
+          },
+          {
+            "id": "pct",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نرجع النتيجة "
+                },
+                {
+                  "fr": "pourcentage"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment transformer le résultat en pourcentage ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو في "
+                    },
+                    {
+                      "fr": "100"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On multiplie par 100."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "0.01 = \\frac{1}{100}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "seventeen",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وعلاش ما يعطيش "
+                },
+                {
+                  "fr": "0.17"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Et pourquoi cela ne donne pas 0.17 ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "0.17"
+                    },
+                    {
+                      "ar": " تجي كان "
+                    },
+                    {
+                      "fr": "les pourcentages"
+                    },
+                    {
+                      "ar": " يتطرحو على نفس السوم، وهوما على زوز "
+                    },
+                    {
+                      "fr": "prix"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "0.17 viendrait si les pourcentages portaient sur le même prix, or ils portent sur deux prix."
+                }
+              ]
+            },
+            "misconception": "mut.li2_add_rates"
+          }
+        ]
+      },
+      "mli2Q2b.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نجاوبو على الزوز: الـ "
+                },
+                {
+                  "fr": "vendeur"
+                },
+                {
+                  "ar": " عندو الحق ولا لا، وقدّاش "
+                },
+                {
+                  "fr": "la baisse"
+                },
+                {
+                  "ar": " الصحيحة."
+                }
+              ],
+              "simple": "On répond aux deux : le vendeur a-t-il raison, et quelle est la vraie baisse."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نقارنو "
+                },
+                {
+                  "fr": "la baisse"
+                },
+                {
+                  "ar": " اللي حسبناها بـ "
+                },
+                {
+                  "fr": "17 %"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On compare la baisse calculée à 17 %."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "لقينا:"
+                }
+              ],
+              "simple": "On a trouvé :",
+              "math": "g(x) = x - 0.01x"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\text{baisse de } 1 \\text{ pour cent}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نكتبو:"
+                  }
+                ],
+                "simple": "On écrit :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الجواب فيه "
+              },
+              {
+                "fr": "oui"
+              },
+              {
+                "ar": " ولا "
+              },
+              {
+                "fr": "non"
+              },
+              {
+                "ar": "، و "
+              },
+              {
+                "fr": "le pourcentage"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "La réponse contient oui ou non, et le pourcentage."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الجواب متاعنا."
+              }
+            ],
+            "simple": "Maintenant, choisis notre réponse."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "قارن "
+                },
+                {
+                  "fr": "la baisse"
+                },
+                {
+                  "ar": " اللي حسبتها بـ "
+                },
+                {
+                  "fr": "17 %"
+                },
+                {
+                  "ar": " واختار الجملة."
+                }
+              ],
+              "simple": "Compare la baisse calculée à 17 % et choisis la phrase."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بـ "
+                    },
+                    {
+                      "fr": "100 D"
+                    },
+                    {
+                      "ar": ": السوم في الآخر يقرا على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " فوق "
+                    },
+                    {
+                      "fr": "100"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Avec 100 D : le prix final se lit sur la droite au-dessus de 100."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "100 \\to 110 \\to 99"
+                },
+                {
+                  "math": "100 - 99 = 1"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point (100 ; 99)"
+                    },
+                    {
+                      "ar": " يعطي "
+                    },
+                    {
+                      "fr": "la baisse"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "100 D"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le point (100 ; 99) donne la baisse sur 100 D."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:0.99*x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    120
+                  ],
+                  "range": [
+                    0,
+                    125
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 100,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "h(x) = x - (1 - a)x \\Rightarrow \\text{baisse de } (1 - a) \\times 100 \\text{ pour cent}",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "wrong",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش الـ "
+                },
+                {
+                  "fr": "vendeur"
+                },
+                {
+                  "ar": " غالط؟"
+                }
+              ],
+              "simple": "Pourquoi le vendeur a-t-il tort ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "طرح "
+                    },
+                    {
+                      "fr": "les pourcentages"
+                    },
+                    {
+                      "ar": " كيف كانو على نفس السوم."
+                    }
+                  ],
+                  "simple": "Il a soustrait les pourcentages comme s'ils portaient sur le même prix."
+                }
+              ]
+            },
+            "misconception": "mut.li2_add_rates"
+          },
+          {
+            "id": "rest",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "81 %"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "19 %"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "J'écris 81 % ou 19 % ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "0.81"
+                    },
+                    {
+                      "ar": " هو اللي قعد، و "
+                    },
+                    {
+                      "fr": "la baisse"
+                    },
+                    {
+                      "ar": " هي الفرق مع "
+                    },
+                    {
+                      "fr": "1"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "0.81 est ce qui reste, la baisse est l'écart à 1."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "1 - 0.99 = 0.01"
+                }
+              ]
+            },
+            "misconception": "li2_rest_as_drop"
+          },
+          {
+            "id": "check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكد بسوم ساهل؟"
+                }
+              ],
+              "simple": "Comment vérifier avec un prix simple ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ناخذو "
+                    },
+                    {
+                      "fr": "100 D"
+                    },
+                    {
+                      "ar": " ونحسبو السوم في كل مرحلة."
+                    }
+                  ],
+                  "simple": "On prend 100 D et on calcule le prix à chaque étape."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "100 \\to 110 \\to 99"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "glossary": [
+    {
+      "id": "lineaire",
+      "match": [
+        "fonction linéaire",
+        "linéaire"
+      ],
+      "reading": "fonction linéaire",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "fonction linéaire"
+            },
+            {
+              "ar": ": "
+            },
+            {
+              "fr": "f(x) = ax"
+            },
+            {
+              "ar": "، "
+            },
+            {
+              "fr": "la droite"
+            },
+            {
+              "ar": " متاعها تعدّي بـ "
+            },
+            {
+              "fr": "O"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Fonction linéaire : f(x) = ax, sa droite passe par O."
+        }
+      ]
+    },
+    {
+      "id": "coefficient",
+      "match": [
+        "le coefficient",
+        "coefficient"
+      ],
+      "reading": "coefficient",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "le coefficient a"
+            },
+            {
+              "ar": ": العدد اللي قدّام "
+            },
+            {
+              "fr": "x"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le coefficient a : le nombre devant x."
+        }
+      ]
+    },
+    {
+      "id": "antecedent",
+      "match": [
+        "l'antécédent",
+        "antécédent"
+      ],
+      "reading": "antécédent",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "l'antécédent"
+            },
+            {
+              "ar": ": "
+            },
+            {
+              "fr": "x"
+            },
+            {
+              "ar": " اللي يعطي العدد بـ "
+            },
+            {
+              "fr": "f"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "L'antécédent : le x qui donne le nombre par f."
+        }
+      ]
+    },
+    {
+      "id": "hausse",
+      "match": [
+        "la hausse",
+        "hausse"
+      ],
+      "reading": "hausse",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "une hausse"
+            },
+            {
+              "ar": ": السوم يطلع."
+            }
+          ],
+          "simple": "Une hausse : le prix monte."
+        }
+      ]
+    },
+    {
+      "id": "remise",
+      "match": [
+        "une remise",
+        "remise"
+      ],
+      "reading": "remise",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "une remise"
+            },
+            {
+              "ar": ": السوم ينقص، بالـ "
+            },
+            {
+              "fr": "pourcentage"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Une remise : le prix baisse, en pourcentage."
+        }
+      ]
+    },
+    {
+      "id": "pourcentage",
+      "match": [
+        "pourcentage",
+        "pourcentages"
+      ],
+      "reading": "pourcentage",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "t %"
+            },
+            {
+              "ar": ": "
+            },
+            {
+              "fr": "t"
+            },
+            {
+              "ar": " على "
+            },
+            {
+              "fr": "100"
+            },
+            {
+              "ar": " من السوم."
+            }
+          ],
+          "simple": "t % : t centièmes du prix."
+        }
+      ]
+    }
+  ]
+}

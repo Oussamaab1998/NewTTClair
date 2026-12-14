@@ -229,6 +229,40 @@ export const CATALOG_META: Partial<Record<ComponentName, CatalogMeta>> = {
     whenToUse: 'Graded task: place points and lines on the paper grid (tpl.curve_draw). Lesson path only.',
     studentAction: 'Taps grid crossings; sets a line by avance / monte.',
   },
+  PointPlacer: {
+    whenToUse: 'Graded task: place points in a repère or on a graduated line (pack G0). Lesson path only.',
+    studentAction: 'Taps a grid crossing or a graduation; the point snaps to it.',
+  },
+  TableBuilder: {
+    whenToUse:
+      'A sign table (a product or a quotient, ‖ at a forbidden value), a variation table or a table of values (pack B2), built one row at a time and checked row by row. Lesson path only; read-only (with `filled` or `reveal`) as a picture.',
+    studentAction: 'Types the values of x in order, then taps + / − in each interval and 0 / ‖ under each value, row by row.',
+  },
+  IntervalBuilder: {
+    whenToUse:
+      'Graded task: represent an interval or a solution set (a union) on a graduated line (pack B2-line): the ends on their graduations, each closed or open, ±∞ off the line. Lesson path only.',
+    studentAction: 'Taps a graduation to put an end, taps it again for fermé / ouvert, adds −∞ / +∞ or a second piece, then checks.',
+  },
+  TrigCircle: {
+    whenToUse:
+      'Graded task: place points on the trigonometric circle (pack F2), each on a graduation (every π/12): the images of reals by their principal measures, or the points of a given sine or cosine. Lesson path only.',
+    studentAction: 'Taps a graduation to put the next point (it names itself A, B, C), taps a point to take it away, then checks.',
+  },
+  ComplexPlane: {
+    whenToUse:
+      'Graded task: place points of given affixes in the complex plane (pack J4), on the crossings of a repère with Re and Im axes; the paper\'s points, segments and circles drawn. Lesson path only.',
+    studentAction: 'Taps a crossing to place each point; its affix (z_A = 2 + 3i) is written under the plane; then checks.',
+  },
+  GeometryCanvas: {
+    whenToUse:
+      "The exercise's plane figure (pack G1), drawn from the engine's model with the paper's marks; a tap names a point or a segment, or places a point on a segment, a line or a circle; construction steps one by one; on a vector step (pack V1) it draws the student's checked vectors (`vectors`: plain when they match, dashed when not); with `grid` (pack V2) it is a repère, and each vector is drawn with its components as a staircase along the grid. Lesson path only.",
+    studentAction: 'Taps a point or a segment to write its name (after the → key: a vector), or taps the marked object to place a point; steps through a construction.',
+  },
+  AreaUnderCurve: {
+    whenToUse:
+      'The region of an area (between a curve and the axis, or two curves, and two vertical lines): which border is on top, on which segment, and the unit square in cm². Graded on the lesson path; read-only (with `region`) as a picture.',
+    studentAction: 'Picks the top and bottom borders and the two vertical lines, or taps inside the region to hatch it.',
+  },
   PredictReveal: {
     whenToUse:
       'Ask before telling: the student predicts first, then the inner component reveals the answer. Wraps one other component.',

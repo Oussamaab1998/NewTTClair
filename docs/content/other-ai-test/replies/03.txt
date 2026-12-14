@@ -1,0 +1,334 @@
+Question 1a · ox3Q1a · 13 questions restantes après celle-ci.
+
+=== FILE: part.ox3Q1a.json ===
+
+```
+{
+  "id":"ox3Q1a",
+  "goal":{"fr":"Déterminer l'ensemble de définition de f.","math":"D_f"},
+  "expected":"ox3rDomain",
+  "uses":[],
+  "groups":[{
+    "id":"g1",
+    "steps":[
+      {
+        "id":"s1","blockId":"ox3Q1a-intro","kind":"text","skills":["fractions-operations"],
+        "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"},
+        "text":{"ar":[{"ar":"باش نلقاو "},{"fr":"le domaine"},{"ar":"، نشوفو وقتاش ننجمو نحسبو الكسر."}],"simple":"Pour trouver le domaine, on cherche quand on peut calculer le quotient."}
+      },
+      {
+        "id":"mox3Q1a","blockId":"ox3Q1a-method","kind":"method","skills":["fractions-operations"],
+        "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"},
+        "opening":{
+          "route":[
+            {"ar":[{"ar":"قبل الحساب نرتّبو الخطوات."}],"simple":"On met les étapes dans l'ordre avant de calculer."},
+            {"ar":[{"ar":"نعيّنو شنوّة ينجم يمنع القسمة."}],"simple":"On repère ce qui peut empêcher la division."},
+            {"ar":[{"ar":"نلقاو العدد اللي يلزم ننحّيوه."}],"simple":"On cherche le nombre à retirer."},
+            {"ar":[{"ar":"نكتبو الأعداد اللي تقعد في "},{"fr":"le domaine"},{"ar":"."}],"simple":"On écrit les nombres qui restent dans le domaine."}
+          ],
+          "help":{"ar":[{"ar":"كان توقف في خطوة، تنجم تفتح المعاونة متاعها."}],"simple":"Si tu bloques sur une étape, tu peux ouvrir son aide."}
+        },
+        "plan":{
+          "short":{"ar":[{"ar":"ترتيب الخطوات"}],"simple":"Ordre des étapes"},
+          "header":{
+            "now":{"ar":[{"ar":"نحضّرو الحساب"}],"simple":"On prépare le calcul"},
+            "why":{"ar":[{"ar":"كلّ خطوة تعطينا حاجة للي بعدها"}],"simple":"Chaque étape donne un élément pour la suivante"},
+            "next":{"ar":[{"ar":"نقراو المطلوب"}],"simple":"On lit la consigne"}
+          },
+          "prompt":{"ar":[{"ar":"رتّب البطاقات من الشرط حتى لكتابة "},{"fr":"le domaine"},{"ar":"."}],"simple":"Range les cartes depuis la condition jusqu'à l'écriture du domaine."},
+          "hints":[
+            {"ar":[{"ar":"قبل ما تحلّ، يلزمك تعرف شنوّة باش تحلّ."}],"simple":"Avant de résoudre, il faut savoir quelle équation poser."},
+            {"ar":[{"ar":"اكتب الأعداد اللي تبقى بعد ما تلقى العدد الممنوع."}],"simple":"Écris les nombres restants après avoir trouvé la valeur interdite."}
+          ],
+          "cards":[
+            {
+              "id":"c_rewrite","key":"rewrite","needs":[],
+              "short":{"ar":[{"ar":"شرط القسمة"}],"simple":"Condition de division"},
+              "text":{"ar":[{"ar":"نحدّدو شرط القسمة."}],"simple":"On détermine la condition de division."},
+              "header":{
+                "now":{"ar":[{"ar":"نثبّتو في الكسر"}],"simple":"On examine le quotient"},
+                "why":{"ar":[{"ar":"القسمة عندها شرط"}],"simple":"La division impose une condition"},
+                "next":{"ar":[{"ar":"نلقاو العدد الممنوع"}],"simple":"On trouve la valeur interdite"}
+              },
+              "prompt":{"ar":[{"ar":"اختار الشرط اللازم باش ننجمو نحسبو الكسر."}],"simple":"Choisis la condition qui permet de calculer ce quotient."},
+              "hints":[{"ar":[{"ar":"اقرا شنوّة مكتوب تحت خطّ الكسر."}],"simple":"Lis l'expression sous la barre de fraction."}]
+            },
+            {
+              "id":"c_solve","key":"solve","needs":["c_rewrite"],
+              "short":{"ar":[{"fr":"La valeur interdite"}],"simple":"La valeur interdite"},
+              "text":{"ar":[{"ar":"نلقاو العدد اللي يصفّر المقام."}],"simple":"On trouve le nombre qui annule le dénominateur."},
+              "header":{
+                "now":{"ar":[{"ar":"نحلّو "},{"fr":"l'équation"}],"simple":"On résout l'équation"},
+                "why":{"ar":[{"ar":"حلّها يعطينا العدد الممنوع"}],"simple":"Sa solution donne le nombre à exclure"},
+                "next":{"ar":[{"ar":"نكتبو "},{"fr":"le domaine"}],"simple":"On écrit le domaine"}
+              },
+              "prompt":{"ar":[{"ar":"اكتب "},{"fr":"l'équation"},{"ar":" متاع المقام، وكمّل بـ "},{"fr":"une équivalence"},{"ar":" حتى تلقى الحلّ."}],"simple":"Écris l'équation qui annule le dénominateur, puis une équivalence qui donne sa solution."},
+              "hints":[
+                {"ar":[{"ar":"حطّ المقام وحدو في الطرف الأيسر."}],"simple":"Place le dénominateur seul au membre de gauche."},
+                {"ar":[{"ar":"زيد نفس العدد للطرفين."}],"simple":"Ajoute le même nombre aux deux membres."}
+              ]
+            },
+            {
+              "id":"c_conclude","key":"conclude","needs":["c_solve"],
+              "short":{"ar":[{"fr":"Le domaine"}],"simple":"Le domaine"},
+              "text":{"ar":[{"ar":"نكتبو "},{"fr":"le domaine"},{"ar":" على شكل "},{"fr":"intervalles"},{"ar":"."}],"simple":"On écrit le domaine sous forme d'intervalles."},
+              "header":{
+                "now":{"ar":[{"ar":"نجمعو الأعداد المسموحة"}],"simple":"On réunit les nombres autorisés"},
+                "why":{"ar":[{"ar":"السؤال يطلب الأعداد اللي تقعد"}],"simple":"La consigne demande les valeurs qui restent"},
+                "next":{"ar":[{"ar":"نحتفظو بالطريقة"}],"simple":"On retient la méthode"}
+              },
+              "prompt":{"ar":[{"ar":"اختار الكتابة اللي تخلّي الأعداد المسموحة الكلّ."}],"simple":"Choisis l'écriture qui garde toutes les valeurs autorisées."},
+              "hints":[{"ar":[{"ar":"ثبّت في الزوز جهات متاع العدد الممنوع وفي "},{"fr":"les crochets"},{"ar":" بحذاه."}],"simple":"Vérifie les deux côtés de la valeur interdite et les crochets à cet endroit."}]
+            }
+          ]
+        },
+        "builtFrames":["c_solve"],
+        "read":{
+          "short":{"ar":[{"ar":"المطلوب"}],"simple":"La consigne"},
+          "header":{
+            "now":{"ar":[{"ar":"نقراو جملة السؤال"}],"simple":"On lit la phrase de l'énoncé"},
+            "why":{"ar":[{"ar":"نحدّدو شنوّة باش نكتبو"}],"simple":"On précise ce qu'il faut écrire"},
+            "next":{"ar":[{"ar":"شرط القسمة"}],"simple":"La condition de division"}
+          },
+          "sentence":"Déterminer l'ensemble de définition de f.",
+          "prompt":{"ar":[{"ar":"اضغط على الفعل اللي يقول شنوّة باش تعمل."}],"simple":"Touche le verbe qui indique le travail à faire."},
+          "hints":[
+            {"ar":[{"ar":"لوّج في أوّل الجملة."}],"simple":"Cherche au début de la phrase."},
+            {"ar":[{"ar":"الفعل يطلب منك تلقى الجواب بنفسك."}],"simple":"Le verbe demande de trouver le résultat toi-même."},
+            {"ar":[{"ar":"اضغط على "},{"fr":"Déterminer"},{"ar":"."}],"simple":"Touche « Déterminer »."}
+          ],
+          "targets":[{"token":"Déterminer","effect":{"determine":true}}],
+          "notOrderWord":{"ar":[{"ar":"عاود اقرا السؤال ولوّج على الفعل."}],"simple":"Relis la consigne et repère son verbe."}
+        },
+        "paper":{
+          "short":{"ar":[{"ar":"الجواب في الورقة"}],"simple":"La réponse sur la copie"},
+          "header":{
+            "now":{"ar":[{"ar":"نجمعو خطوات الحلّ"}],"simple":"On rassemble les étapes du raisonnement"},
+            "why":{"ar":[{"ar":"يلزم يبان علاش نحّينا العدد"}],"simple":"La copie doit montrer pourquoi on retire une valeur"},
+            "next":{"ar":[{"ar":"تجرّب وحدك"}],"simple":"Tu essaies seul"}
+          }
+        },
+        "graph":{
+          "template":"fn_equiv",
+          "args":{"expr":"x-1","start":"x-1=0","goals":["x=1"],"on":{"from":"-inf","to":"+inf"}},
+          "names":{"equiv":{"ar":[{"fr":"L'équation"},{"ar":" متاع المقام"}],"simple":"L'équation du dénominateur"}}
+        },
+        "picks":[
+          {
+            "id":"c_rewrite","after":"c_rewrite","evaluator":"pick","args":{},
+            "short":{"ar":[{"ar":"شرط القسمة"}],"simple":"Condition de division"},
+            "header":{
+              "now":{"ar":[{"ar":"نختارو الشرط"}],"simple":"On choisit la condition"},
+              "why":{"ar":[{"ar":"منّو نعرفو شنوّة باش نحلّو"}],"simple":"Il indique quelle équation résoudre"},
+              "next":{"ar":[{"fr":"La valeur interdite"}],"simple":"La valeur interdite"}
+            },
+            "prompt":{"ar":[{"ar":"اختار الشرط اللي يخلّي القسمة ممكنة للأعداد المسموحة الكلّ."}],"simple":"Choisis la condition qui décrit exactement quand la division est possible."},
+            "hints":[{"ar":[{"ar":"حتّى كان المقام "},{"fr":"négatif"},{"ar":"، القسمة تنجم تتعمل."}],"simple":"On peut aussi diviser par un nombre négatif."}],
+            "cards":[
+              {"id":"num","truth":"false","text":{"fr":"Tester le numérateur","math":"x^2+3\\ne 0"},"feedback":{"ar":[{"ar":"البسط ينجم يساوي صفر والقسمة تبقى ممكنة كان المقام ما يصفّرش."}],"simple":"Un numérateur nul permet encore la division si le dénominateur est non nul."},"copy":"Il faut que le numérateur soit non nul."},
+              {"id":"den","truth":"true","text":{"fr":"Tester le dénominateur","math":"x-1\\ne 0"},"copy":"Les deux polynômes sont définis sur ℝ. Le quotient existe exactement lorsque son dénominateur est non nul."},
+              {"id":"pos","truth":"false","text":{"fr":"Tester la positivité du dénominateur","math":"x-1>0"},"feedback":{"ar":[{"ar":"الشرط هذا ينحّي حتّى المقامات اللي هي "},{"fr":"négatives"},{"ar":"، والقسمة عليهم ممكنة."}],"simple":"Cette condition écarte aussi les dénominateurs négatifs, qui permettent pourtant la division."},"copy":"Il faut que le dénominateur soit strictement positif."}
+            ],
+            "copy":{"title":"La condition d'existence"}
+          },
+          {
+            "id":"c_conclude","after":"c_conclude","evaluator":"pick","args":{},
+            "short":{"ar":[{"fr":"Le domaine"}],"simple":"Le domaine"},
+            "header":{
+              "now":{"ar":[{"ar":"نختارو "},{"fr":"les intervalles"}],"simple":"On choisit les intervalles"},
+              "why":{"ar":[{"ar":"نحتفظو بكلّ عدد تنجم تتعمل فيه القسمة"}],"simple":"On garde chaque nombre où la division est possible"},
+              "next":{"ar":[{"ar":"نلخّصو الطريقة"}],"simple":"On résume la méthode"}
+            },
+            "prompt":{"ar":[{"ar":"اختار "},{"fr":"le domaine"},{"ar":" اللي يوافق الحساب متاعك."}],"simple":"Choisis le domaine qui correspond à ton calcul."},
+            "hints":[{"ar":[{"ar":"شوف كلّ "},{"fr":"intervalle"},{"ar":"، وثبّت كان الطرف متاعو داخل ولا خارج."}],"simple":"Examine chaque intervalle et vérifie si sa borne est incluse ou exclue."}],
+            "cards":[
+              {"id":"right","truth":"false","text":{"math":"D_f=]\\val{pole},+\\infty["},"feedback":{"ar":[{"ar":"ثمّة أعداد على اليسار زادة المقام فيها ما يصفّرش."}],"simple":"À gauche aussi, il existe des nombres où le dénominateur est non nul."},"copy":"Le domaine est ]\\val{pole}, +∞[."},
+              {"id":"closed","truth":"false","misconceptionId":"ox3_domain_pole","text":{"math":"D_f=]-\\infty,\\val{pole}]\\cup]\\val{pole},+\\infty["},"feedback":{"ar":[{"ar":"ثبّت في "},{"fr":"le crochet"},{"ar":" اللي يسكّر أوّل "},{"fr":"intervalle"},{"ar":"."}],"simple":"Vérifie le crochet qui termine le premier intervalle."},"copy":"Le domaine est ]−∞, \\val{pole}] ∪ ]\\val{pole}, +∞[."},
+              {"id":"both","truth":"true","text":{"math":"D_f=]-\\infty,\\val{pole}[\\cup]\\val{pole},+\\infty["},"copy":"Ainsi, D_f = ]−∞, \\val{pole}[ ∪ ]\\val{pole}, +∞[."}
+            ],
+            "copy":{"title":"L'ensemble de définition"}
+          }
+        ],
+        "extras":[],
+        "mistakePictures":[{
+          "on":"ox3_domain_pole",
+          "prompt":{"ar":[{"ar":"هاذي رسمة مقام آخر. شوف وين يقطع "},{"fr":"l'axe des abscisses"},{"ar":"."}],"simple":"Voici le graphe d'un autre dénominateur. Repère où il coupe l'axe des abscisses."},
+          "component":{"component":"FunctionPlot","props":{"fn":"expr:x-5","name":"g","domain":[2,8],"range":[-4,4],"colorBySign":true}}
+        }],
+        "recipe":{
+          "short":{"ar":[{"ar":"الطريقة"}],"simple":"La méthode"},
+          "header":{
+            "now":{"ar":[{"ar":"نرتّبو طريقة تنفع لكسر آخر"}],"simple":"On organise une méthode pour un autre quotient"},
+            "why":{"ar":[{"ar":"الأعداد تتبدّل وشرط القسمة يقعد"}],"simple":"Les nombres changent et la condition de division reste la même"},
+            "next":{"ar":[{"ar":"نكتبو الحلّ"}],"simple":"On rédige la solution"}
+          },
+          "prompt":{"ar":[{"ar":"اختار الخطوات اللي تحتاجهم ورتّبهم."}],"simple":"Choisis les étapes nécessaires et range-les."},
+          "hints":[],
+          "pool":[
+            {"id":"readDen","kind":"step","text":{"ar":[{"ar":"نقراو المقام من الكسر."}],"simple":"On repère le dénominateur du quotient."}},
+            {"id":"solveDen","kind":"step","text":{"ar":[{"ar":"نلقاو الأعداد اللي تصفّر المقام."}],"simple":"On cherche toutes les valeurs qui annulent le dénominateur."}},
+            {"id":"remove","kind":"step","text":{"ar":[{"ar":"ننحّيو الأعداد هاذم من "},{"fr":"l'ensemble des réels"},{"ar":"."}],"simple":"On retire ces valeurs de l'ensemble des réels."}},
+            {"id":"posOnly","kind":"distractor","text":{"ar":[{"ar":"نخلّيو كان المقامات اللي هي "},{"fr":"positives"},{"ar":"."}],"simple":"On garde seulement les dénominateurs positifs."}},
+            {"id":"numOnly","kind":"distractor","text":{"ar":[{"ar":"ننحّيو كلّ عدد يصفّر البسط."}],"simple":"On retire chaque nombre qui annule le numérateur."}}
+          ],
+          "clean":["readDen","solveDen","remove"]
+        },
+        "methodCard":{
+          "type":{"ar":[{"fr":"Le domaine"},{"ar":" متاع كسر بين زوز "},{"fr":"polynômes"}],"simple":"Le domaine d'un quotient de deux polynômes"},
+          "steps":[
+            {"ar":[{"ar":"عيّن المقام."}],"simple":"Repère le dénominateur."},
+            {"ar":[{"ar":"حلّ "},{"fr":"l'équation"},{"ar":" اللي تصفّرو."}],"simple":"Résous l'équation qui l'annule."},
+            {"ar":[{"ar":"اكتب الأعداد اللي تبقى بعد ما تنحّي الحلول."}],"simple":"Écris l'ensemble qui reste après avoir exclu les solutions."}
+          ],
+          "checks":[{"ar":[{"ar":"كلّ عدد نحّيتو يلزم يصفّر المقام، وكلّ عدد خلّيتو يلزم تنجم تقسم فيه."}],"simple":"Chaque nombre exclu doit annuler le dénominateur. Chaque nombre conservé doit permettre la division."}]
+        },
+        "findings":[],
+        "skeleton":[
+          {"id":"condition","fr":"La division exige un dénominateur non nul."},
+          {"id":"root","fr":"Cherchons la valeur qui annule ce dénominateur.","math":"\\his{equiv}"},
+          {"id":"domain","fr":"En retirant cette seule valeur, on obtient","math":"D_f=]-\\infty,\\val{pole}[\\cup]\\val{pole},+\\infty["}
+        ],
+        "similar":[
+          {"id":"same","kind":"same_structure","statement":{"fr":"Pour ce quotient, déterminer la valeur à exclure en résolvant l'équation du dénominateur.","math":"g(x)=\\frac{x+9}{x-4}"},"graph":{"template":"fn_equiv","args":{"expr":"x-4","start":"x-4=0","goals":["x=4"],"on":{"from":"-inf","to":"+inf"}}},"allow":[]},
+          {"id":"twist","kind":"twist","statement":{"fr":"Pour ce quotient, déterminer la valeur interdite. Le coefficient de x au dénominateur a changé.","math":"h(x)=\\frac{x^2+8}{2x+7}"},"graph":{"template":"fn_equiv","args":{"expr":"2*x+7","start":"2*x+7=0","goals":["x=-7/2"],"on":{"from":"-inf","to":"+inf"}}},"allow":[]}
+        ]
+      }
+    ]
+  }],
+  "writeup":{
+    "elements":["condition de division","équivalence","domaine en intervalles"],
+    "modelFr":["Le numérateur et le dénominateur sont des polynômes. La seule restriction vient de la division.","Le dénominateur s'annule exactement pour x = \\val{pole}.","D_f = ]−∞, \\val{pole}[ ∪ ]\\val{pole}, +∞[."]
+  }
+}
+```
+
+=== FILE: trip.ox3Q1a.json ===
+
+```
+{
+  "have":[
+    {"says":{"ar":[{"ar":"عندنا كسر بين زوز "},{"fr":"polynômes"},{"ar":"."}],"simple":"La formule donne un quotient de deux polynômes.","math":"f(x)=\\frac{x^2+3}{x-1}"}}
+  ],
+  "goal":{"says":{"ar":[{"ar":"نلقاو الأعداد الكلّ اللي ننجمو نعوّضو بيهم في الكسر."}],"simple":"On cherche tous les réels que l'on peut remplacer dans le quotient."}},
+  "steps":[
+    {"card":"c_rewrite","title":{"ar":[{"ar":"شرط القسمة"}],"simple":"Condition de division"},"says":{"ar":[{"ar":"نقراو البسط والمقام ونحدّدو شنوّة ينجم يمنع الحساب."}],"simple":"On lit le numérateur et le dénominateur pour repérer ce qui peut empêcher le calcul."}},
+    {"card":"c_solve","title":{"ar":[{"fr":"La valeur interdite"}],"simple":"La valeur interdite"},"says":{"ar":[{"ar":"نكتبو "},{"fr":"une équivalence"},{"ar":" باش نلقاو العدد اللي يصفّر المقام."}],"simple":"On écrit une équivalence pour trouver le nombre qui annule le dénominateur."}},
+    {"card":"c_conclude","title":{"ar":[{"fr":"Le domaine"}],"simple":"Le domaine"},"says":{"ar":[{"ar":"ناخذو الأعداد اللي على يسار العدد الممنوع واللي على يمينو."}],"simple":"On réunit les nombres à gauche et à droite de la valeur interdite."}}
+  ],
+  "finish":{"says":{"ar":[{"ar":"نثبّتو اللي العدد اللي لقيناه خارج من الزوز "},{"fr":"intervalles"},{"ar":"."}],"simple":"On vérifie que la valeur trouvée est exclue des deux intervalles."}},
+  "after":[
+    {"kind":"recipe","says":{"ar":[{"ar":"تحتفظ بطريقة تلقى بيها "},{"fr":"le domaine"},{"ar":" متاع كسر."}],"simple":"Tu retiens une méthode pour trouver le domaine d'un quotient."}},
+    {"kind":"similar","says":{"ar":[{"ar":"تجرّب الطريقة وحدك مع كسرين آخرين."}],"simple":"Tu essaies seul avec deux autres quotients."}}
+  ]
+}
+```
+
+=== FILE: help.ox3Q1a.json ===
+
+```
+{
+  "mox3Q1a.c_rewrite":{
+    "idea":{"text":[
+      {"ar":[{"ar":"البسط والمقام ينحسبو لأيّ عدد. الحاجة اللي تنجم توقف الحساب هي القسمة على صفر."}],"simple":"Les deux polynômes se calculent pour tout réel. Seule la division par zéro peut empêcher le calcul."},
+      {"ar":[{"ar":"العبارة اللي تحت خطّ الكسر هي اللي باش نثبّتو فيها."}],"simple":"C'est l'expression sous la barre qu'il faut examiner.","math":"x-1"}
+    ]},
+    "example":{
+      "story":[{"ar":[{"ar":"ناخذو كسر آخر ونعوّضو بنفس العدد في البسط والمقام."}],"simple":"Dans un autre quotient, on remplace par le même nombre au numérateur et au dénominateur.","math":"h(x)=\\frac{x-8}{x-5}"}],
+      "lines":[
+        {"say":{"ar":[{"ar":"هنا المقام يصفّر."}],"simple":"Ici le dénominateur s'annule."},"math":"5-5=0"},
+        {"say":{"ar":[{"ar":"هنا البسط يصفّر والقسمة تتعمل."}],"simple":"Ici le numérateur s'annule et la division est possible."},"math":"h(8)=\\frac{8-8}{8-5}=0"}
+      ],
+      "rule":{"ar":[{"ar":"الصفر في البسط ينجم يعطي جواب. الصفر في المقام يمنع القسمة."}],"simple":"Un zéro au numérateur peut donner un résultat. Un zéro au dénominateur empêche la division."},
+      "bridge":{"ar":[{"ar":"في الكسر متاع السؤال، عيّن العبارة اللي نقسمو عليها."}],"simple":"Dans le quotient de l'énoncé, repère l'expression par laquelle on divise."}
+    },
+    "method":{"text":[
+      {"ar":[{"ar":"غطّي البسط لحظة واقرا المقام."}],"simple":"Cache un instant le numérateur et lis le dénominateur.","math":"x-1"},
+      {"ar":[{"ar":"في البطاقات ثبّت كان الشرط يخلّي القسمة ممكنة حتّى وقت المقام يكون "},{"fr":"négatif"},{"ar":"."}],"simple":"Parmi les cartes, vérifie que la condition permet aussi de diviser par un dénominateur négatif."}
+    ]},
+    "kinds":{
+      "idea":{
+        "picture":{"say":[{"ar":[{"ar":"الخطّ هذا يمثّل مقام كسر آخر، ووين يقطع "},{"fr":"l'axe des abscisses"},{"ar":" القسمة تتوقّف."}],"simple":"Cette droite représente un autre dénominateur. Là où elle coupe l'axe des abscisses, la division devient impossible."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:x-5","name":"g","domain":[2,8],"range":[-4,4]}}},
+        "example":{"lines":[{"say":{"ar":[{"ar":"القسمة على عدد "},{"fr":"négatif"},{"ar":" عندها نتيجة."}],"simple":"La division par un nombre négatif a un résultat."},"math":"\\frac{18}{-9}=-2"}]}
+      },
+      "example":{
+        "picture":{"say":[{"ar":[{"ar":"تحت "},{"fr":"l'axe des abscisses"},{"ar":"، المقام عندو "},{"fr":"un signe négatif"},{"ar":"."}],"simple":"Sous l'axe des abscisses, le dénominateur a un signe négatif."},{"ar":[{"ar":"كان وين يمسّ المحور يساوي صفر."}],"simple":"Il vaut zéro uniquement au point de rencontre avec l'axe."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:x-5","name":"g","domain":[2,8],"range":[-4,4],"colorBySign":true}}},
+        "rule":{"lines":[{"say":{"ar":[{"ar":"باش نقسمو على عدد، يلزمو يكون مختلف على الصفر."}],"simple":"Pour diviser par un nombre, il faut qu'il soit non nul."},"math":"\\frac{u}{v},\\quad v\\ne 0"}]}
+      }
+    },
+    "questions":[
+      {"id":"zero_num","ask":{"ar":[{"ar":"البسط زادة يلزمو ما يصفّرش؟"}],"simple":"Le numérateur doit aussi être non nul ?"},"answer":{"text":[{"ar":[{"ar":"البسط ينجم يصفّر. كي المقام مختلف على الصفر وقتها الكسر يساوي صفر."}],"simple":"Le numérateur peut s'annuler. Si le dénominateur est non nul, le quotient vaut alors zéro."}]}},
+      {"id":"negative","ask":{"ar":[{"ar":"نجم نقسم على عدد "},{"fr":"négatif"},{"ar":"؟"}],"simple":"Je peux diviser par un nombre négatif ?"},"answer":{"text":[{"ar":[{"ar":"إي، القسمة تتعمل، وناخذو "},{"fr":"le signe"},{"ar":" بعين الاعتبار في النتيجة."}],"simple":"Oui. La division est possible et on tient compte du signe dans le résultat."}],"lines":[{"math":"\\frac{-25}{-5}=5"}]}},
+      {"id":"where","ask":{"ar":[{"ar":"كيفاش نعرف شنوّة المقام كي العبارة طويلة؟"}],"simple":"Comment repérer le dénominateur quand l'expression est longue ?"},"answer":{"text":[{"ar":[{"ar":"تبّع خطّ الكسر الكبير. العبارة الكلّ اللي تحتو هي المقام."}],"simple":"Repère la barre principale de la fraction. Toute l'expression située en dessous forme le dénominateur."}]}}
+    ]
+  },
+  "mox3Q1a.c_solve":{
+    "idea":{"text":[
+      {"ar":[{"ar":"باش نلقاو العدد الممنوع، نلوّجو على العدد اللي يخلّي المقام يساوي صفر."}],"simple":"Pour trouver la valeur interdite, on cherche le nombre qui rend le dénominateur nul.","math":"x-1=0"},
+      {"ar":[{"ar":"الجمع بنفس العدد في الطرفين يخلّي نفس الحلول."}],"simple":"Ajouter le même nombre aux deux membres conserve les solutions."}
+    ]},
+    "example":{
+      "story":[{"ar":[{"ar":"في كسر آخر، المقام فيه عدد مطروح."}],"simple":"Dans un autre quotient, le dénominateur contient une soustraction.","math":"x-8"}],
+      "lines":[
+        {"say":{"ar":[{"ar":"نكتب وقتاش يصفّر."}],"simple":"On écrit la condition d'annulation."},"math":"x-8=0"},
+        {"say":{"ar":[{"ar":"نزيدو نفس العدد للطرفين."}],"simple":"On ajoute le même nombre aux deux membres."},"math":"x-8=0\\iff x-8+8=0+8"},
+        {"say":{"ar":[{"ar":"نلقاو العدد ونتثبّتو بالتعويض."}],"simple":"On trouve la valeur et on vérifie par substitution."},"math":"x=8,\\qquad 8-8=0"}
+      ],
+      "rule":{"ar":[{"ar":"العدد اللي نلقاوه يلزم يصفّر المقام الأصلي وقت نعوّضو بيه."}],"simple":"Le nombre obtenu doit annuler le dénominateur initial quand on le remplace."},
+      "bridge":{"ar":[{"ar":"اقرا العدد المطروح في مقام التمرين واعمل نفس العملية في الطرفين."}],"simple":"Lis le nombre soustrait dans le dénominateur de l'exercice et fais la même opération aux deux membres."}
+    },
+    "method":{
+      "text":[{"ar":[{"ar":"اكتب المقام يساوي صفر. زيد العدد المطروح للطرفين وحطّ النتيجة بعد "},{"fr":"le signe d'équivalence"},{"ar":"."}],"simple":"Pose le dénominateur égal à zéro. Ajoute le nombre soustrait aux deux membres et écris la solution après le signe d'équivalence."}],
+      "fill":{"template":"x-1=0⇔x={}","chips":["-1","0","1"],"answer":["1"]}
+    },
+    "kinds":{
+      "idea":{
+        "picture":{"say":[{"ar":[{"ar":"في مقام المثال، حلّ "},{"fr":"l'équation"},{"ar":" نقراوه من "},{"fr":"l'abscisse"},{"ar":" وين الخطّ يقطع المحور الأفقي."}],"simple":"Pour ce dénominateur modèle, la solution se lit à l'abscisse où la droite coupe l'axe horizontal."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:x-5","name":"g","domain":[2,8],"range":[-4,4]}}},
+        "example":{"lines":[{"say":{"ar":[{"ar":"عمليّتان يعاكسو بعضهم."}],"simple":"Les deux opérations se compensent."},"math":"17-9+9=17"}]}
+      },
+      "example":{
+        "picture":{"say":[{"ar":[{"ar":"اتبع الخطّ حتى يقطع المحور الأفقي."}],"simple":"Suis la droite jusqu'à son intersection avec l'axe horizontal."},{"ar":[{"ar":"اقرا العدد على المحور الأفقي وثبّت فيه بالتعويض."}],"simple":"Lis le nombre sur l'axe horizontal et vérifie-le par substitution."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:x-5","name":"g","domain":[2,8],"range":[-4,4]}}},
+        "rule":{"lines":[{"say":{"ar":[{"ar":"نزيدو العدد المطروح في الزوز طرفين."}],"simple":"On ajoute le nombre soustrait aux deux membres."},"math":"x-a=0\\iff x=a"}]}
+      }
+    },
+    "questions":[
+      {"id":"why_zero","ask":{"ar":[{"ar":"علاش نكتب المقام يساوي صفر واحنا نحبّوه مختلف على الصفر؟"}],"simple":"Pourquoi poser le dénominateur égal à zéro alors qu'il doit être non nul ?"},"answer":{"text":[{"ar":[{"ar":"توّا نلوّجو على الأعداد اللي تمنع القسمة. بعد ما نلقاوهم ننحّيوهم."}],"simple":"On cherche d'abord les nombres qui rendent la division impossible. Une fois trouvés, on les retire."}]}},
+      {"id":"sign","ask":{"ar":[{"ar":"كيفاش نثبّت في "},{"fr":"le signe"},{"ar":" متاع الحلّ؟"}],"simple":"Comment vérifier le signe de ma solution ?"},"answer":{"text":[{"ar":[{"ar":"عوّض بالعدد اللي لقيتو في المقام الأصلي. الحساب يلزمو يعطي صفر."}],"simple":"Remplace dans le dénominateur initial par le nombre obtenu. Le calcul doit donner zéro."}]}},
+      {"id":"equiv","ask":{"ar":[{"ar":"شنوّة تقول "},{"fr":"la double flèche"},{"ar":" بين الزوز سطور؟"}],"simple":"Que dit la double flèche entre les deux écritures ?"},"answer":{"text":[{"ar":[{"ar":"الزوز كتابات عندهم نفس الحلول. تنجم ترجع من الثانية للأولى بالعملية المعاكسة."}],"simple":"Les deux écritures ont les mêmes solutions. L'opération inverse permet de revenir de la seconde à la première."}]}}
+    ]
+  },
+  "mox3Q1a.c_conclude":{
+    "idea":{"text":[
+      {"ar":[{"ar":"العدد اللي لقيتو يصفّر المقام. الأعداد اللي أصغر منّو واللي أكبر منّو الكلّ ينجموا يدخلوا في الحساب."}],"simple":"La valeur trouvée annule le dénominateur. Tous les nombres strictement plus petits et tous ceux strictement plus grands permettent le calcul."},
+      {"ar":[{"ar":"في كتابة "},{"fr":"les intervalles"},{"ar":"، "},{"fr":"un crochet ouvert"},{"ar":" يخلّي الطرف خارج."}],"simple":"Dans l'écriture des intervalles, un crochet ouvert exclut la borne."}
+    ]},
+    "example":{
+      "story":[{"ar":[{"ar":"في كسر آخر المقام يصفّر في عدد سالب."}],"simple":"Prenons un autre quotient dont le dénominateur s'annule en un nombre négatif.","math":"h(x)=\\frac{11}{x+8}"}],
+      "lines":[
+        {"say":{"ar":[{"ar":"نلقاو العدد الممنوع."}],"simple":"On trouve la valeur interdite."},"math":"x+8=0\\iff x=-8"},
+        {"say":{"ar":[{"ar":"نخلّيو الجهتين مفتوحين بحذاه."}],"simple":"On garde les deux côtés en laissant cette borne ouverte."},"math":"D_h=]-\\infty,-8[\\cup]-8,+\\infty["}
+      ],
+      "rule":{"ar":[{"ar":"كي ننحّيو عدد واحد، اللي على يسارو واللي على يمينو يقعدوا الكلّ."}],"simple":"Quand on retire un seul nombre, tous les nombres à sa gauche et à sa droite restent."},
+      "bridge":{"ar":[{"ar":"استعمل العدد اللي لقيتو إنت كطرف للزوز "},{"fr":"intervalles"},{"ar":"."}],"simple":"Utilise ta valeur interdite comme borne commune aux deux intervalles."}
+    },
+    "method":{"text":[
+      {"ar":[{"ar":"ارجع للعدد اللي خرجلك في "},{"fr":"l'équation"},{"ar":" متاع المقام."}],"simple":"Reprends le nombre obtenu en résolvant l'équation du dénominateur."},
+      {"ar":[{"ar":"اقرا كلّ بطاقة من اليسار لليمين. ثبّت اللي فيها الجهتين واللي حتى "},{"fr":"intervalle"},{"ar":" ما يدخل فيه العدد هذا."}],"simple":"Lis chaque carte de gauche à droite. Vérifie qu'elle couvre les deux côtés et qu'aucun intervalle ne contient ce nombre."}
+    ]},
+    "kinds":{
+      "idea":{
+        "picture":{"say":[{"ar":[{"ar":"في رسمة المقام هذا، القسمة ممكنة على الزوز جهات متاع البلاصة وين الخطّ يقطع المحور."}],"simple":"Sur ce graphe du dénominateur, on peut diviser des deux côtés de son intersection avec l'axe horizontal."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:x-5","name":"g","domain":[2,8],"range":[-4,4],"colorBySign":true}}},
+        "example":{"lines":[{"say":{"ar":[{"ar":"قبل العدد الممنوع، المقام ينجم يكون سالب."}],"simple":"Avant la valeur interdite, le dénominateur peut être négatif."},"math":"-14+8=-6"},{"say":{"ar":[{"ar":"بعدو ينجم يكون موجب."}],"simple":"Après elle, il peut être positif."},"math":"9+8=17"}]}
+      },
+      "example":{
+        "picture":{"say":[{"ar":[{"ar":"كلّ "},{"fr":"abscisse"},{"ar":" على اليسار تعطي مقام تحت المحور."}],"simple":"À gauche de l'intersection, chaque abscisse donne un dénominateur négatif."},{"ar":[{"ar":"على اليمين المقام فوق المحور. في الزوز جهات ننجمو نقسمو."}],"simple":"À droite, le dénominateur est positif. La division est possible des deux côtés."}],"figure":{"component":"FunctionPlot","props":{"fn":"expr:x-5","name":"g","domain":[2,8],"range":[-4,4],"colorBySign":true}}},
+        "rule":{"lines":[{"say":{"ar":[{"ar":"كي المقام يصفّر كان في عدد واحد، كلّ عدد أصغر منّو ولا أكبر منّو مسموح."}],"simple":"Si le dénominateur s'annule en un seul nombre, tout nombre strictement plus petit ou strictement plus grand est autorisé."},"math":"x\\ne a\\iff x<a\\;\\mathrm{ou}\\;x>a"}]}
+      }
+    },
+    "questions":[
+      {"id":"which_bracket","misconception":"ox3_domain_pole","ask":{"ar":[{"ar":"كيفاش نعرف كان "},{"fr":"le crochet"},{"ar":" يدخّل العدد الممنوع؟"}],"simple":"Comment savoir si mon crochet inclut la valeur interdite ?"},"answer":{"text":[{"ar":[{"ar":"في الكتابة الفرنسية، كان "},{"fr":"le crochet"},{"ar":" محلول للبرا، الطرف خارج. ثبّت في آخر الكتابة على اليسار وفي أوّل الكتابة على اليمين."}],"simple":"En notation française, un crochet tourné vers l'extérieur exclut la borne. Vérifie la fin de l'intervalle de gauche et le début de celui de droite."}]}},
+      {"id":"left_side","ask":{"ar":[{"ar":"علاش نخلي الأعداد اللي تعطيني مقام "},{"fr":"négatif"},{"ar":"؟"}],"simple":"Pourquoi garder les nombres qui donnent un dénominateur négatif ?"},"answer":{"text":[{"ar":[{"ar":"القسمة على عدد سالب تنحسب عادي. العدد هذا ما يصفّرش المقام."}],"simple":"La division par un nombre négatif est possible puisque ce dénominateur est non nul."}]}},
+      {"id":"union","ask":{"ar":[{"ar":"شنوّة تعني "},{"fr":"l'union"},{"ar":" بين "},{"fr":"les intervalles"},{"ar":"؟"}],"simple":"Que signifie l'union entre les intervalles ?"},"answer":{"text":[{"ar":[{"ar":"ناخذو كلّ عدد موجود في واحد منهم على الأقلّ. يكفي يكون على جهة وحدة من العدد الممنوع."}],"simple":"On garde tout nombre qui appartient à au moins un des intervalles. Il suffit qu'il soit d'un côté de la valeur interdite."}]}}
+    ]
+  }
+}
+```

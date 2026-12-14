@@ -1,0 +1,907 @@
+[
+  {
+    "id": "mut.i5_bounds_swapped",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "F(a) − F(b) computed instead of F(b) − F(a).",
+    "signature": "F(0) − F(2)",
+    "title": "Inverser les bornes",
+    "why": "L'intégrale de a à b vaut F(b) − F(a) : on commence par la borne du haut. Inverser les bornes change le signe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون الأوّل في الحساب: الحدّ الفوقاني ولا اللوطاني؟"
+        }
+      ],
+      "simple": "Qui vient d'abord : la borne du haut ou celle du bas ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الحدّ الفوقاني هو الأوّل."
+        }
+      ],
+      "simple": "La borne du haut vient d'abord."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.i5_derive_instead",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The derivative written instead of a primitive.",
+    "signature": "F = f′",
+    "title": "Dériver au lieu de chercher une primitive",
+    "why": "Une primitive F vérifie F′ = f : on cherche une fonction dont la dérivée est f, pas la dérivée de f.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع جوابك ترجّع "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La dérivée de ta réponse redonne-t-elle la fonction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "une primitive"
+        },
+        {
+          "ar": " نشتقّوها نلقاو "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On dérive une primitive pour retrouver la fonction."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.i5_power_no_divide",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The power raised by one without dividing by the new power.",
+    "signature": "x² → x³",
+    "title": "Monter la puissance sans diviser",
+    "why": "Une primitive de xⁿ est xⁿ⁺¹ divisé par n + 1 : on divise par la nouvelle puissance. Dérive ta réponse pour le voir.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ الجواب متاعك: ترجع "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Dérive ta réponse : retrouves-tu la fonction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي "
+        },
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " يطلع بواحد، نقسمو عليه."
+        }
+      ],
+      "simple": "Quand l'exposant monte de un, on divise par lui."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.i5_sign_inverse",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The minus sign of −1/u lost.",
+    "signature": "1/u instead of −1/u",
+    "title": "Oublier le signe moins de −1/u",
+    "why": "La dérivée de 1/u est −u′/u² : une primitive de u′/u² est donc −1/u, avec le signe moins.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ "
+        },
+        {
+          "fr": "un sur u"
+        },
+        {
+          "ar": ": شنوّة "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Dérive un sur u : quel signe obtiens-tu ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "un sur u"
+        },
+        {
+          "ar": " فيها "
+        },
+        {
+          "fr": "moins"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "une primitive"
+        },
+        {
+          "ar": " زادة."
+        }
+      ],
+      "simple": "La dérivée de un sur u a un moins : la primitive aussi."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.i5_inner_factor",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The factor 1/u′ (a constant u′) forgotten for a power of a linear u.",
+    "signature": "(2/3)(2x + 1)^{3/2}",
+    "title": "Oublier de diviser par u′",
+    "why": "Quand on dérive une puissance de u, u′ sort devant : pour une primitive, on divise par u′ quand u′ est un nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ جوابك: يطلع عدد زايد قدّام؟"
+        }
+      ],
+      "simple": "Dérive ta réponse : un nombre en trop apparaît-il devant ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو على "
+        },
+        {
+          "fr": "u'"
+        },
+        {
+          "ar": " كي تكون عدد."
+        }
+      ],
+      "simple": "On divise par u′ quand c'est un nombre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.i5_cos_sign",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "cos³x/3 written for a primitive of sin x cos²x (sign lost).",
+    "signature": "cos³x/3",
+    "title": "Oublier que la dérivée de cos est −sin",
+    "why": "La dérivée de cos x est −sin x : sin x cos²x vaut −u′u² avec u = cos x, et sa primitive a un signe moins.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ "
+        },
+        {
+          "fr": "cos x"
+        },
+        {
+          "ar": ": شنوّة "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Dérive cos x : quel signe obtiens-tu ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "cos x"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "moins sin x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La dérivée de cos x est moins sin x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.i5_cos_primitive_sign",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The sign of a primitive of sin or cos wrong.",
+    "signature": "v = −sin x for v′ = cos x",
+    "title": "Se tromper de signe pour sin et cos",
+    "why": "Une primitive de cos x est sin x ; une primitive de sin x est −cos x. Dérive ta réponse pour vérifier le signe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ جوابك: ترجع "
+        },
+        {
+          "fr": "v'"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Dérive ta réponse : retrouves-tu v′ ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "une primitive"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "sin x"
+        },
+        {
+          "ar": " هي "
+        },
+        {
+          "fr": "moins cos x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une primitive de sin x est moins cos x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.i5_unit_side",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The area in unités d'aire multiplied by the side of the unit (2) instead of its area (4).",
+    "signature": "I × 2",
+    "title": "Multiplier par le côté au lieu de l'aire",
+    "why": "Une unité d'aire est un carré : son aire est le côté fois le côté. Avec un côté de deux centimètres, c'est quatre centimètres carrés.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "une unité d'aire"
+        },
+        {
+          "ar": " شنوّة: طول ولا مربّع؟"
+        }
+      ],
+      "simple": "Une unité d'aire, c'est une longueur ou un carré ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "une unité d'aire"
+        },
+        {
+          "ar": " مربّع: "
+        },
+        {
+          "fr": "le côté"
+        },
+        {
+          "ar": " ضرب روحو."
+        }
+      ],
+      "simple": "Une unité d'aire est un carré : le côté fois lui-même."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_unit_forgot",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The integral in unités d'aire given as cm² with no conversion.",
+    "signature": "I cm²",
+    "title": "Oublier de convertir en cm²",
+    "why": "L'intégrale donne l'aire en unités d'aire. Pour l'avoir en cm², on multiplie par l'aire d'une unité.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "I"
+        },
+        {
+          "ar": " بأي "
+        },
+        {
+          "fr": "unité"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "I est dans quelle unité ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "I"
+        },
+        {
+          "ar": " بـ "
+        },
+        {
+          "fr": "unités d'aire"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "I est en unités d'aire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_integral_function",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The integral taken as a function of x.",
+    "signature": "A(x) = F(x)",
+    "title": "Croire qu'une intégrale est une fonction",
+    "why": "Les bornes remplacent x : une intégrale de a à b est un nombre, F(b) − F(a).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بقى "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " في جوابك؟"
+        }
+      ],
+      "simple": "Reste-t-il un x dans ta réponse ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'intégrale"
+        },
+        {
+          "ar": " عدد."
+        }
+      ],
+      "simple": "Une intégrale est un nombre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_product_primitive",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The primitive (or integral) of a product taken as the product of the primitives.",
+    "signature": "∫ uv = ∫ u × ∫ v",
+    "title": "Intégrer un produit facteur par facteur",
+    "why": "La primitive d'un produit n'est pas le produit des primitives : dérive ta réponse avec la règle du produit pour le voir.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اشتقّ جوابك بقاعدة "
+        },
+        {
+          "fr": "le produit"
+        },
+        {
+          "ar": ": ترجع "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Dérive ta réponse avec la règle du produit : retrouves-tu la fonction ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لـ "
+        },
+        {
+          "fr": "produit"
+        },
+        {
+          "ar": "، نستعملو "
+        },
+        {
+          "fr": "intégration par parties"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Pour un produit, on utilise l'intégration par parties."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_ipp_wrong_choice",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "u and v′ chosen so that the new integral is harder.",
+    "signature": "u = cos x, v′ = x",
+    "title": "Mal choisir u et v′",
+    "why": "On choisit u dont la dérivée est plus simple : avec u = x, u′ = 1 et la nouvelle intégrale est facile.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "l'intégrale"
+        },
+        {
+          "ar": " الجديدة أسهل ولا أصعب؟"
+        }
+      ],
+      "simple": "La nouvelle intégrale est-elle plus simple ou plus dure ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نختارو "
+        },
+        {
+          "fr": "u"
+        },
+        {
+          "ar": " اللي "
+        },
+        {
+          "fr": "la dérivée"
+        },
+        {
+          "ar": " متاعها أسهل."
+        }
+      ],
+      "simple": "On choisit u dont la dérivée est plus simple."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_ipp_sign",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The integral of u′v added instead of subtracted.",
+    "signature": "[uv] + ∫ u′v",
+    "title": "Se tromper de signe dans la formule u et v′",
+    "why": "La formule est ∫ uv′ = [uv] − ∫ u′v : il y a un moins entre les deux termes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة "
+        },
+        {
+          "fr": "le signe"
+        },
+        {
+          "ar": " في القاعدة؟"
+        }
+      ],
+      "simple": "Quel est le signe dans la formule ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "فما "
+        },
+        {
+          "fr": "moins"
+        },
+        {
+          "ar": " بين زوز "
+        },
+        {
+          "fr": "termes"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Il y a un moins entre les deux termes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_divide_by_x",
+    "skillId": "product-zero",
+    "category": "math",
+    "description": "Both sides divided by x, losing the solution x = 0.",
+    "signature": "−x + 3 = 1",
+    "title": "Diviser par x",
+    "why": "Diviser par x suppose x non nul : on perd la solution x égal à zéro. On met tout d'un côté et on factorise.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نقسمو على "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "، شنوّة يصير لـ "
+        },
+        {
+          "fr": "x = 0"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "En divisant par x, que devient x = 0 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نفكّكو، ما نقسموش."
+        }
+      ],
+      "simple": "On factorise, on ne divise pas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_axis_not_line",
+    "skillId": "product-zero",
+    "category": "math",
+    "description": "The intersections with the x-axis taken instead of those with the line.",
+    "signature": "−x² + 3x = 0",
+    "title": "Couper l'axe au lieu de la droite",
+    "why": "Les points d'intersection de 𝒫 et D ont la même ordonnée sur 𝒫 et sur D : on égale les deux expressions, pas une seule avec zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "مع شكون نقصّو: "
+        },
+        {
+          "fr": "l'axe"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "D"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "On coupe avec qui : l'axe ou D ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نساويو زوز "
+        },
+        {
+          "fr": "les ordonnées"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On égale les deux ordonnées."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_position_sign",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "The sign of the difference read the wrong way.",
+    "signature": "𝒫 au-dessous de D",
+    "title": "Lire la position à l'envers",
+    "why": "Si f(x) − g(x) est positif, la courbe de f est au-dessus de celle de g. Essaie un nombre entre les solutions pour vérifier.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب عدد بين الحلول: شكون الأكبر؟"
+        }
+      ],
+      "simple": "Essaie un nombre entre les solutions : lequel est le plus grand ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الفرق "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": ": الأولى الفوق."
+        }
+      ],
+      "simple": "Différence positive : la première est au-dessus."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_area_order",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The lower curve minus the upper one integrated.",
+    "signature": "∫ (D − 𝒫)",
+    "title": "Inverser haut et bas dans une aire",
+    "why": "Une aire est positive : on intègre la courbe du haut moins celle du bas.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون الفوق؟"
+        }
+      ],
+      "simple": "Qui est en haut ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اللي الفوق هو الأوّل."
+        }
+      ],
+      "simple": "Celle du haut vient d'abord."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_area_one_curve",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The area under one curve taken for the area between two curves.",
+    "signature": "∫ 𝒫",
+    "title": "Oublier la deuxième courbe",
+    "why": "L'aire entre deux courbes est l'intégrale de leur différence ; l'intégrale d'une seule courbe va jusqu'à l'axe.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la partie"
+        },
+        {
+          "ar": " تهبط حتى لـ "
+        },
+        {
+          "fr": "l'axe"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "La partie descend-elle jusqu'à l'axe ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نطرحو "
+        },
+        {
+          "fr": "la courbe"
+        },
+        {
+          "ar": " التحت."
+        }
+      ],
+      "simple": "On soustrait la courbe du bas."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_mean_no_divide",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The integral given as the mean value.",
+    "signature": "μ = ∫ f",
+    "title": "Oublier de diviser par b − a",
+    "why": "La valeur moyenne est l'intégrale divisée par la longueur de l'intervalle, b − a.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قسمت على طول "
+        },
+        {
+          "fr": "l'intervalle"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "As-tu divisé par la longueur de l'intervalle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو على "
+        },
+        {
+          "fr": "b − a"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On divise par b − a."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "i5_mean_endpoints",
+    "skillId": "derivative-meaning",
+    "category": "math",
+    "description": "The mean of the two end values taken as the mean value.",
+    "signature": "(f(a) + f(b))/2",
+    "title": "Moyenne des bornes seulement",
+    "why": "La valeur moyenne tient compte de toutes les valeurs de f sur l'intervalle, pas seulement de ses bornes.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la valeur moyenne"
+        },
+        {
+          "ar": " تشوف الحدود برك؟"
+        }
+      ],
+      "simple": "La valeur moyenne ne regarde-t-elle que les bornes ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تشوف "
+        },
+        {
+          "fr": "la fonction"
+        },
+        {
+          "ar": " الكل."
+        }
+      ],
+      "simple": "Elle regarde toute la fonction."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4sab-int-5-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

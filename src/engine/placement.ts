@@ -171,3 +171,47 @@ export function decodePlacement(raw: string): Placed[] | null {
     ? out
     : null;
 }
+
+// ---------------------------------------------------------------------------
+// A graduated line (pack G0, `comp.PointPlacer`): one axis, a point is its
+// abscissa. His placement is one line too, `A(2,5) B(−1)`, judged by the
+// same rule as the grid: right within half a graduation.
+
+export interface Axis {
+  from: number;
+  to: number;
+  /** The value of one graduation. */
+  step: number;
+}
+
+/** The graduation nearest to x, kept on the line. */
+export const snapAxis = (a: Axis, x: number): number =>
+  snap({ x: [a.from, a.to], y: [0, 1], stepX: a.step, stepY: 1 }, x, 0).x;
+
+/** The line as a grid of one row: a point on it is (x ; 0). */
+export const axisGrid = (a: Axis): Grid => ({ x: [a.from, a.to], y: [-1, 1], stepX: a.step, stepY: 1 });
+
+export function encodeAxisPlacement(placed: readonly { id: string; x: number }[]): string {
+  return placed.map(p => `${p.id}(${coordText(p.x)})`).join(' ');
+}
+
+const AXIS_POINT_RE = new RegExp(`^(${NAME})\\s*\\(\\s*(${NUM})\\s*\\)`, 'u');
+
+/** His line on a graduated line back into points at (x ; 0), or null. */
+export function decodeAxisPlacement(raw: string): Placed[] | null {
+  let rest = raw.trim();
+  const out: Placed[] = [];
+  while (rest.length > 0) {
+    const m = AXIS_POINT_RE.exec(rest);
+    if (!m || out.some(p => p.id === m[1])) {
+      return null;
+    }
+    const x = num(m[2]!);
+    if (!Number.isFinite(x)) {
+      return null;
+    }
+    out.push({ kind: 'point', id: m[1]!, at: { x, y: 0 } });
+    rest = rest.slice(m[0].length).replace(/^[\s,]+/u, '');
+  }
+  return out.length > 0 ? out : null;
+}

@@ -23,7 +23,7 @@
  *
  * Unicode is written as escapes in this file (as √ is elsewhere).
  */
-import { parseExpression, type Node } from '../engine/expression';
+import { PLACEHOLDERS, parseExpression, type Node } from '../engine/expression';
 import {
   evaluateExtended,
   type Form,
@@ -52,7 +52,8 @@ export const RELATIONS: readonly Rel[] = ['=', '<', '\u2264', '>', '\u2265'];
 const LINKS: readonly string[] = [IFF, IMPLIES];
 
 /** The letters the parser reads while ∞ is held aside (never typed by the pad). */
-const INF_LETTER = 'W';
+/** ∞ held aside for the parser: a private-use name no student types (pack B2: W, X, Y may be his letters). */
+const INF_LETTER = PLACEHOLDERS[31]!;
 
 /**
  * The line in one spelling: the minus and times signs, and the ASCII
@@ -329,8 +330,12 @@ const INF_SCOPE = { [INF_LETTER]: { k: 'inf', sign: 0 } as XReal };
 /** A side with no lim: an expression in x, a value or a form, or null. */
 function readPlain(text: string, opts: ReadOptions): SideRead | null {
   const variable = opts.variable ?? 'x';
-  if (/[A-Z]/.test(text) || text.includes(TO)) {
-    // The held letter (and the pad never writes one); an arrow outside a lim head.
+  const capitals = (text.match(/[A-Z]/g) ?? []).filter(
+    c => c !== variable && !Object.hasOwn(opts.constants ?? {}, c),
+  );
+  if (capitals.length > 0 || text.includes(TO)) {
+    // A capital the step does not declare (pack B2: X, Y on a step in X);
+    // an arrow outside a lim head.
     return null;
   }
   // A printed name's expression is in x, whatever the line's letter (pack B1).

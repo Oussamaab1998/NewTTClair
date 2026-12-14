@@ -223,11 +223,11 @@ describe('curriculum map', () => {
 
     it('two lists for one year and section, or a section in 1ère', () => {
       const twice = clone(raw);
-      track(twice, '3s-se').sections.push('mathematiques');
+      (track(twice, '3s-se').sections as string[]).push('mathematiques');
       expect(errorsOf(twice)).toEqual(['two tracks serve 3s/mathematiques']);
 
       const first = clone(raw);
-      track(first, '1s').sections.push('sciences');
+      (track(first, '1s').sections as string[]).push('sciences');
       expect(errorsOf(first)).toEqual(
         expect.arrayContaining(['track 1s: only 1ère has no sections']),
       );

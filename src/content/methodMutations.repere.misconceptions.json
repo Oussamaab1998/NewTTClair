@@ -1,0 +1,77 @@
+[
+  {
+    "id": "mut.rep_order",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The components of a vector computed in the wrong order: x_A − x_B for →AB (the start minus the end), so the vector comes out turned round.",
+    "signature": "→BC = (2 − 4 ; 3 − (−1)) with B(2 ; 3), C(4 ; −1)",
+    "title": "Les composantes dans le mauvais ordre",
+    "why": "→AB a pour composantes (x_B − x_A ; y_B − y_A) : l'arrivée moins le départ. Dans l'autre ordre on obtient les composantes de →BA = −→AB.",
+    "feedback": { "ar": [{ "ar": "شوف " }, { "fr": "les marches" }, { "ar": " في الرسمة: منين بدينا ووين وصلنا؟" }] },
+    "feedbackConfirmed": {
+      "ar": [{ "ar": "الوصول ناقص البداية، موش العكس." }],
+      "math": "\\overrightarrow{AB}\\binom{x_B - x_A}{y_B - y_A}"
+    },
+    "trust": { "reviewed": false, "contentVersion": "mut-repere-0.1.0", "source": "authored", "status": "ok" }
+  },
+  {
+    "id": "mut.rep_swap",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "x and y swapped: the first component written second.",
+    "signature": "→BC = (−4 ; 2) for (2 ; −4)",
+    "title": "x et y échangés",
+    "why": "La première composante (ou coordonnée) est celle des abscisses, x ; la deuxième celle des ordonnées, y.",
+    "feedback": { "ar": [{ "ar": "أنهي فيهم الأفقية وأنهي العمودية؟" }] },
+    "feedbackConfirmed": {
+      "ar": [{ "ar": "الأولى هي الأفقية، الثانية هي العمودية." }],
+      "math": "\\binom{x}{y}"
+    },
+    "trust": { "reviewed": false, "contentVersion": "mut-repere-0.1.0", "source": "authored", "status": "ok" }
+  },
+  {
+    "id": "mut.rep_mid_half",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The midpoint without its /2: x_A + x_C instead of (x_A + x_C)/2.",
+    "signature": "K(2 ; 0) for K = A*C with A(−2 ; 1), C(4 ; −1)",
+    "title": "Le milieu sans diviser par deux",
+    "why": "Le milieu de [AC] a pour coordonnées la moyenne de celles de A et de C : leur somme divisée par deux, pas leur somme.",
+    "feedback": { "ar": [{ "ar": "النقطة هاذي لازم تكون في النص بين الزوز. شوف وين جات في الرسمة." }] },
+    "feedbackConfirmed": {
+      "ar": [{ "ar": "نسيت القسمة." }],
+      "math": "x_K = \\frac{x_A + x_C}{2}"
+    },
+    "trust": { "reviewed": false, "contentVersion": "mut-repere-0.1.0", "source": "authored", "status": "ok" }
+  },
+  {
+    "id": "mut.rep_no_root",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "A distance without its root: the sum of the squares given as the distance.",
+    "signature": "AB = 4² + 2² = 20",
+    "title": "La distance sans sa racine",
+    "why": "(x_B − x_A)² + (y_B − y_A)² donne AB² ; la distance AB est sa racine carrée.",
+    "feedback": { "ar": [{ "ar": "هذا مربّع الطول ولّا الطول؟" }] },
+    "feedbackConfirmed": {
+      "ar": [{ "ar": "هذاكا مربّع المسافة. باقي الجذر." }],
+      "math": "AB^2 = 20 \\quad AB = \\sqrt{20}"
+    },
+    "trust": { "reviewed": false, "contentVersion": "mut-repere-0.1.0", "source": "authored", "status": "ok" }
+  },
+  {
+    "id": "mut.rep_det_plus",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "The determinant written xy′ + x′y: the cross product with a plus.",
+    "signature": "det(→AB, →AC) = 4 × (−2) + 2 × 6",
+    "title": "Le déterminant avec un +",
+    "why": "det(→u, →v) = xy′ − yx′ : les deux produits en croix, le second retranché.",
+    "feedback": { "ar": [{ "ar": "شوف العلامة بين الجذاءين." }] },
+    "feedbackConfirmed": {
+      "ar": [{ "ar": "بين الجذاءين فما ناقص، موش زايد." }],
+      "math": "\\det(\\vec{u}, \\vec{v}) = xy' - yx'"
+    },
+    "trust": { "reviewed": false, "contentVersion": "mut-repere-0.1.0", "source": "authored", "status": "ok" }
+  }
+]

@@ -59,4 +59,16 @@ export const mathSide = {
   row: 'row',
   startEdge: (v => ({ left: v })) as Edge,
   endEdge: (v => ({ right: v })) as Edge,
+  /**
+   * A triangle pointing to the end of the math line (pack V1: the head of a
+   * vector's arrow): `long` from its base to its tip, `half` its half-height.
+   */
+  endPointer: (long: number, half: number, color: string): ViewStyle => ({
+    borderTopWidth: half,
+    borderBottomWidth: half,
+    borderLeftWidth: long,
+    borderTopColor: 'transparent',
+    borderBottomColor: 'transparent',
+    borderLeftColor: color,
+  }),
 } as const;

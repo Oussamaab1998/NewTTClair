@@ -30,8 +30,8 @@ import type { Args } from './templates';
 
 /**
  * The letters a line may be written with, besides the ones it already had (x,
- * n, k, m): the pad has a key for each. Capitals are not here: the line
- * readers keep them for their own use.
+ * n, k, m): the pad has a key for each. Capitals are not here: a step
+ * declares the few it uses (CAPITAL_LETTERS below, pack B2).
  */
 export const LINE_LETTERS: readonly string[] = [
   'a',
@@ -53,6 +53,41 @@ export const LINE_LETTERS: readonly string[] = [
   ...GREEK_LETTERS,
 ];
 
+/**
+ * Pack B2 (`line.capital_letters`): the capitals a step may declare as its
+ * own unknowns (X = x², a system in X and Y, a length L, a bound M, P =
+ * −5,5X + 92,2). The pad shows their keys only on that step. The other
+ * capitals stay the readers' own: A and C (counting), S (a set, Sₙ), E
+ * (floor), F and G (printed primitives), I, J, K (integrals, Iₙ), D
+ * (Cramer's determinant, a named line of a system step).
+ */
+export const CAPITAL_LETTERS: readonly string[] = ['X', 'Y', 'Z', 'L', 'M', 'P'];
+
+/** A letter a step may write with: a pad letter or a declared capital. */
+export const STEP_LETTERS: readonly string[] = [...LINE_LETTERS, ...CAPITAL_LETTERS];
+
+export const isCapital = (c: string): boolean => CAPITAL_LETTERS.includes(c);
+
+/**
+ * A capital a step declares must not be a name the same step already gives
+ * a meaning (an integral L, a printed name, a constant): the loader refuses
+ * the clash (EngineError).
+ */
+export function checkCapitalClash(names: readonly string[], args: Args, what: string): void {
+  const taken = new Set<string>();
+  for (const key of ['integrals', 'names', 'constants']) {
+    const v = args[key];
+    if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
+      Object.keys(v as Record<string, unknown>).forEach(k => taken.add(k));
+    }
+  }
+  for (const n of names) {
+    if (isCapital(n) && taken.has(n)) {
+      throw new EngineError(`${what}: the capital ${n} is already a name of this step`);
+    }
+  }
+}
+
 export interface LineLetter {
   name: string;
   /** Where a real letter is sampled («pour tout t ∈ [0, 1]», λ > 0); absent: ℝ. */
@@ -68,10 +103,11 @@ export type ConstantCases = readonly Readonly<Record<string, number>>[];
 export const constantNames = (cases: ConstantCases | undefined): string[] =>
   [...new Set((cases ?? []).flatMap(c => Object.keys(c)))];
 
-function letterName(v: unknown, what: string): string {
-  if (typeof v !== 'string' || !LINE_LETTERS.includes(v)) {
+function letterName(v: unknown, what: string, capitals = false): string {
+  const allowed = capitals ? STEP_LETTERS : LINE_LETTERS;
+  if (typeof v !== 'string' || !allowed.includes(v)) {
     throw new EngineError(
-      `${what} must be one of the pad's letters (${LINE_LETTERS.join(' ')})`,
+      `${what} must be one of the pad's letters (${allowed.join(' ')})`,
     );
   }
   return v;
@@ -92,7 +128,8 @@ export function lettersArg(args: Args, key = 'letters'): LineLetter[] | null {
   const out: LineLetter[] = v.map((item, i) => {
     const o: Record<string, unknown> =
       typeof item === 'string' ? { name: item } : (item as Record<string, unknown>) ?? {};
-    const name = letterName(o.name, `${key}[${i}].name`);
+    // Pack B2: a step's letters may be its declared capitals (X, Y, L).
+    const name = letterName(o.name, `${key}[${i}].name`, true);
     const letter: LineLetter = { name };
     if (o.on !== undefined) {
       letter.on = interval(o as Args, 'on');
@@ -121,6 +158,7 @@ export function lettersArg(args: Args, key = 'letters'): LineLetter[] | null {
   if (new Set(names).size !== names.length) {
     throw new EngineError(`template argument ${key} names a letter twice`);
   }
+  checkCapitalClash(names, args, `template argument ${key}`);
   return out;
 }
 

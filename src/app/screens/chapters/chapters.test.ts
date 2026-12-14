@@ -3,6 +3,7 @@ import { partKey } from '../../../state/doneParts';
 import { CURRICULUM } from '../../../content/curriculum';
 import { CATALOG } from '../../exercises';
 import { chapterList, chapterRow, startFilter } from './chapters';
+import { emptyTrackForTest } from './emptyClass.testHelper';
 import {
   STUDENT_CLASS_KEY,
   loadStudentClass,
@@ -87,17 +88,22 @@ describe('chapter list', () => {
   });
 
   it('classes without exercises yet: the programme only', () => {
-    // Found from the curriculum: D128 fills classes one by one.
-    const empty = CURRICULUM.tracks.filter(t =>
-      t.chapters.every(c => c.exercises.length === 0),
-    );
-    expect(empty.length).toBeGreaterThan(0);
-    for (const t of empty) {
-      for (const section of t.sections.length ? t.sections : [null]) {
-        const list = chapterList({ year: t.year, section }, new Set())!;
-        expect([list.track.id, list.available]).toEqual([list.track.id, []]);
-        expect(list.groups.length).toBeGreaterThan(3);
+    // Every class has exercises now (D128): 2ème is emptied for this test only.
+    const restore = emptyTrackForTest('2s-sc');
+    try {
+      const empty = CURRICULUM.tracks.filter(t =>
+        t.chapters.every(c => c.exercises.length === 0),
+      );
+      expect(empty.map(t => t.id)).toEqual(['2s-sc']);
+      for (const t of empty) {
+        for (const section of t.sections.length ? t.sections : [null]) {
+          const list = chapterList({ year: t.year, section }, new Set())!;
+          expect([list.track.id, list.available]).toEqual([list.track.id, []]);
+          expect(list.groups.length).toBeGreaterThan(3);
+        }
       }
+    } finally {
+      restore();
     }
   });
 

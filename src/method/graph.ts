@@ -26,7 +26,17 @@ import type { Rich } from '../content/schema';
 import type { ExprSpec } from './exprLine';
 import type { LimitSpec } from './limitLine';
 import type { RelationSpec } from './relationLine';
+import type { AreaBoard, AreaSpec } from './areaLine';
 import type { PlaceBoard, PlaceSpec } from './placeLine';
+import type { SystemSpec } from './systemLine';
+import type { PolySpec } from './polyLine';
+import type { TableBoard, TableSpec } from './tableLine';
+import type { IntervalBoard, IntervalSpec } from './intervalLine';
+import type { CircleBoard, CircleSpec } from './circleLine';
+import type { TrigSpec } from './trigLine';
+import type { ComplexSpec } from './complexLine';
+import { claimWordsOf, padPointsOf, type GeoClaimSpec } from './geoLine';
+import type { VectorSpec } from './vectorLine';
 
 export type Order = 'unordered' | 'ordered';
 /** A plan-card key of a template (the urn templates have total, fav, ratio). */
@@ -106,6 +116,65 @@ export interface GraphNode {
    * judged within half a grid step, never by value: `value` is 0.
    */
   place?: PlaceSpec;
+  /**
+   * An area step (pack D, `comp.AreaUnderCurve`): he closes the region by
+   * its four borders, or taps inside it; his line is the region
+   * (src/method/areaLine.ts), judged by its borders, never by value.
+   */
+  area?: AreaSpec;
+  /**
+   * A system step (pack B2, `line.system`): one equation per line, each a
+   * consequence of the system, finished by its solution set
+   * (src/method/systemLine.ts), never by value: `value` is 0.
+   */
+  system?: SystemSpec;
+  /**
+   * A trigonometry step (pack F): a measure of an angle with π (`line.angle`)
+   * or a trig equation down to its solution set (`tpl.trig`), judged by
+   * `judgeTrigLine` (src/method/trigLine.ts), never by value: `value` is 0.
+   */
+  trig?: TrigSpec;
+  /**
+   * A trinôme step (pack B2, `tpl.polynomial`): named quantities (Δ, x₁,
+   * S = {…}) and their calculation, each side checked by value against the
+   * engine (src/method/polyLine.ts): `value` is 0.
+   */
+  poly?: PolySpec;
+  /**
+   * A table step (pack B2, `comp.TableBuilder`): his table arrives as one
+   * line, judged row by row (src/method/tableLine.ts): `value` is 0.
+   */
+  table?: TableSpec;
+  /**
+   * An interval step (pack B2-line, `comp.IntervalBuilder`): his drawing on
+   * a graduated line arrives as one line (`[1;7/4]`), judged end by end
+   * (src/method/intervalLine.ts): `value` is 0.
+   */
+  interval?: IntervalSpec;
+  /**
+   * A circle step (pack F2, `comp.TrigCircle`): his points on the
+   * trigonometric circle arrive as one line (`A(-π/6) B(2π/3)`), judged point
+   * by point modulo 2π (src/method/circleLine.ts): `value` is 0.
+   */
+  circle?: CircleSpec;
+  /**
+   * A complex step (pack J, `line.complex`): a chain in i, the step's names
+   * and letters, judged by `judgeComplexLine` (src/method/complexLine.ts),
+   * never by value: `value` is 0.
+   */
+  complex?: ComplexSpec;
+  /**
+   * A claim step about a figure (pack G1, `tpl.geo_claims`): «(PQ) // (AD)»,
+   * «EBD isocèle en E», judged on the figure's positions
+   * (src/method/geoLine.ts), never by value: `value` is 0.
+   */
+  geoClaim?: GeoClaimSpec;
+  /**
+   * A vector step (pack V1, `line.vector`): a chain «→a = →b» on a figure,
+   * judged in each of its positions (src/method/vectorLine.ts), never by
+   * value: `value` is 0.
+   */
+  vector?: VectorSpec;
 }
 
 /**
@@ -117,7 +186,17 @@ export const isLineNode = (n: GraphNode): boolean =>
   n.expr !== undefined ||
   n.relation !== undefined ||
   n.limit !== undefined ||
-  n.place !== undefined;
+  n.place !== undefined ||
+  n.area !== undefined ||
+  n.system !== undefined ||
+  n.trig !== undefined ||
+  n.poly !== undefined ||
+  n.table !== undefined ||
+  n.interval !== undefined ||
+  n.circle !== undefined ||
+  n.complex !== undefined ||
+  n.geoClaim !== undefined ||
+  n.vector !== undefined;
 
 /** The keys a step's line needs beyond its letters (keys.ts `padLayers`). */
 export interface StepNotation {
@@ -174,6 +253,32 @@ export interface StepNotation {
   terms?: readonly string[];
   /** A placement step (pack C): the grid to place on, in place of the pad. */
   place?: PlaceBoard;
+  /** An area step (pack D): the figure to close the region on, in place of the pad. */
+  area?: AreaBoard;
+  /** Pack F: sin, cos and tan on the exact calculator (cos(π/12), sin(2a)). */
+  trig?: boolean;
+  /** Pack F2: an angle line, ≡ and the brackets of [2π] on the calculator. */
+  congruence?: boolean;
+  /** Pack F2: an equation line in x and k, ℤ and π on « f(x) ». */
+  integers?: boolean;
+  /** Pack F2: the pairs of vectors an angle line may write, as chips ((u,v), (-u,2v)); at most three. */
+  pairs?: readonly string[];
+  /** A table step (pack B2): the table to build, in place of the pad. */
+  table?: TableBoard;
+  /** An interval step (pack B2-line): the graduated line to draw on, in place of the pad. */
+  interval?: IntervalBoard;
+  /** A circle step (pack F2): the trigonometric circle to place points on, in place of the pad. */
+  circle?: CircleBoard;
+  /** Pack J: i, |□|, √, π, e^□ (keys.ts COMPLEX_ROW), only on a complex step. */
+  complex?: boolean;
+  /** Pack J4: the step's names z_A, z_B … as chips (src/lesson/worksheet/complexTiles.ts). */
+  complexNames?: readonly string[];
+  /**
+   * Pack G1: a line about a figure. Its point names as keys; on a value
+   * line the angle hat and ° (`angles`), on a claim line //, ⟂, ∈, the
+   * brackets and the nature words (`claims`).
+   */
+  geo?: { points: readonly string[]; angles?: boolean; claims?: boolean; words?: readonly string[]; vectors?: boolean; named?: readonly string[]; scalar?: boolean; greek?: readonly string[]; repere?: boolean; xy?: boolean };
 }
 
 export const MORE_FUNCTIONS = ['arctan', 'log', 'floor'] as const;
@@ -225,8 +330,123 @@ export function notationOf(n: GraphNode | undefined): StepNotation | null {
   if (n.place) {
     return { place: n.place.board };
   }
+  if (n.area) {
+    return { area: n.area.board };
+  }
+  if (n.table) {
+    return { table: n.table.board };
+  }
+  if (n.interval) {
+    return { interval: n.interval.board };
+  }
+  if (n.circle) {
+    return { circle: n.circle.board };
+  }
+  if (n.geoClaim) {
+    // Pack G1: a claim about the figure, with its points and the claim keys.
+    const words = claimWordsOf(n.geoClaim);
+    return { geo: { points: padPointsOf(n.geoClaim), claims: true, ...(words.length > 0 && { words }) } };
+  }
+  if (n.vector) {
+    // Pack V1: a vector line about the figure: its points, the → key, →0
+    // and the exercise's named vectors (mockup A «Flèche sur le pad»).
+    return {
+      geo: {
+        points: padPointsOf(n.vector),
+        vectors: true,
+        ...(n.vector.named && { named: Object.keys(n.vector.named) }),
+      },
+    };
+  }
+  if (n.expr?.geo?.rep) {
+    // Pack V2: a repère line: the points, → and the named vectors, then the
+    // column key, «;», x and y (an unknown point or an equation), √ and the power.
+    const rep = n.expr.geo.rep;
+    return {
+      exact: true,
+      geo: {
+        points: padPointsOf(n.expr.geo),
+        vectors: true,
+        repere: true,
+        ...((rep.unknown !== undefined || rep.free !== undefined) && { xy: true }),
+        ...(rep.named && { named: Object.keys(rep.named) }),
+      },
+    };
+  }
+  if (n.expr?.geo?.ps) {
+    // Pack V4: a scalar-product line: the points, → and →0, the named
+    // vectors and angles (θ), then ·, ‖□‖, cos, cos⁻¹, √, the power and π.
+    const ps = n.expr.geo.ps;
+    return {
+      exact: true,
+      geo: {
+        points: padPointsOf(n.expr.geo),
+        vectors: true,
+        scalar: true,
+        ...(ps.named && { named: Object.keys(ps.named) }),
+        ...(ps.angles && { greek: Object.keys(ps.angles) }),
+      },
+    };
+  }
+  if (n.expr?.geo) {
+    // Pack G1: a value line about the figure: the exact calculator, the
+    // points, the angle hat and °.
+    return { exact: true, geo: { points: padPointsOf(n.expr.geo), angles: true } };
+  }
+  if (n.poly) {
+    // Pack B2: Δ, a, b, c beside x (x₁ is x then 1), √ on « Fonctions »,
+    // the set keys for « S = {−1/2 ; 3} ».
+    return {
+      constants: ['Δ', ...Object.keys(n.poly.scope).filter(k => /^[abc]$/.test(k))],
+      ...(n.poly.setLabel && { sets: true }),
+    };
+  }
+  if (n.system) {
+    // Pack B2: the paper's unknowns (x and y, a b c, X and Y), the set keys
+    // for « S = {(2 ; −1)} ».
+    // Pack B2.1 (2026-12-12): the known capitals (X = |x|), the parameter m
+    // and Cramer's D get a key beside them.
+    const u = [
+      ...n.system.unknowns,
+      ...Object.keys(n.system.known ?? {}).filter(k => /^[A-Z]$/.test(k)),
+      ...(n.system.param ? [n.system.param.name] : []),
+      ...(n.system.cramer ? ['D'] : []),
+    ];
+    return {
+      ...(!(u.length === 1 && u[0] === 'x') && { realLetters: u }),
+      sets: true,
+    };
+  }
+  if (n.complex) {
+    // Pack J: the complex row; the step's one-letter names and letters (z, a,
+    // x, y, θ) take x's place.
+    const own = [
+      ...(n.complex.letters ?? []).map(l => l.name),
+      ...Object.keys(n.complex.names ?? {}),
+    ].filter(k => [...k].length === 1);
+    // z_A, z_B …: chips on the pad (complexTiles.ts), not one-letter keys.
+    const chips = Object.keys(n.complex.names ?? {}).filter(k => /^[a-z]_[A-Z0-9]$/.test(k));
+    return {
+      complex: true,
+      ...(own.length > 0 && { realLetters: own }),
+      ...(chips.length > 0 && { complexNames: chips }),
+    };
+  }
+  if (n.trig) {
+    // Pack F: an angle line on the calculator with π; an equation in x with
+    // k and the set keys (x = π/6 + 2kπ ∨ …, S = {…}).
+    return n.trig.kind === 'angle'
+      ? { exact: true, congruence: true, ...(n.trig.pairs && n.trig.pairs.length > 0 && { pairs: n.trig.pairs }) }
+      : { realLetters: ['x', 'k'], sets: true, integers: true };
+  }
   const fns = moreFunctionsOf(n);
-  const base = notationOfJudge(n);
+  const judged = notationOfJudge(n);
+  // Pack F: an exact value or a sign with cos, sin or tan gets their keys.
+  const base =
+    judged?.exact === true &&
+    /(?<![A-Za-z])(sin|cos|tan)\(/.test(JSON.stringify([n.expr ?? null, n.relation ?? null]))
+      ? { ...judged, trig: true }
+      : judged;
   return fns.length === 0 ? base : { ...(base ?? {}), functions: fns };
 }
 
@@ -301,6 +521,9 @@ function notationOfJudge(n: GraphNode): StepNotation | null {
     ...(r.kind === 'numbers' && { exact: true }),
     ...(r.kind === 'equiv' && r.set === true && { sets: true }),
     ...(r.variable !== undefined && { realLetters: [r.variable] }),
+    // Pack B2.4: a claim in a and b (regionLine.ts), a curve's image in x, y, X, Y.
+    ...(r.kind === 'region' && { realLetters: [...r.pair] }),
+    ...(r.kind === 'image' && { realLetters: ['x', 'y', 'X', 'Y'] }),
     ...(names.length > 0 && { names }),
     ...(others.length > 0 && { intLetters: others }),
     ...withConsts,
@@ -370,6 +593,26 @@ export function graphNotationOf(g: Graph | undefined): StepNotation | null {
     ...(constants.length > 0 && { constants }),
     ...(rootLetter !== undefined && { rootLetter }),
     ...(all.some(n => n.sets) && { sets: true }),
+    ...(all.some(n => n.trig) && { trig: true }),
+    ...(all.some(n => n.complex) && { complex: true }),
+    // Pack G1: the figure's points, the angle and claim keys of its lines.
+    ...(all.some(n => n.geo) && {
+      geo: {
+        points: [...new Set(all.flatMap(n => n.geo?.points ?? []))],
+        ...(all.some(n => n.geo?.angles) && { angles: true }),
+        ...(all.some(n => n.geo?.claims) && { claims: true }),
+        // Packs V1 and V4: the → key, the named vectors and angles, the scalar-product row.
+        ...(all.some(n => n.geo?.vectors) && { vectors: true }),
+        ...(all.some(n => n.geo?.scalar) && { scalar: true }),
+        ...(all.some(n => n.geo?.repere) && { repere: true }),
+        ...(all.some(n => n.geo?.xy) && { xy: true }),
+        ...(all.some(n => n.geo?.named) && { named: [...new Set(all.flatMap(n => n.geo?.named ?? []))] }),
+        ...(all.some(n => n.geo?.greek) && { greek: [...new Set(all.flatMap(n => n.geo?.greek ?? []))] }),
+        ...(all.some(n => n.geo?.words) && {
+          words: [...new Set(all.flatMap(n => n.geo?.words ?? []))],
+        }),
+      },
+    }),
   };
 }
 
@@ -385,15 +628,26 @@ export function lettersOfNode(n: GraphNode | undefined): 'x' | 'n' | null {
       ? null
       : n.expr.variable;
   }
-  if (n.limit !== undefined) {
+  if (n.limit !== undefined || n.system !== undefined || n.trig?.kind === 'solve' || n.poly !== undefined) {
     return 'x';
+  }
+  if (n.complex) {
+    // Pack J: a line in z, x, y or θ gets the letters' layer; a value line the calculator.
+    const named = [
+      ...(n.complex.letters ?? []).map(l => l.name),
+      ...Object.keys(n.complex.names ?? {}),
+    ];
+    return named.length > 0 ? 'x' : null;
   }
   const r = n.relation;
   if (r?.kind === 'equiv' && r.letters) {
     // A ⇔ chain on whole numbers (D126): written in n (and k, m).
     return 'n';
   }
-  return r && (r.kind === 'claim' || r.kind === 'equiv') ? 'x' : null;
+  return r &&
+    (r.kind === 'claim' || r.kind === 'equiv' || r.kind === 'region' || r.kind === 'image')
+    ? 'x'
+    : null;
 }
 
 export interface UrnSpec {

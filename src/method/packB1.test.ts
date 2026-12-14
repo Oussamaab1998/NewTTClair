@@ -330,7 +330,7 @@ describe('letter_lines in the paper letters', () => {
   });
 
   it('refuses a letter the pad has no key for, or named twice', () => {
-    expect(() => build('letter_lines', { letters: ['L'], ref: 'L', target: 'L' })).toThrow(
+    expect(() => build('letter_lines', { letters: ['I'], ref: 'I', target: 'I' })).toThrow(
       /pad's letters/,
     );
     expect(() => build('letter_lines', { letters: ['a', 'a'], ref: 'a', target: 'a' })).toThrow(
@@ -354,7 +354,7 @@ describe('fn_equiv and fn_relation in another letter', () => {
     expect(() =>
       build('fn_equiv', { variable: 'm', start: '4m-8=4', goals: ['m=4'], on: R }),
     ).toThrow();
-    expect(() => build('fn_equiv', { variable: 'L', start: 'L=1', goals: ['L=1'], on: R })).toThrow(
+    expect(() => build('fn_equiv', { variable: 'I', start: 'I=1', goals: ['I=1'], on: R })).toThrow(
       /variable must be/,
     );
   });

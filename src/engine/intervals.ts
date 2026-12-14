@@ -237,3 +237,68 @@ export function readSet(
 /** Does the text hold set notation (a set, «ou», ∈)? Lines without it read as before. */
 export const hasSetNotation = (text: string): boolean =>
   /[∅ℝ∪∈∨{}]/.test(text) || /[[\]]/.test(text);
+
+/**
+ * A set of couples or triples as the books write them (pack B2, systems):
+ * `{(2 ; √3) ; (−2 ; √3)}`, `{(3/2 ; 9)}`, `∅`, `{}`. Each tuple has `size`
+ * entries separated by «;» (or by «,» when no entry has a decimal comma:
+ * exactly `size` parts). Returns the tuples' entries as read by `readNumber`,
+ * or null when the text is not such a set. Nothing here decides a truth.
+ */
+export function readTupleSet(
+  text: string,
+  size: number,
+  readNumber: (t: string) => Node | null,
+): Node[][] | null {
+  const t = text.trim();
+  if (t === SET_EMPTY || t.replace(/\s+/g, '') === '{}') {
+    return [];
+  }
+  if (!t.startsWith('{') || !t.endsWith('}')) {
+    return null;
+  }
+  const items = splitFlat(t.slice(1, -1), ';');
+  if (!items || items.length === 0) {
+    return null;
+  }
+  const out: Node[][] = [];
+  for (const item of items) {
+    const tuple = tupleOf(item, size, readNumber);
+    if (!tuple) {
+      return null;
+    }
+    out.push(tuple);
+  }
+  return out;
+}
+
+/** One tuple «(a ; b)» (or «(a, b)» when that gives exactly `size` parts). */
+export function tupleOf(
+  text: string,
+  size: number,
+  readNumber: (t: string) => Node | null,
+): Node[] | null {
+  const t = text.trim();
+  if (!t.startsWith('(') || !t.endsWith(')')) {
+    return null;
+  }
+  const inner = t.slice(1, -1);
+  // The tuple's own parentheses removed, its parts never nest «(».
+  let parts = splitFlat(inner, ';');
+  if (!parts || parts.length !== size) {
+    const commas = inner.includes(';') ? null : splitFlat(inner, ',');
+    parts = commas && commas.length === size ? commas : null;
+  }
+  if (!parts || parts.some(p => p === '')) {
+    return null;
+  }
+  const out: Node[] = [];
+  for (const p of parts) {
+    const n = readNumber(p);
+    if (!n) {
+      return null;
+    }
+    out.push(n);
+  }
+  return out;
+}

@@ -1,0 +1,6322 @@
+{
+  "exerciseId": "4s-primitives-ex2",
+  "contentVersion": "4s-primitives-ex2-0.1.0",
+  "reviewed": false,
+  "ladders": {
+    "pr21a": {
+      "mpr21a.c_idea": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": " ضرب زوز "
+                },
+                {
+                  "fr": "facteurs"
+                },
+                {
+                  "ar": " فيهم "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": ": قاعدة "
+                },
+                {
+                  "fr": "le produit"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "F est le produit de deux facteurs en x : règle du produit."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "a"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "b"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "c"
+                },
+                {
+                  "ar": " أعداد: يتعاملو كيف أي عدد."
+                }
+              ],
+              "simple": "a, b et c sont des nombres : on les traite comme tout nombre."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "la fonction w"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "La fonction w :",
+              "math": "w(x) = (x^{2} + 3)\\sqrt{x}"
+            }
+          ],
+          "lines": [
+            {
+              "math": "u = x^{2} + 3 , \\; v = \\sqrt{x}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "زوز "
+                  },
+                  {
+                    "fr": "facteurs"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "Deux facteurs :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كل "
+              },
+              {
+                "fr": "facteur"
+              },
+              {
+                "ar": " يتشتقّ وحدو، والقاعدة تجمعهم."
+              }
+            ],
+            "simple": "Chaque facteur se dérive seul, et la règle les réunit."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار القاعدة متاع "
+              },
+              {
+                "fr": "F"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, choisis la règle pour F."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، شوف كيفاش "
+                },
+                {
+                  "fr": "les facteurs"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": " مربوطين."
+                }
+              ],
+              "simple": "Chez nous, regarde comment les facteurs de F sont reliés."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "w"
+                    },
+                    {
+                      "ar": " في كل "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "w′(x)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La pente de w en chaque x est w′(x)."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:(x^2+3)sqrt(x)",
+                  "name": "w",
+                  "x0": 1,
+                  "domain": [
+                    0.1,
+                    2.5
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w'(x) = 2x\\sqrt{x} + \\frac{x^{2} + 3}{2\\sqrt{x}}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "w"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de w et la tangente."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " تتحسب بقاعدة "
+                    },
+                    {
+                      "fr": "le produit"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La pente se calcule avec la règle du produit."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:(x^2+3)sqrt(x)",
+                  "name": "w",
+                  "x0": 1,
+                  "domain": [
+                    0.1,
+                    2.5
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "(uv)' = u'v + uv'",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من "
+                      },
+                      {
+                        "fr": "le cours"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Du cours :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "times",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نشتقّ كل "
+                },
+                {
+                  "fr": "facteur"
+                },
+                {
+                  "ar": " ونضربهم؟"
+                }
+              ],
+              "simple": "Je dérive chaque facteur et je les multiplie ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "la dérivée"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "produit"
+                    },
+                    {
+                      "ar": " فيها زوز "
+                    },
+                    {
+                      "fr": "termes"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : la dérivée d'un produit a deux termes."
+                }
+              ]
+            },
+            "misconception": "mut.pr2_product_as_product"
+          },
+          {
+            "id": "letters",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نشتقّ "
+                },
+                {
+                  "fr": "a"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "b"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "c"
+                },
+                {
+                  "ar": " زادة؟"
+                }
+              ],
+              "simple": "Je dérive aussi a, b et c ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: هوما أعداد، نشتقّو بالنسبة لـ "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " برك."
+                    }
+                  ],
+                  "simple": "Non : ce sont des nombres, on dérive seulement par rapport à x."
+                }
+              ]
+            }
+          },
+          {
+            "id": "domain",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " أكبر من "
+                },
+                {
+                  "fr": "moins un"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi x plus grand que moins un ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "باش اللي داخل "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " يكون "
+                    },
+                    {
+                      "fr": "strictement positif"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Pour que ce qui est sous la racine soit strictement positif."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr21a.c_compute": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "قاعدة "
+                },
+                {
+                  "fr": "le produit"
+                },
+                {
+                  "ar": "، من بعد نحطّو الكل على زوز ضرب "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La règle du produit, puis on met tout sur deux fois la racine."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نجمّعو "
+                },
+                {
+                  "fr": "les termes"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "x²"
+                },
+                {
+                  "ar": "، متاع "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "، والأعداد وحدهم."
+                }
+              ],
+              "simple": "On regroupe les termes en x², en x, et les nombres seuls."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "مع "
+                },
+                {
+                  "fr": "w"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Avec w :",
+              "math": "w(x) = (x^{2} + 3)\\sqrt{x}"
+            }
+          ],
+          "lines": [
+            {
+              "math": "w'(x) = 2x\\sqrt{x} + \\frac{x^{2} + 3}{2\\sqrt{x}} = \\frac{4x^{2} + x^{2} + 3}{2\\sqrt{x}} = \\frac{5x^{2} + 3}{2\\sqrt{x}}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نضربو "
+              },
+              {
+                "fr": "la racine carrée"
+              },
+              {
+                "ar": " في البسط والمقام باش نجمّعو."
+              }
+            ],
+            "simple": "On multiplie la racine au numérateur et au dénominateur pour réunir."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اكتب "
+              },
+              {
+                "fr": "F′(x)"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, écris F′(x)."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، كمّل اللي داخل "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " في الآخر."
+                }
+              ],
+              "simple": "Chez nous, complète ce qui est sous la racine à la fin."
+            }
+          ],
+          "fill": {
+            "template": "F'(x)=(2ax+b)sqrt(x+1)+(ax^2+bx+c)/(2sqrt(x+1))=(5ax^2+(4a+3b)x+2b+c)/(2sqrt({}))",
+            "chips": [
+              "x+1",
+              "x",
+              "2x+1"
+            ],
+            "answer": [
+              "x+1"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "w"
+                    },
+                    {
+                      "ar": " تتقرا على "
+                    },
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La pente de w se lit sur la tangente."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:(x^2+3)sqrt(x)",
+                  "name": "w",
+                  "x0": 1,
+                  "domain": [
+                    0.1,
+                    2.5
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w'(1) = \\frac{5 + 3}{2} = 4"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "w"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "la tangente"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de w et la tangente."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "w′(x)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La pente est w′(x)."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:(x^2+3)sqrt(x)",
+                  "name": "w",
+                  "x0": 1,
+                  "domain": [
+                    0.1,
+                    2.5
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "u\\sqrt{x} = \\frac{2ux}{2\\sqrt{x}}",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نجمّعو:"
+                      }
+                    ],
+                    "simple": "On réunit :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "half",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Quelle est la dérivée de la racine ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "واحد على زوز ضرب "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": "، والزوز ما يطيحش."
+                    }
+                  ],
+                  "simple": "Un sur deux fois la racine, et le deux ne tombe pas."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(\\sqrt{x + 2})' = \\frac{1}{2\\sqrt{x + 2}}"
+                }
+              ]
+            },
+            "misconception": "mut.pr2_sqrt_half"
+          },
+          {
+            "id": "same",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نحطّ "
+                },
+                {
+                  "fr": "le premier terme"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment mettre le premier terme au même dénominateur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو في زوز ضرب "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " البسط والمقام:"
+                    }
+                  ],
+                  "simple": "On multiplie numérateur et dénominateur par deux fois la racine :"
+                }
+              ],
+              "lines": [
+                {
+                  "math": "u\\sqrt{x + 2} = \\frac{2u(x + 2)}{2\\sqrt{x + 2}}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "end",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وقتاش نوقف؟"
+                }
+              ],
+              "simple": "Quand m'arrêter ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي نوصلو للعبارة المكتوبة في السؤال."
+                    }
+                  ],
+                  "simple": "Quand on arrive à l'expression écrite dans la question."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr21a.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الحساب متاعنا صحيح لكل "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "l'intervalle"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Notre calcul est valable pour tout x de l'intervalle."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "a"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "b"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "c"
+                },
+                {
+                  "ar": " مازالو حروف."
+                }
+              ],
+              "simple": "a, b et c sont encore des lettres."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "مع "
+                },
+                {
+                  "fr": "w"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Avec w :",
+              "math": "w'(x) = \\frac{5x^{2} + 3}{2\\sqrt{x}}"
+            }
+          ],
+          "lines": [
+            {
+              "math": "x > 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "صحيحة لكل "
+                  },
+                  {
+                    "fr": "x strictement positif"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "Vraie pour tout x strictement positif :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الخلاصة تعاود العبارة اللي وصلنالها."
+              }
+            ],
+            "simple": "La conclusion reprend l'expression trouvée."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الخلاصة."
+              }
+            ],
+            "simple": "Maintenant, choisis la conclusion."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، شوف شنوّة نعرفو وشنوّة مازال."
+                }
+              ],
+              "simple": "Chez nous, regarde ce qu'on sait et ce qui reste."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " صحيحة في كل "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La pente est juste en chaque point de la courbe."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:(x^2+3)sqrt(x)",
+                  "name": "w",
+                  "x0": 1,
+                  "domain": [
+                    0.1,
+                    2.5
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w'(2) = \\frac{23}{2\\sqrt{2}}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "w"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de w."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "العبارة متاع "
+                    },
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " تخدم في كل "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L'expression de la pente marche en chaque point."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:(x^2+3)sqrt(x)",
+                  "name": "w",
+                  "x0": 1,
+                  "domain": [
+                    0.1,
+                    2.5
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "\\text{calcul} \\Rightarrow \\text{expression écrite}",
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "Montrer que"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Montrer que :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "prim",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": " ولّات "
+                },
+                {
+                  "fr": "une primitive"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "F est-elle devenue une primitive de f ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "مازال: يلزم نلقاو "
+                    },
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": "، "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "c"
+                    },
+                    {
+                      "ar": " الأوّل."
+                    }
+                  ],
+                  "simple": "Pas encore : il faut d'abord trouver a, b et c."
+                }
+              ]
+            },
+            "misconception": "pr2_too_early"
+          },
+          {
+            "id": "all",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "العبارة صحيحة في صفر برك؟"
+                }
+              ],
+              "simple": "L'expression est juste seulement en zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: الحساب ما فيه حتى عدد معيّن لـ "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : le calcul n'utilise aucune valeur précise de x."
+                }
+              ]
+            }
+          },
+          {
+            "id": "copy",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجّم نكتب العبارة من غير حساب؟"
+                }
+              ],
+              "simple": "Je peux écrire l'expression sans calcul ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "Montrer que"
+                    },
+                    {
+                      "ar": " يطلب الحساب اللي يوصّل ليها."
+                    }
+                  ],
+                  "simple": "Non : « Montrer que » demande le calcul qui y mène."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "pr21b": {
+      "mpr21b.c_method": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "F une primitive"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " يعني "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": " هي "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "F est une primitive de f veut dire que la dérivée de F est f."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نفس "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": "، إذن "
+                },
+                {
+                  "fr": "les numérateurs"
+                },
+                {
+                  "ar": " يتساواو لكل "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Même dénominateur, donc les numérateurs sont égaux pour tout x."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "زوز "
+                },
+                {
+                  "fr": "polynômes"
+                },
+                {
+                  "ar": " متساويين لكل "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Deux polynômes égaux pour tout x :",
+              "math": "ax^{2} + bx + c = 3x^{2} - 7"
+            }
+          ],
+          "lines": [
+            {
+              "math": "a = 3 , \\; b = 0 , \\; c = -7",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نقارنو "
+                  },
+                  {
+                    "fr": "les coefficients"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "On identifie les coefficients :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كل "
+              },
+              {
+                "fr": "puissance"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "x"
+              },
+              {
+                "ar": " تعطي "
+              },
+              {
+                "fr": "équation"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Chaque puissance de x donne une équation."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الطريقة متاع "
+              },
+              {
+                "fr": "F"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, choisis la méthode pour F."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، اكتب "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": " بنفس "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "F′(x)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Chez nous, écris f(x) avec le même dénominateur que F′(x)."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "زوز عبارات متساويين لكل "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " يعطيو نفس "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Deux expressions égales pour tout x donnent la même courbe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:3x^2-7",
+                  "name": "p",
+                  "domain": [
+                    -2.5,
+                    2.5
+                  ],
+                  "range": [
+                    -8,
+                    12
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "\\frac{6x^{2} - 14}{2} = 3x^{2} - 7"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "p"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de p."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كل عبارة تساويها لكل "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " عندها نفس "
+                    },
+                    {
+                      "fr": "les coefficients"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Toute expression égale pour tout x a les mêmes coefficients."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:3x^2-7",
+                  "name": "p",
+                  "domain": [
+                    -2.5,
+                    2.5
+                  ],
+                  "range": [
+                    -8,
+                    12
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "\\frac{A}{D} = \\frac{B}{D} \\iff A = B",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "half",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نقارن مع "
+                },
+                {
+                  "fr": "x²"
+                },
+                {
+                  "ar": " ولا مع زوز ضرب "
+                },
+                {
+                  "fr": "x²"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Je compare avec x² ou avec deux fois x² ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "مع زوز ضرب "
+                    },
+                    {
+                      "fr": "x²"
+                    },
+                    {
+                      "ar": ": كي نكتبو "
+                    },
+                    {
+                      "fr": "f(x)"
+                    },
+                    {
+                      "ar": " على زوز ضرب "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Avec deux fois x² : quand on écrit f(x) sur deux fois la racine."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{u}{\\sqrt{v}} = \\frac{2u}{2\\sqrt{v}}"
+                }
+              ]
+            },
+            "misconception": "pr2_numerator_half"
+          },
+          {
+            "id": "one",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نعوّض "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بعدد واحد يكفي؟"
+                }
+              ],
+              "simple": "Remplacer x par un seul nombre suffit ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "équation"
+                    },
+                    {
+                      "ar": " وحدة ما تكفيش لثلاثة حروف."
+                    }
+                  ],
+                  "simple": "Non : une seule équation ne suffit pas pour trois lettres."
+                }
+              ]
+            },
+            "misconception": "pr2_one_value"
+          },
+          {
+            "id": "why",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "les coefficients"
+                },
+                {
+                  "ar": " يتساواو؟"
+                }
+              ],
+              "simple": "Pourquoi les coefficients sont égaux ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "زوز "
+                    },
+                    {
+                      "fr": "polynômes"
+                    },
+                    {
+                      "ar": " متساويين لكل "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " عندهم نفس "
+                    },
+                    {
+                      "fr": "les coefficients"
+                    },
+                    {
+                      "ar": ": هذي قاعدة من "
+                    },
+                    {
+                      "fr": "le cours"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Deux polynômes égaux pour tout x ont les mêmes coefficients : c'est une règle du cours."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr21b.c_solve": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نكتبو ثلاثة "
+                },
+                {
+                  "fr": "équations"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "x²"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "، والعدد وحدو."
+                }
+              ],
+              "simple": "On écrit trois équations : x², x, et le nombre seul."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نبداو بـ "
+                },
+                {
+                  "fr": "a"
+                },
+                {
+                  "ar": "، من بعد "
+                },
+                {
+                  "fr": "b"
+                },
+                {
+                  "ar": "، وفي الآخر "
+                },
+                {
+                  "fr": "c"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On commence par a, puis b, et à la fin c."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "le système"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Le système :",
+              "math": "7a = 3 , \\; 2a + b = 0 , \\; b + c = 0"
+            }
+          ],
+          "lines": [
+            {
+              "math": "a = \\frac{3}{7}"
+            },
+            {
+              "math": "b = -2a = -\\frac{6}{7}"
+            },
+            {
+              "math": "c = -b = \\frac{6}{7}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كل حرف نلقاوه يعاوننا على اللي بعدو."
+              }
+            ],
+            "simple": "Chaque lettre trouvée aide pour la suivante."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا حلّ "
+              },
+              {
+                "fr": "le système"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "F"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, résous le système de F."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، كمّل "
+                },
+                {
+                  "fr": "c"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le triplet"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Chez nous, complète c dans le triplet."
+            }
+          ],
+          "fill": {
+            "template": "S={(2/5;-8/15;{})}",
+            "chips": [
+              "16/15",
+              "-16/15",
+              "8/15"
+            ],
+            "answer": [
+              "16/15"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كل "
+                    },
+                    {
+                      "fr": "équation"
+                    },
+                    {
+                      "ar": " تعطي حرف."
+                    }
+                  ],
+                  "simple": "Chaque équation donne une lettre."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:3x^2-7",
+                  "name": "p",
+                  "domain": [
+                    -2.5,
+                    2.5
+                  ],
+                  "range": [
+                    -8,
+                    12
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "7a = 3 \\iff a = \\frac{3}{7}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "p"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de p."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "les coefficients"
+                    },
+                    {
+                      "ar": " متاعها:"
+                    }
+                  ],
+                  "simple": "Ses coefficients :"
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:3x^2-7",
+                  "name": "p",
+                  "domain": [
+                    -2.5,
+                    2.5
+                  ],
+                  "range": [
+                    -8,
+                    12
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "a \\to b \\to c",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من حرف لحرف:"
+                      }
+                    ],
+                    "simple": "D'une lettre à l'autre :"
+                  }
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو كل حرف في اللي بعدو."
+                  }
+                ],
+                "simple": "On remplace chaque lettre dans la suivante."
+              }
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "sign",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "b positif"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "négatif"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "b est positif ou négatif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعدّيو "
+                    },
+                    {
+                      "fr": "le terme"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": "، "
+                    },
+                    {
+                      "fr": "le signe"
+                    },
+                    {
+                      "ar": " يتبدّل."
+                    }
+                  ],
+                  "simple": "On passe le terme en a de l'autre côté, le signe change."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "2a + b = 0 \\iff b = -2a"
+                }
+              ]
+            },
+            "misconception": "pr2_coef_sign"
+          },
+          {
+            "id": "frac",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نقسم كسر على عدد؟"
+                }
+              ],
+              "simple": "Comment diviser une fraction par un nombre ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو "
+                    },
+                    {
+                      "fr": "le dénominateur"
+                    },
+                    {
+                      "ar": " في العدد."
+                    }
+                  ],
+                  "simple": "On multiplie le dénominateur par le nombre."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{6}{7} \\div 3 = \\frac{6}{21} = \\frac{2}{7}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكد؟"
+                }
+              ],
+              "simple": "Comment vérifier ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو الثلاثة أعداد في الثلاثة "
+                    },
+                    {
+                      "fr": "équations"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On remplace les trois nombres dans les trois équations."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr21b.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعوّضو "
+                },
+                {
+                  "fr": "a"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "b"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "c"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "F(x)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On remplace a, b et c dans F(x)."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "a"
+                },
+                {
+                  "ar": " قدّام "
+                },
+                {
+                  "fr": "x²"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "b"
+                },
+                {
+                  "ar": " قدّام "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": "، و "
+                },
+                {
+                  "fr": "c"
+                },
+                {
+                  "ar": " وحدو."
+                }
+              ],
+              "simple": "a devant x², b devant x, et c seul."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "مع الأعداد:"
+                }
+              ],
+              "simple": "Avec les nombres :",
+              "math": "a = \\frac{3}{7} , \\; b = -\\frac{6}{7} , \\; c = \\frac{6}{7}"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\frac{3}{7}x^{2} - \\frac{6}{7}x + \\frac{6}{7} = \\frac{3}{7}(x^{2} - 2x + 2)"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نجّمو نخرّجو كسر قدّام."
+              }
+            ],
+            "simple": "On peut sortir une fraction devant."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الخلاصة."
+              }
+            ],
+            "simple": "Maintenant, choisis la conclusion."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، حطّ كل حرف في بلاصتو."
+                }
+              ],
+              "simple": "Chez nous, mets chaque lettre à sa place."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العبارة بالأعداد تعطي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " وحدة."
+                    }
+                  ],
+                  "simple": "L'expression avec les nombres donne une seule courbe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:3x^2-7",
+                  "name": "p",
+                  "domain": [
+                    -2.5,
+                    2.5
+                  ],
+                  "range": [
+                    -8,
+                    12
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "p(0) = -7"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "p"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de p."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "le coefficient"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "x²"
+                    },
+                    {
+                      "ar": " يقول كيفاش تفتح."
+                    }
+                  ],
+                  "simple": "Le coefficient de x² dit comment elle s'ouvre."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:3x^2-7",
+                  "name": "p",
+                  "domain": [
+                    -2.5,
+                    2.5
+                  ],
+                  "range": [
+                    -8,
+                    12
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "ax^{2} + bx + c",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "البلايص:"
+                      }
+                    ],
+                    "simple": "Les places :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "moins"
+                },
+                {
+                  "ar": " قدّام "
+                },
+                {
+                  "fr": "b"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "J'écris un moins devant b ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه، "
+                    },
+                    {
+                      "fr": "b négatif"
+                    },
+                    {
+                      "ar": " هنا."
+                    }
+                  ],
+                  "simple": "Oui, b est négatif ici."
+                }
+              ]
+            },
+            "misconception": "pr2_coef_sign"
+          },
+          {
+            "id": "fact",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نخرّج كسر قدّام؟"
+                }
+              ],
+              "simple": "Pourquoi sortir une fraction devant ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "باش تولّي العبارة أصغر: نفس "
+                    },
+                    {
+                      "fr": "la fonction"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Pour avoir une expression plus courte : c'est la même fonction."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "\\frac{3}{7}x^{2} - \\frac{6}{7}x = \\frac{3}{7}(x^{2} - 2x)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "swap",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شكون قدّام "
+                },
+                {
+                  "fr": "x²"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Qui est devant x² ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": ": كيف في "
+                    },
+                    {
+                      "fr": "F(x)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "a : comme dans F(x)."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "pr22a": {
+      "mpr22a.c_form": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "la primitive"
+                },
+                {
+                  "ar": " معروفة من قبل: نزيدولها "
+                },
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La primitive est connue avant : on lui ajoute k."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الشرط يعطي "
+                },
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La condition donne k."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "une primitive"
+                },
+                {
+                  "ar": " معروفة:"
+                }
+              ],
+              "simple": "Une primitive connue :",
+              "math": "W(x) = (x + 5)\\sqrt{x + 1}"
+            }
+          ],
+          "lines": [
+            {
+              "math": "W(x) + k",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "les primitives"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "Les primitives :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "ما نعاودوش نحسبو "
+              },
+              {
+                "fr": "la primitive"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On ne recalcule pas la primitive."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الطريقة متاع "
+              },
+              {
+                "fr": "H"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, choisis la méthode pour H."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، شوف شنوّة لقينا في السؤال اللي قبل."
+                }
+              ],
+              "simple": "Chez nous, regarde ce qu'on a trouvé à la question d'avant."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " هذي ما تتعدّاش بصفر في صفر."
+                    }
+                  ],
+                  "simple": "Cette courbe ne passe pas par zéro en zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x+5)sqrt(x+1)",
+                  "name": "W",
+                  "domain": [
+                    -0.9,
+                    3
+                  ],
+                  "range": [
+                    0,
+                    17
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "W(0) = 5",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "في صفر:"
+                      }
+                    ],
+                    "simple": "En zéro :"
+                  }
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "إذن يلزم "
+                  },
+                  {
+                    "fr": "k"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Donc il faut k."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "W"
+                    },
+                    {
+                      "ar": " بلا "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de W sans k."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نهبّطوها حتى تتعدّى بصفر."
+                    }
+                  ],
+                  "simple": "On la descend jusqu'à passer par zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x+5)sqrt(x+1)",
+                  "name": "W",
+                  "domain": [
+                    -0.9,
+                    3
+                  ],
+                  "range": [
+                    0,
+                    17
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "H(x) = W(x) + k",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "forget",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": " ما تكفيش؟"
+                }
+              ],
+              "simple": "F ne suffit pas ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نجرّبوها في صفر: ما تعطيش صفر. لذا نزيدو "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On l'essaie en zéro : elle ne donne pas zéro. D'où le k."
+                }
+              ]
+            },
+            "misconception": "pr2_forget_constant"
+          },
+          {
+            "id": "on_f",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نزيد "
+                },
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " ولا لـ "
+                },
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "J'ajoute k à f ou à F ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لـ "
+                    },
+                    {
+                      "fr": "F"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "les primitives"
+                    },
+                    {
+                      "ar": " يتفرّقو بعدد."
+                    }
+                  ],
+                  "simple": "À F : les primitives diffèrent d'un nombre."
+                }
+              ]
+            },
+            "misconception": "pr2_primitive_vs_function"
+          },
+          {
+            "id": "why_k",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش "
+                },
+                {
+                  "fr": "les primitives"
+                },
+                {
+                  "ar": " يتفرّقو بعدد برك؟"
+                }
+              ],
+              "simple": "Pourquoi les primitives ne diffèrent que d'un nombre ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la dérivée"
+                    },
+                    {
+                      "ar": " متاع الفرق صفر، إذن الفرق عدد ثابت."
+                    }
+                  ],
+                  "simple": "La dérivée de la différence est nulle, donc la différence est constante."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr22a.c_constant": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعوّضو "
+                },
+                {
+                  "fr": "x"
+                },
+                {
+                  "ar": " بصفر، ونكتبو اللي يساوي صفر."
+                }
+              ],
+              "simple": "On remplace x par zéro, et on écrit que cela vaut zéro."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "نحلّو باش نلقاو "
+                },
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On résout pour trouver k."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " تتنحّى في صفر:"
+                }
+              ],
+              "simple": "V s'annule en zéro :",
+              "math": "V(x) = W(x) + k , \\; V(0) = 0"
+            }
+          ],
+          "lines": [
+            {
+              "math": "W(0) + k = 5 + k = 0"
+            },
+            {
+              "math": "k = -5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "k"
+              },
+              {
+                "ar": " تجي بعكس "
+              },
+              {
+                "fr": "le signe"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "k vient avec le signe opposé."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اكتب "
+              },
+              {
+                "fr": "la valeur"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "k"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, écris la valeur de k."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، كمّل الكسر."
+                }
+              ],
+              "simple": "Chez nous, complète la fraction."
+            }
+          ],
+          "fill": {
+            "template": "-{}/15",
+            "chips": [
+              "16",
+              "8",
+              "2"
+            ],
+            "answer": [
+              "16"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تهبط بخمسة حتى تتعدّى بصفر."
+                    }
+                  ],
+                  "simple": "La courbe descend de cinq jusqu'à passer par zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x+5)sqrt(x+1)-5",
+                  "name": "V",
+                  "domain": [
+                    -0.9,
+                    3
+                  ],
+                  "range": [
+                    -5.5,
+                    12
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "5 + k = 0 \\iff k = -5"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " بعد ما زدنا "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe après avoir ajouté k."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "تتعدّى بصفر في صفر."
+                    }
+                  ],
+                  "simple": "Elle passe par zéro en zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x+5)sqrt(x+1)-5",
+                  "name": "V",
+                  "domain": [
+                    -0.9,
+                    3
+                  ],
+                  "range": [
+                    -5.5,
+                    12
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "W(a) + k = 0 \\iff k = -W(a)",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "sign",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "k positive"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "négative"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "k est positif ou négatif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نحلّو: "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": " تجي بعكس "
+                    },
+                    {
+                      "fr": "le signe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "F(0)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On résout : k a le signe opposé à F(0)."
+                }
+              ]
+            },
+            "misconception": "mut.pr2_constant_sign"
+          },
+          {
+            "id": "calc",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نحسب "
+                },
+                {
+                  "fr": "F(0)"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Comment calculer F(0) ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " بصفر، خطوة بخطوة: "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " متاع واحد هي واحد."
+                    }
+                  ],
+                  "simple": "On remplace x par zéro, pas à pas : la racine de un vaut un."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(0 + 5)\\sqrt{0 + 1} = 5"
+                }
+              ]
+            }
+          },
+          {
+            "id": "k_eq",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "k ="
+                },
+                {
+                  "ar": " ولا العدد برك؟"
+                }
+              ],
+              "simple": "J'écris k = ou seulement le nombre ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد برك: "
+                    },
+                    {
+                      "fr": "k ="
+                    },
+                    {
+                      "ar": " مكتوبة قبل الخانة."
+                    }
+                  ],
+                  "simple": "Le nombre seul : k = est écrit avant la case."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr22a.c_result": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نرجّعو "
+                },
+                {
+                  "fr": "la valeur"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "F + k"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On remet la valeur de k dans F + k."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "العبارة متاع "
+                },
+                {
+                  "fr": "F(x)"
+                },
+                {
+                  "ar": " تبقى كيف ما هي."
+                }
+              ],
+              "simple": "L'expression de F(x) reste telle quelle."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": " معروفة:"
+                }
+              ],
+              "simple": "k est connue :",
+              "math": "k = -5"
+            }
+          ],
+          "lines": [
+            {
+              "math": "V(x) = (x + 5)\\sqrt{x + 1} - 5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "la primitive"
+              },
+              {
+                "ar": " هذي وحدة برك."
+              }
+            ],
+            "simple": "Cette primitive est unique."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اكتب "
+              },
+              {
+                "fr": "H(x)"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, écris H(x)."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، كمّل العدد اللي ننقّصوه."
+                }
+              ],
+              "simple": "Chez nous, complète le nombre qu'on retire."
+            }
+          ],
+          "fill": {
+            "template": "H(x)=(2/15)(3x^2-4x+8)sqrt(x+1)-{}",
+            "chips": [
+              "16/15",
+              "15/16",
+              "8/15"
+            ],
+            "answer": [
+              "16/15"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "V"
+                    },
+                    {
+                      "ar": " تتعدّى بصفر في صفر."
+                    }
+                  ],
+                  "simple": "La courbe de V passe par zéro en zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x+5)sqrt(x+1)-5",
+                  "name": "V",
+                  "domain": [
+                    -0.9,
+                    3
+                  ],
+                  "range": [
+                    -5.5,
+                    12
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "V(0) = 5 - 5 = 0"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "V"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de V."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نفس "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "W"
+                    },
+                    {
+                      "ar": "، مهبّطة."
+                    }
+                  ],
+                  "simple": "La même courbe que W, descendue."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x+5)sqrt(x+1)-5",
+                  "name": "V",
+                  "domain": [
+                    -0.9,
+                    3
+                  ],
+                  "range": [
+                    -5.5,
+                    12
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "H(x) = F(x) + k",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "sign",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب "
+                },
+                {
+                  "fr": "plus"
+                },
+                {
+                  "ar": " ولا "
+                },
+                {
+                  "fr": "moins"
+                },
+                {
+                  "ar": " قدّام الكسر؟"
+                }
+              ],
+              "simple": "J'écris plus ou moins devant la fraction ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "moins"
+                    },
+                    {
+                      "ar": ": "
+                    },
+                    {
+                      "fr": "k négative"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Moins : k est négatif."
+                }
+              ]
+            },
+            "misconception": "mut.pr2_constant_sign"
+          },
+          {
+            "id": "dev",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "لازم ننشر "
+                },
+                {
+                  "fr": "F(x)"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Il faut développer F(x) ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: نخلّيو العبارة كيف ما هي ونزيدو "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : on garde l'expression telle quelle et on ajoute k."
+                }
+              ]
+            }
+          },
+          {
+            "id": "check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكد؟"
+                }
+              ],
+              "simple": "Comment vérifier ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو صفر في "
+                    },
+                    {
+                      "fr": "H"
+                    },
+                    {
+                      "ar": ": لازم تعطي صفر."
+                    }
+                  ],
+                  "simple": "On remplace par zéro dans H : on doit obtenir zéro."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr22a.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "شرط واحد يعطي "
+                },
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": " وحدة، إذن "
+                },
+                {
+                  "fr": "primitive"
+                },
+                {
+                  "ar": " وحدة."
+                }
+              ],
+              "simple": "Une condition donne un seul k, donc une seule primitive."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الشرط يحكي على "
+                },
+                {
+                  "fr": "la primitive"
+                },
+                {
+                  "ar": " في صفر."
+                }
+              ],
+              "simple": "La condition parle de la primitive en zéro."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " تتنحّى في صفر:"
+                }
+              ],
+              "simple": "V s'annule en zéro :",
+              "math": "V(0) = 0"
+            }
+          ],
+          "lines": [
+            {
+              "math": "k = -5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "k"
+              },
+              {
+                "ar": " أخرى تعطي "
+              },
+              {
+                "fr": "la valeur"
+              },
+              {
+                "ar": " أخرى في صفر."
+              }
+            ],
+            "simple": "Un autre k donne une autre valeur en zéro."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الخلاصة."
+              }
+            ],
+            "simple": "Maintenant, choisis la conclusion."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، اقرا الشرط مرّة أخرى."
+                }
+              ],
+              "simple": "Chez nous, relis la condition."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "وحدة برك من "
+                    },
+                    {
+                      "fr": "les courbes"
+                    },
+                    {
+                      "ar": " تتعدّى بصفر في صفر."
+                    }
+                  ],
+                  "simple": "Une seule des courbes passe par zéro en zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x+5)sqrt(x+1)-5",
+                  "name": "V",
+                  "domain": [
+                    -0.9,
+                    3
+                  ],
+                  "range": [
+                    -5.5,
+                    12
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "V(0) = 0"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " الوحيدة اللي تتعدّى بصفر."
+                    }
+                  ],
+                  "simple": "Voici la seule courbe qui passe par zéro."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "كان نطلّعوها، تخرج على الشرط."
+                    }
+                  ],
+                  "simple": "Si on la monte, elle quitte la condition."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(x+5)sqrt(x+1)-5",
+                  "name": "V",
+                  "domain": [
+                    -0.9,
+                    3
+                  ],
+                  "range": [
+                    -5.5,
+                    12
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "H(a) = 0",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "شرط واحد:"
+                      }
+                    ],
+                    "simple": "Une condition :"
+                  }
+                }
+              ],
+              "note": {
+                "ar": [
+                  {
+                    "ar": "يعطي "
+                  },
+                  {
+                    "fr": "primitive"
+                  },
+                  {
+                    "ar": " وحدة."
+                  }
+                ],
+                "simple": "Elle donne une seule primitive."
+              }
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "all",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "les primitives"
+                },
+                {
+                  "ar": " الكل يتنحّاو في صفر؟"
+                }
+              ],
+              "simple": "Toutes les primitives s'annulent en zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: كي نزيدو واحد، "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " تولّي واحد."
+                    }
+                  ],
+                  "simple": "Non : en ajoutant un, la valeur devient un."
+                }
+              ]
+            },
+            "misconception": "pr2_unique"
+          },
+          {
+            "id": "F",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": " زادة تتنحّى في صفر؟"
+                }
+              ],
+              "simple": "F s'annule aussi en zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "F(0)"
+                    },
+                    {
+                      "ar": " موش صفر، لذا زدنا "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : F(0) n'est pas zéro, c'est pour ça qu'on a ajouté k."
+                }
+              ]
+            },
+            "misconception": "pr2_forget_constant"
+          },
+          {
+            "id": "unique",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش وحدة برك؟"
+                }
+              ],
+              "simple": "Pourquoi une seule ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": " تتحسب بطريقة وحدة."
+                    }
+                  ],
+                  "simple": "k se calcule d'une seule façon."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "pr22b": {
+      "mpr22b.c_sign": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "H une primitive"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " متاعها هي "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "، بلا حساب."
+                }
+              ],
+              "simple": "H est une primitive de f : sa dérivée est f, sans calcul."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " يعطي الاتجاه متاع "
+                },
+                {
+                  "fr": "H"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le signe de f donne le sens de variation de H."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "une primitive"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "x²"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Une primitive de x² :",
+              "math": "g(x) = \\frac{x^{3}}{3} , \\; g'(x) = x^{2}"
+            }
+          ],
+          "lines": [
+            {
+              "math": "x^{2} \\geq 0",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "la dérivée positive"
+                  },
+                  {
+                    "ar": ":"
+                  }
+                ],
+                "simple": "La dérivée est positive :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "la dérivée positive"
+              },
+              {
+                "ar": " إذن "
+              },
+              {
+                "fr": "la fonction"
+              },
+              {
+                "ar": " تطلع."
+              }
+            ],
+            "simple": "Dérivée positive, donc la fonction monte."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الجملة على "
+              },
+              {
+                "fr": "H′"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, choisis la phrase sur H′."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، اقرا "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " متاع البسط والمقام متاع "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Chez nous, lis le signe du numérateur et du dénominateur de f(x)."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تطلع ديما: "
+                    },
+                    {
+                      "fr": "la dérivée positive"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La courbe monte toujours : la dérivée est positive."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x^3-8",
+                  "name": "g",
+                  "domain": [
+                    -1,
+                    3
+                  ],
+                  "range": [
+                    -10,
+                    19
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ],
+                  "colorBySign": true
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "g'(x) = 3x^{2} \\geq 0"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de g."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "تطلع ديما، و "
+                    },
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " صفر في "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": " واحد برك."
+                    }
+                  ],
+                  "simple": "Elle monte toujours, et la pente est nulle en un seul point."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x^3-8",
+                  "name": "g",
+                  "domain": [
+                    -1,
+                    3
+                  ],
+                  "range": [
+                    -10,
+                    19
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ],
+                  "colorBySign": true
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "H' = f \\geq 0 \\Rightarrow H \\nearrow",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "again",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "لازم نشتقّ العبارة متاع "
+                },
+                {
+                  "fr": "H(x)"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Il faut dériver l'expression de H(x) ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "H une primitive"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": "، إذن "
+                    },
+                    {
+                      "fr": "H′"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : H est une primitive de f, donc H′ est f."
+                }
+              ]
+            },
+            "misconception": "pr2_derive_again"
+          },
+          {
+            "id": "sq",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "x²"
+                },
+                {
+                  "ar": " تولّي "
+                },
+                {
+                  "fr": "négative"
+                },
+                {
+                  "ar": " كي "
+                },
+                {
+                  "fr": "x négatif"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "x² devient négatif quand x est négatif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "carré"
+                    },
+                    {
+                      "ar": " ديما "
+                    },
+                    {
+                      "fr": "positif"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : un carré est toujours positif."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(-3)^{2} = 9"
+                }
+              ]
+            },
+            "misconception": "pr2_square_negative"
+          },
+          {
+            "id": "root",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "و "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " اللي في "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Et la racine au dénominateur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "strictement positive"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "l'intervalle"
+                    },
+                    {
+                      "ar": ": ما تبدّلش "
+                    },
+                    {
+                      "fr": "le signe"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Strictement positive sur l'intervalle : elle ne change pas le signe."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr22b.c_ends": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الشرط مكتوب في السؤال: "
+                },
+                {
+                  "fr": "H"
+                },
+                {
+                  "ar": " تتنحّى في صفر."
+                }
+              ],
+              "simple": "La condition est dans l'énoncé : H s'annule en zéro."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "هذا "
+                },
+                {
+                  "fr": "la valeur"
+                },
+                {
+                  "ar": " اللي تفرّق بين "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " قبل وبعد."
+                }
+              ],
+              "simple": "C'est la valeur qui sépare le signe avant et après."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "la fonction g"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "La fonction g :",
+              "math": "g(x) = x^{3} - 8"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(2) = 8 - 8 = 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "تتنحّى في زوز:"
+                  }
+                ],
+                "simple": "Elle s'annule en deux :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " اللي تتنحّى فيه هو الحدّ بين "
+              },
+              {
+                "fr": "les signes"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le point où elle s'annule sépare les signes."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار "
+              },
+              {
+                "fr": "la valeur"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "H"
+              },
+              {
+                "ar": " في صفر."
+              }
+            ],
+            "simple": "Maintenant, choisis la valeur de H en zéro."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، اقرا كيفاش عرّفنا "
+                },
+                {
+                  "fr": "H"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Chez nous, relis comment H est définie."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تتعدّى بصفر في "
+                    },
+                    {
+                      "fr": "point"
+                    },
+                    {
+                      "ar": " واحد."
+                    }
+                  ],
+                  "simple": "La courbe passe par zéro en un seul point."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x^3-8",
+                  "name": "g",
+                  "domain": [
+                    -1,
+                    3
+                  ],
+                  "range": [
+                    -10,
+                    19
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ],
+                  "colorBySign": true
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "g(2) = 0"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de g."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " المعلّم هو وين تتنحّى."
+                    }
+                  ],
+                  "simple": "Le point marqué est là où elle s'annule."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x^3-8",
+                  "name": "g",
+                  "domain": [
+                    -1,
+                    3
+                  ],
+                  "range": [
+                    -10,
+                    19
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ],
+                  "colorBySign": true
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "g(a) = 0",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نقراو الشرط:"
+                      }
+                    ],
+                    "simple": "On lit la condition :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "f0",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": " تتنحّى في صفر زادة: هي اللي تعطي؟"
+                }
+              ],
+              "simple": "f s'annule aussi en zéro : c'est elle qui compte ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "H"
+                    },
+                    {
+                      "ar": ". "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "H"
+                    },
+                    {
+                      "ar": " من الشرط."
+                    }
+                  ],
+                  "simple": "Non : f est la pente de H. La valeur de H vient de la condition."
+                }
+              ]
+            },
+            "misconception": "pr2_condition_on_f"
+          },
+          {
+            "id": "F0",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "H(0)"
+                },
+                {
+                  "ar": " هي "
+                },
+                {
+                  "fr": "F(0)"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "H(0) est F(0) ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "H"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "F"
+                    },
+                    {
+                      "ar": " زايد "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "، و "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": " مختارة باش تعطي صفر."
+                    }
+                  ],
+                  "simple": "Non : H est F plus k, et k est choisi pour donner zéro."
+                }
+              ]
+            },
+            "misconception": "pr2_forget_constant"
+          },
+          {
+            "id": "calc",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "لازم نحسب "
+                },
+                {
+                  "fr": "H(0)"
+                },
+                {
+                  "ar": " بالعبارة؟"
+                }
+              ],
+              "simple": "Il faut calculer H(0) avec l'expression ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "H"
+                    },
+                    {
+                      "ar": " معرّفة بالشرط هذا."
+                    }
+                  ],
+                  "simple": "Non : H est définie par cette condition."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr22b.c_table": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "H"
+                },
+                {
+                  "ar": " تطلع ديما، وتتنحّى في صفر."
+                }
+              ],
+              "simple": "H monte toujours, et s'annule en zéro."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "قبل صفر "
+                },
+                {
+                  "fr": "négative"
+                },
+                {
+                  "ar": "، من بعد صفر "
+                },
+                {
+                  "fr": "positive"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Avant zéro, négative ; après zéro, positive."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "la fonction g"
+                },
+                {
+                  "ar": " تطلع، وتتنحّى في زوز:"
+                }
+              ],
+              "simple": "La fonction g monte, et s'annule en deux :",
+              "math": "g(2) = 0"
+            }
+          ],
+          "lines": [
+            {
+              "math": "x < 2 \\Rightarrow g(x) < g(2) = 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "قبل زوز:"
+                  }
+                ],
+                "simple": "Avant deux :"
+              }
+            },
+            {
+              "math": "x > 2 \\Rightarrow g(x) > g(2) = 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "من بعد زوز:"
+                  }
+                ],
+                "simple": "Après deux :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الاتجاه و "
+              },
+              {
+                "fr": "la valeur"
+              },
+              {
+                "ar": " في "
+              },
+              {
+                "fr": "point"
+              },
+              {
+                "ar": " يعطيو "
+              },
+              {
+                "fr": "le signe"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le sens de variation et la valeur en un point donnent le signe."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا ركّب البرهان متاع "
+              },
+              {
+                "fr": "H"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, construis la preuve pour H."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، عندك "
+                },
+                {
+                  "fr": "H′"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "H(0)"
+                },
+                {
+                  "ar": ": ركّب البرهان جملة بجملة."
+                }
+              ],
+              "simple": "Chez nous, tu as H′ et H(0) : construis la preuve phrase par phrase."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تحت قبل "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "، وفوق من بعدو."
+                    }
+                  ],
+                  "simple": "La courbe est en dessous avant le point, et au-dessus après."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x^3-8",
+                  "name": "g",
+                  "domain": [
+                    -1,
+                    3
+                  ],
+                  "range": [
+                    -10,
+                    19
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ],
+                  "colorBySign": true
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "g(1) = -7 < 0 , \\; g(3) = 19 > 0"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "g"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de g."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الألوان يوريو "
+                    },
+                    {
+                      "fr": "le signe"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Les couleurs montrent le signe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x^3-8",
+                  "name": "g",
+                  "domain": [
+                    -1,
+                    3
+                  ],
+                  "range": [
+                    -10,
+                    19
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2,
+                      "showValue": true
+                    }
+                  ],
+                  "colorBySign": true
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "g \\nearrow , \\; g(a) = 0 \\Rightarrow g < 0 \\text{ avant } a , \\; g > 0 \\text{ après } a",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "pos",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "H"
+                },
+                {
+                  "ar": " تطلع، إذن "
+                },
+                {
+                  "fr": "positive"
+                },
+                {
+                  "ar": " ديما؟"
+                }
+              ],
+              "simple": "H monte, donc toujours positive ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: قبل صفر هي أصغر من "
+                    },
+                    {
+                      "fr": "H(0)"
+                    },
+                    {
+                      "ar": "، يعني "
+                    },
+                    {
+                      "fr": "négative"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : avant zéro elle est plus petite que H(0), donc négative."
+                }
+              ]
+            },
+            "misconception": "pr2_increasing_positive"
+          },
+          {
+            "id": "car",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة "
+                },
+                {
+                  "fr": "car"
+                },
+                {
+                  "ar": " متاع كل جملة؟"
+                }
+              ],
+              "simple": "Quel est le « car » de chaque phrase ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "قاعدة من "
+                    },
+                    {
+                      "fr": "le cours"
+                    },
+                    {
+                      "ar": "، ولا جملة قبلها، ولا الشرط اللي في السؤال."
+                    }
+                  ],
+                  "simple": "Une règle du cours, une phrase d'avant, ou la condition de l'énoncé."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zero",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وفي صفر بالضبط؟"
+                }
+              ],
+              "simple": "Et exactement en zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "H(0)"
+                    },
+                    {
+                      "ar": " صفر: لا "
+                    },
+                    {
+                      "fr": "positive"
+                    },
+                    {
+                      "ar": " لا "
+                    },
+                    {
+                      "fr": "négative"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "H(0) vaut zéro : ni positive ni négative."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "pr23": {
+      "mpr23.c_form": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نقسمو الكسر على زوز كسور، كل واحد بنفس "
+                },
+                {
+                  "fr": "le dénominateur"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On coupe la fraction en deux fractions, chacune avec le même dénominateur."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الكسر الأوّل هو "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La première fraction est f(x)."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "la fonction q"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "La fonction q :",
+              "math": "q(x) = \\frac{x + 3}{\\sqrt{x + 2}}"
+            }
+          ],
+          "lines": [
+            {
+              "math": "\\frac{x + 3}{\\sqrt{x + 2}} = \\frac{x}{\\sqrt{x + 2}} + \\frac{3}{\\sqrt{x + 2}}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كل "
+              },
+              {
+                "fr": "terme"
+              },
+              {
+                "ar": " من البسط يبقى بـ "
+              },
+              {
+                "fr": "le dénominateur"
+              },
+              {
+                "ar": " متاعو."
+              }
+            ],
+            "simple": "Chaque terme du numérateur garde son dénominateur."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اكتب "
+              },
+              {
+                "fr": "k"
+              },
+              {
+                "ar": " بـ "
+              },
+              {
+                "fr": "f"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, écris k avec f."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، شوف وين "
+                },
+                {
+                  "fr": "f(x)"
+                },
+                {
+                  "ar": " داخل "
+                },
+                {
+                  "fr": "k(x)"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Chez nous, regarde où se trouve f(x) dans k(x)."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "une primitive"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "un sur la racine carrée"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " مضروبة."
+                    }
+                  ],
+                  "simple": "Une primitive de un sur la racine est une racine multipliée."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:6sqrt(x+2)",
+                  "name": "w",
+                  "x0": 2,
+                  "domain": [
+                    -1.5,
+                    4
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "\\frac{3}{\\sqrt{x + 2}} = 3 \\times \\frac{1}{\\sqrt{x + 2}}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "w"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de w."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " متاعها هي الكسر."
+                    }
+                  ],
+                  "simple": "Sa pente est la fraction."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:6sqrt(x+2)",
+                  "name": "w",
+                  "x0": 2,
+                  "domain": [
+                    -1.5,
+                    4
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "\\frac{A - B}{D} = \\frac{A}{D} - \\frac{B}{D}",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نقسمو الكسر:"
+                      }
+                    ],
+                    "simple": "On coupe la fraction :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "two",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الزوز يبقى وحدو؟"
+                }
+              ],
+              "simple": "Le deux reste seul ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: هو زادة مقسوم على "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : il est aussi divisé par la racine."
+                }
+              ]
+            },
+            "misconception": "pr2_split_wrong"
+          },
+          {
+            "id": "quot",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "ناخذ "
+                },
+                {
+                  "fr": "une primitive"
+                },
+                {
+                  "ar": " للبسط وللمقام؟"
+                }
+              ],
+              "simple": "Je prends une primitive du numérateur et du dénominateur ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: ما فماش قاعدة هكّا. نكتبو مجموع متاع أشكال نعرفوهم."
+                    }
+                  ],
+                  "simple": "Non : il n'y a pas une telle règle. On écrit une somme de formes connues."
+                }
+              ]
+            },
+            "misconception": "pr2_quotient_split"
+          },
+          {
+            "id": "why",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نكتبو "
+                },
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": " بـ "
+                },
+                {
+                  "fr": "f"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi écrire k avec f ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "عندنا "
+                    },
+                    {
+                      "fr": "une primitive"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": " جاهزة: نستعملوها."
+                    }
+                  ],
+                  "simple": "On a déjà une primitive de f : on s'en sert."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr23.c_primitive": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "une primitive"
+                },
+                {
+                  "ar": " متاع فرق هي الفرق متاع "
+                },
+                {
+                  "fr": "les primitives"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une primitive d'une différence est la différence des primitives."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "une primitive"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "un sur la racine carrée"
+                },
+                {
+                  "ar": " هي زوز ضرب "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une primitive de un sur la racine est deux fois la racine."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "la fonction"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "La fonction :",
+              "math": "\\frac{3}{\\sqrt{x + 2}}"
+            }
+          ],
+          "lines": [
+            {
+              "math": "3 \\times 2\\sqrt{x + 2} = 6\\sqrt{x + 2}"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "العدد اللي قدّام يبقى قدّام."
+              }
+            ],
+            "simple": "Le nombre devant reste devant."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اكتب "
+              },
+              {
+                "fr": "une primitive"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "k"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Maintenant, écris une primitive de k."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، كمّل العدد قدّام "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Chez nous, complète le nombre devant la racine."
+            }
+          ],
+          "fill": {
+            "template": "K(x)=(2/15)(3x^2-4x+8)sqrt(x+1)-{}sqrt(x+1)",
+            "chips": [
+              "4",
+              "2",
+              "1"
+            ],
+            "answer": [
+              "4"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "w"
+                    },
+                    {
+                      "ar": " هي "
+                    },
+                    {
+                      "fr": "le terme"
+                    },
+                    {
+                      "ar": " اللي نحبّو عليه."
+                    }
+                  ],
+                  "simple": "La pente de w est le terme qu'on veut."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:6sqrt(x+2)",
+                  "name": "w",
+                  "x0": 2,
+                  "domain": [
+                    -1.5,
+                    4
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w'(x) = \\frac{6}{2\\sqrt{x + 2}} = \\frac{3}{\\sqrt{x + 2}}"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "w"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de w."
+                },
+                {
+                  "ar": [
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " متاعها في كل "
+                    },
+                    {
+                      "fr": "x"
+                    },
+                    {
+                      "ar": " هي الكسر."
+                    }
+                  ],
+                  "simple": "Sa pente en chaque x est la fraction."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:6sqrt(x+2)",
+                  "name": "w",
+                  "x0": 2,
+                  "domain": [
+                    -1.5,
+                    4
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "\\frac{1}{\\sqrt{x + a}} \\to 2\\sqrt{x + a}",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "من "
+                      },
+                      {
+                        "fr": "le cours"
+                      },
+                      {
+                        "ar": ":"
+                      }
+                    ],
+                    "simple": "Du cours :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "half",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب زوز ضرب "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "J'écris deux fois la racine ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: زوز ضرب "
+                    },
+                    {
+                      "fr": "un sur la racine carrée"
+                    },
+                    {
+                      "ar": " تعطي أربعة ضرب "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : deux fois un sur la racine donne quatre fois la racine."
+                }
+              ]
+            },
+            "misconception": "mut.pr2_root_half"
+          },
+          {
+            "id": "k",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "لازم نزيد "
+                },
+                {
+                  "fr": "constante"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Il faut ajouter une constante ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: السؤال يطلب "
+                    },
+                    {
+                      "fr": "une primitive"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : la question demande une primitive."
+                }
+              ]
+            }
+          },
+          {
+            "id": "check",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نتأكد؟"
+                }
+              ],
+              "simple": "Comment vérifier ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نشتقّو الجواب ونلقاو "
+                    },
+                    {
+                      "fr": "k(x)"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On dérive la réponse et on retrouve k(x)."
+                }
+              ],
+              "lines": [
+                {
+                  "math": "(6\\sqrt{x + 2})' = \\frac{3}{\\sqrt{x + 2}}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mpr23.c_conclude": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "K une primitive"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": ": "
+                },
+                {
+                  "fr": "la dérivée"
+                },
+                {
+                  "ar": " متاعها هي "
+                },
+                {
+                  "fr": "k"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "K est une primitive de k : sa dérivée est k."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "السؤال يطلب وحدة، وفمّا برشا."
+                }
+              ],
+              "simple": "La question en demande une, et il y en a beaucoup."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "fr": "une primitive"
+                },
+                {
+                  "ar": ":"
+                }
+              ],
+              "simple": "Une primitive :",
+              "math": "W(x) = 6\\sqrt{x + 2}"
+            }
+          ],
+          "lines": [
+            {
+              "math": "W(x) + 1",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "أخرى:"
+                  }
+                ],
+                "simple": "Une autre :"
+              }
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كل "
+              },
+              {
+                "fr": "primitive"
+              },
+              {
+                "ar": " زايد عدد هي "
+              },
+              {
+                "fr": "primitive"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Toute primitive plus un nombre est une primitive."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "توّا اختار الخلاصة."
+              }
+            ],
+            "simple": "Maintenant, choisis la conclusion."
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عندنا، شوف شكون "
+                },
+                {
+                  "fr": "la primitive"
+                },
+                {
+                  "ar": " متاع شكون."
+                }
+              ],
+              "simple": "Chez nous, regarde qui est la primitive de qui."
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "une primitive"
+                    },
+                    {
+                      "ar": "، و "
+                    },
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " متاعها."
+                    }
+                  ],
+                  "simple": "La courbe d'une primitive, et sa pente."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:6sqrt(x+2)",
+                  "name": "w",
+                  "x0": 2,
+                  "domain": [
+                    -1.5,
+                    4
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "(W + 1)' = W'"
+                }
+              ]
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هذي "
+                    },
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "w"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Voici la courbe de w."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "نطلّعوها، "
+                    },
+                    {
+                      "fr": "la pente"
+                    },
+                    {
+                      "ar": " ما تتبدّلش."
+                    }
+                  ],
+                  "simple": "Si on la monte, la pente ne change pas."
+                }
+              ],
+              "figure": {
+                "component": "TangentSlope",
+                "props": {
+                  "fn": "expr:6sqrt(x+2)",
+                  "name": "w",
+                  "x0": 2,
+                  "domain": [
+                    -1.5,
+                    4
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "K' = k",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "القاعدة:"
+                      }
+                    ],
+                    "simple": "La règle :"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "only",
+            "ask": {
+              "ar": [
+                {
+                  "fr": "K"
+                },
+                {
+                  "ar": " هي الوحيدة؟"
+                }
+              ],
+              "simple": "K est la seule ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا: "
+                    },
+                    {
+                      "fr": "K"
+                    },
+                    {
+                      "ar": " زايد أي عدد هي زادة "
+                    },
+                    {
+                      "fr": "primitive"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Non : K plus n'importe quel nombre est aussi une primitive."
+                }
+              ]
+            },
+            "misconception": "pr2_unique"
+          },
+          {
+            "id": "H",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجّم نستعمل "
+                },
+                {
+                  "fr": "H"
+                },
+                {
+                  "ar": " عوض "
+                },
+                {
+                  "fr": "F"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Je peux utiliser H au lieu de F ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إيه: "
+                    },
+                    {
+                      "fr": "H"
+                    },
+                    {
+                      "ar": " زادة "
+                    },
+                    {
+                      "fr": "primitive"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "f"
+                    },
+                    {
+                      "ar": ". أما "
+                    },
+                    {
+                      "fr": "H"
+                    },
+                    {
+                      "ar": " ناقص زوز موش "
+                    },
+                    {
+                      "fr": "primitive"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Oui : H est aussi une primitive de f. Mais H moins deux n'est pas une primitive de k."
+                }
+              ]
+            },
+            "misconception": "pr2_split_wrong"
+          },
+          {
+            "id": "interval",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش على "
+                },
+                {
+                  "fr": "moins un"
+                },
+                {
+                  "ar": "، "
+                },
+                {
+                  "fr": "plus l'infini"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Pourquoi sur moins un, plus l'infini ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "غادي "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": " معرّفة وما تتنحّاش."
+                    }
+                  ],
+                  "simple": "Là, la racine est définie et ne s'annule pas."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "glossary": [
+    {
+      "id": "primitive",
+      "match": [
+        "primitive",
+        "une primitive",
+        "primitives"
+      ],
+      "reading": "primitive",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "une primitive"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "f"
+            },
+            {
+              "ar": ": "
+            },
+            {
+              "fr": "fonction la dérivée"
+            },
+            {
+              "ar": " متاعها هي "
+            },
+            {
+              "fr": "f"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Une primitive de f : une fonction dont la dérivée est f."
+        }
+      ]
+    },
+    {
+      "id": "annule",
+      "match": [
+        "s'annule en",
+        "qui s'annule"
+      ],
+      "reading": "s'annule en",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "تتنحّى في العدد هذا: "
+            },
+            {
+              "fr": "la valeur"
+            },
+            {
+              "ar": " متاعها فيه صفر."
+            }
+          ],
+          "simple": "S'annule en ce nombre : sa valeur y est nulle."
+        }
+      ]
+    },
+    {
+      "id": "deduire",
+      "match": [
+        "En déduire",
+        "déduire"
+      ],
+      "reading": "en déduire",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "نستعملو اللي لقيناه في سؤال قبل."
+            }
+          ],
+          "simple": "On utilise ce qu'on a trouvé à une question d'avant."
+        }
+      ]
+    },
+    {
+      "id": "montrer",
+      "match": [
+        "Montrer que"
+      ],
+      "reading": "montrer que",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "النتيجة مكتوبة: المطلوب هو الحساب اللي يوصّل ليها."
+            }
+          ],
+          "simple": "Le résultat est écrit : ce qu'on demande, c'est le calcul qui y mène."
+        }
+      ]
+    },
+    {
+      "id": "exprimer",
+      "match": [
+        "Exprimer",
+        "en fonction de x"
+      ],
+      "reading": "exprimer en fonction de x",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "نكتبو العبارة بـ "
+            },
+            {
+              "fr": "x"
+            },
+            {
+              "ar": " برك."
+            }
+          ],
+          "simple": "On écrit l'expression avec x seulement."
+        }
+      ]
+    },
+    {
+      "id": "sens",
+      "match": [
+        "sens de variation"
+      ],
+      "reading": "sens de variation",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "la fonction"
+            },
+            {
+              "ar": " تطلع ولا تهبط."
+            }
+          ],
+          "simple": "La fonction monte ou descend."
+        }
+      ]
+    },
+    {
+      "id": "sans",
+      "match": [
+        "Sans calculer"
+      ],
+      "reading": "sans calculer",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "ما نستعملوش العبارة: نخدمو بالقواعد."
+            }
+          ],
+          "simple": "On n'utilise pas l'expression : on travaille avec les règles."
+        }
+      ]
+    }
+  ]
+}

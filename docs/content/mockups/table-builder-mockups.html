@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TableBuilder: three mockups (pack B2)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h3.sec { font-size: 17px; margin: 34px 0 6px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1150px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt.rec h2::after { content: "  \2605  recommandé"; color: #1f6b33; font-size: 13px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 72px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 14px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 4px; font-size: 15px; line-height: 1.4; }
+  .q b { font-weight: 600; }
+  .tutor { margin: 6px 16px 4px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 15px; direction: rtl; text-align: right; line-height: 1.5; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #998; font-size: 11px; }
+  .math { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; text-align: center; padding: 2px 0 6px; }
+  .bar { display: flex; gap: 8px; padding: 8px 16px 16px; }
+  .btn { flex: 1; text-align: center; padding: 12px 0; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1.5px solid #2f5ea8; color: #2f5ea8; background: #fff; }
+  .btn.main { background: #2f5ea8; color: #fff; }
+  .btn.off { border-color: #c9ccd3; color: #9aa0ab; background: #f3f4f6; }
+  .fb { margin: 4px 16px 6px; padding: 8px 10px; border-radius: 10px; font-size: 14px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.35; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .fb.no { background: #fbe9e4; color: #9a3412; }
+  .fb .ic { font-weight: 700; font-size: 16px; width: 20px; text-align: center; flex: none; }
+  .note { font-size: 12.5px; color: #555; margin-top: 2px; line-height: 1.45; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; }
+  .legend { font-size: 12px; color: #666; padding: 0 16px 6px; line-height: 1.4; }
+  .legend span { display: inline-block; border: 1px solid #c9ccd3; border-radius: 6px; padding: 0 5px; margin: 0 2px; background: #fff; font-family: "Times New Roman", serif; }
+
+  /* the table */
+  table.tv { border-collapse: collapse; margin: 6px auto 8px; direction: ltr; font-family: "Times New Roman", serif; font-size: 15px; }
+  table.tv td { height: 40px; text-align: center; padding: 0; border-bottom: 1px solid #b9b5aa; }
+  table.tv td.lab { width: 66px; text-align: left; padding-left: 6px; border-right: 2px solid #555; font-style: italic; font-size: 14px; background: #f6f3ea; }
+  table.tv td.v { width: 30px; font-size: 13px; }       /* under a value of x */
+  table.tv td.g { width: 32px; }                         /* an interval */
+  table.tv td.end { width: 26px; font-size: 13px; color: #333; }
+  table.tv tr.xrow td { font-style: normal; }
+  .cell { display: inline-block; min-width: 26px; height: 30px; line-height: 30px; border-radius: 7px; border: 1.5px dashed #b8bcc6; background: #fff; color: #1d2433; font-weight: 600; font-size: 17px; }
+  .cell.f { border-style: solid; border-color: #7a8aa8; }
+  .cell.ok { border: 2px solid #2e8b47; }
+  .cell.no { border: 2px solid #c2410c; background: #fbe9e4; position: relative; }
+  .cell.no::after { content: "\2717"; position: absolute; top: -9px; right: -8px; font-size: 11px; background: #c2410c; color: #fff; border-radius: 8px; width: 15px; height: 15px; line-height: 15px; font-family: sans-serif; }
+  .cell.lock { border: none; background: transparent; }
+  .cell.grey { border-color: #ddd; background: #f1f1f1; color: #bbb; }
+  .cell.sel { box-shadow: 0 0 0 3px #9cc0f5; border-color: #2f5ea8; border-style: solid; }
+  .dbl { display: inline-block; width: 6px; height: 34px; border-left: 2px solid #333; border-right: 2px solid #333; vertical-align: middle; }
+  .xin { display: inline-block; min-width: 30px; padding: 0 2px; height: 30px; line-height: 30px; border-radius: 7px; border: 1.5px solid #7a8aa8; background: #fff; font-size: 13px; }
+  .xin.empty { border-style: dashed; color: #9aa0ab; font-family: sans-serif; }
+  .rowtag { font-family: sans-serif; font-size: 11px; font-style: normal; display: block; color: #1f6b33; }
+  .rowtag.no { color: #9a3412; }
+  .rowtag.wait { color: #9aa0ab; }
+
+  /* value pad */
+  .pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 4px 16px 4px; }
+  .pad div { text-align: center; padding: 9px 0; border-radius: 9px; background: #fff; border: 1px solid #ccd; font-size: 16px; font-family: "Times New Roman", serif; }
+  .pad div.k { background: #eef2fa; font-family: sans-serif; font-size: 13px; }
+
+  /* option C: bars on a line */
+  .lineC { margin: 6px 16px 4px; }
+  .reco { background: #fff; border: 2px solid #2e8b47; border-radius: 12px; padding: 14px 16px; max-width: 1150px; font-size: 14px; line-height: 1.5; margin-top: 10px; }
+  .reco ul { margin: 6px 0 0; padding-left: 20px; }
+  code { background: #f3f1ea; padding: 0 4px; border-radius: 4px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<h1>«Dresser le tableau»: three options for one board step (comp.TableBuilder, pack B2, not built)</h1>
+<p class="lead">The question in each option is the pack's pilot, our own exercise <b>2s-t1-ch02-1</b> (2ème Sciences, second degré), question 3b: «Résoudre dans ℝ l'inéquation (2x² − 5x − 3)/(x − 1) ≥ 0». In question 2 he has already found the roots −1/2 and 3. The engine computes the whole table (the values of x in order, every sign, 0 at a root, ‖ at a forbidden value); the content never writes it. Every action is a tap or a short typed value. Nothing is computed while a finger moves: a cell changes on tap, and the engine only judges on «Vérifier». A right or wrong cell shows a shape (a solid border, a ✗ badge), never colour alone. French for the interface, derja for the tutor; the derja lines are drafts: <b>reviewed: false</b>.</p>
+
+<div class="row">
+
+<!-- ======================= A ======================= -->
+<div class="opt rec">
+  <h2>A. Ligne par ligne</h2>
+  <p class="why">The table is built the way it is written on paper, one row at a time, and each row is checked before the next one opens. First the values of x (typed, in order), then one row per factor, then the last row by the rule of signs. A mistake is found in the row where it happens, not at the end.</p>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 1 · Q 3b · tableau</span><span>ligne 1 / 4</span></div>
+    <div class="q">Résoudre dans ℝ :</div>
+    <div class="math">(2x² − 5x − 3) / (x − 1) ≥ 0</div>
+    <div class="tutor">ابدا بالسطر الأول: القيم اللي يولّي فيها كل <bdi dir="ltr">facteur</bdi> صفر، من الصغيرة للكبيرة.<small>derja draft, reviewed: false</small></div>
+    <table class="tv">
+      <tr class="xrow"><td class="lab">x</td><td class="end">−∞</td><td class="g"></td><td class="v"><span class="xin">−1/2</span></td><td class="g"></td><td class="v"><span class="xin">3</span></td><td class="g"></td><td class="v"><span class="xin empty">+</span></td><td class="g"></td><td class="end">+∞</td></tr>
+    </table>
+    <div class="fb no"><span class="ic">✗</span><span>Il manque une valeur de x. Regarde aussi le dénominateur.</span></div>
+    <div class="legend">Touche <span>+</span> pour ajouter une valeur, puis tape-la. Touche une valeur pour l'effacer.</div>
+    <div class="pad"><div>1</div><div>2</div><div>3</div><div>−</div><div>/</div><div class="k">⌫</div><div>4</div><div>5</div><div>0</div><div>√</div><div>,</div><div class="k">OK</div></div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Vérifier la ligne</div></div>
+  </div>
+
+  <div class="phone">
+    <div class="top"><span>Ex. 1 · Q 3b · tableau</span><span>ligne 3 / 4</span></div>
+    <div class="math" style="padding-top:10px">f(x) = 2x² − 5x − 3</div>
+    <table class="tv">
+      <tr class="xrow"><td class="lab">x<span class="rowtag">✓</span></td><td class="end">−∞</td><td class="g"></td><td class="v">−1/2</td><td class="g"></td><td class="v">1</td><td class="g"></td><td class="v">3</td><td class="g"></td><td class="end">+∞</td></tr>
+      <tr><td class="lab">f(x)<span class="rowtag">✓</span></td><td class="end"></td><td class="g"><span class="cell lock">+</span></td><td class="v"><span class="cell lock">0</span></td><td class="g"><span class="cell lock">−</span></td><td class="v"></td><td class="g"><span class="cell lock">−</span></td><td class="v"><span class="cell lock">0</span></td><td class="g"><span class="cell lock">+</span></td><td class="end"></td></tr>
+      <tr><td class="lab">x − 1<span class="rowtag no">1 ✗</span></td><td class="end"></td><td class="g"><span class="cell no">+</span></td><td class="v"><span class="cell"> </span></td><td class="g"><span class="cell f">−</span></td><td class="v"><span class="cell f">0</span></td><td class="g"><span class="cell f">+</span></td><td class="v"><span class="cell"> </span></td><td class="g"><span class="cell f">+</span></td><td class="end"></td></tr>
+      <tr><td class="lab">quotient<span class="rowtag wait">après</span></td><td class="end"></td><td class="g"><span class="cell grey"> </span></td><td class="v"><span class="cell grey"> </span></td><td class="g"><span class="cell grey"> </span></td><td class="v"><span class="cell grey"> </span></td><td class="g"><span class="cell grey"> </span></td><td class="v"><span class="cell grey"> </span></td><td class="g"><span class="cell grey"> </span></td><td class="end"></td></tr>
+    </table>
+    <div class="fb no"><span class="ic">✗</span><span>Une case à revoir. Les autres sont justes.</span></div>
+    <div class="tutor">جرّب عدد صغير برشا في القطعة هاذي، وشوف الإشارة.<small>derja draft, reviewed: false</small></div>
+    <div class="math">x = −2 :  x − 1 = −3</div>
+    <div class="legend">Entre deux valeurs : <span>+</span> → <span>−</span> → vide. Sous une valeur : <span>0</span> → <span>‖</span> → vide.</div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Vérifier la ligne</div></div>
+  </div>
+
+  <div class="note"><b>What the engine checks:</b>
+    <ul>
+      <li>Row x: the set of values (the roots of each factor and the forbidden values, exact: −1/2, not −0,5 rounded) and their order.</li>
+      <li>Each factor row: the sign on each interval (the engine evaluates the factor at a point inside), 0 under its own roots, nothing under the others.</li>
+      <li>Last row: the sign of the product or quotient, 0 at a root of the numerator, ‖ at a forbidden value.</li>
+      <li>The help (3 levels) first gives the rule (ax + b has the sign of a after its root), then a test number, and only at the end shows the row.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================= B ======================= -->
+<div class="opt">
+  <h2>B. Toute la grille</h2>
+  <p class="why">The empty table is given at once: the row of x is printed, the rows are named, and he fills every cell by taps. One «Vérifier» at the end. It is quicker for a strong student. But it gives away the values of x and the forbidden value, and a mistake in one row spreads into the last row before he sees it.</p>
+  <div class="phone">
+    <div class="top"><span>Ex. 1 · Q 3b · tableau</span><span>12 / 14 cases</span></div>
+    <div class="q">Résoudre dans ℝ :</div>
+    <div class="math">(2x² − 5x − 3) / (x − 1) ≥ 0</div>
+    <table class="tv">
+      <tr class="xrow"><td class="lab">x</td><td class="end">−∞</td><td class="g"></td><td class="v">−1/2</td><td class="g"></td><td class="v">1</td><td class="g"></td><td class="v">3</td><td class="g"></td><td class="end">+∞</td></tr>
+      <tr><td class="lab">f(x)</td><td class="end"></td><td class="g"><span class="cell ok">+</span></td><td class="v"><span class="cell ok">0</span></td><td class="g"><span class="cell ok">−</span></td><td class="v"><span class="cell"> </span></td><td class="g"><span class="cell ok">−</span></td><td class="v"><span class="cell ok">0</span></td><td class="g"><span class="cell ok">+</span></td><td class="end"></td></tr>
+      <tr><td class="lab">x − 1</td><td class="end"></td><td class="g"><span class="cell ok">−</span></td><td class="v"><span class="cell"> </span></td><td class="g"><span class="cell ok">−</span></td><td class="v"><span class="cell ok">0</span></td><td class="g"><span class="cell ok">+</span></td><td class="v"><span class="cell"> </span></td><td class="g"><span class="cell ok">+</span></td><td class="end"></td></tr>
+      <tr><td class="lab">quotient</td><td class="end"></td><td class="g"><span class="cell ok">−</span></td><td class="v"><span class="cell ok">0</span></td><td class="g"><span class="cell ok">+</span></td><td class="v"><span class="cell no">0</span></td><td class="g"><span class="cell no">+</span></td><td class="v"><span class="cell"> </span></td><td class="g"><span class="cell f">+</span></td><td class="end"></td></tr>
+    </table>
+    <div class="fb no"><span class="ic">✗</span><span>2 cases à revoir, dans la dernière ligne.</span></div>
+    <div class="tutor">الكسر ما يتعرّفش في القيمة هاذي: شنوّة تحط تحتها؟<small>derja draft, reviewed: false</small></div>
+    <div class="legend">Entre deux valeurs : <span>+</span> → <span>−</span> → vide. Sous une valeur : <span>0</span> → <span>‖</span> → vide.</div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Vérifier</div></div>
+  </div>
+  <div class="note"><b>Same engine as A.</b> This is the screen we already have (<code>VariationTableBuilder</code>: tap to cycle, then one check), with the sign rows added. Less work to build, but less teaching: the hard part (which values go in the first row) is done for him.</div>
+</div>
+
+<!-- ======================= C ======================= -->
+<div class="opt">
+  <h2>C. Les signes sur la droite</h2>
+  <p class="why">A picture first: each factor is a bar under a number line, cut at its root. He taps each half of a bar to say «+» or «−», then the last bar. When it is right, the bars turn into the usual table. It shows well why a sign changes at a root, but it is a second way of writing that he must then translate to the paper table.</p>
+  <div class="phone">
+    <div class="top"><span>Ex. 1 · Q 3b · signes</span><span>barre 2 / 3</span></div>
+    <div class="q">Résoudre dans ℝ :</div>
+    <div class="math">(2x² − 5x − 3) / (x − 1) ≥ 0</div>
+    <div class="lineC">
+      <svg width="343" height="210" viewBox="0 0 343 210" font-family="Times New Roman, serif">
+        <!-- axis -->
+        <line x1="70" y1="24" x2="336" y2="24" stroke="#333" stroke-width="1.5"/>
+        <polygon points="336,24 328,20 328,28" fill="#333"/>
+        <g font-size="13" text-anchor="middle" fill="#333">
+          <line x1="130" y1="19" x2="130" y2="29" stroke="#333"/><text x="130" y="14">−1/2</text>
+          <line x1="205" y1="19" x2="205" y2="29" stroke="#333"/><text x="205" y="14">1</text>
+          <line x1="275" y1="19" x2="275" y2="29" stroke="#333"/><text x="275" y="14">3</text>
+        </g>
+        <!-- dashed guides -->
+        <g stroke="#c9c4b6" stroke-dasharray="3 3"><line x1="130" y1="30" x2="130" y2="200"/><line x1="205" y1="30" x2="205" y2="200"/><line x1="275" y1="30" x2="275" y2="200"/></g>
+        <g font-size="13" font-style="italic" fill="#333"><text x="4" y="66">f(x)</text><text x="4" y="122">x − 1</text><text x="4" y="178">quotient</text></g>
+        <!-- f bar: + | - | + with 0 at -1/2 and 3 (done) -->
+        <rect x="72" y="48" width="56" height="28" rx="6" fill="#e3f3e6" stroke="#2e8b47"/><text x="100" y="68" text-anchor="middle" font-size="18">+</text>
+        <rect x="132" y="48" width="141" height="28" rx="6" fill="#e3f3e6" stroke="#2e8b47"/><text x="202" y="68" text-anchor="middle" font-size="18">−</text>
+        <rect x="277" y="48" width="57" height="28" rx="6" fill="#e3f3e6" stroke="#2e8b47"/><text x="305" y="68" text-anchor="middle" font-size="18">+</text>
+        <circle cx="130" cy="62" r="7" fill="#fff" stroke="#333"/><text x="130" y="66" text-anchor="middle" font-size="11">0</text>
+        <circle cx="275" cy="62" r="7" fill="#fff" stroke="#333"/><text x="275" y="66" text-anchor="middle" font-size="11">0</text>
+        <!-- x-1 bar being filled -->
+        <rect x="72" y="104" width="131" height="28" rx="6" fill="#fff" stroke="#2f5ea8" stroke-width="2"/><text x="137" y="124" text-anchor="middle" font-size="18">−</text>
+        <rect x="207" y="104" width="127" height="28" rx="6" fill="#fff" stroke="#b8bcc6" stroke-dasharray="4 3"/><text x="270" y="124" text-anchor="middle" font-size="14" fill="#9aa0ab" font-family="sans-serif">touche</text>
+        <circle cx="205" cy="118" r="7" fill="#fff" stroke="#333"/><text x="205" y="122" text-anchor="middle" font-size="11">0</text>
+        <!-- quotient bar locked -->
+        <rect x="72" y="160" width="262" height="28" rx="6" fill="#f1f1f1" stroke="#ddd"/><text x="203" y="179" text-anchor="middle" font-size="13" fill="#aaa" font-family="sans-serif">après les deux facteurs</text>
+      </svg>
+    </div>
+    <div class="tutor">كل <bdi dir="ltr">facteur</bdi> يبدّل إشارتو عند <bdi dir="ltr">racine</bdi> متاعو.<small>derja draft, reviewed: false</small></div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Voir le tableau</div></div>
+  </div>
+  <div class="note"><b>Same engine as A.</b> A new drawing (bars, guides), and a second screen that turns the bars into the table. It is closer to a teaching picture than to the copy he hands in. It could be the picture of help level 2 in A, rather than a screen of its own.</div>
+</div>
+
+</div>
+
+<!-- =============== The recommended option on the other two kinds of table =============== -->
+<h3 class="sec">The same option A, on the two other kinds of table</h3>
+<p class="lead">One component, three kinds of rows: sign rows (tap), arrow rows (tap ↗ or ↘), and value cells (typed with the value pad, each one judged like a value line). The row of x is typed by him when finding the values is the point of the question, and printed when the paper gives it («sur [0 ; 3] et sur [3 ; 6]»).</p>
+
+<div class="row">
+
+<div class="opt">
+  <h2>Variation table, no derivative (2ème)</h2>
+  <p class="why"><b>2s-gen-2</b> Q 2b, our own exercise: «En déduire le sens de variation de S sur [0 ; 3] et sur [3 ; 6]. Résumer les variations de S dans un tableau.» He showed in 2a that S(a) − S(b) = 2(a − b)(a + b − 6). The row of x is printed (the paper gives the intervals).</p>
+  <div class="phone">
+    <div class="top"><span>Ex. 2 · Q 2b · tableau</span><span>ligne 2 / 2</span></div>
+    <div class="math" style="padding-top:10px">S(x) = 2x² − 12x + 36</div>
+    <table class="tv" style="margin-top:4px">
+      <tr class="xrow"><td class="lab">x</td><td class="v" style="width:40px">0</td><td class="g" style="width:70px"></td><td class="v" style="width:40px">3</td><td class="g" style="width:70px"></td><td class="v" style="width:40px">6</td></tr>
+      <tr style="height:86px"><td class="lab" style="height:86px">S(x)</td>
+        <td class="v" style="vertical-align:top;padding-top:6px"><span class="cell ok" style="font-size:14px;min-width:30px">36</span></td>
+        <td class="g"><span class="cell ok" style="font-size:20px;width:36px">↘</span></td>
+        <td class="v" style="vertical-align:bottom;padding-bottom:6px"><span class="cell sel" style="font-size:14px;min-width:30px">18</span></td>
+        <td class="g"><span class="cell ok" style="font-size:20px;width:36px">↗</span></td>
+        <td class="v" style="vertical-align:top;padding-top:6px"><span class="cell" style="font-size:14px;min-width:30px"> </span></td></tr>
+    </table>
+    <div class="legend">Une flèche : touche <span>↗</span> ou <span>↘</span>. Une valeur : touche la case, puis tape-la.</div>
+    <div class="pad"><div>1</div><div>2</div><div>3</div><div>−</div><div>/</div><div class="k">⌫</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div class="k">OK</div></div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Vérifier la ligne</div></div>
+  </div>
+  <div class="note"><b>Checked:</b> each arrow against the engine's monotony on the interval (sampled, as <code>fn_variation</code> does today); each value as a value line (S(3) = 18 exact). The values move up or down with the arrows when a cell is released, never while a finger is on it. On new Bac exercises the same table can replace today's «table» pick card of <code>fn_variation</code> (question 5 of PACK_B2_PLAN.md).</div>
+</div>
+
+<div class="opt">
+  <h2>Values table, before a curve</h2>
+  <p class="why"><b>2s-fref-1</b> Partie A, before «tracer P»: f(x) = −2x² + 8x − 6. He fills f(x) for the values of x the content prints. Then the next step places the points on the grid (pack C's GridPlacer, already built).</p>
+  <div class="phone">
+    <div class="top"><span>Ex. 1 · A 2b · valeurs</span><span>4 / 5</span></div>
+    <div class="math" style="padding-top:10px">f(x) = −2x² + 8x − 6</div>
+    <table class="tv">
+      <tr class="xrow"><td class="lab">x</td><td class="g" style="width:50px">0</td><td class="g" style="width:50px">1</td><td class="g" style="width:50px">2</td><td class="g" style="width:50px">3</td><td class="g" style="width:50px">4</td></tr>
+      <tr><td class="lab">f(x)</td><td class="g"><span class="cell ok" style="font-size:14px;min-width:36px">−6</span></td><td class="g"><span class="cell ok" style="font-size:14px;min-width:36px">0</span></td><td class="g"><span class="cell ok" style="font-size:14px;min-width:36px">2</span></td><td class="g"><span class="cell no" style="font-size:14px;min-width:36px">36</span></td><td class="g"><span class="cell" style="font-size:14px;min-width:36px"> </span></td></tr>
+    </table>
+    <div class="fb no"><span class="ic">✗</span><span>f(3) : regarde le signe de −2 × 3².</span></div>
+    <div class="tutor">عوّض في العبارة، وبعد احسب بالترتيب: القوّة، الضرب، الجمع.<small>derja draft, reviewed: false</small></div>
+    <div class="math">f(3) = −2 × 3² + 8 × 3 − 6</div>
+    <div class="bar"><div class="btn">Aide</div><div class="btn main">Vérifier la ligne</div></div>
+  </div>
+  <div class="note"><b>Checked:</b> each cell as a value line (exact). A known slip gets its own words: −2 × 3² taken as +18 gives 36, so the note names the sign; (−2 × 3)² = 36 gives 54, so the note names the square. The symmetry of a parabola (f(1) = f(3)) is a hint in the help, never a check.</div>
+</div>
+
+</div>
+
+<div class="reco"><b>Recommended: A «Ligne par ligne».</b>
+<ul>
+  <li><b>It is the paper table.</b> The copy he hands in has the same rows in the same order, so «J'écris seul» shows the same table, checked by «Vérifier ma preuve».</li>
+  <li><b>It finds the mistake where it happens.</b> A row is checked before the next one opens; a wrong first row (a forgotten forbidden value) is the most common slip, and A catches it first.</li>
+  <li><b>It is light on cheap phones.</b> Only taps and short typed values; nothing is computed while a finger moves; the engine judges a row on «Vérifier la ligne».</li>
+  <li><b>It reuses what we have:</b> the tap-to-cycle cells and the diagnosis of <code>VariationTableBuilder</code>, the value pad and value lines of the board, and the sign and monotony checks of <code>src/engine</code>.</li>
+  <li>C's bars can be the picture shown by «ما نعرفش» (help level 2) instead of a screen of their own. B stays possible as a «mode rapide» for the Bac, where the row of x is not the point.</li>
+</ul>
+</div>
+
+</body>
+</html>

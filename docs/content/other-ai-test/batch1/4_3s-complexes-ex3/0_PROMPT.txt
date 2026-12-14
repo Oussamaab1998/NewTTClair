@@ -1,0 +1,135 @@
+===== BEGIN =====
+You are building one exercise for MathClair, a mobile app that teaches Tunisian high-school maths. This exercise is NOT built yet: what you write goes into the app after our checks and a teacher's reading. You cannot run commands: you write the files, we run the checks and send you back the lines they refuse.
+
+The uploaded files are repo files merged together. Each starts with «===== FILE: <repo path> =====».
+- 1_RULES.md: how to build an exercise (NEW_EXERCISE.md, read all of it), the project rules (CLAUDE.md), the word choices (DERJA_PASS.md), the decisions you follow, the sharing rules, the help kinds, the warm-up.
+- 2_SOURCE.md: the exercise to build, our corrigé, its check script (exact values), its gap-map rows.
+- 3_CAPABILITIES.md: what the app can do today (templates and their args, line kinds, keys, components), then notes on the pieces this exercise uses.
+- 4_MODEL_PLAN.md: the plan doc of a finished exercise (4s-ct-cpx-1): the model for your plan doc.
+- 5_MODEL.json: the four files of that finished exercise, whole, and the extra model questions it names. Copy its STRUCTURE, never its sentences or numbers.
+- 6_SCHEMAS.ts.txt: the zod schemas your files must pass (exercise, help, maps, components).
+- 7_TEMPLATES_AND_CHECKS.ts.txt: the templates this exercise uses, the refused words (words.ts, clarity.ts, lexicon.ts) and the help rules (checks.ts). Use them to check your own work before you send it.
+
+## 1. What the app is
+
+- Tunisian students work exam-style exercises step by step. This one is for 3ème année secondaire (Maths, Sc. exp, Sc. techniques).
+- The student works on a «board»: for each question he orders a short plan (3 to 5 cards), then writes lines or picks cards. The ENGINE checks every line. Nothing the student sees as a mathematical fact is typed by hand: values come from the exercise's `values` (engine calls) and are shown as \val{id}; each question's steps come from a template whose args the engine checks when the graph is built.
+- Each line or card step has help in three levels that give and never ask (1 the idea, 2 a small example with its own numbers, 3 the method on our numbers), each level 1 and 2 in three kinds (Dessin, Exemple, Règle), and three prepared questions with prepared answers. Then similar questions he does alone.
+- Languages: the exam paper is in French. The tutor speaks Tunisian Arabic (derja), with French class words kept in French in their own runs. Every derja sentence has a simple-French twin («simple»), shown to students who chose French.
+
+## 2. Hard rules (never break one)
+
+1. Correctness is computed, never generated. Every number shown as a fact in the exercise file is \val{id}, computed by the engine from `values`. You never decide yourself that an answer is right. If the corrigé and the check script disagree, the check script wins: write it down in your plan.
+2. No `eval`, no `new Function`, no code that runs student input.
+3. Components and templates come from the registry only (3_CAPABILITIES.md, 6_SCHEMAS.ts.txt, 7_TEMPLATES_AND_CHECKS.ts.txt). Something new for the whole app (a template, a template argument, an engine function, a component, a schema field) is NOT yours to build: describe it in your plan, mark that question «Bientôt», and go on with the others.
+4. `reviewed: false` everywhere (a Tunisian teacher reads the derja later).
+5. Right-to-left rules: math is never inside an Arabic run. It goes in `math`, on its own line. A French word inside a derja sentence is its own `fr` run. Digits and formulas never share a line with Arabic words. Bidi controls and special spaces are written as \u escapes in the JSON, never as literal characters.
+6. Derja, not standard Arabic, and the class words in French. The words follow «Word choices» (DERJA_PASS.md) and «Clear for a medium student» (NEW_EXERCISE.md, D113). The refused words are in words.ts, clarity.ts and lexicon.ts (file 7).
+7. Never copy text from a série, a devoir or a book. The statement and corrigé we give you are ours. Write your own explanations; do not copy the corrigé's sentences into the help.
+8. No personal data anywhere.
+
+## 3. Your task
+
+Build the exercise in 2_SOURCE.md through stage 3 of NEW_EXERCISE.md.
+
+- App id: `3s-complexes-ex3`; contentVersion `3s-complexes-ex3-0.1.0`; subject `analysis`; number 3.
+- Chapters: 3s-se.nombres-complexes, 3s-m.nombres-complexes, 3s-st.nombres-complexes. It is shared between the chapters 3s-se.nombres-complexes, 3s-m.nombres-complexes, 3s-st.nombres-complexes: the exercise JSON has NO `"section"` field, and it uses only notions every one of these sections has learnt (SHARING.md).
+- Question-id prefix: `cp3` (for example `cp3Q1a`). Every question id starts with it.
+- French title: «Exercice 3 : vrai ou faux, puis formes trigonométriques».
+- The gap-map rows (in 2_SOURCE.md) say which template each paper question fits. They are a starting point, not a promise.
+- One paper question may become several app questions (one board step each). Decide it in your plan and say why.
+
+The statement:
+
+    ## Exercice 3 — Vrai ou faux, puis formes trigonométriques
+
+    ### Partie A — Vrai ou faux
+
+    Répondre par « vrai » ou « faux », en justifiant.
+
+    1. Le conjugué de (2 − i)/(1 + i) est (1 + 3i)/2.
+    2. |(3 + 4i)(1 − i)| = 5√2.
+    3. −π/3 est un argument de −1 + i√3.
+    4. Pour tout nombre complexe z, z + z̄ est un réel.
+    5. i²⁰²⁷ = i.
+
+    ### Partie B
+
+    On considère les nombres complexes a = √3 + i et b = 1 − i.
+
+    1. Déterminer le module et un argument de a et de b, puis écrire a et b sous forme trigonométrique.
+    2. En déduire le module et un argument de ab et de a/b.
+    3. a) Écrire a² sous forme algébrique.
+       b) Retrouver ce résultat à l'aide du module et d'un argument de a².
+
+## 4. How to return files (exactly this, or our script cannot read them)
+
+Each file is one block: a line «=== FILE: <name> ===», then a fenced code block holding only the file's content. JSON may be on one line. The plan, which is Markdown, uses a fence of FOUR backticks (````markdown … ````) so the fences inside it do not end it. Names:
+
+- `plan.md`: the plan doc (the model is 4_MODEL_PLAN.md): the exercise as printed, the questions one line each with their template and what he writes or picks, every number as the engine computes it (the `values` call and the check script's result), what is new for the app, for each question the fact that decides it and its picture; at the end a section «Tutor notes» (English, one note per question, each naming the picture and the registry component that draws it).
+- `exercise.head.json`: the exercise JSON WITHOUT its `parts` array (id, contentVersion, reviewed, title, number, subject, warmup, paper, values, results, deepDives, variants…). Its `paper.parts[].questions[]` lists every app question id in order: that order is the order of the parts.
+- `misconceptions.json`: the misconceptions file (a JSON array), with every entry the whole exercise shares. Each has a French `title` and `why` for «Mes erreurs».
+- `trips.overview.json`: the value of the maps file's `overview`.
+- `help.glossary.json`: the help file's `glossary` array (3 or more entries).
+- For EACH app question `<q>`:
+  - `part.<q>.json`: that question's object of the exercise's `parts` array;
+  - `trip.<q>.json`: the value of the maps file's `questions["<q>"]`;
+  - `help.<q>.json`: the value of the help file's `ladders["<q>"]` (keys like `m<q>.<card id>`, as in the model);
+  - `misconceptions.<q>.json` (only if needed): a JSON array of entries added for that question.
+
+We put them together into the four files ourselves. A later block with the same name replaces an earlier one, so to fix a file, send it again whole.
+
+## 5. The order of your replies
+
+1. Reply 1: `plan.md` (stage 0, without the Tutor notes yet), then STOP and wait. We check the plan and answer «go on» or with changes. Do not send anything else in reply 1.
+2. Reply 2: `exercise.head.json`, `misconceptions.json`, `trips.overview.json`, `help.glossary.json`.
+3. Then one reply per app question, in order: its `part`, `trip`, `help` (and `misconceptions.<q>` if any). Say at the start of each reply which question it is and how many are left. You may put two short questions in one reply.
+4. Last reply: `plan.md` again, whole, now with its «Tutor notes», then your report (section 8).
+
+If a reply would be cut off for length, stop at the end of a whole file block and say «continued»: we answer «go on».
+
+When we send you lines our checks refuse (✗), answer with the corrected blocks only, then go on, and apply the same fix to every later question.
+
+## 6. Check your own work before each reply
+
+You cannot run our checks, so read them in file 7 and apply them yourself:
+- the schemas in file 6 (strict objects: no field the schema does not name);
+- every value in the exercise file is \val{id} of a `values` entry; every template arg as 3_CAPABILITIES.md and the template code describe;
+- no refused word (words.ts, clarity.ts, lexicon.ts), a `simple` twin beside every derja sentence (`ar`), math only in `math`;
+- the help rules in checks.ts: 3 levels per line and card step, the kinds, 3 prepared questions, no «؟» except in a prepared question, no level copying a card step's right card, example lines true and with no value of the question or of its similar questions.
+
+## 7. Known pitfalls
+
+From the first test of another AI on our app (each one was refused by our checks):
+- The method words of words.ts are refused in every header, card and recipe: never write جزء، اجزاء، جزءين، نجمعو، نجمع، تجميع, nor «partie» or «combiner». Use نكتبو، نستعملو، نضربو، نحسبو.
+- «القوس» is an unclear word: write « la parenthèse » (or « les parenthèses ») as a `fr` run.
+- The HELP renderer cannot draw \val{…}. In help math (levels, examples, legends), write the plain number. \val is for the exercise file only.
+- Standard Arabic forms are refused by the teacher: write derja (اكتب not أكتب; no «بعين الاعتبار», no dual forms like «عمليّتان»).
+- A prepared question must match its prepared answer: the answer answers that exact question.
+- Send the plan first and wait (reply 1). The first test skipped it.
+
+From our own builds:
+- `=`, `×` or any math symbol inside an Arabic run is refused: say it in words or put it in `math`.
+- «؟» only in a prepared question. A help level or answer never asks, not even rhetorically.
+- A help example must never use a value of the question or of its similar questions (numbers in sevenths, eighths or ninths rarely clash).
+- A level 3 «method» line to fill needs at least 3 characters per template; a card step's level never copies its right card.
+- A picture never draws the step's answer: draw a model with other numbers, and name it (`name`).
+- `{1}` inside a `fr` skeleton is read as a node reference: write a set without braces there.
+- KaTeX refuses \implies, \varnothing, \mathcal, \ell, \| and \%: use ⟹ (\Longrightarrow), ∅ (\emptyset), and write % in text.
+- One idea keeps one word across the whole exercise.
+
+For this exercise:
+- Each «vrai ou faux» (A1 to A5) is its own app question: the student picks vrai or faux, then justifies with a complex line (PACK_J_PLAN.md row 8). The truth is computed by the engine, never written by you.
+- An argument is written with ≡ … [2π]; the model and templatesComplex.ts show how `cx_equation` and `cx_lines` take it.
+- A help picture of an argument uses `ComplexPlane` read-only with a point of its own, never a, b, a² or a/b.
+- The model is a Bac exercise: keep its structure, but the words and the level are 3ème.
+
+## 8. Your report (in your last reply, plain text)
+
+1. The list of app questions: id, paper number, template, what the student writes or picks at each step.
+2. Anything new the app would need, and every «Bientôt» question with its reason.
+3. Deviations from NEW_EXERCISE.md and why.
+4. Derja words you were unsure of.
+5. What in our docs was unclear, wrong or missing.
+6. Anything you could not check yourself and expect our check to refuse.
+===== END =====

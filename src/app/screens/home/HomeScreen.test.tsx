@@ -15,6 +15,7 @@ import { partKey } from '../../../state/doneParts';
 import { memoryStore } from '../../../storage/kv';
 import { HomeScreen } from './HomeScreen';
 import { saveStudentClass } from '../chapters/studentClass';
+import { emptyTrackForTest } from '../chapters/emptyClass.testHelper';
 
 beforeAll(() => i18n.changeLanguage('ar-TN'));
 
@@ -144,18 +145,23 @@ describe('the home screen', () => {
     });
   });
 
-  // 2ème Sciences has no exercise yet (1ère got its first one in D128).
+  // Every class has exercises now (D128): 2ème is emptied for this test only.
   it('a class with no exercise yet (2ème): «Les exercices de ta classe arrivent», the bac ones one link away', async () => {
-    const store = memoryStore();
-    saveStudentClass(store, { year: '2s', section: 'sciences' });
-    const h = home({ store });
-    await render(h.el);
-    expect(screen.getByTestId('home-class')).toHaveTextContent(/2ème/);
-    expect(screen.getByTestId('home-hero-soon')).toHaveTextContent(
-      /Les exercices de ta classe arrivent/,
-    );
-    expect(screen.queryByTestId('home-start')).toBeNull();
-    await fireEvent.press(screen.getByTestId('home-see-bac'));
-    expect(h.onList).toHaveBeenCalledWith({ kind: 'all' });
+    const restore = emptyTrackForTest('2s-sc');
+    try {
+      const store = memoryStore();
+      saveStudentClass(store, { year: '2s', section: 'sciences' });
+      const h = home({ store });
+      await render(h.el);
+      expect(screen.getByTestId('home-class')).toHaveTextContent(/2ème/);
+      expect(screen.getByTestId('home-hero-soon')).toHaveTextContent(
+        /Les exercices de ta classe arrivent/,
+      );
+      expect(screen.queryByTestId('home-start')).toBeNull();
+      await fireEvent.press(screen.getByTestId('home-see-bac'));
+      expect(h.onList).toHaveBeenCalledWith({ kind: 'all' });
+    } finally {
+      restore();
+    }
   });
 });

@@ -314,7 +314,11 @@ export function replyForLine(
   } else if (o.kind === 'expr_wrong' && o.place) {
     // A placement: the object, and the coordinate or the part that is off.
     parts.push(
-      note('warning', { kind: 'neutral', code: o.place.code, line: o.place.label }),
+      note('warning', {
+        kind: 'neutral',
+        code: o.place.code,
+        ...(o.place.label !== '' && { line: o.place.label }),
+      }),
     );
   } else if (o.kind === 'expr_wrong') {
     // A line with a letter: where it stops being equal (never the right line).

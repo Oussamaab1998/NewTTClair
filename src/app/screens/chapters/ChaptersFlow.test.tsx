@@ -9,6 +9,7 @@ import { memoryStore } from '../../../storage/kv';
 import { chapterList } from './chapters';
 import { ChaptersFlow } from './ChaptersFlow';
 import { saveStudentClass } from './studentClass';
+import { emptyTrackForTest } from './emptyClass.testHelper';
 
 const doneRecord = (...keys: string[]) => ({
   all: () =>
@@ -111,14 +112,19 @@ describe('chapter picker', () => {
     expect(screen.getByTestId('chapter-soon')).toBeOnTheScreen();
   });
 
-  // 2ème Sciences has no exercise yet (1ère got its first one in D128).
+  // Every class has exercises now (D128): 2ème is emptied for this test only.
   it('a class with no exercises yet gets the honest card, not an empty list', async () => {
-    const store = memoryStore();
-    saveStudentClass(store, { year: '2s', section: 'sciences' });
-    await renderFlow({ store });
-    expect(screen.getByTestId('chapters-empty')).toBeOnTheScreen();
-    expect(screen.getByTestId('chapters-change-class')).toHaveTextContent(/2ème/);
-    expect(screen.getByTestId('chapter-row-2s-sc.calcul-dans-r')).toHaveTextContent(/Bientôt/);
+    const restore = emptyTrackForTest('2s-sc');
+    try {
+      const store = memoryStore();
+      saveStudentClass(store, { year: '2s', section: 'sciences' });
+      await renderFlow({ store });
+      expect(screen.getByTestId('chapters-empty')).toBeOnTheScreen();
+      expect(screen.getByTestId('chapters-change-class')).toHaveTextContent(/2ème/);
+      expect(screen.getByTestId('chapter-row-2s-sc.calcul-dans-r')).toHaveTextContent(/Bientôt/);
+    } finally {
+      restore();
+    }
   });
 
   it('«Changer» opens the picker on the current class; back keeps it', async () => {

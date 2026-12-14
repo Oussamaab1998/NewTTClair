@@ -90,6 +90,21 @@ export function MathNodeView({ node, size, color }: NodeProps) {
       return (
         <View style={[styles.overline, { borderTopColor: color }]}>
           <MathNodeView node={node.body} size={size} color={color} />
+          {node.arrow ? (
+            // Pack V1: the vector's arrow head at the right end of the bar.
+            <View
+              style={[
+                styles.arrowHead,
+                {
+                  borderLeftColor: color,
+                  borderTopWidth: size * 0.16,
+                  borderBottomWidth: size * 0.16,
+                  borderLeftWidth: size * 0.3,
+                  top: -(size * 0.16 + 0.5),
+                },
+              ]}
+            />
+          ) : null}
         </View>
       );
     case 'scripts': {
@@ -183,6 +198,12 @@ const styles = StyleSheet.create({
   frac: { alignItems: 'center', marginHorizontal: 3 },
   fracRule: { alignSelf: 'stretch', marginVertical: 2 },
   overline: { borderTopWidth: 1, paddingTop: 1 },
+  arrowHead: {
+    position: 'absolute',
+    right: -1,
+    borderTopColor: 'transparent',
+    borderBottomColor: 'transparent',
+  },
   scriptColumn: { justifyContent: 'center', marginLeft: 1 },
   limits: { alignItems: 'center', marginHorizontal: 2 },
 });

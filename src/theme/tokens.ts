@@ -646,10 +646,69 @@ export const plot = {
   placeDash: '3 3',
   chipOnBorder: 2,
   stepValueMinWidth: 24,
+  /** Point placer on a graduated line (pack G0): the strip's height, a tick's half-height, a labelled tick's. */
+  axisStripHeight: 96,
+  tickHalf: 5,
+  tickHalfLabelled: 8,
+  /** Area (AreaUnderCurve): the hatching of the region (gap and line), its fill, the integral sign. */
+  hatchGap: 7,
+  hatchWidth: 1,
+  regionOpacity: 0.16,
+  integralSignSize: 30,
+  boundLabelSize: 13,
   labelSize: 12,
   /** Dash pattern of guides and of the negative part of a sign-colored curve. */
   dash: '6 4',
   shadeOpacity: 0.35,
+  /**
+   * Interval builder on a graduated line (pack B2-line, mockup A): the
+   * strip's height, the shaded piece's width, a bracket's size, the word
+   * «fermé / ouvert» under an end, the gap from the line to the word.
+   */
+  interval: {
+    stripHeight: 112,
+    pieceWidth: 6,
+    bracketSize: 24,
+    wordSize: 10,
+    wordGap: 22,
+    arrowSize: 7,
+  },
+  /**
+   * Geometry canvas (pack G1, mockup A): the strip's height, the open
+   * figure's height band, a point, its name, the marks (right-angle square,
+   * ticks, arrows, arcs), the touch slop of a point / an object / a carrier,
+   * the strokes and the active carrier's halo.
+   */
+  geo: {
+    stripHeight: 104,
+    minHeight: 180,
+    maxHeight: 300,
+    pad: 22,
+    pointRadius: 3,
+    nameSize: 15,
+    nameGap: 11,
+    textSize: 11,
+    rightSize: 9,
+    tickHalf: 5,
+    tickGap: 4,
+    arrowSize: 6,
+    arcRadius: 16,
+    arcGap: 4,
+    hitPoint: 22,
+    hitObject: 14,
+    hitCarrier: 30,
+    snapDot: 1.6,
+    stroke: 1.8,
+    thick: 3.5,
+    thin: 1,
+    markStroke: 1.2,
+    dash: '7 4',
+    haloWidth: 6,
+    haloOpacity: 0.18,
+    fillOpacity: 0.08,
+    placedRadius: 5.5,
+    solutionRadius: 9,
+  },
   color: {
     curve: v(p.pen, n.pen),
     secondCurve: v(p.series2, n.series2),

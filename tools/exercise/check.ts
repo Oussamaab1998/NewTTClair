@@ -359,7 +359,9 @@ const APP_RULES = [
 
 function runJest(files: readonly string[]): string[] {
   try {
-    execFileSync('npx', ['jest', '--silent', ...files.map(f => rel(f))], {
+    // Two workers: several sessions run this check at once on a 16 GB machine
+    // (2026-12-12: ten sessions with Jest's default workers filled the memory).
+    execFileSync('npx', ['jest', '--silent', '--maxWorkers=2', ...files.map(f => rel(f))], {
       cwd: ROOT,
       stdio: 'pipe',
       encoding: 'utf8',

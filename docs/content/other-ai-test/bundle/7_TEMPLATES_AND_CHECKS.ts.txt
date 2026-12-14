@@ -1562,7 +1562,7 @@ import {
   type SignsSpec,
 } from './relationLine';
 import { interval } from './argInterval';
-import { constantsArg, LINE_LETTERS } from './lineLetters';
+import { checkCapitalClash, constantsArg, STEP_LETTERS } from './lineLetters';
 import { registerTemplate, type Args, type Template } from './templates';
 
 const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
@@ -1675,8 +1675,12 @@ function letterOpts(args: Args): {
   constants?: Readonly<Record<string, number>>;
 } {
   const v = args.variable;
-  if (v !== undefined && (typeof v !== 'string' || !LINE_LETTERS.includes(v))) {
-    throw new EngineError(`template argument variable must be one of ${LINE_LETTERS.join(' ')}`);
+  // Pack B2 (`line.capital_letters`): the letter may be a declared capital (X = x²).
+  if (v !== undefined && (typeof v !== 'string' || !STEP_LETTERS.includes(v))) {
+    throw new EngineError(`template argument variable must be one of ${STEP_LETTERS.join(' ')}`);
+  }
+  if (typeof v === 'string') {
+    checkCapitalClash([v], args, 'template argument variable');
   }
   const cases = constantsArg(args);
   if (cases && cases.length > 1) {

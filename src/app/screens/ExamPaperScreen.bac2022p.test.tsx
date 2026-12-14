@@ -20,6 +20,9 @@ import { fixedClock } from '../../telemetry/log';
 import { partLabel } from '../exercises';
 import { LessonScreen } from './LessonScreen';
 
+// The first test renders the whole app with the full catalogue (~20 s on a cold cache).
+jest.setTimeout(60_000);
+
 describe('the exam paper of bac2022p-sc-ex2', () => {
   it('prints the tree under the statement, as on the exam', async () => {
     await render(

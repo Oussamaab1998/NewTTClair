@@ -11,7 +11,13 @@ import { parseExpression, toLatex } from '../engine/expression';
 import { fractionToLatex } from '../engine/format';
 import { limitReveal } from './limitLine';
 import { lineLatex } from './lineChain';
+import { vectorLineLatex } from '../engine/vectors';
 import { relationReveal } from './relationLine';
+import { systemReveal } from './systemLine';
+import { trigReveal } from './trigLine';
+import { complexReveal } from './complexLine';
+import { polyReveal } from './polyLine';
+import { tableAnswer, encodeTable } from '../engine/signTable';
 
 /** The frames of a method group in the student's own order once his plan is accepted (D47). */
 export function stepOrderFor(
@@ -100,6 +106,35 @@ export function methodRevealRich(
     // A step written with relations: what the engine shows for it.
     if (main?.relation) {
       return { math: lineLatex(relationReveal(main.relation)) };
+    }
+    // A claim about a figure (pack G1): the step's first claim, as the copy writes it.
+    if (main?.geoClaim) {
+      return { fr: main.geoClaim.targets[0] ?? '?' };
+    }
+    // A vector step (pack V1): the asked vector = its first final form.
+    if (main?.vector) {
+      const v = main.vector;
+      return { math: vectorLineLatex(`${v.ref}=${v.goals[0] ?? v.basis?.join('+') ?? ''}`) };
+    }
+    // A system step (pack B2): the engine's solution set.
+    if (main?.system) {
+      return { math: lineLatex(systemReveal(main.system)) };
+    }
+    // A trinôme step (pack B2): the engine's Δ, roots or set.
+    if (main?.poly) {
+      return { math: polyReveal(main.poly) };
+    }
+    // A table step (pack B2): the engine's table, drawn.
+    if (main?.table) {
+      return { math: lineLatex(encodeTable(tableAnswer(main.table.board.model))) };
+    }
+    // A trig step (pack F): the engine's measure or solution set.
+    if (main?.trig) {
+      return { math: lineLatex(trigReveal(main.trig)) };
+    }
+    // A complex step (pack J): the asked quantity = the content's goal (LaTeX).
+    if (main?.complex) {
+      return { math: complexReveal(main.complex) };
     }
     // A limit step: its rewritten form (content) and the engine's value.
     if (main?.limit) {

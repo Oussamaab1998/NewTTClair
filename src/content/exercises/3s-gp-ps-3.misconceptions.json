@@ -1,0 +1,892 @@
+[
+  {
+    "id": "ps3_sinus",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The sine used in the scalar product.",
+    "signature": "u·v = ‖u‖ × ‖v‖ × sin θ",
+    "title": "Le sinus à la place du cosinus",
+    "why": "Le produit scalaire de deux vecteurs est le produit de leurs normes par le cosinus de leur angle, pas par le sinus.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le cosinus"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "le sinus"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Le cosinus ou le sinus ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le produit scalaire"
+        },
+        {
+          "ar": " فيه "
+        },
+        {
+          "fr": "le cosinus"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le produit scalaire contient le cosinus."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_signe_cos",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The angle read from the absolute value of its cosine.",
+    "signature": "cos θ = −1/2 donc θ = π/3",
+    "title": "Le signe du cosinus oublié",
+    "why": "Un cosinus négatif donne un angle obtus : l'angle est plus grand que l'angle droit.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "cos θ négatif : aigu"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "obtus"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "cos θ est négatif : aigu ou obtus ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "cos θ négatif"
+        },
+        {
+          "ar": " يعطي "
+        },
+        {
+          "fr": "un angle obtus"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un cos θ négatif donne un angle obtus."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_angle_voisin",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "An obtuse angle picked whose cosine is not the one found.",
+    "signature": "θ = 5π/6",
+    "title": "Un angle obtus, mais pas le bon",
+    "why": "Plusieurs angles sont obtus : on garde celui dont le cosinus est exactement la valeur trouvée.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "cos(5π/6)"
+        },
+        {
+          "ar": " قدّاش؟"
+        }
+      ],
+      "simple": "Combien vaut cos(5π/6) ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "cos(5π/6) = −√3/2"
+        },
+        {
+          "ar": "، موش "
+        },
+        {
+          "fr": "−1/2"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "cos(5π/6) = −√3/2, pas −1/2."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_double_produit",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The double product forgotten in the square of a norm.",
+    "signature": "‖u + v‖² = ‖u‖² + ‖v‖²",
+    "title": "Le double produit oublié",
+    "why": "Le carré de la norme d'une somme se développe comme une identité remarquable : il faut le double produit scalaire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وين "
+        },
+        {
+          "fr": "2 u·v"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Où est 2 u·v ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "‖u + v‖²"
+        },
+        {
+          "ar": " فيه "
+        },
+        {
+          "fr": "2 u·v"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "‖u + v‖² contient 2 u·v."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_somme_normes",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The norm of a sum taken as the sum of the norms.",
+    "signature": "‖u + v‖ = ‖u‖ + ‖v‖",
+    "title": "La norme de la somme prise pour la somme des normes",
+    "why": "La norme d'une somme n'est pas la somme des normes : on passe par le carré de la norme.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "les normes"
+        },
+        {
+          "ar": " يتزادو؟"
+        }
+      ],
+      "simple": "Les normes s'additionnent ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحسبو "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " قبل."
+        }
+      ],
+      "simple": "On calcule d'abord le carré."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_difference_normes",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The norm of a sum taken as the difference of the norms.",
+    "signature": "‖u + v‖ = ‖v‖ − ‖u‖",
+    "title": "La différence des normes",
+    "why": "Quand l'angle est obtus, la norme de la somme est plus petite, mais elle n'est pas la différence des normes : on calcule son carré.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "3 − 2"
+        },
+        {
+          "ar": " منين جات؟"
+        }
+      ],
+      "simple": "D'où vient 3 − 2 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحسبو "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la norme"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On calcule le carré de la norme."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_simplifier_u",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "u simplified on both sides of u·v = u·w.",
+    "signature": "u·v = u·w donc v = w",
+    "title": "Simplifier par un vecteur",
+    "why": "On ne divise pas par un vecteur : deux produits scalaires égaux avec le même vecteur ne donnent pas deux vecteurs égaux.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نجموا نقسمو على "
+        },
+        {
+          "fr": "un vecteur"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Peut-on diviser par un vecteur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما نقسموش على "
+        },
+        {
+          "fr": "un vecteur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On ne divise pas par un vecteur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_orthogonal_vw",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "v and w said orthogonal from u·v = u·w.",
+    "signature": "v ⊥ w",
+    "title": "Les mauvais vecteurs orthogonaux",
+    "why": "L'égalité u·v = u·w parle de u : c'est u qui est orthogonal à la différence v − w.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون المشترك؟"
+        }
+      ],
+      "simple": "Qui est commun ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "u"
+        },
+        {
+          "ar": " هو المشترك."
+        }
+      ],
+      "simple": "C'est u qui est commun."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_pythagore",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "Pythagoras used in a triangle that is not right-angled.",
+    "signature": "BC² = AB² + AC²",
+    "title": "Pythagore dans un triangle quelconque",
+    "why": "Le théorème de Pythagore ne vaut que pour un triangle rectangle ; sinon, Al-Kashi ajoute le terme avec le produit scalaire.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le triangle rectangle"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Le triangle est rectangle ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "موش "
+        },
+        {
+          "fr": "rectangle : Al-Kashi"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Pas rectangle : Al-Kashi."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_condition_longueur",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The condition of the set read on a length.",
+    "signature": "AC = 6",
+    "title": "Une longueur à la place du produit scalaire",
+    "why": "La condition de l'ensemble porte sur un produit scalaire : on remplace M dans le produit scalaire, pas dans une longueur.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la condition"
+        },
+        {
+          "ar": " على شنوّة؟"
+        }
+      ],
+      "simple": "La condition porte sur quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "la condition"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "le produit scalaire"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "La condition porte sur le produit scalaire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_hauteur_mediatrice",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The set AB·AM = k taken as the perpendicular bisector.",
+    "signature": "Δ₁ médiatrice de [AB]",
+    "title": "La médiatrice à la place de la hauteur",
+    "why": "La droite est perpendiculaire à (AB), mais elle passe par le point connu de l'ensemble, pas par le milieu de [AB].",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "C"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "la médiatrice"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "C est sur la médiatrice ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "Δ₁"
+        },
+        {
+          "ar": " تتعدّى بـ "
+        },
+        {
+          "fr": "C"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Δ₁ passe par C."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_hauteur_mediane",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "A height taken for a median.",
+    "signature": "médiane issue de C",
+    "title": "Une médiane à la place de la hauteur",
+    "why": "Un produit scalaire nul donne des droites perpendiculaires : c'est une hauteur, la médiane passe par un milieu.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "perpendiculaire"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "milieu"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Perpendiculaire ou milieu ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le produit nul"
+        },
+        {
+          "ar": " يعطي "
+        },
+        {
+          "fr": "perpendiculaire"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le produit nul donne perpendiculaire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_projete_longueur",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The length AK taken equal to AC.",
+    "signature": "AK = AC",
+    "title": "Le projeté aussi long que le segment",
+    "why": "Dans le triangle rectangle formé avec le projeté, le segment de départ est l'hypoténuse : il est plus long.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون "
+        },
+        {
+          "fr": "l'hypoténuse"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Qui est l'hypoténuse ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "AC l'hypoténuse"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "AC est l'hypoténuse."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_projete_sens",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "A negative length from the projection.",
+    "signature": "AK = −3/2",
+    "title": "Une longueur négative",
+    "why": "Une longueur est toujours positive : le signe du produit scalaire dit seulement si les deux vecteurs ont le même sens.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "une longueur négative"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Une longueur négative ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "une longueur"
+        },
+        {
+          "ar": " ديما "
+        },
+        {
+          "fr": "positive"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une longueur est toujours positive."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_hauteur_b_c",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The set AC·AM = k taken as the height from C.",
+    "signature": "Δ₂ hauteur issue de C",
+    "title": "La hauteur du mauvais sommet",
+    "why": "Avec le vecteur AC, la droite trouvée est perpendiculaire à (AC) : c'est la hauteur issue de l'autre sommet.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "perpendiculaire"
+        },
+        {
+          "ar": " على شكون؟"
+        }
+      ],
+      "simple": "Perpendiculaire à quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "Δ₂ perpendiculaire"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "(AC)"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Δ₂ est perpendiculaire à (AC)."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_concourantes_paralleles",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The heights of a triangle said to be parallel.",
+    "signature": "hauteurs parallèles",
+    "title": "Des hauteurs parallèles",
+    "why": "Deux hauteurs d'un triangle se coupent toujours : la troisième passe par leur point commun.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Δ₁"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "Δ₂"
+        },
+        {
+          "ar": " يتلاقاو؟"
+        }
+      ],
+      "simple": "Δ₁ et Δ₂ se coupent ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "يتلاقاو في "
+        },
+        {
+          "fr": "H"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Elles se coupent en H."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_coord_croise",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The coordinates crossed in the scalar product.",
+    "signature": "u·v = xy′ + yx′",
+    "title": "Les coordonnées croisées",
+    "why": "Dans un repère orthonormé, on multiplie les abscisses entre elles et les ordonnées entre elles, puis on additionne.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " مع شكون؟"
+        }
+      ],
+      "simple": "x avec qui ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " مع "
+        },
+        {
+          "fr": "x′"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": " مع "
+        },
+        {
+          "fr": "y′"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "x avec x′, y avec y′."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_coord_moins",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The two products subtracted.",
+    "signature": "u·v = xx′ − yy′",
+    "title": "Une différence à la place de la somme",
+    "why": "Le produit scalaire en coordonnées est la somme des deux produits, pas leur différence.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "+"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "−"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "+ ou − ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الزوز يتزادو."
+        }
+      ],
+      "simple": "Les deux s'additionnent."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_rectangle_sommet",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "The right angle put at the wrong vertex.",
+    "signature": "rectangle en B",
+    "title": "L'angle droit au mauvais sommet",
+    "why": "Le produit scalaire nul est celui des deux vecteurs qui partent du sommet de l'angle droit.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "→AB"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "→AC"
+        },
+        {
+          "ar": " يبداو منين؟"
+        }
+      ],
+      "simple": "→AB et →AC partent d'où ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "→AB"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "→AC"
+        },
+        {
+          "ar": " يبداو من "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "→AB et →AC partent de A."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ps3_equilateral",
+    "skillId": "scalar-product",
+    "category": "math",
+    "description": "Two equal sides taken for an equilateral triangle.",
+    "signature": "équilatéral",
+    "title": "Deux côtés égaux ne suffisent pas",
+    "why": "Un triangle est équilatéral si ses trois côtés sont égaux ; deux côtés égaux donnent un triangle isocèle.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "BC"
+        },
+        {
+          "ar": " قدّاش؟"
+        }
+      ],
+      "simple": "Combien vaut BC ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "BC = √26"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "BC = √26."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-gp-ps-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

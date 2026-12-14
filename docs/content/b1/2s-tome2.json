@@ -131,12 +131,12 @@
   "q": "4a",
   "type": "drawing.points",
   "needs": [
-   "need:comp.PointPlacer",
-   "need:tpl.sequence_basic",
-   "need:engine.sequences"
+   "have:comp.PointPlacer",
+   "have:tpl.curve_draw",
+   "have:engine.sequences"
   ],
-  "status": "missing",
-  "note": "place A0 to A4 (n, Un) in a repère"
+  "status": "ok",
+  "note": "place A0 to A4 (n, Un) in a repère | Pack G0 (2026-12-11): flipped. curve_draw with sequences and term points."
  },
  {
   "exercise": "2s-suar-1",
@@ -515,7 +515,7 @@
    "have:key.letters"
   ],
   "status": "missing",
-  "note": "q^3 - 27 = (q - 3)(q^2 + 3q + 9) in the letter q, delta < 0, so q = 3"
+  "note": "q^3 - 27 = (q - 3)(q^2 + 3q + 9) in the letter q, delta < 0, so q = 3 | Pack B2.2 (2026-12-12): tpl.polynomial built; not covered yet: the letter q is not a trinôme variable yet (x, X, t)."
  },
  {
   "exercise": "2s-suge-1",
@@ -999,13 +999,13 @@
   "q": "4c",
   "type": "analysis.variation_no_derivative",
   "needs": [
-   "need:tpl.variation_no_derivative",
+   "have:tpl.variation_no_derivative",
    "have:line.letters",
    "have:generic.cards",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "sign of f(a) - f(b) for 0 <= a <= b and a <= b <= 0, then the table (no f' in 2ème)"
+  "status": "ok",
+  "note": "Pack B2.4 (fn_variation_def). Was: sign of f(a) - f(b) for 0 <= a <= b and a <= b <= 0, then the table (no f' in 2ème)"
  },
  {
   "exercise": "2s-gen-1",
@@ -1040,12 +1040,12 @@
   "type": "proof.no_extremum",
   "needs": [
    "have:proof.contradiction",
-   "need:proof.reasons_lower",
+   "have:proof.reasons_lower",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "no maximum by the absurd: b = |a| + 1 and 4b in the letters a, b"
+  "status": "ok",
+  "note": "no maximum by the absurd: b = |a| + 1 and 4b in the letters a, b | Pack G0 (2026-12-11): flipped."
  },
  {
   "exercise": "2s-gen-1",
@@ -1091,9 +1091,9 @@
   "q": "1a",
   "type": "analysis.modelling",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.geo_values",
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:tpl.fn_rewrite",
    "have:line.expr_x",
    "have:key.fx",
@@ -1107,7 +1107,7 @@
   "q": "1b",
   "type": "analysis.modelling",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.areas",
    "have:tpl.fn_rewrite",
    "have:line.expr_x",
@@ -1133,12 +1133,12 @@
   "q": "2b",
   "type": "analysis.variation_no_derivative",
   "needs": [
-   "need:tpl.variation_no_derivative",
+   "have:tpl.variation_no_derivative",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "decreasing on [0, 3], increasing on [3, 6], table with S(0) = 36, S(3) = 18, S(6) = 36"
+  "status": "ok",
+  "note": "Pack B2.4 (fn_variation_def). Was: decreasing on [0, 3], increasing on [3, 6], table with S(0) = 36, S(3) = 18, S(6) = 36"
  },
  {
   "exercise": "2s-gen-2",
@@ -1172,12 +1172,12 @@
   "q": "1b",
   "type": "analysis.variation_no_derivative",
   "needs": [
-   "need:tpl.variation_no_derivative",
+   "have:tpl.variation_no_derivative",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "f(a) - f(b) = (a - b)(a + b - 4) in a and b, its sign on ]-inf, 2] and [2, +inf[, the table"
+  "status": "ok",
+  "note": "Pack B2.4 (fn_variation_def). Was: f(a) - f(b) = (a - b)(a + b - 4) in a and b, its sign on ]-inf, 2] and [2, +inf[, the table"
  },
  {
   "exercise": "2s-gen-3",
@@ -1249,11 +1249,11 @@
   "q": "2c",
   "type": "analysis.variation_no_derivative",
   "needs": [
-   "need:tpl.variation_no_derivative",
+   "have:tpl.variation_no_derivative",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "table of g on R by the symmetry of g"
+  "status": "ok",
+  "note": "Pack B2.4 (fn_variation_def (pieces checked, table a pick)). Was: table of g on R by the symmetry of g"
  },
  {
   "exercise": "2s-gen-3",
@@ -1271,32 +1271,32 @@
   "q": "3a",
   "type": "analysis.piecewise",
   "needs": [
-   "need:tpl.polynomial",
+   "have:tpl.polynomial",
    "need:tpl.absolute_value",
    "have:line.solution_set",
    "have:generic.cards",
    "have:key.sets"
   ],
   "status": "missing",
-  "note": "sign of the trinôme on ]-inf, 1] U [3, +inf[, h = f or -f by cases, the construction picked"
+  "note": "sign of the trinôme on ]-inf, 1] U [3, +inf[, h = f or -f by cases, the construction picked | Pack B2.2 (2026-12-12): polynomial part built; waits on need:tpl.absolute_value."
  },
  {
   "exercise": "2s-gen-3",
   "q": "3b",
   "type": "analysis.variation_no_derivative",
   "needs": [
-   "need:tpl.variation_no_derivative",
+   "have:tpl.variation_no_derivative",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "table of h = |f| in four pieces"
+  "status": "ok",
+  "note": "Pack B2.4 (fn_variation_def (four pieces checked, table a pick)). Was: table of h = |f| in four pieces"
  },
  {
   "exercise": "2s-gen-3",
   "q": "3c",
   "type": "analysis.equation",
   "needs": [
-   "need:tpl.absolute_value",
+   "have:tpl.absolute_value",
    "have:line.solution_set",
    "have:line.exact_real",
    "have:tpl.fn_equiv",
@@ -1305,8 +1305,8 @@
    "have:key.relations",
    "have:key.sets"
   ],
-  "status": "missing",
-  "note": "h(x) = 1 <=> f(x) = 1 ou f(x) = -1; S = {2 - sqrt 2, 2, 2 + sqrt 2}"
+  "status": "ok",
+  "note": "h(x) = 1 <=> f(x) = 1 ou f(x) = -1; S = {2 - sqrt 2, 2, 2 + sqrt 2} | Pack B2-line (2026-12-12): have:tpl.absolute_value built."
  },
  {
   "exercise": "2s-gen-3",
@@ -1340,42 +1340,42 @@
    "have:tpl.fn_rewrite",
    "have:line.expr_x",
    "have:key.fx",
-   "need:tpl.ref_curves",
+   "have:tpl.ref_curves",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "the canonical form -2(x - 2)^2 + 2 plays on fn_rewrite; vertex S(2, 2) and axis x = 2 are values read from it"
+  "status": "ok",
+  "note": "Pack B2.4 (ref_curve parabola + canonical). Was: the canonical form -2(x - 2)^2 + 2 plays on fn_rewrite; vertex S(2, 2) and axis x = 2 are values read from it"
  },
  {
   "exercise": "2s-fref-1",
   "q": "A1b",
   "type": "geo2d.curve_image",
   "needs": [
-   "need:tpl.ref_curves",
+   "have:tpl.ref_curves",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "M in P0 <=> M' in P1 with x' = -x/2, y' = -y/2: lines in x, y, x', y'"
+  "status": "ok",
+  "note": "Pack B2.4 (ref_curve image (homothety)); X, Y keys from line.capital_letters). Was: M in P0 <=> M' in P1 with x' = -x/2, y' = -y/2: lines in x, y, x', y'"
  },
  {
   "exercise": "2s-fref-1",
   "q": "A1c",
   "type": "geo2d.curve_image",
   "needs": [
-   "need:tpl.ref_curves",
+   "have:tpl.ref_curves",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "translation of vector OS: y' - 2 = -2(x' - 2)^2"
+  "status": "ok",
+  "note": "Pack B2.4 (ref_curve image (translation)); X, Y keys from line.capital_letters). Was: translation of vector OS: y' - 2 = -2(x' - 2)^2"
  },
  {
   "exercise": "2s-fref-1",
   "q": "A2a",
   "type": "analysis.variation_no_derivative",
   "needs": [
-   "need:tpl.variation_no_derivative",
+   "have:tpl.variation_no_derivative",
    "have:line.letters",
    "have:tpl.fn_relation",
    "have:line.relation",
@@ -1383,8 +1383,8 @@
    "have:key.relations",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "ordering the squares (a - 2)^2 and (b - 2)^2; max 2 by f(x) - 2 = -2(x - 2)^2 <= 0 (fn_relation)"
+  "status": "ok",
+  "note": "Pack B2.4 (fn_variation_def). Was: ordering the squares (a - 2)^2 and (b - 2)^2; max 2 by f(x) - 2 = -2(x - 2)^2 <= 0 (fn_relation)"
  },
  {
   "exercise": "2s-fref-1",
@@ -1392,7 +1392,7 @@
   "type": "analysis.axis_intersections",
   "needs": [
    "have:tpl.fn_value",
-   "need:tpl.polynomial",
+   "have:tpl.polynomial",
    "have:tpl.fn_equiv",
    "have:line.equiv_x",
    "have:key.fx",
@@ -1400,8 +1400,8 @@
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
-  "note": "f(0) = -6; x^2 - 4x + 3 = 0 by delta (1 and 3), S picked"
+  "status": "ok",
+  "note": "f(0) = -6; x^2 - 4x + 3 = 0 by delta (1 and 3), S picked | Pack B2.2 (2026-12-12): flipped."
  },
  {
   "exercise": "2s-fref-1",
@@ -1431,15 +1431,15 @@
   "q": "A2c",
   "type": "geo2d.curve_image",
   "needs": [
-   "need:tpl.ref_curves",
+   "have:tpl.ref_curves",
    "have:line.letters",
    "have:tpl.fn_rewrite",
    "have:line.expr_x",
    "have:key.fx",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "P' symmetric of P by (x, -y); vertex S'(2, -2) from -f(x) = 2(x - 2)^2 - 2 (fn_rewrite)"
+  "status": "ok",
+  "note": "Pack B2.4 (ref_curve image (symmetry) + parabola); X, Y keys from line.capital_letters). Was: P' symmetric of P by (x, -y); vertex S'(2, -2) from -f(x) = 2(x - 2)^2 - 2 (fn_rewrite)"
  },
  {
   "exercise": "2s-fref-1",
@@ -1460,24 +1460,24 @@
   "q": "B1a.ii",
   "type": "analysis.variation_no_derivative",
   "needs": [
-   "need:tpl.variation_no_derivative",
+   "have:tpl.variation_no_derivative",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "sqrt is increasing: -4 <= a <= b gives sqrt(a + 4) <= sqrt(b + 4)"
+  "status": "ok",
+  "note": "Pack B2.4 (fn_variation_def). Was: sqrt is increasing: -4 <= a <= b gives sqrt(a + 4) <= sqrt(b + 4)"
  },
  {
   "exercise": "2s-fref-1",
   "q": "B1b.i",
   "type": "geo2d.curve_image",
   "needs": [
-   "need:tpl.ref_curves",
+   "have:tpl.ref_curves",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "translation of vector -4i: x' = x - 4, y' = y"
+  "status": "ok",
+  "note": "Pack B2.4 (ref_curve image (translation)); X, Y keys from line.capital_letters). Was: translation of vector -4i: x' = x - 4, y' = y"
  },
  {
   "exercise": "2s-fref-1",
@@ -1548,24 +1548,24 @@
   "q": "1b",
   "type": "analysis.hyperbola",
   "needs": [
-   "need:tpl.ref_curves",
+   "have:tpl.ref_curves",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "centre (10, 10), asymptotes x = 10 and y = 10 from the reduced form (change of repère X, Y)"
+  "status": "ok",
+  "note": "Pack B2.4 (ref_curve hyperbola). Was: centre (10, 10), asymptotes x = 10 and y = 10 from the reduced form (change of repère X, Y)"
  },
  {
   "exercise": "2s-fref-2",
   "q": "1c",
   "type": "analysis.variation_no_derivative",
   "needs": [
-   "need:tpl.variation_no_derivative",
+   "have:tpl.variation_no_derivative",
    "have:line.letters",
    "have:generic.cards",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "phi(a) - phi(b) = 100(b - a)/((a - 10)(b - 10)); the interpretation picked"
+  "status": "ok",
+  "note": "Pack B2.4 (fn_variation_def). Was: phi(a) - phi(b) = 100(b - a)/((a - 10)(b - 10)); the interpretation picked"
  },
  {
   "exercise": "2s-fref-2",
@@ -1608,10 +1608,10 @@
    "have:tpl.fn_rewrite",
    "have:line.expr_x",
    "have:key.fx",
-   "need:tpl.ref_curves"
+   "have:tpl.ref_curves"
   ],
-  "status": "missing",
-  "note": "gamma = 10/(x - 10) (fn_rewrite); its centre (10, 0) and asymptotes"
+  "status": "ok",
+  "note": "Pack B2.4 (ref_curve hyperbola + canonical). Was: gamma = 10/(x - 10) (fn_rewrite); its centre (10, 0) and asymptotes"
  },
  {
   "exercise": "2s-fref-2",
@@ -1660,15 +1660,15 @@
   "q": "4c",
   "type": "analysis.equation",
   "needs": [
-   "need:tpl.polynomial",
+   "have:tpl.polynomial",
    "have:tpl.fn_equiv",
    "have:line.equiv_x",
    "have:key.fx",
    "have:key.relations",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "x^2 - 45x + 450 = 0 by delta = 225 (15 and 30); 35 < 40 refused by 4b (pick)"
+  "status": "ok",
+  "note": "x^2 - 45x + 450 = 0 by delta = 225 (15 and 30); 35 < 40 refused by 4b (pick) | Pack B2.2 (2026-12-12): flipped."
  },
  {
   "exercise": "2s-fref-3",
@@ -1696,11 +1696,11 @@
   "q": "1c",
   "type": "analysis.hyperbola",
   "needs": [
-   "need:tpl.ref_curves",
+   "have:tpl.ref_curves",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "centre (1, 2), asymptotes x = 1 and y = 2 from the reduced form"
+  "status": "ok",
+  "note": "Pack B2.4 (ref_curve hyperbola). Was: centre (1, 2), asymptotes x = 1 and y = 2 from the reduced form"
  },
  {
   "exercise": "2s-fref-3",
@@ -1718,12 +1718,12 @@
   "q": "2b",
   "type": "analysis.variation_no_derivative",
   "needs": [
-   "need:tpl.variation_no_derivative",
+   "have:tpl.variation_no_derivative",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "decreasing on each interval, the table with || at 1"
+  "status": "ok",
+  "note": "Pack B2.4 (fn_variation_def). Was: decreasing on each interval, the table with || at 1"
  },
  {
   "exercise": "2s-fref-3",
@@ -1796,124 +1796,124 @@
   "q": "1a",
   "type": "trig.exact_value",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.exact_real",
-   "need:comp.TrigCircle"
+   "have:comp.TrigCircle"
   ],
-  "status": "missing",
-  "note": "M' at pi/4, M(-sqrt2/2, sqrt2/2) read on the half circle; cos, sin, tan of 3pi/4"
+  "status": "ok",
+  "note": "M' at pi/4, M(-sqrt2/2, sqrt2/2) read on the half circle; cos, sin, tan of 3pi/4 | Pack F2 (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
   "q": "1b",
   "type": "trig.points_on_circle",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.exact_real",
-   "need:comp.TrigCircle"
+   "have:comp.TrigCircle"
   ],
-  "status": "missing",
-  "note": "two points of ordinate 1/2 (pi/6, 5pi/6), one of abscissa -1/2 (2pi/3)"
+  "status": "ok",
+  "note": "two points of ordinate 1/2 (pi/6, 5pi/6), one of abscissa -1/2 (2pi/3) | Pack F2 (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
   "q": "2a",
   "type": "trig.from_one_ratio",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.real_value",
    "have:key.reals",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "sin a = 12/13, tan a = -12/5 (fractions), a in ]pi/2, pi[, the supplementary values"
+  "status": "ok",
+  "note": "sin a = 12/13, tan a = -12/5 (fractions), a in ]pi/2, pi[, the supplementary values | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
   "q": "2b",
   "type": "trig.from_one_ratio",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.exact_real",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "cos b = sqrt5/5, sin b = 2 sqrt5/5, tan(pi/2 - b) = 1/2"
+  "status": "ok",
+  "note": "cos b = sqrt5/5, sin b = 2 sqrt5/5, tan(pi/2 - b) = 1/2 | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
   "q": "3a",
   "type": "trig.exact_value",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "sum = 0 by supplementary angles"
+  "status": "ok",
+  "note": "sum = 0 by supplementary angles | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
   "q": "3b",
   "type": "trig.exact_value",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "sin(2pi/5) = cos(pi/10): sum = 1"
+  "status": "ok",
+  "note": "sin(2pi/5) = cos(pi/10): sum = 1 | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
   "q": "3c",
   "type": "trig.exact_value",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "complementary angles: product = 1"
+  "status": "ok",
+  "note": "complementary angles: product = 1 | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
   "q": "4a",
   "type": "trig.equation",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.solution_set",
    "have:line.exact_real",
-   "need:comp.TrigCircle",
+   "have:comp.TrigCircle",
    "have:key.sets"
   ],
-  "status": "missing",
-  "note": "cos x = -sqrt3/2 on [0, pi]: S = {5pi/6}"
+  "status": "ok",
+  "note": "cos x = -sqrt3/2 on [0, pi]: S = {5pi/6} | Pack F2 (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
   "q": "4b",
   "type": "trig.equation",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.solution_set",
    "have:line.exact_real",
-   "need:comp.TrigCircle",
+   "have:comp.TrigCircle",
    "have:key.sets"
   ],
-  "status": "missing",
-  "note": "sin^2 x = 3/4: S = {pi/3 ; 2pi/3}"
+  "status": "ok",
+  "note": "sin^2 x = 3/4: S = {pi/3 ; 2pi/3} | Pack F2 (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
   "q": "4c",
   "type": "trig.equation",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.solution_set",
    "have:line.exact_real",
-   "need:comp.TrigCircle",
+   "have:comp.TrigCircle",
    "have:key.sets"
   ],
-  "status": "missing",
-  "note": "tan x = -sqrt3/3: S = {5pi/6}"
+  "status": "ok",
+  "note": "tan x = -sqrt3/3: S = {5pi/6} | Pack F2 (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-1",
@@ -1928,7 +1928,7 @@
    "have:key.sets"
   ],
   "status": "missing",
-  "note": "(cos x - 1)(2 cos x + 1) = 0: S = {0 ; 2pi/3}"
+  "note": "(cos x - 1)(2 cos x + 1) = 0: S = {0 ; 2pi/3} | Pack B2.2 (2026-12-12): tpl.polynomial built; not covered yet: a trinôme in cos x is not built."
  },
  {
   "exercise": "2s-trig-1",
@@ -1960,23 +1960,23 @@
   "q": "5c",
   "type": "trig.exact_value",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.exact_real",
    "have:generic.cards",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "tan b + 1/tan b = 5/2 and sin b cos b = 2/5 with sqrt5"
+  "status": "ok",
+  "note": "tan b + 1/tan b = 5/2 and sin b cos b = 2/5 with sqrt5 | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-2",
   "q": "1",
   "type": "geo2d.length",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.geo_values",
    "need:tpl.trig",
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:line.real_value",
    "have:key.reals"
   ],
@@ -1988,7 +1988,7 @@
   "q": "2a",
   "type": "geo2d.angle_value",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.geo_values",
    "need:tpl.trig",
    "have:line.real_value",
@@ -2002,30 +2002,30 @@
   "q": "2b",
   "type": "trig.from_one_ratio",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "3 sqrt3/14 and 5 sqrt3/14"
+  "status": "ok",
+  "note": "3 sqrt3/14 and 5 sqrt3/14 | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-2",
   "q": "2c",
   "type": "geo2d.angle_value",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.trig",
-   "need:tpl.numbers"
+   "have:tpl.numbers"
   ],
   "status": "missing",
-  "note": "angles in degrees from the cosine (calculator), to 0.1°; the angle sum 180"
+  "note": "angles in degrees from the cosine (calculator), to 0.1°; the angle sum 180 | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-trig-2",
   "q": "3a",
   "type": "geo2d.law_of_sines",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.geo_values",
    "need:tpl.trig",
    "have:line.exact_real"
@@ -2038,19 +2038,19 @@
   "q": "3b",
   "type": "geo2d.length",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.geo_values",
+   "have:engine.geo2d",
+   "have:tpl.geo_values",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "R = 70 sqrt3/3"
+  "status": "ok",
+  "note": "R = 70 sqrt3/3 | G1/B2/J/F refresh (2026-12-12): covered by the built piece(s)"
  },
  {
   "exercise": "2s-trig-2",
   "q": "3c",
   "type": "geo2d.area",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.areas",
    "need:tpl.trig",
    "have:line.exact_real"
@@ -2063,19 +2063,19 @@
   "q": "3d",
   "type": "geo2d.area",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.areas",
+   "have:engine.geo2d",
+   "have:tpl.areas",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "abc/(4R) = 375 sqrt3"
+  "status": "ok",
+  "note": "abc/(4R) = 375 sqrt3 | G1/B2/J/F refresh (2026-12-12): covered by the built piece(s)"
  },
  {
   "exercise": "2s-trig-2",
   "q": "4a",
   "type": "geo2d.length",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.areas",
    "have:line.letters",
    "have:line.exact_real",
@@ -2089,32 +2089,32 @@
   "q": "4b",
   "type": "geo2d.length",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.geo_values",
+   "have:engine.geo2d",
+   "have:tpl.geo_values",
    "have:line.real_value",
    "have:key.reals"
   ],
-  "status": "missing",
-  "note": "BD = 43.75 by Al-Kashi, DC = 26.25, BD/DC = AB/AC = 5/3"
+  "status": "ok",
+  "note": "BD = 43.75 by Al-Kashi, DC = 26.25, BD/DC = AB/AC = 5/3 | G1/B2/J/F refresh (2026-12-12): covered by the built piece(s)"
  },
  {
   "exercise": "2s-trig-2",
   "q": "4c",
   "type": "geo2d.area",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.areas",
+   "have:engine.geo2d",
+   "have:tpl.areas",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "234.375 sqrt3 and 140.625 sqrt3"
+  "status": "ok",
+  "note": "234.375 sqrt3 and 140.625 sqrt3 | G1/B2/J/F refresh (2026-12-12): covered by the built piece(s)"
  },
  {
   "exercise": "2s-trig-2",
   "q": "5a",
   "type": "geo2d.angle_value",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.geo_values",
    "need:tpl.trig",
    "have:line.real_value",
@@ -2129,11 +2129,11 @@
   "q": "5b",
   "type": "trig.from_one_ratio",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "sin ADB = 4 sqrt3/7"
+  "status": "ok",
+  "note": "sin ADB = 4 sqrt3/7 | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-2",
@@ -2142,46 +2142,46 @@
   "needs": [
    "need:tpl.trig",
    "need:comp.TrigCircle",
-   "need:tpl.numbers",
+   "have:tpl.numbers",
    "have:generic.cards"
   ],
   "status": "missing",
-  "note": "two reals with this sine; the obtuse one about 98.2°, checked with the angle sum"
+  "note": "two reals with this sine; the obtuse one about 98.2°, checked with the angle sum | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-trig-3",
   "q": "1",
   "type": "trig.from_one_ratio",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.real_value",
    "have:key.reals",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "cos a = -4/5, tan a = -3/4"
+  "status": "ok",
+  "note": "cos a = -4/5, tan a = -3/4 | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-3",
   "q": "2a",
   "type": "trig.exact_value",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "A = 1/2"
+  "status": "ok",
+  "note": "A = 1/2 | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-3",
   "q": "2b",
   "type": "trig.exact_value",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "B = 1"
+  "status": "ok",
+  "note": "B = 1 | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-3",
@@ -2201,35 +2201,35 @@
   "q": "4a",
   "type": "algebra.quadratic_equation",
   "needs": [
-   "need:tpl.polynomial",
-   "new:line.capital_letters",
+   "have:tpl.polynomial",
+   "have:line.capital_letters",
    "have:line.solution_set",
    "have:key.sets"
   ],
-  "status": "missing",
-  "note": "Pack B1 does not cover this: capital X. in the letter X: delta = 1, X = 1/2 ou X = 1"
+  "status": "ok",
+  "note": "Pack B1 does not cover this: capital X. in the letter X: delta = 1, X = 1/2 ou X = 1 | Pack B2.1 (2026-12-12): line.capital_letters built; waits on tpl.polynomial. | Pack B2.2 (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-3",
   "q": "4b",
   "type": "trig.equation",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.solution_set",
    "have:line.exact_real",
-   "need:comp.TrigCircle",
+   "have:comp.TrigCircle",
    "have:generic.inputs",
    "have:key.sets"
   ],
-  "status": "missing",
-  "note": "S = {pi/6 ; pi/2 ; 5pi/6}"
+  "status": "ok",
+  "note": "S = {pi/6 ; pi/2 ; 5pi/6} | Pack F2 (2026-12-12): flipped."
  },
  {
   "exercise": "2s-trig-3",
   "q": "5a",
   "type": "geo2d.length",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.geo_values",
    "need:tpl.trig",
    "have:line.exact_real"
@@ -2242,7 +2242,7 @@
   "q": "5b",
   "type": "geo2d.area",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.areas",
    "need:tpl.trig",
    "have:line.exact_real"
@@ -2255,220 +2255,220 @@
   "q": "1a",
   "type": "geo2d.vector_components",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:line.vector"
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:line.vector"
   ],
-  "status": "missing",
-  "note": "AB(4, 2), AC(6, -2), det = -20"
+  "status": "ok",
+  "note": "AB(4, 2), AC(6, -2), det = -20 | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector."
  },
  {
   "exercise": "2s-gan-1",
   "q": "1b",
   "type": "geo2d.collinearity",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:line.vector",
-   "need:tpl.geo_claims",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:line.vector",
+   "have:tpl.geo_claims",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "det != 0: a base, A, B, C not aligned"
+  "status": "ok",
+  "note": "det != 0: a base, A, B, C not aligned | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.geo_claims | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector."
  },
  {
   "exercise": "2s-gan-1",
   "q": "1c",
   "type": "geo2d.point_from_condition",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:line.vector",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:line.vector",
    "have:tpl.fn_equiv",
    "have:line.equiv_x",
    "have:key.fx",
    "have:key.relations"
   ],
-  "status": "missing",
-  "note": "det(AB, AE) = 0 <=> -2x - 8 = 0 <=> x = -4: the equation in x is fn_equiv, the det needs vectors"
+  "status": "ok",
+  "note": "det(AB, AE) = 0 <=> -2x - 8 = 0 <=> x = -4: the equation in x is fn_equiv, the det needs vectors | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector."
  },
  {
   "exercise": "2s-gan-1",
   "q": "2a",
   "type": "geo2d.line_equation",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:line.vector",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:line.vector",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "x - 2y + 4 = 0 (a line in x and y)"
+  "status": "ok",
+  "note": "x - 2y + 4 = 0 (a line in x and y) | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector."
  },
  {
   "exercise": "2s-gan-1",
   "q": "2b",
   "type": "geo2d.line_equation",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:line.vector",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:line.vector",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "y = (1/2)x + 2, slope 1/2, direction vector (2, 1)"
+  "status": "ok",
+  "note": "y = (1/2)x + 2, slope 1/2, direction vector (2, 1) | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector."
  },
  {
   "exercise": "2s-gan-1",
   "q": "2c",
   "type": "geo2d.line_equation",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:line.vector",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:line.vector",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "x - 2y - 6 = 0"
+  "status": "ok",
+  "note": "x - 2y - 6 = 0 | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector."
  },
  {
   "exercise": "2s-gan-1",
   "q": "3a",
   "type": "geo2d.line_position",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
    "have:line.letters",
-   "need:tpl.geo_claims",
+   "have:tpl.geo_claims",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "(BC): y = -2x + 7; slopes (1/2)(-2) = -1: perpendicular"
+  "status": "ok",
+  "note": "(BC): y = -2x + 7; slopes (1/2)(-2) = -1: perpendicular | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.geo_claims | V2 (2026-12-14, 2s-gan-1 built): reduced equation of (BC) on repere_equations (slope as a nameless value), then ½ × (−2) = −1 and the claim (AB) ⟂ (BC) (split into 3.a and 3.a suite)"
  },
  {
   "exercise": "2s-gan-1",
   "q": "3b",
   "type": "geo2d.nature",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:tpl.geo_claims",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:tpl.geo_claims",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "BA = BC = 2 sqrt5: right isosceles at B"
+  "status": "ok",
+  "note": "BA = BC = 2 sqrt5: right isosceles at B | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.geo_claims | V2 (2026-12-14): flipped tpl.analytic_geometry."
  },
  {
   "exercise": "2s-gan-1",
   "q": "3c",
   "type": "geo2d.point_from_condition",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:line.vector",
-   "need:tpl.geo_claims"
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:line.vector",
+   "have:tpl.geo_claims"
   ],
-  "status": "missing",
-  "note": "AD = BC (vectors) gives D(0, -3); a square; D on Delta"
+  "status": "ok",
+  "note": "AD = BC (vectors) gives D(0, -3); a square; D on Delta | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector. | V2 (2026-12-14, 2s-gan-1 built): D from →AD = →BC (unknown point), D ∈ Δ as a nameless value, «ABCD carré» as a G1 claim on the repère"
  },
  {
   "exercise": "2s-gan-1",
   "q": "4a",
   "type": "geo2d.distance_point_line",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
    "have:line.exact_real",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "d(C, (AB)) = 10/sqrt5 = 2 sqrt5 = BC (B is the projection)"
+  "status": "ok",
+  "note": "d(C, (AB)) = 10/sqrt5 = 2 sqrt5 = BC (B is the projection) | V2 (2026-12-14, 2s-gan-1 built): d(C, (AB)) as a nameless value ref abs(det(→AB, →AC))/AB: his line |ax + by + c|/√(a² + b²); = BC as the conclude pick"
  },
  {
   "exercise": "2s-gan-1",
   "q": "4b",
   "type": "geo2d.area",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:tpl.areas",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:tpl.areas",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "(2 sqrt5)^2 = 20"
+  "status": "ok",
+  "note": "(2 sqrt5)^2 = 20 | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.areas | V2 (2026-12-14): flipped tpl.analytic_geometry."
  },
  {
   "exercise": "2s-gan-1",
   "q": "5a",
   "type": "geo2d.line_equation",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:line.vector",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:line.vector",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "Omega(1, 0); normal vector AC: 3x - y - 3 = 0"
+  "status": "ok",
+  "note": "Omega(1, 0); normal vector AC: 3x - y - 3 = 0 | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector."
  },
  {
   "exercise": "2s-gan-1",
   "q": "5b",
   "type": "geo2d.intersection",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:line.system"
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:line.system"
   ],
-  "status": "missing",
-  "note": "the two lines meet at B(2, 3)"
+  "status": "ok",
+  "note": "the two lines meet at B(2, 3) | V2 (2026-12-14, 2s-gan-1 built): ab′ − a′b = −5 (nameless value), the meeting point L(x ; y) with the new `meet` (a linear equation true at L is a step), claim L = B"
  },
  {
   "exercise": "2s-gan-1",
   "q": "5c",
   "type": "geo2d.line_role",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
-   "need:tpl.geo_claims",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
+   "have:tpl.geo_claims",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "D on Delta'; Delta' is the médiatrice of [AC] and the diagonal (BD)"
+  "status": "ok",
+  "note": "D on Delta'; Delta' is the médiatrice of [AC] and the diagonal (BD) | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.geo_claims | V2 (2026-12-14, 2s-gan-1 built): D ∈ Δ′ as a nameless value, claim «(BD) médiatrice de [AC]», the diagonal as the conclude pick"
  },
  {
   "exercise": "2s-gan-2",
   "q": "1a",
   "type": "algebra.linear_system",
   "needs": [
-   "need:line.system"
+   "have:line.system"
   ],
-  "status": "missing",
-  "note": "three equations in a, b, c: a = -4, b = -2, c = -20"
+  "status": "ok",
+  "note": "three equations in a, b, c: a = -4, b = -2, c = -20 | Pack B2.1 (2026-12-11): flipped."
  },
  {
   "exercise": "2s-gan-2",
   "q": "1b",
   "type": "geo2d.circle_equation",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
    "have:line.letters",
-   "need:line.vector",
+   "have:line.vector",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "(x - 2)^2 + (y - 1)^2 = 25: Omega(2, 1), R = 5; OmegaA = OmegaB = OmegaC = 5"
+  "status": "ok",
+  "note": "(x - 2)^2 + (y - 1)^2 = 25: Omega(2, 1), R = 5; OmegaA = OmegaB = OmegaC = 5 | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector."
  },
  {
   "exercise": "2s-gan-2",
   "q": "2",
   "type": "geo2d.point_circle_position",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.calc",
    "have:key.calc",
@@ -2482,7 +2482,7 @@
   "q": "3a",
   "type": "geo2d.line_circle_position",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.exact_real",
    "have:generic.cards"
@@ -2495,24 +2495,24 @@
   "q": "3b",
   "type": "geo2d.intersection",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
-   "need:line.system",
+   "have:line.system",
    "need:tpl.polynomial",
    "have:line.exact_real",
-   "need:tpl.numbers"
+   "have:tpl.numbers"
   ],
   "status": "missing",
-  "note": "y^2 - 10y + 24 = 0: B(6, 4) and G(2, 6); BG = 2 sqrt5, about 4.47"
+  "note": "y^2 - 10y + 24 = 0: B(6, 4) and G(2, 6); BG = 2 sqrt5, about 4.47 | Pack B2.2 (2026-12-12): tpl.polynomial built; not covered yet: the letter y is not a trinôme variable yet. | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-gan-2",
   "q": "3c",
   "type": "geo2d.projection",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
-   "need:line.system",
+   "have:line.system",
    "need:line.vector",
    "have:line.letters",
    "have:key.letters"
@@ -2525,7 +2525,7 @@
   "q": "4",
   "type": "geo2d.tangent_line",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "need:line.vector",
    "have:line.letters",
@@ -2539,7 +2539,7 @@
   "q": "5a",
   "type": "geo2d.set_of_points",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.param",
    "have:generic.cards",
@@ -2553,7 +2553,7 @@
   "q": "5b",
   "type": "geo2d.circle_equation",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.letters",
    "have:line.exact_real",
@@ -2568,7 +2568,7 @@
   "q": "1a",
   "type": "geo2d.line_family",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.param",
    "need:line.vector",
@@ -2582,21 +2582,21 @@
   "q": "1b",
   "type": "geo2d.fixed_point",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.param",
-   "need:line.system",
+   "have:line.system",
    "have:key.letters"
   ],
   "status": "missing",
-  "note": "m(x + y - 4) + (1 - y) = 0 for all m: A(3, 1)"
+  "note": "m(x + y - 4) + (1 - y) = 0 for all m: A(3, 1) | Pack B2.1 (2026-12-11): line.system kept, the judge has no a parameter m yet. | Pack B2.1 (2026-12-12): line.system done (a system for every m is a plain linear system); waits on tpl.analytic_geometry."
  },
  {
   "exercise": "2s-gan-3",
   "q": "1c",
   "type": "geo2d.line_family",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.param",
    "have:key.letters"
@@ -2609,7 +2609,7 @@
   "q": "1d",
   "type": "geo2d.line_position",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.param",
    "need:line.vector",
@@ -2624,20 +2624,20 @@
   "q": "2a",
   "type": "geo2d.circle_equation",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "I(1, 2), R = 1"
+  "status": "ok",
+  "note": "I(1, 2), R = 1 | V2 (2026-12-14): flipped tpl.analytic_geometry."
  },
  {
   "exercise": "2s-gan-3",
   "q": "2b",
   "type": "geo2d.point_circle_position",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.calc",
    "have:key.calc",
@@ -2651,7 +2651,7 @@
   "q": "2c",
   "type": "geo2d.line_family",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.param",
    "have:generic.cards",
@@ -2665,7 +2665,7 @@
   "q": "3a",
   "type": "geo2d.distance_point_line",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.letters",
    "need:tpl.polynomial",
@@ -2673,14 +2673,14 @@
    "have:key.letters"
   ],
   "status": "missing",
-  "note": "2m^2 - 2m + 1 = m^2 + (m - 1)^2 > 0; d = |m + 1|/sqrt(2m^2 - 2m + 1): lines in m"
+  "note": "2m^2 - 2m + 1 = m^2 + (m - 1)^2 > 0; d = |m + 1|/sqrt(2m^2 - 2m + 1): lines in m | Pack B2.2 (2026-12-12): tpl.polynomial built; not covered yet: a trinôme in m is not built."
  },
  {
   "exercise": "2s-gan-3",
   "q": "3b",
   "type": "geo2d.line_circle_position",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.letters",
    "need:tpl.polynomial",
@@ -2689,35 +2689,35 @@
    "have:key.sets"
   ],
   "status": "missing",
-  "note": "m(m - 4) > 0 <=> m < 0 ou m > 4: secant; m = 0 or 4: tangent; else none"
+  "note": "m(m - 4) > 0 <=> m < 0 ou m > 4: secant; m = 0 or 4: tangent; else none | Pack B2.2 (2026-12-12): tpl.polynomial built; not covered yet: a trinôme in m is not built."
  },
  {
   "exercise": "2s-gan-3",
   "q": "3c",
   "type": "geo2d.tangent_line",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.analytic_geometry",
    "have:line.param",
-   "need:line.system",
+   "have:line.system",
    "have:key.letters"
   ],
   "status": "missing",
-  "note": "Delta_0: y = 1 and Delta_4: 4x + 3y - 15 = 0; contact points T1(1, 1), T2(9/5, 13/5)"
+  "note": "Delta_0: y = 1 and Delta_4: 4x + 3y - 15 = 0; contact points T1(1, 1), T2(9/5, 13/5) | Pack B2.1 (2026-12-11): line.system kept, the judge has no a parameter m yet. | Pack B2.1 (2026-12-12): line.system done; waits on tpl.analytic_geometry."
  },
  {
   "exercise": "2s-gan-3",
   "q": "3d",
   "type": "geo2d.length",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.analytic_geometry",
+   "have:engine.geo2d",
+   "have:tpl.analytic_geometry",
    "have:line.real_value",
    "have:key.reals",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "AT1 = AT2 = 2, IA^2 = R^2 + AT1^2"
+  "status": "ok",
+  "note": "AT1 = AT2 = 2, IA^2 = R^2 + AT1^2 | V2 (2026-12-14): flipped tpl.analytic_geometry."
  },
  {
   "exercise": "2s-dpe-1",
@@ -2875,12 +2875,12 @@
    "need:tpl.space",
    "need:tpl.areas",
    "have:line.exact_real",
-   "need:tpl.numbers",
+   "have:tpl.numbers",
    "need:comp.SolidViewer",
    "have:generic.cards"
   ],
   "status": "missing",
-  "note": "four equilateral faces: 16 + 16 sqrt3, about 43.71"
+  "note": "four equilateral faces: 16 + 16 sqrt3, about 43.71 | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-dpe-2",
@@ -3011,10 +3011,10 @@
    "need:engine.space",
    "need:tpl.space",
    "have:line.exact_real",
-   "need:tpl.numbers"
+   "have:tpl.numbers"
   ],
   "status": "missing",
-  "note": "perimeter of ADMN = 6 + 4 sqrt3, about 12.93"
+  "note": "perimeter of ADMN = 6 + 4 sqrt3, about 12.93 | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-dpe-3",
@@ -3386,10 +3386,10 @@
    "have:key.relations",
    "have:key.functions",
    "have:generic.inputs",
-   "need:tpl.numbers"
+   "have:tpl.numbers"
   ],
-  "status": "missing",
-  "note": "(sqrt3/4)(36 - x^2) = 9 sqrt3/2 <=> x = 3 sqrt2 on ]0, 6[ (fn_equiv), about 4.24 to 0.01"
+  "status": "ok",
+  "note": "(sqrt3/4)(36 - x^2) = 9 sqrt3/2 <=> x = 3 sqrt2 on ]0, 6[ (fn_equiv), about 4.24 to 0.01 | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-par-2",
@@ -3946,10 +3946,10 @@
   "needs": [
    "need:engine.stats",
    "need:tpl.stats_one",
-   "need:tpl.numbers"
+   "have:tpl.numbers"
   ],
   "status": "missing",
-  "note": "cumulative counts and frequencies in %, rounded to 0.01"
+  "note": "cumulative counts and frequencies in %, rounded to 0.01 | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-stat-1",
@@ -4010,10 +4010,10 @@
    "need:tpl.stats_one",
    "have:line.calc",
    "have:key.calc",
-   "need:tpl.numbers"
+   "have:tpl.numbers"
   ],
   "status": "missing",
-  "note": "V = 26/9, sigma about 1.70"
+  "note": "V = 26/9, sigma about 1.70 | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-stat-1",
@@ -4022,12 +4022,12 @@
   "needs": [
    "need:engine.stats",
    "need:tpl.stats_one",
-   "need:tpl.numbers",
+   "have:tpl.numbers",
    "have:line.calc",
    "have:key.calc"
   ],
   "status": "missing",
-  "note": "values in [mean - sigma, mean + sigma]: 27/45 = 60 %"
+  "note": "values in [mean - sigma, mean + sigma]: 27/45 = 60 % | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-stat-1",
@@ -4110,10 +4110,10 @@
    "need:tpl.stats_one",
    "have:line.calc",
    "have:key.calc",
-   "need:tpl.numbers"
+   "have:tpl.numbers"
   ],
   "status": "missing",
-  "note": "class centres: mean 25.5, V = 104.75, sigma about 10.23"
+  "note": "class centres: mean 25.5, V = 104.75, sigma about 10.23 | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-stat-2",
@@ -4199,10 +4199,10 @@
    "need:tpl.stats_one",
    "have:line.calc",
    "have:key.calc",
-   "need:tpl.numbers"
+   "have:tpl.numbers"
   ],
   "status": "missing",
-  "note": "V(X) = 15.7375, V(Y) = 4.9375; sigmas about 3.97 and 2.22"
+  "note": "V(X) = 15.7375, V(Y) = 4.9375; sigmas about 3.97 and 2.22 | Pack B2-line (2026-12-12): have:tpl.numbers built."
  },
  {
   "exercise": "2s-stat-3",

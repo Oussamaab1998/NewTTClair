@@ -30,7 +30,9 @@ describe('padLayers: the pad of a line', () => {
     );
     // Every usual function key, then π (trigonometry lines: 2x − π/3).
     // tan⁻¹, log and E(x) only on a step whose function uses them (pack A).
-    const rare = ['arctan', 'log', 'floor'];
+    // conj: pack J's complex row only; vec: pack V1's vector row only.
+    // norm, arccos: pack V4's scalar-product row only; det: pack V2's repère row only.
+    const rare = ['arctan', 'log', 'floor', 'conj', 'vec', 'norm', 'arccos', 'det'];
     expect(ALL(layers[2]!.rows)).toEqual([
       ...FN_KEYS.filter(k => !rare.includes(k)),
       '\u03C0',

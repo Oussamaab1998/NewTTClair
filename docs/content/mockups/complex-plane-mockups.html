@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComplexPlane: three mockups (pack J)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h3 { font-size: 15px; margin: 24px 0 6px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1180px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 92px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 18px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 4px; font-size: 15px; line-height: 1.4; }
+  .q b { font-weight: 600; }
+  .tutor { margin: 6px 16px 8px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 14px; direction: rtl; text-align: right; line-height: 1.5; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #998; font-size: 11px; }
+  .math { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; text-align: center; padding: 2px 0 6px; }
+  svg { display: block; margin: 0 auto; }
+  .bar { display: flex; gap: 8px; padding: 8px 16px 16px; }
+  .btn { flex: 1; text-align: center; padding: 11px 0; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1.5px solid #2f5ea8; color: #2f5ea8; background: #fff; }
+  .btn.main { background: #2f5ea8; color: #fff; }
+  .btn.ghost { border-style: dashed; color: #555; border-color: #999; }
+  .fb { margin: 0 16px 6px; padding: 8px 10px; border-radius: 10px; font-size: 14px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.35; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .fb.no { background: #fbe9e4; color: #9a3412; }
+  .fb .ic { font-weight: 700; font-size: 16px; width: 20px; text-align: center; flex: none; }
+  .chip { display: inline-block; padding: 3px 8px; border-radius: 8px; background: #fff; border: 1px solid #ccc; font-size: 13px; margin: 0 4px 4px 0; }
+  .chip.ok { border-color: #2e8b47; color: #1f6b33; }
+  .chip.no { border-color: #c2410c; color: #9a3412; border-style: dashed; }
+  .chips { padding: 0 16px 4px; }
+  .strip { margin: 0 16px; border: 1px solid #e0dccf; border-radius: 12px; background: #fff; position: relative; }
+  .strip .tag { position: absolute; right: 8px; top: 6px; font-size: 11px; color: #777; }
+  .step { margin: 6px 16px; padding: 8px 10px; border: 1px solid #e0dccf; border-radius: 10px; background: #fff; font-size: 13px; }
+  .step .lbl { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .03em; display: flex; justify-content: space-between; }
+  .step .line { direction: ltr; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; padding: 3px 0 0; }
+  .step.ok { border-color: #2e8b47; }
+  .step.now { border: 2px solid #2f5ea8; }
+  .step.locked { background: #f4f3ef; color: #888; border-style: dashed; }
+  .mark { font-style: normal; font-family: -apple-system, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .mark.ok { color: #1f6b33; }
+  .mark.no { color: #9a3412; }
+  .cards { margin: 4px 16px 6px; }
+  .card { border: 1px solid #ccc; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 13.5px; background: #fff; display: flex; gap: 8px; }
+  .card .dot { flex: none; width: 18px; font-weight: 700; }
+  .card.pick { border: 2px solid #2e8b47; background: #f3faf4; }
+  .card small { display: block; color: #666; font-size: 12px; margin-top: 2px; }
+  .pad { margin: 6px 12px 4px; padding: 8px; background: #e9e7df; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; direction: ltr; }
+  .key { min-width: 30px; padding: 6px 6px; text-align: center; background: #fff; border-radius: 7px; font-size: 14px; font-family: "Times New Roman", serif; box-shadow: 0 1px 0 #bbb; }
+  .key.op { background: #f6f4ee; }
+  .slot { display: inline-block; min-width: 70px; padding: 2px 8px; margin: 2px 2px; border: 1.5px solid #2f5ea8; border-radius: 7px; background: #fff; font-family: "Times New Roman", serif; font-style: italic; font-size: 15px; direction: ltr; unicode-bidi: isolate; }
+  .slot.empty { border-style: dashed; color: #999; font-style: normal; font-family: -apple-system, system-ui, sans-serif; font-size: 12px; }
+  .sentence { margin: 6px 16px; padding: 10px; background: #fff; border: 1px solid #e0dccf; border-radius: 10px; font-size: 14px; line-height: 2.1; }
+  .readout { direction: ltr; text-align: center; font-family: "Times New Roman", serif; font-size: 16px; margin: 0 16px 6px; padding: 5px; background: #fff; border: 1px solid #ccc; border-radius: 8px; }
+  .note { font-size: 12px; color: #555; margin-top: 2px; line-height: 1.45; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; }
+  table.cmp { border-collapse: collapse; font-size: 13px; background: #fff; max-width: 1180px; }
+  table.cmp th, table.cmp td { border: 1px solid #d8d4c8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cmp th { background: #f1ece0; }
+  .reco { max-width: 1180px; background: #fff; border: 2px solid #2f5ea8; border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.5; margin-top: 18px; }
+</style>
+</head>
+<body>
+<h1>comp.ComplexPlane: three mockups (pack J, slice J4)</h1>
+<p class="lead">The plane of complex numbers on the board. Nothing here is built: you choose a version first (PACK_J_PLAN.md, question 1). The examples are our own exercises: <b>4s-ct-cpx-1</b> (the pilot: A, B, C, then D so that ABCD is a square) and <b>3s-gp-cx-1 4a</b> (draw the set arg z ≡ π/3). Every value, the checks and the marks come from the engine (<code>src/engine/complex.ts</code>, built). Derja lines are drafts, <code>reviewed: false</code>. Shapes and words carry the meaning, never colour alone.</p>
+
+<div class="row">
+
+<div class="opt">
+<h2>A «Repère + affixes» (recommended)</h2>
+<p class="why">G1's GeometryCanvas in repère mode: its PointDef figure (points at fixed affixes), its objects and marks (segment, ray, circle, right-angle and tick marks), and the G0 grid placing (snapOn / judgeOn on the crossings), on a plane with Re and Im axes. A tap on a crossing places the point, and its affix is written in the line, as he would write it. A half-line or a circle takes two taps: its origin or centre, then one of its points. Nothing is computed while a finger moves. It is the same canvas as G1's, so the Bac rows mapped to GeometryCanvas use it too.</p>
+<div class="phone">
+ <div class="top"><span>4s-ct-cpx-1 · Q3</span><span>Nombres complexes</span></div>
+ <div class="q">Déterminer l'affixe du point D tel que <b>ABCD</b> soit un carré.</div>
+ <div class="strip"><span class="tag">appuie pour agrandir</span><svg width="294" height="264" viewBox="0 0 294 264" role="img">
+<line x1="12" y1="12" x2="12" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="42" y1="12" x2="42" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="72" y1="12" x2="72" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="102" y1="12" x2="102" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="132" y1="12" x2="132" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="162" y1="12" x2="162" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="192" y1="12" x2="192" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="222" y1="12" x2="222" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="252" y1="12" x2="252" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="282" y1="12" x2="282" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="252" x2="282" y2="252" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="222" x2="282" y2="222" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="192" x2="282" y2="192" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="162" x2="282" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="132" x2="282" y2="132" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="102" x2="282" y2="102" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="72" x2="282" y2="72" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="42" x2="282" y2="42" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="12" x2="282" y2="12" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="162" x2="282" y2="162" stroke="#555" stroke-width="1.5"/>
+<line x1="162" y1="252" x2="162" y2="12" stroke="#555" stroke-width="1.5"/>
+<text x="278" y="156" font-size="11" text-anchor="end" fill="#555">Re</text>
+<text x="168" y="24" font-size="11" fill="#555">Im</text>
+<text x="192" y="176" font-size="10" text-anchor="middle" fill="#777">1</text>
+<text x="154" y="136" font-size="10" text-anchor="middle" fill="#777">i</text>
+<text x="154" y="176" font-size="10" fill="#555">O</text>
+<polygon points="222,72 192,222 42,192 72,42" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="222" cy="72" r="5" fill="#2f5ea8"/><text x="230" y="64" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">A</text><circle cx="192" cy="222" r="5" fill="#2f5ea8"/><text x="200" y="236" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">B</text><circle cx="42" cy="192" r="5" fill="#2f5ea8"/><text x="26" y="184" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">C</text><rect x="67" y="37" width="10" height="10" fill="none" stroke="#1f6b33" stroke-width="2"/><text x="58" y="34" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">D</text>
+</svg></div>
+ <div class="step ok"><div class="lbl"><span>Ligne</span><span class="mark ok">✓ juste</span></div><div class="line">z_D = z_A + z_C − z_B = 2 + 3i − 4 − i − 1 + 2i = −3 + 4i</div></div>
+ <div class="step now"><div class="lbl"><span>Placer D</span><span class="mark ok">□ placé</span></div><div class="line">D : −3 + 4i</div></div>
+ <div class="fb ok"><span class="ic">✓</span><span>Le point est sur le nœud (−3 ; 4) : c'est bien z_D.</span></div>
+ <div class="tutor">شوف <span dir="ltr">ABCD</span>: الأضلاع متساوية و الزاوية في <span dir="ltr">B</span> قائمة.<small>derja, reviewed: false</small></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Valider</div></div>
+</div>
+<div class="phone">
+ <div class="top"><span>3s-gp-cx-1 · 4a</span><span>Ensemble de points</span></div>
+ <div class="q">Représenter l'ensemble Δ des points M d'affixe z tels que <span class="math">arg z ≡ π/3 [2π]</span></div>
+ <div class="strip"><span class="tag">2 appuis : origine, puis un point</span><svg width="174" height="174" viewBox="0 0 174 174" role="img">
+<line x1="12" y1="12" x2="12" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="42" y1="12" x2="42" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="72" y1="12" x2="72" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="102" y1="12" x2="102" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="132" y1="12" x2="132" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="162" y1="12" x2="162" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="162" x2="162" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="132" x2="162" y2="132" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="102" x2="162" y2="102" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="72" x2="162" y2="72" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="42" x2="162" y2="42" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="12" x2="162" y2="12" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="132" x2="162" y2="132" stroke="#555" stroke-width="1.5"/>
+<line x1="72" y1="162" x2="72" y2="12" stroke="#555" stroke-width="1.5"/>
+<text x="158" y="126" font-size="11" text-anchor="end" fill="#555">Re</text>
+<text x="78" y="24" font-size="11" fill="#555">Im</text>
+<text x="102" y="146" font-size="10" text-anchor="middle" fill="#777">1</text>
+<text x="64" y="106" font-size="10" text-anchor="middle" fill="#777">i</text>
+<text x="64" y="146" font-size="10" fill="#555">O</text>
+<line x1="72" y1="132" x2="138.0" y2="17.684646700454095" stroke="#2f5ea8" stroke-width="2.5"/><circle cx="72" cy="132" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2"/><circle cx="102" cy="80.03847577293368" r="5" fill="#2f5ea8"/><text x="110" y="84.03847577293368" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">A(1 + i√3)</text><path d="M94 132 A22 22 0 0 0 83.0 112.94744111674235" fill="none" stroke="#c2410c" stroke-width="1.5"/><text x="98" y="124" font-size="11" fill="#9a3412">π/3</text>
+</svg></div>
+ <div class="chips"><span class="chip ok">○ O exclu (z ≠ 0)</span><span class="chip">demi-droite</span></div>
+ <div class="fb ok"><span class="ic">✓</span><span>La demi-droite [OA) privée de O : chaque point a pour argument π/3.</span></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Valider</div></div>
+</div>
+<div class="note"><ul>
+ <li>The answer reaches the board as one line (<code>D : −3 + 4i</code>, <code>[O ; A) privée de O</code>), judged by the engine within half a grid step, like pack C's placement.</li>
+ <li>The open circle at O marks a point left out (shape, not colour).</li>
+ <li>A tap on a placed point writes its name (z_A) in the line he is typing.</li>
+</ul></div>
+</div>
+
+<div class="opt">
+<h2>B «Vecteur vivant»</h2>
+<p class="why">z is an arrow from O that he drags. Its modulus and argument show live, and a slider turns θ in steps of π/12. It is strong for exponential forms and Moivre (aⁿ turns n times), but a value is computed on every drag tick: heavier on cheap Android phones, and a new gesture to learn.</p>
+<div class="phone">
+ <div class="top"><span>4s-ct-cpx-3 · Q1</span><span>Forme exponentielle</span></div>
+ <div class="q">Écrire <span class="math">a = √3 + i</span> sous forme exponentielle.</div>
+ <div class="strip"><span class="tag">fais glisser a</span><svg width="204" height="174" viewBox="0 0 204 174" role="img">
+<line x1="12" y1="12" x2="12" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="42" y1="12" x2="42" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="72" y1="12" x2="72" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="102" y1="12" x2="102" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="132" y1="12" x2="132" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="162" y1="12" x2="162" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="192" y1="12" x2="192" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="162" x2="192" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="132" x2="192" y2="132" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="102" x2="192" y2="102" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="72" x2="192" y2="72" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="42" x2="192" y2="42" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="12" x2="192" y2="12" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="102" x2="192" y2="102" stroke="#555" stroke-width="1.5"/>
+<line x1="102" y1="162" x2="102" y2="12" stroke="#555" stroke-width="1.5"/>
+<text x="188" y="96" font-size="11" text-anchor="end" fill="#555">Re</text>
+<text x="108" y="24" font-size="11" fill="#555">Im</text>
+<text x="132" y="116" font-size="10" text-anchor="middle" fill="#777">1</text>
+<text x="94" y="76" font-size="10" text-anchor="middle" fill="#777">i</text>
+<text x="94" y="116" font-size="10" fill="#555">O</text>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f5ea8"/></marker></defs><circle cx="102" cy="102" r="60" fill="none" stroke="#bbb" stroke-dasharray="3 3"/><line x1="102" y1="102" x2="153.9615242270663" y2="72" stroke="#2f5ea8" stroke-width="2.5" marker-end="url(#ar)"/><circle cx="153.9615242270663" cy="72" r="11" fill="#2f5ea8" fill-opacity=".15" stroke="#2f5ea8"/><text x="165.9615242270663" y="62" font-size="13" font-style="italic" font-family="Times New Roman,serif">a</text><path d="M128 102 A26 26 0 0 0 124.51666049839541 89.0" fill="none" stroke="#c2410c" stroke-width="1.5"/><text x="132" y="98" font-size="11" fill="#9a3412">θ</text>
+</svg></div>
+ <div class="readout">|a| = 2 &nbsp;·&nbsp; arg a = π/6 &nbsp;·&nbsp; a = 2e<sup>iπ/6</sup></div>
+ <div class="pad"><span class="key">θ −π/12</span><span class="key op">⟲</span><span class="key">θ +π/12</span></div>
+ <div class="step now"><div class="lbl"><span>Ta ligne</span><span class="mark">…</span></div><div class="line">a = 2e^(iπ/6)</div></div>
+ <div class="fb no"><span class="ic">!</span><span>The readout gives the answer away: the line becomes a copy. The arrow must stay hidden until he writes |a| and arg a.</span></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Valider</div></div>
+</div>
+<div class="note"><ul>
+ <li>Good as a «Comprendre» picture after the line (a⁶: the arrow turns six times π/6).</li>
+ <li>Needs Reanimated or 60 redraws a second; not used anywhere in the app yet (D36).</li>
+</ul></div>
+</div>
+
+<div class="opt">
+<h2>C «Carte de lecture»</h2>
+<p class="why">A fixed figure drawn by the engine; he only reads it. He taps the set that answers, or the point with a given affix. Nothing to place, so nothing to judge by position; but «Représenter» and «Placer» questions stay on paper.</p>
+<div class="phone">
+ <div class="top"><span>4s-ct-cpx-1 · Q4a</span><span>Ensemble de points</span></div>
+ <div class="q">Γ = { M(z) : <span class="math">|z − z_A| = |z − z_B|</span> }. Quel tracé est Γ ?</div>
+ <div class="strip"><span class="tag">appuie sur un tracé</span><svg width="204" height="204" viewBox="0 0 204 204" role="img">
+<line x1="12" y1="12" x2="12" y2="192" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="42" y1="12" x2="42" y2="192" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="72" y1="12" x2="72" y2="192" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="102" y1="12" x2="102" y2="192" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="132" y1="12" x2="132" y2="192" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="162" y1="12" x2="162" y2="192" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="192" y1="12" x2="192" y2="192" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="192" x2="192" y2="192" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="162" x2="192" y2="162" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="132" x2="192" y2="132" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="102" x2="192" y2="102" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="72" x2="192" y2="72" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="42" x2="192" y2="42" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="12" x2="192" y2="12" stroke="#e4e0d4" stroke-width="1"/>
+<line x1="12" y1="132" x2="192" y2="132" stroke="#555" stroke-width="1.5"/>
+<line x1="72" y1="192" x2="72" y2="12" stroke="#555" stroke-width="1.5"/>
+<text x="188" y="126" font-size="11" text-anchor="end" fill="#555">Re</text>
+<text x="78" y="24" font-size="11" fill="#555">Im</text>
+<text x="102" y="146" font-size="10" text-anchor="middle" fill="#777">1</text>
+<text x="64" y="106" font-size="10" text-anchor="middle" fill="#777">i</text>
+<text x="64" y="146" font-size="10" fill="#555">O</text>
+<line x1="12" y1="162" x2="192" y2="72" stroke="#2e8b47" stroke-width="2"/><circle cx="132" cy="102" r="67.0820393249937" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4"/><circle cx="102" cy="42" r="5" fill="#2f5ea8"/><text x="110" y="34" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">A</text><circle cx="162" cy="162" r="5" fill="#2f5ea8"/><text x="170" y="176" font-size="13" font-style="italic" font-family="Times New Roman,serif" fill="#1d2433">B</text><text x="188" y="66" font-size="12" fill="#1f6b33" text-anchor="end">①</text><text x="182.95742752749558" y="160.95742752749558" font-size="12" fill="#9a3412">②</text>
+</svg></div>
+ <div class="cards">
+  <div class="card pick"><span class="dot">①</span><span>la médiatrice de [AB]<small>trait plein</small></span></div>
+  <div class="card"><span class="dot">②</span><span>le cercle de diamètre [AB]<small>tirets</small></span></div>
+ </div>
+ <div class="fb ok"><span class="ic">✓</span><span>AM = BM : M est à égale distance de A et de B.</span></div>
+ <div class="bar"><div class="btn ghost">ما نعرفش</div><div class="btn main">Valider</div></div>
+</div>
+<div class="note"><ul>
+ <li>Cheapest to build (an SVG and cards we already have).</li>
+ <li>3s-gp-cx-1 4a («Représenter») and 4s-ct-cpx-5 4a (M moving on Γ) are not served.</li>
+</ul></div>
+</div>
+
+</div>
+
+<h3>Side by side</h3>
+<table class="cmp">
+<tr><th></th><th>A «Repère + affixes»</th><th>B «Vecteur vivant»</th><th>C «Carte de lecture»</th></tr>
+<tr><td>Rows served</td><td>the 3 ComplexPlane rows + the 8 complex rows mapped to GeometryCanvas</td><td>2 of the 3 (not the half-line as a set)</td><td>1 of the 3; the 8 others as reading cards</td></tr>
+<tr><td>What he does</td><td>taps crossings, writes affixes</td><td>drags an arrow, turns θ</td><td>taps a drawn set or point</td></tr>
+<tr><td>Judged by</td><td>the engine, half a grid step (pack C's rule)</td><td>the engine, the angle in steps of π/12</td><td>the engine decides each card's truth</td></tr>
+<tr><td>Cheap Android</td><td>nothing computed while a finger moves</td><td>a value per drag tick</td><td>static</td></tr>
+<tr><td>Reuses</td><td>G1's GeometryCanvas (figure, objects, marks, snapOn/judgeOn), G0's grid placing; arguments written «≡ … [2π]» as pack F's line.angle</td><td>new gesture code</td><td>existing cards</td></tr>
+<tr><td>Size</td><td>M (2.5)</td><td>M+ (about 3.5)</td><td>S (1)</td></tr>
+</table>
+
+<div class="reco"><b>Recommended: A.</b> It is the canvas you already chose for pack C and G (version A «Figure épinglée»), with Re and Im axes and affixes in place of coordinates. The student acts on it (rule 7), the answer arrives as one line the engine judges, and nothing moves under his finger on a cheap phone. B's arrow can come later as a «Comprendre» picture after a line, not as the answer.</div>
+</body>
+</html>

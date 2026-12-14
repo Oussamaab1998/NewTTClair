@@ -1406,5 +1406,703 @@
    "source": "authored",
    "status": "ok"
   }
+ },
+ {
+  "id": "mut.sys_sign_moved",
+  "skillId": "linear-systems",
+  "category": "math",
+  "description": "An equation of the system with one term's sign wrong: a term moved to the other side (or copied) without changing its sign.",
+  "signature": "3x − y = 7 ⇒ y = 3x + 7",
+  "title": "Le signe d’un terme déplacé",
+  "why": "Un terme qui passe de l’autre côté du signe égal change de signe.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "كي "
+    },
+    {
+     "fr": "un terme"
+    },
+    {
+     "ar": " يتعدّى للجهة الأخرى، "
+    },
+    {
+     "fr": "le signe"
+    },
+    {
+     "ar": " متاعو يقعد كيف ما هو؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما "
+    },
+    {
+     "fr": "un terme"
+    },
+    {
+     "ar": " اللي يتعدّى للجهة الأخرى يبدّل "
+    },
+    {
+     "fr": "le signe"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sys_rhs_not_multiplied",
+  "skillId": "linear-systems",
+  "category": "math",
+  "description": "An equation multiplied by a number (alone or inside a combination) but not its right side.",
+  "signature": "3 × (4x + 3y = 1) written 12x + 9y = 1",
+  "title": "Le second membre oublié",
+  "why": "Quand on multiplie une équation par un nombre, on multiplie ses deux membres.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "ضربت "
+    },
+    {
+     "fr": "le premier membre"
+    },
+    {
+     "ar": "، و "
+    },
+    {
+     "fr": "le second membre"
+    },
+    {
+     "ar": " زادة؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "كي تضرب "
+    },
+    {
+     "fr": "une équation"
+    },
+    {
+     "ar": " في عدد، تضرب الجهتين الزوز."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sys_combination_sign",
+  "skillId": "linear-systems",
+  "category": "math",
+  "description": "Two equations added or subtracted with the sign of one term lost (a sum where a difference was due, or the reverse).",
+  "signature": "(12x + 9y = 3) + (−12x + 10y = −60) written −y = −57",
+  "title": "Un signe perdu en combinant",
+  "why": "En ajoutant ou en soustrayant deux équations, chaque terme garde son signe.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "كي جمعت "
+    },
+    {
+     "fr": "les deux équations"
+    },
+    {
+     "ar": "، ثبّت في "
+    },
+    {
+     "fr": "le signe"
+    },
+    {
+     "ar": " متاع كل "
+    },
+    {
+     "fr": "terme"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الفكرة صحيحة، أما "
+    },
+    {
+     "fr": "un signe"
+    },
+    {
+     "ar": " ضاع في الطريق. عاود كل "
+    },
+    {
+     "fr": "terme"
+    },
+    {
+     "ar": " وحدو."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sys_couple_swapped",
+  "skillId": "linear-systems",
+  "category": "math",
+  "description": "The solution couple written in the wrong order: (y ; x) for (x ; y).",
+  "signature": "S = {(−1 ; 2)} for x = 2, y = −1",
+  "title": "Le couple à l’envers",
+  "why": "Le couple s’écrit dans l’ordre des inconnues de la question.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شكون الأوّل في "
+    },
+    {
+     "fr": "le couple"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "القيم صحاح، أما "
+    },
+    {
+     "fr": "l'ordre"
+    },
+    {
+     "ar": " متاع "
+    },
+    {
+     "fr": "le couple"
+    },
+    {
+     "ar": " هو "
+    },
+    {
+     "fr": "l'ordre"
+    },
+    {
+     "ar": " متاع "
+    },
+    {
+     "fr": "les inconnues"
+    },
+    {
+     "ar": " في السؤال."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sys_det_plus",
+  "skillId": "linear-systems",
+  "category": "math",
+  "description": "Cramer's determinant written with a sum: ab′ + a′b instead of ab′ − a′b.",
+  "signature": "D = 3 × 2 + (−1) × 5",
+  "title": "Le déterminant avec un « + »",
+  "why": "D = ab′ − a′b : on soustrait les deux produits, on ne les ajoute pas.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "في "
+    },
+    {
+     "fr": "D"
+    },
+    {
+     "ar": " نطرحو "
+    },
+    {
+     "fr": "les deux produits"
+    },
+    {
+     "ar": "، ما نزيدوهمش."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما في "
+    },
+    {
+     "fr": "D"
+    },
+    {
+     "ar": " نعملو الطرح بين "
+    },
+    {
+     "fr": "les deux produits"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sys_cramer_column",
+  "skillId": "linear-systems",
+  "category": "math",
+  "description": "Cramer's Dx or Dy with the wrong column replaced by the right sides (or the columns swapped).",
+  "signature": "Dx = −11 for 3x − y = 7, 5x + 2y = 8",
+  "title": "La mauvaise colonne remplacée",
+  "why": "Pour Dx, on remplace la colonne des coefficients de x par les seconds membres ; pour Dy, celle de y.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "في "
+    },
+    {
+     "fr": "Dx"
+    },
+    {
+     "ar": " نبدّلو "
+    },
+    {
+     "fr": "la colonne de x"
+    },
+    {
+     "ar": " برك، ونحطو في بلاصتها "
+    },
+    {
+     "fr": "les seconds membres"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما في "
+    },
+    {
+     "fr": "Dx"
+    },
+    {
+     "ar": " نبدّلو "
+    },
+    {
+     "fr": "la colonne de x"
+    },
+    {
+     "ar": " موش "
+    },
+    {
+     "fr": "la colonne de y"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sys_root_lost",
+  "skillId": "linear-systems",
+  "category": "math",
+  "description": "Back from a change of unknown, one root lost: y² = 3 gives y = √3 only (or |x| = 2 gives x = 2 only).",
+  "signature": "y² = 3 ⇒ y = √3",
+  "title": "Une solution perdue",
+  "why": "Un carré égal à un nombre positif donne deux valeurs opposées, une valeur absolue aussi : on garde les deux.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "المعادلة هاذي عندها زوز حلول، ما تنساش "
+    },
+    {
+     "fr": "la valeur négative"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الحساب صحيح، أما زيد "
+    },
+    {
+     "fr": "la valeur négative"
+    },
+    {
+     "ar": " زادة."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.poly_delta_plus",
+  "skillId": "polynomials",
+  "category": "math",
+  "description": "Δ computed as b² + 4ac instead of b² − 4ac.",
+  "signature": "2x² − 5x − 3: Δ = 25 − 24 = 1",
+  "title": "Le signe dans le discriminant",
+  "why": "Le discriminant est b au carré moins quatre fois a fois c, jamais plus.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "في "
+    },
+    {
+     "fr": "le discriminant"
+    },
+    {
+     "ar": " نطرحو، ولا نزيدو؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما "
+    },
+    {
+     "fr": "le discriminant"
+    },
+    {
+     "ar": " فيه طرح: "
+    },
+    {
+     "fr": "b² − 4ac"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.poly_root_no_sqrt",
+  "skillId": "polynomials",
+  "category": "math",
+  "description": "A root computed with Δ in place of √Δ.",
+  "signature": "x₁ = (5 − 49)/4",
+  "title": "La racine carrée oubliée",
+  "why": "Dans la formule des racines, on prend la racine carrée du discriminant, pas le discriminant.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "في الفورمولة متاع "
+    },
+    {
+     "fr": "les racines"
+    },
+    {
+     "ar": "، نستعملو "
+    },
+    {
+     "fr": "Δ"
+    },
+    {
+     "ar": " ولا "
+    },
+    {
+     "fr": "√Δ"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما في "
+    },
+    {
+     "fr": "les racines"
+    },
+    {
+     "ar": " نحطّو "
+    },
+    {
+     "fr": "√Δ"
+    },
+    {
+     "ar": "، موش "
+    },
+    {
+     "fr": "Δ"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.poly_root_minus_b",
+  "skillId": "polynomials",
+  "category": "math",
+  "description": "A root computed with b in place of −b.",
+  "signature": "x₁ = (−5 − 7)/4",
+  "title": "Le signe de b",
+  "why": "La formule des racines commence par moins b : si b est négatif, moins b est positif.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "الفورمولة تبدا بـ "
+    },
+    {
+     "fr": "−b"
+    },
+    {
+     "ar": ". شنوّة "
+    },
+    {
+     "fr": "−b"
+    },
+    {
+     "ar": " هنا؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما الفورمولة تبدا بـ "
+    },
+    {
+     "fr": "−b"
+    },
+    {
+     "ar": "، موش بـ "
+    },
+    {
+     "fr": "b"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.poly_root_two_a",
+  "skillId": "polynomials",
+  "category": "math",
+  "description": "A root divided by 2 or by a instead of 2a.",
+  "signature": "x₂ = (5 + 7)/2",
+  "title": "Le dénominateur de la formule",
+  "why": "On divise par deux fois a, tout le numérateur.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "نقسمو على شنوّة في الفورمولة متاع "
+    },
+    {
+     "fr": "les racines"
+    },
+    {
+     "ar": "؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما نقسمو على "
+    },
+    {
+     "fr": "2a"
+    },
+    {
+     "ar": "، موش على "
+    },
+    {
+     "fr": "2"
+    },
+    {
+     "ar": " ولا على "
+    },
+    {
+     "fr": "a"
+    },
+    {
+     "ar": " وحدو."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.poly_sum_sign",
+  "skillId": "polynomials",
+  "category": "math",
+  "description": "The sum of the roots taken as b/a instead of −b/a.",
+  "signature": "x₁ + x₂ = 7/3 for 3x² + 7x − 10",
+  "title": "Le signe de la somme",
+  "why": "La somme des racines est moins b sur a.",
+  "feedback": {
+   "ar": [
+    {
+     "fr": "la somme des racines"
+    },
+    {
+     "ar": " فيها إشارة ناقص، ولا لا؟"
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما "
+    },
+    {
+     "fr": "la somme des racines"
+    },
+    {
+     "ar": " هي "
+    },
+    {
+     "fr": "−b/a"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.poly_product_sign",
+  "skillId": "polynomials",
+  "category": "math",
+  "description": "The product of the roots taken with the wrong sign (−c/a), or the other root from it.",
+  "signature": "x₂ = 10/3 for 3x² + 7x − 10 with x₁ = 1",
+  "title": "Le signe du produit",
+  "why": "Le produit des racines est c sur a, avec le signe de c et de a.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شوف إشارة "
+    },
+    {
+     "fr": "c"
+    },
+    {
+     "ar": " وإشارة "
+    },
+    {
+     "fr": "a"
+    },
+    {
+     "ar": " في "
+    },
+    {
+     "fr": "le produit des racines"
+    },
+    {
+     "ar": "."
+    }
+   ]
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الطريقة صحيحة، أما "
+    },
+    {
+     "fr": "le produit des racines"
+    },
+    {
+     "ar": " هو "
+    },
+    {
+     "fr": "c/a"
+    },
+    {
+     "ar": " بالإشارة متاعو."
+    }
+   ]
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-analysis-0.3.0",
+   "source": "authored",
+   "status": "ok"
+  }
  }
 ]

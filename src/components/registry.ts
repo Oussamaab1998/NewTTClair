@@ -53,6 +53,13 @@ import {
   VariationTableBuilderPropsSchema,
 } from './analysis/schemas';
 import { GridPlacerPropsSchema } from './analysis/gridSchema';
+import { AreaUnderCurvePropsSchema } from './analysis/areaSchema';
+import { GeometryCanvasPropsSchema } from './geometry/geometryCanvasSchema';
+import { IntervalBuilderPropsSchema } from './algebra/intervalSchema';
+import { TrigCirclePropsSchema } from './trig/trigCircleSchema';
+import { TableBuilderPropsSchema } from './algebra/tableSchema';
+import { PointPlacerPropsSchema } from './geometry/pointPlacerSchema';
+import { ComplexPlanePropsSchema } from './complex/complexPlaneSchema';
 import {
   CompareTwoPropsSchema,
   ExampleGeneratorPropsSchema,
@@ -351,6 +358,80 @@ export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
     kind: 'task',
     weight: 'light',
     teaches: ['curve-reading'],
+    usesExperiment: false,
+  }),
+  // Pack D (comp.AreaUnderCurve): the region of an area, closed by its four
+  // borders or hatched by a tap; the board step judges his line, a task use
+  // checks `target` (the engine's region).
+  // Pack G0 (comp.PointPlacer): points only, in a repère (GridPlacer's grid)
+  // or on a graduated line; the board judges his line, a task use checks
+  // `targets` (engine values).
+  PointPlacer: entry({
+    schema: PointPlacerPropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: ['curve-reading'],
+    usesExperiment: false,
+  }),
+  AreaUnderCurve: entry({
+    schema: AreaUnderCurvePropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: ['integral-area'],
+    usesExperiment: false,
+  }),
+  // Pack G1 (comp.GeometryCanvas): the plane figure of the engine's model
+  // (marks checked true at load); a tap names a point or a segment, or
+  // places a point on an object; `check` judges with the model's points.
+  // Pack V1: `vectors` draws his checked vectors after «Vérifier» (a wrong
+  // side dashed); no new component, no new event.
+  // Pack V2: `grid` makes it a repère (unit grid, axes, O and the units);
+  // each vector is then drawn with its staircase «+4 →, +2 ↑»; no new event.
+  // Pack B2-line (comp.IntervalBuilder): an interval or a union drawn on a
+  // graduated line, end by end; the board step judges his line, a task use
+  // checks `target` (the engine's set).
+  IntervalBuilder: entry({
+    schema: IntervalBuilderPropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: [],
+    usesExperiment: false,
+  }),
+  // Pack F2 (comp.TrigCircle): points placed on the graduations of the
+  // trigonometric circle; the board step judges his line, a task use checks
+  // `target` (the engine's placement).
+  TrigCircle: entry({
+    schema: TrigCirclePropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: [],
+    usesExperiment: false,
+  }),
+  GeometryCanvas: entry({
+    schema: GeometryCanvasPropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: [],
+    usesExperiment: false,
+  }),
+  // Pack J4 (comp.ComplexPlane): points placed on the crossings of a repère
+  // with Re and Im axes, their affixes written under it; the board step
+  // judges his line (placeLine.ts), a task use checks `targets`.
+  ComplexPlane: entry({
+    schema: ComplexPlanePropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: [],
+    usesExperiment: false,
+  }),
+  // Pack B2.2 (comp.TableBuilder): a sign, variation or values table, one
+  // row at a time; `model` is the engine's table (never an LLM's: lesson
+  // only), each row checked by the engine's judge; the board judges the line.
+  TableBuilder: entry({
+    schema: TableBuilderPropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: ['polynomials'],
     usesExperiment: false,
   }),
   // Generic primitives (COMPONENT_CATALOG.md). Containers teach what their

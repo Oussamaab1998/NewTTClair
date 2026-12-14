@@ -84,6 +84,54 @@ import ex4sDerivabiliteEx3 from './4s-derivabilite-ex3.json';
 import ex4sExpEx3 from './4s-exp-ex3.json';
 import exBac2025pSiEx4 from './bac2025p-si-ex4.json';
 import ex4sReciproquesEx2 from './4s-reciproques-ex2.json';
+import ex4sabInt5 from './4sab-int-5.json';
+import ex1sNum23 from './1s-num2-3.json';
+import ex4sDiffeqEx3 from './4s-diffeq-ex3.json';
+import exBac2022pScEx4 from './bac2022p-sc-ex4.json';
+import ex4sDiffeqEx1 from './4s-diffeq-ex1.json';
+import ex4sReciproquesEx1 from './4s-reciproques-ex1.json';
+import ex4sProbabilitesEx1 from './4s-probabilites-ex1.json';
+import ex4sEtudeEx2 from './4s-etude-ex2.json';
+import ex1sSys1 from './1s-sys-1.json';
+import exBac2023pStEx4 from './bac2023p-st-ex4.json';
+import exBac2022cScEx4 from './bac2022c-sc-ex4.json';
+import exBac2023pSiEx4 from './bac2023p-si-ex4.json';
+import ex3sStsiFonctionsEx3 from './3s-stsi-fonctions-ex3.json';
+import exBac2026cSiEx4 from './bac2026c-si-ex4.json';
+import ex1sThales2 from './1s-thales-2.json';
+import ex2sT1Ch021 from './2s-t1-ch02-1.json';
+import ex1sAff1 from './1s-aff-1.json';
+import ex1sAng3 from './1s-ang-3.json';
+import ex1sNum21 from './1s-num2-1.json';
+import ex1sSys3 from './1s-sys-3.json';
+import ex2sFref1 from './2s-fref-1.json';
+import ex1sNum22 from './1s-num2-2.json';
+import ex1sAlg2 from './1s-alg-2.json';
+import ex1sAlg3 from './1s-alg-3.json';
+import ex1sLin2 from './1s-lin-2.json';
+import ex1sLin1 from './1s-lin-1.json';
+import ex4sCtCpx1 from './4s-ct-cpx-1.json';
+import ex1sAff2 from './1s-aff-2.json';
+import ex1sEq3 from './1s-eq-3.json';
+import ex1sThales3 from './1s-thales-3.json';
+import ex2sT1Ch011 from './2s-t1-ch01-1.json';
+import ex2sGen1 from './2s-gen-1.json';
+import ex2sFref2 from './2s-fref-2.json';
+import ex3sGpTr6 from './3s-gp-tr-6.json';
+import ex2sFref3 from './2s-fref-3.json';
+import ex4sPrimitivesEx2 from './4s-primitives-ex2.json';
+import ex3sEtudeEx2 from './3s-etude-ex2.json';
+import ex3sFonctionsTrigoEx3 from './3s-fonctions-trigo-ex3.json';
+import ex3sFonctionsTrigoEx2 from './3s-fonctions-trigo-ex2.json';
+import ex3sGpTr3 from './3s-gp-tr-3.json';
+import ex3sGpTr7 from './3s-gp-tr-7.json';
+import ex3sFonctionsTrigoEx4 from './3s-fonctions-trigo-ex4.json';
+import ex1sSomvec1 from './1s-somvec-1.json';
+import ex3sGpPs3 from './3s-gp-ps-3.json';
+import ex1sRepere3 from './1s-repere-3.json';
+import ex3sGpPs1 from './3s-gp-ps-1.json';
+import ex2sT1Ch051 from './2s-t1-ch05-1.json';
+import ex2sGan1 from './2s-gan-1.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import {
   HelpFileSchema,
@@ -174,6 +222,54 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   '4s-exp-ex3': ex4sExpEx3,
   'bac2025p-si-ex4': exBac2025pSiEx4,
   '4s-reciproques-ex2': ex4sReciproquesEx2,
+  '4sab-int-5': ex4sabInt5,
+  '1s-num2-3': ex1sNum23,
+  '4s-diffeq-ex3': ex4sDiffeqEx3,
+  'bac2022p-sc-ex4': exBac2022pScEx4,
+  '4s-diffeq-ex1': ex4sDiffeqEx1,
+  '4s-reciproques-ex1': ex4sReciproquesEx1,
+  '4s-probabilites-ex1': ex4sProbabilitesEx1,
+  '4s-etude-ex2': ex4sEtudeEx2,
+  '1s-sys-1': ex1sSys1,
+  'bac2023p-st-ex4': exBac2023pStEx4,
+  'bac2022c-sc-ex4': exBac2022cScEx4,
+  'bac2023p-si-ex4': exBac2023pSiEx4,
+  '3s-stsi-fonctions-ex3': ex3sStsiFonctionsEx3,
+  'bac2026c-si-ex4': exBac2026cSiEx4,
+  '1s-thales-2': ex1sThales2,
+  '2s-t1-ch02-1': ex2sT1Ch021,
+  '1s-aff-1': ex1sAff1,
+  '1s-ang-3': ex1sAng3,
+  '1s-num2-1': ex1sNum21,
+  '1s-sys-3': ex1sSys3,
+  '2s-fref-1': ex2sFref1,
+  '1s-num2-2': ex1sNum22,
+  '1s-alg-2': ex1sAlg2,
+  '1s-alg-3': ex1sAlg3,
+  '1s-lin-2': ex1sLin2,
+  '1s-lin-1': ex1sLin1,
+  '4s-ct-cpx-1': ex4sCtCpx1,
+  '1s-aff-2': ex1sAff2,
+  '1s-eq-3': ex1sEq3,
+  '1s-thales-3': ex1sThales3,
+  '2s-t1-ch01-1': ex2sT1Ch011,
+  '2s-gen-1': ex2sGen1,
+  '2s-fref-2': ex2sFref2,
+  '3s-gp-tr-6': ex3sGpTr6,
+  '2s-fref-3': ex2sFref3,
+  '4s-primitives-ex2': ex4sPrimitivesEx2,
+  '3s-etude-ex2': ex3sEtudeEx2,
+  '3s-fonctions-trigo-ex3': ex3sFonctionsTrigoEx3,
+  '3s-fonctions-trigo-ex2': ex3sFonctionsTrigoEx2,
+  '3s-gp-tr-3': ex3sGpTr3,
+  '3s-gp-tr-7': ex3sGpTr7,
+  '3s-fonctions-trigo-ex4': ex3sFonctionsTrigoEx4,
+  '1s-somvec-1': ex1sSomvec1,
+  '3s-gp-ps-3': ex3sGpPs3,
+  '1s-repere-3': ex1sRepere3,
+  '3s-gp-ps-1': ex3sGpPs1,
+  '2s-t1-ch05-1': ex2sT1Ch051,
+  '2s-gan-1': ex2sGan1,
   // new-exercise: sources
 };
 

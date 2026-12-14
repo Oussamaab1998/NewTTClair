@@ -8,6 +8,8 @@ export {
   FUNCTIONS,
   CONSTANTS,
   GREEK_LETTERS,
+  PLACEHOLDERS,
+  isPlaceholder,
 } from './parse';
 export type {
   Node,

@@ -70,6 +70,7 @@ import type { StudentContent } from '../../../lesson/session/types';
 import type { Experiment } from '../../../engine/calls';
 import { checkPlan } from '../../../method/frame';
 import { lineLatex } from '../../../method/lineChain';
+import { placeComponentOf } from '../../../method/placeLine';
 import type { ReplyPart } from '../../../method/replies';
 import { ballsOf } from '../../../method/repair';
 import { seededOrder } from '../../../method/shuffle';
@@ -854,12 +855,48 @@ function FrameInput(p: InputProps) {
   // «Vérifier» sends his placement as his line (the board judges it).
   const placeKey = f.type === 'lines' ? f.key : null;
   const board = placeKey === null ? undefined : p.notationOf?.(placeKey)?.place;
+  // An area step (pack D, comp.AreaUnderCurve): the figure replaces the pad
+  // the same way; «Vérifier» sends his region as his line.
+  const areaBoard =
+    placeKey === null ? undefined : p.notationOf?.(placeKey)?.area;
+  // A table step (pack B2, comp.TableBuilder): the table replaces the pad;
+  // its last «Vérifier la ligne» sends his table as his line.
+  // An interval step (pack B2-line, comp.IntervalBuilder): the graduated line
+  // replaces the pad; «Vérifier» sends his drawing as his line.
+  const intervalBoard =
+    placeKey === null ? undefined : p.notationOf?.(placeKey)?.interval;
+  const tableBoard =
+    placeKey === null ? undefined : p.notationOf?.(placeKey)?.table;
+  // A circle step (pack F2, comp.TrigCircle): the circle replaces the pad;
+  // «Vérifier» sends his points as his line.
+  const circleBoard =
+    placeKey === null ? undefined : p.notationOf?.(placeKey)?.circle;
   const placeSpec = useMemo<ComponentSpec | null>(
     () =>
       board
-        ? { component: 'GridPlacer', props: board as unknown as JsonObject }
+        ? (placeComponentOf(board) as unknown as ComponentSpec)
+        : areaBoard
+        ? {
+            component: 'AreaUnderCurve',
+            props: areaBoard as unknown as JsonObject,
+          }
+        : intervalBoard
+        ? {
+            component: 'IntervalBuilder',
+            props: intervalBoard as unknown as JsonObject,
+          }
+        : tableBoard
+        ? {
+            component: 'TableBuilder',
+            props: tableBoard as unknown as JsonObject,
+          }
+        : circleBoard
+        ? {
+            component: 'TrigCircle',
+            props: circleBoard as unknown as JsonObject,
+          }
         : null,
-    [board],
+    [board, areaBoard, tableBoard, intervalBoard, circleBoard],
   );
   // On a small case his lines go under the case on his page, not under the step.
   const onCase = p.state.onCase !== null;
@@ -947,11 +984,16 @@ function FrameInput(p: InputProps) {
               defaultInstanceId={`${step.id}.place`}
               mode="interactive"
               onEvent={e => {
-                if (
-                  e.name === 'submitted' &&
-                  typeof e.payload.placement === 'string'
-                ) {
-                  line(e.payload.placement);
+                if (e.name !== 'submitted') {
+                  return;
+                }
+                const sent =
+                  e.payload.placement ??
+                  e.payload.region ??
+                  e.payload.table ??
+                  e.payload.set;
+                if (typeof sent === 'string') {
+                  line(sent);
                 }
               }}
               onError={() => {}}

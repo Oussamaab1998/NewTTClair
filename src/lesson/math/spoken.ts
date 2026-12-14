@@ -69,7 +69,7 @@ function say(n: MathNode): string {
     case 'sqrt':
       return `racine de ${say(n.body)}`;
     case 'overline':
-      return `${say(n.body)} barre`;
+      return n.arrow ? `vecteur ${say(n.body)}` : `${say(n.body)} barre`;
     case 'fenced':
       return [sayText(n.open), say(n.body), sayText(n.close)]
         .filter(Boolean)

@@ -10,9 +10,13 @@
  * what the line is and whether its sides agree.
  */
 import { toRational } from '../engine/analysis';
+import { isVectorLine, vectorLineLatex } from '../engine/vectors';
+import { isPsLine, psLooseLatex } from '../engine/scalarProduct';
+import { isRepLine, repLooseLatex } from '../engine/repere';
 import { exactValue } from '../engine/exactValue';
 import {
   GREEK_LETTERS,
+  PLACEHOLDERS,
   evaluateExact,
   evaluateReal,
   parseExpression,
@@ -23,7 +27,9 @@ import {
   expandCounting,
   rewriteCounting,
 } from '../engine/expression/counting';
+import { isTableLine, tableLatex } from '../engine/signTable';
 import { splitLabels } from './exprLine';
+import { isCapital } from './lineLetters';
 import {
   ALPHA,
   INF,
@@ -235,13 +241,23 @@ export function mismatchLine(raw: string, mismatchAt: number): string {
  */
 function lettersIn(text: string): string[] {
   const found = text.match(/[a-df-hj-z]|[\u03B1-\u03BF\u03C1-\u03C9]/g) ?? [];
-  return [...new Set(found)].filter(
+  // Pack B2 (`line.capital_letters`): the capitals a step may declare (X, Y,
+  // L), never before «(» (a printed name) and never the readers' own (S, I, C).
+  const capitals = (text.match(/[A-Z](?!\s*\()/g) ?? []).filter(isCapital);
+  const small = [...new Set(found)].filter(
     c => /^[a-z]$/.test(c) || (GREEK_LETTERS as readonly string[]).includes(c),
   );
+  return [...small, ...new Set(capitals)];
 }
 
-/** Letters the parser reads as variables while a C( ), an A( ) or a "!" is held aside. */
-const HELD = ['Q', 'U', 'V', 'W', 'Y', 'Z', 'B', 'D', 'F', 'G', 'H', 'J'];
+/**
+ * Names the parser reads as variables while a C( ), an A( ) or a "!" is
+ * held aside: private-use characters no student types (pack B2: X, Y, Z
+ * may be his own letters).
+ */
+const HELD = PLACEHOLDERS.slice(0, 12);
+/** The held names, to put back after the LaTeX is made. */
+const HELD_CHAR = /[\uE000-\uE01F]/g;
 
 /** The Tunisian writing: C_{n}^{p}, A_{n}^{p}, n!. */
 const countingTex = (kind: 'C' | 'A' | '!', a: number, b: number): string =>
@@ -292,7 +308,7 @@ function sideLatex(part: string): string {
   if (!p.ok) {
     return part.trim();
   }
-  return toLatex(p.ast).replace(/[A-Z]/g, c => held.get(c) ?? c);
+  return toLatex(p.ast).replace(HELD_CHAR, c => held.get(c) ?? c);
 }
 
 /** The relations and links of a line, as LaTeX (≠ marks an "=" that does not hold). */
@@ -308,7 +324,10 @@ const REL_TEX: Readonly<Record<string, string>> = {
 };
 /** A printed function's name before its parentheses (f(x), g(1,2)): never x, n, e, t. */
 const NAME = /^[fghuv\u03C6\u03C8]$/;
-const NAME_HELD = ['Q', 'U', 'V', 'Z', 'B', 'D', 'G', 'H', 'J', 'K'];
+const NAME_HELD = PLACEHOLDERS.slice(12, 22);
+/** ∞ and α held aside on a relation side (never W and Y: pack B2 capitals). */
+const INF_HELD = PLACEHOLDERS[30]!;
+const ALPHA_HELD = PLACEHOLDERS[31]!;
 
 /**
  * The body after a lim head: his brackets around the whole body are kept
@@ -379,12 +398,12 @@ function relationSideLatex(side: string): string {
       text += c;
     }
   }
-  text = text.split(INF).join('W').split(ALPHA).join('Y');
+  text = text.split(INF).join(INF_HELD).split(ALPHA).join(ALPHA_HELD);
   const p = parseExpression(text, {
     variables: [
       ...new Set(['x', 'n', 'k', 'm', ...lettersIn(text)]),
-      'W',
-      'Y',
+      INF_HELD,
+      ALPHA_HELD,
       ...held.keys(),
     ],
   });
@@ -392,9 +411,11 @@ function relationSideLatex(side: string): string {
     return t;
   }
   return toLatex(p.ast)
-    .replace(/W/g, '\\infty ')
-    .replace(/Y/g, '\\alpha ')
-    .replace(/[QUVZBDGHJK]/g, c => held.get(c) ?? c)
+    .split(INF_HELD)
+    .join('\\infty ')
+    .split(ALPHA_HELD)
+    .join('\\alpha ')
+    .replace(HELD_CHAR, c => held.get(c) ?? c)
     .trim();
 }
 
@@ -419,6 +440,28 @@ function relationLatex(raw: string): string {
 
 /** LaTeX of what he typed, side by side with "=": his own writing, never recomputed. */
 export function lineLatex(raw: string): string {
+  // A table built on TableBuilder (pack B2): drawn as the table.
+  if (isTableLine(raw)) {
+    return tableLatex(raw) ?? raw.trim();
+  }
+  // A repère line (pack V2): the components as a column, K(1 ; 0), det.
+  if (isRepLine(raw)) {
+    const rep = repLooseLatex(raw);
+    if (rep !== null) {
+      return rep;
+    }
+  }
+  // A scalar-product line (pack V4): →AB · →AC, ‖u‖, cos⁻¹, as on paper.
+  if (isPsLine(raw)) {
+    const ps = psLooseLatex(raw);
+    if (ps !== null) {
+      return ps;
+    }
+  }
+  // A vector line (pack V1): →AB drawn with its arrow.
+  if (isVectorLine(raw)) {
+    return vectorLineLatex(raw);
+  }
   if (hasNewNotation(raw)) {
     try {
       return relationLatex(raw);
@@ -430,6 +473,11 @@ export function lineLatex(raw: string): string {
   const { labels, body } = splitLabels(raw);
   return [...labels, ...body.split('=')]
     .map(part => {
+      // A set as he wrote it (`{(2;-1)}`, packs B1 and B2): the parser does
+      // not read it; its braces are drawn, not taken as a LaTeX group.
+      if (/[{}]/.test(part)) {
+        return part.trim().replace(/[{}]/g, c => `\\${c}`);
+      }
       try {
         return sideLatex(part);
       } catch {

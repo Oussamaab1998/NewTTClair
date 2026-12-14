@@ -79,6 +79,8 @@ import {
 import type { Variant } from './pieces';
 import type { Scaffold } from './scaffold';
 import type { Tile } from './tiles';
+import { listenFigureNames } from '../../components/geometry/figureNames';
+import { figureNameNodes } from './figureName';
 
 export interface SubmitInfo {
   /** The line as written (blanks of a scaffold included), for the page. */
@@ -187,6 +189,16 @@ export function Worksheet({
   }, [scaffold, template]);
 
   const onKey = useCallback((k: Key) => setDraft(d => press(d, k)), []);
+  // A tap on the figure (pack G1, GeometryCanvas) writes a point's or a
+  // segment's name here, while this line can be typed in.
+  useEffect(() => {
+    if (readonly || disabled) {
+      return undefined;
+    }
+    return listenFigureNames(name =>
+      setDraft(d => pressAs(d, { insert: figureNameNodes(name), via: 'tile' }, `figure:${name}`)),
+    );
+  }, [readonly, disabled]);
   const onVariant = useCallback(
     (v: Variant) =>
       setDraft(d =>
@@ -890,7 +902,8 @@ const Pad = memo(function PadImpl({
   );
   const key = (k: PadKey, grow = true) => {
     const name = a11yName(k);
-    const label = KEY_LABEL[k] ?? k;
+    // A claim word (pack G1) is written with its spaces, labelled without.
+    const label = KEY_LABEL[k] ?? k.trim();
     const withVariants = VARIANT_KEYS.includes(k) && variantsOf(k).length > 0;
     return (
       <KeyButton<PadKey>
@@ -898,7 +911,7 @@ const Pad = memo(function PadImpl({
         k={k}
         onKey={tap}
         label={label}
-        a11y={name ? t(`worksheet.key.${name}`) : k}
+        a11y={name ? t(`worksheet.key.${name}`) : k.trim()}
         grow={grow}
         small={label.length > 2}
         tool={TOOLS.includes(k)}

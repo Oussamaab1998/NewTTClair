@@ -37,6 +37,7 @@ import { lineLatex } from './lineChain';
 import { LINE_LETTERS, type LineLetter } from './lineLetters';
 import { substituteNames } from './lineSides';
 import { answerNode, cachedTemplate, intervalOf, numberOfText, usedCards } from './packCArgs';
+import { regionNode, regionOf } from './templatesArea';
 import { registerTemplate, templateOf, type Args } from './templates';
 import { exprNode, graphOf, slips, str, strs } from './templatesFunction';
 
@@ -255,7 +256,7 @@ function namedIntegrals(args: Args, key = 'integrals'): Record<string, string> {
 // ---------------------------------------------------------------------------
 // int_value.
 
-export const INT_VALUE_CARDS = ['form', 'primitive', 'value', 'area', 'conclude'] as const;
+export const INT_VALUE_CARDS = ['region', 'form', 'primitive', 'value', 'area', 'conclude'] as const;
 
 interface ValueParts {
   st: Setting;
@@ -380,6 +381,25 @@ function buildValue(args: Args): Graph {
       checkSpec(spec, 'int_value area');
       nodes.push({ ...exprNode('area', 'area', 'result', spec, '\u{1D49C}'), nameKey: 'integralNode.area' });
     }
+  }
+  if (args.region !== undefined) {
+    // The region first (comp.AreaUnderCurve): the same integrand, top − bottom, on the same segment.
+    if (st.param) {
+      throw new EngineError('int_value region: a region takes no parameter (mockup C, later)');
+    }
+    const r = regionOf(args.region, {}, 'int_value region');
+    const [lo, hi] = st.bounds({});
+    const f = astIn(str(args, 'expr'), [st.v], 'expr');
+    if (!close(Math.min(lo, hi), r.a, 1e-12) || !close(Math.max(lo, hi), r.b, 1e-12)) {
+      throw new EngineError(`int_value region: its lines are [${r.a}, ${r.b}], the integral's bounds ${lo}, ${hi}`);
+    }
+    for (const x of innerPoints(r.a, r.b)) {
+      const want = r.top(x) - r.bottom(x);
+      if (!close(valueAt(f, { [st.v]: x }), want, 1e-9)) {
+        throw new EngineError(`int_value region: the integrand is not top − bottom at ${st.v} = ${x}`);
+      }
+    }
+    nodes.unshift(regionNode('region', 'region', r));
   }
   return graphOf('int_value', usedCards(INT_VALUE_CARDS, nodes, ['form', 'conclude']), nodes);
 }

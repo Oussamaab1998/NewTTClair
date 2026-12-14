@@ -1,0 +1,390 @@
+=== FILE: exercise.head.json ===
+
+```
+{
+  "id": "3s-derivee-other-ex3",
+  "contentVersion": "3s-derivee-other-ex3-0.1.0",
+  "reviewed": false,
+  "title": {
+    "fr": "Exercice 3 : fonction rationnelle et tangentes parallèles (essai)",
+    "ar": [{"ar":"تمرين على "},{"fr":"une fonction rationnelle"},{"ar":" و "},{"fr":"des tangentes parallèles"}]
+  },
+  "number": 3,
+  "subject": "analysis",
+  "warmup": {
+    "start": ["ox3Wden","ox3Wquot","ox3Wpente"],
+    "questions": [
+      {
+        "id": "ox3Wden",
+        "skill": "fractions-operations",
+        "topic": "dénominateur",
+        "prompt": {
+          "ar": [{"ar":"أكتب العدد اللي يصفّر المقام."}],
+          "simple": "Écris le nombre qui annule le dénominateur.",
+          "math": "g(x)=\\frac{9}{7x-35}"
+        },
+        "input": {
+          "kind": "line",
+          "answer": "35/7",
+          "wrong": [
+            {"expr":"-35/7","means":"Keeps the minus sign when isolating the term in x."},
+            {"expr":"7/35","means":"Divides the coefficient of x by the constant."}
+          ]
+        }
+      },
+      {
+        "id": "ox3Wquot",
+        "skill": "quotient-rule",
+        "topic": "dérivée d'un quotient",
+        "prompt": {
+          "ar": [{"ar":"اختار القاعدة اللي نستعملوها كي المقام ما يساويش صفر."}],
+          "simple": "Choisis la règle à utiliser quand le dénominateur est non nul.",
+          "math": "\\left(\\frac{u}{v}\\right)'"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {"id":"sum","text":{"math":"\\frac{u'v+uv'}{v^2}"},"truth":"false","means":"Uses the product-rule plus sign in the numerator."},
+            {"id":"quot","text":{"math":"\\frac{u'v-uv'}{v^2}"},"truth":"true"},
+            {"id":"den","text":{"math":"\\frac{u'v-uv'}{v}"},"truth":"false","means":"Keeps the original denominator after differentiating."}
+          ]
+        }
+      },
+      {
+        "id": "ox3Wpente",
+        "skill": "derivative-meaning",
+        "topic": "coefficient directeur",
+        "prompt": {
+          "ar": [{"ar":"من "},{"fr":"le point de contact"},{"ar":" نمشيو لليمين مع "},{"fr":"la tangente"},{"ar":". احسب "},{"fr":"le coefficient directeur"},{"ar":" من التبديل في "},{"fr":"l'abscisse"},{"ar":" و "},{"fr":"l'ordonnée"},{"ar":"."}],
+          "simple": "Depuis le point de contact, on avance vers la droite sur la tangente. Calcule son coefficient directeur à partir des deux déplacements.",
+          "math": "\\Delta x=8,\\qquad \\Delta y=-12"
+        },
+        "input": {
+          "kind": "line",
+          "answer": "(-12)/8",
+          "wrong": [
+            {"expr":"8/(-12)","means":"Divides the horizontal change by the vertical change."},
+            {"expr":"12/8","means":"Uses the length of the downward movement and loses its sign."}
+          ]
+        }
+      }
+    ],
+    "done": {
+      "clean": {"ar":[{"ar":"تنجم تستعمل اللي راجعتو توّا في التمرين."}],"simple":"Tu peux utiliser ce que tu viens de revoir dans l'exercice."},
+      "gaps": {"ar":[{"ar":"كي تحتاج قاعدة في التمرين، نرجعولها معاك."}],"simple":"On reprendra chaque règle avec toi au moment où tu en auras besoin."}
+    },
+    "reviewed": false
+  },
+  "paper": {
+    "source": "MathClair, 3ème année secondaire, fonction dérivée, exercice 3",
+    "parts": [
+      {
+        "intro": [
+          {"fr":"Soit f la fonction définie par","math":"f(x)=\\frac{x^2+3}{x-1}"},
+          {"fr":"On note 𝒞 sa courbe représentative dans un repère orthonormé (O, i, j)."}
+        ],
+        "questions": [
+          {"id":"ox3Q1a","label":"1.a","status":"available","wording":[{"fr":"Déterminer l'ensemble de définition de f.","math":"D_f"}]},
+          {"id":"ox3Q1b1","label":"1.b","status":"available","wording":[{"fr":"Calculer la limite de f en moins l'infini.","math":"\\lim_{x\\to-\\infty}f(x)"}]},
+          {"id":"ox3Q1b2","label":"1.b","status":"available","wording":[{"fr":"Calculer la limite de f en plus l'infini.","math":"\\lim_{x\\to+\\infty}f(x)"}]},
+          {"id":"ox3Q1b3","label":"1.b","status":"available","wording":[{"fr":"Calculer la limite de f à gauche en 1.","math":"\\lim_{x\\to1^-}f(x)"}]},
+          {"id":"ox3Q1b4","label":"1.b","status":"available","wording":[{"fr":"Calculer la limite de f à droite en 1.","math":"\\lim_{x\\to1^+}f(x)"}]},
+          {"id":"ox3Q2a","label":"2.a","status":"available","wording":[{"fr":"Montrer que pour tout x de D_f,","math":"f'(x)=\\frac{(x-3)(x+1)}{(x-1)^2}"}]},
+          {"id":"ox3Q2b","label":"2.b","status":"available","wording":[{"fr":"Dresser le tableau de variation de f et préciser ses extrema locaux."}]},
+          {"id":"ox3Q3a","label":"3.a","status":"available","wording":[{"fr":"Donner une équation de la tangente T à 𝒞 au point A d'abscisse 0."}]},
+          {"id":"ox3Q3b1","label":"3.b","status":"available","wording":[{"fr":"Montrer que 𝒞 admet exactement un autre point B en lequel la tangente T′ est parallèle à T."}]},
+          {"id":"ox3Q3b2","label":"3.b","status":"available","wording":[{"fr":"Donner une équation de T′."}]},
+          {"id":"ox3Q3c","label":"3.c","status":"available","wording":[{"fr":"Préciser les points de 𝒞 en lesquels la tangente est parallèle à l'axe des abscisses."}]},
+          {"id":"ox3Q4a","label":"4.a","status":"available","wording":[{"fr":"Déduire du tableau de variation que pour tout réel x > 1,","math":"f(x)\\geq\\val{fMin}"}]},
+          {"id":"ox3Q4b1","label":"4.b","status":"available","wording":[{"fr":"En déduire que pour tout réel x > 1,","math":"x^2+3\\geq\\val{fMin}(x-1)"}]},
+          {"id":"ox3Q4b2","label":"4.b","status":"available","wording":[{"fr":"Retrouver ce résultat directement.","math":"x^2+3\\geq\\val{fMin}(x-1)\\quad(x>1)"}]}
+        ]
+      }
+    ]
+  },
+  "values": {
+    "pole": {"fn":"fnAt","args":{"fn":"expr:x","x":1}},
+    "numPole": {"fn":"fnAt","args":{"fn":"expr:x^2+3","x":1}},
+    "denPole": {"fn":"fnAt","args":{"fn":"expr:x-1","x":1}},
+    "denPrime": {"fn":"fnAt","args":{"fn":"expr:1","x":0}},
+    "xMax": {"fn":"fnAt","args":{"fn":"expr:x","x":-1}},
+    "xMin": {"fn":"fnAt","args":{"fn":"expr:x","x":3}},
+    "fMax": {"fn":"fnAt","args":{"fn":"expr:(x^2+3)/(x-1)","x":-1}},
+    "fMin": {"fn":"fnAt","args":{"fn":"expr:(x^2+3)/(x-1)","x":3}},
+    "sMax": {"fn":"fnAt","args":{"fn":"expr:((x-3)*(x+1))/(x-1)^2","x":-1}},
+    "sMin": {"fn":"fnAt","args":{"fn":"expr:((x-3)*(x+1))/(x-1)^2","x":3}},
+    "xA": {"fn":"fnAt","args":{"fn":"expr:x","x":0}},
+    "fA": {"fn":"fnAt","args":{"fn":"expr:(x^2+3)/(x-1)","x":0}},
+    "sA": {"fn":"fnAt","args":{"fn":"expr:((x-3)*(x+1))/(x-1)^2","x":0}},
+    "xB": {"fn":"fnAt","args":{"fn":"expr:x","x":2}},
+    "fB": {"fn":"fnAt","args":{"fn":"expr:(x^2+3)/(x-1)","x":2}},
+    "sB": {"fn":"fnAt","args":{"fn":"expr:((x-3)*(x+1))/(x-1)^2","x":2}},
+    "interceptA": {"fn":"fnAt","args":{"fn":"expr:(x^2+3)/(x-1)-x*((x-3)*(x+1))/(x-1)^2","x":0}},
+    "interceptB": {"fn":"fnAt","args":{"fn":"expr:(x^2+3)/(x-1)-x*((x-3)*(x+1))/(x-1)^2","x":2}}
+  },
+  "results": [
+    {"id":"ox3rDomain","statement":{"fr":"Le domaine de définition de f"}},
+    {"id":"ox3rLimNeg","statement":{"fr":"La limite de f en moins l'infini"}},
+    {"id":"ox3rLimPos","statement":{"fr":"La limite de f en plus l'infini"}},
+    {"id":"ox3rLimLeft","statement":{"fr":"La limite à gauche de la valeur interdite"}},
+    {"id":"ox3rLimRight","statement":{"fr":"La limite à droite de la valeur interdite"}},
+    {"id":"ox3rDeriv","statement":{"fr":"La dérivée de f sous forme factorisée"}},
+    {"id":"ox3rTable","statement":{"fr":"Le tableau de variation de f et ses deux extrema locaux"}},
+    {"id":"ox3rTA","statement":{"fr":"Le coefficient directeur et l'équation de la tangente en A"}},
+    {"id":"ox3rOther","statement":{"fr":"L'unique autre abscisse où la tangente est parallèle à T"}},
+    {"id":"ox3rTB","statement":{"fr":"Le point B et l'équation de sa tangente"}},
+    {"id":"ox3rHoriz","statement":{"fr":"Les deux points de 𝒞 où la tangente est horizontale"}},
+    {"id":"ox3rBound","statement":{"fr":"Le minimum de f sur la branche de droite et la borne qu'il donne"}},
+    {"id":"ox3rIneq","statement":{"fr":"L'inégalité obtenue en multipliant par le dénominateur"}},
+    {"id":"ox3rSquare","statement":{"fr":"La preuve par un carré et le cas d'égalité"}}
+  ],
+  "deepDives": [],
+  "variants": []
+}
+```
+
+=== FILE: misconceptions.json ===
+
+```
+[
+  {
+    "id":"ox3_domain_pole","skillId":"fractions-operations","category":"math",
+    "description":"Includes the zero of the denominator in the domain of the quotient.",
+    "signature":"Includes the excluded abscissa as a defined input.",
+    "title":"Garder une valeur qui annule le dénominateur",
+    "why":"Une division par zéro est impossible. Il faut retirer du domaine chaque valeur qui annule le dénominateur.",
+    "feedback":{"ar":[{"ar":"عوّض بالعدد اللي خليتو في "},{"fr":"le domaine"},{"ar":" وثبّت في المقام."}],"simple":"Remplace par le nombre que tu as gardé dans le domaine et vérifie le dénominateur."},
+    "feedbackConfirmed":{"ar":[{"ar":"المقام يساوي صفر غادي. نحّي العدد هذا من "},{"fr":"le domaine"},{"ar":"."}],"simple":"Le dénominateur s'annule à cet endroit. Retire ce nombre du domaine."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  },
+  {
+    "id":"ox3_side_sign","skillId":"asymptote-interpretation","category":"math",
+    "description":"Chooses the sign of an infinite limit without checking the side of approach.",
+    "signature":"Uses the other side's denominator sign at the pole.",
+    "title":"Oublier le côté par lequel on approche",
+    "why":"Près de sa racine, un dénominateur de la forme x − a est négatif à gauche et positif à droite. Son signe intervient dans celui du quotient.",
+    "feedback":{"ar":[{"ar":"خوذ عدد قريب من "},{"fr":"la valeur interdite"},{"ar":"، من الجهة المطلوبة، وجرّبو في المقام."}],"simple":"Prends un nombre proche de la valeur interdite, du côté demandé, et remplace dans le dénominateur."},
+    "feedbackConfirmed":{"ar":[{"ar":"استعملت "},{"fr":"le signe"},{"ar":" متاع الجهة الأخرى. عاود ثبّت في المقام من الجهة المطلوبة."}],"simple":"Tu as pris le signe de l'autre côté. Vérifie le dénominateur du côté demandé."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  },
+  {
+    "id":"mut.ox3_quotient_plus","skillId":"quotient-rule","category":"math",
+    "description":"Adds the two numerator products in the quotient rule.",
+    "signature":"(u'v+uv')/v^2",
+    "title":"Additionner les deux produits dans la dérivée d'un quotient",
+    "why":"Au numérateur, on écrit le produit de la dérivée du numérateur par le dénominateur. On en soustrait le produit du numérateur par la dérivée du dénominateur.",
+    "feedback":{"ar":[{"ar":"اكتب زوز "},{"fr":"produits"},{"ar":" متاع البسط بالترتيب وثبّت في "},{"fr":"le signe"},{"ar":" اللي بيناتهم."}],"simple":"Écris dans l'ordre les deux produits du numérateur et vérifie le signe entre eux."},
+    "feedbackConfirmed":{"ar":[{"ar":"في القاعدة هاذي ننقصو "},{"fr":"le deuxième produit"},{"ar":" من الأوّل. خلّي البسط القديم بين قوسين وقت تنقصو."}],"simple":"On soustrait le deuxième produit du premier. Garde l'ancien numérateur entre parenthèses quand tu le soustrais."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  },
+  {
+    "id":"mut.ox3_unsquared_den","skillId":"quotient-rule","category":"math",
+    "description":"Leaves the denominator to the first power in the quotient rule.",
+    "signature":"(u'v-uv')/v",
+    "title":"Oublier le carré du dénominateur",
+    "why":"La formule de la dérivée d'un quotient met tout le dénominateur initial au carré.",
+    "feedback":{"ar":[{"ar":"قارن المقام اللي كتبتو بالمقام في قاعدة "},{"fr":"la dérivée d'un quotient"},{"ar":"."}],"simple":"Compare ton dénominateur avec celui de la règle de dérivation d'un quotient."},
+    "feedbackConfirmed":{"ar":[{"ar":"حطّ المقام القديم الكلّ بين قوسين وارفعو "},{"fr":"au carré"},{"ar":"."}],"simple":"Mets tout l'ancien dénominateur entre parenthèses et élève-le au carré."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  },
+  {
+    "id":"ox3_cross_pole","skillId":"variation-table","category":"math",
+    "description":"Joins the variation arrows through an abscissa outside the domain.",
+    "signature":"One continuous arrow across the excluded abscissa.",
+    "title":"Prolonger une flèche à travers une valeur interdite",
+    "why":"La valeur interdite sépare deux intervalles du domaine. La flèche de chaque branche s'arrête de son côté de la double barre.",
+    "feedback":{"ar":[{"ar":"ارجع لـ "},{"fr":"le domaine"},{"ar":" وعيّن وين توفى كلّ "},{"fr":"branche"},{"ar":"."}],"simple":"Reprends le domaine et repère où s'arrête chaque branche."},
+    "feedbackConfirmed":{"ar":[{"ar":"حطّ "},{"fr":"la double barre"},{"ar":" عند "},{"fr":"la valeur interdite"},{"ar":" وارسم سهم في كلّ جهة وحدها."}],"simple":"Place la double barre à la valeur interdite et trace les flèches séparément de chaque côté."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  },
+  {
+    "id":"ox3_parallel_intercept","skillId":"derivative-meaning","category":"math",
+    "description":"Matches heights or intercepts when looking for parallel tangents.",
+    "signature":"Matches f-values or intercepts in the equal-slope step.",
+    "title":"Comparer les hauteurs pour chercher des parallèles",
+    "why":"Deux tangentes non verticales sont parallèles quand elles ont le même coefficient directeur. On compare les dérivées aux points de contact.",
+    "feedback":{"ar":[{"ar":"في كلّ "},{"fr":"équation de droite"},{"ar":"، لوّج على العدد اللي يحدّد كيفاش تميل."}],"simple":"Dans chaque équation de droite, repère le nombre qui donne son inclinaison."},
+    "feedbackConfirmed":{"ar":[{"ar":"قارن "},{"fr":"les coefficients directeurs"},{"ar":" متاع الزوز "},{"fr":"tangentes"},{"ar":"."}],"simple":"Compare les coefficients directeurs des deux tangentes."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  },
+  {
+    "id":"ox3_drop_root","skillId":"product-zero","category":"math",
+    "description":"Divides by a factor that can vanish and loses its root.",
+    "signature":"Cancels a variable factor from a zero-product equation.",
+    "title":"Diviser par un facteur qui peut s'annuler",
+    "why":"Un produit est nul dès que l'un de ses facteurs est nul. Diviser par un facteur avant d'étudier son zéro peut faire perdre une solution.",
+    "feedback":{"ar":[{"ar":"قبل ما تقسم، شوف وقتاش "},{"fr":"le facteur"},{"ar":" اللي باش تقسم عليه يساوي صفر."}],"simple":"Avant de diviser, cherche quand le facteur par lequel tu veux diviser s'annule."},
+    "feedbackConfirmed":{"ar":[{"ar":"خلّي "},{"fr":"le produit"},{"ar":" كيف ما هو وحلّ "},{"fr":"une équation"},{"ar":" لكلّ "},{"fr":"facteur"},{"ar":"."}],"simple":"Garde le produit et résous une équation pour chaque facteur."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  },
+  {
+    "id":"ox3_height_slope","skillId":"derivative-meaning","category":"math",
+    "description":"Uses the derivative as the ordinate of a contact point.",
+    "signature":"Gives (a,f'(a)) as a point of the original curve.",
+    "title":"Prendre la pente pour l'ordonnée du point",
+    "why":"Pour obtenir l'ordonnée du point, on remplace son abscisse dans la fonction. La dérivée au même endroit donne la pente de la tangente.",
+    "feedback":{"ar":[{"ar":"باش تلقى "},{"fr":"l'ordonnée"},{"ar":"، شوف "},{"fr":"la fonction"},{"ar":" اللي رسمنا منها "},{"fr":"la courbe"},{"ar":"."}],"simple":"Pour trouver l'ordonnée, reprends la fonction qui définit la courbe."},
+    "feedbackConfirmed":{"ar":[{"ar":"عوّض بـ "},{"fr":"l'abscisse"},{"ar":" في "},{"fr":"la fonction"},{"ar":" وخلي "},{"fr":"la dérivée"},{"ar":" لحساب "},{"fr":"le coefficient directeur"},{"ar":"."}],"simple":"Remplace l'abscisse dans la fonction. Utilise la dérivée pour calculer le coefficient directeur."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  },
+  {
+    "id":"ox3_bound_branch","skillId":"variation-table","category":"math",
+    "description":"Applies a bound from one branch to both components of the domain.",
+    "signature":"Uses a branch minimum as a lower bound on the whole domain.",
+    "title":"Étendre le minimum d'une branche à toute la courbe",
+    "why":"Un minimum lu sur une branche donne une borne sur l'intervalle de cette branche. Il faut vérifier l'intervalle demandé avant de conclure.",
+    "feedback":{"ar":[{"ar":"عيّن "},{"fr":"l'intervalle"},{"ar":" المطلوب في "},{"fr":"le tableau de variation"},{"ar":" وتبّع الأسهم اللي فيه."}],"simple":"Repère l'intervalle demandé dans le tableau de variation et suis ses flèches."},
+    "feedbackConfirmed":{"ar":[{"ar":"اقرا "},{"fr":"le minimum"},{"ar":" على "},{"fr":"la branche"},{"ar":" اللي تقابل "},{"fr":"l'intervalle"},{"ar":" المطلوب."}],"simple":"Lis le minimum sur la branche qui correspond à l'intervalle demandé."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  },
+  {
+    "id":"ox3_order_factor","skillId":"inequalities","category":"math",
+    "description":"Reverses the comparison when multiplying by a positive denominator.",
+    "signature":"Changes the order after multiplication by a positive factor.",
+    "title":"Inverser l'inégalité en multipliant par un nombre positif",
+    "why":"Multiplier les deux membres par un nombre strictement positif conserve le sens de l'inégalité. Un facteur strictement négatif l'inverse.",
+    "feedback":{"ar":[{"ar":"ثبّت في "},{"fr":"le signe"},{"ar":" متاع العدد اللي ضربت فيه الطرفين."}],"simple":"Vérifie le signe du nombre par lequel tu as multiplié les deux membres."},
+    "feedbackConfirmed":{"ar":[{"ar":"العدد هذا "},{"fr":"positif"},{"ar":" على "},{"fr":"l'intervalle"},{"ar":" المطلوب. خلّي "},{"fr":"l'inégalité"},{"ar":" في نفس الاتجاه."}],"simple":"Ce nombre est positif sur l'intervalle demandé. Garde le sens de l'inégalité."},
+    "trust":{"reviewed":false,"contentVersion":"3s-derivee-other-ex3-0.1.0","source":"ai_generated","status":"under_review"}
+  }
+]
+```
+
+=== FILE: trips.overview.json ===
+
+```
+{
+  "says": {
+    "ar":[{"ar":"من المقام نعرفو وين ننجمو نحسبو. بعد نستعملو "},{"fr":"la dérivée"},{"ar":" باش نعمّرو "},{"fr":"le tableau de variation"},{"ar":" ونلقاو "},{"fr":"les tangentes"},{"ar":". في الآخر نقراو "},{"fr":"une inégalité"},{"ar":" من "},{"fr":"le tableau"},{"ar":"."}],
+    "simple":"Le dénominateur indique où le calcul est possible. La dérivée sert à remplir le tableau de variation et à trouver les tangentes. À la fin, le tableau donne une inégalité."
+  },
+  "questions":[
+    {
+      "id":"ox3Q1a",
+      "says":{"ar":[{"ar":"نلوّجو وين المقام يصفّر باش نحدّدو "},{"fr":"le domaine"},{"ar":"."}],"simple":"On cherche où le dénominateur s'annule pour déterminer le domaine."},
+      "link":{"ar":[{"fr":"La valeur interdite"},{"ar":" تفرّق بين زوز "},{"fr":"branches"},{"ar":"."}],"simple":"La valeur interdite sépare les deux branches."}
+    },
+    {
+      "id":"ox3Q1b1",
+      "says":{"ar":[{"ar":"نحسبو "},{"fr":"la limite"},{"ar":" في الطرف الأيسر متاع "},{"fr":"le domaine"},{"ar":"."}],"simple":"On calcule la limite à l'extrémité gauche du domaine.","math":"x\\to-\\infty"},
+      "link":{"ar":[{"ar":"نستعملوها في أوّل خانة متاع "},{"fr":"le tableau de variation"},{"ar":"."}],"simple":"Elle servira dans la première case du tableau de variation."}
+    },
+    {
+      "id":"ox3Q1b2",
+      "says":{"ar":[{"ar":"نتبعو "},{"fr":"la branche"},{"ar":" اللي على اليمين كي نبعدو أكثر وأكثر."}],"simple":"On suit la branche de droite de plus en plus loin.","math":"x\\to+\\infty"},
+      "link":{"ar":[{"ar":"هاذي "},{"fr":"la limite"},{"ar":" اللي نحتاجوها في آخر خانة."}],"simple":"C'est la limite qui servira dans la dernière case du tableau."}
+    },
+    {
+      "id":"ox3Q1b3",
+      "says":{"ar":[{"ar":"نقرّبو من "},{"fr":"la valeur interdite"},{"ar":" من اليسار ونثبّتو في "},{"fr":"le signe"},{"ar":" متاع المقام."}],"simple":"On approche de la valeur interdite par la gauche et on regarde le signe du dénominateur."},
+      "link":{"ar":[{"ar":"نعرفو وين تمشي "},{"fr":"la branche"},{"ar":" قبل "},{"fr":"la double barre"},{"ar":"."}],"simple":"On saura où va la branche juste avant la double barre."}
+    },
+    {
+      "id":"ox3Q1b4",
+      "says":{"ar":[{"ar":"نقرّبو لنفس العدد من اليمين ونحسبو "},{"fr":"la limite"},{"ar":" من الجهة هاذي."}],"simple":"On approche du même nombre par la droite et on calcule la limite de ce côté."},
+      "link":{"ar":[{"ar":"نعمّرو الخانة اللي تجي بعد "},{"fr":"la double barre"},{"ar":"."}],"simple":"On pourra remplir la case juste après la double barre."}
+    },
+    {
+      "id":"ox3Q2a",
+      "says":{"ar":[{"ar":"نشتقّو الكسر، وبعد نكتبو البسط على شكل "},{"fr":"produit"},{"ar":"."}],"simple":"On dérive le quotient, puis on écrit le numérateur sous forme de produit."},
+      "link":{"ar":[{"ar":"من كلّ "},{"fr":"facteur"},{"ar":" نلقاو وين يتبدّل "},{"fr":"le signe"},{"ar":"."}],"simple":"Les facteurs permettent de repérer les changements de signe."}
+    },
+    {
+      "id":"ox3Q2b",
+      "says":{"ar":[{"ar":"نربطو "},{"fr":"le signe de la dérivée"},{"ar":" باتجاه كلّ سهم ونحسبو "},{"fr":"les valeurs"},{"ar":" وين السهم يبدّل اتجاهو."}],"simple":"On relie le signe de la dérivée au sens de chaque flèche et on calcule les valeurs aux changements de sens."},
+      "link":{"ar":[{"fr":"Le tableau de variation"},{"ar":" باش يعاونّا نلقاو "},{"fr":"les tangentes horizontales"},{"ar":" ونقراو "},{"fr":"le minimum"},{"ar":" على اليمين."}],"simple":"Le tableau aidera à trouver les tangentes horizontales et à lire le minimum sur la branche de droite."}
+    },
+    {
+      "id":"ox3Q3a",
+      "says":{"ar":[{"ar":"نحسبو "},{"fr":"le coefficient directeur"},{"ar":" و "},{"fr":"l'ordonnée"},{"ar":" باش نكتبو "},{"fr":"l'équation de la tangente"},{"ar":" الأولى."}],"simple":"On calcule le coefficient directeur et l'ordonnée du point pour écrire l'équation de la première tangente."},
+      "link":{"ar":[{"ar":"نحتفظو بـ "},{"fr":"le coefficient directeur"},{"ar":" باش نلوّجو على "},{"fr":"une tangente parallèle"},{"ar":"."}],"simple":"On garde le coefficient directeur pour chercher une tangente parallèle."}
+    },
+    {
+      "id":"ox3Q3b1",
+      "says":{"ar":[{"ar":"نلوّجو على "},{"fr":"les abscisses"},{"ar":" الكلّ اللي يعطيو نفس "},{"fr":"coefficient directeur"},{"ar":"."}],"simple":"On cherche toutes les abscisses qui donnent le même coefficient directeur."},
+      "link":{"ar":[{"ar":"كي نحيّو "},{"fr":"l'abscisse"},{"ar":" اللي نعرفوها، نشوفو شنوّة يبقى."}],"simple":"Une fois l'abscisse déjà connue écartée, on voit ce qui reste."}
+    },
+    {
+      "id":"ox3Q3b2",
+      "says":{"ar":[{"ar":"نحسبو "},{"fr":"l'ordonnée"},{"ar":" متاع "},{"fr":"le deuxième point"},{"ar":" ونكتبو "},{"fr":"l'équation"},{"ar":" متاع "},{"fr":"sa tangente"},{"ar":"."}],"simple":"On calcule l'ordonnée du deuxième point et on écrit l'équation de sa tangente."},
+      "link":{"ar":[{"ar":"ننجمو توّا نثبّتو في "},{"fr":"le parallélisme"},{"ar":" من الزوز "},{"fr":"équations"},{"ar":"."}],"simple":"On peut maintenant vérifier le parallélisme à partir des deux équations."}
+    },
+    {
+      "id":"ox3Q3c",
+      "says":{"ar":[{"ar":"نلوّجو وين "},{"fr":"la tangente"},{"ar":" تكون "},{"fr":"horizontale"},{"ar":" ونقراو "},{"fr":"les ordonnées"},{"ar":" في "},{"fr":"le tableau"},{"ar":"."}],"simple":"On cherche où la tangente est horizontale et on lit les ordonnées dans le tableau."}
+    },
+    {
+      "id":"ox3Q4a",
+      "says":{"ar":[{"ar":"نقراو أقلّ "},{"fr":"valeur"},{"ar":" على "},{"fr":"la branche"},{"ar":" اللي على اليمين."}],"simple":"On lit la plus petite valeur sur la branche de droite."},
+      "link":{"ar":[{"ar":"منها نكتبو "},{"fr":"une inégalité"},{"ar":" تصحّ على "},{"fr":"l'intervalle"},{"ar":" هذا الكلّ."}],"simple":"Cette valeur donne une inégalité valable sur tout cet intervalle."}
+    },
+    {
+      "id":"ox3Q4b1",
+      "says":{"ar":[{"ar":"ننطلقو من "},{"fr":"l'inégalité"},{"ar":" اللي لقيناها ونضربو الطرفين في المقام."}],"simple":"On part de l'inégalité obtenue et on multiplie les deux membres par le dénominateur."},
+      "link":{"ar":[{"ar":"بعد نرجعو لنفس "},{"fr":"inégalité"},{"ar":" بحساب مباشر."}],"simple":"On retrouvera ensuite la même inégalité par un calcul direct."}
+    },
+    {
+      "id":"ox3Q4b2",
+      "says":{"ar":[{"ar":"ننقصو الطرف الأيمن من الأيسر ونكتبو الفرق على شكل "},{"fr":"carré"},{"ar":"."}],"simple":"On soustrait le membre de droite à celui de gauche et on écrit la différence sous forme de carré."},
+      "link":{"ar":[{"ar":"من نفس الحساب نعرفو وقتاش الطرفين يتساووا."}],"simple":"Le même calcul donne le cas d'égalité."}
+    }
+  ]
+}
+```
+
+=== FILE: help.glossary.json ===
+
+```
+[
+  {
+    "id":"ox3_gl_domain",
+    "match":["ensemble de définition","domaine de définition","D_f"],
+    "reading":"domaine de définition de f",
+    "meaning":[{"ar":[{"fr":"Le domaine"},{"ar":" فيه الأعداد الكلّ اللي ننجمو نعوّضو بيهم ونحسبو "},{"fr":"la valeur de la fonction"},{"ar":"."}],"simple":"Le domaine contient tous les nombres que l'on peut remplacer dans la formule pour calculer la valeur de la fonction."}],
+    "use":[{"ar":[{"ar":"في الكسر نثبّتو في المقام قبل ما نعوّضو."}],"simple":"Pour un quotient, on vérifie le dénominateur avant de remplacer."}]
+  },
+  {
+    "id":"ox3_gl_left",
+    "match":["à gauche en","limite à gauche","1^-","1^{-}"],
+    "reading":"limite à gauche",
+    "meaning":[{"ar":[{"ar":"نقرّبو للعدد بأعداد أصغر منّو ونشوفو وين تمشي "},{"fr":"la fonction"},{"ar":"."}],"simple":"On approche du nombre par des valeurs plus petites et on regarde où va la fonction."}]
+  },
+  {
+    "id":"ox3_gl_right",
+    "match":["à droite en","limite à droite","1^+","1^{+}"],
+    "reading":"limite à droite",
+    "meaning":[{"ar":[{"ar":"نقرّبو للعدد بأعداد أكبر منّو ونشوفو وين تمشي "},{"fr":"la fonction"},{"ar":"."}],"simple":"On approche du nombre par des valeurs plus grandes et on regarde où va la fonction."}]
+  },
+  {
+    "id":"ox3_gl_extrema",
+    "match":["extrema locaux"],
+    "reading":"extrema locaux",
+    "meaning":[{"ar":[{"ar":"هاذم "},{"fr":"les maximums locaux"},{"ar":" و "},{"fr":"les minimums locaux"},{"ar":". في كلّ مرّة نقارنو مع "},{"fr":"les valeurs"},{"ar":" القريبة."}],"simple":"Ce sont les maximums locaux et les minimums locaux. À chaque fois, on compare avec les valeurs voisines."}]
+  },
+  {
+    "id":"ox3_gl_max",
+    "match":["maximum local"],
+    "reading":"maximum local",
+    "meaning":[{"ar":[{"fr":"La fonction"},{"ar":" عندها "},{"fr":"un maximum local"},{"ar":" كي "},{"fr":"sa valeur"},{"ar":" في البلاصة هاذي تكون أكبر من "},{"fr":"les valeurs"},{"ar":" القريبة ولا تساويهم."}],"simple":"La fonction a un maximum local quand sa valeur à cet endroit est supérieure ou égale à toutes les valeurs voisines."}]
+  },
+  {
+    "id":"ox3_gl_min",
+    "match":["minimum local"],
+    "reading":"minimum local",
+    "meaning":[{"ar":[{"fr":"La fonction"},{"ar":" عندها "},{"fr":"un minimum local"},{"ar":" كي "},{"fr":"sa valeur"},{"ar":" في البلاصة هاذي تكون أصغر من "},{"fr":"les valeurs"},{"ar":" القريبة ولا تساويهم."}],"simple":"La fonction a un minimum local quand sa valeur à cet endroit est inférieure ou égale à toutes les valeurs voisines."}]
+  },
+  {
+    "id":"ox3_gl_slope",
+    "match":["coefficient directeur","pente"],
+    "reading":"coefficient directeur",
+    "meaning":[{"ar":[{"ar":"كي نمشيو لليمين على "},{"fr":"une droite"},{"ar":"، نقسمو التبديل في "},{"fr":"l'ordonnée"},{"ar":" على التبديل في "},{"fr":"l'abscisse"},{"ar":"."}],"simple":"Quand on avance vers la droite sur une droite, on divise la variation de l'ordonnée par celle de l'abscisse.","math":"m=\\frac{\\Delta y}{\\Delta x}"}]
+  },
+  {
+    "id":"ox3_gl_tangent",
+    "match":["tangente","tangentes"],
+    "reading":"tangente à la courbe en un point",
+    "meaning":[{"ar":[{"fr":"La tangente"},{"ar":" تعدّي من "},{"fr":"le point de contact"},{"ar":" وتاخذ اتجاه "},{"fr":"la courbe"},{"ar":" غادي."}],"simple":"La tangente passe par le point de contact et prend la direction de la courbe à cet endroit."}],
+    "use":[{"ar":[{"ar":"نلقاو "},{"fr":"son coefficient directeur"},{"ar":" كي نحسبو "},{"fr":"la dérivée"},{"ar":" في "},{"fr":"l'abscisse"},{"ar":" متاع "},{"fr":"le point de contact"},{"ar":"."}],"simple":"On trouve son coefficient directeur en calculant la dérivée à l'abscisse du point de contact."}]
+  }
+]
+```

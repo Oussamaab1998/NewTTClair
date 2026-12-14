@@ -4,11 +4,11 @@
   "q": "1a",
   "type": "complex.verify_identity",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(1 + 5i)² = −24 + 10i: a line on complex values; the parser has no i"
  },
  {
@@ -16,12 +16,12 @@
   "q": "1b",
   "type": "complex.equation_degree2",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "Δ = −24 + 10i = (1 + 5i)², then z₁, z₂ by the formula; S = {…} may stay a pick (rule 16)"
  },
  {
@@ -29,9 +29,9 @@
   "q": "2a",
   "type": "drawing.place_points",
   "needs": [
-   "need:comp.PointPlacer"
+   "have:comp.ComplexPlane"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "place A(2 ; 3), B(1 ; −2), C(−4 ; −1) from their affixes"
  },
  {
@@ -39,12 +39,12 @@
   "q": "2b",
   "type": "complex.length",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "BA = |1 + 5i| = √26 = BC: √26 is not a fraction"
  },
  {
@@ -52,14 +52,14 @@
   "q": "2c",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(z_C − z_B)·conj(z_A − z_B) = 26i, imaginary pure ⇒ right angle; with BA = BC: rectangle isocèle (the Re = scalar product link is a reason card)"
  },
  {
@@ -67,14 +67,14 @@
   "q": "3",
   "type": "complex.point_affix",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z_D = z_A + z_C − z_B = −3 + 4i, then OD = 5 (one object: the same needs)"
  },
  {
@@ -82,14 +82,14 @@
   "q": "4a",
   "type": "complex.locus",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.equiv",
    "have:proof.reasons",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "|z − z_A| = |z − z_B| ⟺ AM = BM: médiatrice of [AB]; the claim needs the complex engine"
  },
  {
@@ -97,14 +97,14 @@
   "q": "4b",
   "type": "complex.locus",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.letters",
    "have:proof.equiv",
    "have:key.letters"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z = x + iy, AM² = BM² ⟺ … ⟺ x + 5y − 4 = 0: a ⇔ chain in x and y"
  },
  {
@@ -112,12 +112,12 @@
   "q": "4c",
   "type": "complex.on_set",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z_Ω = (z_A + z_C)/2 = −1 + i, then −1 + 5 − 4 = 0"
  },
  {
@@ -125,11 +125,11 @@
   "q": "1a",
   "type": "complex.verify_root",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "P(1) = 0 with complex coefficients"
  },
  {
@@ -137,27 +137,27 @@
   "q": "1b",
   "type": "complex.polynomial_factor",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "need:tpl.polynomial",
    "have:line.letters",
    "have:key.letters"
   ],
   "status": "missing",
-  "note": "(z − 1)(z² + az + b) expanded, a and b by identification (a = −2 − 4i, b = −3 + 6i)"
+  "note": "(z − 1)(z² + az + b) expanded, a and b by identification (a = −2 − 4i, b = −3 + 6i) | Pack B2.2 (2026-12-12): tpl.polynomial built; not covered yet: complex coefficients are not built."
  },
  {
   "exercise": "4s-ct-cpx-2",
   "q": "1c",
   "type": "complex.equation_degree3",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(2 − 2i)² = −8i checked, Δ = −8i, roots 2 + i and 3i, S = {1 ; 2 + i ; 3i}"
  },
  {
@@ -165,14 +165,14 @@
   "q": "2a",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(z_C − z_B)·conj(z_A − z_B) = −4i ⇒ rectangle en B (not isocèle: √2 and 2√2 as a card)"
  },
  {
@@ -180,14 +180,14 @@
   "q": "2b",
   "type": "complex.point_affix",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z_D = z_A + z_C − z_B = −1 + 2i"
  },
  {
@@ -195,30 +195,30 @@
   "q": "2c",
   "type": "complex.area",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
-   "need:tpl.areas",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
+   "have:tpl.areas",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "BA × BC = √2 × 2√2 = 4: the factors are not fractions"
+  "status": "ok",
+  "note": "BA × BC = √2 × 2√2 = 4: the factors are not fractions | G1/B2/J/F refresh (2026-12-12): covered by the built piece(s)"
  },
  {
   "exercise": "4s-ct-cpx-2",
   "q": "3a",
   "type": "complex.locus",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real",
    "have:proof.equiv",
    "have:proof.reasons",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "|2z − 1 − 3i| = √10 ⟺ |z − (1 + 3i)/2| = √10/2: circle of diameter [AC]"
  },
  {
@@ -226,12 +226,12 @@
   "q": "3b",
   "type": "complex.on_set",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "|2z_B − 1 − 3i| = |3 − i| = √10, the same for D"
  },
  {
@@ -239,12 +239,12 @@
   "q": "1",
   "type": "complex.exponential_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "a = √3 + i = 2e^(iπ/6), b = 2i = 2e^(iπ/2): modulus with √, argument a multiple of π"
  },
  {
@@ -252,13 +252,13 @@
   "q": "2a",
   "type": "complex.length",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "OA = |a| = √(3 + 1) = 2 = OB"
  },
  {
@@ -266,31 +266,30 @@
   "q": "2b",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
-   "need:line.angle",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "(OA→, OB→) ≡ arg b − arg a ≡ π/3 [2π], then isosceles + π/3 ⇒ équilatéral"
+  "status": "ok",
+  "note": "(OA→, OB→) ≡ arg b − arg a ≡ π/3 [2π], then isosceles + π/3 ⇒ équilatéral | G1/B2/J/F refresh (2026-12-12): line.angle not needed: written as a line.complex line (arg ≡ [2π] / θ sampled)"
  },
  {
   "exercise": "4s-ct-cpx-3",
   "q": "3a",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "c = a + b ⇒ OC→ = OA→ + OB→: parallelogram, OA = OB: losange"
  },
  {
@@ -298,12 +297,12 @@
   "q": "3b",
   "type": "complex.exponential_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "c = √3 + 3i, |c| = 2√3, arg c = π/3"
  },
  {
@@ -311,11 +310,11 @@
   "q": "3c",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "A on the circle of radius 2 at angle π/6, B on the y-axis, C the 4th vertex: order the construction steps"
  },
  {
@@ -323,12 +322,12 @@
   "q": "4a",
   "type": "complex.power",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "a⁶ = 2⁶e^(iπ) = −64 (Moivre)"
  },
  {
@@ -336,9 +335,9 @@
   "q": "4b",
   "type": "complex.power_condition",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "need:line.angle",
    "have:line.solution_set",
    "have:key.sets"
@@ -351,12 +350,12 @@
   "q": "1",
   "type": "complex.exponential_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "a = 1 + i√3 = 2e^(iπ/3), b = √3 − i = 2e^(−iπ/6)"
  },
  {
@@ -364,12 +363,12 @@
   "q": "2a",
   "type": "complex.verify_identity",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "−i·a = √3 − i = b"
  },
  {
@@ -377,33 +376,32 @@
   "q": "2b",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
-   "need:line.angle",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "|b| = |a| and arg(b/a) ≡ −π/2: rectangle isocèle en O"
+  "status": "ok",
+  "note": "b| = |a| and arg(b/a) ≡ −π/2: rectangle isocèle en O | G1/B2/J/F refresh (2026-12-12): line.angle not needed: written as a line.complex line (arg ≡ [2π] / θ sampled)"
  },
  {
   "exercise": "4s-ct-cpx-4",
   "q": "3a",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "parallelogram + right angle + OA = OB: carré"
  },
  {
@@ -411,55 +409,54 @@
   "q": "3b",
   "type": "complex.exponential_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
-   "need:line.angle",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real",
    "have:proof.chain",
    "have:proof.reasons"
   ],
-  "status": "missing",
-  "note": "c = (1 + √3) + i(√3 − 1), then |c| = 2√2 and arg c ≡ −π/6 + π/4 = π/12 (bisector of the square)"
+  "status": "ok",
+  "note": "c = (1 + √3) + i(√3 − 1), then |c| = 2√2 and arg c ≡ −π/6 + π/4 = π/12 (bisector of the square) | G1/B2/J/F refresh (2026-12-12): line.angle not needed: written as a line.complex line (arg ≡ [2π] / θ sampled)"
  },
  {
   "exercise": "4s-ct-cpx-4",
   "q": "3c",
   "type": "trig.exact_value",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
-   "need:tpl.trig",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
+   "have:tpl.trig",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "identify 2√2 cos(π/12) = 1 + √3: cos(π/12) = (√2 + √6)/4, sin(π/12) = (√6 − √2)/4"
+  "status": "ok",
+  "note": "identify 2√2 cos(π/12) = 1 + √3: cos(π/12) = (√2 + √6)/4, sin(π/12) = (√6 − √2)/4 | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.trig"
  },
  {
   "exercise": "4s-ct-cpx-4",
   "q": "3d",
   "type": "trig.exact_value",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "7π/12 = π/2 + π/12: cos(7π/12) = −sin(π/12), sin(7π/12) = cos(π/12)"
+  "status": "ok",
+  "note": "7π/12 = π/2 + π/12: cos(7π/12) = −sin(π/12), sin(7π/12) = cos(π/12) | Pack F (2026-12-12): flipped."
  },
  {
   "exercise": "4s-ct-cpx-4",
   "q": "4",
   "type": "complex.power",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "c⁶ = (2√2)⁶ e^(iπ/2) = 512i"
  },
  {
@@ -467,45 +464,45 @@
   "q": "5",
   "type": "complex.locus",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards",
-   "need:comp.LocusTracer"
+   "have:tpl.set_cards"
   ],
-  "status": "missing",
-  "note": "|z − a| = |z − b|: médiatrice of [AB], which is the line (OC) in the square"
+  "status": "ok",
+  "note": "|z − a| = |z − b|: médiatrice of [AB], which is the line (OC) in the square | V4 (2026-12-14): flipped comp.LocusTracer"
  },
  {
   "exercise": "4s-ct-cpx-5",
   "q": "1",
   "type": "complex.locus",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.equiv",
    "have:proof.reasons",
    "have:generic.cards",
-   "need:comp.LocusTracer"
+   "have:tpl.set_cards"
   ],
-  "status": "missing",
-  "note": "|z′| = BM/AM, then |z′| = 1 ⟺ M on the médiatrice of [AB] (y = 1); z′ = f(z) is a homographic map"
+  "status": "ok",
+  "note": "|z′| = BM/AM, then |z′| = 1 ⟺ M on the médiatrice of [AB] (y = 1); z′ = f(z) is a homographic map | V4 (2026-12-14): flipped comp.LocusTracer"
  },
  {
   "exercise": "4s-ct-cpx-5",
   "q": "2a",
   "type": "complex.algebraic_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z′ written with x and y: multiply by the conjugate, a line in x, y and i"
  },
  {
@@ -513,45 +510,45 @@
   "q": "2b",
   "type": "complex.locus",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.letters",
    "have:proof.equiv",
    "have:generic.cards",
-   "need:comp.LocusTracer",
+   "have:tpl.set_cards",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "Im z′ = 0 ⟺ x = −1: the line (AB) minus A (a set minus a point is a pick)"
+  "status": "ok",
+  "note": "Im z′ = 0 ⟺ x = −1: the line (AB) minus A (a set minus a point is a pick) | V4 (2026-12-14): flipped comp.LocusTracer"
  },
  {
   "exercise": "4s-ct-cpx-5",
   "q": "2c",
   "type": "complex.locus",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.letters",
    "have:proof.equiv",
    "have:generic.cards",
-   "need:comp.LocusTracer",
+   "have:tpl.set_cards",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "Re z′ = 0 and z′ ≠ 0 ⟺ (x + 1)² + (y − 1)² = 1, x ≠ −1: circle minus A and B"
+  "status": "ok",
+  "note": "Re z′ = 0 and z′ ≠ 0 ⟺ (x + 1)² + (y − 1)² = 1, x ≠ −1: circle minus A and B | V4 (2026-12-14): flipped comp.LocusTracer"
  },
  {
   "exercise": "4s-ct-cpx-5",
   "q": "3a",
   "type": "complex.identity_in_z",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(z′ − 1)(z + 1) = −2i for every z ≠ −1: a line in z checked by sampling complex values"
  },
  {
@@ -559,9 +556,9 @@
   "q": "3b",
   "type": "complex.modulus_argument_relation",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:line.angle",
    "have:line.exact_real",
    "have:proof.chain",
@@ -576,9 +573,9 @@
   "q": "4a",
   "type": "complex.image_of_set",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.inputs",
@@ -592,12 +589,12 @@
   "q": "4b",
   "type": "complex.image_point",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "|z_R + 1| = 1, z_R′ = −1: R′ = A"
  },
  {
@@ -605,7 +602,7 @@
   "q": "4c",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "need:line.angle",
    "have:generic.cards",
@@ -619,12 +616,12 @@
   "q": "1a",
   "type": "complex.verify_identity",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(√3 − i)² = 2 − 2√3 i"
  },
  {
@@ -632,13 +629,13 @@
   "q": "1b",
   "type": "complex.equation_degree2",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "Δ = (√3 − i)², roots 2√3 and √3 + i"
  },
  {
@@ -646,12 +643,12 @@
   "q": "2a",
   "type": "complex.midpoint",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(b + c)/2 = √3 + i = a"
  },
  {
@@ -659,12 +656,12 @@
   "q": "2b.i",
   "type": "complex.exponential_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "a = 2e^(iπ/6)"
  },
  {
@@ -672,11 +669,11 @@
   "q": "2b.ii",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "construct A and C on the annex (B placed): circle of radius 2 and angle π/6, then C symmetric of B about A"
  },
  {
@@ -684,12 +681,12 @@
   "q": "3a",
   "type": "complex.on_set",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "d − a = 1 + i√3, AD = 2: D ∈ ζ"
  },
  {
@@ -697,15 +694,15 @@
   "q": "3b",
   "type": "complex.perpendicular",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "b − c = 2i(d − a), the quotient 2i is imaginary pure: (AD) ⊥ (BC)"
  },
  {
@@ -713,11 +710,11 @@
   "q": "3c",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "D on ζ and on the perpendicular to (BC) at A, the upper point"
  },
  {
@@ -725,16 +722,16 @@
   "q": "4a",
   "type": "complex.identity_in_z",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real",
    "have:line.relation_const",
    "have:proof.chain",
    "have:proof.reasons",
    "have:key.letters"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "|z − a|² = (z − a)(z̄ − ā) and aā = 4 ⇒ z z̄ = a z̄ + ā z: an identity that holds only on ζ"
  },
  {
@@ -742,9 +739,9 @@
   "q": "4b",
   "type": "complex.polar_relation",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.letters",
    "have:line.relation_const",
    "need:tpl.trig",
@@ -762,24 +759,24 @@
   "q": "4c",
   "type": "trig.exact_value",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
-   "need:tpl.trig",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
+   "have:tpl.trig",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "d = (√2 + √6)e^(iπ/4), then 4b at θ = π/4: cos(π/12) = (√2 + √6)/4"
+  "status": "ok",
+  "note": "d = (√2 + √6)e^(iπ/4), then 4b at θ = π/4: cos(π/12) = (√2 + √6)/4 | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.trig"
  },
  {
   "exercise": "4s-ct-bac-se-2026p-3",
   "q": "5",
   "type": "complex.argument_value",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:tpl.trig",
    "need:line.angle",
    "have:line.exact_real",
@@ -795,12 +792,12 @@
   "q": "A1a",
   "type": "complex.verify_identity",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "Δ = (1 − 3i√3)² + 32 = 6 − 6√3 i = (3 − i√3)²"
  },
  {
@@ -808,13 +805,13 @@
   "q": "A1b",
   "type": "complex.equation_degree2",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "roots 1 + i√3 and −2 + 2i√3"
  },
  {
@@ -822,12 +819,12 @@
   "q": "A2a",
   "type": "complex.exponential_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "a = 2e^(iπ/3), 1/a = (1/2)e^(−iπ/3), a² = 4e^(i2π/3)"
  },
  {
@@ -835,11 +832,11 @@
   "q": "A2b",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "construct B(1/a) and C(a²) on figure 1 of the annex (I and A placed)"
  },
  {
@@ -847,12 +844,12 @@
   "q": "B1",
   "type": "complex.on_set",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(IA) is the line x = 1, so Re(z) = 1 (a justification)"
  },
  {
@@ -860,16 +857,16 @@
   "q": "B2a",
   "type": "complex.perpendicular",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.letters",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards",
    "have:key.letters"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z = 1 + ib: (z² − z)/z = ib imaginary pure non zero; the real letter b inside complex lines"
  },
  {
@@ -877,13 +874,13 @@
   "q": "B2b",
   "type": "complex.verify_identity",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.letters",
    "have:key.letters"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z² = 1 − b² + 2ib: Im(z²) = 2 Im(z)"
  },
  {
@@ -891,11 +888,11 @@
   "q": "B2c",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "N on the perpendicular to (OM) at M and on the line y = 2b"
  },
  {
@@ -903,15 +900,15 @@
   "q": "B3a",
   "type": "complex.collinear",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.letters",
    "have:proof.chain",
    "have:proof.reasons",
    "have:key.letters"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "1/z = z̄/|z|²: OP→ = (1/|z|²) OP′→"
  },
  {
@@ -919,8 +916,8 @@
   "q": "B3b",
   "type": "proof.distinct_points",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
+   "have:engine.complex",
+   "have:line.complex",
    "need:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
@@ -934,15 +931,15 @@
   "q": "B3c",
   "type": "complex.on_set",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.letters",
    "have:proof.chain",
    "have:proof.reasons",
    "have:key.letters"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "|1/z − 1/2| = |2 − z|/(2|z|) and 2 − z = z̄: |1/z − 1/2| = 1/2"
  },
  {
@@ -950,11 +947,11 @@
   "q": "B3d",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "P′ symmetric of M about (Ox), P the second intersection of (OP′) with the circle of diameter [OI]"
  },
  {
@@ -962,11 +959,11 @@
   "q": "I.1",
   "type": "complex.equation_canonical_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(E_θ) ⟺ (z − 1)² = (e^(−iθ))²: a ⇔ line in z with a parameter θ (line.complex samples θ)"
  },
  {
@@ -974,14 +971,14 @@
   "q": "I.2",
   "type": "complex.equation_degree2",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.solution_set",
    "have:generic.inputs",
    "have:key.sets"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "a² = b² ⟺ a = b ou a = −b: S = {1 + e^(−iθ) ; 1 − e^(−iθ)}, an «ou» chain"
  },
  {
@@ -989,11 +986,11 @@
   "q": "II.1a",
   "type": "complex.midpoint",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(z_M + z_N)/2 = 1 = z_A, for every θ"
  },
  {
@@ -1001,11 +998,11 @@
   "q": "II.1b",
   "type": "complex.on_set",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "AM = |e^(−iθ)| = 1 = AN"
  },
  {
@@ -1013,15 +1010,15 @@
   "q": "II.1c",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "OA = 1, [MN] diameter, O ≠ M, N for θ ∈ ]0, π[: OMN rectangle en O (cercle de diamètre)"
  },
  {
@@ -1029,12 +1026,12 @@
   "q": "II.2a",
   "type": "complex.length",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "OM′ = |1 + i√3|·|z_M| = 2 OM"
  },
  {
@@ -1042,12 +1039,12 @@
   "q": "II.2b",
   "type": "complex.length",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z_M′ − z_M = i√3 z_M: MM′ = √3 OM"
  },
  {
@@ -1055,15 +1052,15 @@
   "q": "II.2c",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "OM² + MM′² = 4 OM² = OM′²: converse of Pythagore"
  },
  {
@@ -1071,22 +1068,21 @@
   "q": "II.3a",
   "type": "complex.exponential_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
-   "need:tpl.trig"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation"
   ],
-  "status": "missing",
-  "note": "1 + e^(−iθ) = e^(−iθ/2)(e^(iθ/2) + e^(−iθ/2)) = 2cos(θ/2)e^(−iθ/2): half-angle and Euler's cos"
+  "status": "ok",
+  "note": "1 + e^(−iθ) = e^(−iθ/2)(e^(iθ/2) + e^(−iθ/2)) = 2cos(θ/2)e^(−iθ/2): half-angle and Euler's cos | G1/B2/J/F refresh (2026-12-12): tpl.trig not needed: written as a line.complex line (arg ≡ [2π] / θ sampled)"
  },
  {
   "exercise": "4s-ct-bac-st-2025c-2",
   "q": "II.3b",
   "type": "complex.area",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:tpl.areas",
    "have:line.exact_real",
    "have:line.letters",
@@ -1117,12 +1113,12 @@
   "q": "1a",
   "type": "complex.equation_canonical_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "[z − (1 + i)]² = 6i = [√3(1 + i)]²"
  },
  {
@@ -1130,15 +1126,15 @@
   "q": "1b",
   "type": "complex.equation_degree2",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real",
    "have:line.solution_set",
    "have:generic.inputs",
    "have:key.sets"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z − (1 + i) = ±√3(1 + i): an «ou» chain, roots (1 ± √3)(1 + i)"
  },
  {
@@ -1146,11 +1142,11 @@
   "q": "2a",
   "type": "complex.verify_root",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(2i)³ − (2 + 4i)(2i)² − 8i − 8 = 0"
  },
  {
@@ -1158,11 +1154,11 @@
   "q": "2b",
   "type": "complex.identity_in_z",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "expand (z − 2i)[z² − 2(1 + i)z − 4i] down to the cubic: a line in z"
  },
  {
@@ -1170,13 +1166,13 @@
   "q": "2c",
   "type": "complex.equation_degree3",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z = 2i or a root of (E): three roots"
  },
  {
@@ -1184,13 +1180,13 @@
   "q": "3a",
   "type": "complex.length",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "AB = AC = AD = 2√2, so B, C, D on the circle of centre A and radius 2√2"
  },
  {
@@ -1198,11 +1194,11 @@
   "q": "3b",
   "type": "drawing.place_points",
   "needs": [
-   "need:comp.PointPlacer",
-   "need:comp.GeometryCanvas",
+   "have:comp.ComplexPlane",
+   "have:comp.GeometryCanvas",
    "have:generic.plan"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "place A(0 ; 2) and D(2 ; 0), then draw the circle 𝒞 of centre A through D"
  },
  {
@@ -1210,27 +1206,26 @@
   "q": "3c",
   "type": "complex.argument_value",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
-   "need:line.angle",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real",
    "have:proof.chain",
    "have:proof.reasons"
   ],
-  "status": "missing",
-  "note": "z_B = (1 + √3)√2 e^(iπ/4) with 1 + √3 > 0, z_C with 1 − √3 < 0: arg 5π/4 (sign of the real factor)"
+  "status": "ok",
+  "note": "z_B = (1 + √3)√2 e^(iπ/4) with 1 + √3 > 0, z_C with 1 − √3 < 0: arg 5π/4 (sign of the real factor) | G1/B2/J/F refresh (2026-12-12): line.angle not needed: written as a line.complex line (arg ≡ [2π] / θ sampled)"
  },
  {
   "exercise": "4s-ct-bac-st-2023p-1",
   "q": "3d",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "B and C on 𝒞 and on the line y = x (first and third quadrant)"
  },
  {
@@ -1238,15 +1233,15 @@
   "q": "4.i",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "[AD] and [BC] have the same midpoint 1 + i, AB = AC: losange"
  },
  {
@@ -1254,26 +1249,26 @@
   "q": "4.ii",
   "type": "complex.area",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
-   "need:tpl.areas",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
+   "have:tpl.areas",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "AD = 2√2, BC = 2√6, aire = (AD × BC)/2 = 4√3"
+  "status": "ok",
+  "note": "AD = 2√2, BC = 2√6, aire = (AD × BC)/2 = 4√3 | G1/B2/J/F refresh (2026-12-12): covered by the built piece(s)"
  },
  {
   "exercise": "4s-ct-bac-si-2025p-1",
   "q": "1a",
   "type": "complex.verify_identity",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(3 − 3i)² = −18i"
  },
  {
@@ -1281,12 +1276,12 @@
   "q": "1b",
   "type": "complex.equation_degree2",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "Δ = −18i = (3 − 3i)², roots 4 + i and 1 + 4i"
  },
  {
@@ -1294,9 +1289,9 @@
   "q": "2a",
   "type": "drawing.place_points",
   "needs": [
-   "need:comp.PointPlacer"
+   "have:comp.ComplexPlane"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "place A, B, C, H on figure 1 of the annex (an empty repère)"
  },
  {
@@ -1304,9 +1299,9 @@
   "q": "2b",
   "type": "complex.point_affix",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:tpl.analytic_geometry",
    "have:generic.cards"
   ],
@@ -1318,11 +1313,11 @@
   "q": "2c",
   "type": "complex.value",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry"
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "(z_H − z_A)·conj(z_C − z_B) = (1 + i)(3 + 3i) = 6i"
  },
  {
@@ -1330,9 +1325,9 @@
   "q": "2d",
   "type": "complex.nature",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:tpl.geo_claims",
    "have:proof.chain",
    "have:proof.reasons",
@@ -1347,42 +1342,42 @@
   "q": "3a",
   "type": "complex.area",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
-   "need:tpl.areas",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
+   "have:tpl.areas",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "AC = 4, BJ = 3: S = 6"
+  "status": "ok",
+  "note": "AC = 4, BJ = 3: S = 6 | G1/B2/J/F refresh (2026-12-12): covered by the built piece(s)"
  },
  {
   "exercise": "4s-ct-bac-si-2025p-1",
   "q": "3b",
   "type": "geo2d.length",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
-   "need:tpl.areas",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
+   "have:tpl.areas",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "AB = √10, S = AB × CK/2 ⇒ CK = 12/√10 = (6/5)√10"
+  "status": "ok",
+  "note": "AB = √10, S = AB × CK/2 ⇒ CK = 12/√10 = (6/5)√10 | G1/B2/J/F refresh (2026-12-12): covered by the built piece(s)"
  },
  {
   "exercise": "4s-ct-bac-si-2025p-1",
   "q": "3c",
   "type": "complex.vector_affix",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "aff(CH→) = −3 + i, CH = √10, CK = (6/5)CH"
  },
  {
@@ -1390,12 +1385,12 @@
   "q": "3d",
   "type": "complex.point_affix",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "K ∈ [CH), CK→ = (6/5)CH→: z_K = 2/5 + (11/5)i"
  },
  {
@@ -1403,12 +1398,12 @@
   "q": "1a",
   "type": "complex.verify_root",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z = 2/√3 in 2√3 z² − (7 − i√3)z + 2√3 − 2i: √3 everywhere"
  },
  {
@@ -1416,13 +1411,13 @@
   "q": "1b",
   "type": "complex.equation_degree2",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "the other root by the product c/a: z₂ = √3/2 − i/2 = e^(−iπ/6)"
  },
  {
@@ -1430,11 +1425,11 @@
   "q": "2a",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "Q = image of P by the rotation of centre O and angle −π/6, on the annex circle ζ (P placed, θ free)"
  },
  {
@@ -1442,9 +1437,9 @@
   "q": "2b",
   "type": "complex.point_affix",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:tpl.geo_values",
    "have:line.exact_real",
    "have:proof.chain",
@@ -1458,11 +1453,11 @@
   "q": "2c",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "N on [O, u→) with ON = OM (the circle of centre O through M)"
  },
  {
@@ -1470,8 +1465,8 @@
   "q": "2d",
   "type": "proof.distinct_points",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
+   "have:engine.complex",
+   "have:line.complex",
    "need:tpl.complex_geometry",
    "have:proof.chain",
    "have:proof.reasons",
@@ -1485,26 +1480,25 @@
   "q": "3a",
   "type": "complex.exponential_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
-   "need:tpl.trig",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "e^(iθ) − 1 = 2i sin(θ/2) e^(iθ/2): the half-angle factorisation with a parameter θ"
+  "status": "ok",
+  "note": "e^(iθ) − 1 = 2i sin(θ/2) e^(iθ/2): the half-angle factorisation with a parameter θ | G1/B2/J/F refresh (2026-12-12): tpl.trig not needed: written as a line.complex line (arg ≡ [2π] / θ sampled)"
  },
  {
   "exercise": "4s-ct-bac-m-2024p-1",
   "q": "3b",
   "type": "complex.exponential_form",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_equation",
    "have:line.exact_real"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z_M − z_Q = e^(iθ)(2/√3 − e^(−iπ/6)) = (1/√3)e^(i(θ + π/3))"
  },
  {
@@ -1512,9 +1506,9 @@
   "q": "3c",
   "type": "complex.parameter_condition",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:line.angle",
    "have:line.exact_real",
    "have:generic.inputs",
@@ -1528,13 +1522,13 @@
   "q": "1",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:generic.cards",
    "have:proof.chain",
    "have:proof.reasons",
-   "need:comp.GeometryCanvas"
+   "have:comp.GeometryCanvas"
   ],
   "status": "missing",
   "note": "QCM: S_(AC) ∘ S_(BD) = R(O, π) = S_O; the pick alone cannot be the check (the composition is computed); the square drawn from data counted here"
@@ -1544,7 +1538,7 @@
   "q": "2",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:generic.cards",
@@ -1559,7 +1553,7 @@
   "q": "3",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:generic.cards",
@@ -1574,7 +1568,7 @@
   "q": "4",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:generic.cards",
@@ -1589,7 +1583,7 @@
   "q": "5",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:generic.cards",
@@ -1604,7 +1598,7 @@
   "q": "6",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:generic.cards",
    "have:proof.cases",
@@ -1618,11 +1612,11 @@
   "q": "1a",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
-   "need:comp.GeometryCanvas"
+   "have:comp.GeometryCanvas"
   ],
   "status": "missing",
   "note": "an isometry keeps the isobarycentre: f(G) = G; the equilateral triangle drawn from data counted here"
@@ -1632,7 +1626,7 @@
   "q": "1b",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.cases",
    "have:proof.chain",
@@ -1647,7 +1641,7 @@
   "q": "1c",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:proof.chain",
@@ -1663,7 +1657,7 @@
   "q": "1d",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:generic.cards",
    "have:generic.inputs"
@@ -1676,7 +1670,7 @@
   "q": "2",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.cases",
    "have:proof.chain",
@@ -1691,7 +1685,7 @@
   "q": "3a",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:proof.chain",
@@ -1705,7 +1699,7 @@
   "q": "3b",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:proof.chain",
@@ -1720,12 +1714,12 @@
   "q": "1",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:proof.true_false",
    "have:proof.reasons",
-   "need:comp.GeometryCanvas"
+   "have:comp.GeometryCanvas"
   ],
   "status": "missing",
   "note": "vrai: t_BC→ ∘ S_Δ = t_AC→ ∘ t_BA→ ∘ S_Δ = t_AC→ ∘ S_(AC); the right triangle drawn from data counted here"
@@ -1735,7 +1729,7 @@
   "q": "2",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.true_false",
    "have:proof.reasons"
@@ -1748,7 +1742,7 @@
   "q": "3",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.true_false",
    "have:proof.cases",
@@ -1762,11 +1756,11 @@
   "q": "1",
   "type": "geo2d.transform_existence",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
-   "need:comp.GeometryCanvas"
+   "have:comp.GeometryCanvas"
   ],
   "status": "missing",
   "note": "AB = BC and A ≠ B: a unique déplacement; the square drawn from data counted here"
@@ -1776,7 +1770,7 @@
   "q": "2",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:proof.chain",
@@ -1791,7 +1785,7 @@
   "q": "3",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:generic.cards",
    "have:generic.inputs"
@@ -1804,7 +1798,7 @@
   "q": "4a",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:proof.chain",
@@ -1818,7 +1812,7 @@
   "q": "4b",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:generic.cards",
    "have:generic.inputs",
@@ -1833,7 +1827,7 @@
   "q": "5",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:generic.cards"
@@ -1846,11 +1840,11 @@
   "q": "1",
   "type": "geo2d.transform_existence",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
-   "need:comp.GeometryCanvas"
+   "have:comp.GeometryCanvas"
   ],
   "status": "missing",
   "note": "AI = CJ and A ≠ I: a unique antidéplacement; the rectangle drawn from data counted here"
@@ -1860,7 +1854,7 @@
   "q": "2a",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons"
@@ -1873,7 +1867,7 @@
   "q": "2b",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
@@ -1887,7 +1881,7 @@
   "q": "2c",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:proof.chain",
@@ -1901,7 +1895,7 @@
   "q": "2d",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:proof.chain",
@@ -1917,7 +1911,7 @@
   "q": "3a",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:generic.inputs"
@@ -1930,7 +1924,7 @@
   "q": "3b",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:proof.chain",
@@ -1945,7 +1939,7 @@
   "q": "4",
   "type": "geo2d.locus",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.equiv",
    "have:proof.reasons",
@@ -1959,12 +1953,12 @@
   "q": "1a",
   "type": "geo2d.transform_existence",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:tpl.geo_claims",
    "have:proof.chain",
    "have:proof.reasons",
-   "need:comp.GeometryCanvas"
+   "have:comp.GeometryCanvas"
   ],
   "status": "missing",
   "note": "AC = AB = BD = ED and A ≠ C: a unique déplacement; the printed figure counted here"
@@ -1974,7 +1968,7 @@
   "q": "1b",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:proof.chain",
@@ -1988,28 +1982,28 @@
   "q": "2a",
   "type": "geo2d.nature",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.geo_claims",
+   "have:engine.geo2d",
+   "have:tpl.geo_claims",
    "need:tpl.geo_values",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.cards"
   ],
   "status": "missing",
-  "note": "B midpoint of [AD] and BE = BA: AED rectangle en E; (BI) médiatrice of [AE] and the angle π/3: AEF équilatéral"
+  "note": "B midpoint of [AD] and BE = BA: AED rectangle en E; (BI) médiatrice of [AE] and the angle π/3: AEF équilatéral | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.geo_claims"
  },
  {
   "exercise": "4s-ct-bac-m-2025c-3",
   "q": "2b",
   "type": "geo2d.on_circle",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.geo_claims",
+   "have:engine.geo2d",
+   "have:tpl.geo_claims",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "FE = FA = FL: E on the circle of diameter [AL]"
  },
  {
@@ -2017,7 +2011,7 @@
   "q": "2c",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:tpl.geo_claims",
    "need:line.angle",
@@ -2033,7 +2027,7 @@
   "q": "3a",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:generic.cards"
   ],
@@ -2045,7 +2039,7 @@
   "q": "3b",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:tpl.geo_claims",
    "have:proof.contradiction",
@@ -2060,7 +2054,7 @@
   "q": "4",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
@@ -2074,7 +2068,7 @@
   "q": "5",
   "type": "geo2d.nature",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
@@ -2088,12 +2082,12 @@
   "q": "1",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:proof.chain",
    "have:proof.reasons",
-   "need:comp.GeometryCanvas"
+   "have:comp.GeometryCanvas"
   ],
   "status": "missing",
   "note": "ratio AC/BA = 1/2, angle (BA→, AC→) ≡ −π/2; the right triangle drawn from data counted here"
@@ -2103,7 +2097,7 @@
   "q": "2a",
   "type": "geo2d.angle",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.geo_values",
    "need:line.angle",
    "have:proof.chain",
@@ -2117,7 +2111,7 @@
   "q": "2b",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
@@ -2131,7 +2125,7 @@
   "q": "3",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:generic.cards",
    "have:proof.chain",
@@ -2145,7 +2139,7 @@
   "q": "4a",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:generic.cards"
@@ -2158,7 +2152,7 @@
   "q": "4b",
   "type": "geo2d.vector_equality",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:generic.inputs"
@@ -2171,9 +2165,9 @@
   "q": "5a",
   "type": "complex.map_writing",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:tpl.transformations",
    "have:generic.inputs"
   ],
@@ -2185,13 +2179,13 @@
   "q": "5b",
   "type": "complex.fixed_point",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
-   "need:tpl.complex_equation",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
+   "have:tpl.complex_equation",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z = −(i/2)z + i ⟺ z = (2 + 4i)/5"
  },
  {
@@ -2199,13 +2193,13 @@
   "q": "1a",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:line.exact_real",
    "have:proof.chain",
    "have:proof.reasons",
-   "need:comp.GeometryCanvas"
+   "have:comp.GeometryCanvas"
   ],
   "status": "missing",
   "note": "ratio AO/AB = √2/2, angle π/4; the square drawn from data counted here"
@@ -2215,7 +2209,7 @@
   "q": "1b",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
@@ -2229,7 +2223,7 @@
   "q": "2a",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:line.exact_real",
    "have:generic.cards"
@@ -2242,7 +2236,7 @@
   "q": "2b",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:generic.cards",
    "have:generic.inputs"
@@ -2255,7 +2249,7 @@
   "q": "3a",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
@@ -2269,7 +2263,7 @@
   "q": "3b.i",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:proof.chain",
@@ -2284,11 +2278,11 @@
   "q": "3b.ii",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "construct Ω"
  },
  {
@@ -2296,7 +2290,7 @@
   "q": "3c",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:tpl.geo_claims",
    "have:proof.chain",
@@ -2311,9 +2305,9 @@
   "q": "4a",
   "type": "complex.map_writing",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:tpl.transformations",
    "have:line.exact_real",
    "have:generic.inputs"
@@ -2326,9 +2320,9 @@
   "q": "4b",
   "type": "complex.map_writing",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:tpl.transformations",
    "need:tpl.complex_equation"
   ],
@@ -2340,9 +2334,9 @@
   "q": "4c",
   "type": "complex.map_writing",
   "needs": [
-   "need:engine.complex",
-   "need:line.complex",
-   "need:tpl.complex_geometry",
+   "have:engine.complex",
+   "have:line.complex",
+   "have:tpl.complex_geometry",
    "need:tpl.transformations",
    "have:generic.inputs"
   ],
@@ -2354,11 +2348,11 @@
   "q": "1a",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
-   "need:comp.GeometryCanvas"
+   "have:comp.GeometryCanvas"
   ],
   "status": "missing",
   "note": "O midpoint of [BD], its image the midpoint of [CA]: f(O) = O; the annex figure counted here"
@@ -2368,7 +2362,7 @@
   "q": "1b",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:tpl.geo_claims",
    "need:tpl.geo_values",
@@ -2385,7 +2379,7 @@
   "q": "2a",
   "type": "geo2d.transform_compose",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.angle",
    "have:generic.inputs"
@@ -2398,7 +2392,7 @@
   "q": "2b",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:proof.chain",
@@ -2413,7 +2407,7 @@
   "q": "3a",
   "type": "geo2d.transform_identify",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:line.exact_real",
    "have:generic.cards"
@@ -2426,7 +2420,7 @@
   "q": "3b",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:generic.cards",
    "have:generic.inputs"
@@ -2439,7 +2433,7 @@
   "q": "3c.i",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:line.vector",
    "have:proof.chain",
@@ -2454,11 +2448,11 @@
   "q": "3c.ii",
   "type": "drawing.construction",
   "needs": [
-   "need:comp.GeometryCanvas",
+   "have:comp.GeometryCanvas",
    "have:generic.plan",
    "have:generic.inputs"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "construct Ω on the annex"
  },
  {
@@ -2466,36 +2460,36 @@
   "q": "4a",
   "type": "geo2d.bisector",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.geo_claims",
+   "have:engine.geo2d",
+   "have:tpl.geo_claims",
    "need:tpl.geo_values",
    "have:proof.chain",
    "have:proof.reasons"
   ],
   "status": "missing",
-  "note": "(OE) makes π/4 with (OA), (OΩ) = (BD) ⊥ (OA): (OI) bisector"
+  "note": "(OE) makes π/4 with (OA), (OΩ) = (BD) ⊥ (OA): (OI) bisector | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.geo_claims"
  },
  {
   "exercise": "4s-ct-bac-m-2025p-1",
   "q": "4b",
   "type": "geo2d.bisector",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.geo_claims",
+   "have:engine.geo2d",
+   "have:tpl.geo_claims",
    "need:tpl.geo_values",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.inputs"
   ],
   "status": "missing",
-  "note": "DΩ = DB = DA: DΩA isosceles, angles π/6: (AI) bisector of (AO→, AΩ→)"
+  "note": "DΩ = DB = DA: DΩA isosceles, angles π/6: (AI) bisector of (AO→, AΩ→) | G1/B2/J/F refresh 2 (2026-12-14): flipped tpl.geo_claims"
  },
  {
   "exercise": "4s-ct-bac-m-2025p-1",
   "q": "4c",
   "type": "geo2d.transform_elements",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "need:tpl.geo_claims",
    "have:proof.chain",
@@ -2510,7 +2504,7 @@
   "q": "5a",
   "type": "geo2d.transform_image",
   "needs": [
-   "need:engine.geo2d",
+   "have:engine.geo2d",
    "need:tpl.transformations",
    "have:proof.chain",
    "have:proof.reasons",
@@ -2524,14 +2518,14 @@
   "q": "5b",
   "type": "geo2d.on_circle",
   "needs": [
-   "need:engine.geo2d",
-   "need:tpl.geo_claims",
+   "have:engine.geo2d",
+   "have:tpl.geo_claims",
    "have:proof.chain",
    "have:proof.reasons",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "(OI→, OJ→) ≡ π/2 and (AI) ⊥ (AJ): O, I, A, J on the circle of diameter [IJ]"
+  "status": "ok",
+  "note": "(OI→, OJ→) ≡ π/2 and (AI) ⊥ (AJ): O, I, A, J on the circle of diameter [IJ] | G1/B2/J/F refresh (2026-12-12): covered by the built piece(s)"
  },
  {
   "exercise": "4s-ct-con-1",
@@ -2564,13 +2558,13 @@
   "type": "geo2d.distance",
   "needs": [
    "need:tpl.conics",
-   "need:tpl.analytic_geometry",
+   "have:tpl.analytic_geometry",
    "have:line.exact_real",
    "have:generic.cards",
    "have:generic.inputs"
   ],
   "status": "missing",
-  "note": "AF = √25 = 5 and d(A, D) = 5: the focus–directrix definition"
+  "note": "AF = √25 = 5 and d(A, D) = 5: the focus–directrix definition | V2 (2026-12-14): flipped tpl.analytic_geometry."
  },
  {
   "exercise": "4s-ct-con-1",
@@ -2593,14 +2587,14 @@
   "q": "A3b",
   "type": "geo2d.line_equation",
   "needs": [
-   "need:tpl.analytic_geometry",
+   "have:tpl.analytic_geometry",
    "have:line.letters",
-   "need:line.vector",
+   "have:line.vector",
    "have:generic.inputs",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "normal at A: vector (2 ; 1), 2x + y − 12 = 0, a line in x and y"
+  "status": "ok",
+  "note": "normal at A: vector (2 ; 1), 2x + y − 12 = 0, a line in x and y | V2 (2026-12-14): flipped tpl.analytic_geometry, line.vector."
  },
  {
   "exercise": "4s-ct-con-1",
@@ -2620,25 +2614,25 @@
   "q": "A4b",
   "type": "geo2d.midpoint",
   "needs": [
-   "need:tpl.analytic_geometry",
+   "have:tpl.analytic_geometry",
    "have:generic.inputs",
    "have:proof.chain",
    "have:proof.reasons"
   ],
-  "status": "missing",
-  "note": "midpoint of [KL] is F; FK = FL = FA = 5"
+  "status": "ok",
+  "note": "midpoint of [KL] is F; FK = FL = FA = 5 | V2 (2026-12-14): flipped tpl.analytic_geometry."
  },
  {
   "exercise": "4s-ct-con-1",
   "q": "A5",
   "type": "integrals.area",
   "needs": [
-   "need:line.integral",
+   "have:line.integral",
    "have:tpl.primitive",
-   "need:comp.AreaUnderCurve"
+   "have:comp.AreaUnderCurve"
   ],
-  "status": "missing",
-  "note": "Pack C (primitive). ∫₀⁴ 2√x dx = [(4/3)x^(3/2)]₀⁴ = 32/3 cm²"
+  "status": "ok",
+  "note": "Pack C (primitive). ∫₀⁴ 2√x dx = [(4/3)x^(3/2)]₀⁴ = 32/3 cm² | Pack D area (2026-12-11): flipped."
  },
  {
   "exercise": "4s-ct-con-1",

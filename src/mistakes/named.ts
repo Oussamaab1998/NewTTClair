@@ -8,6 +8,14 @@
 import type { LoadedExercise, ResolvedAnswer } from '../content/loader';
 import { LIMIT_SLIPS, type LimitSpec } from '../method/limitLine';
 import type { RelationSpec } from '../method/relationLine';
+import { SYSTEM_SLIPS } from '../method/systemLine';
+import { TRIG_SLIPS } from '../method/trigLine';
+import { COMPLEX_SLIPS } from '../method/complexLine';
+import { VECTOR_SLIPS } from '../method/vectorLine';
+import { PS_SLIPS } from '../engine/scalarProduct';
+import { REPERE_SLIPS } from '../engine/repere';
+import { POLY_SLIPS } from '../method/polyLine';
+import { REGION_SLIPS } from '../method/regionLine';
 
 /** The slips a limit step's judge can name (src/method/limitLine.ts), with the content's own. */
 function limitSlipsOf(l: LimitSpec | undefined): string[] {
@@ -51,6 +59,11 @@ function relationSlipsOf(r: RelationSpec | undefined): string[] {
       return ['alpha_outside'];
     case 'numbers':
       return [];
+    // Pack B2.4 (regionLine.ts, curveImageLine.ts).
+    case 'region':
+      return [...REGION_SLIPS, ...r.knownWrong.map(w => w.id)];
+    case 'image':
+      return r.wrongMaps.map(w => w.id);
   }
 }
 
@@ -73,6 +86,15 @@ export function namedErrors(loaded: LoadedExercise, raw: unknown): string[] {
       for (const id of [
         ...relationSlipsOf(n.relation),
         ...limitSlipsOf(n.limit),
+        ...(n.system ? SYSTEM_SLIPS : []),
+        ...(n.trig ? TRIG_SLIPS : []),
+        ...(n.complex ? [...COMPLEX_SLIPS, ...(n.complex.knownWrong ?? []).map(w => w.id)] : []),
+        ...(n.poly ? POLY_SLIPS : []),
+        ...(n.vector ? [...VECTOR_SLIPS, ...n.vector.knownWrong.map(w => w.id)] : []),
+        // Pack V4: a scalar-product line names the engine's slips (scalarProduct.ts).
+        ...(n.expr?.geo?.ps ? PS_SLIPS : []),
+        // Pack V2: a repère line names the engine's slips (repere.ts) and the step's own.
+        ...(n.expr?.geo?.rep ? [...REPERE_SLIPS, ...n.expr.knownWrong.map(w => w.id)] : []),
       ]) {
         ids.add(`mut.${id}`);
       }

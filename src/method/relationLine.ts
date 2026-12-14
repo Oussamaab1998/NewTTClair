@@ -45,6 +45,9 @@ import {
   type Rel,
   type Root,
 } from '../engine/relation';
+// Pack B2.4: a claim in two letters under an order, a curve's image.
+import { judgeRegionLine, regionReveal, type RegionCore } from './regionLine';
+import { imageReveal, judgeImageLine, type ImageCore } from './curveImageLine';
 import {
   ALPHA,
   IFF,
@@ -65,6 +68,7 @@ import {
 } from './lineSides';
 import { expandTerms, type TermSpec } from './sequenceTerms';
 import { expandIntegrals } from './integralLine';
+import { BOUND_LETTER, givenNode, hasBoundLetter, withLetter } from '../engine/bounds';
 import {
   compareIntValues,
   gridOf,
@@ -191,14 +195,33 @@ export interface NumbersSpec extends Common {
   kind: 'numbers';
   /** The claim, in the engine's syntax (`0<3/2-sqrt(2)<0,1`). */
   claim: string;
+  /**
+   * Pack B2-line (`tpl.numbers`, src/engine/bounds.ts): an encadrement
+   * deduced from a given one. Each writing of `of` (√5) in his sides is the
+   * hidden letter; an inequality written with it must hold for every value
+   * of `cases` (across the given interval), any other link at `at` (its true
+   * value). Absent: off.
+   */
+  bounded?: { of: string; at: number; cases: readonly number[] };
 }
+
+/**
+ * Pack B2.4 (src/method/regionLine.ts): «si a ≤ b dans I, alors f(a) ≤ f(b)»,
+ * a claim in two letters sampled on the region.
+ */
+export interface RegionSpec extends Common, RegionCore {}
+
+/** Pack B2.4 (src/method/curveImageLine.ts): a curve as the image of another. */
+export interface ImageSpec extends Common, ImageCore {}
 
 export type RelationSpec =
   | ClaimSpec
   | EquivSpec
   | SignsSpec
   | AlphaSpec
-  | NumbersSpec;
+  | NumbersSpec
+  | RegionSpec
+  | ImageSpec;
 
 export type RelationVerdict =
   | { kind: 'unreadable' }
@@ -1307,11 +1330,39 @@ function numberSides(st: Statement, spec: NumbersSpec): Node[] | null {
     return null;
   }
   const out: Node[] = [];
+  const of = spec.bounded ? givenNode(spec.bounded.of) : null;
   for (const r of read) {
     if (r.kind !== 'value' || r.value.k !== 'num') {
       return null;
     }
-    out.push(r.ast);
+    out.push(of ? withLetter(r.ast, of) : r.ast);
+  }
+  return out;
+}
+
+/**
+ * A link of a numbers step. A bounded claim (src/engine/bounds.ts): an
+ * inequality written with the given number holds for every value of it in
+ * the given interval; any other link is read at the true values.
+ */
+function numbersLink(spec: NumbersSpec, a: Node, rel: Rel, b: Node): boolean | 'undetermined' {
+  const bd = spec.bounded;
+  if (!bd) {
+    return linkHolds(a, rel, b, spec.constants ?? {});
+  }
+  const own = { ...spec.constants, [BOUND_LETTER]: bd.at };
+  if (rel === '=' || !(hasBoundLetter(a) || hasBoundLetter(b))) {
+    return linkHolds(a, rel, b, own);
+  }
+  let out: boolean | 'undetermined' = true;
+  for (const s of bd.cases) {
+    const v = linkHolds(a, rel, b, { ...own, [BOUND_LETTER]: s });
+    if (v === false) {
+      return false;
+    }
+    if (v === 'undetermined') {
+      out = 'undetermined';
+    }
   }
   return out;
 }
@@ -1441,7 +1492,7 @@ function stepNumbers(
     let undetermined = false;
     for (let i = 0; i < st.rels.length; i++, k++) {
       const rel = st.rels[i]!;
-      const v = linkHolds(sides[i]!, rel, sides[i + 1]!, spec.constants ?? {});
+      const v = numbersLink(spec, sides[i]!, rel, sides[i + 1]!);
       if (v === 'undetermined') {
         undetermined = true;
       } else if (!v) {
@@ -1569,6 +1620,10 @@ export function judgeRelationLine(
       }
       return stepNumbers(spec, state, raw).verdict;
     }
+    case 'region':
+      return judgeRegionLine(spec, accepted, raw);
+    case 'image':
+      return judgeImageLine(spec, accepted, raw);
   }
 }
 
@@ -1604,6 +1659,10 @@ export function relationReveal(spec: RelationSpec): string {
       const show = (n: number) => ratToDecimal([n * p, q]) ?? `${n * p}/${q}`;
       return `${show(k)}<${spec.constant ?? ALPHA}<${show(k + 1)}`;
     }
+    case 'region':
+      return regionReveal(spec);
+    case 'image':
+      return imageReveal(spec);
   }
 }
 
