@@ -8,10 +8,14 @@
  * - A part's opening (`intro`) is printed above its first question
  *   everywhere: the exercise `statement` holds only what all parts share.
  */
+import type { PaperExercise } from './paperOnly';
 import type { Exercise, PaperPart, PaperQuestion, Rich } from './schema';
 
+/** What these read: an exercise, or its paper alone (a card before the download, §6.11). */
+type PaperLike = Pick<PaperExercise, 'paper' | 'parts' | 'statement'>;
+
 /** The paper parts the app teaches; without a paper list, one part of the authored parts. */
-export function appPaperParts(exercise: Exercise): PaperPart[] {
+export function appPaperParts(exercise: PaperLike): PaperPart[] {
   if (!exercise.paper) {
     return [
       {
@@ -42,7 +46,7 @@ export function flatWording(q: PaperQuestion): Rich[] | undefined {
 }
 
 /** The questions of the parts the app teaches, sub-questions flattened. */
-export function appPaperQuestions(exercise: Exercise): PaperQuestion[] {
+export function appPaperQuestions(exercise: PaperLike): PaperQuestion[] {
   return appPaperRows(exercise).map(r => r.question);
 }
 
@@ -58,7 +62,7 @@ export interface PaperRow {
 }
 
 /** The questions of the parts the app teaches, each part's opening on its first one. */
-export function appPaperRows(exercise: Exercise): PaperRow[] {
+export function appPaperRows(exercise: PaperLike): PaperRow[] {
   return appPaperParts(exercise).flatMap(part =>
     part.questions.map((q, i) => {
       const wording = flatWording(q);
@@ -81,7 +85,7 @@ export function appPaperRows(exercise: Exercise): PaperRow[] {
  * trois parties… »): what the question means without the rest of the paper.
  * Empty when the part has none.
  */
-export function partIntro(exercise: Exercise, questionId: string): Rich[] {
+export function partIntro(exercise: PaperLike, questionId: string): Rich[] {
   const part = exercise.paper?.parts.find(p =>
     p.questions.some(q => q.id === questionId),
   );
@@ -105,7 +109,7 @@ export const definesFunction = (math: string): boolean => DEFINES.test(math);
  * first math line, else the statement's math.
  */
 export function pinnedMath(
-  exercise: Exercise,
+  exercise: PaperLike,
   questionId: string,
 ): string | undefined {
   const opening = partIntro(exercise, questionId).flatMap(r => r.math ?? []);
@@ -131,7 +135,7 @@ export function pinnedMath(
  * Where the exercise starts, for a one-line lead: its statement, else its
  * first part's opening, else its first question (a paper that starts with «1.»).
  */
-export function exerciseOpening(exercise: Exercise): Rich | undefined {
+export function exerciseOpening(exercise: PaperLike): Rich | undefined {
   const first = appPaperParts(exercise)[0];
   return (
     exercise.statement ?? first?.intro?.[0] ?? first?.questions[0]?.wording?.[0]

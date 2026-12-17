@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import type { LoadedExercise } from '../../content/loader';
+import type { PaperExercise } from '../../content/paperOnly';
 import type { PaperPart, PaperQuestion, Rich } from '../../content/schema';
 import { RichView } from '../../lesson/feed/RichView';
 import { PaperBackground } from '../../lesson/paper/PaperBackground';
@@ -36,7 +36,8 @@ const frNumber = (n: number) => String(n).replace('.', ',');
 type Mark = 'done' | 'current' | 'soon' | 'none';
 
 interface ExamPaperScreenProps {
-  loaded: LoadedExercise;
+  /** The exercise, or its paper alone (a lesson not downloaded yet, §6.11). */
+  loaded: { exercise: PaperExercise };
   /** Stored sessions and the done record: done parts, read on mount and after a reset. */
   eventStore: Pick<EventStore, 'load' | 'append'>;
   doneRecord: Pick<DoneRecord, 'all' | 'clearExercise'>;

@@ -359,7 +359,7 @@ Owner, 2026-12-17: "each exercise can be seen as a paper on the card, as the app
   - **its paper:** id, title, subject, section, number, statement, paper, figure, the parts' ids and labels, contentVersion. About 2.7 KB, about 150 KB compressed for all 148. It is in the app for every class, and new ones come in the manifest.
   - **its lesson:** the parts' steps, the warm-up, the misconceptions, the help, the maps, the tutor notes. About 50 to 185 KB compressed. It is downloaded the first time «Commencer» is tapped, and only by a student who has access.
 - **Every student sees every exercise of his class with its paper, new ones included.** Without access, «Commencer» shows the lock, as today.
-- **Inside the app:** every paper, plus the lessons of each class's 3 free exercises (so a first start with no network can play). Nothing else. A 1ère student never downloads a Bac lesson.
+- **Inside the app:** every paper, nothing else. *Owner, 2026-12-17: "don't keep any exercises in the app; it will not work offline". No free lesson is bundled either: the first lesson needs the network once.* A 1ère student never downloads a Bac lesson.
 - This replaces question 4 of the review (answer: (a), with the papers) and settles question 2 (lessons are downloaded only with access; papers are seen by all).
 
 ### 6.10 The pilot: Bac Mathématiques first (owner, 2026-12-17)
@@ -374,7 +374,7 @@ Owner: "start with the Bac Maths exercises only; we check first that everything 
 3. **The download screen:** opening a Bac Maths lesson that is not on the phone shows «Téléchargement…», downloads it from Supabase Storage (plain `fetch`, no new library) and opens it. With no network: «Pas de connexion. Réessaie.» A launch argument for debug builds, `-devContent remote`, makes the app ignore the bundled Bac Maths lessons, so the simulator proves the download path while the files are still in the repo.
 4. **Supabase:** a Storage bucket `lessons` (readable with the project's public key for the pilot; tied to access when the codes are built), the packages and the manifest uploaded by `npm run content:upload` from the owner's computer. The secret key stays in a gitignored file on his computer and is never printed.
 5. **Check:** on the simulator, with `-devContent remote`, the 41 Bac Maths exercises download and play; with no network the message shows; the cards and papers show without a download.
-6. **If all is good:** papers split out for real, the bundled Bac Maths lessons removed from the release bundle, then the other classes.
+6. **If all is good:** papers split out for real, the bundled Bac Maths lessons removed from the release bundle, then the other classes. *Done for Bac Maths 2026-12-17: section 6.11.*
 
 **Built 2026-12-17 (steps 1 to 3, uncommitted; no network call made):**
 - `npm run content:pack` (`tools/content/pack.ts`) writes the 41 packages and `manifest.json` into `build/content/` (already ignored by git). Every package passes the same check the phone runs. Measured: 41 packages, 12 MB as JSON, **2.0 MB compressed (about 50 KB each)**; the largest is `4s-m-exp-ex1` (629 KB raw). `npm run content:pack -- --serve` also serves them on `http://localhost:8765` for the simulator.
@@ -394,6 +394,26 @@ Owner: "start with the Bac Maths exercises only; we check first that everything 
 **Simplest upload for the pilot:** no upload script and no secret key needed. In the Supabase dashboard: Storage, new bucket `lessons`, **public**; then drag the content of `build/content/` (the `manifest.json` file and the `lessons` folder) into it. The app needs only the project URL (`https://<project>.supabase.co`), which is not a secret. `npm run content:upload` comes later, when uploads become frequent.
 
 **Left for after the pilot (on purpose):** signing the manifest and checking each package's hash (2 small libraries), compression (to measure first: Storage may already compress), the content API snapshots (`minApi`), rollback and withdraw commands, new exercises that are not in the app at all.
+
+### 6.11 Release builds without the Bac Maths lessons (built 2026-12-17)
+
+Owner, 2026-12-17: "remove the bundled Bac Maths lessons from the app"; "don't keep any exercises in the app, it will not work offline"; the other defaults kept (debug builds keep everything; a release check against Supabase).
+
+**What the release app carries for the 41 pilot exercises:** only the paper. **What it no longer carries:** the exercise's steps, warm-up and answers, its misconceptions, its help and its maps. The tutor notes stay bundled for now (256 KB for the 41; they are one 1.3 MB code file for all exercises, to split with the other classes).
+
+**How:**
+- **The paper files:** `npm run content:papers` writes `src/content/papers/<id>.json` (title, number, subject, section, statement, figure, paper, parts' ids and goals, contentVersion, reviewed) from each *loaded* exercise, so computed values (`\val{…}`) are already in the text. 41 files, 165 KB in all (about 4 KB each). `npm run content:pack` also brings them up to date. `src/content/paperOnly.test.ts` fails when one is stale, as `catalogSummary.test.ts` does for the index. **Whoever edits a Bac Maths exercise runs `npm run content:papers` and commits the result.**
+- **Metro, release only:** `tools/metro/lessonResolver.js` reads `src/content/papers/release.json` and puts the paper where the exercise's file was, `[]` for its misconceptions and `null` for its help and maps. Debug builds, Jest and the tools still read every file, so the sessions building exercises are not affected. `BUNDLE_ALL_LESSONS=1` keeps every lesson in a release build (one that must work offline).
+- **The app:** a catalogue entry knows when it holds only a paper (`lessonInApp`, `paperOfEntry` in `src/app/exercises.ts`). The chapter cards, the list cards, the exam paper screen and the reset dialog read the paper; opening the lesson goes through the download screen (`needsDownload`) as in the pilot. Two lookups that skipped a downloaded package were fixed on the way: the trip maps (`tourFor`) and the «Derja | FR» switch's help check.
+- **The release check:** `npm run check:release-content` (run first by `npm run apk`) fails when the paper files are stale, or when the bucket's `manifest.json` does not list every pilot lesson with the version the repo builds today. Then: `npm run content:pack` and upload `build/content` again. It reads only the public manifest. **The iOS archive does not run it by itself: run it before archiving.**
+
+**Measured (iOS release bundle, minified JS):** **82.2 MB → 64.9 MB** (17.2 MB less, −21 %); compressed 10.6 MB → 8.6 MB. The release bundle holds the 41 papers and none of the 41 lessons. The release check passed against the owner's bucket on 2026-12-17 (41 lessons, same versions).
+
+**Release app checked on the iPhone simulator (2026-12-17, Release build, real Supabase):** with the class set to Bac Mathématiques, the «Continuité et limites» cards and the paper of `4s-limites-ex1` (statement and figure) showed with no download; «Commencer» showed «نحمّلو في التمرين…», downloaded the lesson from Supabase and opened it on the board, with its trip map. Not checked in this pass: no network in the Release app (checked in the pilot), the Android APK.
+
+**Debug builds read the repo's files**, even when a downloaded copy is on the phone; only `-devContent remote` makes them use the copies, as a release build does. Before this, a simulator that had downloaded a lesson kept showing that copy, and an edit to the exercise did not show.
+
+**What this means for a student:** the first time he opens any Bac Maths lesson he needs the network (about 50 KB compressed each); after that it opens offline. The cards and the papers show with no network. A student of another class who opens a shared exercise (23 of the 41 are also in other classes) downloads it too.
 
 ## 7. Progress backup, built so it cannot break the app
 

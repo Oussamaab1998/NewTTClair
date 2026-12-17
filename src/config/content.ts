@@ -4,9 +4,8 @@
  * The project URL is not a secret (it names the project); no key is needed
  * to read a public bucket, and no key is ever in the app (CLAUDE.md rule 3).
  *
- * The owner's free project (2026-12-17). Release builds ask for a download
- * only for lessons that are not in the app (none yet: the pilot runs with
- * `-devContent remote` in debug builds).
+ * The owner's free project (2026-12-17). Release builds carry only the
+ * paper of the pilot's exercises and download their lessons (§6.11).
  */
 export const CONTENT_BASE_URL =
   'https://erxzwnepinaynqsugwpw.supabase.co/storage/v1/object/public/lessons';

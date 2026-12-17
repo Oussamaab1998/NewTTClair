@@ -12,7 +12,7 @@ import { doneParts, type DoneRecord } from '../../../state/doneParts';
 import { appStore } from '../../../storage/appStore';
 import type { KeyValueStore } from '../../../storage/kv';
 import type { EventStore } from '../../../telemetry/eventStore';
-import { CATALOG, type Opened } from '../../exercises';
+import { CATALOG, paperOfEntry, type Opened } from '../../exercises';
 import { clearExerciseProgress } from '../../../hybrid/records';
 import { ResetDialog } from '../../ResetDialog';
 import { ChapterListScreen } from './ChapterListScreen';
@@ -92,8 +92,7 @@ export function ChaptersFlow(p: ChaptersFlowProps) {
   const row = chapterId ? chapterRow(chapterId, done) : null;
   if (row) {
     const resetEntry = CATALOG.find(e => e.id === resetFor);
-    const resetExercise =
-      resetEntry?.result.ok === true ? resetEntry.result.loaded.exercise : null;
+    const resetExercise = resetEntry ? paperOfEntry(resetEntry) : null;
     const canReset = append !== undefined && clearExercise !== undefined;
     return (
       <>

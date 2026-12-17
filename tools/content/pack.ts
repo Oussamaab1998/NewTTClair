@@ -5,7 +5,8 @@
  * the same check the phone runs before keeping it (acceptLesson), so a
  * package that would be refused is never written.
  *
- * With no id: the pilot's exercises (the Bac Mathématiques track).
+ * With no id: the pilot's exercises (the Bac Mathématiques track). It also
+ * brings the app's paper files up to date (`npm run content:papers`).
  * `--serve`: then serves build/content on http://localhost:8765 for the
  * simulator (`-devContent remote -devContentUrl http://localhost:8765`).
  */
@@ -16,8 +17,6 @@ import path from 'node:path';
 
 import { TUTOR_NOTES } from '../../src/ai/packs/notes';
 import { acceptLesson } from '../../src/app/lessons/accept';
-import { PILOT_TRACK } from '../../src/config/content';
-import { CURRICULUM } from '../../src/content/curriculum';
 import { HELP_SOURCES } from '../../src/content/help/help';
 import {
   LESSON_PACK_FORMAT,
@@ -25,17 +24,11 @@ import {
   type Manifest,
 } from '../../src/content/lessons/pack';
 import { filesOf, readJson, rel, ROOT, tripsFileFor } from '../exercise/files';
+import { writePapers } from './papers';
+import { pilotIds } from './pilot';
 
 export const OUT = path.join(ROOT, 'build', 'content');
 
-const pilotIds = (): string[] => [
-  ...new Set(
-    CURRICULUM.tracks
-      .filter(t => t.id === PILOT_TRACK)
-      .flatMap(t => t.chapters)
-      .flatMap(c => c.exercises.map(e => e.id)),
-  ),
-];
 
 /** The package's version: the first 16 hex of the SHA-256 of its content. */
 export function versionOf(body: Omit<LessonPack, 'version'>): string {
@@ -113,6 +106,11 @@ function main(argv: string[]): number {
     path.join(OUT, 'manifest.json'),
     JSON.stringify(manifest, null, 1),
   );
+  // The app's paper files follow the same exercises (§6.11).
+  const papers = writePapers();
+  if (papers.length > 0) {
+    console.log(`${papers.length} paper file(s) updated: commit src/content/papers.`);
+  }
   console.log(
     `\n${manifest.lessons.length} packages, ${(total / 1024 / 1024).toFixed(1)} MB, ${failed} refused → ${rel(OUT)}`,
   );

@@ -12,7 +12,12 @@ import { useTranslation } from 'react-i18next';
 
 import { useAccount } from '../../../account/AccountProvider';
 import { theme } from '../../../theme';
-import { exerciseName, partLabel, type Opened } from '../../exercises';
+import {
+  exerciseName,
+  paperOfEntry,
+  partLabel,
+  type Opened,
+} from '../../exercises';
 import type { KeyValueStore } from '../../../storage/kv';
 import { appStore } from '../../../storage/appStore';
 import { exerciseStarted } from '../../startedExercise';
@@ -169,10 +174,11 @@ function ExerciseCard({
   // Closed without a code (the lock is on in App only): a tag; its taps
   // still go to `onOpen`, whose guard opens the code screen.
   const locked = !useAccount().isOpen(item.entry.id);
-  if (!item.entry.result.ok) {
+  // The paper is enough: a lesson not downloaded yet still has its card (§6.11).
+  const exercise = paperOfEntry(item.entry);
+  if (!exercise) {
     return null; // chapters.ts never passes one; never crash
   }
-  const { exercise } = item.entry.result.loaded;
   const session = examSession(exercise.id);
   const source = session
     ? t('chapters.examLine', {

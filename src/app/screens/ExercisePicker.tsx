@@ -21,6 +21,7 @@ import {
 import {
   CATALOG,
   exerciseName,
+  paperOfEntry,
   partLabel,
   pickerChips,
   resumeTarget,
@@ -92,8 +93,7 @@ export function ExercisePicker({
       : null,
   );
   const canReset = eventStore !== undefined && doneRecord !== undefined;
-  const resetExercise =
-    resetFor?.result.ok === true ? resetFor.result.loaded.exercise : null;
+  const resetExercise = resetFor ? paperOfEntry(resetFor) : null;
   return (
     <View style={styles.root}>
       <PaperBackground style={paper} />
@@ -149,11 +149,11 @@ export function ExercisePicker({
           doneRecord={doneRecord}
           onClose={reset => {
             setResetFor(null);
-            if (reset && resetFor?.result.ok) {
+            if (reset && resetExercise) {
               clearExerciseProgress(
                 progressStore ?? appStore(),
-                resetFor.id,
-                resetFor.result.loaded.exercise.parts.map(q => q.id),
+                resetExercise.id,
+                resetExercise.parts.map(q => q.id),
               );
             }
             if (reset) {
@@ -187,13 +187,16 @@ function ExerciseCard({
   // Closed without a code (the lock is on in App only): a tag; its taps
   // still go to `onOpen`, whose guard opens the code screen.
   const locked = !useAccount().isOpen(entry.id);
-  if (!entry.result.ok) {
+  // The paper is enough: a lesson not downloaded yet still has its card (§6.11).
+  const exercise = paperOfEntry(entry);
+  if (!exercise) {
     // Content CI catches this; never crash in the app.
+    const errors = entry.result.ok ? [] : entry.result.errors;
     return (
       <View style={styles.error} testID={`exercise-${entry.id}-error`}>
         <Text style={styles.errorTitle}>{t('lesson.loadError')}</Text>
         <Text style={styles.mono}>{entry.id}</Text>
-        {entry.result.errors.map(e => (
+        {errors.map(e => (
           <Text key={e} style={styles.mono}>
             {e}
           </Text>
@@ -201,7 +204,6 @@ function ExerciseCard({
       </View>
     );
   }
-  const { exercise } = entry.result.loaded;
   const opening = exerciseOpening(exercise);
   const lead = opening ? statementLead(opening) : null;
   const chips = pickerChips(exercise, done);

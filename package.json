@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "android": "react-native run-android",
-    "apk": "cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a",
+    "apk": "npm run check:release-content && cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a",
     "preios": "node tools/llm-config/gen.js",
     "ios": "react-native run-ios",
     "lint": "eslint .",
@@ -22,11 +22,13 @@
     "new-exercise": "tsx tools/exercise/new.ts",
     "check:exercise": "tsx tools/exercise/check.ts",
     "content:pack": "tsx tools/content/pack.ts",
+    "content:papers": "tsx tools/content/papers.ts",
     "catalog:index": "tsx tools/exercise/catalogIndex.ts",
     "check:formulas": "tsx tools/formulas/check.ts",
     "postinstall": "node tools/llm-config/gen.js",
     "check:release-key": "node tools/release-key-check/check.js",
-    "check:release-dev": "node tools/release-dev-check/check.js"
+    "check:release-dev": "node tools/release-dev-check/check.js",
+    "check:release-content": "tsx tools/content/releaseCheck.ts"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.88.0",

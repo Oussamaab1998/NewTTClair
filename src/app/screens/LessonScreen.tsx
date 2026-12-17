@@ -27,6 +27,7 @@ import {
   CATALOG,
   exerciseName,
   findPart,
+  paperOfEntry,
   partLabel,
   resumeTarget,
   type Opened,
@@ -254,15 +255,17 @@ export function LessonScreen({
   const requestKey = props.openRequest?.key;
   useEffect(() => {
     const req = props.openRequest;
-    const entry = req ? CATALOG.find(e => e.id === req.exerciseId)?.result : undefined;
-    if (!req || !entry?.ok) {
+    // The paper is enough to pick the part (a lesson not downloaded yet, §6.11).
+    const found = req ? CATALOG.find(e => e.id === req.exerciseId) : undefined;
+    const paper = found ? paperOfEntry(found) : null;
+    if (!req || !paper) {
       return;
     }
     const done = doneParts(eventStore.load(), doneRecord);
     if (
       open({
         exerciseId: req.exerciseId,
-        partId: resumeTarget(entry.loaded.exercise, done).partId,
+        partId: resumeTarget(paper, done).partId,
       })
     ) {
       fromRequest.current = true;
@@ -333,7 +336,9 @@ export function LessonScreen({
     );
   });
   const result = CATALOG.find(e => e.id === opened?.exerciseId)?.result;
-  const paperEntry = CATALOG.find(e => e.id === paperFor)?.result;
+  const paperFound = CATALOG.find(e => e.id === paperFor);
+  // The paper alone opens the paper screen (a lesson not downloaded yet, §6.11).
+  const paperEntry = paperFound ? paperOfEntry(paperFound) : null;
   // The bottom tabs (MainTabs) show on the home itself only.
   const inLesson = !!opened && !!result?.ok;
   const atHome =
@@ -344,7 +349,7 @@ export function LessonScreen({
     !errorsPage &&
     !classPage &&
     !accountPage &&
-    !paperEntry?.ok;
+    !paperEntry;
   const { onAtHome } = props;
   useEffect(() => {
     onAtHome?.(atHome);
@@ -374,13 +379,14 @@ export function LessonScreen({
         onClose={() => setAccountPage(null)}
         onOpenExercise={exerciseId => {
           // As a picker card: its first part not done (or its first part).
-          const entry = CATALOG.find(e => e.id === exerciseId)?.result;
+          const found = CATALOG.find(e => e.id === exerciseId);
+          const paper = found ? paperOfEntry(found) : null;
           setAccountPage(null);
-          if (entry?.ok) {
+          if (paper) {
             const done = doneParts(eventStore.load(), doneRecord);
             open({
               exerciseId,
-              partId: resumeTarget(entry.loaded.exercise, done).partId,
+              partId: resumeTarget(paper, done).partId,
             });
           }
         }}
@@ -407,16 +413,16 @@ export function LessonScreen({
       />
     );
   }
-  if ((!opened || !result?.ok) && paperEntry?.ok) {
+  if ((!opened || !result?.ok) && paperEntry) {
     return (
       <ExamPaperScreen
-        loaded={paperEntry.loaded}
+        loaded={{ exercise: paperEntry }}
         eventStore={eventStore}
         doneRecord={doneRecord}
         onBack={() => setPaperFor(null)}
         onStart={partId => {
           // A locked exercise keeps its paper under the code screen.
-          if (open({ exerciseId: paperEntry.loaded.exercise.id, partId })) {
+          if (open({ exerciseId: paperEntry.id, partId })) {
             setPaperFor(null);
           }
         }}

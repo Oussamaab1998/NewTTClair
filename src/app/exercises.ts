@@ -8,6 +8,12 @@
  * `summary` (catalogSummary.ts) and leave it unloaded.
  */
 import { downloadedLesson } from '../content/lessons/downloaded';
+import {
+  isPaperFile,
+  paperOf,
+  readPaperFile,
+  type PaperExercise,
+} from '../content/paperOnly';
 import { loadExercise, type LoadResult } from '../content/loader';
 import { checkWalkthroughs } from '../lesson/walkthroughCheck';
 import { appPaperQuestions } from '../content/paper';
@@ -24,7 +30,14 @@ export interface CatalogEntry {
   readonly raw?: unknown;
   /** From catalogIndex.generated.json (the app's own exercises only). */
   readonly summary?: CatalogSummary;
+  /**
+   * Set when the app carries only the exercise's paper, not its lesson
+   * (release builds, docs/BACKEND_PLAN.md §6.11): the paper, or null when
+   * that file does not read.
+   */
+  readonly paperOnly?: PaperExercise | null;
 }
+
 
 /** Loads, then checks what needs the lesson content (walk-throughs, B4): any error fails the load. */
 export function loadChecked(
@@ -63,9 +76,12 @@ export function entry(
       const pack = downloadedLesson(id);
       const from = pack?.version ?? '';
       if (result === undefined || from !== resultFrom) {
+        const raw = pack ? null : load();
         result = pack
           ? loadChecked(pack.exercise, pack.misconceptions)
-          : loadChecked(load(), loadMisconceptions());
+          : isPaperFile(raw)
+          ? { ok: false, errors: [`${id}: lesson not downloaded`] }
+          : loadChecked(raw, loadMisconceptions());
         resultFrom = from;
       }
       return result;
@@ -80,12 +96,42 @@ export function entry(
   if (summary) {
     Object.defineProperty(e, 'summary', { value: summary, enumerable: false });
   }
+  // Read when first asked: undefined while the app has the lesson.
+  let paper: PaperExercise | null | undefined;
+  let paperRead = false;
+  Object.defineProperty(e, 'paperOnly', {
+    enumerable: false,
+    get() {
+      if (!paperRead) {
+        const raw = load();
+        paper = isPaperFile(raw) ? readPaperFile(raw) : undefined;
+        paperRead = true;
+      }
+      return paper;
+    },
+  });
   return e;
 }
 
 /** What the lists need from an exercise: its index line, else from its loaded content. */
 export const summaryOf = (e: CatalogEntry): CatalogSummary =>
   e.summary ?? summarize(e.result);
+
+/** Is the exercise's lesson in the app (not only its paper)? */
+export const lessonInApp = (e: CatalogEntry): boolean =>
+  e.paperOnly === undefined;
+
+/**
+ * What a card and the exam paper screen show (docs/BACKEND_PLAN.md §6.11):
+ * a downloaded lesson's paper, else the app's paper file, else the paper
+ * of the lesson in the app. Null when none reads (no card, never a crash).
+ */
+export function paperOfEntry(e: CatalogEntry): PaperExercise | null {
+  if (!downloadedLesson(e.id) && e.paperOnly !== undefined) {
+    return e.paperOnly;
+  }
+  return e.result.ok ? paperOf(e.result.loaded.exercise) : null;
+}
 
 /** In exam order. */
 export const CATALOG: readonly CatalogEntry[] = [
@@ -954,15 +1000,13 @@ export interface PickerChip {
   state: ChipState;
 }
 
-type Exercise = Extract<LoadResult, { ok: true }>['loaded']['exercise'];
-
 /**
  * The paper's questions (or the authored parts when there is no paper list):
  * done, the current one (first authored part not done), other available
  * parts, and the ones not built yet.
  */
 export function pickerChips(
-  exercise: Exercise,
+  exercise: PaperExercise,
   done: ReadonlySet<string>,
 ): PickerChip[] {
   // The parts the app teaches (ex4's Parts B / C are on the paper screen only).
@@ -991,7 +1035,7 @@ export function pickerChips(
  * nothing done yet, or everything done, «نبداو» opens the first part.
  */
 export function resumeTarget(
-  exercise: Exercise,
+  exercise: PaperExercise,
   done: ReadonlySet<string>,
 ): { partId: string; resume: boolean } {
   const parts = exercise.parts.map(p => p.id);

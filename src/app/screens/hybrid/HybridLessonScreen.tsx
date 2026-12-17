@@ -40,6 +40,7 @@ import {
 
 import { partContext, type LoadedExercise } from '../../../content/loader';
 import { HELP_SOURCES } from '../../../content/help/help';
+import { downloadedLesson } from '../../../content/lessons/downloaded';
 import { appPaperQuestions, pinnedMath } from '../../../content/paper';
 import { ComponentHost } from '../../../components/ComponentHost';
 import type { ComponentEvent } from '../../../components/contract';
@@ -466,7 +467,12 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
   }, [p.loaded.exercise, p.questionId]);
   // «Derja | FR» only where the exercise or its help has French twins (D114).
   const [frenchTwins] = useState(() =>
-    hasFrenchTwins(p.raw, HELP_SOURCES[p.loaded.exercise.id]),
+    hasFrenchTwins(
+      p.raw,
+      // A downloaded lesson's help comes first (§6.10).
+      downloadedLesson(p.loaded.exercise.id)?.help ??
+        HELP_SOURCES[p.loaded.exercise.id],
+    ),
   );
   // The function also on a pick about it (where its pieces go); the goal
   // only while he writes.

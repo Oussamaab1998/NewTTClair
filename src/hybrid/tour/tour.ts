@@ -327,6 +327,10 @@ const SOURCES: readonly unknown[] = [
 ];
 export const TRIP_FILE_ISSUES: string[] = [];
 const FILES = SOURCES.flatMap(f => {
+  // A release build's downloaded exercise has no file in the app (§6.11).
+  if (f === null) {
+    return [];
+  }
   const r = TripFileSchema.safeParse(f);
   if (!r.success) {
     TRIP_FILE_ISSUES.push(r.error.message.slice(0, 300));
@@ -363,7 +367,7 @@ export interface Trip {
 
 /** The trip authored for a question, or null (the question starts at its first step). */
 export function tourFor(exerciseId: string, questionId: string): Trip | null {
-  const file = FILES.find(f => f.exerciseId === exerciseId);
+  const file = tripFileFor(exerciseId);
   const question = file?.questions[questionId];
   return file && question ? { overview: file.overview, question } : null;
 }

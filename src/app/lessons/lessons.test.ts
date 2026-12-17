@@ -15,7 +15,13 @@ import {
 } from '../../content/lessons/pack';
 import { tripFileFor } from '../../hybrid/tour/tour';
 import { memoryStore, type KeyValueStore } from '../../storage/kv';
-import { CATALOG } from '../exercises';
+import { isPaperFile } from '../../content/paperOnly';
+import {
+  CATALOG,
+  entry as catalogEntry,
+  lessonInApp,
+  paperOfEntry,
+} from '../exercises';
 import { acceptLesson } from './accept';
 import { checkContentUrl, ensureLesson, type RemoteOptions } from './remote';
 import { createLessonStore } from './store';
@@ -25,12 +31,11 @@ const exercise = require('../../content/exercises/bac2026c-ex2.json') as {
   contentVersion: string;
   title?: unknown;
 };
-const misconceptions = require('../../content/exercises/bac2026c-ex2.misconceptions.json') as unknown;
+const misconceptions =
+  require('../../content/exercises/bac2026c-ex2.misconceptions.json') as unknown;
 const trips = require('../../content/trips.bac2026c-ex2.json') as unknown;
 
-function packWith(
-  over: Partial<Omit<LessonPack, 'version'>> = {},
-): LessonPack {
+function packWith(over: Partial<Omit<LessonPack, 'version'>> = {}): LessonPack {
   const body = {
     format: LESSON_PACK_FORMAT,
     id: ID,
@@ -116,7 +121,9 @@ describe('acceptLesson', () => {
     expect(
       acceptLesson(packWith({ exercise: { ...exercise, parts: 'x' } }), ID).ok,
     ).toBe(false);
-    expect(acceptLesson(packWith({ help: { exerciseId: ID } }), ID).ok).toBe(false);
+    expect(acceptLesson(packWith({ help: { exerciseId: ID } }), ID).ok).toBe(
+      false,
+    );
     expect(
       acceptLesson(packWith({ contentVersion: 'other' }), ID),
     ).toMatchObject({ ok: false });
@@ -178,7 +185,10 @@ describe('the download', () => {
     expect(checkContentUrl('https://evil.example/x', o)).toBeNull();
     expect(checkContentUrl('http://localhost:8765/x', o)).toBeNull();
     expect(
-      checkContentUrl('http://localhost:8765/x', { ...o, allowLocalHttp: true }),
+      checkContentUrl('http://localhost:8765/x', {
+        ...o,
+        allowLocalHttp: true,
+      }),
     ).not.toBeNull();
   });
 
@@ -190,7 +200,11 @@ describe('the download', () => {
       [`lessons/${ID}/${p.version}.json`]: p,
     });
     const r = await ensureLesson(ID, store, options(srv.fetchImpl));
-    expect(r).toMatchObject({ ok: true, version: p.version, fromNetwork: true });
+    expect(r).toMatchObject({
+      ok: true,
+      version: p.version,
+      fromNetwork: true,
+    });
     store.publish();
     expect(store.get(ID)?.version).toBe(p.version);
     // Up to date: only the manifest is asked again.
@@ -208,7 +222,9 @@ describe('the download', () => {
       reason: 'offline',
     });
     store.save(p, 10, 1);
-    expect(await ensureLesson(ID, store, options(down.fetchImpl))).toMatchObject({
+    expect(
+      await ensureLesson(ID, store, options(down.fetchImpl)),
+    ).toMatchObject({
       ok: true,
       fromNetwork: false,
     });
@@ -255,9 +271,15 @@ describe('the lookups read a downloaded package first', () => {
     const entry = CATALOG.find(e => e.id === ID);
     const bundled = entry?.result;
     expect(bundled?.ok).toBe(true);
-    const help = HELP_SOURCES[ID] as { exerciseId: string } & Record<string, unknown>;
+    const help = HELP_SOURCES[ID] as { exerciseId: string } & Record<
+      string,
+      unknown
+    >;
     const p = packWith({
-      exercise: { ...exercise, contentVersion: `${exercise.contentVersion}-dl` },
+      exercise: {
+        ...exercise,
+        contentVersion: `${exercise.contentVersion}-dl`,
+      },
       contentVersion: `${exercise.contentVersion}-dl`,
       help,
       notes: {},
@@ -278,5 +300,52 @@ describe('the lookups read a downloaded package first', () => {
       exercise.contentVersion,
     );
     expect(notesFor(ID)).toBe(TUTOR_NOTES[ID]);
+  });
+});
+
+describe('a release build carries only the paper (§6.11)', () => {
+  const paperFile =
+    require('../../content/papers/bac2026c-ex2.json') as unknown;
+  const paperOnly = () =>
+    catalogEntry(
+      ID,
+      () => paperFile,
+      () => {
+        throw new Error('a paper-only build has no misconceptions to read');
+      },
+    );
+
+  it('the card and the paper screen read the paper; the lesson needs the download', () => {
+    expect(isPaperFile(paperFile)).toBe(true);
+    const e = paperOnly();
+    expect(lessonInApp(e)).toBe(false);
+    expect(e.result.ok).toBe(false);
+    const paper = paperOfEntry(e);
+    expect(paper?.id).toBe(ID);
+    expect(paper?.paper?.parts.length).toBeGreaterThan(0);
+    // The app's own entry has the lesson, and the same paper.
+    const own = CATALOG.find(x => x.id === ID);
+    expect(own && lessonInApp(own)).toBe(true);
+    expect(own && paperOfEntry(own)).toEqual(paper);
+  });
+
+  it('once downloaded, the lesson comes from the package', () => {
+    const e = paperOnly();
+    const p = packWith();
+    setLessonSource(id => (id === ID ? p : null));
+    expect(e.result.ok).toBe(true);
+    expect(paperOfEntry(e)?.id).toBe(ID);
+    setLessonSource(() => null);
+    expect(e.result.ok).toBe(false);
+  });
+
+  it('a broken paper file shows no card, and never throws', () => {
+    const e = catalogEntry(
+      ID,
+      () => ({ paperOnly: 1 }),
+      () => [],
+    );
+    expect(lessonInApp(e)).toBe(false);
+    expect(paperOfEntry(e)).toBeNull();
   });
 });
