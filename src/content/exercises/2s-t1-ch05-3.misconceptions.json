@@ -1,0 +1,854 @@
+[
+  {
+    "id": "c53_order",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Inverser le départ et l’arrivée.",
+    "signature": "order",
+    "title": "Sens du déplacement",
+    "why": "La flèche mesure le changement entre le départ et l’arrivée. Repère la pointe avant de soustraire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السهم يوري التغيير من البداية للوصول."
+        }
+      ],
+      "simple": "La flèche mesure le changement entre le départ et l’arrivée."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تبع راس السهم قبل الطرح."
+        }
+      ],
+      "simple": "Repère la pointe avant de soustraire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.c53_ab",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Calculer la flèche opposée.",
+    "signature": "ab",
+    "title": "Vecteur pris à l’envers",
+    "why": "Un déplacement vers la droite ou vers le haut est positif. Conserve le même ordre dans les deux différences.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "لليمين و للفوق التنقّل يكون "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un déplacement vers la droite ou vers le haut est positif."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي نفس الترتيب في الزوز فروق."
+        }
+      ],
+      "simple": "Conserve le même ordre dans les deux différences."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.c53_ac",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Recopier le premier couple dans le même ordre.",
+    "signature": "ac",
+    "title": "Axes intervertis",
+    "why": "Chaque flèche a sa propre arrivée. Compare les déplacements horizontal et vertical.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ سهم عندو وصول خاصّ بيه."
+        }
+      ],
+      "simple": "Chaque flèche a sa propre arrivée."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع شنوّة أكبر، التنقّل الأفقي و إلّا العمودي."
+        }
+      ],
+      "simple": "Compare les déplacements horizontal et vertical."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_check",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Retirer le déplacement à l’origine.",
+    "signature": "check",
+    "title": "Contrôle de l’arrivée",
+    "why": "Le déplacement relie les positions de départ et d’arrivée. Contrôle chaque axe séparément.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التنقّل يربط بلاصة البداية ببلاصة الوصول."
+        }
+      ],
+      "simple": "Le déplacement relie les positions de départ et d’arrivée."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع كلّ محور وحدو."
+        }
+      ],
+      "simple": "Contrôle chaque axe séparément."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_cross",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Exiger un déterminant positif.",
+    "signature": "cross",
+    "title": "Condition de base",
+    "why": "Une base du plan exige deux directions distinctes. Le signe seul ne décide pas, compare à zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Une base"
+        },
+        {
+          "ar": " في المستوى تستحقّ زوز اتجاهات مختلفين."
+        }
+      ],
+      "simple": "Une base du plan exige deux directions distinctes."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الإشارة وحدها موش المهمّة، قارن بالصفر."
+        }
+      ],
+      "simple": "Le signe seul ne décide pas, compare à zéro."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.c53_det",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Additionner les deux produits croisés.",
+    "signature": "det",
+    "title": "Produits croisés additionnés",
+    "why": "Le déterminant est une différence de produits croisés. Commence par l’horizontale du premier et la verticale du second.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Le déterminant"
+        },
+        {
+          "ar": " فرق بين زوز "
+        },
+        {
+          "fr": "produits"
+        },
+        {
+          "ar": " متقاطعين."
+        }
+      ],
+      "simple": "Le déterminant est une différence de produits croisés."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ابدأ بالأفقي متاع الأوّل مع العمودي متاع الثاني."
+        }
+      ],
+      "simple": "Commence par l’horizontale du premier et la verticale du second."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_align",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Associer à tort base et alignement.",
+    "signature": "align",
+    "title": "Alignement et base",
+    "why": "Trois points alignés donnent deux déplacements colinéaires de même origine. Le même test répond aux deux questions.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ثلاث نقاط على نفس الخطّ يعطيو زوز تنقّلات "
+        },
+        {
+          "fr": "colinéaires"
+        },
+        {
+          "ar": " من نفس البداية."
+        }
+      ],
+      "simple": "Trois points alignés donnent deux déplacements colinéaires de même origine."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نفس الاختبار يجاوب على الزوز أسئلة."
+        }
+      ],
+      "simple": "Le même test répond aux deux questions."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_side",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Suivre le contour sur les deux côtés.",
+    "signature": "side",
+    "title": "Sens du côté opposé",
+    "why": "Deux vecteurs égaux ont même direction, même sens et même longueur. Suis le contour puis inverse le parcours du côté opposé.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السهمين المتساويين عندهم نفس الاتجاه و الحسّ و الطول."
+        }
+      ],
+      "simple": "Deux vecteurs égaux ont même direction, même sens et même longueur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اتبع ترتيب الرؤوس و اعكس مشية الضلع المقابل."
+        }
+      ],
+      "simple": "Suis le contour puis inverse le parcours du côté opposé."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.c53_point",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Reporter la flèche depuis le mauvais point.",
+    "signature": "point",
+    "title": "Origine de la translation",
+    "why": "Pour arriver, ajoute les composantes du déplacement au point de départ. Distingue le point de départ et le déplacement.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش نوصلو، نزيدو التنقّل على إحداثيات البداية."
+        }
+      ],
+      "simple": "Pour arriver, ajoute les composantes du déplacement au point de départ."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما تخلطش بين نقطة و تنقّل."
+        }
+      ],
+      "simple": "Distingue le point de départ et le déplacement."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_diag",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Supposer les diagonales de même longueur.",
+    "signature": "diag",
+    "title": "Milieu des diagonales",
+    "why": "Une diagonale joint deux sommets non consécutifs. Compare les moyennes sur chaque axe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ قطر يربط راسين موش متجاورين."
+        }
+      ],
+      "simple": "Une diagonale joint deux sommets non consécutifs."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قارن المعدّلين على كلّ محور."
+        }
+      ],
+      "simple": "Compare les moyennes sur chaque axe."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_system",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "Confondre les lignes et les colonnes.",
+    "signature": "system",
+    "title": "Lignes du système",
+    "why": "Chaque axe donne une équation. Garde le même ordre des vecteurs dans les deux équations.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ محور يعطينا معادلة وحدو."
+        }
+      ],
+      "simple": "Chaque axe donne une équation."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلي نفس ترتيب "
+        },
+        {
+          "fr": "la base"
+        },
+        {
+          "ar": " في الزوز معادلات."
+        }
+      ],
+      "simple": "Garde le même ordre des vecteurs dans les deux équations."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_base",
+    "skillId": "linear-systems",
+    "category": "math",
+    "description": "Conserver les anciennes composantes dans la nouvelle base.",
+    "signature": "base",
+    "title": "Changement de base",
+    "why": "Les composantes changent avec la base mais le vecteur reste le même. Reconstitue le déplacement avec les coefficients obtenus.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الأعداد تتبدّل كي تتبدّل "
+        },
+        {
+          "fr": "la base"
+        },
+        {
+          "ar": " أما السهم يبقى هو."
+        }
+      ],
+      "simple": "Les composantes changent avec la base mais le vecteur reste le même."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع الوصول بالمعاملات اللي لقيتهم."
+        }
+      ],
+      "simple": "Reconstitue le déplacement avec les coefficients obtenus."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_norm",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Confondre une longueur et son carré.",
+    "signature": "norm",
+    "title": "Longueur en repère orthonormé",
+    "why": "Dans un repère orthonormé, les axes sont perpendiculaires et les unités identiques. Pythagore donne le carré de la longueur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "un repère orthonormé"
+        },
+        {
+          "ar": " التنقّلين الأفقي و العمودي يعملو زاوية قائمة و الوحدة كيف كيف."
+        }
+      ],
+      "simple": "Dans un repère orthonormé, les axes sont perpendiculaires et les unités identiques."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "Pythagore"
+        },
+        {
+          "ar": " يعطي مربّع الطول."
+        }
+      ],
+      "simple": "Pythagore donne le carré de la longueur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.c53_length",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "S’arrêter au carré de la longueur.",
+    "signature": "length",
+    "title": "Racine oubliée",
+    "why": "Entre deux points distincts, la distance est la racine positive de son carré. Garde la racine pour conserver la valeur exacte.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الطول هو "
+        },
+        {
+          "fr": "la racine positive"
+        },
+        {
+          "ar": " لمربّعو كي النقطتين مختلفين."
+        }
+      ],
+      "simple": "Entre deux points distincts, la distance est la racine positive de son carré."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " باش تحافظ على الجواب المضبوط."
+        }
+      ],
+      "simple": "Garde la racine pour conserver la valeur exacte."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.c53_lengthC",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Répéter la première longueur sans nommer la seconde.",
+    "signature": "lengthC",
+    "title": "Seconde distance non justifiée",
+    "why": "Permuter deux carrés dans une somme conserve sa valeur. Précise le nom du second côté avant le calcul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نبدّلو ترتيب زوز مربّعات في المجموع النتيجة ما تتبدّلش."
+        }
+      ],
+      "simple": "Permuter deux carrés dans une somme conserve sa valeur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اكتب اسم الضلع الثاني قبل الحساب."
+        }
+      ],
+      "simple": "Précise le nom du second côté avant le calcul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_right",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Supposer tout triangle isocèle rectangle.",
+    "signature": "right",
+    "title": "Angle droit supposé",
+    "why": "Deux longueurs égales ne garantissent pas un angle droit. Multiplie les abscisses entre elles et les ordonnées entre elles.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زوز أطوال كيف كيف ما يضمنوش زاوية قائمة."
+        }
+      ],
+      "simple": "Deux longueurs égales ne garantissent pas un angle droit."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اضرب الأفقي في الأفقي و العمودي في العمودي."
+        }
+      ],
+      "simple": "Multiplie les abscisses entre elles et les ordonnées entre elles."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_criterion",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Croiser les composantes.",
+    "signature": "criterion",
+    "title": "Critère d’orthogonalité",
+    "why": "En repère orthonormé, l’orthogonalité se teste en additionnant les produits axe par axe. Associe les composantes de même rang.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التعامد في "
+        },
+        {
+          "fr": "un repère orthonormé"
+        },
+        {
+          "ar": " يتقاس بمجموع الزوز "
+        },
+        {
+          "fr": "produits"
+        },
+        {
+          "ar": " حسب المحاور."
+        }
+      ],
+      "simple": "En repère orthonormé, l’orthogonalité se teste en additionnant les produits axe par axe."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كلّ إحداثي مع اللي في نفس المرتبة."
+        }
+      ],
+      "simple": "Associe les composantes de même rang."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.c53_mid",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Garder la somme sans la diviser.",
+    "signature": "mid",
+    "title": "Somme sans division",
+    "why": "Le milieu prend la moyenne sur chaque axe. Divise toute la somme par deux.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الوسط ياخذ المعدّل على كلّ محور."
+        }
+      ],
+      "simple": "Le milieu prend la moyenne sur chaque axe."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اقسم المجموع الكلّ على زوز."
+        }
+      ],
+      "simple": "Divise toute la somme par deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.c53_ai",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Partir du milieu pour revenir au sommet.",
+    "signature": "ai",
+    "title": "Vecteur médian inversé",
+    "why": "Le milieu est l’arrivée de la flèche cherchée. Distingue la position du milieu du déplacement vers lui.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الوسط هو الوصول متاع السهم المطلوب."
+        }
+      ],
+      "simple": "Le milieu est l’arrivée de la flèche cherchée."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "فرّق بين بلاصة الوسط و التنقّل ليه."
+        }
+      ],
+      "simple": "Distingue la position du milieu du déplacement vers lui."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.c53_bc",
+    "skillId": "repere-coordinates",
+    "category": "math",
+    "description": "Intervertir les extrémités de la base.",
+    "signature": "bc",
+    "title": "Sens de la base",
+    "why": "La flèche de base va d’une extrémité à l’autre. Vers la gauche, le déplacement horizontal est négatif.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السهم متاع القاعدة يمشي من طرف للطرف الآخر."
+        }
+      ],
+      "simple": "La flèche de base va d’une extrémité à l’autre."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لليسار التنقّل الأفقي "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Vers la gauche, le déplacement horizontal est négatif."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_eqdet",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Employer le critère d’orthogonalité.",
+    "signature": "eqdet",
+    "title": "Condition de colinéarité",
+    "why": "La colinéarité se traduit par un déterminant nul. Garde entre parenthèses la composante qui contient une différence.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Les vecteurs"
+        },
+        {
+          "ar": " يكونو "
+        },
+        {
+          "fr": "colinéaires"
+        },
+        {
+          "ar": " كي "
+        },
+        {
+          "fr": "le déterminant"
+        },
+        {
+          "ar": " يعطي صفر."
+        }
+      ],
+      "simple": "La colinéarité se traduit par un déterminant nul."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي العبارة اللي فيها الحرف بين "
+        },
+        {
+          "fr": "parenthèses"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Garde entre parenthèses la composante qui contient une différence."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_opp",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Inverser le rapport entre les vecteurs.",
+    "signature": "opp",
+    "title": "Sens et coefficient",
+    "why": "Un coefficient négatif inverse le sens en conservant la direction. Contrôle le même coefficient sur les deux axes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": " يقلب حسّ السهم من غير ما يبدّل الاتجاه."
+        }
+      ],
+      "simple": "Un coefficient négatif inverse le sens en conservant la direction."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "استعمل نفس المعامل على المحورين."
+        }
+      ],
+      "simple": "Contrôle le même coefficient sur les deux axes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_eqsum",
+    "skillId": "distributivity",
+    "category": "math",
+    "description": "Reprendre la condition de colinéarité.",
+    "signature": "eqsum",
+    "title": "Mauvais critère pour l’angle droit",
+    "why": "Pour un angle droit, additionne les produits des composantes de même rang. Le coefficient multiplie toute la parenthèse.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "للزاوية القائمة نزيدو حاصل ضرب الأفقيين على حاصل ضرب العموديين."
+        }
+      ],
+      "simple": "Pour un angle droit, additionne les produits des composantes de même rang."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المعامل يضرب كلّ ما في "
+        },
+        {
+          "fr": "les parenthèses"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le coefficient multiplie toute la parenthèse."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "c53_verify",
+    "skillId": "distributivity",
+    "category": "math",
+    "description": "Oublier de multiplier toute la différence.",
+    "signature": "verify",
+    "title": "Contrôle de la fraction",
+    "why": "La substitution remplace chaque occurrence du paramètre. Exprime un au même dénominateur avant la soustraction.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وقت التعويض يلزم نبدّلو الحرف في كلّ بلاصة."
+        }
+      ],
+      "simple": "La substitution remplace chaque occurrence du paramètre."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اكتب الواحد بنفس المقام قبل الطرح."
+        }
+      ],
+      "simple": "Exprime un au même dénominateur avant la soustraction."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch05-3-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

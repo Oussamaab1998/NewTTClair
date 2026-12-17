@@ -1,0 +1,1429 @@
+{
+  "exerciseId": "2s-t1-ch05-3",
+  "contentVersion": "2s-t1-ch05-3-0.1.0",
+  "reviewed": false,
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نستعملو التنقّلات باش نبدّلو "
+        },
+        {
+          "fr": "la base"
+        },
+        {
+          "ar": " و نختبرو الاتجاهات."
+        }
+      ],
+      "simple": "Utilisons les déplacements pour changer de base et comparer les directions."
+    },
+    "questions": [
+      {
+        "id": "c53Q1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو التنقّلين اللي يبداو من نفس البلاصة."
+            }
+          ],
+          "simple": "Retrouver les deux déplacements de même origine."
+        }
+      },
+      {
+        "id": "c53Q1b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبتو وجود "
+            },
+            {
+              "fr": "une base"
+            },
+            {
+              "ar": " و نفسّرو وضعية النقاط."
+            }
+          ],
+          "simple": "Justifier la base et préciser la disposition des points."
+        }
+      },
+      {
+        "id": "c53Q1c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الراس الرابع بالترتيب المطلوب."
+            }
+          ],
+          "simple": "Trouver le quatrième sommet dans l’ordre demandé."
+        }
+      },
+      {
+        "id": "c53Q2",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو قداش ناخذو من كلّ "
+            },
+            {
+              "fr": "vecteur"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "la nouvelle base"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Trouver les coefficients dans la nouvelle base."
+        }
+      },
+      {
+        "id": "c53Q3a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارنو الطولين و نعرفو نوع المثلّث."
+            }
+          ],
+          "simple": "Comparer les longueurs pour reconnaître le triangle."
+        }
+      },
+      {
+        "id": "c53Q3b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبتو اللي الزاوية بين المستقيمين قائمة."
+            }
+          ],
+          "simple": "Justifier l’angle droit entre les deux droites."
+        }
+      },
+      {
+        "id": "c53Q4a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الحالات الكلّ وين "
+            },
+            {
+              "fr": "les vecteurs"
+            },
+            {
+              "ar": " يكونو "
+            },
+            {
+              "fr": "colinéaires"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Trouver tous les cas de colinéarité."
+        }
+      },
+      {
+        "id": "c53Q4b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو وقتاش السهمين يعملو زاوية قائمة."
+            }
+          ],
+          "simple": "Trouver le cas où les vecteurs forment un angle droit."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "c53Q1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "A(1;2),\\quad B(4;3),\\quad C(2;5)"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو التنقّلين اللي يبداو من نفس البلاصة."
+            }
+          ],
+          "simple": "Retrouver les deux déplacements de même origine."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعيّنو البداية و الوصول"
+              }
+            ],
+            "simple": "Repérer le départ et l’arrivée"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعيّنو البداية و الوصول"
+              }
+            ],
+            "simple": "Repérer le départ et l’arrivée"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "نتبعو السهم الأوّل"
+              }
+            ],
+            "simple": "Suivre la première flèche"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتبعو السهم الأوّل"
+              }
+            ],
+            "simple": "Suivre la première flèche"
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نرجعو للبداية و نتبعو السهم الثاني"
+              }
+            ],
+            "simple": "Repartir de la même origine"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نرجعو للبداية و نتبعو السهم الثاني"
+              }
+            ],
+            "simple": "Repartir de la même origine"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نرجعو للنقاط"
+              }
+            ],
+            "simple": "Retrouver les points"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "راجع كلّ محور وحدو."
+            }
+          ],
+          "simple": "Contrôle chaque axe séparément."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "c53Q1b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "\\overrightarrow{AB}=(3;1),\\quad \\overrightarrow{AC}=(1;3)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\overrightarrow{AB}=(3;1)"
+          },
+          "carried": {
+            "from": "c53Q1a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\overrightarrow{AC}=(1;3)"
+          },
+          "carried": {
+            "from": "c53Q1a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبتو وجود "
+            },
+            {
+              "fr": "une base"
+            },
+            {
+              "ar": " و نفسّرو وضعية النقاط."
+            }
+          ],
+          "simple": "Justifier la base et préciser la disposition des points."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو معيار "
+              },
+              {
+                "fr": "la base"
+              }
+            ],
+            "simple": "Choisir le critère de base"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو معيار "
+              },
+              {
+                "fr": "la base"
+              }
+            ],
+            "simple": "Choisir le critère de base"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le déterminant"
+              }
+            ],
+            "simple": "Calculer le déterminant"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le déterminant"
+              }
+            ],
+            "simple": "Calculer le déterminant"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نربطو الاتجاهات بالنقاط"
+              }
+            ],
+            "simple": "Relier les directions aux points"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نفس الاختبار يجاوب على الزوز أسئلة."
+            }
+          ],
+          "simple": "Le même test répond aux deux questions."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "c53Q1c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "A(1;2),\\quad B(4;3),\\quad C(2;5)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\overrightarrow{AB}=(3;1)"
+          },
+          "carried": {
+            "from": "c53Q1a",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الراس الرابع بالترتيب المطلوب."
+            }
+          ],
+          "simple": "Trouver le quatrième sommet dans l’ordre demandé."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نتبعو ترتيب الرؤوس"
+              }
+            ],
+            "simple": "Suivre l’ordre des sommets"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتبعو ترتيب الرؤوس"
+              }
+            ],
+            "simple": "Suivre l’ordre des sommets"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "ننقلو السهم من "
+              },
+              {
+                "fr": "C"
+              }
+            ],
+            "simple": "Reporter la flèche depuis C"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "ننقلو السهم من "
+              },
+              {
+                "fr": "C"
+              }
+            ],
+            "simple": "Reporter la flèche depuis C"
+          }
+        },
+        {
+          "card": "c_claim",
+          "title": {
+            "ar": [
+              {
+                "ar": "نكتبو نوع الشكل"
+              }
+            ],
+            "simple": "Nommer le quadrilatère"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو نوع الشكل"
+              }
+            ],
+            "simple": "Nommer le quadrilatère"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو باستعمال القطرين"
+              }
+            ],
+            "simple": "Contrôler les diagonales"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "قارن المعدّلين على كلّ محور."
+            }
+          ],
+          "simple": "Compare les moyennes sur chaque axe."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "c53Q2": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "\\overrightarrow{AB}=(3;1),\\quad \\overrightarrow{AC}=(1;3),\\quad\\overrightarrow{w}=(5;7)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\overrightarrow{AB}=(3;1)"
+          },
+          "carried": {
+            "from": "c53Q1a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\overrightarrow{AC}=(1;3)"
+          },
+          "carried": {
+            "from": "c53Q1a",
+            "node": "coords2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\text{det}(\\overrightarrow{AB},\\overrightarrow{AC})=8"
+          },
+          "carried": {
+            "from": "c53Q1b",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو قداش ناخذو من كلّ "
+            },
+            {
+              "fr": "vecteur"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "la nouvelle base"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Trouver les coefficients dans la nouvelle base."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_method",
+          "title": {
+            "ar": [
+              {
+                "ar": "البداية"
+              }
+            ],
+            "simple": "Départ"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو معادلة لكلّ اتجاه"
+              }
+            ],
+            "simple": "Écrire une équation par axe"
+          }
+        },
+        {
+          "card": "c_solve",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعوّضو و نحلّو "
+              },
+              {
+                "fr": "le système"
+              }
+            ],
+            "simple": "Résoudre par substitution"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو و نحلّو "
+              },
+              {
+                "fr": "le système"
+              }
+            ],
+            "simple": "Résoudre par substitution"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو الزوز أعداد في "
+              },
+              {
+                "fr": "la nouvelle base"
+              }
+            ],
+            "simple": "Lire le couple dans la nouvelle base"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "راجع الوصول بالمعاملات اللي لقيتهم."
+            }
+          ],
+          "simple": "Reconstitue le déplacement avec les coefficients obtenus."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "c53Q3a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "\\overrightarrow{AB}=(3;1),\\quad \\overrightarrow{AC}=(1;3)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\overrightarrow{AB}=(3;1)"
+          },
+          "carried": {
+            "from": "c53Q1a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\overrightarrow{AC}=(1;3)"
+          },
+          "carried": {
+            "from": "c53Q1a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارنو الطولين و نعرفو نوع المثلّث."
+            }
+          ],
+          "simple": "Comparer les longueurs pour reconnaître le triangle."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو صيغة المسافة"
+              }
+            ],
+            "simple": "Choisir la formule de distance"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو صيغة المسافة"
+              }
+            ],
+            "simple": "Choisir la formule de distance"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "نلقاو الطول الأوّل"
+              }
+            ],
+            "simple": "Trouver la première longueur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو الطول الأوّل"
+              }
+            ],
+            "simple": "Trouver la première longueur"
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نلقاو الطول الثاني"
+              }
+            ],
+            "simple": "Trouver la seconde longueur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو الطول الثاني"
+              }
+            ],
+            "simple": "Trouver la seconde longueur"
+          }
+        },
+        {
+          "card": "c_claim",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعيّنو الراس المشترك"
+              }
+            ],
+            "simple": "Repérer le sommet commun"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعيّنو الراس المشترك"
+              }
+            ],
+            "simple": "Repérer le sommet commun"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو من الزاوية"
+              }
+            ],
+            "simple": "Contrôler l’angle en A"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "اضرب الأفقي في الأفقي و العمودي في العمودي."
+            }
+          ],
+          "simple": "Multiplie les abscisses entre elles et les ordonnées entre elles."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "c53Q3b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "A(1;2),\\quad B(4;3),\\quad C(2;5)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "AB=AC"
+          },
+          "carried": {
+            "from": "c53Q3a",
+            "node": "claim"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبتو اللي الزاوية بين المستقيمين قائمة."
+            }
+          ],
+          "simple": "Justifier l’angle droit entre les deux droites."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو شرط التعامد"
+              }
+            ],
+            "simple": "Choisir le critère d’orthogonalité"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو شرط التعامد"
+              }
+            ],
+            "simple": "Choisir le critère d’orthogonalité"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو "
+              },
+              {
+                "fr": "le milieu"
+              }
+            ],
+            "simple": "Situer le milieu"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو "
+              },
+              {
+                "fr": "le milieu"
+              }
+            ],
+            "simple": "Situer le milieu"
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نتبعو السهم للوسط"
+              }
+            ],
+            "simple": "Aller de A au milieu"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتبعو السهم للوسط"
+              }
+            ],
+            "simple": "Aller de A au milieu"
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "نتبعو القاعدة"
+              }
+            ],
+            "simple": "Parcourir la base du triangle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتبعو القاعدة"
+              }
+            ],
+            "simple": "Parcourir la base du triangle"
+          }
+        },
+        {
+          "card": "c_claim",
+          "title": {
+            "ar": [
+              {
+                "ar": "نراجعو المجموع و نكتبو العلاقة"
+              }
+            ],
+            "simple": "Vérifier la somme et écrire la relation"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراجعو المجموع و نكتبو العلاقة"
+              }
+            ],
+            "simple": "Vérifier la somme et écrire la relation"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "اكتب اسم كلّ مستقيم بين "
+            },
+            {
+              "fr": "parenthèses"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Mets chaque nom de droite entre parenthèses."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "c53Q4a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "\\overrightarrow{u}=(m;2),\\quad\\overrightarrow{v}=(3;m-1)"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الحالات الكلّ وين "
+            },
+            {
+              "fr": "les vecteurs"
+            },
+            {
+              "ar": " يكونو "
+            },
+            {
+              "fr": "colinéaires"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Trouver tous les cas de colinéarité."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_rewrite",
+          "title": {
+            "ar": [
+              {
+                "ar": "نترجمو شرط "
+              },
+              {
+                "fr": "la colinéarité"
+              }
+            ],
+            "simple": "Traduire la colinéarité"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نترجمو شرط "
+              },
+              {
+                "fr": "la colinéarité"
+              }
+            ],
+            "simple": "Traduire la colinéarité"
+          }
+        },
+        {
+          "card": "c_solve",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحلّو "
+              },
+              {
+                "fr": "l’équation"
+              },
+              {
+                "ar": " كاملة"
+              }
+            ],
+            "simple": "Résoudre le second degré"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو "
+              },
+              {
+                "fr": "l’équation"
+              },
+              {
+                "ar": " كاملة"
+              }
+            ],
+            "simple": "Résoudre le second degré"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراجعو اتجاه كلّ حالة"
+              }
+            ],
+            "simple": "Vérifier le sens dans chaque cas"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "استعمل نفس المعامل على المحورين."
+            }
+          ],
+          "simple": "Contrôle le même coefficient sur les deux axes."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "c53Q4b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "\\overrightarrow{u}=(m;2),\\quad\\overrightarrow{v}=(3;m-1)"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو وقتاش السهمين يعملو زاوية قائمة."
+            }
+          ],
+          "simple": "Trouver le cas où les vecteurs forment un angle droit."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_rewrite",
+          "title": {
+            "ar": [
+              {
+                "ar": "نكتبو شرط الزاوية القائمة"
+              }
+            ],
+            "simple": "Traduire l’angle droit"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو شرط الزاوية القائمة"
+              }
+            ],
+            "simple": "Traduire l’angle droit"
+          }
+        },
+        {
+          "card": "c_solve",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعزلو "
+              },
+              {
+                "fr": "m"
+              }
+            ],
+            "simple": "Isoler m"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعزلو "
+              },
+              {
+                "fr": "m"
+              }
+            ],
+            "simple": "Isoler m"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو في المجموع"
+              }
+            ],
+            "simple": "Contrôler par substitution"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "اكتب الواحد بنفس المقام قبل الطرح."
+            }
+          ],
+          "simple": "Exprime un au même dénominateur avant la soustraction."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    }
+  }
+}

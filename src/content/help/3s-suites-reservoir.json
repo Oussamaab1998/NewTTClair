@@ -1,0 +1,6745 @@
+{
+  "exerciseId": "3s-suites-reservoir",
+  "reviewed": false,
+  "contentVersion": "3s-suites-reservoir-0.1.0",
+  "ladders": {
+    "sr4Q1": {
+      "msr4Q1.c_term3": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اللي يبقى هو الكلّ ناقص اللي خذيناه."
+                }
+              ],
+              "simple": "La fraction conservée est le complément de la fraction retirée.",
+              "math": "1-p"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الماء الجديد يدخل بعد ما نكمّلو التنحية."
+                }
+              ],
+              "simple": "L’apport arrive après le retrait."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "g(x)=x/2+5"
+            }
+          ],
+          "lines": [
+            {
+              "math": "g(16)=16-8+5"
+            },
+            {
+              "math": "g(16)=13"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "اللي يبقى هو الكلّ ناقص اللي خذيناه."
+              }
+            ],
+            "simple": "La fraction conservée est le complément de la fraction retirée."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نحدّدو شنوّة يبقى"
+              }
+            ],
+            "simple": "Identifier la part restante"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب كمّية اليوم و انقص منها ثلثها، وبعد زيد الماء الجديد."
+                }
+              ],
+              "simple": "Du volume actuel retire son tiers, puis ajoute les quatre litres.",
+              "math": "u_n-\\frac{u_n}{3}"
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "المستقيم يبدأ فوق الصفر خاطر فما ماء يزيد كلّ مرّة."
+                    }
+                  ],
+                  "simple": "La droite démarre au-dessus de zéro à cause de l’apport fixe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x/2+5",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    32
+                  ],
+                  "range": [
+                    0,
+                    24
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 16
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "g(x)=x/2+5"
+                },
+                {
+                  "math": "g(16)=13"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الماء الجديد يدخل بعد ما نكمّلو التنحية."
+                  }
+                ],
+                "simple": "L’apport arrive après le retrait."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "المستقيم يبدأ فوق الصفر خاطر فما ماء يزيد كلّ مرّة."
+                    }
+                  ],
+                  "simple": "La droite démarre au-dessus de zéro à cause de l’apport fixe."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الماء الجديد يدخل بعد ما نكمّلو التنحية."
+                    }
+                  ],
+                  "simple": "L’apport arrive après le retrait."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x/2+5",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    32
+                  ],
+                  "range": [
+                    0,
+                    24
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 16
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "1-p",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "اللي يبقى هو الكلّ ناقص اللي خذيناه."
+                      }
+                    ],
+                    "simple": "La fraction conservée est le complément de la fraction retirée."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الثلث هو اللي يبقى؟"
+                }
+              ],
+              "simple": "Est-ce le tiers qui reste ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الثلث هو اللي خرج. يبقى ثلثين."
+                    }
+                  ],
+                  "simple": "Le tiers est retiré. Il reste deux tiers."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وقتاش نزيد الماء؟"
+                }
+              ],
+              "simple": "Quand intervient l’apport ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بعد ما تنحّي من الماء القديم."
+                    }
+                  ],
+                  "simple": "Il intervient après le retrait sur le volume initial."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نضرب في كسر؟"
+                }
+              ],
+              "simple": "Pourquoi multiplier par une fraction ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "باش ناخذو نفس النسبة مهما كانت الكمّية."
+                    }
+                  ],
+                  "simple": "On garde la même proportion, quel que soit le volume."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q1.c_term1": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الرتبة تعطينا النهار و الحدّ يعطينا الكمّية."
+                }
+              ],
+              "simple": "Le rang indique le jour et le terme donne le volume.",
+              "math": "u_{n+1}=q u_n+b"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ابدأ بالكمّية اللي كانت في الخزّان."
+                }
+              ],
+              "simple": "Pars du volume initial."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "w_0=16"
+            }
+          ],
+          "lines": [
+            {
+              "math": "w_1=16/2+5"
+            },
+            {
+              "math": "w_1=13"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الرتبة تعطينا النهار و الحدّ يعطينا الكمّية."
+              }
+            ],
+            "simple": "Le rang indique le jour et le terme donne le volume."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الأوّل"
+              }
+            ],
+            "simple": "Calculer le volume du premier jour"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقسم كمّية البداية على ثلاثة، خذ مرّتين النتيجة وبعد زيد الأربعة."
+                }
+              ],
+              "simple": "Divise le volume initial par trois, double ce résultat et ajoute quatre.",
+              "math": "u_1=2\\times(39/3)+4"
+            }
+          ],
+          "fill": {
+            "template": "u(1)=2*39/3+4={}",
+            "answer": [
+              "30"
+            ],
+            "chips": [
+              "30",
+              "17",
+              "26"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من العدد على المحور الأفقي نطلعو للمستقيم باش نقراو النتيجة."
+                    }
+                  ],
+                  "simple": "Depuis une abscisse donnée, monte sur la droite pour lire le résultat."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x/2+5",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    32
+                  ],
+                  "range": [
+                    0,
+                    24
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 16
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w_0=16"
+                },
+                {
+                  "math": "w_1=13"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "ابدأ بالكمّية اللي كانت في الخزّان."
+                  }
+                ],
+                "simple": "Pars du volume initial."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من العدد على المحور الأفقي نطلعو للمستقيم باش نقراو النتيجة."
+                    }
+                  ],
+                  "simple": "Depuis une abscisse donnée, monte sur la droite pour lire le résultat."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ابدأ بالكمّية اللي كانت في الخزّان."
+                    }
+                  ],
+                  "simple": "Pars du volume initial."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x/2+5",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    32
+                  ],
+                  "range": [
+                    0,
+                    24
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 16
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "u_{n+1}=q u_n+b",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الرتبة تعطينا النهار و الحدّ يعطينا الكمّية."
+                      }
+                    ],
+                    "simple": "Le rang indique le jour et le terme donne le volume."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة معناها رتبة صفر؟"
+                }
+              ],
+              "simple": "Que signifie le rang zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "وقت البداية قبل أيّ تغيير."
+                    }
+                  ],
+                  "simple": "C’est le départ avant toute opération."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نزيد قبل ما نضرب؟"
+                }
+              ],
+              "simple": "Faut-il additionner avant de multiplier ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الضرب يخصّ الكمّية القديمة وحدها."
+                    }
+                  ],
+                  "simple": "La multiplication porte sur l’ancien volume seul."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نثبت القسمة؟"
+                }
+              ],
+              "simple": "Comment contrôler la division ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اضرب الخارج في المقسوم عليه و ارجع لعدد البداية."
+                    }
+                  ],
+                  "simple": "Multiplie le quotient par le diviseur pour retrouver le volume initial."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q1.c_term2": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ نهار يبدأ بالكمّية اللي وفّى بيها النهار اللي قبلو."
+                }
+              ],
+              "simple": "Le volume de fin de journée sert de départ le lendemain.",
+              "math": "u_2=q u_1+b"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "بدّل الكمّية و خلّي نفس القاعدة."
+                }
+              ],
+              "simple": "Garde la règle et change la valeur de départ."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "w_0=16"
+            }
+          ],
+          "lines": [
+            {
+              "math": "w_1=16/2+5=13"
+            },
+            {
+              "math": "w_2=13/2+5=23/2"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كلّ نهار يبدأ بالكمّية اللي وفّى بيها النهار اللي قبلو."
+              }
+            ],
+            "simple": "Le volume de fin de journée sert de départ le lendemain."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الثاني"
+              }
+            ],
+            "simple": "Calculer le volume du deuxième jour"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خوذ نتيجة النهار الأوّل و طبّق عليها نفس العملية."
+                }
+              ],
+              "simple": "Utilise le volume du premier jour dans la même relation.",
+              "math": "u_2=\\frac{2}{3}u_1+4"
+            }
+          ],
+          "fill": {
+            "template": "u(2)=2*30/3+4={}",
+            "answer": [
+              "24"
+            ],
+            "chips": [
+              "24",
+              "30",
+              "20"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الارتفاع اللي قريتو يرجع بلاصة البداية على المحور الأفقي."
+                    }
+                  ],
+                  "simple": "L’ordonnée obtenue devient l’abscisse de départ pour le calcul suivant."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x/2+5",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    32
+                  ],
+                  "range": [
+                    0,
+                    24
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 16
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w_0=16"
+                },
+                {
+                  "math": "w_2=13/2+5=23/2"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "بدّل الكمّية و خلّي نفس القاعدة."
+                  }
+                ],
+                "simple": "Garde la règle et change la valeur de départ."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الارتفاع اللي قريتو يرجع بلاصة البداية على المحور الأفقي."
+                    }
+                  ],
+                  "simple": "L’ordonnée obtenue devient l’abscisse de départ pour le calcul suivant."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "بدّل الكمّية و خلّي نفس القاعدة."
+                    }
+                  ],
+                  "simple": "Garde la règle et change la valeur de départ."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x/2+5",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    32
+                  ],
+                  "range": [
+                    0,
+                    24
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 16
+                    },
+                    {
+                      "type": "point",
+                      "at": 13
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "u_2=q u_1+b",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كلّ نهار يبدأ بالكمّية اللي وفّى بيها النهار اللي قبلو."
+                      }
+                    ],
+                    "simple": "Le volume de fin de journée sert de départ le lendemain."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نعاود من الأوّل؟"
+                }
+              ],
+              "simple": "Faut-il repartir du début ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كمّل من آخر كمّية لقيتها."
+                    }
+                  ],
+                  "simple": "Reprends le dernier volume obtenu."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كلّ نهار نزيد نفس الكمّية؟"
+                }
+              ],
+              "simple": "Ajoute-t-on autant chaque jour ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إي، اللي نزيدوه ثابت و اللي ننحّيوه يتبدّل."
+                    }
+                  ],
+                  "simple": "Oui, l’apport est fixe et le retrait varie."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نكتب النتيجة بشنوّة؟"
+                }
+              ],
+              "simple": "Quelle unité mettre ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الكمّية نقيسوها باللتر."
+                    }
+                  ],
+                  "simple": "Le volume se mesure en litres."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sr4Q2a": {
+      "msr4Q2a.c_term": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي نمشيو للنهار الموالي نبدّلو الرتبة في كلّ حدّ."
+                }
+              ],
+              "simple": "Le changement de rang porte sur chaque terme de suite.",
+              "math": "v_k=u_k-L"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "العدد اللي ننقصوه ما عندوش رتبة."
+                }
+              ],
+              "simple": "Le nombre retranché est constant."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "w_k=t_k-10"
+            }
+          ],
+          "lines": [
+            {
+              "math": "t_1=26"
+            },
+            {
+              "math": "w_1=26-10=16"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كي نمشيو للنهار الموالي نبدّلو الرتبة في كلّ حدّ."
+              }
+            ],
+            "simple": "Le changement de rang porte sur chaque terme de suite."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نكتبو الفرق للنهار الموالي"
+              }
+            ],
+            "simple": "Écrire l’écart au jour suivant"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض الرتبة برتبة النهار الموالي في تعريف الفرق."
+                }
+              ],
+              "simple": "Applique la définition de l’écart au rang suivant.",
+              "math": "v_n=u_n-12"
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقيسو الفرق بين ارتفاع "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " و المستوى اللي تقرّبلو."
+                    }
+                  ],
+                  "simple": "On mesure l’écart vertical au niveau dont les points se rapprochent."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w_k=t_k-10"
+                },
+                {
+                  "math": "w_1=26-10=16"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "العدد اللي ننقصوه ما عندوش رتبة."
+                  }
+                ],
+                "simple": "Le nombre retranché est constant."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقيسو الفرق بين ارتفاع "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " و المستوى اللي تقرّبلو."
+                    }
+                  ],
+                  "simple": "On mesure l’écart vertical au niveau dont les points se rapprochent."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد اللي ننقصوه ما عندوش رتبة."
+                    }
+                  ],
+                  "simple": "Le nombre retranché est constant."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "v_k=u_k-L",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي نمشيو للنهار الموالي نبدّلو الرتبة في كلّ حدّ."
+                      }
+                    ],
+                    "simple": "Le changement de rang porte sur chaque terme de suite."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "العدد الثابت يتبدّل؟"
+                }
+              ],
+              "simple": "Le nombre fixe change-t-il ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا، يتبدّل كان النهار اللي نقيسو فيه."
+                    }
+                  ],
+                  "simple": "Seul le jour de la mesure change."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نفس الرتبة؟"
+                }
+              ],
+              "simple": "Pourquoi le même rang ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "خاطر نقارنو الكمّية بالمستوى الثابت في نفس النهار."
+                    }
+                  ],
+                  "simple": "On mesure l’écart du volume à ce niveau le même jour."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نستعملو الفرق؟"
+                }
+              ],
+              "simple": "Pourquoi introduire un écart ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الزيادة الثابتة تنجم تختفي كي نعوّضو."
+                    }
+                  ],
+                  "simple": "Le terme ajouté peut disparaître par substitution."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q2a.c_relation": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نخرّجو عامل يخلّي نفس الفرق داخل "
+                },
+                {
+                  "fr": "les parenthèses"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Factoriser pour retrouver le même écart entre parenthèses.",
+              "math": "v_{n+1}=q v_n"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اضرب العامل في كلّ حدّ باش تثبت."
+                }
+              ],
+              "simple": "Redistribue le facteur pour contrôler les deux termes."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "t_{n+1}=t_n/2+5"
+            }
+          ],
+          "lines": [
+            {
+              "math": "w_{n+1}=t_n/2+5-10"
+            },
+            {
+              "math": "w_{n+1}=(t_n-10)/2=w_n/2"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نخرّجو عامل يخلّي نفس الفرق داخل "
+              },
+              {
+                "fr": "les parenthèses"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Factoriser pour retrouver le même écart entre parenthèses."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نخرّجو "
+              },
+              {
+                "fr": "le facteur commun"
+              }
+            ],
+            "simple": "Faire apparaître le facteur commun"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض كمّية غدوة و لمّ الأعداد الثابتة. خرّج ثلثين "
+                },
+                {
+                  "fr": "facteur commun"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Remplace le volume suivant, regroupe les constantes et factorise par deux tiers.",
+              "math": "v_{n+1}=\\frac{2}{3}u_n+4-12"
+            }
+          ],
+          "fill": {
+            "template": "v(n+1)=u(n+1)-12=2u(n)/3-8=(2/3)(u(n)-12)=({})v(n)",
+            "answer": [
+              "2/3"
+            ],
+            "chips": [
+              "2/3",
+              "3/2",
+              "1/3"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من نقطة للّي بعدها الارتفاع يتقسم على زوز في المثال."
+                    }
+                  ],
+                  "simple": "Dans cet exemple, la hauteur est divisée par deux à chaque pas."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "t_{n+1}=t_n/2+5"
+                },
+                {
+                  "math": "w_{n+1}=(t_n-10)/2=w_n/2"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "اضرب العامل في كلّ حدّ باش تثبت."
+                  }
+                ],
+                "simple": "Redistribue le facteur pour contrôler les deux termes."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من نقطة للّي بعدها الارتفاع يتقسم على زوز في المثال."
+                    }
+                  ],
+                  "simple": "Dans cet exemple, la hauteur est divisée par deux à chaque pas."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اضرب العامل في كلّ حدّ باش تثبت."
+                    }
+                  ],
+                  "simple": "Redistribue le facteur pour contrôler les deux termes."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "v_{n+1}=q v_n",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نخرّجو عامل يخلّي نفس الفرق داخل "
+                      },
+                      {
+                        "fr": "les parenthèses"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Factoriser pour retrouver le même écart entre parenthèses."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة هي "
+                },
+                {
+                  "fr": "la raison"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Qu’est-ce que la raison ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد اللي نضربو فيه الحدّ باش نلقاو اللي بعدو."
+                    }
+                  ],
+                  "simple": "Le facteur qui fait passer au terme suivant."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نخرّج عامل؟"
+                }
+              ],
+              "simple": "Pourquoi factoriser ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "باش يظهر الفرق اللي سمّيناه قبل."
+                    }
+                  ],
+                  "simple": "Pour faire apparaître l’écart déjà défini."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "يكفي نثبت نهارين؟"
+                }
+              ],
+              "simple": "Deux jours suffisent-ils ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "يلزم العلاقة تصحّ لأيّ رتبة."
+                    }
+                  ],
+                  "simple": "La relation doit valoir à chaque rang."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q2a.c_first": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نحسبو الفرق في البداية بنفس التعريف."
+                }
+              ],
+              "simple": "Le premier écart suit la même définition.",
+              "math": "v_0=u_0-L"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "النهار الأوّل يجي بعد البداية."
+                }
+              ],
+              "simple": "Le premier jour vient après le départ."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "t_0=42"
+            }
+          ],
+          "lines": [
+            {
+              "math": "w_0=t_0-10"
+            },
+            {
+              "math": "w_0=42-10=32"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نحسبو الفرق في البداية بنفس التعريف."
+              }
+            ],
+            "simple": "Le premier écart suit la même définition."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نحسبو الفرق في البداية"
+              }
+            ],
+            "simple": "Calculer l’écart initial"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من الكمّية الأصلية انقص المستوى الثابت."
+                }
+              ],
+              "simple": "Retranche le niveau fixe du volume initial.",
+              "math": "v_0=u_0-12"
+            }
+          ],
+          "fill": {
+            "template": "v(0)=39-12={}",
+            "answer": [
+              "27"
+            ],
+            "chips": [
+              "27",
+              "51",
+              "39"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقراو ارتفاع نقطة البداية و ننقصو منّو المستوى الثابت."
+                    }
+                  ],
+                  "simple": "Lis la hauteur au départ et retire le niveau fixe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "t_0=42"
+                },
+                {
+                  "math": "w_0=42-10=32"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "النهار الأوّل يجي بعد البداية."
+                  }
+                ],
+                "simple": "Le premier jour vient après le départ."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقراو ارتفاع نقطة البداية و ننقصو منّو المستوى الثابت."
+                    }
+                  ],
+                  "simple": "Lis la hauteur au départ et retire le niveau fixe."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "النهار الأوّل يجي بعد البداية."
+                    }
+                  ],
+                  "simple": "Le premier jour vient après le départ."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "v_0=u_0-L",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو الفرق في البداية بنفس التعريف."
+                      }
+                    ],
+                    "simple": "Le premier écart suit la même définition."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الفرق ينجم يكون سالب؟"
+                }
+              ],
+              "simple": "Un écart peut-il être négatif ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إي، كان البداية تحت المستوى الثابت."
+                    }
+                  ],
+                  "simple": "Oui, si le niveau initial est plus bas."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش ما نستعملش كمّية غدوة؟"
+                }
+              ],
+              "simple": "Pourquoi éviter le volume du lendemain ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "المطلوب يخصّ الرتبة صفر."
+                    }
+                  ],
+                  "simple": "Le premier terme est celui de rang zéro."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نرجع للكمّية؟"
+                }
+              ],
+              "simple": "Comment retrouver le volume ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "زيد للفرق نفس العدد اللي نقصتو."
+                    }
+                  ],
+                  "simple": "Ajoute à l’écart le nombre retranché."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sr4Q2b": {
+      "msr4Q2b.c_step1": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعدّو النقلات بين الرتب."
+                }
+              ],
+              "simple": "Compter les passages entre les rangs.",
+              "math": "k-j"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "البداية ما فيها حتى ضربة."
+                }
+              ],
+              "simple": "Au départ il y a zéro multiplication."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "j=2,\\quad k=7"
+            }
+          ],
+          "lines": [
+            {
+              "math": "k-j=7-2=5"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نعدّو النقلات بين الرتب."
+              }
+            ],
+            "simple": "Compter les passages entre les rangs."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نعدّو الضربات من البداية"
+              }
+            ],
+            "simple": "Compter les multiplications depuis le départ"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ابدأ من الرتبة صفر و اكتب عدد النقلات باش توصل للرتبة المطلوبة."
+                }
+              ],
+              "simple": "Compte les passages du rang zéro au rang demandé.",
+              "math": "0\\to 1\\to 2\\to...\\to n"
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بين ثلاثة نقاط متتابعة فما نقلتين."
+                    }
+                  ],
+                  "simple": "Entre trois points consécutifs, on effectue deux passages."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "j=2,\\quad k=7"
+                },
+                {
+                  "math": "k-j=7-2=5"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "البداية ما فيها حتى ضربة."
+                  }
+                ],
+                "simple": "Au départ il y a zéro multiplication."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بين ثلاثة نقاط متتابعة فما نقلتين."
+                    }
+                  ],
+                  "simple": "Entre trois points consécutifs, on effectue deux passages."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "البداية ما فيها حتى ضربة."
+                    }
+                  ],
+                  "simple": "Au départ il y a zéro multiplication."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "k-j",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نعدّو النقلات بين الرتب."
+                      }
+                    ],
+                    "simple": "Compter les passages entre les rangs."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الحدّ الأوّل يتحسب نقلة؟"
+                }
+              ],
+              "simple": "Le premier terme compte-t-il comme un passage ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا، النقلة توصلنا للحدّ اللي بعدو."
+                    }
+                  ],
+                  "simple": "Le premier passage mène au terme suivant."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كان نبدا من الواحد؟"
+                }
+              ],
+              "simple": "Et si on commence au rang un ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ننقصو رتبة البداية من رتبة الوصول."
+                    }
+                  ],
+                  "simple": "On retranche le rang initial du rang final."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة العلاقة بالقوّة؟"
+                }
+              ],
+              "simple": "Quel rapport avec la puissance ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "fr": "l’exposant"
+                    },
+                    {
+                      "ar": " يوري قدّاش من عامل استعملنا."
+                    }
+                  ],
+                  "simple": "L’exposant compte les facteurs utilisés."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q2b.c_step2": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نضربو الحدّ الأوّل في قوّة النسبة."
+                }
+              ],
+              "simple": "Multiplier le premier terme par une puissance de la raison.",
+              "math": "v_n=v_0 q^n"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "جرّب الرتبة صفر باش تثبت "
+                },
+                {
+                  "fr": "l’exposant"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Vérifie l’exposant au rang zéro."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "w_0=32,\\quad q=1/2"
+            }
+          ],
+          "lines": [
+            {
+              "math": "w_n=32(1/2)^n"
+            },
+            {
+              "math": "w_3=32/8=4"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نضربو الحدّ الأوّل في قوّة النسبة."
+              }
+            ],
+            "simple": "Multiplier le premier terme par une puissance de la raison."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نكتبو الفرق بدلالة الرتبة"
+              }
+            ],
+            "simple": "Écrire l’écart en fonction du rang"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض أوّل فرق و النسبة اللي لقيتهم قبل."
+                }
+              ],
+              "simple": "Insère le premier écart et la raison trouvés plus haut.",
+              "math": "v_n=27q^n"
+            }
+          ],
+          "fill": {
+            "template": "v(n)=27(2/3)^({})",
+            "answer": [
+              "n"
+            ],
+            "chips": [
+              "n",
+              "n+1",
+              "n-1"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تبدأ بالحدّ الأوّل و يهبط كلّ نقلة."
+                    }
+                  ],
+                  "simple": "La courbe part du premier terme et descend à chaque pas."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w_0=32,\\quad q=1/2"
+                },
+                {
+                  "math": "w_3=32/8=4"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "جرّب الرتبة صفر باش تثبت "
+                  },
+                  {
+                    "fr": "l’exposant"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Vérifie l’exposant au rang zéro."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "la courbe"
+                    },
+                    {
+                      "ar": " تبدأ بالحدّ الأوّل و يهبط كلّ نقلة."
+                    }
+                  ],
+                  "simple": "La courbe part du premier terme et descend à chaque pas."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "جرّب الرتبة صفر باش تثبت "
+                    },
+                    {
+                      "fr": "l’exposant"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Vérifie l’exposant au rang zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "v_n=v_0 q^n",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نضربو الحدّ الأوّل في قوّة النسبة."
+                      }
+                    ],
+                    "simple": "Multiplier le premier terme par une puissance de la raison."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وين نحطّ أوّل فرق؟"
+                }
+              ],
+              "simple": "Où placer le premier écart ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "يضرب القوّة من البرّا."
+                    }
+                  ],
+                  "simple": "Il multiplie la puissance."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "القوّة صفر تعطي صفر؟"
+                }
+              ],
+              "simple": "Une puissance zéro vaut-elle zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "أيّ أساس موش صفر للقوّة صفر يعطي واحد."
+                    }
+                  ],
+                  "simple": "Une base non nulle à la puissance zéro donne un."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نضرب النسبة في الرتبة؟"
+                }
+              ],
+              "simple": "Faut-il multiplier la raison par le rang ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "النسبة تتعاود في الضرب و الرتبة هي "
+                    },
+                    {
+                      "fr": "l’exposant"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "La raison est un facteur répété et le rang est l’exposant."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q2b.c_step3": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "باش نرجعو للكمّية نزيدو اللي نقصناه."
+                }
+              ],
+              "simple": "Pour retrouver le volume, ajouter ce qu’on a retiré.",
+              "math": "v=u-L\\iff u=v+L"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "العدد الثابت يبقى خارج القوّة."
+                }
+              ],
+              "simple": "La constante reste en dehors de la puissance."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "w_n=t_n-10"
+            }
+          ],
+          "lines": [
+            {
+              "math": "t_n=w_n+10"
+            },
+            {
+              "math": "t_n=10+32(1/2)^n"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "باش نرجعو للكمّية نزيدو اللي نقصناه."
+              }
+            ],
+            "simple": "Pour retrouver le volume, ajouter ce qu’on a retiré."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نرجعو لكمّية الماء"
+              }
+            ],
+            "simple": "Retrouver le volume"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "زيد اثناش للفرق و بعد عوّض الفرق بصيغتو."
+                }
+              ],
+              "simple": "Ajoute douze à l’écart puis remplace cet écart par sa formule.",
+              "math": "u_n=v_n+12"
+            }
+          ],
+          "fill": {
+            "template": "u(n)={}+27(2/3)^n",
+            "answer": [
+              "12"
+            ],
+            "chips": [
+              "12",
+              "-12",
+              "4"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ارتفاع كلّ نقطة هو المستوى الثابت و فوقو الفرق."
+                    }
+                  ],
+                  "simple": "La hauteur de chaque point est la somme du niveau fixe et de l’écart."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w_n=t_n-10"
+                },
+                {
+                  "math": "t_n=10+32(1/2)^n"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "العدد الثابت يبقى خارج القوّة."
+                  }
+                ],
+                "simple": "La constante reste en dehors de la puissance."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ارتفاع كلّ نقطة هو المستوى الثابت و فوقو الفرق."
+                    }
+                  ],
+                  "simple": "La hauteur de chaque point est la somme du niveau fixe et de l’écart."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد الثابت يبقى خارج القوّة."
+                    }
+                  ],
+                  "simple": "La constante reste en dehors de la puissance."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "v=u-L\\iff u=v+L",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "باش نرجعو للكمّية نزيدو اللي نقصناه."
+                      }
+                    ],
+                    "simple": "Pour retrouver le volume, ajouter ce qu’on a retiré."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نضرب الثابت في القوّة؟"
+                }
+              ],
+              "simple": "La puissance multiplie-t-elle la constante ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا، القوّة تخصّ الفرق وحدو."
+                    }
+                  ],
+                  "simple": "La puissance intervient seulement dans l’écart."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نزيد؟"
+                }
+              ],
+              "simple": "Pourquoi ajouter ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "باش نلغيو الطرح اللي في التعريف."
+                    }
+                  ],
+                  "simple": "L’addition annule la soustraction de la définition."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نثبت الصيغة؟"
+                }
+              ],
+              "simple": "Comment tester la formule ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض الرتبة بصفر و قارن بالكمّية الأصلية."
+                    }
+                  ],
+                  "simple": "Remplace le rang par zéro et compare au volume initial."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sr4Q3a": {
+      "msr4Q3a.c_step1": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي يكون الأساس موجب و أصغر من الواحد، القوّة تقرّب للصفر."
+                }
+              ],
+              "simple": "Une base positive inférieure à un donne des puissances qui tendent vers zéro.",
+              "math": "0<q<1"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "قارن البسط بالمقام."
+                }
+              ],
+              "simple": "Compare le numérateur au dénominateur."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "q=1/2"
+            }
+          ],
+          "lines": [
+            {
+              "math": "q^3=1/8"
+            },
+            {
+              "math": "q^6=1/64"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كي يكون الأساس موجب و أصغر من الواحد، القوّة تقرّب للصفر."
+              }
+            ],
+            "simple": "Une base positive inférieure à un donne des puissances qui tendent vers zéro."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نقارنوا الأساس بالواحد"
+              }
+            ],
+            "simple": "Comparer la base à un"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في إشارة الثلثين و قارن البسط بالمقام."
+                }
+              ],
+              "simple": "Examine le signe de deux tiers et compare ses deux entiers.",
+              "math": "q=\\frac{2}{3}"
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ خطوة لليمين تصغّر الارتفاع."
+                    }
+                  ],
+                  "simple": "Chaque pas vers la droite réduit la hauteur."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "q=1/2"
+                },
+                {
+                  "math": "q^6=1/64"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "قارن البسط بالمقام."
+                  }
+                ],
+                "simple": "Compare le numérateur au dénominateur."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ خطوة لليمين تصغّر الارتفاع."
+                    }
+                  ],
+                  "simple": "Chaque pas vers la droite réduit la hauteur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "قارن البسط بالمقام."
+                    }
+                  ],
+                  "simple": "Compare le numérateur au dénominateur."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "0<q<1",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي يكون الأساس موجب و أصغر من الواحد، القوّة تقرّب للصفر."
+                      }
+                    ],
+                    "simple": "Une base positive inférieure à un donne des puissances qui tendent vers zéro."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الأساس يتبدّل؟"
+                }
+              ],
+              "simple": "La base change-t-elle ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الأساس ثابت، "
+                    },
+                    {
+                      "fr": "l’exposant"
+                    },
+                    {
+                      "ar": " يزيد."
+                    }
+                  ],
+                  "simple": "La base reste fixe et l’exposant augmente."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نقارن بالواحد؟"
+                }
+              ],
+              "simple": "Pourquoi comparer à un ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي نضربو عدد موجب في كسر موجب أصغر من الواحد، العدد يصغر."
+                    }
+                  ],
+                  "simple": "Multiplier par un nombre entre zéro et un réduit une valeur positive."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "القوّة تولّي سالبة؟"
+                }
+              ],
+              "simple": "La puissance devient-elle négative ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "قوّة عدد موجب تبقى موجبة."
+                    }
+                  ],
+                  "simple": "Une puissance de base positive reste positive."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q3a.c_step2": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عدد ثابت يضرب كمّية تقرّب للصفر، النتيجة تقرّب للصفر."
+                }
+              ],
+              "simple": "Une constante fois une quantité qui tend vers zéro tend vers zéro.",
+              "math": "\\lim q^n=0"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "العدد اللي يضرب القوّة ما يكبرش مع الرتبة."
+                }
+              ],
+              "simple": "Le facteur devant la puissance reste fixe."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "w_n=32(1/2)^n"
+            }
+          ],
+          "lines": [
+            {
+              "math": "w_5=1"
+            },
+            {
+              "math": "w_8=1/8"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "عدد ثابت يضرب كمّية تقرّب للصفر، النتيجة تقرّب للصفر."
+              }
+            ],
+            "simple": "Une constante fois une quantité qui tend vers zéro tend vers zéro."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نلقاو نهاية الفرق"
+              }
+            ],
+            "simple": "Trouver la limite de l’écart"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض القوّة بنهايتها و اضرب في أوّل فرق."
+                }
+              ],
+              "simple": "Remplace la puissance par sa limite puis multiplie par le premier écart.",
+              "math": "v_n=27\\left(\\frac{2}{3}\\right)^n"
+            }
+          ],
+          "fill": {
+            "template": "lim(n→+∞)v(n)={}",
+            "answer": [
+              "0"
+            ],
+            "chips": [
+              "0",
+              "27",
+              "1"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "النقاط تقرّب للمحور الأفقي من فوق."
+                    }
+                  ],
+                  "simple": "Les points se rapprochent de l’axe horizontal par le haut."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w_n=32(1/2)^n"
+                },
+                {
+                  "math": "w_8=1/8"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "العدد اللي يضرب القوّة ما يكبرش مع الرتبة."
+                  }
+                ],
+                "simple": "Le facteur devant la puissance reste fixe."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "النقاط تقرّب للمحور الأفقي من فوق."
+                    }
+                  ],
+                  "simple": "Les points se rapprochent de l’axe horizontal par le haut."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد اللي يضرب القوّة ما يكبرش مع الرتبة."
+                    }
+                  ],
+                  "simple": "Le facteur devant la puissance reste fixe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    35
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "\\lim q^n=0",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "عدد ثابت يضرب كمّية تقرّب للصفر، النتيجة تقرّب للصفر."
+                      }
+                    ],
+                    "simple": "Une constante fois une quantité qui tend vers zéro tend vers zéro."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نضرب في العدد الثابت؟"
+                }
+              ],
+              "simple": "Faut-il multiplier par la constante ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إي، بعد ما تلقى نهاية القوّة."
+                    }
+                  ],
+                  "simple": "Oui, une fois la limite de la puissance obtenue."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الفرق يختفي في نهار معيّن؟"
+                }
+              ],
+              "simple": "L’écart disparaît-il un jour précis ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "يبقى موجب مهما كانت الرتبة."
+                    }
+                  ],
+                  "simple": "Il reste positif à chaque rang fini."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نحسب كلّ الحدود؟"
+                }
+              ],
+              "simple": "Faut-il calculer tous les termes ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "تكفي قاعدة نهاية القوّة."
+                    }
+                  ],
+                  "simple": "La règle sur la limite des puissances suffit."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q3a.c_step3": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "النهاية متاع المجموع هي مجموع النهايتين كي يكونو زوز أعداد."
+                }
+              ],
+              "simple": "Pour deux limites finies, on additionne les limites.",
+              "math": "u_n=L+v_n"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الفرق وحدو يقرّب للصفر."
+                }
+              ],
+              "simple": "Seul l’écart tend vers zéro."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "t_n=10+32(1/2)^n"
+            }
+          ],
+          "lines": [
+            {
+              "math": "t_5=11"
+            },
+            {
+              "math": "t_8=10+1/8"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "النهاية متاع المجموع هي مجموع النهايتين كي يكونو زوز أعداد."
+              }
+            ],
+            "simple": "Pour deux limites finies, on additionne les limites."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نلقاو نهاية الكمّية"
+              }
+            ],
+            "simple": "Trouver la limite du volume"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خلّي الاثناش و عوّض الفرق بالنهاية متاعو."
+                }
+              ],
+              "simple": "Garde douze et remplace l’écart par sa limite.",
+              "math": "u_n=12+v_n"
+            }
+          ],
+          "fill": {
+            "template": "lim(n→+∞)u(n)={}",
+            "answer": [
+              "12"
+            ],
+            "chips": [
+              "12",
+              "0",
+              "39"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "النقاط تقرّب لارتفاع فوق المحور الأفقي."
+                    }
+                  ],
+                  "simple": "Les points se rapprochent d’une hauteur positive."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "t_n=10+32(1/2)^n"
+                },
+                {
+                  "math": "t_8=10+1/8"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "الفرق وحدو يقرّب للصفر."
+                  }
+                ],
+                "simple": "Seul l’écart tend vers zéro."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "النقاط تقرّب لارتفاع فوق المحور الأفقي."
+                    }
+                  ],
+                  "simple": "Les points se rapprochent d’une hauteur positive."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "الفرق وحدو يقرّب للصفر."
+                    }
+                  ],
+                  "simple": "Seul l’écart tend vers zéro."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "u_n=L+v_n",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "النهاية متاع المجموع هي مجموع النهايتين كي يكونو زوز أعداد."
+                      }
+                    ],
+                    "simple": "Pour deux limites finies, on additionne les limites."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نهاية الكمّية هي نهاية الفرق؟"
+                }
+              ],
+              "simple": "Le volume et l’écart ont-ils la même limite ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "بيناتهم عدد ثابت يلزم نزيدوه."
+                    }
+                  ],
+                  "simple": "Il faut ajouter le décalage constant."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نثبت النهاية؟"
+                }
+              ],
+              "simple": "Comment contrôler la limite ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كان نعوّضو بيها في علاقة الغدوة ترجع نفس الكمّية."
+                    }
+                  ],
+                  "simple": "Dans la relation du lendemain cette valeur se reproduit."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نزيد الماء مرّة أخرى؟"
+                }
+              ],
+              "simple": "Faut-il encore ajouter l’apport ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الصيغة المباشرة فيها تأثير الزيادة من قبل."
+                    }
+                  ],
+                  "simple": "La formule directe tient déjà compte des apports."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q3a.c_step4": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "النهاية تبيّن لوين نقربو كي يكثر عدد الأيّام."
+                }
+              ],
+              "simple": "La limite indique le niveau approché au fil des jours.",
+              "math": "v_n>0"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "باش تعرف منين تقرّب الكمّية شوف إشارة الفرق."
+                }
+              ],
+              "simple": "Le signe de l’écart indique le côté d’approche."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "t_n=10+32(1/2)^n"
+            }
+          ],
+          "lines": [
+            {
+              "math": "t_6=10+1/2>10"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "النهاية تبيّن لوين نقربو كي يكثر عدد الأيّام."
+              }
+            ],
+            "simple": "La limite indique le niveau approché au fil des jours."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نفسّرو النتيجة باللترات"
+              }
+            ],
+            "simple": "Interpréter le résultat en litres"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اربط الإشارة الموجبة للفرق بنهايتو و فسّر باللترات."
+                }
+              ],
+              "simple": "Relie le signe positif de l’écart à sa limite et conclus en litres.",
+              "math": "v_n=u_n-12"
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "حتى آخر نقطة مرسومة تبقى فوق المستوى المقصود."
+                    }
+                  ],
+                  "simple": "Même le dernier point visible reste au-dessus du niveau visé."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "t_n=10+32(1/2)^n"
+                },
+                {
+                  "math": "t_6=10+1/2>10"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "باش تعرف منين تقرّب الكمّية شوف إشارة الفرق."
+                  }
+                ],
+                "simple": "Le signe de l’écart indique le côté d’approche."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "حتى آخر نقطة مرسومة تبقى فوق المستوى المقصود."
+                    }
+                  ],
+                  "simple": "Même le dernier point visible reste au-dessus du niveau visé."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "باش تعرف منين تقرّب الكمّية شوف إشارة الفرق."
+                    }
+                  ],
+                  "simple": "Le signe de l’écart indique le côté d’approche."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "v_n>0",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "النهاية تبيّن لوين نقربو كي يكثر عدد الأيّام."
+                      }
+                    ],
+                    "simple": "La limite indique le niveau approché au fil des jours."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نعرف اللي نقربو من فوق؟"
+                }
+              ],
+              "simple": "Comment reconnaître une approche par le haut ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الفرق بين الكمّية و نهايتها موجب."
+                    }
+                  ],
+                  "simple": "La différence entre le volume et sa limite est positive."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كان الرسم يبان ثابت؟"
+                }
+              ],
+              "simple": "Et si le tracé paraît horizontal ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الفرق صغير و ما يبانش بالعين، أمّا الإشارة تثبتو."
+                    }
+                  ],
+                  "simple": "Un petit écart peut devenir invisible au dessin. Son signe reste vérifiable."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نحكي على الأيّام و إلا اللترات؟"
+                }
+              ],
+              "simple": "La limite se mesure en jours ou en litres ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الرتبة بالأيّام و الكمّية باللترات."
+                    }
+                  ],
+                  "simple": "Le rang compte les jours et le volume se mesure en litres."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sr4Q3b": {
+      "msr4Q3b.c_step1": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نكتب كمّية غدوة قبل كمّية اليوم."
+                }
+              ],
+              "simple": "Écrire le terme suivant avant le terme actuel.",
+              "math": "q^{n+1}=q\\times q^n"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "العدد الثابت يتنحّى في الفرق."
+                }
+              ],
+              "simple": "Les termes constants se compensent."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "t_n=10+32(1/2)^n"
+            }
+          ],
+          "lines": [
+            {
+              "math": "t_{n+1}-t_n=32(1/2)^n(1/2-1)"
+            },
+            {
+              "math": "t_{n+1}-t_n=-16(1/2)^n"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نكتب كمّية غدوة قبل كمّية اليوم."
+              }
+            ],
+            "simple": "Écrire le terme suivant avant le terme actuel."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "ننقصو كمّية اليوم من كمّية غدوة"
+              }
+            ],
+            "simple": "Soustraire le volume actuel du suivant"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خرّج القوّة المشتركة و اضرب الفرق بين الأساس و الواحد في سبعة و عشرين."
+                }
+              ],
+              "simple": "Factorise la puissance commune et multiplie la différence entre la base et un par vingt-sept.",
+              "math": "27\\left(\\frac{2}{3}\\right)^n\\left(\\frac{2}{3}-1\\right)"
+            }
+          ],
+          "fill": {
+            "template": "u(n+1)-u(n)={}(2/3)^n",
+            "answer": [
+              "-9"
+            ],
+            "chips": [
+              "-9",
+              "9",
+              "-27"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي على اليمين أوطى من اللي قبلو."
+                    }
+                  ],
+                  "simple": "Le point de droite est plus bas que le précédent."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "t_n=10+32(1/2)^n"
+                },
+                {
+                  "math": "t_{n+1}-t_n=-16(1/2)^n"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "العدد الثابت يتنحّى في الفرق."
+                  }
+                ],
+                "simple": "Les termes constants se compensent."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي على اليمين أوطى من اللي قبلو."
+                    }
+                  ],
+                  "simple": "Le point de droite est plus bas que le précédent."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "العدد الثابت يتنحّى في الفرق."
+                    }
+                  ],
+                  "simple": "Les termes constants se compensent."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "q^{n+1}=q\\times q^n",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نكتب كمّية غدوة قبل كمّية اليوم."
+                      }
+                    ],
+                    "simple": "Écrire le terme suivant avant le terme actuel."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وين مشى الثابت؟"
+                }
+              ],
+              "simple": "Où est passée la constante ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نفس العدد ناقص روحو يعطي صفر."
+                    }
+                  ],
+                  "simple": "Une constante moins elle-même vaut zéro."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نزيد واحد للأساس؟"
+                }
+              ],
+              "simple": "Dois-je ajouter un à la base ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نزيد واحد لـ "
+                    },
+                    {
+                      "fr": "l’exposant"
+                    },
+                    {
+                      "ar": " وحدو."
+                    }
+                  ],
+                  "simple": "Seul l’exposant augmente de un."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نحطّ أقواس؟"
+                }
+              ],
+              "simple": "Pourquoi des parenthèses ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "خاطر الطرح يخصّ التعبير الكلّ."
+                    }
+                  ],
+                  "simple": "On soustrait toute l’expression du terme actuel."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q3b.c_step2": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "قوّة عدد موجب تبقى موجبة لكلّ رتبة."
+                }
+              ],
+              "simple": "La puissance d’une base positive est toujours positive.",
+              "math": "q>0\\Rightarrow  q^n>0"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "شوف إشارة العامل اللي قدّام القوّة."
+                }
+              ],
+              "simple": "Examine le signe du facteur devant la puissance."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "d_n=-16(1/2)^n"
+            }
+          ],
+          "lines": [
+            {
+              "math": "d_1=-8<0"
+            },
+            {
+              "math": "d_3=-2<0"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "قوّة عدد موجب تبقى موجبة لكلّ رتبة."
+              }
+            ],
+            "simple": "La puissance d’une base positive est toujours positive."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نحدّدو إشارة الفرق"
+              }
+            ],
+            "simple": "Justifier le signe de la différence"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الفرق عن اثناش موجب. في الفرق بين نهارين، القوّة الموجبة مضروبة في عدد سالب."
+                }
+              ],
+              "simple": "Le volume dépasse douze car son écart est positif. Dans la différence journalière, le coefficient de la puissance est négatif.",
+              "math": "-9\\left(\\frac{2}{3}\\right)^n"
+            }
+          ],
+          "fill": {
+            "template": "u(n+1)-u(n){}0",
+            "answer": [
+              "<"
+            ],
+            "chips": [
+              "<",
+              ">",
+              "="
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ النقاط تحت المحور الأفقي."
+                    }
+                  ],
+                  "simple": "Tous les points restent sous l’axe horizontal."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:-16*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    5
+                  ],
+                  "range": [
+                    -18,
+                    2
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "d_n=-16(1/2)^n"
+                },
+                {
+                  "math": "d_3=-2<0"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "شوف إشارة العامل اللي قدّام القوّة."
+                  }
+                ],
+                "simple": "Examine le signe du facteur devant la puissance."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ النقاط تحت المحور الأفقي."
+                    }
+                  ],
+                  "simple": "Tous les points restent sous l’axe horizontal."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف إشارة العامل اللي قدّام القوّة."
+                    }
+                  ],
+                  "simple": "Examine le signe du facteur devant la puissance."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:-16*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    5
+                  ],
+                  "range": [
+                    -18,
+                    2
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "q>0\\Rightarrow  q^n>0",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "قوّة عدد موجب تبقى موجبة لكلّ رتبة."
+                      }
+                    ],
+                    "simple": "La puissance d’une base positive est toujours positive."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كان "
+                },
+                {
+                  "fr": "l’exposant"
+                },
+                {
+                  "ar": " زوجي؟"
+                }
+              ],
+              "simple": "Et si l’exposant est pair ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الناقص خارج القوّة، يبقى كيف ما هو."
+                    }
+                  ],
+                  "simple": "Le signe moins reste à l’extérieur de la puissance."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "ينجم الفرق يساوي صفر؟"
+                }
+              ],
+              "simple": "La différence peut-elle être nulle ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الزوز عوامل مختلفين على الصفر."
+                    }
+                  ],
+                  "simple": "Les deux facteurs sont non nuls."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نهاية الفرق تكفي للإشارة؟"
+                }
+              ],
+              "simple": "Sa limite suffit-elle pour connaître le signe ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا، يلزم نشوفو العوامل في كلّ رتبة."
+                    }
+                  ],
+                  "simple": "Il faut examiner les facteurs à chaque rang."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q3b.c_step3": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نقارن الحدّ الموالي بالحدّ الحالي."
+                }
+              ],
+              "simple": "Comparer le terme suivant au terme actuel.",
+              "math": "d_n=u_{n+1}-u_n"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "إشارة الكمّية وحدها ما تكفيش."
+                }
+              ],
+              "simple": "Le signe du volume seul ne donne pas la variation."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "t_1=26,\\quad t_2=18"
+            }
+          ],
+          "lines": [
+            {
+              "math": "t_2-t_1=-8"
+            },
+            {
+              "math": "t_2<t_1"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نقارن الحدّ الموالي بالحدّ الحالي."
+              }
+            ],
+            "simple": "Comparer le terme suivant au terme actuel."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نستنتجو كيفاش تتبدّل الكمّية"
+              }
+            ],
+            "simple": "Conclure sur le sens de variation"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا الإشارة اللي لقيتها و قارن كمّية غدوة بكمّية اليوم."
+                }
+              ],
+              "simple": "Traduis le signe trouvé en comparaison entre deux jours consécutifs.",
+              "math": "u_{n+1}-u_n<0"
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الارتفاع ينقص من اليسار لليمين."
+                    }
+                  ],
+                  "simple": "La hauteur diminue de gauche à droite."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "t_1=26,\\quad t_2=18"
+                },
+                {
+                  "math": "t_2<t_1"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "إشارة الكمّية وحدها ما تكفيش."
+                  }
+                ],
+                "simple": "Le signe du volume seul ne donne pas la variation."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الارتفاع ينقص من اليسار لليمين."
+                    }
+                  ],
+                  "simple": "La hauteur diminue de gauche à droite."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "إشارة الكمّية وحدها ما تكفيش."
+                    }
+                  ],
+                  "simple": "Le signe du volume seul ne donne pas la variation."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:10+32*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    46
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "d_n=u_{n+1}-u_n",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نقارن الحدّ الموالي بالحدّ الحالي."
+                      }
+                    ],
+                    "simple": "Comparer le terme suivant au terme actuel."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش كمّية موجبة تنقص؟"
+                }
+              ],
+              "simple": "Un volume positif peut-il décroître ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ينجم يبقى ماء أقلّ من البارح."
+                    }
+                  ],
+                  "simple": "Il peut rester de l’eau mais moins que la veille."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نقولو بصرامة؟"
+                }
+              ],
+              "simple": "Pourquoi préciser strictement ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "خاطر الفرق ما يساويش صفر في حتى رتبة."
+                    }
+                  ],
+                  "simple": "La différence ne s’annule à aucun rang."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الرسم يكفي وحدو؟"
+                }
+              ],
+              "simple": "Le graphique suffit-il ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الإشارة تبرهن المقارنة للأيّام الكلّ."
+                    }
+                  ],
+                  "simple": "Le signe prouve la comparaison pour tous les jours."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sr4Q4": {
+      "msr4Q4.c_step1": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نعدّ الحدّ الأوّل و الأخير زادة."
+                }
+              ],
+              "simple": "Compter le premier terme et le dernier.",
+              "math": "k-j+1"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "فرّق بين عدد الحدود و عدد النقلات."
+                }
+              ],
+              "simple": "Distingue le nombre de termes du nombre de passages."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "w_2+ w_3+w_4+w_5"
+            }
+          ],
+          "lines": [
+            {
+              "math": "5-2+1=4"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نعدّ الحدّ الأوّل و الأخير زادة."
+              }
+            ],
+            "simple": "Compter le premier terme et le dernier."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نعدّو الحدود"
+              }
+            ],
+            "simple": "Compter les termes"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب الحدود من الصفر للرتبة المطلوبة و عدّهم."
+                }
+              ],
+              "simple": "Écris les termes du rang zéro au dernier rang inclus puis compte-les.",
+              "math": "S_n=v_0+v_1+...+v_n"
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "أوّل نقطة في الرسم تمثّل مجموع فيه حدّ واحد."
+                    }
+                  ],
+                  "simple": "Le premier point représente déjà une somme à un terme."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:64*(1-(1/2)^(x+1))",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    70
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w_2+ w_3+w_4+w_5"
+                },
+                {
+                  "math": "5-2+1=4"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "فرّق بين عدد الحدود و عدد النقلات."
+                  }
+                ],
+                "simple": "Distingue le nombre de termes du nombre de passages."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "أوّل نقطة في الرسم تمثّل مجموع فيه حدّ واحد."
+                    }
+                  ],
+                  "simple": "Le premier point représente déjà une somme à un terme."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "فرّق بين عدد الحدود و عدد النقلات."
+                    }
+                  ],
+                  "simple": "Distingue le nombre de termes du nombre de passages."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:64*(1-(1/2)^(x+1))",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    70
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "k-j+1",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نعدّ الحدّ الأوّل و الأخير زادة."
+                      }
+                    ],
+                    "simple": "Compter le premier terme et le dernier."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نزيد واحد؟"
+                }
+              ],
+              "simple": "Pourquoi ajouter un ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "فرق الرتب يحسب النقلات، زيد نقطة البداية."
+                    }
+                  ],
+                  "simple": "La différence des rangs compte les passages. Ajoute le point de départ."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "شنوّة يصير في الرتبة صفر؟"
+                }
+              ],
+              "simple": "Que se passe-t-il au rang zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "المجموع فيه أوّل حدّ وحدو."
+                    }
+                  ],
+                  "simple": "La somme contient uniquement le premier terme."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نحسب كمّية الماء الكلّ؟"
+                }
+              ],
+              "simple": "Additionne-t-on les volumes ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هنا نزيدو الفوارق على المستوى الثابت."
+                    }
+                  ],
+                  "simple": "Ici on additionne les écarts au niveau fixe."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q4.c_step2": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "L’exposant"
+                },
+                {
+                  "ar": " متاع النسبة في صيغة المجموع يساوي عدد الحدود."
+                }
+              ],
+              "simple": "Dans la formule de la somme, l’exposant est le nombre de termes.",
+              "math": "S_n=v_0\\frac{1-q^{n+1}}{1-q}"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "القسمة تخصّ البسط الكلّ."
+                }
+              ],
+              "simple": "Divise le numérateur entier."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "w_n=32(1/2)^n"
+            }
+          ],
+          "lines": [
+            {
+              "math": "T_n=32\\frac{1-(1/2)^{n+1}}{1-1/2}"
+            },
+            {
+              "math": "T_n=64(1-(1/2)^{n+1})"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "fr": "L’exposant"
+              },
+              {
+                "ar": " متاع النسبة في صيغة المجموع يساوي عدد الحدود."
+              }
+            ],
+            "simple": "Dans la formule de la somme, l’exposant est le nombre de termes."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نطبّقو صيغة المجموع"
+              }
+            ],
+            "simple": "Appliquer la formule de la somme"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقسم أوّل فرق على واحد ناقص النسبة و خلّي القوّة داخل "
+                },
+                {
+                  "fr": "les parenthèses"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Divise le premier écart par un moins la raison puis conserve le facteur contenant la puissance.",
+              "math": "\\frac{27}{1-2/3}\\left(1-\\left(\\frac{2}{3}\\right)^{n+1}\\right)"
+            }
+          ],
+          "fill": {
+            "template": "S(n)=81(1-(2/3)^({}))",
+            "answer": [
+              "n+1"
+            ],
+            "chips": [
+              "n+1",
+              "n",
+              "n-1"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ نقطة تزيد على اللي قبلها بحدّ أصغر."
+                    }
+                  ],
+                  "simple": "Chaque point ajoute un terme plus petit que le précédent."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:64*(1-(1/2)^(x+1))",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    70
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "w_n=32(1/2)^n"
+                },
+                {
+                  "math": "T_n=64(1-(1/2)^{n+1})"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "القسمة تخصّ البسط الكلّ."
+                  }
+                ],
+                "simple": "Divise le numérateur entier."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ نقطة تزيد على اللي قبلها بحدّ أصغر."
+                    }
+                  ],
+                  "simple": "Chaque point ajoute un terme plus petit que le précédent."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "القسمة تخصّ البسط الكلّ."
+                    }
+                  ],
+                  "simple": "Divise le numérateur entier."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:64*(1-(1/2)^(x+1))",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    70
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "S_n=v_0\\frac{1-q^{n+1}}{1-q}",
+                  "say": {
+                    "ar": [
+                      {
+                        "fr": "L’exposant"
+                      },
+                      {
+                        "ar": " متاع النسبة في صيغة المجموع يساوي عدد الحدود."
+                      }
+                    ],
+                    "simple": "Dans la formule de la somme, l’exposant est le nombre de termes."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نقسم على واحد ناقص النسبة؟"
+                }
+              ],
+              "simple": "Pourquoi diviser par un moins la raison ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي ننقصو من المجموع نفس المجموع مضروب في النسبة، الحدود الوسطانيّة تتنحّى."
+                    }
+                  ],
+                  "simple": "En soustrayant la somme multipliée par la raison, les termes intermédiaires se compensent."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نثبت عدد الحدود؟"
+                }
+              ],
+              "simple": "Comment vérifier le nombre de termes ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "جرّب الرتبة صفر، يلزم تلقى أوّل حدّ."
+                    }
+                  ],
+                  "simple": "Au rang zéro on doit retrouver le premier terme."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "وين نحطّ "
+                },
+                {
+                  "fr": "l’exposant"
+                },
+                {
+                  "ar": "؟"
+                }
+              ],
+              "simple": "Où placer l’exposant ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "على النسبة وحدها داخل البسط."
+                    }
+                  ],
+                  "simple": "Sur la raison seule dans le numérateur."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q4.c_step3": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي تكبر الرتبة، الرتبة اللي بعدها تكبر زادة."
+                }
+              ],
+              "simple": "Quand le rang tend vers l’infini, le rang suivant aussi.",
+              "math": "q^{n+1}=q\\,q^n"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "النسبة تبقى نفسها."
+                }
+              ],
+              "simple": "La raison reste inchangée."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "q=1/2"
+            }
+          ],
+          "lines": [
+            {
+              "math": "q^4=1/16"
+            },
+            {
+              "math": "q^7=1/128"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كي تكبر الرتبة، الرتبة اللي بعدها تكبر زادة."
+              }
+            ],
+            "simple": "Quand le rang tend vers l’infini, le rang suivant aussi."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نلقاو نهاية القوّة"
+              }
+            ],
+            "simple": "Trouver la limite de la puissance"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب القوّة كعامل ثابت يضرب القوّة اللي تعرف نهايتها."
+                }
+              ],
+              "simple": "Détache un facteur constant et utilise la limite de la puissance restante.",
+              "math": "\\left(\\frac{2}{3}\\right)^{n+1}=\\frac{2}{3}\\left(\\frac{2}{3}\\right)^n"
+            }
+          ],
+          "fill": {
+            "template": "lim(n→+∞)(2/3)^(n+1)={}",
+            "answer": [
+              "0"
+            ],
+            "chips": [
+              "0",
+              "1",
+              "2/3"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " الأوّل يبدأ بنصف و النقاط تقرّب للمحور."
+                    }
+                  ],
+                  "simple": "La première hauteur vaut un demi et les suivantes tendent vers l’axe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(1/2)^(x+1)",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    0.6
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "q=1/2"
+                },
+                {
+                  "math": "q^7=1/128"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "النسبة تبقى نفسها."
+                  }
+                ],
+                "simple": "La raison reste inchangée."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " الأوّل يبدأ بنصف و النقاط تقرّب للمحور."
+                    }
+                  ],
+                  "simple": "La première hauteur vaut un demi et les suivantes tendent vers l’axe."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "النسبة تبقى نفسها."
+                    }
+                  ],
+                  "simple": "La raison reste inchangée."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:(1/2)^(x+1)",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    0.6
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "q^{n+1}=q\\,q^n",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي تكبر الرتبة، الرتبة اللي بعدها تكبر زادة."
+                      }
+                    ],
+                    "simple": "Quand le rang tend vers l’infini, le rang suivant aussi."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "الواحد هذا نزيدو بعد الحساب؟"
+                }
+              ],
+              "simple": "Le un s’ajoute-t-il au résultat ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هو في "
+                    },
+                    {
+                      "fr": "l’exposant"
+                    },
+                    {
+                      "ar": " و يعني عامل آخر."
+                    }
+                  ],
+                  "simple": "Il est dans l’exposant et représente un facteur supplémentaire."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "النسبة تنجم تكون نهاية القوّة؟"
+                }
+              ],
+              "simple": "La raison est-elle la limite de la puissance ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هنا النسبة ثابتة و القوّة تصغر."
+                    }
+                  ],
+                  "simple": "Ici la raison est fixe et les puissances diminuent."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "يلزم نبدّل الرتبة؟"
+                }
+              ],
+              "simple": "Faut-il changer d’indice ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "تنجم تخلّي نفس الرتبة و تخرّج عامل واحد."
+                    }
+                  ],
+                  "simple": "Tu peux garder le même indice et sortir un facteur."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q4.c_step4": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نطبّق النهاية على الصيغة الكاملة للمجموع."
+                }
+              ],
+              "simple": "Prendre la limite de la formule complète de la somme.",
+              "math": "L(1-q^{n+1})"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ما يبقاش كان العامل الثابت كي "
+                },
+                {
+                  "fr": "la parenthèse"
+                },
+                {
+                  "ar": " تقرّب للواحد."
+                }
+              ],
+              "simple": "Quand la parenthèse tend vers un, il reste le facteur constant."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "T_n=64(1-(1/2)^{n+1})"
+            }
+          ],
+          "lines": [
+            {
+              "math": "T_3=64(1-1/16)=60"
+            },
+            {
+              "math": "T_5=64(1-1/64)=63"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "نطبّق النهاية على الصيغة الكاملة للمجموع."
+              }
+            ],
+            "simple": "Prendre la limite de la formule complète de la somme."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نستنتجو نهاية المجموع"
+              }
+            ],
+            "simple": "Déduire la limite de la somme"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض القوّة بنهايتها داخل "
+                },
+                {
+                  "fr": "les parenthèses"
+                },
+                {
+                  "ar": " قبل الضرب."
+                }
+              ],
+              "simple": "Remplace la puissance par sa limite dans la parenthèse avant la multiplication.",
+              "math": "81(1-0)"
+            }
+          ],
+          "fill": {
+            "template": "lim(n→+∞)S(n)={}",
+            "answer": [
+              "81"
+            ],
+            "chips": [
+              "81",
+              "0",
+              "27"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "المجموع يطلع و يقرب لارتفاع ثابت."
+                    }
+                  ],
+                  "simple": "Les sommes augmentent vers une hauteur fixe."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:64*(1-(1/2)^(x+1))",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    70
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "T_n=64(1-(1/2)^{n+1})"
+                },
+                {
+                  "math": "T_5=64(1-1/64)=63"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "ما يبقاش كان العامل الثابت كي "
+                  },
+                  {
+                    "fr": "la parenthèse"
+                  },
+                  {
+                    "ar": " تقرّب للواحد."
+                  }
+                ],
+                "simple": "Quand la parenthèse tend vers un, il reste le facteur constant."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "المجموع يطلع و يقرب لارتفاع ثابت."
+                    }
+                  ],
+                  "simple": "Les sommes augmentent vers une hauteur fixe."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ما يبقاش كان العامل الثابت كي "
+                    },
+                    {
+                      "fr": "la parenthèse"
+                    },
+                    {
+                      "ar": " تقرّب للواحد."
+                    }
+                  ],
+                  "simple": "Quand la parenthèse tend vers un, il reste le facteur constant."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:64*(1-(1/2)^(x+1))",
+                  "name": "g",
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    70
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 0
+                    },
+                    {
+                      "type": "point",
+                      "at": 1
+                    },
+                    {
+                      "type": "point",
+                      "at": 2
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "L(1-q^{n+1})",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "نطبّق النهاية على الصيغة الكاملة للمجموع."
+                      }
+                    ],
+                    "simple": "Prendre la limite de la formule complète de la somme."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش المجموع ما يرجعش للصفر؟"
+                }
+              ],
+              "simple": "Pourquoi la somme ne revient-elle pas à zéro ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الحدود اللي زدناهم قبل يبقاو محسوبين."
+                    }
+                  ],
+                  "simple": "Les termes déjà ajoutés restent dans la somme."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "المجموع يزيد ديما؟"
+                }
+              ],
+              "simple": "La somme croît-elle toujours ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "هنا كلّ فرق نزيدوه موجب."
+                    }
+                  ],
+                  "simple": "Ici chaque nouvel écart est positif."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نثبت النتيجة؟"
+                }
+              ],
+              "simple": "Comment contrôler le résultat ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "قارن بأوّل مجموع. النهاية يلزم تكون أكبر منّو."
+                    }
+                  ],
+                  "simple": "Compare à la première somme. La limite doit lui être supérieure."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sr4Q5": {
+      "msr4Q5.c_term1": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "باش نلقاو كمّية غدوة ننطلقو من كمّية اليوم."
+                }
+              ],
+              "simple": "Le calcul du lendemain part du volume du jour.",
+              "math": "u_{k+1}=qu_k+b"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من النهار الثاني للثالث نطبّقو القاعدة مرّة برك."
+                }
+              ],
+              "simple": "Du deuxième au troisième jour, applique la règle une fois."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "t_2=31"
+            }
+          ],
+          "lines": [
+            {
+              "math": "t_3=(31+11)/2"
+            },
+            {
+              "math": "t_3=21"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "باش نلقاو كمّية غدوة ننطلقو من كمّية اليوم."
+              }
+            ],
+            "simple": "Le calcul du lendemain part du volume du jour."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الثالث"
+              }
+            ],
+            "simple": "Calculer le volume du troisième jour"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خذ كمّية النهار الثاني، خلّي منها الثلثين و زيد الأربعة."
+                }
+              ],
+              "simple": "Garde les deux tiers du volume du deuxième jour puis ajoute quatre.",
+              "math": "u_3=\\frac{2}{3}\\times24+4"
+            }
+          ],
+          "fill": {
+            "template": "u(3)=2*24/3+4={}",
+            "answer": [
+              "20"
+            ],
+            "chips": [
+              "20",
+              "16",
+              "24"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اقرا الارتفاع متاع "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي يجي بعد الثاني."
+                    }
+                  ],
+                  "simple": "Lis la hauteur du point de rang trois, juste après celui de rang deux."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:11+80*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    1,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    55
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2
+                    },
+                    {
+                      "type": "point",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 4
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "t_2=31"
+                },
+                {
+                  "math": "t_3=21"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "من النهار الثاني للثالث نطبّقو القاعدة مرّة برك."
+                  }
+                ],
+                "simple": "Du deuxième au troisième jour, applique la règle une fois."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اقرا الارتفاع متاع "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي يجي بعد الثاني."
+                    }
+                  ],
+                  "simple": "Lis la hauteur du point de rang trois, juste après celui de rang deux."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "من النهار الثاني للثالث نطبّقو القاعدة مرّة برك."
+                    }
+                  ],
+                  "simple": "Du deuxième au troisième jour, applique la règle une fois."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:11+80*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    1,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    55
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2
+                    },
+                    {
+                      "type": "point",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 4
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "u_{k+1}=qu_k+b",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "باش نلقاو كمّية غدوة ننطلقو من كمّية اليوم."
+                      }
+                    ],
+                    "simple": "Le calcul du lendemain part du volume du jour."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "منين نبدأ؟"
+                }
+              ],
+              "simple": "Quel volume prendre au départ ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ارجع لآخر كمّية حسبتها في أوّل سؤال."
+                    }
+                  ],
+                  "simple": "Reprends le dernier volume obtenu à la première question."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نزيد الماء من جديد؟"
+                }
+              ],
+              "simple": "Faut-il encore ajouter de l’eau ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إي، في آخر كلّ نهار نزيدو نفس الكمّية."
+                    }
+                  ],
+                  "simple": "Oui, l’apport se répète chaque jour."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجم نستعمل الصيغة المباشرة؟"
+                }
+              ],
+              "simple": "Puis-je utiliser la formule explicite ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إي، عوّض الرتبة برقم النهار."
+                    }
+                  ],
+                  "simple": "Oui, remplace le rang par le numéro du jour."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q5.c_term2": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الكسور تخلّينا نقارنو بالضبط."
+                }
+              ],
+              "simple": "Les fractions permettent une comparaison exacte.",
+              "math": "\\frac{a}{d}+b=\\frac{a+bd}{d}"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اكتب العدد الصحيح بنفس المقام قبل الجمع."
+                }
+              ],
+              "simple": "Mets l’entier au même dénominateur avant d’additionner."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "t_3=21"
+            }
+          ],
+          "lines": [
+            {
+              "math": "t_4=(21+11)/2"
+            },
+            {
+              "math": "t_4=16"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "الكسور تخلّينا نقارنو بالضبط."
+              }
+            ],
+            "simple": "Les fractions permettent une comparaison exacte."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الرابع"
+              }
+            ],
+            "simple": "Calculer le volume du quatrième jour"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض بكمّية البارح و اكتب الأربعة على شكل أثلاث."
+                }
+              ],
+              "simple": "Utilise le volume de la veille et écris quatre en tiers.",
+              "math": "u_4=\\frac{2u_3}{3}+\\frac{12}{3}"
+            }
+          ],
+          "fill": {
+            "template": "u(4)=2*20/3+4={}",
+            "answer": [
+              "52/3"
+            ],
+            "chips": [
+              "52/3",
+              "44/3",
+              "16"
+            ]
+          }
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " متاع النهار الرابع أوطى من متاع الثالث."
+                    }
+                  ],
+                  "simple": "Le point de rang quatre est plus bas que celui de rang trois."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:11+80*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    1,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    55
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2
+                    },
+                    {
+                      "type": "point",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 4
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "t_3=21"
+                },
+                {
+                  "math": "t_4=16"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "اكتب العدد الصحيح بنفس المقام قبل الجمع."
+                  }
+                ],
+                "simple": "Mets l’entier au même dénominateur avant d’additionner."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " متاع النهار الرابع أوطى من متاع الثالث."
+                    }
+                  ],
+                  "simple": "Le point de rang quatre est plus bas que celui de rang trois."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب العدد الصحيح بنفس المقام قبل الجمع."
+                    }
+                  ],
+                  "simple": "Mets l’entier au même dénominateur avant d’additionner."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:11+80*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    1,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    55
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2
+                    },
+                    {
+                      "type": "point",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 4
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "\\frac{a}{d}+b=\\frac{a+bd}{d}",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "الكسور تخلّينا نقارنو بالضبط."
+                      }
+                    ],
+                    "simple": "Les fractions permettent une comparaison exacte."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "نجم نخلّي كسر؟"
+                }
+              ],
+              "simple": "Puis-je garder une fraction ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إي، هكّا تبقى "
+                    },
+                    {
+                      "fr": "la valeur"
+                    },
+                    {
+                      "ar": " مضبوطة."
+                    }
+                  ],
+                  "simple": "Oui, tu gardes ainsi la valeur exacte."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نجمع؟"
+                }
+              ],
+              "simple": "Comment faire la somme ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "وحّد المقام و اجمع البسوط."
+                    }
+                  ],
+                  "simple": "Une fois les dénominateurs identiques, ajoute les numérateurs."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كيفاش نقارن بعد؟"
+                }
+              ],
+              "simple": "Comment comparer ensuite ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب الحدّ بنفس المقام الموجب و قارن البسوط."
+                    }
+                  ],
+                  "simple": "Écris le seuil avec le même dénominateur positif et compare les numérateurs."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "msr4Q5.c_term3": {
+        "idea": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي الكمّية تنقص ديما، بعد ما تهبط تحت الحدّ تقعد تحتو."
+                }
+              ],
+              "simple": "Quand le volume décroît, il reste sous le seuil dès qu’il passe en dessous.",
+              "math": "u_k<h\\leq u_{k-1}"
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في النهار اللي قبل زادة باش تتأكّد اللي هو أوّل مرّة."
+                }
+              ],
+              "simple": "Vérifie aussi la veille pour prouver que c’est la première fois."
+            }
+          ]
+        },
+        "example": {
+          "story": [
+            {
+              "ar": [
+                {
+                  "ar": "ناخذو مثال آخر."
+                }
+              ],
+              "simple": "Prenons un autre exemple.",
+              "math": "t_n=11+80(1/2)^n"
+            }
+          ],
+          "lines": [
+            {
+              "math": "t_3=21,\\quad t_4=16"
+            },
+            {
+              "math": "t_4<17<t_3"
+            }
+          ],
+          "rule": {
+            "ar": [
+              {
+                "ar": "كي الكمّية تنقص ديما، بعد ما تهبط تحت الحدّ تقعد تحتو."
+              }
+            ],
+            "simple": "Quand le volume décroît, il reste sous le seuil dès qu’il passe en dessous."
+          },
+          "bridge": {
+            "ar": [
+              {
+                "ar": "نثبتو أوّل نهار و اللي بعدو"
+              }
+            ],
+            "simple": "Vérifier le premier jour et les suivants"
+          }
+        },
+        "method": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "قارن الزوز كمّيات بالحدّ و استعمل كيفاش تتبدّل الكمّية من نهار لآخر."
+                }
+              ],
+              "simple": "Compare les deux volumes au seuil et utilise le sens de variation établi.",
+              "math": "h=18,\\quad u_3,\\quad u_4"
+            }
+          ]
+        },
+        "kinds": {
+          "idea": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في المثال الحدّ بين ارتفاع الزوز نقاط الأخيرين."
+                    }
+                  ],
+                  "simple": "Dans cet exemple, le seuil de dix-sept se situe entre les hauteurs des deux derniers points marqués."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:11+80*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    1,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    55
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2
+                    },
+                    {
+                      "type": "point",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 4
+                    }
+                  ]
+                }
+              }
+            },
+            "example": {
+              "lines": [
+                {
+                  "math": "t_n=11+80(1/2)^n"
+                },
+                {
+                  "math": "t_4<17<t_3"
+                }
+              ],
+              "after": {
+                "ar": [
+                  {
+                    "ar": "ثبّت في النهار اللي قبل زادة باش تتأكّد اللي هو أوّل مرّة."
+                  }
+                ],
+                "simple": "Vérifie aussi la veille pour prouver que c’est la première fois."
+              }
+            }
+          },
+          "example": {
+            "picture": {
+              "say": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في المثال الحدّ بين ارتفاع الزوز نقاط الأخيرين."
+                    }
+                  ],
+                  "simple": "Dans cet exemple, le seuil de dix-sept se situe entre les hauteurs des deux derniers points marqués."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ثبّت في النهار اللي قبل زادة باش تتأكّد اللي هو أوّل مرّة."
+                    }
+                  ],
+                  "simple": "Vérifie aussi la veille pour prouver que c’est la première fois."
+                }
+              ],
+              "figure": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:11+80*(1/2)^x",
+                  "name": "g",
+                  "domain": [
+                    1,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    55
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 2
+                    },
+                    {
+                      "type": "point",
+                      "at": 3
+                    },
+                    {
+                      "type": "point",
+                      "at": 4
+                    }
+                  ]
+                }
+              }
+            },
+            "rule": {
+              "lines": [
+                {
+                  "math": "u_k<h\\leq u_{k-1}",
+                  "say": {
+                    "ar": [
+                      {
+                        "ar": "كي الكمّية تنقص ديما، بعد ما تهبط تحت الحدّ تقعد تحتو."
+                      }
+                    ],
+                    "simple": "Quand le volume décroît, il reste sous le seuil dès qu’il passe en dessous."
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "questions": [
+          {
+            "id": "ask0",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "كان تجي قدّ الحدّ تكفي؟"
+                }
+              ],
+              "simple": "L’égalité suffit-elle ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا، المطلوب أصغر بالضبط."
+                    }
+                  ],
+                  "simple": "Non, le volume doit être strictement inférieur au seuil."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask1",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "علاش نشوفو البارح؟"
+                }
+              ],
+              "simple": "Pourquoi regarder la veille ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "باش نضمنو اللي ما عدّيناش تحت الحدّ قبل."
+                    }
+                  ],
+                  "simple": "Cela exclut un passage plus tôt puisque la suite décroît."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ask2",
+            "ask": {
+              "ar": [
+                {
+                  "ar": "يلزمني نحسب الأيّام الكلّ؟"
+                }
+              ],
+              "simple": "Faut-il calculer tous les jours suivants ?"
+            },
+            "answer": {
+              "text": [
+                {
+                  "ar": [
+                    {
+                      "ar": "لا، الكمّية تنقص من نهار لآخر و ما ترجعش تطلع."
+                    }
+                  ],
+                  "simple": "Non, la décroissance empêche le volume de remonter."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "glossary": [
+    {
+      "id": "suite",
+      "match": [
+        "suite"
+      ],
+      "reading": "suite",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "أعداد كلّ واحد عندو رتبة."
+            }
+          ],
+          "simple": "Des nombres placés dans un ordre précis."
+        }
+      ]
+    },
+    {
+      "id": "raison",
+      "match": [
+        "raison"
+      ],
+      "reading": "raison",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "العدد اللي نضربو فيه كلّ حدّ باش نلقاو اللي بعدو في "
+            },
+            {
+              "fr": "suite géométrique"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Dans une suite géométrique, le facteur qui fait passer au terme suivant."
+        }
+      ]
+    },
+    {
+      "id": "rang",
+      "match": [
+        "rang"
+      ],
+      "reading": "rang",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "الرقم اللي يعيّن بلاصة الحدّ."
+            }
+          ],
+          "simple": "Le numéro qui indique la position du terme."
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "match": [
+        "limite"
+      ],
+      "reading": "limite",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "fr": "la valeur"
+            },
+            {
+              "ar": " اللي تقرّبلها الحدود قدّ ما تكبر الرتبة."
+            }
+          ],
+          "simple": "La valeur dont les termes se rapprochent quand le rang devient grand."
+        }
+      ]
+    },
+    {
+      "id": "somme",
+      "match": [
+        "somme"
+      ],
+      "reading": "somme",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "النتيجة كي نجمعو الحدود."
+            }
+          ],
+          "simple": "Le résultat obtenu en additionnant les termes."
+        }
+      ]
+    },
+    {
+      "id": "seuil",
+      "match": [
+        "seuil"
+      ],
+      "reading": "seuil",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "قيمة نقارنو بيها الكمّية."
+            }
+          ],
+          "simple": "Une valeur de référence à laquelle on compare le volume."
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "match": [
+        "volume"
+      ],
+      "reading": "volume",
+      "meaning": [
+        {
+          "ar": [
+            {
+              "ar": "قدّاش من ماء في الخزّان."
+            }
+          ],
+          "simple": "La quantité d’eau dans le réservoir."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+=== FILE: plan.md ===
+````markdown
+# 2s-t1-ch02-2 — Un enclos le long d'un mur
+
+This is exercise 2 in 2ème Sciences, analysis, chapter `2s-sc.premier-et-second-degre`. The programme is common to all sections. The draft has no section field, uses `2s-t1-ch02-2-0.1.0` and stays `reviewed: false`.
+
+The problem and reference solution come from [the chapter](2sc/T1_CH02_PREMIER_SECOND_DEGRE.md). The independent reference is [the exact arithmetic script](2sc/check_t1_ch02.py), exercise 2, lines 123–172.
+
+## Stage 0 — The plan
+
+### The exercise as printed
+
+## Exercice 2 — Un enclos le long d'un mur
+
+### Partie A — Le prix du grillage
+
+Un éleveur veut acheter du grillage. Deux fournisseurs proposent :
+
+- fournisseur 1 : 7.5 dinars le mètre, livraison gratuite ;
+- fournisseur 2 : 6 dinars le mètre, plus 54 dinars de livraison.
+
+On note L la longueur de grillage achetée, en mètres (L > 0).
+
+1. a) Calculer le prix payé chez chaque fournisseur pour L = 30, puis pour L = 60.
+   b) Déterminer, suivant les valeurs de L, le fournisseur le plus avantageux.
+
+### Partie B — L'enclos
+
+L'éleveur achète 60 m de grillage. Il construit un enclos rectangulaire contre un long mur rectiligne : le côté le long du mur n'a pas besoin de grillage, les trois autres côtés sont faits avec les 60 m de grillage. On note x la longueur, en mètres, de chacun des deux côtés perpendiculaires au mur.
+
+1. a) Montrer que le côté parallèle au mur mesure 60 − 2x, puis que x ∈ ]0, 30[.
+   b) Montrer que l'aire de l'enclos, en m², est A(x) = −2x² + 60x.
+2. a) Écrire A(x) sous forme canonique.
+   b) En déduire l'aire maximale de l'enclos et ses dimensions dans ce cas.
+3. a) Déterminer les dimensions de l'enclos pour que son aire soit 352 m².
+   b) L'éleveur a 30 moutons et veut au moins 12 m² par mouton. Déterminer les valeurs de x possibles. On donne 2.236 < √5 < 2.237. Donner l'arrondi à 10⁻² des bornes obtenues.
+4. On note d la longueur d'une diagonale de l'enclos, en mètres.
+   a) Montrer que d² = 5x² − 240x + 3600.
+   b) Déterminer x pour que la diagonale mesure 30 m.
+   c) Montrer que d² = 5(x − 24)² + 720. En déduire la plus petite longueur possible de la diagonale et les dimensions de l'enclos correspondant.
+
+## Questions and board steps
+
+A.1.a asks for two quotations at each of two lengths. Separate boards let the student correct a length, a tariff or a delivery charge independently. B.3.b separates the exact set from the rounding calculation. B.4.c separates expansion, the lower bound for the square and the conversion to metres. Each board has one graph, a short plan, a method to reconstruct and two independent practice questions.
+
+| Paper | Question | Template | Student work in order |
+| --- | --- | --- | --- |
+| A.1.a.i | en2A1a1 | `fn_value` | `Pick 7.5×30` → `Write 7.5*30=225` → `Pick 225 D` |
+| A.1.a.ii | en2A1a2 | `fn_value` | `Pick 6×30+54` → `Write 6*30+54=234` → `Pick 234 D` |
+| A.1.a.iii | en2A1a3 | `fn_value` | `Pick 7.5×60` → `Write 7.5*60=450` → `Pick 450 D` |
+| A.1.a.iv | en2A1a4 | `fn_value` | `Pick 6×60+54` → `Write 6*60+54=414` → `Pick 414 D` |
+| A.1.b | en2A1b | `fn_equiv` | `Pick 6L+54<7.5L` → `Write L>36` → `Pick f<g, f=g, f>g` |
+| B.1.a | en2B1a | `fn_equiv` | `Pick 60-2x` → `Write x<30` → `Pick x∈]0;30[` |
+| B.1.b | en2B1b | `fn_rewrite` | `Pick x(60-2x)` → `Write x*(60-2*x)=60*x-2*x^2=-2*x^2+60*x` → `Pick A(x)=-2x²+60x` |
+| B.2.a | en2B2a | `fn_rewrite` | `Pick -2(x²-30x)` → `Write -2*(x-15)^2+450` → `Pick -2(x-15)²+450` |
+| B.2.b | en2B2b | `fn_relation` | `Pick -2(x-15)²≤0` → `Write -2*(x-15)^2+450<=450` → `Pick 450 m², 15 m × 30 m` |
+| B.3.a | en2B3a | `poly_roots` | `Write Δ'=(-15)^2-176=49` → `Write x1=15-7=8 et x2=15+7=22` → `Pick 8 m × 44 m, 22 m × 16 m` |
+| B.3.b.i | en2B3b1 | `poly_sign` | `Pick x²-30x+180≤0` → `Fill the sign table at 15 − 3√5 and 15 + 3√5 with + 0 − 0 +` → `Write S=[15-3*sqrt(5);15+3*sqrt(5)]` → `Pick [15-3√5;15+3√5]` |
+| B.3.b.ii | en2B3b2 | `num_bounds` | `Pick 15-3×2.237<15-3√5` → `Write 15-3*2.237=8.289<15-3*sqrt(5)<8.292=15-3*2.236` → `Write 15+3*2.236=21.708<15+3*sqrt(5)<21.711=15+3*2.237` → `Pick 8.29 m, 21.71 m` |
+| B.4.a | en2B4a | `fn_rewrite` | `Pick d²=x²+(60-2x)²` → `Write x^2+3600-240*x+4*x^2=5*x^2-240*x+3600` → `Pick d²=5x²-240x+3600` |
+| B.4.b | en2B4b | `fn_equiv` | `Pick 5x²-240x+3600=900` → `Write x=18` → `Pick x=18, 60-2×30=0` |
+| B.4.c.i | en2B4c1 | `fn_rewrite` | `Pick (x-24)²=x²-48x+576` → `Write 5*(x^2-48*x+576)+720=5*x^2-240*x+3600` → `Pick d²=5(x-24)²+720` |
+| B.4.c.ii | en2B4c2 | `fn_relation` | `Pick 5(x-24)²≥0` → `Write 5*(x-24)^2+720>=720` → `Pick x=24, d²=720` |
+| B.4.c.iii | en2B4c3 | `num_exact` | `Pick d≥√720` → `Write sqrt(720)=12*sqrt(5)` → `Pick 12√5 m, 24 m × 12 m` |
+
+### What decides each answer
+
+The diagrams in help use different numbers. The paper pins the actual three-sided fence in B and adds the diagonal in B.4. A picture illustrates a fact. The calculation establishes it.
+
+| Question | Established fact | Picture for help | Earlier questions |
+| --- | --- | --- | --- |
+| en2A1a1 | Pour 30 m chez le fournisseur 1, 7.5×30 = 225 D. | a price line through the origin (FunctionPlot) | — |
+| en2A1a2 | Pour 30 m chez le fournisseur 2, 6×30+54 = 234 D. | a price line with fixed delivery at its intercept (FunctionPlot) | — |
+| en2A1a3 | Pour 60 m chez le fournisseur 1, 7.5×60 = 450 D. | a price line through the origin (FunctionPlot) | — |
+| en2A1a4 | Pour 60 m chez le fournisseur 2, 6×60+54 = 414 D. | a price line with fixed delivery at its intercept (FunctionPlot) | — |
+| en2A1b | 6L + 54 < 7.5L ⇔ 54 < 1.5L ⇔ L > 36. Pour 0 < L < 36, le fournisseur 1 est moins cher. Pour L = 36, chacun demande 270 D. Pour L > 36, le fournisseur 2 est moins cher. Pour 60 m, le fournisseur 2 demande 414 D. | the difference of the prices crossing zero (FunctionPlot) | en2A1a1, en2A1a2, en2A1a3, en2A1a4 |
+| en2B1a | Le mur ferme un côté. Le grillage restant mesure 60 − x − x = 60 − 2x. Comme x > 0 et 60 − 2x > 0, on obtient 0 < x < 30. | a wall and three fenced edges (GeometryCanvas) and the remaining side reaching zero (FunctionPlot) | — |
+| en2B1b | L’aire en m² vaut A(x) = x(60 − 2x) = 60x − 2x² = −2x² + 60x. | a shaded rectangle (GeometryCanvas) | en2B1a |
+| en2B2a | A(x) = −2(x² − 30x) = −2((x − 15)² − 225) = −2(x − 15)² + 450. | a square with equal heights on either side of its centre (FunctionPlot) | en2B1b |
+| en2B2b | Comme −2(x − 15)² ≤ 0, A(x) ≤ 450. L’égalité a lieu uniquement pour x = 15, dans ]0, 30[. Le côté parallèle mesure 60 − 2 × 15 = 30 m. L’aire maximale est 450 m² pour 15 m sur 30 m. | a downward parabola with its highest point marked (FunctionPlot) | en2B2a, en2B1a |
+| en2B3a | −2x² + 60x = 352 ⇔ x² − 30x + 176 = 0. Δ' = (−15)² − 176 = 49. Les racines 8 et 22 sont dans ]0, 30[. Le côté parallèle vaut 44 m pour x = 8 et 16 m pour x = 22. Les rectangles mesurent 8 m sur 44 m ou 22 m sur 16 m. | a parabola meeting the axis twice (FunctionPlot) and a wall and three fenced edges (GeometryCanvas) | en2B1b, en2B1a |
+| en2B3b1 | Il faut au moins 30 × 12 = 360 m². En divisant par −2 on obtient x² − 30x + 180 ≤ 0. Δ' = 45. Les zéros sont 15 − 3√5 et 15 + 3√5. Le trinôme est négatif entre eux et nul aux bornes. Comme 3√5 < 9 < 15, les deux bornes sont dans ]0, 30[. Les largeurs possibles sont dans [15 − 3√5 ; 15 + 3√5]. | a sign table with two zeros (TableBuilder) | en2B1b, en2B1a |
+| en2B3b2 | 8.289 < 15 − 3√5 < 8.292 et 21.708 < 15 + 3√5 < 21.711. Les bornes arrondies au centième sont 8.29 m et 21.71 m. On conserve les bornes exactes pour les solutions. A(8.29) = A(21.71) = 359.9518 < 360. Au centimètre entier, les largeurs admissibles vont de 8.30 m à 21.70 m. | a decreasing line for subtraction (FunctionPlot) and an increasing line for addition (FunctionPlot) | en2B3b1 |
+| en2B4a | Par le théorème de Pythagore, d² = x² + (60 − 2x)² = x² + 3600 − 240x + 4x² = 5x² − 240x + 3600. | a dashed diagonal opposite the right angle (GeometryCanvas) and a square with equal heights on either side of its centre (FunctionPlot) | en2B1a |
+| en2B4b | Comme d est positive, d = 30 ⇔ d² = 900. On obtient x² − 48x + 540 = 0, soit (x − 18)(x − 30) = 0. Pour x = 30 le côté parallèle serait nul. Seul x = 18 convient, avec un côté parallèle de 24 m. | a dashed diagonal opposite the right angle (GeometryCanvas) and a parabola with two candidate roots (FunctionPlot) | en2B4a, en2B1a |
+| en2B4c1 | 5(x − 24)² + 720 = 5(x² − 48x + 576) + 720 = 5x² − 240x + 2880 + 720 = 5x² − 240x + 3600 = d². | a square with equal heights on either side of its centre (FunctionPlot) | en2B4a |
+| en2B4c2 | Comme 5(x − 24)² ≥ 0, d² ≥ 720. L’égalité est atteinte uniquement pour x = 24, dans ]0, 30[. | an upward parabola with its lowest point marked (FunctionPlot) | en2B4c1, en2B1a |
+| en2B4c3 | La racine carrée conserve l’ordre sur les nombres positifs. Le minimum de d est √720 = √(144 × 5) = 12√5 m ≈ 26.83 m. Pour x = 24, le côté parallèle mesure 60 − 2 × 24 = 12 m. L’enclos mesure 24 m sur 12 m. | an increasing square root curve (FunctionPlot) and a wall and three fenced edges (GeometryCanvas) | en2B4c2, en2B1a |
+
+### The numbers and their checks
+
+| Item | Engine calculation | Reference result |
+| --- | --- | --- |
+| A.1.a | `fnAt` on `7.5*x` and `6*x+54` at 30 and 60 | 225 D and 234 D, then 450 D and 414 D |
+| A.1.b | `fn_equiv` on positive L and `fnAt` on `54/(7.5-6)` | The first offer wins below 36 m. Both cost 270 D at 36 m. The second wins above 36 m. |
+| B.1 | `fn_equiv` on `60-2*x>0` and `fn_rewrite` on `x*(60-2*x)` | Both dimensions are positive for 0 < x < 30. A = −2x² + 60x. |
+| B.2 | `fn_rewrite` followed by `fn_relation` on the open domain | A = −2(x − 15)² + 450 ≤ 450. Equality occurs at 15 m by 30 m. |
+| B.3.a | `poly_roots` on `x^2-30*x+176` with reduced discriminant 49 | 8 × 44 = 22 × 16 = 352 m² |
+| B.3.b.i | `poly_sign` on `x^2-30*x+180<=0` with reduced discriminant 45 | 30 × 12 = 360 m². Both endpoints of [15 − 3√5, 15 + 3√5] qualify. |
+| B.3.b.ii | `num_bounds` from 2.236 < √5 < 2.237 | Lower endpoint between 8.289 and 8.292, upper between 21.708 and 21.711. Nearest hundredths are 8.29 and 21.71. Each gives 359.9518 m². At whole centimetres use 830 through 2170 cm inclusive. |
+| B.4.a | `fn_rewrite` on `x^2+(60-2*x)^2` | d² = 5x² − 240x + 3600 |
+| B.4.b | `fn_equiv` with both ends of (0,30) excluded | d² = 900 gives Δ′ = 36 after division by 5. Only 18 × 24 works. The other root 30 leaves zero length. |
+| B.4.c | `fn_rewrite`, `fn_relation`, `num_exact` | d² = 5(x − 24)² + 720 ≥ 720. Minimum d = 12√5 ≈ 26.83 m at 24 m by 12 m. |
+
+The solution and the script agree. The script checks the area at both rounded widths exactly. The supplied correction rounds that area to two decimal places.
+
+### Value calls
+
+The loader formats a non-integral rational as a fraction. The paper needs decimal points and trailing zeros. Each integer run in a decimal is therefore an engine value, with a literal point separating the runs. For example `\val{n8}.\val{n30}` renders as 8.30. Calculated decimal parts use scaled integers. The input quantities and the practice data use the identity function. The graph arguments independently check the complete expressions.
+
+| Value key | Engine call | Resolved integer |
+| --- | --- | ---: |
+| n0 | `fnAt(expr:x, 0)` | 0 |
+| n1 | `fnAt(expr:x, 1)` | 1 |
+| n2 | `fnAt(expr:x, 2)` | 2 |
+| n3 | `fnAt(expr:x, 3)` | 3 |
+| n4 | `fnAt(expr:x, 4)` | 4 |
+| n5 | `fnAt(expr:x, 5)` | 5 |
+| n6 | `fnAt(expr:x, 6)` | 6 |
+| n7 | `fnAt(expr:x, 7)` | 7 |
+| n8 | `fnAt(expr:15-sqrt(49), 0)` | 8 |
+| n9 | `fnAt(expr:x, 9)` | 9 |
+| n10 | `fnAt(expr:x, 10)` | 10 |
+| n11 | `fnAt(expr:x, 11)` | 11 |
+| n12 | `fnAt(expr:x, 12)` | 12 |
+| n13 | `fnAt(expr:x, 13)` | 13 |
+| n14 | `fnAt(expr:x, 14)` | 14 |
+| n15 | `fnAt(expr:60/4, 0)` | 15 |
+| n16 | `fnAt(expr:60-2*22, 0)` | 16 |
+| n17 | `fnAt(expr:x, 17)` | 17 |
+| n18 | `fnAt(expr:24-sqrt(24^2-540), 0)` | 18 |
+| n19 | `fnAt(expr:x, 19)` | 19 |
+| n20 | `fnAt(expr:x, 20)` | 20 |
+| n21 | `fnAt(expr:x, 21)` | 21 |
+| n22 | `fnAt(expr:15+sqrt(49), 0)` | 22 |
+| n24 | `fnAt(expr:240/(2*5), 0)` | 24 |
+| n26 | `fnAt(expr:floor(sqrt(720)), 0)` | 26 |
+| n29 | `fnAt(expr:floor(100*(15-3*sqrt(5))+0.5)-800, 0)` | 29 |
+| n30 | `fnAt(expr:x, 30)` | 30 |
+| n32 | `fnAt(expr:x, 32)` | 32 |
+| n36 | `fnAt(expr:54/(7.5-6), 0)` | 36 |
+| n42 | `fnAt(expr:x, 42)` | 42 |
+| n44 | `fnAt(expr:60-2*8, 0)` | 44 |
+| n45 | `fnAt(expr:15^2-180, 0)` | 45 |
+| n46 | `fnAt(expr:x, 46)` | 46 |
+| n48 | `fnAt(expr:240/5, 0)` | 48 |
+| n49 | `fnAt(expr:15^2-176, 0)` | 49 |
+| n51 | `fnAt(expr:x, 51)` | 51 |
+| n54 | `fnAt(expr:x, 54)` | 54 |
+| n55 | `fnAt(expr:x, 55)` | 55 |
+| n60 | `fnAt(expr:x, 60)` | 60 |
+| n70 | `fnAt(expr:x, 70)` | 70 |
+| n71 | `fnAt(expr:floor(100*(15+3*sqrt(5))+0.5)-2100, 0)` | 71 |
+| n81 | `fnAt(expr:x, 81)` | 81 |
+| n83 | `fnAt(expr:floor(100*sqrt(720)+0.5)-2600, 0)` | 83 |
+| n84 | `fnAt(expr:x, 84)` | 84 |
+| n108 | `fnAt(expr:x, 108)` | 108 |
+| n144 | `fnAt(expr:720/5, 0)` | 144 |
+| n176 | `fnAt(expr:352/2, 0)` | 176 |
+| n180 | `fnAt(expr:30*12/2, 0)` | 180 |
+| n200 | `fnAt(expr:x, 200)` | 200 |
+| n225 | `fnAt(expr:7.5*30, 0)` | 225 |
+| n234 | `fnAt(expr:6*30+54, 0)` | 234 |
+| n236 | `fnAt(expr:x, 236)` | 236 |
+| n237 | `fnAt(expr:x, 237)` | 237 |
+| n240 | `fnAt(expr:2*60*2, 0)` | 240 |
+| n270 | `fnAt(expr:7.5*36, 0)` | 270 |
+| n289 | `fnAt(expr:15000-3*2237-8000, 0)` | 289 |
+| n292 | `fnAt(expr:15000-3*2236-8000, 0)` | 292 |
+| n352 | `fnAt(expr:x, 352)` | 352 |
+| n359 | `fnAt(expr:floor(829*(6000-2*829)/10000), 0)` | 359 |
+| n360 | `fnAt(expr:30*12, 0)` | 360 |
+| n414 | `fnAt(expr:6*60+54, 0)` | 414 |
+| n450 | `fnAt(expr:7.5*60, 0)` | 450 |
+| n540 | `fnAt(expr:(3600-900)/5, 0)` | 540 |
+| n576 | `fnAt(expr:24^2, 0)` | 576 |
+| n645 | `fnAt(expr:x, 645)` | 645 |
+| n646 | `fnAt(expr:x, 646)` | 646 |
+| n708 | `fnAt(expr:15000+3*2236-21000, 0)` | 708 |
+| n711 | `fnAt(expr:15000+3*2237-21000, 0)` | 711 |
+| n720 | `fnAt(expr:3600-5*24^2, 0)` | 720 |
+| n732 | `fnAt(expr:x, 732)` | 732 |
+| n733 | `fnAt(expr:x, 733)` | 733 |
+| n900 | `fnAt(expr:30^2, 0)` | 900 |
+| n2880 | `fnAt(expr:5*24^2, 0)` | 2880 |
+| n3600 | `fnAt(expr:60^2, 0)` | 3600 |
+| n9518 | `fnAt(expr:829*(6000-2*829)-3590000, 0)` | 9518 |
+
+## Teaching decisions
+
+- The warm-up checks a fixed cost, a squared difference, multiplication by a negative number and the hypotenuse. Symbolic options work before value substitution.
+- Use capital L for length in the tariff comparison. A and d remain labels on the paper and in help. The board takes the expression in x. The opening of B.3.a explains the division by −2.
+- When the requested identity is printed, students must show an intermediate calculation. B.2.a asks them to find the canonical form independently. In B.3.b.ii each chain shows where its bounds come from.
+- For B.2.b the width perpendicular to the wall comes first. For B.4.b the line solver works inside the open domain. A conclusion card explains why the discarded root fails.
+- For B.3.b distinguish a rounded description of the endpoints from feasible widths measured to whole centimetres. The exact closed interval is the answer.
+- The six skills are `affine-functions`, `inequalities`, `polynomials`, `sign-of-product`, `pythagore-theorem` and `radicals`. The same explanations cover a named wrong formula and its corresponding choice. Expression errors use `mut.en2_` identifiers.
+
+## What is new for the app
+
+All 17 questions use existing components and templates. No new template, engine operation, argument or schema is needed. There are no pending « Bientôt » questions.
+
+## Review
+
+The draft covers stages 1–3. The two exercise tests load it directly so they work before registration. The play test checks both distractors, recovery, help, successful calculations, the recipe and both practices for every question. The content tests compare displayed answers with the constraints and check the links between help and errors.
+
+A Tunisian teacher still needs to review the Derja. In particular, check the local choices for the enclosure, mesh and a side whose length reaches zero. Registration, the catalogue summary and simulator review belong to the next stages.
+````

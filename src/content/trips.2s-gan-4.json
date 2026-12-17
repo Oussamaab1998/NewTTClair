@@ -1,0 +1,1599 @@
+{
+  "exerciseId": "2s-gan-4",
+  "contentVersion": "2s-gan-4-0.1.0",
+  "reviewed": false,
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحدّدو "
+        },
+        {
+          "fr": "le cercle"
+        },
+        {
+          "ar": "، ندرسو "
+        },
+        {
+          "fr": "la médiatrice"
+        },
+        {
+          "ar": " و نستعملو "
+        },
+        {
+          "fr": "la tangente"
+        },
+        {
+          "ar": " باش نفهمو شكل المثلّث."
+        }
+      ],
+      "simple": "Construisons le cercle et la médiatrice du diamètre puis utilisons la tangente pour étudier le triangle."
+    },
+    "questions": [
+      {
+        "id": "gan4Q1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو وسط "
+            },
+            {
+              "fr": "le diamètre"
+            },
+            {
+              "ar": " و الطولين."
+            }
+          ],
+          "simple": "Trouver le centre et distinguer les deux longueurs."
+        }
+      },
+      {
+        "id": "gan4Q1b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نمرو من المسافة للوسط لزوز كتابات لنفس "
+            },
+            {
+              "fr": "cercle"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Passer de la distance au centre aux deux formes du cercle."
+        }
+      },
+      {
+        "id": "gan4Q2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نتثبّتو من بلاصة "
+            },
+            {
+              "fr": "C"
+            },
+            {
+              "ar": " و نفسّرو الزاوية القائمة."
+            }
+          ],
+          "simple": "Vérifier la position de C puis justifier l’angle droit."
+        }
+      },
+      {
+        "id": "gan4Q2b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو اتجاه المستقيم و معادلة متاعو."
+            }
+          ],
+          "simple": "Trouver la direction de la droite et une équation cartésienne."
+        }
+      },
+      {
+        "id": "gan4Q2c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبتو التعامد و نستعملو الوسط للمقارنة بين المسافتين."
+            }
+          ],
+          "simple": "Justifier la perpendicularité puis utiliser le milieu pour comparer les distances."
+        }
+      },
+      {
+        "id": "gan4Q3a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو معادلة "
+            },
+            {
+              "fr": "la tangente"
+            },
+            {
+              "ar": " في نقطة التماس."
+            }
+          ],
+          "simple": "Trouver l’équation de la tangente au point de contact."
+        }
+      },
+      {
+        "id": "gan4Q3b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نفرّقو بين بلاصة "
+            },
+            {
+              "fr": "E"
+            },
+            {
+              "ar": " بالنسبة للمستقيم و بالنسبة لـ "
+            },
+            {
+              "fr": "le cercle"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Distinguer la position de E par rapport à la droite et au cercle."
+        }
+      },
+      {
+        "id": "gan4Q3c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقيسو الضلع و نثبتو نوع المثلّث بحجّتين."
+            }
+          ],
+          "simple": "Mesurer le côté et justifier la nature du triangle par deux arguments."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "gan4Q1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "A(-1;-3),\\quad B(5;5)"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو وسط "
+            },
+            {
+              "fr": "le diamètre"
+            },
+            {
+              "ar": " و الطولين."
+            }
+          ],
+          "simple": "Trouver le centre et distinguer les deux longueurs."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو دور الطرفين"
+              }
+            ],
+            "simple": "Repérer le rôle des extrémités"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو دور الطرفين"
+              }
+            ],
+            "simple": "Repérer le rôle des extrémités"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "ناخذو المعدّل على كلّ محور"
+              }
+            ],
+            "simple": "Prendre la moyenne sur chaque axe"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "ناخذو المعدّل على كلّ محور"
+              }
+            ],
+            "simple": "Prendre la moyenne sur chaque axe"
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نقيسو "
+              },
+              {
+                "fr": "le diamètre"
+              }
+            ],
+            "simple": "Mesurer le diamètre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقيسو "
+              },
+              {
+                "fr": "le diamètre"
+              }
+            ],
+            "simple": "Mesurer le diamètre"
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "نستخرجو "
+              },
+              {
+                "fr": "le rayon"
+              }
+            ],
+            "simple": "Passer au rayon"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستخرجو "
+              },
+              {
+                "fr": "le rayon"
+              }
+            ],
+            "simple": "Passer au rayon"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو من الطولين"
+              }
+            ],
+            "simple": "Contrôler les longueurs"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "الطولين الصغار كيف كيف خاطر اللي في الوسط هو "
+            },
+            {
+              "fr": "le milieu"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Les deux petites longueurs sont égales grâce au milieu."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "gan4Q1b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "I(2;1),\\quad r=5"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "I(2;1)"
+          },
+          "carried": {
+            "from": "gan4Q1a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "IA=5"
+          },
+          "carried": {
+            "from": "gan4Q1a",
+            "node": "coords3"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نمرو من المسافة للوسط لزوز كتابات لنفس "
+            },
+            {
+              "fr": "cercle"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Passer de la distance au centre aux deux formes du cercle."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نربطو كلّ نقطة بالوسط"
+              }
+            ],
+            "simple": "Relier un point du cercle au centre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نربطو كلّ نقطة بالوسط"
+              }
+            ],
+            "simple": "Relier un point du cercle au centre"
+          }
+        },
+        {
+          "card": "c_equation",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحافظو على "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": "ين"
+              }
+            ],
+            "simple": "Garder les deux carrés"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحافظو على "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": "ين"
+              }
+            ],
+            "simple": "Garder les deux carrés"
+          }
+        },
+        {
+          "card": "c_equation2",
+          "title": {
+            "ar": [
+              {
+                "ar": "ننشرو و نرتّبو الحدود"
+              }
+            ],
+            "simple": "Développer et regrouper"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "ننشرو و نرتّبو الحدود"
+              }
+            ],
+            "simple": "Développer et regrouper"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراجعو بنقطة معطاة"
+              }
+            ],
+            "simple": "Tester un point connu"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض العدد بإشارتو بين "
+            },
+            {
+              "fr": "parenthèses"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Substitue chaque nombre avec son signe entre parenthèses."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "gan4Q2a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "I(2;1),\\quad r=5,\\quad C(-2;4)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "I(2;1)"
+          },
+          "carried": {
+            "from": "gan4Q1a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "IA=5"
+          },
+          "carried": {
+            "from": "gan4Q1a",
+            "node": "coords3"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نتثبّتو من بلاصة "
+            },
+            {
+              "fr": "C"
+            },
+            {
+              "ar": " و نفسّرو الزاوية القائمة."
+            }
+          ],
+          "simple": "Vérifier la position de C puis justifier l’angle droit."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو اختبار الانتماء"
+              }
+            ],
+            "simple": "Choisir le test d’appartenance"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو اختبار الانتماء"
+              }
+            ],
+            "simple": "Choisir le test d’appartenance"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو البعد على الوسط"
+              }
+            ],
+            "simple": "Mesurer la distance au centre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو البعد على الوسط"
+              }
+            ],
+            "simple": "Mesurer la distance au centre"
+          }
+        },
+        {
+          "card": "c_claim",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعيّنو الزاوية المقابلة لـ "
+              },
+              {
+                "fr": "le diamètre"
+              }
+            ],
+            "simple": "Repérer l’angle opposé au diamètre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعيّنو الزاوية المقابلة لـ "
+              },
+              {
+                "fr": "le diamètre"
+              }
+            ],
+            "simple": "Repérer l’angle opposé au diamètre"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو الزاوية بالنظرية"
+              }
+            ],
+            "simple": "Justifier par le théorème"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "تثبّت من موقع الراس الثالث زادة."
+            }
+          ],
+          "simple": "Vérifie aussi la position du troisième sommet."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "gan4Q2b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "I(2;1),\\quad C(-2;4)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "I(2;1)"
+          },
+          "carried": {
+            "from": "gan4Q1a",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو اتجاه المستقيم و معادلة متاعو."
+            }
+          ],
+          "simple": "Trouver la direction de la droite et une équation cartésienne."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعيّنو "
+              },
+              {
+                "fr": "un vecteur directeur"
+              }
+            ],
+            "simple": "Choisir un vecteur directeur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعيّنو "
+              },
+              {
+                "fr": "un vecteur directeur"
+              }
+            ],
+            "simple": "Choisir un vecteur directeur"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "نتبعو السهم من الوسط"
+              }
+            ],
+            "simple": "Partir du centre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتبعو السهم من الوسط"
+              }
+            ],
+            "simple": "Partir du centre"
+          }
+        },
+        {
+          "card": "c_equation",
+          "title": {
+            "ar": [
+              {
+                "ar": "نستعملو شرط "
+              },
+              {
+                "fr": "la colinéarité"
+              }
+            ],
+            "simple": "Annuler le déterminant"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو شرط "
+              },
+              {
+                "fr": "la colinéarité"
+              }
+            ],
+            "simple": "Annuler le déterminant"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو بالنقطتين"
+              }
+            ],
+            "simple": "Contrôler les deux points"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض في نفس العبارة من غير ما تبدّل المعاملات."
+            }
+          ],
+          "simple": "Garde les mêmes coefficients pour chaque substitution."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "gan4Q2c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "A(-1;-3),\\quad B(5;5),\\quad \\overrightarrow{IC}=(-4;3)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "I(2;1)"
+          },
+          "carried": {
+            "from": "gan4Q1a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\overrightarrow{IC}=(-4;3)"
+          },
+          "carried": {
+            "from": "gan4Q2b",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبتو التعامد و نستعملو الوسط للمقارنة بين المسافتين."
+            }
+          ],
+          "simple": "Justifier la perpendicularité puis utiliser le milieu pour comparer les distances."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو اختبار التعامد"
+              }
+            ],
+            "simple": "Choisir le test d’orthogonalité"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو اختبار التعامد"
+              }
+            ],
+            "simple": "Choisir le test d’orthogonalité"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو تنقّل "
+              },
+              {
+                "fr": "le diamètre"
+              }
+            ],
+            "simple": "Calculer le déplacement sur le diamètre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو تنقّل "
+              },
+              {
+                "fr": "le diamètre"
+              }
+            ],
+            "simple": "Calculer le déplacement sur le diamètre"
+          }
+        },
+        {
+          "card": "c_claim",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو المجموع و نكتبو العلاقة"
+              }
+            ],
+            "simple": "Tester la somme et conclure"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو المجموع و نكتبو العلاقة"
+              }
+            ],
+            "simple": "Tester la somme et conclure"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو الوسط مع التعامد"
+              }
+            ],
+            "simple": "Associer milieu et perpendicularité"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "كلّ نقطة عليها تبعد نفس المسافة على الطرفين."
+            }
+          ],
+          "simple": "Tout point de cette droite est à égale distance des extrémités."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "gan4Q3a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "I(2;1),\\quad C(-2;4),\\quad \\overrightarrow{IC}=(-4;3)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "IC=5"
+          },
+          "carried": {
+            "from": "gan4Q2a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "\\overrightarrow{IC}=(-4;3)"
+          },
+          "carried": {
+            "from": "gan4Q2b",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو معادلة "
+            },
+            {
+              "fr": "la tangente"
+            },
+            {
+              "ar": " في نقطة التماس."
+            }
+          ],
+          "simple": "Trouver l’équation de la tangente au point de contact."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو "
+              },
+              {
+                "fr": "un vecteur normal"
+              }
+            ],
+            "simple": "Choisir un vecteur normal"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو "
+              },
+              {
+                "fr": "un vecteur normal"
+              }
+            ],
+            "simple": "Choisir un vecteur normal"
+          }
+        },
+        {
+          "card": "c_equation",
+          "title": {
+            "ar": [
+              {
+                "ar": "نفرضو المرور بنقطة التماس"
+              }
+            ],
+            "simple": "Imposer le passage au contact"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفرضو المرور بنقطة التماس"
+              }
+            ],
+            "simple": "Imposer le passage au contact"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو من الثابت"
+              }
+            ],
+            "simple": "Contrôler la constante"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض بنقطة التماس موش بالوسط."
+            }
+          ],
+          "simple": "Substitue le contact plutôt que le centre."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "gan4Q3b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "T:\\ -4x+3y-20=0,\\quad E(1;8),\\ I(2;1)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "-4x+3y-20=0"
+          },
+          "carried": {
+            "from": "gan4Q3a",
+            "node": "equation"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "I(2;1)"
+          },
+          "carried": {
+            "from": "gan4Q1a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "IA=5"
+          },
+          "carried": {
+            "from": "gan4Q1a",
+            "node": "coords3"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نفرّقو بين بلاصة "
+            },
+            {
+              "fr": "E"
+            },
+            {
+              "ar": " بالنسبة للمستقيم و بالنسبة لـ "
+            },
+            {
+              "fr": "le cercle"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Distinguer la position de E par rapport à la droite et au cercle."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نفرّقو بين الزوز اختبارات"
+              }
+            ],
+            "simple": "Distinguer les deux tests"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفرّقو بين الزوز اختبارات"
+              }
+            ],
+            "simple": "Distinguer les deux tests"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعوّضو في معادلة المستقيم"
+              }
+            ],
+            "simple": "Substituer dans l’équation de la droite"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو في معادلة المستقيم"
+              }
+            ],
+            "simple": "Substituer dans l’équation de la droite"
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو البعد على الوسط"
+              }
+            ],
+            "simple": "Calculer la distance au centre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو البعد على الوسط"
+              }
+            ],
+            "simple": "Calculer la distance au centre"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارنو المسافة بـ "
+              },
+              {
+                "fr": "le rayon"
+              }
+            ],
+            "simple": "Comparer la distance au rayon"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "للأطوال تنجم تقارن "
+            },
+            {
+              "fr": "le carré"
+            },
+            {
+              "ar": "ات مباشرة."
+            }
+          ],
+          "simple": "Pour des distances, compare directement les carrés."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "gan4Q3c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "I(2;1),\\quad C(-2;4),\\quad E(1;8)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "IC=5"
+          },
+          "carried": {
+            "from": "gan4Q2a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "-4x+3y-20=0"
+          },
+          "carried": {
+            "from": "gan4Q3a",
+            "node": "equation"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "E\\in T"
+          },
+          "carried": {
+            "from": "gan4Q3b",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقيسو الضلع و نثبتو نوع المثلّث بحجّتين."
+            }
+          ],
+          "simple": "Mesurer le côté et justifier la nature du triangle par deux arguments."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو الزاوية القائمة"
+              }
+            ],
+            "simple": "Localiser l’angle droit"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو الزاوية القائمة"
+              }
+            ],
+            "simple": "Localiser l’angle droit"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "نقيسو الضلع على "
+              },
+              {
+                "fr": "la tangente"
+              }
+            ],
+            "simple": "Mesurer le côté sur la tangente"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقيسو الضلع على "
+              },
+              {
+                "fr": "la tangente"
+              }
+            ],
+            "simple": "Mesurer le côté sur la tangente"
+          }
+        },
+        {
+          "card": "c_claim",
+          "title": {
+            "ar": [
+              {
+                "ar": "نسمّيو المثلّث بالصفتين"
+              }
+            ],
+            "simple": "Nommer les deux propriétés du triangle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نسمّيو المثلّث بالصفتين"
+              }
+            ],
+            "simple": "Nommer les deux propriétés du triangle"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نربطو كلّ صفة بحجّتها"
+              }
+            ],
+            "simple": "Associer chaque propriété à sa raison"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عطي حجّة لكلّ صفة."
+            }
+          ],
+          "simple": "Associe une justification à chaque propriété."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1087 @@
+{
+  "exerciseId": "2s-gen-2",
+  "contentVersion": "2s-gen-2-0.1.0",
+  "reviewed": false,
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحسبو المساحات و نتبعو كيفاش تتبدّل باش نلقاو أصغر مساحة."
+        }
+      ],
+      "simple": "Calculons les aires et suivons leur variation pour trouver le minimum."
+    },
+    "questions": [
+      {
+        "id": "ge2Q1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الطول الباقي و مساحة "
+            },
+            {
+              "fr": "le carré intérieur"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Trouver la longueur restante et l’aire du carré intérieur."
+        }
+      },
+      {
+        "id": "ge2Q1b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو المساحة الجملية للمثلّثات."
+            }
+          ],
+          "simple": "Trouver l’aire totale des triangles."
+        }
+      },
+      {
+        "id": "ge2Q1c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نفسّرو علاش المجموع يبقى ثابت."
+            }
+          ],
+          "simple": "Expliquer pourquoi la somme reste constante."
+        }
+      },
+      {
+        "id": "ge2Q2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نكتبو الفرق بين زوز صور في شكل جداء."
+            }
+          ],
+          "simple": "Écrire la différence de deux images sous forme de produit."
+        }
+      },
+      {
+        "id": "ge2Q2b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقراو اتجاه التغيّر من إشارة الفرق."
+            }
+          ],
+          "simple": "Lire le sens de variation grâce au signe de la différence."
+        }
+      },
+      {
+        "id": "ge2Q3a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو أصغر مساحة و وين تجي كلّ نقطة."
+            }
+          ],
+          "simple": "Trouver la plus petite aire et la position de chaque point."
+        }
+      },
+      {
+        "id": "ge2Q3b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو قداش تمثّل أصغر مساحة من المساحة الكلّ."
+            }
+          ],
+          "simple": "Trouver la fraction de l’aire totale occupée au minimum."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "ge2Q1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "AM=DQ=x,\\quad AD=6,\\quad S(x)=MQ^2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الطول الباقي و مساحة "
+            },
+            {
+              "fr": "le carré intérieur"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Trouver la longueur restante et l’aire du carré intérieur."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو الضلعين المتعامدين"
+              }
+            ],
+            "simple": "Repérer les côtés perpendiculaires"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو الضلعين المتعامدين"
+              }
+            ],
+            "simple": "Repérer les côtés perpendiculaires"
+          }
+        },
+        {
+          "card": "c_rewrite",
+          "title": {
+            "ar": [
+              {
+                "ar": "ننشرو مربّع الفرق"
+              }
+            ],
+            "simple": "Développer le carré de la différence"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "ننشرو مربّع الفرق"
+              }
+            ],
+            "simple": "Développer le carré de la différence"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو في طرفي "
+              },
+              {
+                "fr": "l’intervalle"
+              }
+            ],
+            "simple": "Contrôler les deux extrémités"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "جرّب الزوز أطراف في العبارة."
+            }
+          ],
+          "simple": "Teste les deux bornes dans la formule."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "ge2Q1b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "AM=x,\\quad AQ=6-x,\\quad T(x)\\ \\text{en cm}^2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "MQ^2=x^2+(6-x)^2"
+          },
+          "carried": {
+            "from": "ge2Q1a",
+            "node": "rewrite_line"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو المساحة الجملية للمثلّثات."
+            }
+          ],
+          "simple": "Trouver l’aire totale des triangles."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو مساحة مثلّث واحد"
+              }
+            ],
+            "simple": "Évaluer l’aire d’un triangle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مساحة مثلّث واحد"
+              }
+            ],
+            "simple": "Évaluer l’aire d’un triangle"
+          }
+        },
+        {
+          "card": "c_rewrite",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعدّو الأركان و ننشرو"
+              }
+            ],
+            "simple": "Compter les coins et développer"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّو الأركان و ننشرو"
+              }
+            ],
+            "simple": "Compter les coins et développer"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو علاش نضربو"
+              }
+            ],
+            "simple": "Justifier le multiplicateur"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "دوران الرسم ما يبدّلش الأطوال."
+            }
+          ],
+          "simple": "Une rotation conserve les longueurs."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "ge2Q1c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "S(x)=2x^2-12x+36,\\quad T(x)=12x-2x^2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "S(x)=2x^2-12x+36"
+          },
+          "carried": {
+            "from": "ge2Q1a",
+            "node": "rewrite_line"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "T(x)=12x-2x^2"
+          },
+          "carried": {
+            "from": "ge2Q1b",
+            "node": "rewrite_line"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نفسّرو علاش المجموع يبقى ثابت."
+            }
+          ],
+          "simple": "Expliquer pourquoi la somme reste constante."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو العملية بين المساحتين"
+              }
+            ],
+            "simple": "Choisir l’opération entre les aires"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو العملية بين المساحتين"
+              }
+            ],
+            "simple": "Choisir l’opération entre les aires"
+          }
+        },
+        {
+          "card": "c_rewrite",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحّيو كلّ حدّ مع المعاكس متاعو"
+              }
+            ],
+            "simple": "Annuler les termes opposés"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحّيو كلّ حدّ مع المعاكس متاعو"
+              }
+            ],
+            "simple": "Annuler les termes opposés"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نربطو النتيجة بالرسم"
+              }
+            ],
+            "simple": "Interpréter sur la figure"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "الحدود المشتركة ما عندهاش مساحة."
+            }
+          ],
+          "simple": "Les frontières communes ont une aire nulle."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "ge2Q2a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "f(x)=S(x)=2x^2-12x+36"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "S(x)=2x^2-12x+36"
+          },
+          "carried": {
+            "from": "ge2Q1a",
+            "node": "rewrite_line"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نكتبو الفرق بين زوز صور في شكل جداء."
+            }
+          ],
+          "simple": "Écrire la différence de deux images sous forme de produit."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نوزّعو الناقص على الصورة الثانية"
+              }
+            ],
+            "simple": "Distribuer le signe moins"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نوزّعو الناقص على الصورة الثانية"
+              }
+            ],
+            "simple": "Distribuer le signe moins"
+          }
+        },
+        {
+          "card": "c_compute",
+          "title": {
+            "ar": [
+              {
+                "ar": "نخرّجو الفرق في شكل "
+              },
+              {
+                "fr": "facteur"
+              }
+            ],
+            "simple": "Mettre la différence en facteur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نخرّجو الفرق في شكل "
+              },
+              {
+                "fr": "facteur"
+              }
+            ],
+            "simple": "Mettre la différence en facteur"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو وقت اللي الصور تتساوى"
+              }
+            ],
+            "simple": "Contrôler les cas d’égalité"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "كلّ احتمال وحدو يكفي."
+            }
+          ],
+          "simple": "Chaque possibilité suffit à elle seule."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "ge2Q2b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "f(x)=S(x)=2x^2-12x+36,\\quad f(a)-f(b)=2(a-b)(a+b-6)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "f(a)-f(b)=2(a-b)(a+b-6)"
+          },
+          "carried": {
+            "from": "ge2Q2a",
+            "node": "lines"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقراو اتجاه التغيّر من إشارة الفرق."
+            }
+          ],
+          "simple": "Lire le sens de variation grâce au signe de la différence."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_sign",
+          "title": {
+            "ar": [
+              {
+                "ar": "نقارنو الصور قبل الوسط"
+              }
+            ],
+            "simple": "Comparer les images à gauche"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارنو الصور قبل الوسط"
+              }
+            ],
+            "simple": "Comparer les images à gauche"
+          }
+        },
+        {
+          "card": "c_sign2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نقارنو الصور بعد الوسط"
+              }
+            ],
+            "simple": "Comparer les images à droite"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارنو الصور بعد الوسط"
+              }
+            ],
+            "simple": "Comparer les images à droite"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكمّلو "
+              },
+              {
+                "fr": "le tableau"
+              },
+              {
+                "ar": " ب"
+              },
+              {
+                "fr": "les valeurs"
+              },
+              {
+                "ar": " و السهام"
+              }
+            ],
+            "simple": "Placer les valeurs et les flèches"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض عند الطرفين و وين يتبدّل الاتجاه."
+            }
+          ],
+          "simple": "Évalue aux bornes et au changement de sens."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "ge2Q3a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "f(x)=S(x)=2x^2-12x+36,\\quad x\\in[0,6]"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "S(x)=2x^2-12x+36"
+          },
+          "carried": {
+            "from": "ge2Q1a",
+            "node": "rewrite_line"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو أصغر مساحة و وين تجي كلّ نقطة."
+            }
+          ],
+          "simple": "Trouver la plus petite aire et la position de chaque point."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_rewrite",
+          "title": {
+            "ar": [
+              {
+                "ar": "نكتبو الفرق باستعمال مربّع"
+              }
+            ],
+            "simple": "Faire apparaître un carré"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو الفرق باستعمال مربّع"
+              }
+            ],
+            "simple": "Faire apparaître un carré"
+          }
+        },
+        {
+          "card": "c_compare",
+          "title": {
+            "ar": [
+              {
+                "ar": "نستعملو إشارة "
+              },
+              {
+                "fr": "le carré"
+              }
+            ],
+            "simple": "Utiliser le signe du carré"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو إشارة "
+              },
+              {
+                "fr": "le carré"
+              }
+            ],
+            "simple": "Utiliser le signe du carré"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو وين تتحقّق المساواة"
+              }
+            ],
+            "simple": "Situer le cas d’égalité"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "الطول بالسنتيمتر و المساحة بالسنتيمتر "
+            },
+            {
+              "fr": "carré"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Une longueur se mesure en cm et une aire en cm²."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "ge2Q3b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "f(3)=S(3)=18,\\quad A_{ABCD}=36"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "S(3)=18"
+          },
+          "carried": {
+            "from": "ge2Q3a",
+            "node": "relation"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "A_{ABCD}=36"
+          },
+          "carried": {
+            "from": "ge2Q1c",
+            "node": "rewrite_line"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو قداش تمثّل أصغر مساحة من المساحة الكلّ."
+            }
+          ],
+          "simple": "Trouver la fraction de l’aire totale occupée au minimum."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو زوز مساحات بنفس الوحدة"
+              }
+            ],
+            "simple": "Choisir deux aires de même unité"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو زوز مساحات بنفس الوحدة"
+              }
+            ],
+            "simple": "Choisir deux aires de même unité"
+          }
+        },
+        {
+          "card": "c_compute",
+          "title": {
+            "ar": [
+              {
+                "ar": "نبسّطو الكسر"
+              }
+            ],
+            "simple": "Réduire la fraction"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نبسّطو الكسر"
+              }
+            ],
+            "simple": "Réduire la fraction"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو النسبة في الرسم"
+              }
+            ],
+            "simple": "Interpréter la fraction"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "قارن الوسط بالأركان الكلّ مع بعضهم."
+            }
+          ],
+          "simple": "Compare le centre à l’ensemble des coins."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    }
+  }
+}

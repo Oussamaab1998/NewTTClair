@@ -1,0 +1,2259 @@
+{
+  "exerciseId": "4s-ct-cpx-2",
+  "reviewed": false,
+  "contentVersion": "4s-ct-cpx-2-0.1.0",
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحلّو معادلة، نستعملو الحلول باش نبنيو مستطيل و نتثبّتو من الدائرة."
+        }
+      ],
+      "simple": "Résolvons l’équation, construisons le rectangle avec ses racines puis vérifions le cercle."
+    },
+    "questions": [
+      {
+        "id": "cx2Q1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نعوّضو في كثير الحدود و نشوفو النتيجة."
+            }
+          ],
+          "simple": "Tester la racine proposée par substitution."
+        }
+      },
+      {
+        "id": "cx2Q1b1",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو المعامل الأوّل بالمقارنة."
+            }
+          ],
+          "simple": "Identifier le premier coefficient par comparaison."
+        }
+      },
+      {
+        "id": "cx2Q1b2",
+        "says": {
+          "ar": [
+            {
+              "ar": "نستعملو الحدّ الثابت باش نلقاو المعامل الثاني."
+            }
+          ],
+          "simple": "Identifier le second coefficient avec le terme constant."
+        }
+      },
+      {
+        "id": "cx2Q1b3",
+        "says": {
+          "ar": [
+            {
+              "ar": "نتثبّتو من المعامل اللي ما استعملناهوش."
+            }
+          ],
+          "simple": "Tester la cohérence du coefficient restant."
+        }
+      },
+      {
+        "id": "cx2Q1b4",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحطّو المعاملات في حاصل الضرب."
+            }
+          ],
+          "simple": "Reconstruire le produit avec les coefficients obtenus."
+        }
+      },
+      {
+        "id": "cx2Q1c1",
+        "says": {
+          "ar": [
+            {
+              "ar": "نفكّو "
+            },
+            {
+              "fr": "le carré"
+            },
+            {
+              "ar": " و نستعملو خاصيّة الوحدة التخيّليّة."
+            }
+          ],
+          "simple": "Développer le carré en utilisant l’unité imaginaire."
+        }
+      },
+      {
+        "id": "cx2Q1c2",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الزوز حلول متاع العامل الثاني."
+            }
+          ],
+          "simple": "Trouver les deux racines du second facteur."
+        }
+      },
+      {
+        "id": "cx2Q1c3",
+        "says": {
+          "ar": [
+            {
+              "ar": "نرجعو للعاملين باش ما يضيع حتّى حلّ."
+            }
+          ],
+          "simple": "Réunir les solutions des deux facteurs."
+        }
+      },
+      {
+        "id": "cx2Q2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو الزاوية عند "
+            },
+            {
+              "fr": "B"
+            },
+            {
+              "ar": " بالضرب في المرافق."
+            }
+          ],
+          "simple": "Tester l’angle en B par un produit avec le conjugué."
+        }
+      },
+      {
+        "id": "cx2Q2b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نكمّلو الشكل بوسط القطرين."
+            }
+          ],
+          "simple": "Construire le quatrième sommet par le milieu des diagonales."
+        }
+      },
+      {
+        "id": "cx2Q2c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحوّلو الفوارق لأطوال و نلقاو المساحة."
+            }
+          ],
+          "simple": "Passer des différences aux longueurs pour obtenir l’aire."
+        }
+      },
+      {
+        "id": "cx2Q3a1",
+        "says": {
+          "ar": [
+            {
+              "ar": "نكتبو الشرط بالمسافة و نحدّدو المركز و الشعاع."
+            }
+          ],
+          "simple": "Lire le centre et le rayon dans une condition de distance."
+        }
+      },
+      {
+        "id": "cx2Q3a2",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارنو المركز و الشعاع مع طرفي القطر."
+            }
+          ],
+          "simple": "Relier le centre et le rayon aux extrémités du diamètre."
+        }
+      },
+      {
+        "id": "cx2Q3b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو نفس الشرط في الزوز رؤوس."
+            }
+          ],
+          "simple": "Tester la condition sur chacun des deux sommets."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "cx2Q1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "P(z)=z^3-(3+4i)z^2+(-1+10i)z+3-6i"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نعوّضو في كثير الحدود و نشوفو النتيجة."
+            }
+          ],
+          "simple": "Tester la racine proposée par substitution."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو شرط الحلّ"
+              }
+            ],
+            "simple": "Choisir le critère de racine"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو شرط الحلّ"
+              }
+            ],
+            "simple": "Choisir le critère de racine"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو بعد التعويض"
+              }
+            ],
+            "simple": "Évaluer après substitution"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو بعد التعويض"
+              }
+            ],
+            "simple": "Évaluer après substitution"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستنتجو العامل"
+              }
+            ],
+            "simple": "En déduire un facteur"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نستنتجو العامل"
+            }
+          ],
+          "simple": "En déduire un facteur"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q1b1": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "P(z)=z^3-(3+4i)z^2+(-1+10i)z+3-6i"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "P(1)=0"
+          },
+          "carried": {
+            "from": "cx2Q1a",
+            "node": "cx1"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو المعامل الأوّل بالمقارنة."
+            }
+          ],
+          "simple": "Identifier le premier coefficient par comparaison."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نوزّعو و نرتّبو"
+              }
+            ],
+            "simple": "Développer et ordonner"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نوزّعو و نرتّبو"
+              }
+            ],
+            "simple": "Développer et ordonner"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نقارنو معامل "
+              },
+              {
+                "fr": "le carré"
+              }
+            ],
+            "simple": "Comparer les coefficients de degré deux"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارنو معامل "
+              },
+              {
+                "fr": "le carré"
+              }
+            ],
+            "simple": "Comparer les coefficients de degré deux"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو بالتعويض"
+              }
+            ],
+            "simple": "Contrôler par substitution"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نتثبّتو بالتعويض"
+            }
+          ],
+          "simple": "Contrôler par substitution"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q1b2": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "P(z)=z^3-(3+4i)z^2+(-1+10i)z+3-6i"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "a=-2-4i"
+          },
+          "carried": {
+            "from": "cx2Q1b1",
+            "node": "cx1"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نستعملو الحدّ الثابت باش نلقاو المعامل الثاني."
+            }
+          ],
+          "simple": "Identifier le second coefficient avec le terme constant."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نقراو الثابت"
+              }
+            ],
+            "simple": "Lire le terme constant"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو الثابت"
+              }
+            ],
+            "simple": "Lire le terme constant"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نبدّلو إشارة العدد الكلّ"
+              }
+            ],
+            "simple": "Prendre l’opposé du nombre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نبدّلو إشارة العدد الكلّ"
+              }
+            ],
+            "simple": "Prendre l’opposé du nombre"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو بالصفر"
+              }
+            ],
+            "simple": "Contrôler avec zéro"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نعوّضو بالصفر"
+            }
+          ],
+          "simple": "Contrôler avec zéro"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q1b3": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "P(z)=z^3-(3+4i)z^2+(-1+10i)z+3-6i"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "a=-2-4i"
+          },
+          "carried": {
+            "from": "cx2Q1b1",
+            "node": "cx1"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "b=-3+6i"
+          },
+          "carried": {
+            "from": "cx2Q1b2",
+            "node": "cx1"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نتثبّتو من المعامل اللي ما استعملناهوش."
+            }
+          ],
+          "simple": "Tester la cohérence du coefficient restant."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو شنوّة يضرب في "
+              },
+              {
+                "fr": "z"
+              }
+            ],
+            "simple": "Repérer les contributions en z"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو شنوّة يضرب في "
+              },
+              {
+                "fr": "z"
+              }
+            ],
+            "simple": "Repérer les contributions en z"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو الفرق"
+              }
+            ],
+            "simple": "Calculer la différence"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو الفرق"
+              }
+            ],
+            "simple": "Calculer la différence"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارنو مع الأصل"
+              }
+            ],
+            "simple": "Comparer au polynôme initial"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارنو مع الأصل"
+            }
+          ],
+          "simple": "Comparer au polynôme initial"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q1b4": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "P(z)=z^3-(3+4i)z^2+(-1+10i)z+3-6i"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "a=-2-4i"
+          },
+          "carried": {
+            "from": "cx2Q1b1",
+            "node": "cx1"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "b=-3+6i"
+          },
+          "carried": {
+            "from": "cx2Q1b2",
+            "node": "cx1"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "b-a=-1+10i"
+          },
+          "carried": {
+            "from": "cx2Q1b3",
+            "node": "cx1"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحطّو المعاملات في حاصل الضرب."
+            }
+          ],
+          "simple": "Reconstruire le produit avec les coefficients obtenus."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نركّبو كثير الحدود من الدرجة الثانية"
+              }
+            ],
+            "simple": "Former le facteur quadratique"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نركّبو كثير الحدود من الدرجة الثانية"
+              }
+            ],
+            "simple": "Former le facteur quadratique"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نثبتو الهويّة"
+              }
+            ],
+            "simple": "Vérifier l’identité"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبتو الهويّة"
+              }
+            ],
+            "simple": "Vérifier l’identité"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو وين تصحّ المساواة"
+              }
+            ],
+            "simple": "Préciser la portée de l’égalité"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحدّدو وين تصحّ المساواة"
+            }
+          ],
+          "simple": "Préciser la portée de l’égalité"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q1c1": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "(2-2i)^2=-8i"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نفكّو "
+            },
+            {
+              "fr": "le carré"
+            },
+            {
+              "ar": " و نستعملو خاصيّة الوحدة التخيّليّة."
+            }
+          ],
+          "simple": "Développer le carré en utilisant l’unité imaginaire."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو الحدّ المضاعف"
+              }
+            ],
+            "simple": "Identifier le double produit"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو الحدّ المضاعف"
+              }
+            ],
+            "simple": "Identifier le double produit"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نفكّو "
+              },
+              {
+                "fr": "le carré"
+              }
+            ],
+            "simple": "Détailler le développement"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفكّو "
+              },
+              {
+                "fr": "le carré"
+              }
+            ],
+            "simple": "Détailler le développement"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو علاش ما بقى كان التخيّلي"
+              }
+            ],
+            "simple": "Justifier l’annulation des termes réels"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نفسّرو علاش ما بقى كان التخيّلي"
+            }
+          ],
+          "simple": "Justifier l’annulation des termes réels"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q1c2": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "z^2-(2+4i)z-3+6i=0"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "P(z)=(z-1)(z^2-(2+4i)z-3+6i)"
+          },
+          "carried": {
+            "from": "cx2Q1b4",
+            "node": "cx1"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "(2-2i)^2=-8i"
+          },
+          "carried": {
+            "from": "cx2Q1c1",
+            "node": "cx1"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الزوز حلول متاع العامل الثاني."
+            }
+          ],
+          "simple": "Trouver les deux racines du second facteur."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو صيغة المميّز"
+              }
+            ],
+            "simple": "Choisir le discriminant"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو صيغة المميّز"
+              }
+            ],
+            "simple": "Choisir le discriminant"
+          }
+        },
+        {
+          "card": "c_delta",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو المميّز"
+              }
+            ],
+            "simple": "Calculer le discriminant"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو المميّز"
+              }
+            ],
+            "simple": "Calculer le discriminant"
+          }
+        },
+        {
+          "card": "c_sqrt",
+          "title": {
+            "ar": [
+              {
+                "ar": "نستعملو "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": " السابق"
+              }
+            ],
+            "simple": "Réutiliser le carré vérifié"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": " السابق"
+              }
+            ],
+            "simple": "Réutiliser le carré vérifié"
+          }
+        },
+        {
+          "card": "c_roots",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو الحلّين"
+              }
+            ],
+            "simple": "Calculer les deux racines"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو الحلّين"
+              }
+            ],
+            "simple": "Calculer les deux racines"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراجعو مجموع الجذور"
+              }
+            ],
+            "simple": "Vérifier la somme des racines"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نراجعو مجموع الجذور"
+            }
+          ],
+          "simple": "Vérifier la somme des racines"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q1c3": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "P(z)=(z-1)(z^2-(2+4i)z-3+6i)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "P(1)=0"
+          },
+          "carried": {
+            "from": "cx2Q1a",
+            "node": "cx1"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "S_2=\\{2+i;3i\\}"
+          },
+          "carried": {
+            "from": "cx2Q1c2",
+            "node": "cxroots"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نرجعو للعاملين باش ما يضيع حتّى حلّ."
+            }
+          ],
+          "simple": "Réunir les solutions des deux facteurs."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نطبّقو قاعدة حاصل الضرب المعدوم"
+              }
+            ],
+            "simple": "Appliquer la règle du produit nul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نطبّقو قاعدة حاصل الضرب المعدوم"
+              }
+            ],
+            "simple": "Appliquer la règle du produit nul"
+          }
+        },
+        {
+          "card": "c_solve",
+          "title": {
+            "ar": [
+              {
+                "ar": "نكتبو الحلول الكلّ"
+              }
+            ],
+            "simple": "Écrire toutes les solutions"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو الحلول الكلّ"
+              }
+            ],
+            "simple": "Écrire toutes les solutions"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّو الحلول المختلفة"
+              }
+            ],
+            "simple": "Compter les racines distinctes"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نعدّو الحلول المختلفة"
+            }
+          ],
+          "simple": "Compter les racines distinctes"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q2a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "z_A=1,\\quad z_B=2+i,\\quad z_C=3i"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "S=\\{1;2+i;3i\\}"
+          },
+          "carried": {
+            "from": "cx2Q1c3",
+            "node": "cxsolve"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو الزاوية عند "
+            },
+            {
+              "fr": "B"
+            },
+            {
+              "ar": " بالضرب في المرافق."
+            }
+          ],
+          "simple": "Tester l’angle en B par un produit avec le conjugué."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحضّرو المرافق"
+              }
+            ],
+            "simple": "Former le conjugué"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحضّرو المرافق"
+              }
+            ],
+            "simple": "Former le conjugué"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو حاصل الضرب"
+              }
+            ],
+            "simple": "Effectuer le produit"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو حاصل الضرب"
+              }
+            ],
+            "simple": "Effectuer le produit"
+          }
+        },
+        {
+          "card": "c_claim",
+          "title": {
+            "ar": [
+              {
+                "ar": "نسمّيو المثلّث و نحدّدو الرأس"
+              }
+            ],
+            "simple": "Préciser la nature et le sommet"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نسمّيو المثلّث و نحدّدو الرأس"
+              }
+            ],
+            "simple": "Préciser la nature et le sommet"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نبرّرو التعامد"
+              }
+            ],
+            "simple": "Justifier la perpendicularité"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نبرّرو التعامد"
+            }
+          ],
+          "simple": "Justifier la perpendicularité"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q2b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "z_A=1,\\quad z_B=2+i,\\quad z_C=3i"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "(z_C-z_B)\\overline{(z_A-z_B)}=-4i"
+          },
+          "carried": {
+            "from": "cx2Q2a",
+            "node": "cx1"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نكمّلو الشكل بوسط القطرين."
+            }
+          ],
+          "simple": "Construire le quatrième sommet par le milieu des diagonales."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نستعملو الوسط المشترك"
+              }
+            ],
+            "simple": "Utiliser le milieu commun"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو الوسط المشترك"
+              }
+            ],
+            "simple": "Utiliser le milieu commun"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعزلو العدد المطلوب"
+              }
+            ],
+            "simple": "Isoler l’affixe cherchée"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعزلو العدد المطلوب"
+              }
+            ],
+            "simple": "Isoler l’affixe cherchée"
+          }
+        },
+        {
+          "card": "c_claim",
+          "title": {
+            "ar": [
+              {
+                "ar": "نكتبو نوع الشكل"
+              }
+            ],
+            "simple": "Nommer le quadrilatère"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو نوع الشكل"
+              }
+            ],
+            "simple": "Nommer le quadrilatère"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نبرّرو نوع الشكل"
+              }
+            ],
+            "simple": "Justifier sa nature"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نبرّرو نوع الشكل"
+            }
+          ],
+          "simple": "Justifier sa nature"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q2c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "z_A=1,\\quad z_B=2+i,\\quad z_C=3i"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "z_D=-1+2i"
+          },
+          "carried": {
+            "from": "cx2Q2b",
+            "node": "cx1"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحوّلو الفوارق لأطوال و نلقاو المساحة."
+            }
+          ],
+          "simple": "Passer des différences aux longueurs pour obtenir l’aire."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نختارو ضلعين متجاورين"
+              }
+            ],
+            "simple": "Choisir deux côtés adjacents"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو ضلعين متجاورين"
+              }
+            ],
+            "simple": "Choisir deux côtés adjacents"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نضربو الطولين"
+              }
+            ],
+            "simple": "Multiplier les deux longueurs"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نضربو الطولين"
+              }
+            ],
+            "simple": "Multiplier les deux longueurs"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراجعو الأطوال"
+              }
+            ],
+            "simple": "Vérifier les longueurs"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نراجعو الأطوال"
+            }
+          ],
+          "simple": "Vérifier les longueurs"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q3a1": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "|2z-1-3i|=\\sqrt{10}"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نكتبو الشرط بالمسافة و نحدّدو المركز و الشعاع."
+            }
+          ],
+          "simple": "Lire le centre et le rayon dans une condition de distance."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نخرّجو العامل من المقياس"
+              }
+            ],
+            "simple": "Sortir le facteur du module"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نخرّجو العامل من المقياس"
+              }
+            ],
+            "simple": "Sortir le facteur du module"
+          }
+        },
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو وسط القطر"
+              }
+            ],
+            "simple": "Calculer le milieu de [AC]"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو وسط القطر"
+              }
+            ],
+            "simple": "Calculer le milieu de [AC]"
+          }
+        },
+        {
+          "card": "c_step2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو نصف الطول"
+              }
+            ],
+            "simple": "Calculer la moitié de la longueur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو نصف الطول"
+              }
+            ],
+            "simple": "Calculer la moitié de la longueur"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو المقياس كمسافة"
+              }
+            ],
+            "simple": "Interpréter le module"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نفسّرو المقياس كمسافة"
+            }
+          ],
+          "simple": "Interpréter le module"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q3a2": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "|2z-1-3i|=\\sqrt{10}"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "z_\\Omega=\\frac{1+3i}{2}"
+          },
+          "carried": {
+            "from": "cx2Q3a1",
+            "node": "cx1"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "r=\\frac{\\sqrt{10}}{2}"
+          },
+          "carried": {
+            "from": "cx2Q3a1",
+            "node": "cx2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارنو المركز و الشعاع مع طرفي القطر."
+            }
+          ],
+          "simple": "Relier le centre et le rayon aux extrémités du diamètre."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نتثبّتو من الطرفين"
+              }
+            ],
+            "simple": "Vérifier les extrémités"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو من الطرفين"
+              }
+            ],
+            "simple": "Vérifier les extrémités"
+          }
+        },
+        {
+          "card": "c_set",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو مجموعة النقط"
+              }
+            ],
+            "simple": "Identifier le lieu"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو مجموعة النقط"
+              }
+            ],
+            "simple": "Identifier le lieu"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو طول القطر"
+              }
+            ],
+            "simple": "Confirmer la longueur du diamètre"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبّتو طول القطر"
+            }
+          ],
+          "simple": "Confirmer la longueur du diamètre"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "cx2Q3b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "|2z-1-3i|=\\sqrt{10}"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "z_D=-1+2i"
+          },
+          "carried": {
+            "from": "cx2Q2b",
+            "node": "cx1"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "z_\\Omega=\\frac{1+3i}{2}"
+          },
+          "carried": {
+            "from": "cx2Q3a1",
+            "node": "cx1"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "r=\\frac{\\sqrt{10}}{2}"
+          },
+          "carried": {
+            "from": "cx2Q3a1",
+            "node": "cx2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو نفس الشرط في الزوز رؤوس."
+            }
+          ],
+          "simple": "Tester la condition sur chacun des deux sommets."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعوّضو بالرأس الثاني"
+              }
+            ],
+            "simple": "Tester le point B"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو بالرأس الثاني"
+              }
+            ],
+            "simple": "Tester le point B"
+          }
+        },
+        {
+          "card": "c_step2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعوّضو بالرأس الرابع"
+              }
+            ],
+            "simple": "Tester le point D"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو بالرأس الرابع"
+              }
+            ],
+            "simple": "Tester le point D"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستنتجو الانتماء"
+              }
+            ],
+            "simple": "Conclure sur l’appartenance"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نستنتجو الانتماء"
+            }
+          ],
+          "simple": "Conclure sur l’appartenance"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    }
+  }
+}

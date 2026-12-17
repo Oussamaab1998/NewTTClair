@@ -1,0 +1,3511 @@
+Question 11 of 17 — en2B3b1 — 6 left.
+
+=== FILE: part.en2B3b1.json ===
+```json
+{
+  "id": "en2B3b1",
+  "goal": {
+    "fr": "L'éleveur a \\val{n30} moutons et veut au moins \\val{n12} m² par mouton. Déterminer les valeurs de x possibles.",
+    "math": "A(x)\\geq \\val{n30}\\times \\val{n12}"
+  },
+  "expected": "en2rB3b1",
+  "uses": [
+    "en2rB1b",
+    "en2rB1a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "en2B3b1-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "2s-t1-ch02-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "sign-of-product"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نلقاو العروض اللي تكفي للعلوش الكلّ."
+              }
+            ],
+            "simple": "On détermine les largeurs qui donnent assez de place aux moutons.",
+            "math": "A(x)\\geq \\val{n30}\\times \\val{n12}"
+          }
+        },
+        {
+          "id": "men2B3b1",
+          "blockId": "en2B3b1-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "2s-t1-ch02-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "sign-of-product"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحوّلو حاجة العلوش لـ "
+                  },
+                  {
+                    "fr": "une inéquation"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On traduit le besoin des moutons par une inéquation."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعمّرو "
+                  },
+                  {
+                    "fr": "le tableau de signes"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On remplit le tableau de signes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو الحلول من "
+                  },
+                  {
+                    "fr": "le tableau"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On lit les solutions dans le tableau."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو اللي "
+                  },
+                  {
+                    "fr": "les bornes"
+                  },
+                  {
+                    "ar": " يصلحو كعرض."
+                  }
+                ],
+                "simple": "On vérifie que les deux bornes sont des largeurs admissibles."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو العروض اللي تكفي للعلوش الكلّ."
+                  }
+                ],
+                "simple": "On détermine les largeurs qui donnent assez de place aux moutons."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "fr": "Au moins"
+                  },
+                  {
+                    "ar": " تخلّينا نقبلو التساوي زادة."
+                  }
+                ],
+                "simple": "« Au moins » inclut aussi l’égalité."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحوّلو حاجة العلوش لـ "
+                  },
+                  {
+                    "fr": "une inéquation"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On traduit le besoin des moutons par une inéquation."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو اللي "
+                  },
+                  {
+                    "fr": "les bornes"
+                  },
+                  {
+                    "ar": " يصلحو كعرض."
+                  }
+                ],
+                "simple": "On vérifie que les deux bornes sont des largeurs admissibles."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_values",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الشرط"
+                    }
+                  ],
+                  "simple": "La condition"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحوّلو حاجة العلوش لـ "
+                      },
+                      {
+                        "fr": "une inéquation"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On traduit le besoin des moutons par une inéquation."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "Au moins"
+                      },
+                      {
+                        "ar": " تخلّينا نقبلو التساوي زادة."
+                      }
+                    ],
+                    "simple": "« Au moins » inclut aussi l’égalité."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نعمّرو "
+                      },
+                      {
+                        "fr": "le tableau de signes"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On remplit le tableau de signes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار الجواب اللي يوافق المطلوب."
+                    }
+                  ],
+                  "simple": "Choisis la proposition qui convient.",
+                  "math": "-\\val{n2}x^{\\val{n2}}+\\val{n60}x\\geq \\val{n360}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "Au moins"
+                      },
+                      {
+                        "ar": " تخلّينا نقبلو التساوي زادة."
+                      }
+                    ],
+                    "simple": "« Au moins » inclut aussi l’égalité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اضرب عدد العلوش في نصيب كلّ واحد، وبعد اقسم على المعامل السالب واقلب العلامة."
+                      }
+                    ],
+                    "simple": "Multiplie l’effectif par la surface par mouton, puis inverse le sens en divisant par le coefficient négatif."
+                  }
+                ],
+                "key": "values",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحوّلو حاجة العلوش لـ "
+                    },
+                    {
+                      "fr": "une inéquation"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On traduit le besoin des moutons par une inéquation."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_table",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الإشارات"
+                    }
+                  ],
+                  "simple": "Les signes"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نعمّرو "
+                      },
+                      {
+                        "fr": "le tableau de signes"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On remplit le tableau de signes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل الأوّل "
+                      },
+                      {
+                        "fr": "positif"
+                      },
+                      {
+                        "ar": "، بين الزوز "
+                      },
+                      {
+                        "fr": "racines"
+                      },
+                      {
+                        "ar": " نلقاو "
+                      },
+                      {
+                        "fr": "le signe moins"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Avec un coefficient dominant positif, le signe est négatif entre deux racines distinctes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو الحلول من "
+                      },
+                      {
+                        "fr": "le tableau"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On lit les solutions dans le tableau."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "حطّ "
+                    },
+                    {
+                      "fr": "les racines"
+                    },
+                    {
+                      "ar": " بالترتيب وكمّل "
+                    },
+                    {
+                      "fr": "le tableau de signes"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Place les racines dans l’ordre puis complète le tableau de signes.",
+                  "math": "x^{\\val{n2}}-\\val{n30}x+\\val{n180}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل الأوّل "
+                      },
+                      {
+                        "fr": "positif"
+                      },
+                      {
+                        "ar": "، بين الزوز "
+                      },
+                      {
+                        "fr": "racines"
+                      },
+                      {
+                        "ar": " نلقاو "
+                      },
+                      {
+                        "fr": "le signe moins"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Avec un coefficient dominant positif, le signe est négatif entre deux racines distinctes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "خرّج "
+                      },
+                      {
+                        "fr": "le carré parfait"
+                      },
+                      {
+                        "ar": " من "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": "، اطرح وزيد النتيجة لنصّ المعامل بعكس علامتو، وبعد رتّب الحلول."
+                      }
+                    ],
+                    "simple": "Extrais le carré parfait du radical. Soustrais puis ajoute le résultat à l’opposé du demi-coefficient et classe les racines."
+                  }
+                ],
+                "key": "table",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعمّرو "
+                    },
+                    {
+                      "fr": "le tableau de signes"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On remplit le tableau de signes."
+                },
+                "needs": [
+                  "c_values"
+                ]
+              },
+              {
+                "id": "c_solve",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الفترة"
+                    }
+                  ],
+                  "simple": "L’intervalle"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو الحلول من "
+                      },
+                      {
+                        "fr": "le tableau"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On lit les solutions dans le tableau."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نحتاجو وين "
+                      },
+                      {
+                        "fr": "le trinôme"
+                      },
+                      {
+                        "ar": " يكون "
+                      },
+                      {
+                        "fr": "négatif ou nul"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو اللي "
+                      },
+                      {
+                        "fr": "les bornes"
+                      },
+                      {
+                        "ar": " يصلحو كعرض."
+                      }
+                    ],
+                    "simple": "On vérifie que les deux bornes sont des largeurs admissibles."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اكتب حسابك وكمّل السطر."
+                    }
+                  ],
+                  "simple": "Écris ton calcul et termine la ligne.",
+                  "math": "x^{\\val{n2}}-\\val{n30}x+\\val{n180}\\leq \\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نحتاجو وين "
+                      },
+                      {
+                        "fr": "le trinôme"
+                      },
+                      {
+                        "ar": " يكون "
+                      },
+                      {
+                        "fr": "négatif ou nul"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "خُذ الوسط مع الطرفين واكتب "
+                      },
+                      {
+                        "fr": "les bornes exactes"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Garde l’intérieur avec ses deux extrémités et écris les bornes exactes."
+                  }
+                ],
+                "key": "solve",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو الحلول من "
+                    },
+                    {
+                      "fr": "le tableau"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On lit les solutions dans le tableau."
+                },
+                "needs": [
+                  "c_table"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو اللي "
+                      },
+                      {
+                        "fr": "les bornes"
+                      },
+                      {
+                        "ar": " يصلحو كعرض."
+                      }
+                    ],
+                    "simple": "On vérifie que les deux bornes sont des largeurs admissibles."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نحتاجو وين "
+                      },
+                      {
+                        "fr": "le trinôme"
+                      },
+                      {
+                        "ar": " يكون "
+                      },
+                      {
+                        "fr": "négatif ou nul"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار الجواب اللي يوافق المطلوب."
+                    }
+                  ],
+                  "simple": "Choisis la proposition qui convient.",
+                  "math": "\\val{n0}<x<\\val{n30}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نحتاجو وين "
+                      },
+                      {
+                        "fr": "le trinôme"
+                      },
+                      {
+                        "ar": " يكون "
+                      },
+                      {
+                        "fr": "négatif ou nul"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "خُذ الوسط مع الطرفين واكتب "
+                      },
+                      {
+                        "fr": "les bornes exactes"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Garde l’intérieur avec ses deux extrémités et écris les bornes exactes."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي "
+                    },
+                    {
+                      "fr": "les bornes"
+                    },
+                    {
+                      "ar": " يصلحو كعرض."
+                    }
+                  ],
+                  "simple": "On vérifie que les deux bornes sont des largeurs admissibles."
+                },
+                "needs": [
+                  "c_solve"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو العروض اللي تكفي للعلوش الكلّ."
+                  }
+                ],
+                "simple": "On détermine les largeurs qui donnent assez de place aux moutons."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نحوّلو حاجة العلوش لـ "
+                  },
+                  {
+                    "fr": "une inéquation"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On traduit le besoin des moutons par une inéquation."
+              }
+            },
+            "sentence": "L'éleveur a \\val{n30} moutons et veut au moins \\val{n12} m² par mouton. Déterminer les valeurs de x possibles.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على "
+                },
+                {
+                  "fr": "le verbe"
+                },
+                {
+                  "ar": " اللي يبيّن شنوّة يلزم تعمل."
+                }
+              ],
+              "simple": "Touche le verbe qui indique ce que tu dois faire."
+            },
+            "targets": [
+              {
+                "token": "Déterminer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو العروض اللي تكفي للعلوش الكلّ."
+                  }
+                ],
+                "simple": "On détermine les largeurs qui donnent assez de place aux moutons."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Déterminer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Déterminer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو العروض اللي تكفي للعلوش الكلّ."
+                  }
+                ],
+                "simple": "On détermine les largeurs qui donnent assez de place aux moutons."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "poly_sign",
+            "args": {
+              "factors": [
+                {
+                  "expr": "x^2-30*x+180"
+                }
+              ],
+              "start": "x^2-30*x+180<=0"
+            }
+          },
+          "builtFrames": [
+            "c_table",
+            "c_solve"
+          ],
+          "picks": [
+            {
+              "id": "c_values",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الشرط"
+                  }
+                ],
+                "simple": "La condition"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نحوّلو حاجة العلوش لـ "
+                    },
+                    {
+                      "fr": "une inéquation"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On traduit le besoin des moutons par une inéquation."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "fr": "Au moins"
+                    },
+                    {
+                      "ar": " تخلّينا نقبلو التساوي زادة."
+                    }
+                  ],
+                  "simple": "« Au moins » inclut aussi l’égalité."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نعمّرو "
+                    },
+                    {
+                      "fr": "le tableau de signes"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On remplit le tableau de signes."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "اختار الجواب اللي يوافق المطلوب."
+                  }
+                ],
+                "simple": "Choisis la proposition qui convient.",
+                "math": "-\\val{n2}x^{\\val{n2}}+\\val{n60}x\\geq \\val{n360}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "fr": "Au moins"
+                    },
+                    {
+                      "ar": " تخلّينا نقبلو التساوي زادة."
+                    }
+                  ],
+                  "simple": "« Au moins » inclut aussi l’égalité."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اضرب عدد العلوش في نصيب كلّ واحد، وبعد اقسم على المعامل السالب واقلب العلامة."
+                    }
+                  ],
+                  "simple": "Multiplie l’effectif par la surface par mouton, puis inverse le sens en divisant par le coefficient négatif."
+                }
+              ],
+              "after": "c_values",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_bad1",
+                  "text": {
+                    "math": "x^{\\val{n2}}-\\val{n30}x+\\val{n180}\\geq \\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "x²-\\val{n30}x+\\val{n180}≥\\val{n0}",
+                  "misconceptionId": "en2_division",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي تقسم على عدد "
+                      },
+                      {
+                        "fr": "négatif"
+                      },
+                      {
+                        "ar": "، اقلب العلامة."
+                      }
+                    ],
+                    "simple": "Une division par un nombre négatif inverse le sens de l’inégalité."
+                  }
+                },
+                {
+                  "id": "k_bad2",
+                  "text": {
+                    "math": "x^{\\val{n2}}-\\val{n30}x+\\val{n180}<\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "x²-\\val{n30}x+\\val{n180}<\\val{n0}",
+                  "misconceptionId": "en2_borne",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "fr": "Au moins"
+                      },
+                      {
+                        "ar": " تقبل التساوي زادة."
+                      }
+                    ],
+                    "simple": "La condition « au moins » inclut le cas d’égalité."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "x^{\\val{n2}}-\\val{n30}x+\\val{n180}\\leq \\val{n0}"
+                  },
+                  "truth": "true",
+                  "copy": "x²-\\val{n30}x+\\val{n180}≤\\val{n0}"
+                }
+              ],
+              "copy": {
+                "title": "La condition"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي "
+                    },
+                    {
+                      "fr": "les bornes"
+                    },
+                    {
+                      "ar": " يصلحو كعرض."
+                    }
+                  ],
+                  "simple": "On vérifie que les deux bornes sont des largeurs admissibles."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "نحتاجو وين "
+                    },
+                    {
+                      "fr": "le trinôme"
+                    },
+                    {
+                      "ar": " يكون "
+                    },
+                    {
+                      "fr": "négatif ou nul"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "اختار الجواب اللي يوافق المطلوب."
+                  }
+                ],
+                "simple": "Choisis la proposition qui convient.",
+                "math": "\\val{n0}<x<\\val{n30}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نحتاجو وين "
+                    },
+                    {
+                      "fr": "le trinôme"
+                    },
+                    {
+                      "ar": " يكون "
+                    },
+                    {
+                      "fr": "négatif ou nul"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "خُذ الوسط مع الطرفين واكتب "
+                    },
+                    {
+                      "fr": "les bornes exactes"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Garde l’intérieur avec ses deux extrémités et écris les bornes exactes."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_bad1",
+                  "text": {
+                    "math": "]\\val{n15}-\\val{n3}\\sqrt{\\val{n5}};\\val{n15}+\\val{n3}\\sqrt{\\val{n5}}["
+                  },
+                  "truth": "false",
+                  "copy": "]\\val{n15}-\\val{n3}√\\val{n5};\\val{n15}+\\val{n3}√\\val{n5}[",
+                  "misconceptionId": "en2_borne",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "fr": "Au moins"
+                      },
+                      {
+                        "ar": " تقبل التساوي زادة."
+                      }
+                    ],
+                    "simple": "La condition « au moins » inclut le cas d’égalité."
+                  }
+                },
+                {
+                  "id": "k_bad2",
+                  "text": {
+                    "math": "]\\val{n0};\\val{n15}-\\val{n3}\\sqrt{\\val{n5}}] ∪ [\\val{n15}+\\val{n3}\\sqrt{\\val{n5}};\\val{n30}["
+                  },
+                  "truth": "false",
+                  "copy": "]\\val{n0};\\val{n15}-\\val{n3}√\\val{n5}] ∪ [\\val{n15}+\\val{n3}√\\val{n5};\\val{n30}[",
+                  "misconceptionId": "en2_signe_intervalle",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "مع معامل أوّل "
+                      },
+                      {
+                        "fr": "positif"
+                      },
+                      {
+                        "ar": "، نلقاو السالب بين الزوز "
+                      },
+                      {
+                        "fr": "racines"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Avec un coefficient dominant positif et deux racines distinctes, le signe est négatif entre elles."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "[\\val{n15}-\\val{n3}\\sqrt{\\val{n5}};\\val{n15}+\\val{n3}\\sqrt{\\val{n5}}]"
+                  },
+                  "truth": "true",
+                  "copy": "Comme \\val{n3}√\\val{n5} < \\val{n9} < \\val{n15}, les deux bornes sont dans ]\\val{n0}, \\val{n30}[. Les largeurs possibles sont dans [\\val{n15} − \\val{n3}√\\val{n5} ; \\val{n15} + \\val{n3}√\\val{n5}]."
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On remplit le tableau de signes.",
+              "math": "\\his{table}"
+            },
+            {
+              "id": "k2",
+              "fr": "On lit les solutions dans le tableau.",
+              "math": "\\his{solve}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Étudier le signe puis résoudre x² − \\val{n16}x + \\val{n55} ≤ \\val{n0}."
+              },
+              "graph": {
+                "template": "poly_sign",
+                "args": {
+                  "factors": [
+                    {
+                      "expr": "x^2-16*x+55"
+                    }
+                  ],
+                  "start": "x^2-16*x+55<=0"
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Étudier le signe puis résoudre −x² + \\val{n6}x + \\val{n16} ≤ \\val{n0}."
+              },
+              "graph": {
+                "template": "poly_sign",
+                "args": {
+                  "factors": [
+                    {
+                      "expr": "-x^2+6*x+16"
+                    }
+                  ],
+                  "start": "-x^2+6*x+16<=0"
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحوّلو حاجة العلوش لـ "
+                    },
+                    {
+                      "fr": "une inéquation"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On traduit le besoin des moutons par une inéquation."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعمّرو "
+                    },
+                    {
+                      "fr": "le tableau de signes"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On remplit le tableau de signes."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو الحلول من "
+                    },
+                    {
+                      "fr": "le tableau"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On lit les solutions dans le tableau."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي "
+                    },
+                    {
+                      "fr": "les bornes"
+                    },
+                    {
+                      "ar": " يصلحو كعرض."
+                    }
+                  ],
+                  "simple": "On vérifie que les deux bornes sont des largeurs admissibles."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "تثبّت اللي الطرفين داخل العروض الممكنة."
+                    }
+                  ],
+                  "simple": "Vérifie que les bornes sont des largeurs admises."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقسمو على عدد "
+                    },
+                    {
+                      "fr": "négatif"
+                    },
+                    {
+                      "ar": " من غير ما نقلبو العلامة."
+                    }
+                  ],
+                  "simple": "On divise par un nombre négatif en gardant le sens."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو حالات التساوي."
+                    }
+                  ],
+                  "simple": "On écarte les cas d’égalité."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نلقاو العروض اللي تكفي للعلوش الكلّ."
+                }
+              ],
+              "simple": "On détermine les largeurs qui donnent assez de place aux moutons."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نحوّلو حاجة العلوش لـ "
+                  },
+                  {
+                    "fr": "une inéquation"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On traduit le besoin des moutons par une inéquation."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعمّرو "
+                  },
+                  {
+                    "fr": "le tableau de signes"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On remplit le tableau de signes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو الحلول من "
+                  },
+                  {
+                    "fr": "le tableau"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On lit les solutions dans le tableau."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو اللي "
+                  },
+                  {
+                    "fr": "les bornes"
+                  },
+                  {
+                    "ar": " يصلحو كعرض."
+                  }
+                ],
+                "simple": "On vérifie que les deux bornes sont des largeurs admissibles."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "تثبّت اللي الطرفين داخل العروض الممكنة."
+                  }
+                ],
+                "simple": "Vérifie que les bornes sont des largeurs admises."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "values",
+      "table",
+      "solve",
+      "conclude"
+    ],
+    "modelFr": [
+      "Il faut au moins \\val{n30} × \\val{n12} = \\val{n360} m². En divisant par −\\val{n2} on obtient x² − \\val{n30}x + \\val{n180} ≤ \\val{n0}.",
+      "Δ' = \\val{n45}. Les zéros sont \\val{n15} − \\val{n3}√\\val{n5} et \\val{n15} + \\val{n3}√\\val{n5}. Le trinôme est négatif entre eux et nul aux bornes.",
+      "Comme \\val{n3}√\\val{n5} < \\val{n9} < \\val{n15}, les deux bornes sont dans ]\\val{n0}, \\val{n30}[. Les largeurs possibles sont dans [\\val{n15} − \\val{n3}√\\val{n5} ; \\val{n15} + \\val{n3}√\\val{n5}]."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "GeometryCanvas",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              0,
+              4
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              7,
+              4
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              7,
+              0
+            ]
+          },
+          {
+            "id": "D",
+            "at": [
+              0,
+              0
+            ]
+          }
+        ],
+        "objects": [
+          {
+            "line": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "fill": true
+          }
+        ],
+        "marks": [
+          {
+            "ticks": [
+              [
+                "A",
+                "D"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ],
+            "n": 1
+          },
+          {
+            "right": [
+              "A",
+              "D",
+              "C"
+            ]
+          },
+          {
+            "text": "mur",
+            "at": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    },
+    "marks": {}
+  }
+}
+```
+
+=== FILE: trip.en2B3b1.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "A(x)\\geq 30\\times 12"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نكتبوا "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " بدلالة "
+          },
+          {
+            "fr": "x"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On exprime l’aire en fonction de x.",
+        "math": "x, 60-2x"
+      },
+      "carried": {
+        "from": "en2B1b",
+        "node": "rewrite_line"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو طول السياج المقابل للحيط والعروض اللي تصلح."
+          }
+        ],
+        "simple": "On trouve le côté opposé au mur et les largeurs possibles.",
+        "math": "x>0, T=60"
+      },
+      "carried": {
+        "from": "en2B1a",
+        "node": "equiv"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نلقاو العروض اللي تكفي للعلوش الكلّ."
+        }
+      ],
+      "simple": "On détermine les largeurs qui donnent assez de place aux moutons."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_values",
+      "title": {
+        "ar": [
+          {
+            "ar": "الشرط"
+          }
+        ],
+        "simple": "La condition"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحوّلو حاجة العلوش لـ "
+          },
+          {
+            "fr": "une inéquation"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On traduit le besoin des moutons par une inéquation."
+      }
+    },
+    {
+      "card": "c_table",
+      "title": {
+        "ar": [
+          {
+            "ar": "الإشارات"
+          }
+        ],
+        "simple": "Les signes"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نعمّرو "
+          },
+          {
+            "fr": "le tableau de signes"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On remplit le tableau de signes."
+      }
+    },
+    {
+      "card": "c_solve",
+      "title": {
+        "ar": [
+          {
+            "ar": "الفترة"
+          }
+        ],
+        "simple": "L’intervalle"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقراو الحلول من "
+          },
+          {
+            "fr": "le tableau"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On lit les solutions dans le tableau."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو اللي "
+          },
+          {
+            "fr": "les bornes"
+          },
+          {
+            "ar": " يصلحو كعرض."
+          }
+        ],
+        "simple": "On vérifie que les deux bornes sont des largeurs admissibles."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "تثبّت اللي الطرفين داخل العروض الممكنة."
+        }
+      ],
+      "simple": "Vérifie que les bornes sont des largeurs admises."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.en2B3b1.json ===
+```json
+{
+  "men2B3b1.c_values": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "fr": "Au moins"
+            },
+            {
+              "ar": " تخلّينا نقبلو التساوي زادة."
+            }
+          ],
+          "simple": "« Au moins » inclut aussi l’égalité."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقسمو على عدد سالب باش نخلّيو معامل "
+            },
+            {
+              "fr": "le carré"
+            },
+            {
+              "ar": " واحد."
+            }
+          ],
+          "simple": "Divisons par un nombre négatif pour obtenir un coefficient dominant égal à un."
+        }
+      ],
+      "lines": [
+        {
+          "math": "-3x^{2}+42x\\geq 99"
+        },
+        {
+          "math": "x^{2}-14x+33\\leq 0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "fr": "Au moins"
+          },
+          {
+            "ar": " تخلّينا نقبلو التساوي زادة."
+          }
+        ],
+        "simple": "« Au moins » inclut aussi l’égalité."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي التساوي يبقى مقبول بعد القسمة."
+          }
+        ],
+        "simple": "Vérifie que l’égalité reste admise après division."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اضرب عدد العلوش في نصيب كلّ واحد، وبعد اقسم على المعامل السالب واقلب العلامة."
+            }
+          ],
+          "simple": "Multiplie l’effectif par la surface par mouton, puis inverse le sens en divisant par le coefficient négatif."
+        },
+        {
+          "math": "-2x^{2}+60x\\geq 360"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "في المثال هذا، "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " يتبدّل كي نفوتو كلّ "
+                },
+                {
+                  "fr": "racine"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Dans cet exemple, le signe change au passage de chaque racine."
+            }
+          ],
+          "figure": {
+            "component": "TableBuilder",
+            "props": {
+              "model": {
+                "kind": "sign",
+                "points": [
+                  {
+                    "tex": "-7",
+                    "forms": [
+                      "-7"
+                    ],
+                    "value": -7
+                  },
+                  {
+                    "tex": "4",
+                    "forms": [
+                      "4"
+                    ],
+                    "value": 4
+                  }
+                ],
+                "ends": [
+                  "-\\infty",
+                  "+\\infty"
+                ],
+                "rows": [
+                  {
+                    "id": "p",
+                    "expr": "x^2+3*x-28",
+                    "label": "h(x)",
+                    "signs": [
+                      "+",
+                      "-",
+                      "+"
+                    ],
+                    "marks": [
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              "reveal": true,
+              "typedX": true
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "-3\\times 4\\geq -3\\times 7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "fr": "Au moins"
+              },
+              {
+                "ar": " تخلّينا نقبلو التساوي زادة."
+              }
+            ],
+            "simple": "« Au moins » inclut aussi l’égalité."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "في المثال هذا، "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " يتبدّل كي نفوتو كلّ "
+                },
+                {
+                  "fr": "racine"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Dans cet exemple, le signe change au passage de chaque racine."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اقرا وسط "
+                },
+                {
+                  "fr": "le tableau"
+                },
+                {
+                  "ar": " وثبّت في "
+                },
+                {
+                  "fr": "les zéros"
+                },
+                {
+                  "ar": " على الجهتين."
+                }
+              ],
+              "simple": "Lis la colonne du milieu et repère les zéros qui l'entourent."
+            }
+          ],
+          "figure": {
+            "component": "TableBuilder",
+            "props": {
+              "model": {
+                "kind": "sign",
+                "points": [
+                  {
+                    "tex": "-7",
+                    "forms": [
+                      "-7"
+                    ],
+                    "value": -7
+                  },
+                  {
+                    "tex": "4",
+                    "forms": [
+                      "4"
+                    ],
+                    "value": 4
+                  }
+                ],
+                "ends": [
+                  "-\\infty",
+                  "+\\infty"
+                ],
+                "rows": [
+                  {
+                    "id": "p",
+                    "expr": "x^2+3*x-28",
+                    "label": "h(x)",
+                    "signs": [
+                      "+",
+                      "-",
+                      "+"
+                    ],
+                    "marks": [
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              "reveal": true,
+              "typedX": true
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "A(x)\\geq np",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "Au moins"
+                  },
+                  {
+                    "ar": " تخلّينا نقبلو التساوي زادة."
+                  }
+                ],
+                "simple": "« Au moins » inclut aussi l’égalité."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي التساوي يبقى مقبول بعد القسمة."
+              }
+            ],
+            "simple": "Vérifie que l’égalité reste admise après division."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نقلب "
+            },
+            {
+              "fr": "le sens"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Pourquoi inverser le sens ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "قسمنا الطرفين على عدد "
+                },
+                {
+                  "fr": "négatif"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On a divisé les deux membres par un nombre négatif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش تتقلب العلامة وقت نقسمو؟"
+            }
+          ],
+          "simple": "Pourquoi le sens de l’inégalité change-t-il ici ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي تقسم على عدد "
+                },
+                {
+                  "fr": "négatif"
+                },
+                {
+                  "ar": "، اقلب العلامة."
+                }
+              ],
+              "simple": "Une division par un nombre négatif inverse le sens de l’inégalité."
+            }
+          ]
+        },
+        "misconception": "en2_division"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كلمة "
+            },
+            {
+              "fr": "au moins"
+            },
+            {
+              "ar": " تدخل فيها المساواة؟"
+            }
+          ],
+          "simple": "« Au moins » inclut-il l’égalité ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Au moins"
+                },
+                {
+                  "ar": " تقبل التساوي زادة."
+                }
+              ],
+              "simple": "La condition « au moins » inclut le cas d’égalité."
+            }
+          ]
+        },
+        "misconception": "en2_borne"
+      }
+    ]
+  },
+  "men2B3b1.c_table": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي المعامل الأوّل "
+            },
+            {
+              "fr": "positif"
+            },
+            {
+              "ar": "، بين الزوز "
+            },
+            {
+              "fr": "racines"
+            },
+            {
+              "ar": " نلقاو "
+            },
+            {
+              "fr": "le signe moins"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Avec un coefficient dominant positif, le signe est négatif entre deux racines distinctes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نكتبو "
+            },
+            {
+              "fr": "le produit"
+            },
+            {
+              "ar": " ونجرّبو الصفر بين الزوز حلول."
+            }
+          ],
+          "simple": "Écrivons le produit et testons zéro entre ses racines."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x^{2}+3x-28=(x+7)(x-4)"
+        },
+        {
+          "math": "0^{2}+3\\times 0-28=-28"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي المعامل الأوّل "
+          },
+          {
+            "fr": "positif"
+          },
+          {
+            "ar": "، بين الزوز "
+          },
+          {
+            "fr": "racines"
+          },
+          {
+            "ar": " نلقاو "
+          },
+          {
+            "fr": "le signe moins"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Avec un coefficient dominant positif, le signe est négatif entre deux racines distinctes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "جرّب عدد بين الحلّين باش تثبّت في العلامة."
+          }
+        ],
+        "simple": "Teste un nombre entre les deux racines pour contrôler le signe."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "خرّج "
+            },
+            {
+              "fr": "le carré parfait"
+            },
+            {
+              "ar": " من "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": "، اطرح وزيد النتيجة لنصّ المعامل بعكس علامتو، وبعد رتّب الحلول."
+            }
+          ],
+          "simple": "Extrais le carré parfait du radical. Soustrais puis ajoute le résultat à l’opposé du demi-coefficient et classe les racines."
+        },
+        {
+          "math": "\\Delta '=225-180=45=9\\times 5"
+        },
+        {
+          "math": "x=15±3\\sqrt{5}"
+        }
+      ],
+      "fill": {
+        "template": "tableau x: {};{} | p: + 0 - 0 +",
+        "chips": [
+          "15-3*sqrt(5)",
+          "15+3*sqrt(5)"
+        ],
+        "answer": [
+          "15-3*sqrt(5)",
+          "15+3*sqrt(5)"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "في المثال هذا، "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " يتبدّل كي نفوتو كلّ "
+                },
+                {
+                  "fr": "racine"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Dans cet exemple, le signe change au passage de chaque racine."
+            }
+          ],
+          "figure": {
+            "component": "TableBuilder",
+            "props": {
+              "model": {
+                "kind": "sign",
+                "points": [
+                  {
+                    "tex": "-7",
+                    "forms": [
+                      "-7"
+                    ],
+                    "value": -7
+                  },
+                  {
+                    "tex": "4",
+                    "forms": [
+                      "4"
+                    ],
+                    "value": 4
+                  }
+                ],
+                "ends": [
+                  "-\\infty",
+                  "+\\infty"
+                ],
+                "rows": [
+                  {
+                    "id": "p",
+                    "expr": "x^2+3*x-28",
+                    "label": "h(x)",
+                    "signs": [
+                      "+",
+                      "-",
+                      "+"
+                    ],
+                    "marks": [
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              "reveal": true,
+              "typedX": true
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "(-7)^{2}+3\\times (-7)-28=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي المعامل الأوّل "
+              },
+              {
+                "fr": "positif"
+              },
+              {
+                "ar": "، بين الزوز "
+              },
+              {
+                "fr": "racines"
+              },
+              {
+                "ar": " نلقاو "
+              },
+              {
+                "fr": "le signe moins"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Avec un coefficient dominant positif, le signe est négatif entre deux racines distinctes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "في المثال هذا، "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " يتبدّل كي نفوتو كلّ "
+                },
+                {
+                  "fr": "racine"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Dans cet exemple, le signe change au passage de chaque racine."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اقرا وسط "
+                },
+                {
+                  "fr": "le tableau"
+                },
+                {
+                  "ar": " وثبّت في "
+                },
+                {
+                  "fr": "les zéros"
+                },
+                {
+                  "ar": " على الجهتين."
+                }
+              ],
+              "simple": "Lis la colonne du milieu et repère les zéros qui l'entourent."
+            }
+          ],
+          "figure": {
+            "component": "TableBuilder",
+            "props": {
+              "model": {
+                "kind": "sign",
+                "points": [
+                  {
+                    "tex": "-7",
+                    "forms": [
+                      "-7"
+                    ],
+                    "value": -7
+                  },
+                  {
+                    "tex": "4",
+                    "forms": [
+                      "4"
+                    ],
+                    "value": 4
+                  }
+                ],
+                "ends": [
+                  "-\\infty",
+                  "+\\infty"
+                ],
+                "rows": [
+                  {
+                    "id": "p",
+                    "expr": "x^2+3*x-28",
+                    "label": "h(x)",
+                    "signs": [
+                      "+",
+                      "-",
+                      "+"
+                    ],
+                    "marks": [
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              "reveal": true,
+              "typedX": true
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "a(x-u)(x-v)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي المعامل الأوّل "
+                  },
+                  {
+                    "fr": "positif"
+                  },
+                  {
+                    "ar": "، بين الزوز "
+                  },
+                  {
+                    "fr": "racines"
+                  },
+                  {
+                    "ar": " نلقاو "
+                  },
+                  {
+                    "fr": "le signe moins"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Avec un coefficient dominant positif, le signe est négatif entre deux racines distinctes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "جرّب عدد بين الحلّين باش تثبّت في العلامة."
+              }
+            ],
+            "simple": "Teste un nombre entre les deux racines pour contrôler le signe."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وين نحطّ "
+            },
+            {
+              "fr": "les zéros"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Où placer les zéros ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تحت كلّ عدد يخلّي "
+                },
+                {
+                  "fr": "un facteur"
+                },
+                {
+                  "ar": " يوفى."
+                }
+              ],
+              "simple": "Sous chaque nombre qui annule un facteur."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا وسط "
+                },
+                {
+                  "fr": "le tableau"
+                },
+                {
+                  "ar": " وثبّت في "
+                },
+                {
+                  "fr": "les zéros"
+                },
+                {
+                  "ar": " على الجهتين."
+                }
+              ],
+              "simple": "Lis la colonne du milieu et repère les zéros qui l'entourent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "جرّب عدد بين الحلّين باش تثبّت في العلامة."
+                }
+              ],
+              "simple": "Teste un nombre entre les deux racines pour contrôler le signe."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "men2B3b1.c_solve": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نحتاجو وين "
+            },
+            {
+              "fr": "le trinôme"
+            },
+            {
+              "ar": " يكون "
+            },
+            {
+              "fr": "négatif ou nul"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نختارو وين "
+            },
+            {
+              "fr": "le produit"
+            },
+            {
+              "ar": " سالب ولا يوفى."
+            }
+          ],
+          "simple": "Gardons les valeurs qui rendent le produit négatif ou nul."
+        }
+      ],
+      "lines": [
+        {
+          "math": "(x+7)(x-4)\\leq 0"
+        },
+        {
+          "math": "S=[-7;4]"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نحتاجو وين "
+          },
+          {
+            "fr": "le trinôme"
+          },
+          {
+            "ar": " يكون "
+          },
+          {
+            "fr": "négatif ou nul"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "تثبّت اللي الطرفين داخل العروض الممكنة."
+          }
+        ],
+        "simple": "Vérifie que les bornes sont des largeurs admises."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "خُذ الوسط مع الطرفين واكتب "
+            },
+            {
+              "fr": "les bornes exactes"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Garde l’intérieur avec ses deux extrémités et écris les bornes exactes."
+        },
+        {
+          "math": "x^{2}-30x+180\\leq 0"
+        }
+      ],
+      "fill": {
+        "template": "S=[{};{}]",
+        "chips": [
+          "15-3*sqrt(5)",
+          "15+3*sqrt(5)"
+        ],
+        "answer": [
+          "15-3*sqrt(5)",
+          "15+3*sqrt(5)"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "في المثال هذا، "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " يتبدّل كي نفوتو كلّ "
+                },
+                {
+                  "fr": "racine"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Dans cet exemple, le signe change au passage de chaque racine."
+            }
+          ],
+          "figure": {
+            "component": "TableBuilder",
+            "props": {
+              "model": {
+                "kind": "sign",
+                "points": [
+                  {
+                    "tex": "-7",
+                    "forms": [
+                      "-7"
+                    ],
+                    "value": -7
+                  },
+                  {
+                    "tex": "4",
+                    "forms": [
+                      "4"
+                    ],
+                    "value": 4
+                  }
+                ],
+                "ends": [
+                  "-\\infty",
+                  "+\\infty"
+                ],
+                "rows": [
+                  {
+                    "id": "p",
+                    "expr": "x^2+3*x-28",
+                    "label": "h(x)",
+                    "signs": [
+                      "+",
+                      "-",
+                      "+"
+                    ],
+                    "marks": [
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              "reveal": true,
+              "typedX": true
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "(4+7)(4-4)=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نحتاجو وين "
+              },
+              {
+                "fr": "le trinôme"
+              },
+              {
+                "ar": " يكون "
+              },
+              {
+                "fr": "négatif ou nul"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "في المثال هذا، "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " يتبدّل كي نفوتو كلّ "
+                },
+                {
+                  "fr": "racine"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Dans cet exemple, le signe change au passage de chaque racine."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اقرا وسط "
+                },
+                {
+                  "fr": "le tableau"
+                },
+                {
+                  "ar": " وثبّت في "
+                },
+                {
+                  "fr": "les zéros"
+                },
+                {
+                  "ar": " على الجهتين."
+                }
+              ],
+              "simple": "Lis la colonne du milieu et repère les zéros qui l'entourent."
+            }
+          ],
+          "figure": {
+            "component": "TableBuilder",
+            "props": {
+              "model": {
+                "kind": "sign",
+                "points": [
+                  {
+                    "tex": "-7",
+                    "forms": [
+                      "-7"
+                    ],
+                    "value": -7
+                  },
+                  {
+                    "tex": "4",
+                    "forms": [
+                      "4"
+                    ],
+                    "value": 4
+                  }
+                ],
+                "ends": [
+                  "-\\infty",
+                  "+\\infty"
+                ],
+                "rows": [
+                  {
+                    "id": "p",
+                    "expr": "x^2+3*x-28",
+                    "label": "h(x)",
+                    "signs": [
+                      "+",
+                      "-",
+                      "+"
+                    ],
+                    "marks": [
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              "reveal": true,
+              "typedX": true
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u\\leq x\\leq v",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نحتاجو وين "
+                  },
+                  {
+                    "fr": "le trinôme"
+                  },
+                  {
+                    "ar": " يكون "
+                  },
+                  {
+                    "fr": "négatif ou nul"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "تثبّت اللي الطرفين داخل العروض الممكنة."
+              }
+            ],
+            "simple": "Vérifie que les bornes sont des largeurs admises."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نسكّر الطرفين؟"
+            }
+          ],
+          "simple": "Pourquoi fermer les deux bornes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "في كلّ طرف نلقاو التساوي وهو مسموح في السؤال."
+                }
+              ],
+              "simple": "À chaque borne on a l’égalité, admise par la consigne."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا وسط "
+                },
+                {
+                  "fr": "le tableau"
+                },
+                {
+                  "ar": " وثبّت في "
+                },
+                {
+                  "fr": "les zéros"
+                },
+                {
+                  "ar": " على الجهتين."
+                }
+              ],
+              "simple": "Lis la colonne du milieu et repère les zéros qui l'entourent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تثبّت اللي الطرفين داخل العروض الممكنة."
+                }
+              ],
+              "simple": "Vérifie que les bornes sont des largeurs admises."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "men2B3b1.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نحتاجو وين "
+            },
+            {
+              "fr": "le trinôme"
+            },
+            {
+              "ar": " يكون "
+            },
+            {
+              "fr": "négatif ou nul"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نختارو وين "
+            },
+            {
+              "fr": "le produit"
+            },
+            {
+              "ar": " سالب ولا يوفى."
+            }
+          ],
+          "simple": "Gardons les valeurs qui rendent le produit négatif ou nul."
+        }
+      ],
+      "lines": [
+        {
+          "math": "(x+7)(x-4)\\leq 0"
+        },
+        {
+          "math": "S=[-7;4]"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نحتاجو وين "
+          },
+          {
+            "fr": "le trinôme"
+          },
+          {
+            "ar": " يكون "
+          },
+          {
+            "fr": "négatif ou nul"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "تثبّت اللي الطرفين داخل العروض الممكنة."
+          }
+        ],
+        "simple": "Vérifie que les bornes sont des largeurs admises."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "خُذ الوسط مع الطرفين واكتب "
+            },
+            {
+              "fr": "les bornes exactes"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Garde l’intérieur avec ses deux extrémités et écris les bornes exactes."
+        },
+        {
+          "math": "0<x<30"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "في المثال هذا، "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " يتبدّل كي نفوتو كلّ "
+                },
+                {
+                  "fr": "racine"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Dans cet exemple, le signe change au passage de chaque racine."
+            }
+          ],
+          "figure": {
+            "component": "TableBuilder",
+            "props": {
+              "model": {
+                "kind": "sign",
+                "points": [
+                  {
+                    "tex": "-7",
+                    "forms": [
+                      "-7"
+                    ],
+                    "value": -7
+                  },
+                  {
+                    "tex": "4",
+                    "forms": [
+                      "4"
+                    ],
+                    "value": 4
+                  }
+                ],
+                "ends": [
+                  "-\\infty",
+                  "+\\infty"
+                ],
+                "rows": [
+                  {
+                    "id": "p",
+                    "expr": "x^2+3*x-28",
+                    "label": "h(x)",
+                    "signs": [
+                      "+",
+                      "-",
+                      "+"
+                    ],
+                    "marks": [
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              "reveal": true,
+              "typedX": true
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "(4+7)(4-4)=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نحتاجو وين "
+              },
+              {
+                "fr": "le trinôme"
+              },
+              {
+                "ar": " يكون "
+              },
+              {
+                "fr": "négatif ou nul"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "في المثال هذا، "
+                },
+                {
+                  "fr": "le signe"
+                },
+                {
+                  "ar": " يتبدّل كي نفوتو كلّ "
+                },
+                {
+                  "fr": "racine"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Dans cet exemple, le signe change au passage de chaque racine."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "اقرا وسط "
+                },
+                {
+                  "fr": "le tableau"
+                },
+                {
+                  "ar": " وثبّت في "
+                },
+                {
+                  "fr": "les zéros"
+                },
+                {
+                  "ar": " على الجهتين."
+                }
+              ],
+              "simple": "Lis la colonne du milieu et repère les zéros qui l'entourent."
+            }
+          ],
+          "figure": {
+            "component": "TableBuilder",
+            "props": {
+              "model": {
+                "kind": "sign",
+                "points": [
+                  {
+                    "tex": "-7",
+                    "forms": [
+                      "-7"
+                    ],
+                    "value": -7
+                  },
+                  {
+                    "tex": "4",
+                    "forms": [
+                      "4"
+                    ],
+                    "value": 4
+                  }
+                ],
+                "ends": [
+                  "-\\infty",
+                  "+\\infty"
+                ],
+                "rows": [
+                  {
+                    "id": "p",
+                    "expr": "x^2+3*x-28",
+                    "label": "h(x)",
+                    "signs": [
+                      "+",
+                      "-",
+                      "+"
+                    ],
+                    "marks": [
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              "reveal": true,
+              "typedX": true
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u\\leq x\\leq v",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نحتاجو وين "
+                  },
+                  {
+                    "fr": "le trinôme"
+                  },
+                  {
+                    "ar": " يكون "
+                  },
+                  {
+                    "fr": "négatif ou nul"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche les endroits où le trinôme est négatif ou nul."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "تثبّت اللي الطرفين داخل العروض الممكنة."
+              }
+            ],
+            "simple": "Vérifie que les bornes sont des largeurs admises."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نسكّر الطرفين؟"
+            }
+          ],
+          "simple": "Pourquoi fermer les deux bornes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "في كلّ طرف نلقاو التساوي وهو مسموح في السؤال."
+                }
+              ],
+              "simple": "À chaque borne on a l’égalité, admise par la consigne."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كلمة "
+            },
+            {
+              "fr": "au moins"
+            },
+            {
+              "ar": " تدخل فيها المساواة؟"
+            }
+          ],
+          "simple": "« Au moins » inclut-il l’égalité ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Au moins"
+                },
+                {
+                  "ar": " تقبل التساوي زادة."
+                }
+              ],
+              "simple": "La condition « au moins » inclut le cas d’égalité."
+            }
+          ]
+        },
+        "misconception": "en2_borne"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وين يولي "
+            },
+            {
+              "fr": "le trinôme"
+            },
+            {
+              "ar": " سالب؟"
+            }
+          ],
+          "simple": "Où le trinôme est-il négatif ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "مع معامل أوّل "
+                },
+                {
+                  "fr": "positif"
+                },
+                {
+                  "ar": "، نلقاو السالب بين الزوز "
+                },
+                {
+                  "fr": "racines"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Avec un coefficient dominant positif et deux racines distinctes, le signe est négatif entre elles."
+            }
+          ]
+        },
+        "misconception": "en2_signe_intervalle"
+      }
+    ]
+  }
+}
+```

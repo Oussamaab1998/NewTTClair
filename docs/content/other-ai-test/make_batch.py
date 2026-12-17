@@ -4,20 +4,24 @@ builds for real (owner, 2026-12-12: «give me 5 exercises and what to give the
 other AI»). Each folder is self-contained: the owner uploads its files to a NEW
 chat with 0_PROMPT.txt pasted as the first message.
 
-    python3 docs/content/other-ai-test/make_batch.py
+    python3 -I docs/content/other-ai-test/make_batch.py
+    python3 -I docs/content/other-ai-test/make_batch.py --batch 2
+    python3 -I docs/content/other-ai-test/make_batch.py --batch 3
+    python3 -I docs/content/other-ai-test/make_batch.py --batch 4
 
-Read-only on the repo; writes only into batch1/. Never copies a key or .env
+Writes only the generated handoff files in the selected batch. Never copies a key or .env
 file, .claude/, or a PDF. The last lines it prints are the guard's result and
 the sizes.
 """
+import argparse
 import json
 import os
 import re
+import runpy
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-OUT = os.path.join(HERE, 'batch1')
 NOTES = os.path.expanduser(
     '~/Library/Application Support/Claude/side-session-notes/local_4afab80b-d00f-4728-b799-285844bf3e86')
 
@@ -219,6 +223,8 @@ def model_files(ex):
 
 
 def gap_rows(ex):
+    if 'routes' in ex:
+        return json.dumps(ex['routes'], ensure_ascii=False, indent=1)
     rows = json.loads(read(ex['b1']))
     return json.dumps([r for r in rows if r.get('exercise') == ex['index']], ensure_ascii=False, indent=1)
 
@@ -242,6 +248,12 @@ def prompt(ex, files):
     stmt = section(read(ex['src']), rf'^## {ex["ex"]}\b', r'^### Corrig')
     stmt = '\n'.join('    ' + l if l.strip() else '' for l in stmt.split('\n')).rstrip()
     flist = '\n'.join(f'- {name}: {why}' for name, why in files)
+    route_note = ('The last block of 2_SOURCE.md gives engine-tested graph inputs grouped by paper question. '
+                  'Use these in place of older gap-map recommendations. Each examples pair is a card key and a line accepted on that card. '
+                  'Add labels, teaching steps, errors, help and two independent practices per board. '
+                  'Cover the whole paper with the existing templates. Flag any blocker in the plan before drafting JSON.'
+                  if 'routes' in ex else
+                  'The gap-map rows (in 2_SOURCE.md) say which template each paper question fits. They are a starting point, not a promise.')
     return f'''===== BEGIN =====
 You are building one exercise for MathClair, a mobile app that teaches Tunisian high-school maths. This exercise is NOT built yet: what you write goes into the app after our checks and a teacher's reading. You cannot run commands: you write the files, we run the checks and send you back the lines they refuse.
 
@@ -274,7 +286,7 @@ Build the exercise in 2_SOURCE.md through stage 3 of NEW_EXERCISE.md.
 - Chapters: {chapters}. {section_rule}
 - Question-id prefix: `{ex['prefix']}` (for example `{ex['prefix']}Q1a`). Every question id starts with it.
 - French title: «{ex['title']}».
-- The gap-map rows (in 2_SOURCE.md) say which template each paper question fits. They are a starting point, not a promise.
+- {route_note}
 - One paper question may become several app questions (one board step each). Decide it in your plan and say why.
 
 The statement:
@@ -352,11 +364,12 @@ For this exercise:
 '''
 
 
-def build(ex):
+def build(ex, out):
     src_md = read(ex['src'])
     header = section(src_md, r'^# ', r'^## ')
     body = section(src_md, rf'^## {ex["ex"]}\b', r'^## Exercice')
     m = ex['model']
+    mapping = 'engine-tested graph inputs' if 'routes' in ex else 'gap-map rows'
     caps = [('docs/content/B1_CAPABILITIES.md', read('docs/content/B1_CAPABILITIES.md'))]
     for d in ex.get('docs', []):
         caps.append((d, read(d)))
@@ -372,7 +385,7 @@ def build(ex):
             ('docs/HELP_KINDS_PLAN.md', read('docs/HELP_KINDS_PLAN.md')),
             ('docs/WARMUP.md', read('docs/WARMUP.md')),
         ]),
-        '2_SOURCE.md': merged('2. The exercise to build: its statement, our corrigé, its check script, its gap-map rows', [
+        '2_SOURCE.md': merged(f'2. The exercise to build: its statement, our corrigé, its check script, its {mapping}', [
             (f'{ex["src"]} (chapter header)', header),
             (f'{ex["src"]}#{ex["ex"]}', body),
             (ex['check'], read(ex['check'])),
@@ -390,7 +403,7 @@ def build(ex):
     }
     what = [
         ('1_RULES.md', 'how to build an exercise (NEW_EXERCISE.md, read all of it), the project rules (CLAUDE.md), the word choices (DERJA_PASS.md), the decisions you follow, the sharing rules, the help kinds, the warm-up.'),
-        ('2_SOURCE.md', 'the exercise to build, our corrigé, its check script (exact values), its gap-map rows.'),
+        ('2_SOURCE.md', f'the exercise to build, our corrigé, its check script (exact values), its {mapping}.'),
         ('3_CAPABILITIES.md', 'what the app can do today (templates and their args, line kinds, keys, components), then notes on the pieces this exercise uses.'),
         ('4_MODEL_PLAN.md', f'the plan doc of a finished exercise ({m}): the model for your plan doc.'),
         ('5_MODEL.json', f'the four files of that finished exercise, whole' + (', and the extra model questions it names' if ex['extra'] else '') + '. Copy its STRUCTURE, never its sentences or numbers.'),
@@ -398,19 +411,18 @@ def build(ex):
         ('7_TEMPLATES_AND_CHECKS.ts.txt', 'the templates this exercise uses, the refused words (words.ts, clarity.ts, lexicon.ts) and the help rules (checks.ts). Use them to check your own work before you send it.'),
     ]
     files['0_PROMPT.txt'] = prompt(ex, what)
-    d = os.path.join(OUT, ex['folder'])
+    d = os.path.join(out, ex['folder'])
     os.makedirs(d, exist_ok=True)
-    for name in os.listdir(d):
-        os.remove(os.path.join(d, name))
+    # Reply transcripts and the batch README belong to the author.
     for name, text in files.items():
         with open(os.path.join(d, name), 'w', encoding='utf8') as f:
             f.write(text)
-    return d
+    return d, list(files)
 
 
-def guard(d):
+def guard(d, files):
     bad = []
-    for name in os.listdir(d):
+    for name in files:
         if name.lower().endswith('.pdf'):
             bad.append(f'{name}: a PDF')
         text = open(os.path.join(d, name), encoding='utf8').read()
@@ -423,28 +435,36 @@ def guard(d):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--batch', choices=['1', '2', '3', '4'], default='1')
+    batch = parser.parse_args().batch
+    out = os.path.join(HERE, 'batch' + batch)
+    exercises = EXERCISES
+    if batch != '1':
+        prepare = runpy.run_path(os.path.join(HERE, f'batch{batch}_sources', 'batch.py'))
+        exercises = prepare['exercises'](ROOT)
     # the app ids and prefixes must be free
     taken = []
-    for ex in EXERCISES:
+    for ex in exercises:
         if os.path.exists(os.path.join(ROOT, f'src/content/exercises/{ex["app"]}.json')):
             taken.append(f'{ex["app"]}: app id already built')
     exdir = os.path.join(ROOT, 'src/content/exercises')
     for name in os.listdir(exdir):
         if name.endswith('.json'):
             text = open(os.path.join(exdir, name), encoding='utf8').read()
-            for ex in EXERCISES:
+            for ex in exercises:
                 if f'"{ex["prefix"]}Q' in text:
                     taken.append(f'{ex["prefix"]}: prefix used in {name}')
     if taken:
         print('NOT FREE:\n  ' + '\n  '.join(taken))
         sys.exit(1)
     bad = []
-    for ex in EXERCISES:
-        d = build(ex)
-        bad += guard(d)
+    for ex in exercises:
+        d, files = build(ex, out)
+        bad += guard(d, files)
         total = 0
         print(f'== {ex["folder"]}')
-        for name in sorted(os.listdir(d)):
+        for name in sorted(files):
             size = os.path.getsize(os.path.join(d, name))
             total += size
             print(f'{size / 1024:8.1f} KB  {name}')

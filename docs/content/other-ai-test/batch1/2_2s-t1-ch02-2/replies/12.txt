@@ -1,0 +1,2618 @@
+Question 10 of 17 — en2B3a — 7 left.
+
+=== FILE: part.en2B3a.json ===
+```json
+{
+  "id": "en2B3a",
+  "goal": {
+    "fr": "Déterminer les dimensions de l'enclos pour que son aire soit \\val{n352} m².",
+    "math": "-\\val{n2}x^{\\val{n2}}+\\val{n60}x=\\val{n352}"
+  },
+  "expected": "en2rB3a",
+  "uses": [
+    "en2rB1b",
+    "en2rB1a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "en2B3a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "2s-t1-ch02-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "polynomials"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نلقاو الأبعاد اللي تعطينا "
+              },
+              {
+                "fr": "l’aire"
+              },
+              {
+                "ar": " المطلوبة."
+              }
+            ],
+            "simple": "On cherche toutes les dimensions donnant l’aire imposée.",
+            "math": "-\\val{n2}x^{\\val{n2}}+\\val{n60}x=\\val{n352}"
+          }
+        },
+        {
+          "id": "s2",
+          "blockId": "en2B3a-s2",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "2s-t1-ch02-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "polynomials"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نطرح "
+              },
+              {
+                "fr": "l’aire"
+              },
+              {
+                "ar": " المطلوبة من الجهتين وبعد نقسمو على معامل "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On soustrait l’aire demandée des deux côtés puis on divise par le coefficient du carré.",
+            "math": "x^{\\val{n2}}-\\val{n30}x+\\val{n176}=\\val{n0}"
+          }
+        },
+        {
+          "id": "men2B3a",
+          "blockId": "en2B3a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "2s-t1-ch02-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "polynomials"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le discriminant réduit"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le discriminant réduit."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الزوز "
+                  },
+                  {
+                    "fr": "racines"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule les deux racines."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو كلّ عرض بطولو."
+                  }
+                ],
+                "simple": "On associe chaque largeur à sa longueur."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو الأبعاد اللي تعطينا "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " المطلوبة."
+                  }
+                ],
+                "simple": "On cherche toutes les dimensions donnant l’aire imposée."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كي "
+                  },
+                  {
+                    "fr": "le coefficient"
+                  },
+                  {
+                    "ar": " متاع الحرف زوجي، ننجمو نستعملو نصّو."
+                  }
+                ],
+                "simple": "Quand le coefficient linéaire est pair, on peut utiliser sa moitié."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le discriminant réduit"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le discriminant réduit."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو كلّ عرض بطولو."
+                  }
+                ],
+                "simple": "On associe chaque largeur à sa longueur."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_delta",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب"
+                    }
+                  ],
+                  "simple": "Le discriminant réduit"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le discriminant réduit"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le discriminant réduit."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي "
+                      },
+                      {
+                        "fr": "le coefficient"
+                      },
+                      {
+                        "ar": " متاع الحرف زوجي، ننجمو نستعملو نصّو."
+                      }
+                    ],
+                    "simple": "Quand le coefficient linéaire est pair, on peut utiliser sa moitié."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو الزوز "
+                      },
+                      {
+                        "fr": "racines"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule les deux racines."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اكتب حسابك وكمّل السطر."
+                    }
+                  ],
+                  "simple": "Écris ton calcul et termine la ligne.",
+                  "math": "x^{\\val{n2}}-\\val{n30}x+\\val{n176}=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي "
+                      },
+                      {
+                        "fr": "le coefficient"
+                      },
+                      {
+                        "ar": " متاع الحرف زوجي، ننجمو نستعملو نصّو."
+                      }
+                    ],
+                    "simple": "Quand le coefficient linéaire est pair, on peut utiliser sa moitié."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "خُذ نصّ العدد بعلامتو، ربّعو وانقص منّو حاصل ضرب المعامل الأوّل في الثابت."
+                      }
+                    ],
+                    "simple": "Prends la moitié du coefficient linéaire avec son signe, élève-la au carré et retranche le produit du premier coefficient par la constante."
+                  }
+                ],
+                "key": "delta",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le discriminant réduit"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le discriminant réduit."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_roots",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحلول"
+                    }
+                  ],
+                  "simple": "Les racines"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو الزوز "
+                      },
+                      {
+                        "fr": "racines"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule les deux racines."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي "
+                      },
+                      {
+                        "fr": "le discriminant réduit"
+                      },
+                      {
+                        "ar": " يكون "
+                      },
+                      {
+                        "fr": "strictement positif"
+                      },
+                      {
+                        "ar": "، مرّة ننقصو ومرّة نزيدو "
+                      },
+                      {
+                        "fr": "sa racine carrée"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Si le discriminant réduit est strictement positif, on soustrait puis on ajoute sa racine carrée."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نربطو كلّ عرض بطولو."
+                      }
+                    ],
+                    "simple": "On associe chaque largeur à sa longueur."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اكتب حسابك وكمّل السطر."
+                    }
+                  ],
+                  "simple": "Écris ton calcul et termine la ligne.",
+                  "math": "\\Delta '=\\val{n49}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي "
+                      },
+                      {
+                        "fr": "le discriminant réduit"
+                      },
+                      {
+                        "ar": " يكون "
+                      },
+                      {
+                        "fr": "strictement positif"
+                      },
+                      {
+                        "ar": "، مرّة ننقصو ومرّة نزيدو "
+                      },
+                      {
+                        "fr": "sa racine carrée"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Si le discriminant réduit est strictement positif, on soustrait puis on ajoute sa racine carrée."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "استعمل عكس علامة نصّ المعامل واكتب الحلّين."
+                      }
+                    ],
+                    "simple": "Prends l’opposé du demi-coefficient et écris les deux solutions."
+                  }
+                ],
+                "key": "roots",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الزوز "
+                    },
+                    {
+                      "fr": "racines"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule les deux racines."
+                },
+                "needs": [
+                  "c_delta"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نربطو كلّ عرض بطولو."
+                      }
+                    ],
+                    "simple": "On associe chaque largeur à sa longueur."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ عرض يصلح يعطينا طول مقابل للحيط."
+                      }
+                    ],
+                    "simple": "Chaque largeur admise détermine la longueur opposée au mur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار الجواب اللي يوافق المطلوب."
+                    }
+                  ],
+                  "simple": "Choisis la proposition qui convient.",
+                  "math": "x, \\val{n60}-\\val{n2}x"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ عرض يصلح يعطينا طول مقابل للحيط."
+                      }
+                    ],
+                    "simple": "Chaque largeur admise détermine la longueur opposée au mur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض كلّ عرض وحدو في طول الشبكة الباقية."
+                      }
+                    ],
+                    "simple": "Remplace séparément chaque largeur dans la longueur restante."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربطو كلّ عرض بطولو."
+                    }
+                  ],
+                  "simple": "On associe chaque largeur à sa longueur."
+                },
+                "needs": [
+                  "c_roots"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو الأبعاد اللي تعطينا "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " المطلوبة."
+                  }
+                ],
+                "simple": "On cherche toutes les dimensions donnant l’aire imposée."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le discriminant réduit"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le discriminant réduit."
+              }
+            },
+            "sentence": "Déterminer les dimensions de l'enclos pour que son aire soit \\val{n352} m².",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على "
+                },
+                {
+                  "fr": "le verbe"
+                },
+                {
+                  "ar": " اللي يبيّن شنوّة يلزم تعمل."
+                }
+              ],
+              "simple": "Touche le verbe qui indique ce que tu dois faire."
+            },
+            "targets": [
+              {
+                "token": "Déterminer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو الأبعاد اللي تعطينا "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " المطلوبة."
+                  }
+                ],
+                "simple": "On cherche toutes les dimensions donnant l’aire imposée."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Déterminer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Déterminer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو الأبعاد اللي تعطينا "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " المطلوبة."
+                  }
+                ],
+                "simple": "On cherche toutes les dimensions donnant l’aire imposée."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "poly_roots",
+            "args": {
+              "expr": "x^2-30*x+176",
+              "reduced": true,
+              "expect": [
+                "8",
+                "22"
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_delta",
+            "c_roots"
+          ],
+          "picks": [
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نربطو كلّ عرض بطولو."
+                    }
+                  ],
+                  "simple": "On associe chaque largeur à sa longueur."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كلّ عرض يصلح يعطينا طول مقابل للحيط."
+                    }
+                  ],
+                  "simple": "Chaque largeur admise détermine la longueur opposée au mur."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "اختار الجواب اللي يوافق المطلوب."
+                  }
+                ],
+                "simple": "Choisis la proposition qui convient.",
+                "math": "x, \\val{n60}-\\val{n2}x"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ عرض يصلح يعطينا طول مقابل للحيط."
+                    }
+                  ],
+                  "simple": "Chaque largeur admise détermine la longueur opposée au mur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض كلّ عرض وحدو في طول الشبكة الباقية."
+                    }
+                  ],
+                  "simple": "Remplace séparément chaque largeur dans la longueur restante."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_bad2",
+                  "text": {
+                    "math": "\\val{n8} m \\times  \\val{n44} m"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n8} m × \\val{n44} m",
+                  "misconceptionId": "en2_unique",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "جرّب الحلول الكلّ في شرط العرض."
+                      }
+                    ],
+                    "simple": "Examine chaque racine dans le domaine des largeurs."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "\\val{n8} m \\times  \\val{n44} m, \\val{n22} m \\times  \\val{n16} m"
+                  },
+                  "truth": "true",
+                  "copy": "Le côté parallèle vaut \\val{n44} m pour x = \\val{n8} et \\val{n16} m pour x = \\val{n22}. Les rectangles mesurent \\val{n8} m sur \\val{n44} m ou \\val{n22} m sur \\val{n16} m."
+                },
+                {
+                  "id": "k_bad1",
+                  "text": {
+                    "math": "\\val{n8} m \\times  \\val{n16} m, \\val{n22} m \\times  \\val{n44} m"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n8} m × \\val{n16} m, \\val{n22} m × \\val{n44} m",
+                  "misconceptionId": "en2_dimensions",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "لكلّ عرض، عاود احسب شنوّة يبقى من الشبكة."
+                      }
+                    ],
+                    "simple": "Pour chaque largeur, recalcule le grillage disponible pour le côté parallèle."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k0",
+              "fr": "On calcule le discriminant réduit.",
+              "math": "\\his{delta}"
+            },
+            {
+              "id": "k1",
+              "fr": "On calcule les deux racines.",
+              "math": "\\his{roots}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Résoudre x² − \\val{n20}x + \\val{n84} = \\val{n0} avec le discriminant réduit."
+              },
+              "graph": {
+                "template": "poly_roots",
+                "args": {
+                  "expr": "x^2-20*x+84",
+                  "reduced": true,
+                  "expect": [
+                    "6",
+                    "14"
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Résoudre x² + \\val{n8}x − \\val{n20} = \\val{n0} avec le discriminant réduit."
+              },
+              "graph": {
+                "template": "poly_roots",
+                "args": {
+                  "expr": "x^2+8*x-20",
+                  "reduced": true,
+                  "expect": [
+                    "-10",
+                    "2"
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le discriminant réduit"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le discriminant réduit."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الزوز "
+                    },
+                    {
+                      "fr": "racines"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule les deux racines."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربطو كلّ عرض بطولو."
+                    }
+                  ],
+                  "simple": "On associe chaque largeur à sa longueur."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "تثبّت في طول الشبكة وفي "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " لكلّ اختيار."
+                    }
+                  ],
+                  "simple": "Contrôle le grillage et l’aire pour chaque choix."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نخلّيو الطول ثابت كي يتبدّل العرض."
+                    }
+                  ],
+                  "simple": "On conserve la longueur quand la largeur change."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نوقّفو عند أوّل حلّ."
+                    }
+                  ],
+                  "simple": "On s’arrête à la première solution."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نلقاو الأبعاد اللي تعطينا "
+                },
+                {
+                  "fr": "l’aire"
+                },
+                {
+                  "ar": " المطلوبة."
+                }
+              ],
+              "simple": "On cherche toutes les dimensions donnant l’aire imposée."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le discriminant réduit"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le discriminant réduit."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الزوز "
+                  },
+                  {
+                    "fr": "racines"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule les deux racines."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو كلّ عرض بطولو."
+                  }
+                ],
+                "simple": "On associe chaque largeur à sa longueur."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "تثبّت في طول الشبكة وفي "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " لكلّ اختيار."
+                  }
+                ],
+                "simple": "Contrôle le grillage et l’aire pour chaque choix."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "delta",
+      "roots",
+      "conclude"
+    ],
+    "modelFr": [
+      "−\\val{n2}x² + \\val{n60}x = \\val{n352} ⇔ x² − \\val{n30}x + \\val{n176} = \\val{n0}.",
+      "Δ' = (−\\val{n15})² − \\val{n176} = \\val{n49}. Les racines \\val{n8} et \\val{n22} sont dans ]\\val{n0}, \\val{n30}[.",
+      "Le côté parallèle vaut \\val{n44} m pour x = \\val{n8} et \\val{n16} m pour x = \\val{n22}. Les rectangles mesurent \\val{n8} m sur \\val{n44} m ou \\val{n22} m sur \\val{n16} m."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "GeometryCanvas",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              0,
+              4
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              7,
+              4
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              7,
+              0
+            ]
+          },
+          {
+            "id": "D",
+            "at": [
+              0,
+              0
+            ]
+          }
+        ],
+        "objects": [
+          {
+            "line": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "fill": true
+          }
+        ],
+        "marks": [
+          {
+            "ticks": [
+              [
+                "A",
+                "D"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ],
+            "n": 1
+          },
+          {
+            "right": [
+              "A",
+              "D",
+              "C"
+            ]
+          },
+          {
+            "text": "mur",
+            "at": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    },
+    "marks": {}
+  }
+}
+```
+
+=== FILE: trip.en2B3a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "-2x^{2}+60x=352"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نكتبوا "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " بدلالة "
+          },
+          {
+            "fr": "x"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On exprime l’aire en fonction de x.",
+        "math": "x, 60-2x"
+      },
+      "carried": {
+        "from": "en2B1b",
+        "node": "rewrite_line"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو طول السياج المقابل للحيط والعروض اللي تصلح."
+          }
+        ],
+        "simple": "On trouve le côté opposé au mur et les largeurs possibles.",
+        "math": "x>0, T=60"
+      },
+      "carried": {
+        "from": "en2B1a",
+        "node": "equiv"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نلقاو الأبعاد اللي تعطينا "
+        },
+        {
+          "fr": "l’aire"
+        },
+        {
+          "ar": " المطلوبة."
+        }
+      ],
+      "simple": "On cherche toutes les dimensions donnant l’aire imposée."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_delta",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب"
+          }
+        ],
+        "simple": "Le discriminant réduit"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le discriminant réduit"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le discriminant réduit."
+      }
+    },
+    {
+      "card": "c_roots",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحلول"
+          }
+        ],
+        "simple": "Les racines"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو الزوز "
+          },
+          {
+            "fr": "racines"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule les deux racines."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نربطو كلّ عرض بطولو."
+          }
+        ],
+        "simple": "On associe chaque largeur à sa longueur."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "تثبّت في طول الشبكة وفي "
+        },
+        {
+          "fr": "l’aire"
+        },
+        {
+          "ar": " لكلّ اختيار."
+        }
+      ],
+      "simple": "Contrôle le grillage et l’aire pour chaque choix."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.en2B3a.json ===
+```json
+{
+  "men2B3a.c_delta": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي "
+            },
+            {
+              "fr": "le coefficient"
+            },
+            {
+              "ar": " متاع الحرف زوجي، ننجمو نستعملو نصّو."
+            }
+          ],
+          "simple": "Quand le coefficient linéaire est pair, on peut utiliser sa moitié."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو بنصّ المعامل في معادلة معاملها الأوّل واحد."
+            }
+          ],
+          "simple": "Calculons le discriminant réduit de ce trinôme de coefficient dominant un."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x^{2}-18x+77=0"
+        },
+        {
+          "math": "b'=-18/2=-9"
+        },
+        {
+          "math": "\\Delta '=(-9)^{2}-77=4"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي "
+          },
+          {
+            "fr": "le coefficient"
+          },
+          {
+            "ar": " متاع الحرف زوجي، ننجمو نستعملو نصّو."
+          }
+        ],
+        "simple": "Quand le coefficient linéaire est pair, on peut utiliser sa moitié."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "fr": "Un discriminant réduit positif"
+          },
+          {
+            "ar": " يعطي زوز "
+          },
+          {
+            "fr": "racines"
+          },
+          {
+            "ar": " مختلفين."
+          }
+        ],
+        "simple": "Un discriminant réduit strictement positif donne deux racines distinctes."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "خُذ نصّ العدد بعلامتو، ربّعو وانقص منّو حاصل ضرب المعامل الأوّل في الثابت."
+            }
+          ],
+          "simple": "Prends la moitié du coefficient linéaire avec son signe, élève-la au carré et retranche le produit du premier coefficient par la constante."
+        },
+        {
+          "math": "x^{2}-30x+176=0"
+        }
+      ],
+      "fill": {
+        "template": "Δ'=(-15)^2-176={}",
+        "chips": [
+          "49"
+        ],
+        "answer": [
+          "49"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La courbe"
+                },
+                {
+                  "ar": " تقصّ "
+                },
+                {
+                  "fr": "l'axe horizontal"
+                },
+                {
+                  "ar": " في زوز بلايص."
+                }
+              ],
+              "simple": "La courbe coupe l'axe horizontal en deux points."
+            }
+          ],
+          "figure": {
+            "component": "FunctionPlot",
+            "props": {
+              "fn": "expr:x^2-18*x+77",
+              "name": "h",
+              "domain": [
+                4,
+                14
+              ],
+              "range": [
+                -7,
+                24
+              ],
+              "markers": [
+                {
+                  "type": "point",
+                  "at": 7,
+                  "showValue": true
+                },
+                {
+                  "type": "point",
+                  "at": 11,
+                  "showValue": true
+                }
+              ]
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "(-7)^{2}-40=9"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي "
+              },
+              {
+                "fr": "le coefficient"
+              },
+              {
+                "ar": " متاع الحرف زوجي، ننجمو نستعملو نصّو."
+              }
+            ],
+            "simple": "Quand le coefficient linéaire est pair, on peut utiliser sa moitié."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La courbe"
+                },
+                {
+                  "ar": " تقصّ "
+                },
+                {
+                  "fr": "l'axe horizontal"
+                },
+                {
+                  "ar": " في زوز بلايص."
+                }
+              ],
+              "simple": "La courbe coupe l'axe horizontal en deux points."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "Les abscisses"
+                },
+                {
+                  "ar": " متاعهم هما "
+                },
+                {
+                  "fr": "les racines"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Leurs abscisses sont les racines."
+            }
+          ],
+          "figure": {
+            "component": "FunctionPlot",
+            "props": {
+              "fn": "expr:x^2-18*x+77",
+              "name": "h",
+              "domain": [
+                4,
+                14
+              ],
+              "range": [
+                -7,
+                24
+              ],
+              "markers": [
+                {
+                  "type": "point",
+                  "at": 7,
+                  "showValue": true
+                },
+                {
+                  "type": "point",
+                  "at": 11,
+                  "showValue": true
+                }
+              ]
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\Delta '=(b/2)^{2}-ac",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي "
+                  },
+                  {
+                    "fr": "le coefficient"
+                  },
+                  {
+                    "ar": " متاع الحرف زوجي، ننجمو نستعملو نصّو."
+                  }
+                ],
+                "simple": "Quand le coefficient linéaire est pair, on peut utiliser sa moitié."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "fr": "Un discriminant réduit positif"
+              },
+              {
+                "ar": " يعطي زوز "
+              },
+              {
+                "fr": "racines"
+              },
+              {
+                "ar": " مختلفين."
+              }
+            ],
+            "simple": "Un discriminant réduit strictement positif donne deux racines distinctes."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نكتب العدد السالب بين "
+            },
+            {
+              "fr": "parenthèses"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Pourquoi mettre le nombre négatif entre parenthèses ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "باش علامة السالب تدخل زادة في التربيع."
+                }
+              ],
+              "simple": "Les parenthèses incluent le signe moins dans le carré."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Les abscisses"
+                },
+                {
+                  "ar": " متاعهم هما "
+                },
+                {
+                  "fr": "les racines"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Leurs abscisses sont les racines."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Un discriminant réduit positif"
+                },
+                {
+                  "ar": " يعطي زوز "
+                },
+                {
+                  "fr": "racines"
+                },
+                {
+                  "ar": " مختلفين."
+                }
+              ],
+              "simple": "Un discriminant réduit strictement positif donne deux racines distinctes."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "men2B3a.c_roots": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي "
+            },
+            {
+              "fr": "le discriminant réduit"
+            },
+            {
+              "ar": " يكون "
+            },
+            {
+              "fr": "strictement positif"
+            },
+            {
+              "ar": "، مرّة ننقصو ومرّة نزيدو "
+            },
+            {
+              "fr": "sa racine carrée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Si le discriminant réduit est strictement positif, on soustrait puis on ajoute sa racine carrée."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "مرّة ننقصو زوز من تسعة ومرّة نزيدو زوز لتسعة باش نلقاو الزوز حلول."
+            }
+          ],
+          "simple": "Retranchons puis ajoutons deux à neuf pour obtenir les deux racines."
+        }
+      ],
+      "lines": [
+        {
+          "math": "9-2=7"
+        },
+        {
+          "math": "9+2=11"
+        },
+        {
+          "math": "7\\times 11=77"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي "
+          },
+          {
+            "fr": "le discriminant réduit"
+          },
+          {
+            "ar": " يكون "
+          },
+          {
+            "fr": "strictement positif"
+          },
+          {
+            "ar": "، مرّة ننقصو ومرّة نزيدو "
+          },
+          {
+            "fr": "sa racine carrée"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Si le discriminant réduit est strictement positif, on soustrait puis on ajoute sa racine carrée."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض كلّ حلّ في "
+          },
+          {
+            "fr": "l’équation"
+          },
+          {
+            "ar": " وتثبّت."
+          }
+        ],
+        "simple": "Vérifie chaque solution dans l’équation de départ."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "استعمل عكس علامة نصّ المعامل واكتب الحلّين."
+            }
+          ],
+          "simple": "Prends l’opposé du demi-coefficient et écris les deux solutions."
+        },
+        {
+          "math": "\\Delta '=49"
+        }
+      ],
+      "fill": {
+        "template": "x1=15-7={} et x2=15+7={}",
+        "chips": [
+          "8",
+          "22"
+        ],
+        "answer": [
+          "8",
+          "22"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La courbe"
+                },
+                {
+                  "ar": " تقصّ "
+                },
+                {
+                  "fr": "l'axe horizontal"
+                },
+                {
+                  "ar": " في زوز بلايص."
+                }
+              ],
+              "simple": "La courbe coupe l'axe horizontal en deux points."
+            }
+          ],
+          "figure": {
+            "component": "FunctionPlot",
+            "props": {
+              "fn": "expr:x^2-18*x+77",
+              "name": "h",
+              "domain": [
+                4,
+                14
+              ],
+              "range": [
+                -7,
+                24
+              ],
+              "markers": [
+                {
+                  "type": "point",
+                  "at": 7,
+                  "showValue": true
+                },
+                {
+                  "type": "point",
+                  "at": 11,
+                  "showValue": true
+                }
+              ]
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7^{2}-18\\times 7+77=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي "
+              },
+              {
+                "fr": "le discriminant réduit"
+              },
+              {
+                "ar": " يكون "
+              },
+              {
+                "fr": "strictement positif"
+              },
+              {
+                "ar": "، مرّة ننقصو ومرّة نزيدو "
+              },
+              {
+                "fr": "sa racine carrée"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Si le discriminant réduit est strictement positif, on soustrait puis on ajoute sa racine carrée."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La courbe"
+                },
+                {
+                  "ar": " تقصّ "
+                },
+                {
+                  "fr": "l'axe horizontal"
+                },
+                {
+                  "ar": " في زوز بلايص."
+                }
+              ],
+              "simple": "La courbe coupe l'axe horizontal en deux points."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "Les abscisses"
+                },
+                {
+                  "ar": " متاعهم هما "
+                },
+                {
+                  "fr": "les racines"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Leurs abscisses sont les racines."
+            }
+          ],
+          "figure": {
+            "component": "FunctionPlot",
+            "props": {
+              "fn": "expr:x^2-18*x+77",
+              "name": "h",
+              "domain": [
+                4,
+                14
+              ],
+              "range": [
+                -7,
+                24
+              ],
+              "markers": [
+                {
+                  "type": "point",
+                  "at": 7,
+                  "showValue": true
+                },
+                {
+                  "type": "point",
+                  "at": 11,
+                  "showValue": true
+                }
+              ]
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "x=\\frac{-b'\\pm\\sqrt{\\Delta'}}{a}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي "
+                  },
+                  {
+                    "fr": "le discriminant réduit"
+                  },
+                  {
+                    "ar": " يكون "
+                  },
+                  {
+                    "fr": "strictement positif"
+                  },
+                  {
+                    "ar": "، مرّة ننقصو ومرّة نزيدو "
+                  },
+                  {
+                    "fr": "sa racine carrée"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Si le discriminant réduit est strictement positif, on soustrait puis on ajoute sa racine carrée."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض كلّ حلّ في "
+              },
+              {
+                "fr": "l’équation"
+              },
+              {
+                "ar": " وتثبّت."
+              }
+            ],
+            "simple": "Vérifie chaque solution dans l’équation de départ."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نستعمل "
+            },
+            {
+              "fr": "le discriminant"
+            },
+            {
+              "ar": " كيف ما هو؟"
+            }
+          ],
+          "simple": "Puis-je utiliser directement le discriminant ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خذ "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " متاعو قبل ما تزيد ولا تنقص."
+                }
+              ],
+              "simple": "Prends sa racine carrée avant d’ajouter ou de retrancher."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Les abscisses"
+                },
+                {
+                  "ar": " متاعهم هما "
+                },
+                {
+                  "fr": "les racines"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Leurs abscisses sont les racines."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض كلّ حلّ في "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": " وتثبّت."
+                }
+              ],
+              "simple": "Vérifie chaque solution dans l’équation de départ."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "men2B3a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ عرض يصلح يعطينا طول مقابل للحيط."
+            }
+          ],
+          "simple": "Chaque largeur admise détermine la longueur opposée au mur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "من خمستاش متر شبكة نخصّصو أربعة أمتار لكلّ عرض."
+            }
+          ],
+          "simple": "Sur quinze mètres de grillage, réservons quatre mètres pour chaque largeur."
+        }
+      ],
+      "lines": [
+        {
+          "math": "15-2\\times 4=7"
+        },
+        {
+          "math": "4\\times 7=28"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ عرض يصلح يعطينا طول مقابل للحيط."
+          }
+        ],
+        "simple": "Chaque largeur admise détermine la longueur opposée au mur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "تثبّت في طول الشبكة وفي "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " لكلّ اختيار."
+          }
+        ],
+        "simple": "Contrôle le grillage et l’aire pour chaque choix."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض كلّ عرض وحدو في طول الشبكة الباقية."
+            }
+          ],
+          "simple": "Remplace séparément chaque largeur dans la longueur restante."
+        },
+        {
+          "math": "x, 60-2x"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "الخطّ الغليظ هو الحيط، والشبكة تحيط بالباقي."
+                }
+              ],
+              "simple": "Le trait épais représente le mur. Le grillage ferme les autres côtés."
+            }
+          ],
+          "figure": {
+            "component": "GeometryCanvas",
+            "props": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    7,
+                    4
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    7,
+                    0
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "objects": [
+                {
+                  "line": [
+                    "A",
+                    "B"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "polygon": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "fill": true
+                }
+              ],
+              "marks": [
+                {
+                  "ticks": [
+                    [
+                      "A",
+                      "D"
+                    ],
+                    [
+                      "B",
+                      "C"
+                    ]
+                  ],
+                  "n": 1
+                },
+                {
+                  "right": [
+                    "A",
+                    "D",
+                    "C"
+                  ]
+                },
+                {
+                  "text": "mur",
+                  "at": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "text": "4 m",
+                  "at": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "text": "7 m",
+                  "at": [
+                    "D",
+                    "C"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7+2\\times 4=15"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ عرض يصلح يعطينا طول مقابل للحيط."
+              }
+            ],
+            "simple": "Chaque largeur admise détermine la longueur opposée au mur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "الخطّ الغليظ هو الحيط، والشبكة تحيط بالباقي."
+                }
+              ],
+              "simple": "Le trait épais représente le mur. Le grillage ferme les autres côtés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "الزوز شرطات يبيّنو اللي العرض كيف كيف من الجهتين."
+                }
+              ],
+              "simple": "Les traits sur les côtés montrent que les deux largeurs sont égales."
+            }
+          ],
+          "figure": {
+            "component": "GeometryCanvas",
+            "props": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    7,
+                    4
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    7,
+                    0
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "objects": [
+                {
+                  "line": [
+                    "A",
+                    "B"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "polygon": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "fill": true
+                }
+              ],
+              "marks": [
+                {
+                  "ticks": [
+                    [
+                      "A",
+                      "D"
+                    ],
+                    [
+                      "B",
+                      "C"
+                    ]
+                  ],
+                  "n": 1
+                },
+                {
+                  "right": [
+                    "A",
+                    "D",
+                    "C"
+                  ]
+                },
+                {
+                  "text": "mur",
+                  "at": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "text": "4 m",
+                  "at": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "text": "7 m",
+                  "at": [
+                    "D",
+                    "C"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "y=T-2x",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ عرض يصلح يعطينا طول مقابل للحيط."
+                  }
+                ],
+                "simple": "Chaque largeur admise détermine la longueur opposée au mur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "تثبّت في طول الشبكة وفي "
+              },
+              {
+                "fr": "l’aire"
+              },
+              {
+                "ar": " لكلّ اختيار."
+              }
+            ],
+            "simple": "Contrôle le grillage et l’aire pour chaque choix."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الحلّين هما الطول والعرض؟"
+            }
+          ],
+          "simple": "Les deux solutions sont-elles la longueur et la largeur ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ حلّ عرض ممكن، ولكلّ عرض نحسبو الطول اللي يمشي معاه."
+                }
+              ],
+              "simple": "Chaque solution est une largeur possible et il faut lui associer sa longueur."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كي نبدّل العرض، كيفاش نلقى الطول الجديد؟"
+            }
+          ],
+          "simple": "Comment retrouver la longueur quand la largeur change ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لكلّ عرض، عاود احسب شنوّة يبقى من الشبكة."
+                }
+              ],
+              "simple": "Pour chaque largeur, recalcule le grillage disponible pour le côté parallèle."
+            }
+          ]
+        },
+        "misconception": "en2_dimensions"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نوقّف كي نلقى أوّل حلّ؟"
+            }
+          ],
+          "simple": "Puis-je m’arrêter à la première solution ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "جرّب الحلول الكلّ في شرط العرض."
+                }
+              ],
+              "simple": "Examine chaque racine dans le domaine des largeurs."
+            }
+          ]
+        },
+        "misconception": "en2_unique"
+      }
+    ]
+  }
+}
+```

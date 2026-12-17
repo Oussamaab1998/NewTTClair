@@ -1,0 +1,764 @@
+[
+  {
+    "id": "sv2_order",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Retourner une flèche en déplaçant le terme.",
+    "signature": "order",
+    "title": "Mauvais raccord",
+    "why": "Pour enchaîner deux flèches, la seconde doit partir de l’arrivée de la première. Compare la dernière lettre du premier vecteur à la première du suivant.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش نركّبو سهمين، وين يوفى الأوّل يبدأ الثاني."
+        }
+      ],
+      "simple": "Pour enchaîner deux flèches, la seconde doit partir de l’arrivée de la première."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قارن آخر حرف من الأوّل بأوّل حرف من الثاني."
+        }
+      ],
+      "simple": "Compare la dernière lettre du premier vecteur à la première du suivant."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_loop",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "S’arrêter avant le dernier terme.",
+    "signature": "loop",
+    "title": "Retour oublié",
+    "why": "Un déplacement suivi de son opposé donne le vecteur nul. Garde la flèche du retour pour la fin.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نمشيو و نرجعو في نفس الطريق، التنقّل الكلّي يولي صفر."
+        }
+      ],
+      "simple": "Un déplacement suivi de son opposé donne le vecteur nul."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي سهم الرجوع للآخر."
+        }
+      ],
+      "simple": "Garde la flèche du retour pour la fin."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_zero",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Confondre distance parcourue et déplacement.",
+    "signature": "zero",
+    "title": "Confusion entre distance et déplacement",
+    "why": "Le déplacement dépend du départ et de l’arrivée, même pour un long trajet. Déplace un sommet et repère la fin du tour.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التنقّل يتحسب من البداية للوصول حتّى كان الطريق طويلة."
+        }
+      ],
+      "simple": "Le déplacement dépend du départ et de l’arrivée, même pour un long trajet."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بدّل بلاصة رأس و شوف وين توفى الدورة."
+        }
+      ],
+      "simple": "Déplace un sommet et repère la fin du tour."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_opp",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Enlever le signe moins en gardant le même sens.",
+    "signature": "opp",
+    "title": "Signe moins ignoré",
+    "why": "Soustraire un vecteur revient à ajouter son opposé. Échange les lettres et enlève le signe moins.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "طرح سهم كيف زيادة السهم المعاكس."
+        }
+      ],
+      "simple": "Soustraire un vecteur revient à ajouter son opposé."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بدّل ترتيب الحرفين و نحّي الناقص."
+        }
+      ],
+      "simple": "Échange les lettres et enlève le signe moins."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_diff",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Aller de la première pointe à la seconde.",
+    "signature": "diff",
+    "title": "Origine commune mal utilisée",
+    "why": "Pour deux flèches de même origine, leur différence va de la pointe de la seconde à celle de la première. Passe par l’origine commune puis ajoute la dernière flèche.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في فرق سهمين بنفس البداية، نمشيو من راس الثاني لراس الأوّل."
+        }
+      ],
+      "simple": "Pour deux flèches de même origine, leur différence va de la pointe de la seconde à celle de la première."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّي عبر البداية المشتركة و كمّل بالسهم الباقي."
+        }
+      ],
+      "simple": "Passe par l’origine commune puis ajoute la dernière flèche."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_twice",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Inverser un seul des deux vecteurs soustraits.",
+    "signature": "twice",
+    "title": "Seconde inversion oubliée",
+    "why": "Chaque signe moins inverse la flèche qui le suit. Traite séparément chaque soustraction avant de réduire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ علامة ناقص تقلب السهم اللي بعدها."
+        }
+      ],
+      "simple": "Chaque signe moins inverse la flèche qui le suit."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع كلّ طرح وحدو قبل ما تختصر."
+        }
+      ],
+      "simple": "Traite séparément chaque soustraction avant de réduire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_ends",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Comparer les premières lettres avant de réordonner.",
+    "signature": "ends",
+    "title": "Extrémités confondues",
+    "why": "Pour comparer deux trajets, lis leurs premières et dernières lettres. Lis les lettres après avoir ordonné chaque somme.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش تقارن مسارين، شوف أوّل حرف و آخر حرف في كلّ واحد."
+        }
+      ],
+      "simple": "Pour comparer deux trajets, lis leurs premières et dernières lettres."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "استعمل الحروف بعد الترتيب."
+        }
+      ],
+      "simple": "Lis les lettres après avoir ordonné chaque somme."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_diagonal",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Joindre les pointes des deux flèches pour obtenir la somme.",
+    "signature": "diagonal",
+    "title": "Mauvaise diagonale",
+    "why": "Si deux flèches partent du même sommet, reporte la seconde au bout de la première. La flèche de la somme part de l’origine commune.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي الزوز سهام يخرجو من نفس الرأس، ننقلو الثاني لراس الأوّل."
+        }
+      ],
+      "simple": "Si deux flèches partent du même sommet, reporte la seconde au bout de la première."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "السهم متاع المجموع يخرج من البداية المشتركة."
+        }
+      ],
+      "simple": "La flèche de la somme part de l’origine commune."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_first",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Traverser le quadrilatère par une diagonale en le nommant.",
+    "signature": "first",
+    "title": "Contour croisé",
+    "why": "Pour nommer le quadrilatère, parcours ses sommets sur le contour. Dans le nom, une lettre sépare les extrémités de la diagonale.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في اسم الشكل، اكتب الرؤوس كيف ما تلقاهم و إنت تدور على الحافة."
+        }
+      ],
+      "simple": "Pour nommer le quadrilatère, parcours ses sommets sur le contour."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "طرفي "
+        },
+        {
+          "fr": "la diagonale"
+        },
+        {
+          "ar": " بيناتهم حرف في الاسم."
+        }
+      ],
+      "simple": "Dans le nom, une lettre sépare les extrémités de la diagonale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_rule",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Supposer un angle droit en regardant la figure.",
+    "signature": "rule",
+    "title": "Hypothèse manquante",
+    "why": "Dans un triangle, la somme des deux vecteurs issus d’un sommet détermine le quatrième sommet du parallélogramme. Le triangle garantit trois sommets non alignés.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في مثلّث، المجموع من نفس الرأس يكمّل "
+        },
+        {
+          "fr": "un parallélogramme"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Dans un triangle, la somme des deux vecteurs issus d’un sommet détermine le quatrième sommet du parallélogramme."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المثلّث يضمن اللي الرؤوس الثلاثة موش على خطّ واحد."
+        }
+      ],
+      "simple": "Le triangle garantit trois sommets non alignés."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_reverse",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Retourner le premier vecteur de la différence.",
+    "signature": "reverse",
+    "title": "Sens conservé après soustraction",
+    "why": "Pour passer à une addition, inverse uniquement la flèche qui suit le signe moins. La pointe de la flèche initiale devient le nouveau départ.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش نزيدو عوض ما ننقّصو، نقلبو كان السهم اللي بعد الناقص."
+        }
+      ],
+      "simple": "Pour passer à une addition, inverse uniquement la flèche qui suit le signe moins."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راس السهم القديم يولي البداية الجديدة."
+        }
+      ],
+      "simple": "La pointe de la flèche initiale devient le nouveau départ."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_equal",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Confondre le trajet direct avec son inverse.",
+    "signature": "equal",
+    "title": "Différence renversée",
+    "why": "Quand deux flèches partent du même point, commence la différence par le trajet de retour. Place la lettre commune au milieu du trajet.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وقت الزوز سهام يخرجو من نفس البلاصة، ابدأ بالرجوع ليها."
+        }
+      ],
+      "simple": "Quand deux flèches partent du même point, commence la différence par le trajet de retour."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي الحرف المشترك في وسط الطريق."
+        }
+      ],
+      "simple": "Place la lettre commune au milieu du trajet."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_second",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Recopier la seconde flèche telle quelle dans le nom du contour.",
+    "signature": "second",
+    "title": "Côtés opposés mal associés",
+    "why": "Dans un quadrilatère non aplati, deux côtés opposés représentant le même vecteur suffisent à établir que c’est un parallélogramme. En faisant le tour, tu parcours le côté opposé dans l’autre sens.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في شكل موش مسطّح، زوز أضلاع متقابلين يمثّلو نفس السهم يثبتو اللي عندنا "
+        },
+        {
+          "fr": "un parallélogramme"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Dans un quadrilatère non aplati, deux côtés opposés représentant le même vecteur suffisent à établir que c’est un parallélogramme."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي تدور على الحافة تقرا الضلع المقابل بالحسّ المعاكس."
+        }
+      ],
+      "simple": "En faisant le tour, tu parcours le côté opposé dans l’autre sens."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_degenerate",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Accepter une figure aplatie sans vérifier l’hypothèse du triangle.",
+    "signature": "degenerate",
+    "title": "Cas aplati oublié",
+    "why": "Si le quatrième sommet était sur la même droite, l’égalité des vecteurs forcerait le triangle à s’aplatir. Suis la direction du vecteur de remplacement.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كان رأس رابع جا على نفس الخطّ، تساوي السهمين ينجم يفرض اللي المثلّث يتسطّح."
+        }
+      ],
+      "simple": "Si le quatrième sommet était sur la même droite, l’égalité des vecteurs forcerait le triangle à s’aplatir."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تبع اتجاه السهم اللي عوّضت بيه."
+        }
+      ],
+      "simple": "Suis la direction du vecteur de remplacement."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_start",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Faire partir les flèches de deux extrémités différentes.",
+    "signature": "start",
+    "title": "Départs différents",
+    "why": "Pour tester le milieu, pars du milieu supposé vers chacune des extrémités. Cherche l’initiale commune aux deux flèches.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش نختبرو الوسط نخرجو منّو في الزوز جهات."
+        }
+      ],
+      "simple": "Pour tester le milieu, pars du milieu supposé vers chacune des extrémités."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "فتّش على الحرف اللي يبدا بيه كلّ سهم."
+        }
+      ],
+      "simple": "Cherche l’initiale commune aux deux flèches."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_bd",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Inverser un seul des côtés opposés.",
+    "signature": "bd",
+    "title": "Premier côté inversé",
+    "why": "Pour calculer un vecteur, passe par un sommet depuis lequel la suite est connue. Un vecteur et son opposé ont une somme nulle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش نحسبو سهم، نعدّيو برأس نعرفو منّو الطريق الباقية."
+        }
+      ],
+      "simple": "Pour calculer un vecteur, passe par un sommet depuis lequel la suite est connue."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "سهم و المعاكس متاعو يعطيو صفر."
+        }
+      ],
+      "simple": "Un vecteur et son opposé ont une somme nulle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_be",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Utiliser le trajet de retour à la place de l’aller.",
+    "signature": "be",
+    "title": "Retour non inversé",
+    "why": "Quand on inverse un vecteur dans une égalité, on inverse aussi celui qui lui est égal. Relis la différence qui définit le second sommet construit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نقلبو سهم في مساواة، نقلبو اللي يساويه زادة."
+        }
+      ],
+      "simple": "Quand on inverse un vecteur dans une égalité, on inverse aussi celui qui lui est égal."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع الفرق اللي عرّف الرأس الثاني."
+        }
+      ],
+      "simple": "Relis la différence qui définit le second sommet construit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_middle",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Écrire une extrémité à la place du milieu.",
+    "signature": "middle",
+    "title": "Notation du milieu",
+    "why": "Dans la notation du milieu, le point central s’écrit seul à gauche. L’étoile sépare les deux extrémités.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في كتابة الوسط نحطّو حرف الوسط وحدو قبل المساواة."
+        }
+      ],
+      "simple": "Dans la notation du milieu, le point central s’écrit seul à gauche."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "النجمة تفرّق بين حرفي الطرفين."
+        }
+      ],
+      "simple": "L’étoile sépare les deux extrémités."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_opposites",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Prendre deux flèches opposées non nulles pour des vecteurs égaux.",
+    "signature": "opposites",
+    "title": "Égalité au lieu d’opposition",
+    "why": "Deux vecteurs opposés de même origine placent cette origine au milieu de leurs extrémités. Vérifie que leur somme donne le vecteur nul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زوز سهام بنفس البداية و متعاكسين يحطّو البداية في الوسط."
+        }
+      ],
+      "simple": "Deux vecteurs opposés de même origine placent cette origine au milieu de leurs extrémités."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي مجموعهم يعطي صفر."
+        }
+      ],
+      "simple": "Vérifie que leur somme donne le vecteur nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_through",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Faire partir les deux étapes du milieu.",
+    "signature": "through",
+    "title": "Demi-trajet inversé",
+    "why": "Décompose la flèche au milieu en gardant le même sens sur les deux étapes. Conserve la première et la dernière lettre du trajet.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نقسّمو السهم في الوسط و نخلّيو الزوز مراحل ماشين في نفس الحسّ."
+        }
+      ],
+      "simple": "Décompose la flèche au milieu en gardant le même sens sur les deux étapes."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "أوّل حرف و آخر حرف يلزمهم يبقاو كيف ما هم."
+        }
+      ],
+      "simple": "Conserve la première et la dernière lettre du trajet."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_double",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Doubler le vecteur de sens contraire.",
+    "signature": "double",
+    "title": "Double de l’opposé",
+    "why": "Deux fois le même déplacement donnent le double du vecteur. Avant de remplacer, vérifie le sens du premier demi-trajet.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نفس التنقّل يتعاود مرّتين، نكتبو ضعفو."
+        }
+      ],
+      "simple": "Deux fois le même déplacement donnent le double du vecteur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قبل التعويض، راجع حسّ سهم النصف الأوّل."
+        }
+      ],
+      "simple": "Avant de remplacer, vérifie le sens du premier demi-trajet."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_parallel",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Confondre parallélisme et perpendicularité.",
+    "signature": "parallel",
+    "title": "Direction et angle droit",
+    "why": "Si un vecteur non nul est un multiple d’un autre, les droites qui les portent ont la même direction. Vérifie que le vecteur de départ et le coefficient sont non nuls.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي سهم موش صفر هو مضاعف لسهم آخر، المستقيمين عندهم نفس الاتجاه."
+        }
+      ],
+      "simple": "Si un vecteur non nul est un multiple d’un autre, les droites qui les portent ont la même direction."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي السهم الأصلي موش صفر و المعامل موش صفر."
+        }
+      ],
+      "simple": "Vérifie que le vecteur de départ et le coefficient sont non nuls."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sv2_length",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Supprimer le coefficient en retirant les flèches.",
+    "signature": "length",
+    "title": "Coefficient perdu sur les longueurs",
+    "why": "En passant aux longueurs, on prend la valeur absolue du coefficient. Retire les flèches en conservant le facteur de longueur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نمشيو للأطوال ناخذو المعامل من غير إشارة سالبة."
+        }
+      ],
+      "simple": "En passant aux longueurs, on prend la valeur absolue du coefficient."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "انحّي السهام و خلّي عدد المرّات."
+        }
+      ],
+      "simple": "Retire les flèches en conservant le facteur de longueur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sv2_factor",
+    "skillId": "vectors-chasles",
+    "category": "math",
+    "description": "Croire qu’un coefficient positif inverse le sens.",
+    "signature": "factor",
+    "title": "Signe et taille du coefficient",
+    "why": "Le signe du coefficient détermine le sens et sa valeur absolue donne le facteur de longueur. Distingue direction, sens et longueur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "إشارة المعامل تحدّد الحسّ و العدد من غير الإشارة يعطينا قداش يتبدّل الطول."
+        }
+      ],
+      "simple": "Le signe du coefficient détermine le sens et sa valeur absolue donne le facteur de longueur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "فرّق بين الاتجاه و الحسّ و الطول."
+        }
+      ],
+      "simple": "Distingue direction, sens et longueur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-somvec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

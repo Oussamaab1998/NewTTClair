@@ -1,0 +1,2820 @@
+=== FILE: exercise.head.json ===
+```json
+{
+  "id": "2s-t1-ch02-2",
+  "contentVersion": "2s-t1-ch02-2-0.1.0",
+  "reviewed": false,
+  "title": {
+    "fr": "Exercice 2 : un enclos le long d'un mur",
+    "ar": [
+      {
+        "ar": "زريبة بحذا حيط"
+      }
+    ]
+  },
+  "number": 2,
+  "subject": "analysis",
+  "warmup": {
+    "start": [
+      "en2wF",
+      "en2wS",
+      "en2wI",
+      "en2wP"
+    ],
+    "questions": [
+      {
+        "id": "en2wF",
+        "skill": "affine-functions",
+        "topic": "frais fixes",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "سوم المتر هو "
+            },
+            {
+              "fr": "p"
+            },
+            {
+              "ar": " والطول "
+            },
+            {
+              "fr": "L"
+            },
+            {
+              "ar": " والتوصيل "
+            },
+            {
+              "fr": "c"
+            },
+            {
+              "ar": ". اختار المبلغ الكلّ."
+            }
+          ],
+          "simple": "Le mètre coûte p, la longueur vaut L et la livraison coûte c. Choisis le montant total."
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "pL"
+              },
+              "truth": "false",
+              "means": "omits delivery"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "pL+c"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "(p+c)L"
+              },
+              "truth": "false",
+              "means": "charges delivery per metre"
+            }
+          ]
+        }
+      },
+      {
+        "id": "en2wS",
+        "skill": "polynomials",
+        "topic": "identité remarquable",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "اختار "
+            },
+            {
+              "fr": "le développement"
+            },
+            {
+              "ar": " الصحيح."
+            }
+          ],
+          "simple": "Choisis le développement du produit.",
+          "math": "(a-b)(a-b)"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "a×a-a×b-b×a+b×b"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "a×a+b×b"
+              },
+              "truth": "false",
+              "means": "drops both cross terms"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "a×a-b×b"
+              },
+              "truth": "false",
+              "means": "uses the difference of squares"
+            }
+          ]
+        }
+      },
+      {
+        "id": "en2wI",
+        "skill": "inequalities",
+        "topic": "sens des inégalités",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "نضربو في عدد "
+            },
+            {
+              "fr": "négatif"
+            },
+            {
+              "ar": ". اختار "
+            },
+            {
+              "fr": "l’inégalité"
+            },
+            {
+              "ar": " الصحيحة."
+            }
+          ],
+          "simple": "On multiplie par un nombre négatif. Choisis l’inégalité obtenue.",
+          "math": "a<b"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "-a<-b"
+              },
+              "truth": "false",
+              "means": "fails to reverse the comparison"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "-a=-b"
+              },
+              "truth": "false",
+              "means": "turns the comparison into an equality"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "-a>-b"
+              },
+              "truth": "true"
+            }
+          ]
+        }
+      },
+      {
+        "id": "en2wP",
+        "skill": "pythagore-theorem",
+        "topic": "triangle rectangle",
+        "prompt": {
+          "ar": [
+            {
+              "fr": "Le triangle"
+            },
+            {
+              "ar": " هذا "
+            },
+            {
+              "fr": "rectangle"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "F"
+            },
+            {
+              "ar": ". اختار "
+            },
+            {
+              "fr": "l’hypoténuse"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Ce triangle est rectangle en F. Choisis son hypoténuse.",
+          "math": "EFG"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "EF"
+              },
+              "truth": "false",
+              "means": "adjacent leg"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "EG"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "FG"
+              },
+              "truth": "false",
+              "means": "adjacent leg"
+            }
+          ]
+        }
+      }
+    ],
+    "done": {
+      "clean": {
+        "ar": [
+          {
+            "ar": "توّا نبدأو بمقارنة الأسوام."
+          }
+        ],
+        "simple": "On peut commencer à comparer les prix."
+      },
+      "gaps": {
+        "ar": [
+          {
+            "ar": "كي نوصلو لحاجة ما وضحتش، نفسّروها وقتها."
+          }
+        ],
+        "simple": "On reprendra les points difficiles au moment de les utiliser."
+      }
+    },
+    "reviewed": false
+  },
+  "paper": {
+    "source": "Exercice d'entraînement, 2ème année Sciences — Problèmes du premier et du second degré",
+    "parts": [
+      {
+        "heading": {
+          "fr": "Partie A — Le prix du grillage"
+        },
+        "intro": [
+          {
+            "fr": "Un éleveur veut acheter du grillage. Deux fournisseurs proposent :"
+          },
+          {
+            "fr": "Fournisseur \\val{n1} : \\val{n7}.\\val{n5} dinars le mètre, livraison gratuite."
+          },
+          {
+            "fr": "Fournisseur \\val{n2} : \\val{n6} dinars le mètre, plus \\val{n54} dinars de livraison."
+          },
+          {
+            "fr": "On note L la longueur de grillage achetée, en mètres.",
+            "math": "L>\\val{n0}"
+          }
+        ],
+        "questions": [
+          {
+            "id": "en2A1a1",
+            "label": "1.a.i",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Calculer le prix payé chez le fournisseur \\val{n1} pour L = \\val{n30} m."
+              }
+            ]
+          },
+          {
+            "id": "en2A1a2",
+            "label": "1.a.ii",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Calculer le prix payé chez le fournisseur \\val{n2} pour L = \\val{n30} m."
+              }
+            ]
+          },
+          {
+            "id": "en2A1a3",
+            "label": "1.a.iii",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Calculer le prix payé chez le fournisseur \\val{n1} pour L = \\val{n60} m."
+              }
+            ]
+          },
+          {
+            "id": "en2A1a4",
+            "label": "1.a.iv",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Calculer le prix payé chez le fournisseur \\val{n2} pour L = \\val{n60} m."
+              }
+            ]
+          },
+          {
+            "id": "en2A1b",
+            "label": "1.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Déterminer, suivant les valeurs de L, le fournisseur le plus avantageux."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Partie B — L'enclos"
+        },
+        "intro": [
+          {
+            "fr": "L'éleveur achète \\val{n60} m de grillage. Il construit un enclos rectangulaire contre un long mur rectiligne : le côté le long du mur n'a pas besoin de grillage, les trois autres côtés sont faits avec les \\val{n60} m de grillage."
+          },
+          {
+            "fr": "On note x la longueur, en mètres, de chacun des deux côtés perpendiculaires au mur.",
+            "math": "x>\\val{n0}"
+          }
+        ],
+        "questions": [
+          {
+            "id": "en2B1a",
+            "label": "1.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que le côté parallèle au mur mesure \\val{n60} − \\val{n2}x, puis que x ∈ ]\\val{n0}, \\val{n30}[."
+              }
+            ]
+          },
+          {
+            "id": "en2B1b",
+            "label": "1.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que l'aire de l'enclos, en m², est A(x) = −\\val{n2}x² + \\val{n60}x."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "L’aire maximale"
+        },
+        "intro": [
+          {
+            "math": "A(x)=-\\val{n2}x^{\\val{n2}}+\\val{n60}x"
+          },
+          {
+            "math": "\\val{n0}<x<\\val{n30}"
+          }
+        ],
+        "questions": [
+          {
+            "id": "en2B2a",
+            "label": "2.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Écrire A(x) sous forme canonique."
+              }
+            ]
+          },
+          {
+            "id": "en2B2b",
+            "label": "2.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "En déduire l'aire maximale de l'enclos et ses dimensions dans ce cas."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Les dimensions de l’enclos"
+        },
+        "intro": [
+          {
+            "math": "A(x)=-\\val{n2}x^{\\val{n2}}+\\val{n60}x"
+          },
+          {
+            "math": "\\val{n0}<x<\\val{n30}"
+          }
+        ],
+        "questions": [
+          {
+            "id": "en2B3a",
+            "label": "3.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Déterminer les dimensions de l'enclos pour que son aire soit \\val{n352} m²."
+              }
+            ]
+          },
+          {
+            "id": "en2B3b1",
+            "label": "3.b.i",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "L'éleveur a \\val{n30} moutons et veut au moins \\val{n12} m² par mouton. Déterminer les valeurs de x possibles."
+              }
+            ]
+          },
+          {
+            "id": "en2B3b2",
+            "label": "3.b.ii",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "On donne \\val{n2}.\\val{n236} < √\\val{n5} < \\val{n2}.\\val{n237}. Donner l’arrondi à \\val{n10}⁻² des bornes obtenues."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "La diagonale"
+        },
+        "intro": [
+          {
+            "fr": "On note d la longueur d'une diagonale de l'enclos, en mètres.",
+            "math": "x, \\val{n60}-\\val{n2}x, \\val{n0}<x<\\val{n30}"
+          }
+        ],
+        "questions": [
+          {
+            "id": "en2B4a",
+            "label": "4.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que d² = \\val{n5}x² − \\val{n240}x + \\val{n3600}."
+              }
+            ]
+          },
+          {
+            "id": "en2B4b",
+            "label": "4.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Déterminer x pour que la diagonale mesure \\val{n30} m."
+              }
+            ]
+          },
+          {
+            "id": "en2B4c1",
+            "label": "4.c.i",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que d² = \\val{n5}(x − \\val{n24})² + \\val{n720}."
+              }
+            ]
+          },
+          {
+            "id": "en2B4c2",
+            "label": "4.c.ii",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "En déduire le minimum de d² et la valeur de x correspondante."
+              }
+            ]
+          },
+          {
+            "id": "en2B4c3",
+            "label": "4.c.iii",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "En déduire la plus petite longueur possible de la diagonale et les dimensions de l'enclos correspondant."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "values": {
+    "n1": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 1
+      }
+    },
+    "n7": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 7
+      }
+    },
+    "n5": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 5
+      }
+    },
+    "n2": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 2
+      }
+    },
+    "n6": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 6
+      }
+    },
+    "n54": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 54
+      }
+    },
+    "n0": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 0
+      }
+    },
+    "n30": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 30
+      }
+    },
+    "n225": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:7.5*30",
+        "x": 0
+      }
+    },
+    "n450": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:7.5*60",
+        "x": 0
+      }
+    },
+    "n8": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:15-sqrt(49)",
+        "x": 0
+      }
+    },
+    "n12": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 12
+      }
+    },
+    "n11": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 11
+      }
+    },
+    "n13": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 13
+      }
+    },
+    "n234": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:6*30+54",
+        "x": 0
+      }
+    },
+    "n180": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:30*12/2",
+        "x": 0
+      }
+    },
+    "n414": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:6*60+54",
+        "x": 0
+      }
+    },
+    "n15": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:60/4",
+        "x": 0
+      }
+    },
+    "n10": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 10
+      }
+    },
+    "n17": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 17
+      }
+    },
+    "n60": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 60
+      }
+    },
+    "n24": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:240/(2*5)",
+        "x": 0
+      }
+    },
+    "n9": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 9
+      }
+    },
+    "n18": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:24-sqrt(24^2-540)",
+        "x": 0
+      }
+    },
+    "n360": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:30*12",
+        "x": 0
+      }
+    },
+    "n22": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:15+sqrt(49)",
+        "x": 0
+      }
+    },
+    "n19": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 19
+      }
+    },
+    "n32": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 32
+      }
+    },
+    "n14": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 14
+      }
+    },
+    "n36": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:54/(7.5-6)",
+        "x": 0
+      }
+    },
+    "n270": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:7.5*36",
+        "x": 0
+      }
+    },
+    "n3": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 3
+      }
+    },
+    "n46": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 46
+      }
+    },
+    "n51": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 51
+      }
+    },
+    "n42": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 42
+      }
+    },
+    "n20": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 20
+      }
+    },
+    "n4": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 4
+      }
+    },
+    "n48": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:240/5",
+        "x": 0
+      }
+    },
+    "n81": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 81
+      }
+    },
+    "n352": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 352
+      }
+    },
+    "n176": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:352/2",
+        "x": 0
+      }
+    },
+    "n49": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:15^2-176",
+        "x": 0
+      }
+    },
+    "n44": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:60-2*8",
+        "x": 0
+      }
+    },
+    "n16": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:60-2*22",
+        "x": 0
+      }
+    },
+    "n84": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 84
+      }
+    },
+    "n45": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:15^2-180",
+        "x": 0
+      }
+    },
+    "n55": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 55
+      }
+    },
+    "n236": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 236
+      }
+    },
+    "n237": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 237
+      }
+    },
+    "n29": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:floor(100*(15-3*sqrt(5))+0.5)-800",
+        "x": 0
+      }
+    },
+    "n21": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 21
+      }
+    },
+    "n71": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:floor(100*(15+3*sqrt(5))+0.5)-2100",
+        "x": 0
+      }
+    },
+    "n359": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:floor(829*(6000-2*829)/10000)",
+        "x": 0
+      }
+    },
+    "n9518": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:829*(6000-2*829)-3590000",
+        "x": 0
+      }
+    },
+    "n70": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 70
+      }
+    },
+    "n732": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 732
+      }
+    },
+    "n733": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 733
+      }
+    },
+    "n645": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 645
+      }
+    },
+    "n646": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 646
+      }
+    },
+    "n289": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:15000-3*2237-8000",
+        "x": 0
+      }
+    },
+    "n292": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:15000-3*2236-8000",
+        "x": 0
+      }
+    },
+    "n708": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:15000+3*2236-21000",
+        "x": 0
+      }
+    },
+    "n711": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:15000+3*2237-21000",
+        "x": 0
+      }
+    },
+    "n240": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:2*60*2",
+        "x": 0
+      }
+    },
+    "n3600": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:60^2",
+        "x": 0
+      }
+    },
+    "n900": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:30^2",
+        "x": 0
+      }
+    },
+    "n540": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:(3600-900)/5",
+        "x": 0
+      }
+    },
+    "n720": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:3600-5*24^2",
+        "x": 0
+      }
+    },
+    "n576": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:24^2",
+        "x": 0
+      }
+    },
+    "n2880": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:5*24^2",
+        "x": 0
+      }
+    },
+    "n144": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:720/5",
+        "x": 0
+      }
+    },
+    "n200": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 200
+      }
+    },
+    "n108": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 108
+      }
+    },
+    "n26": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:floor(sqrt(720))",
+        "x": 0
+      }
+    },
+    "n83": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:floor(100*sqrt(720)+0.5)-2600",
+        "x": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "en2rA1a1",
+      "statement": {
+        "fr": "On calcule le prix de la petite commande chez le premier fournisseur."
+      }
+    },
+    {
+      "id": "en2rA1a2",
+      "statement": {
+        "fr": "On calcule le prix de la petite commande chez le second fournisseur."
+      }
+    },
+    {
+      "id": "en2rA1a3",
+      "statement": {
+        "fr": "On calcule le prix de la grande commande chez le premier fournisseur."
+      }
+    },
+    {
+      "id": "en2rA1a4",
+      "statement": {
+        "fr": "On calcule le prix de la grande commande chez le second fournisseur."
+      }
+    },
+    {
+      "id": "en2rA1b",
+      "statement": {
+        "fr": "On cherche quand chaque offre est moins chère et quand les prix sont égaux."
+      }
+    },
+    {
+      "id": "en2rB1a",
+      "statement": {
+        "fr": "On trouve le côté opposé au mur et les largeurs possibles."
+      }
+    },
+    {
+      "id": "en2rB1b",
+      "statement": {
+        "fr": "On exprime l’aire en fonction de x."
+      }
+    },
+    {
+      "id": "en2rB2a",
+      "statement": {
+        "fr": "On écrit l’aire sous forme canonique."
+      }
+    },
+    {
+      "id": "en2rB2b",
+      "statement": {
+        "fr": "On cherche l’aire maximale et les dimensions correspondantes."
+      }
+    },
+    {
+      "id": "en2rB3a",
+      "statement": {
+        "fr": "On cherche toutes les dimensions donnant l’aire imposée."
+      }
+    },
+    {
+      "id": "en2rB3b1",
+      "statement": {
+        "fr": "On détermine les largeurs qui donnent assez de place aux moutons."
+      }
+    },
+    {
+      "id": "en2rB3b2",
+      "statement": {
+        "fr": "On arrondit les deux bornes au centième."
+      }
+    },
+    {
+      "id": "en2rB4a",
+      "statement": {
+        "fr": "On exprime le carré de la diagonale en fonction de x."
+      }
+    },
+    {
+      "id": "en2rB4b",
+      "statement": {
+        "fr": "On cherche la largeur qui donne la diagonale demandée."
+      }
+    },
+    {
+      "id": "en2rB4c1",
+      "statement": {
+        "fr": "On vérifie la forme canonique proposée."
+      }
+    },
+    {
+      "id": "en2rB4c2",
+      "statement": {
+        "fr": "On trouve le minimum du carré de la diagonale."
+      }
+    },
+    {
+      "id": "en2rB4c3",
+      "statement": {
+        "fr": "On calcule la diagonale minimale et les dimensions correspondantes."
+      }
+    }
+  ],
+  "deepDives": [],
+  "variants": []
+}
+```
+
+=== FILE: misconceptions.json ===
+```json
+[
+  {
+    "id": "mut.en2_tarif_inverse",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Intervertir les tarifs",
+    "signature": "Prends le prix au mètre et la livraison sur la ligne du fournisseur demandé.",
+    "title": "Intervertir les tarifs",
+    "why": "Prends le prix au mètre et la livraison sur la ligne du fournisseur demandé.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "خُذ التعريفة والتوصيل من نفس السطر."
+        }
+      ],
+      "simple": "Prends le prix au mètre et la livraison sur la ligne du fournisseur demandé."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خُذ التعريفة والتوصيل من نفس السطر."
+        }
+      ],
+      "simple": "Prends le prix au mètre et la livraison sur la ligne du fournisseur demandé."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.en2_commande",
+    "skillId": "writing-interpretation",
+    "category": "writing",
+    "description": "Changer de longueur en cours de calcul",
+    "signature": "Relis la longueur demandée pour cette commande.",
+    "title": "Changer de longueur en cours de calcul",
+    "why": "Relis la longueur demandée pour cette commande.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "راجع عدد الأمتار متاع الطلبية هاذي."
+        }
+      ],
+      "simple": "Relis la longueur demandée pour cette commande."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع عدد الأمتار متاع الطلبية هاذي."
+        }
+      ],
+      "simple": "Relis la longueur demandée pour cette commande."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.en2_free",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Facturer une livraison gratuite",
+    "signature": "Dans la première offre, la livraison est gratuite.",
+    "title": "Facturer une livraison gratuite",
+    "why": "Dans la première offre, la livraison est gratuite.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في العرض الأوّل التوصيل بلاش."
+        }
+      ],
+      "simple": "Dans la première offre, la livraison est gratuite."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في العرض الأوّل التوصيل بلاش."
+        }
+      ],
+      "simple": "Dans la première offre, la livraison est gratuite."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.en2_tarif_livraison_oubliee",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Oublier la livraison",
+    "signature": "Le prix de la seconde offre comprend aussi les frais de livraison.",
+    "title": "Oublier la livraison",
+    "why": "Le prix de la seconde offre comprend aussi les frais de livraison.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المبلغ في العرض الثاني يشمل التوصيل زادة."
+        }
+      ],
+      "simple": "Le prix de la seconde offre comprend aussi les frais de livraison."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المبلغ في العرض الثاني يشمل التوصيل زادة."
+        }
+      ],
+      "simple": "Le prix de la seconde offre comprend aussi les frais de livraison."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.en2_tarif_livraison_repetee",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Compter une livraison par mètre",
+    "signature": "Une commande entraîne une seule livraison.",
+    "title": "Compter une livraison par mètre",
+    "why": "Une commande entraîne une seule livraison.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "توصيلة وحدة تكفي للطلبية الكلّ."
+        }
+      ],
+      "simple": "Une commande entraîne une seule livraison."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "توصيلة وحدة تكفي للطلبية الكلّ."
+        }
+      ],
+      "simple": "Une commande entraîne une seule livraison."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_unite",
+    "skillId": "writing-interpretation",
+    "category": "writing",
+    "description": "Confondre montant et tarif",
+    "signature": "Le tarif concerne un mètre. Le montant en dinars concerne toute la commande.",
+    "title": "Confondre montant et tarif",
+    "why": "Le tarif concerne un mètre. Le montant en dinars concerne toute la commande.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "التعريفة تخصّ متر واحد، والمبلغ بالدينار يخصّ الطلبية الكلّ."
+        }
+      ],
+      "simple": "Le tarif concerne un mètre. Le montant en dinars concerne toute la commande."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "التعريفة تخصّ متر واحد، والمبلغ بالدينار يخصّ الطلبية الكلّ."
+        }
+      ],
+      "simple": "Le tarif concerne un mètre. Le montant en dinars concerne toute la commande."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_sens",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Inverser la comparaison des prix",
+    "signature": "La pointe du signe est dirigée vers le prix le plus petit.",
+    "title": "Inverser la comparaison des prix",
+    "why": "La pointe du signe est dirigée vers le prix le plus petit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حطّ السوم الأرخص في جهة الطرف الصغير متاع العلامة."
+        }
+      ],
+      "simple": "La pointe du signe est dirigée vers le prix le plus petit."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "حطّ السوم الأرخص في جهة الطرف الصغير متاع العلامة."
+        }
+      ],
+      "simple": "La pointe du signe est dirigée vers le prix le plus petit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_strict",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Confondre égalité et comparaison stricte",
+    "signature": "À prix égal, aucun fournisseur n’est moins cher.",
+    "title": "Confondre égalité et comparaison stricte",
+    "why": "À prix égal, aucun fournisseur n’est moins cher.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي السومين كيف كيف، حتى عرض ما هو أرخص."
+        }
+      ],
+      "simple": "À prix égal, aucun fournisseur n’est moins cher."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي السومين كيف كيف، حتى عرض ما هو أرخص."
+        }
+      ],
+      "simple": "À prix égal, aucun fournisseur n’est moins cher."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_mur",
+    "skillId": "writing-interpretation",
+    "category": "writing",
+    "description": "Compter le côté du mur dans le grillage",
+    "signature": "Le mur ferme déjà un côté. Seuls les trois autres consomment du grillage.",
+    "title": "Compter le côté du mur dans le grillage",
+    "why": "Le mur ferme déjà un côté. Seuls les trois autres consomment du grillage.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحيط يسكّر جهة وحدو."
+        }
+      ],
+      "simple": "Le mur ferme déjà un côté. Seuls les trois autres consomment du grillage."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الحيط يسكّر جهة وحدو."
+        }
+      ],
+      "simple": "Le mur ferme déjà un côté. Seuls les trois autres consomment du grillage."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_largeur",
+    "skillId": "writing-interpretation",
+    "category": "writing",
+    "description": "Retirer une seule largeur",
+    "signature": "Retire une largeur de chaque côté du mur.",
+    "title": "Retirer une seule largeur",
+    "why": "Retire une largeur de chaque côté du mur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "انقص عرض من كلّ جهة."
+        }
+      ],
+      "simple": "Retire une largeur de chaque côté du mur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "انقص عرض من كلّ جهة."
+        }
+      ],
+      "simple": "Retire une largeur de chaque côté du mur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_domaine",
+    "skillId": "writing-domain-check",
+    "category": "writing",
+    "description": "Accepter un côté de longueur nulle",
+    "signature": "Chaque dimension doit être strictement positive.",
+    "title": "Accepter un côté de longueur nulle",
+    "why": "Chaque dimension doit être strictement positive.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ طول يلزم يكون "
+        },
+        {
+          "fr": "strictement positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Chaque dimension doit être strictement positive."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كلّ طول يلزم يكون "
+        },
+        {
+          "fr": "strictement positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Chaque dimension doit être strictement positive."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_borne",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Écarter un cas où l’égalité est admise",
+    "signature": "La condition « au moins » inclut le cas d’égalité.",
+    "title": "Écarter un cas où l’égalité est admise",
+    "why": "La condition « au moins » inclut le cas d’égalité.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Au moins"
+        },
+        {
+          "ar": " تقبل التساوي زادة."
+        }
+      ],
+      "simple": "La condition « au moins » inclut le cas d’égalité."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "Au moins"
+        },
+        {
+          "ar": " تقبل التساوي زادة."
+        }
+      ],
+      "simple": "La condition « au moins » inclut le cas d’égalité."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_aire",
+    "skillId": "writing-interpretation",
+    "category": "writing",
+    "description": "Prendre le périmètre pour l’aire",
+    "signature": "Multiplie la longueur par la largeur pour mesurer la surface intérieure.",
+    "title": "Prendre le périmètre pour l’aire",
+    "why": "Multiplie la longueur par la largeur pour mesurer la surface intérieure.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اضرب الطول في العرض باش تقيس البلاصة داخل الزريبة."
+        }
+      ],
+      "simple": "Multiplie la longueur par la largeur pour mesurer la surface intérieure."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اضرب الطول في العرض باش تقيس البلاصة داخل الزريبة."
+        }
+      ],
+      "simple": "Multiplie la longueur par la largeur pour mesurer la surface intérieure."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.en2_signe",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Changer le signe d’un terme",
+    "signature": "Contrôle le signe de chaque terme en redéveloppant.",
+    "title": "Changer le signe d’un terme",
+    "why": "Contrôle le signe de chaque terme en redéveloppant.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "راجع علامة كلّ "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " كي تعاود تنشر."
+        }
+      ],
+      "simple": "Contrôle le signe de chaque terme en redéveloppant."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع علامة كلّ "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " كي تعاود تنشر."
+        }
+      ],
+      "simple": "Contrôle le signe de chaque terme en redéveloppant."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.en2_double",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Oublier le double produit",
+    "signature": "Dans le carré d’une différence, soustrais le double produit.",
+    "title": "Oublier le double produit",
+    "why": "Dans le carré d’une différence, soustrais le double produit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في تربيع فرق، انقص ضعف ضرب العددين."
+        }
+      ],
+      "simple": "Dans le carré d’une différence, soustrais le double produit."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في تربيع فرق، انقص ضعف ضرب العددين."
+        }
+      ],
+      "simple": "Dans le carré d’une différence, soustrais le double produit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.en2_coefficient",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Oublier de distribuer le facteur",
+    "signature": "Multiplie chaque terme de la parenthèse par le facteur extérieur.",
+    "title": "Oublier de distribuer le facteur",
+    "why": "Multiplie chaque terme de la parenthèse par le facteur extérieur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اضرب في كلّ "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " داخل "
+        },
+        {
+          "fr": "la parenthèse"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Multiplie chaque terme de la parenthèse par le facteur extérieur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اضرب في كلّ "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " داخل "
+        },
+        {
+          "fr": "la parenthèse"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Multiplie chaque terme de la parenthèse par le facteur extérieur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_extreme",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Inverser maximum et minimum",
+    "signature": "Un carré ajouté avec un coefficient positif donne un minimum. Avec un coefficient négatif, on obtient un maximum.",
+    "title": "Inverser maximum et minimum",
+    "why": "Un carré ajouté avec un coefficient positif donne un minimum. Avec un coefficient négatif, on obtient un maximum.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نزيدو مربّع مضروب في عدد موجب نلقاو "
+        },
+        {
+          "fr": "un minimum"
+        },
+        {
+          "ar": "، وكي ننقصوه نلقاو "
+        },
+        {
+          "fr": "un maximum"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un carré ajouté avec un coefficient positif donne un minimum. Avec un coefficient négatif, on obtient un maximum."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي نزيدو مربّع مضروب في عدد موجب نلقاو "
+        },
+        {
+          "fr": "un minimum"
+        },
+        {
+          "ar": "، وكي ننقصوه نلقاو "
+        },
+        {
+          "fr": "un maximum"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un carré ajouté avec un coefficient positif donne un minimum. Avec un coefficient négatif, on obtient un maximum."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_centre",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Confondre la largeur et la valeur extrême",
+    "signature": "La largeur annule le carré. La constante donne alors la valeur extrême.",
+    "title": "Confondre la largeur et la valeur extrême",
+    "why": "La largeur annule le carré. La constante donne alors la valeur extrême.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العرض يخلّي "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " يوفى. الثابت يعطينا النتيجة وقتها."
+        }
+      ],
+      "simple": "La largeur annule le carré. La constante donne alors la valeur extrême."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العرض يخلّي "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " يوفى. الثابت يعطينا النتيجة وقتها."
+        }
+      ],
+      "simple": "La largeur annule le carré. La constante donne alors la valeur extrême."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_dimensions",
+    "skillId": "writing-interpretation",
+    "category": "writing",
+    "description": "Associer une largeur au mauvais côté parallèle",
+    "signature": "Pour chaque largeur, recalcule le grillage disponible pour le côté parallèle.",
+    "title": "Associer une largeur au mauvais côté parallèle",
+    "why": "Pour chaque largeur, recalcule le grillage disponible pour le côté parallèle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "لكلّ عرض، عاود احسب شنوّة يبقى من الشبكة."
+        }
+      ],
+      "simple": "Pour chaque largeur, recalcule le grillage disponible pour le côté parallèle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لكلّ عرض، عاود احسب شنوّة يبقى من الشبكة."
+        }
+      ],
+      "simple": "Pour chaque largeur, recalcule le grillage disponible pour le côté parallèle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_unique",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Oublier une solution admissible",
+    "signature": "Examine chaque racine dans le domaine des largeurs.",
+    "title": "Oublier une solution admissible",
+    "why": "Examine chaque racine dans le domaine des largeurs.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "جرّب الحلول الكلّ في شرط العرض."
+        }
+      ],
+      "simple": "Examine chaque racine dans le domaine des largeurs."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "جرّب الحلول الكلّ في شرط العرض."
+        }
+      ],
+      "simple": "Examine chaque racine dans le domaine des largeurs."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_signe_intervalle",
+    "skillId": "sign-of-product",
+    "category": "math",
+    "description": "Choisir les intervalles de signe opposé",
+    "signature": "Avec un coefficient dominant positif et deux racines distinctes, le signe est négatif entre elles.",
+    "title": "Choisir les intervalles de signe opposé",
+    "why": "Avec un coefficient dominant positif et deux racines distinctes, le signe est négatif entre elles.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "مع معامل أوّل "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "، نلقاو السالب بين الزوز "
+        },
+        {
+          "fr": "racines"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Avec un coefficient dominant positif et deux racines distinctes, le signe est négatif entre elles."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "مع معامل أوّل "
+        },
+        {
+          "fr": "positif"
+        },
+        {
+          "ar": "، نلقاو السالب بين الزوز "
+        },
+        {
+          "fr": "racines"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Avec un coefficient dominant positif et deux racines distinctes, le signe est négatif entre elles."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_division",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Garder le sens après une division négative",
+    "signature": "Une division par un nombre négatif inverse le sens de l’inégalité.",
+    "title": "Garder le sens après une division négative",
+    "why": "Une division par un nombre négatif inverse le sens de l’inégalité.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي تقسم على عدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "، اقلب العلامة."
+        }
+      ],
+      "simple": "Une division par un nombre négatif inverse le sens de l’inégalité."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي تقسم على عدد "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "، اقلب العلامة."
+        }
+      ],
+      "simple": "Une division par un nombre négatif inverse le sens de l’inégalité."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_encadre",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Conserver l’ordre en soustrayant les bornes",
+    "signature": "Soustraire la plus grande borne donne la plus petite différence.",
+    "title": "Conserver l’ordre en soustrayant les bornes",
+    "why": "Soustraire la plus grande borne donne la plus petite différence.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد الأكبر كي تطرحو يعطي أصغر نتيجة."
+        }
+      ],
+      "simple": "Soustraire la plus grande borne donne la plus petite différence."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العدد الأكبر كي تطرحو يعطي أصغر نتيجة."
+        }
+      ],
+      "simple": "Soustraire la plus grande borne donne la plus petite différence."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_arrondi",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Confondre arrondi et troncature",
+    "signature": "Le troisième chiffre après la virgule décide de l’arrondi au centième.",
+    "title": "Confondre arrondi et troncature",
+    "why": "Le troisième chiffre après la virgule décide de l’arrondi au centième.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ثبّت في الرقم الثالث بعد الفاصلة قبل ما تقرّب."
+        }
+      ],
+      "simple": "Le troisième chiffre après la virgule décide de l’arrondi au centième."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت في الرقم الثالث بعد الفاصلة قبل ما تقرّب."
+        }
+      ],
+      "simple": "Le troisième chiffre après la virgule décide de l’arrondi au centième."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_admis",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Confondre arrondi et largeur admissible",
+    "signature": "Les arrondis peuvent sortir de l’intervalle exact. Vérifie la condition sur l’aire.",
+    "title": "Confondre arrondi et largeur admissible",
+    "why": "Les arrondis peuvent sortir de l’intervalle exact. Vérifie la condition sur l’aire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قارن بالحدود المضبوطة قبل ما تختار عرض."
+        }
+      ],
+      "simple": "Les arrondis peuvent sortir de l’intervalle exact. Vérifie la condition sur l’aire."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قارن بالحدود المضبوطة قبل ما تختار عرض."
+        }
+      ],
+      "simple": "Les arrondis peuvent sortir de l’intervalle exact. Vérifie la condition sur l’aire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_hyp",
+    "skillId": "pythagore-theorem",
+    "category": "math",
+    "description": "Changer d’hypoténuse",
+    "signature": "L’hypoténuse est opposée à l’angle droit.",
+    "title": "Changer d’hypoténuse",
+    "why": "L’hypoténuse est opposée à l’angle droit.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "L’hypoténuse"
+        },
+        {
+          "ar": " تقابل الزاوية القائمة."
+        }
+      ],
+      "simple": "L’hypoténuse est opposée à l’angle droit."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "L’hypoténuse"
+        },
+        {
+          "ar": " تقابل الزاوية القائمة."
+        }
+      ],
+      "simple": "L’hypoténuse est opposée à l’angle droit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.en2_carre",
+    "skillId": "pythagore-theorem",
+    "category": "math",
+    "description": "Confondre la diagonale et son carré",
+    "signature": "Pythagore donne le carré de la longueur. Prends la racine carrée pour revenir aux mètres.",
+    "title": "Confondre la diagonale et son carré",
+    "why": "Pythagore donne le carré de la longueur. Prends la racine carrée pour revenir aux mètres.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فرّق بين الطول بالمتر وتربيعو."
+        }
+      ],
+      "simple": "Pythagore donne le carré de la longueur. Prends la racine carrée pour revenir aux mètres."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "فرّق بين الطول بالمتر وتربيعو."
+        }
+      ],
+      "simple": "Pythagore donne le carré de la longueur. Prends la racine carrée pour revenir aux mètres."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "en2_neg",
+    "skillId": "radicals",
+    "category": "math",
+    "description": "Garder une longueur négative",
+    "signature": "Une longueur doit être strictement positive.",
+    "title": "Garder une longueur négative",
+    "why": "Une longueur doit être strictement positive.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الطول لازم يكون "
+        },
+        {
+          "fr": "strictement positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une longueur doit être strictement positive."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الطول لازم يكون "
+        },
+        {
+          "fr": "strictement positif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une longueur doit être strictement positive."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.en2_rad",
+    "skillId": "radicals",
+    "category": "math",
+    "description": "Extraire un carré entier du radical",
+    "signature": "Extrais la racine carrée du facteur carré parfait.",
+    "title": "Extraire un carré entier du radical",
+    "why": "Extrais la racine carrée du facteur carré parfait.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "خرّج "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "le facteur carré"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Extrais la racine carrée du facteur carré parfait."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خرّج "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "le facteur carré"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Extrais la racine carrée du facteur carré parfait."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch02-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]
+```
+
+=== FILE: trips.overview.json ===
+```json
+{
+  "says": {
+    "ar": [
+      {
+        "ar": "نقارنو أسوام الشبكة وبعد نشوفو كيفاش العرض يبدّل "
+      },
+      {
+        "fr": "l’aire"
+      },
+      {
+        "ar": " وطول "
+      },
+      {
+        "fr": "la diagonale"
+      },
+      {
+        "ar": "."
+      }
+    ],
+    "simple": "On compare les tarifs du grillage, puis on étudie l’aire et la diagonale en fonction de la largeur."
+  },
+  "questions": [
+    {
+      "id": "en2A1a1",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو سوم الطلبية الصغيرة عند أوّل "
+          },
+          {
+            "fr": "fournisseur"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le prix de la petite commande chez le premier fournisseur."
+      }
+    },
+    {
+      "id": "en2A1a2",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو سوم الطلبية الصغيرة عند ثاني "
+          },
+          {
+            "fr": "fournisseur"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le prix de la petite commande chez le second fournisseur."
+      }
+    },
+    {
+      "id": "en2A1a3",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو سوم الطلبية الكبيرة عند أوّل "
+          },
+          {
+            "fr": "fournisseur"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le prix de la grande commande chez le premier fournisseur."
+      }
+    },
+    {
+      "id": "en2A1a4",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو سوم الطلبية الكبيرة عند ثاني "
+          },
+          {
+            "fr": "fournisseur"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le prix de la grande commande chez le second fournisseur."
+      }
+    },
+    {
+      "id": "en2A1b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحدّدو وقتاش كلّ عرض أرخص ووقتاش السومين كيف كيف."
+          }
+        ],
+        "simple": "On cherche quand chaque offre est moins chère et quand les prix sont égaux."
+      }
+    },
+    {
+      "id": "en2B1a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو طول السياج المقابل للحيط والعروض اللي تصلح."
+          }
+        ],
+        "simple": "On trouve le côté opposé au mur et les largeurs possibles."
+      }
+    },
+    {
+      "id": "en2B1b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نكتبوا "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " بدلالة "
+          },
+          {
+            "fr": "x"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On exprime l’aire en fonction de x."
+      }
+    },
+    {
+      "id": "en2B2a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نكتبوا "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " في "
+          },
+          {
+            "fr": "la forme canonique"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On écrit l’aire sous forme canonique."
+      }
+    },
+    {
+      "id": "en2B2b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو أكبر "
+          },
+          {
+            "fr": "aire"
+          },
+          {
+            "ar": " والأبعاد اللي تعطينا إيّاها."
+          }
+        ],
+        "simple": "On cherche l’aire maximale et les dimensions correspondantes."
+      }
+    },
+    {
+      "id": "en2B3a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو الأبعاد اللي تعطينا "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " المطلوبة."
+          }
+        ],
+        "simple": "On cherche toutes les dimensions donnant l’aire imposée."
+      }
+    },
+    {
+      "id": "en2B3b1",
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو العروض اللي تكفي للعلوش الكلّ."
+          }
+        ],
+        "simple": "On détermine les largeurs qui donnent assez de place aux moutons."
+      }
+    },
+    {
+      "id": "en2B3b2",
+      "says": {
+        "ar": [
+          {
+            "ar": "نقرّبو "
+          },
+          {
+            "fr": "les bornes"
+          },
+          {
+            "ar": " لـ "
+          },
+          {
+            "fr": "un centième"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On arrondit les deux bornes au centième."
+      }
+    },
+    {
+      "id": "en2B4a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le carré de la diagonale"
+          },
+          {
+            "ar": " بدلالة "
+          },
+          {
+            "fr": "x"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On exprime le carré de la diagonale en fonction de x."
+      }
+    },
+    {
+      "id": "en2B4b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو العرض اللي يعطي طول "
+          },
+          {
+            "fr": "la diagonale"
+          },
+          {
+            "ar": " المطلوب."
+          }
+        ],
+        "simple": "On cherche la largeur qui donne la diagonale demandée."
+      }
+    },
+    {
+      "id": "en2B4c1",
+      "says": {
+        "ar": [
+          {
+            "ar": "نتثبّتو من "
+          },
+          {
+            "fr": "la forme canonique"
+          },
+          {
+            "ar": " المقترحة."
+          }
+        ],
+        "simple": "On vérifie la forme canonique proposée."
+      }
+    },
+    {
+      "id": "en2B4c2",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحدّدو "
+          },
+          {
+            "fr": "le minimum"
+          },
+          {
+            "ar": " متاع "
+          },
+          {
+            "fr": "le carré de la diagonale"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On trouve le minimum du carré de la diagonale."
+      }
+    },
+    {
+      "id": "en2B4c3",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو أقصر "
+          },
+          {
+            "fr": "diagonale"
+          },
+          {
+            "ar": " ونحدّدو أبعاد الزريبة."
+          }
+        ],
+        "simple": "On calcule la diagonale minimale et les dimensions correspondantes."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.glossary.json ===
+```json
+[
+  {
+    "id": "en2_prix",
+    "match": [
+      "le plus avantageux",
+      "avantageux"
+    ],
+    "reading": "le plus avantageux",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "نقارنو المبلغ اللي نخلّصوه على نفس الطلبية بالتوصيل ونختارو الأرخص."
+          }
+        ],
+        "simple": "On compare les prix d’une même commande avec livraison et on choisit le moins cher."
+      }
+    ]
+  },
+  {
+    "id": "en2_livraison",
+    "match": [
+      "livraison gratuite"
+    ],
+    "reading": "livraison gratuite",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "البايع يوصّل الشبكة بلاش."
+          }
+        ],
+        "simple": "Le vendeur apporte le grillage sans frais de transport."
+      }
+    ]
+  },
+  {
+    "id": "en2_mur",
+    "match": [
+      "enclos",
+      "enclos rectangulaire"
+    ],
+    "reading": "enclos",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "الزريبة بلاصة مسكّرة للعلوش. هنا الحيط يسكّر جهة والشبكة تسكّر الباقي."
+          }
+        ],
+        "simple": "L’enclos est un espace fermé pour les moutons. Le mur ferme un côté et le grillage ferme les autres."
+      }
+    ]
+  },
+  {
+    "id": "en2_perp",
+    "match": [
+      "perpendiculaires",
+      "perpendiculaires au mur"
+    ],
+    "reading": "perpendiculaires",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "كلّ جهة منهم تعمل "
+          },
+          {
+            "fr": "un angle droit"
+          },
+          {
+            "ar": " مع الحيط."
+          }
+        ],
+        "simple": "Chacun de ces côtés forme un angle droit avec le mur."
+      }
+    ]
+  },
+  {
+    "id": "en2_par",
+    "match": [
+      "parallèle au mur",
+      "côté parallèle au mur"
+    ],
+    "reading": "parallèle au mur",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "هذا السياج اللي مقابل الحيط ويبقى على نفس البعد منّو."
+          }
+        ],
+        "simple": "C’est le côté grillagé en face du mur, à distance constante du mur."
+      }
+    ]
+  },
+  {
+    "id": "en2_aire",
+    "match": [
+      "aire",
+      "aire de l’enclos",
+      "A(x)"
+    ],
+    "reading": "aire",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "fr": "L’aire"
+          },
+          {
+            "ar": " تقيس البلاصة داخل الزريبة. في "
+          },
+          {
+            "fr": "un rectangle"
+          },
+          {
+            "ar": " نضربو الطول في العرض."
+          }
+        ],
+        "simple": "L’aire mesure la surface intérieure. Pour un rectangle, on multiplie les deux dimensions."
+      }
+    ]
+  },
+  {
+    "id": "en2_canon",
+    "match": [
+      "forme canonique",
+      "canonique"
+    ],
+    "reading": "forme canonique",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "نكتبوا "
+          },
+          {
+            "fr": "le trinôme"
+          },
+          {
+            "ar": " باستعمال "
+          },
+          {
+            "fr": "un carré"
+          },
+          {
+            "ar": " باش نلقاو "
+          },
+          {
+            "fr": "le maximum"
+          },
+          {
+            "ar": " ولا "
+          },
+          {
+            "fr": "le minimum"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On fait apparaître un carré pour repérer le maximum ou le minimum du trinôme.",
+        "math": "a(x-\\alpha)^2+\\beta"
+      }
+    ]
+  },
+  {
+    "id": "en2_least",
+    "match": [
+      "au moins"
+    ],
+    "reading": "au moins",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "القدر المطلوب يكفي، واللي أكثر منّو يصلح زادة."
+          }
+        ],
+        "simple": "La quantité demandée convient, et toute quantité supérieure aussi."
+      }
+    ]
+  },
+  {
+    "id": "en2_round",
+    "match": [
+      "arrondi",
+      "arrondi au centième"
+    ],
+    "reading": "arrondi",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "نختارو أقرب عدد فيه زوز أرقام بعد الفاصلة."
+          }
+        ],
+        "simple": "On choisit le nombre le plus proche avec deux chiffres après la virgule."
+      }
+    ]
+  },
+  {
+    "id": "en2_diag",
+    "match": [
+      "diagonale",
+      "une diagonale"
+    ],
+    "reading": "diagonale",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "fr": "La diagonale"
+          },
+          {
+            "ar": " تربط زوز "
+          },
+          {
+            "fr": "sommets opposés"
+          },
+          {
+            "ar": " في "
+          },
+          {
+            "fr": "le rectangle"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "La diagonale relie deux sommets opposés du rectangle."
+      }
+    ]
+  },
+  {
+    "id": "en2_deduce",
+    "match": [
+      "En déduire",
+      "en déduire"
+    ],
+    "reading": "En déduire",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "استعمل النتيجة اللي لقيتها قبل باش تجاوب توّا."
+          }
+        ],
+        "simple": "Utilise le résultat précédent pour répondre à cette question."
+      }
+    ]
+  }
+]
+```

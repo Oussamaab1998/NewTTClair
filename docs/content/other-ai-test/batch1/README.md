@@ -1,8 +1,10 @@
 # Batch 1: 5 real exercises built by the other AI
 
-Owner, 2026-12-12: «give me 5 exercises and what to give the other AI». These 5 are fully buildable with today's engine. Nobody has built or started them: they are not in batches D1 to D5, and no session works on them. Each fills a chapter that has 0 or 1 exercise (launch target: 2 per chapter, D128).
+As of 2026-12-15, all five exercises are in the catalogue. All 55 questions have lesson maps, help and hybrid tutor notes. Both complex-number exercises appear in all three intended tracks. The two 2ème exercises share the Sciences and Technologie de l'informatique programme.
 
-| # | Folder | App id | Chapter(s) | Exercises there today → after |
+All five automated play-test suites pass using the registered catalogue, lesson maps and help. They complete all 55 questions and both practice problems per question (110 in total). They also check hints, wrong answers and recovery. Simulator testing and teacher review remain pending.
+
+| # | Folder | App id | Chapter(s) | Exercises before → after each addition |
 |---|---|---|---|---|
 | 1 | `1_2s-t1-ch01-2` | `2s-t1-ch01-2` | 2ème, Calcul dans ℝ | 1 → 2 |
 | 2 | `2_2s-t1-ch02-2` | `2s-t1-ch02-2` | 2ème, Premier et second degré | 1 → 2 |
@@ -12,7 +14,7 @@ Owner, 2026-12-12: «give me 5 exercises and what to give the other AI». These 
 
 I checked the maths of all 5 statements and corrigés by hand: no error.
 
-## What you do, for each exercise
+## Original authoring workflow
 
 1. Open a **new chat** with the other AI (one chat per exercise, so its memory holds only that exercise).
 2. Upload the 7 files `1_…` to `7_…` of the folder (about 0.7 to 0.9 MB in all).

@@ -140,6 +140,26 @@ import ex1sRepere3 from '../../content/trips.1s-repere-3.json';
 import ex3sGpPs1 from '../../content/trips.3s-gp-ps-1.json';
 import ex2sT1Ch051 from '../../content/trips.2s-t1-ch05-1.json';
 import ex2sGan1 from '../../content/trips.2s-gan-1.json';
+import ex2sT1Ch012 from '../../content/trips.2s-t1-ch01-2.json';
+import ex2sT1Ch022 from '../../content/trips.2s-t1-ch02-2.json';
+import ex3sComplexesEx2 from '../../content/trips.3s-complexes-ex2.json';
+import ex3sComplexesEx3 from '../../content/trips.3s-complexes-ex3.json';
+import ex3sSiSystemesEx3 from '../../content/trips.3s-si-systemes-ex3.json';
+import ex3sSuitesReservoir from '../../content/trips.3s-suites-reservoir.json';
+import ex4sEtudeEx1 from '../../content/trips.4s-etude-ex1.json';
+import ex4sCtCpx2 from '../../content/trips.4s-ct-cpx-2.json';
+import ex4sCtCpx3 from '../../content/trips.4s-ct-cpx-3.json';
+import ex4sCtCpx4 from '../../content/trips.4s-ct-cpx-4.json';
+import ex2sGen2 from '../../content/trips.2s-gen-2.json';
+import ex2sT1Ch053 from '../../content/trips.2s-t1-ch05-3.json';
+import ex2sGan4 from '../../content/trips.2s-gan-4.json';
+import ex1sSomvec2 from '../../content/trips.1s-somvec-2.json';
+import ex1sAng1 from '../../content/trips.1s-ang-1.json';
+import ex1sRepere1 from '../../content/trips.1s-repere-1.json';
+import ex2sT1Ch032 from '../../content/trips.2s-t1-ch03-2.json';
+import ex1sTransl2 from '../../content/trips.1s-transl-2.json';
+import ex2sT1Ch031 from '../../content/trips.2s-t1-ch03-1.json';
+import ex1sTransl3 from '../../content/trips.1s-transl-3.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import type { QuestionCtx } from '../conductor/conductor';
 import type { ActOut, ConductorState, Reason } from '../conductor/types';
@@ -282,6 +302,26 @@ const SOURCES: readonly unknown[] = [
   ex3sGpPs1,
   ex2sT1Ch051,
   ex2sGan1,
+  ex2sT1Ch012,
+  ex2sT1Ch022,
+  ex3sComplexesEx2,
+  ex3sComplexesEx3,
+  ex3sSiSystemesEx3,
+  ex3sSuitesReservoir,
+  ex4sEtudeEx1,
+  ex4sCtCpx2,
+  ex4sCtCpx3,
+  ex4sCtCpx4,
+  ex2sGen2,
+  ex2sT1Ch053,
+  ex2sGan4,
+  ex1sSomvec2,
+  ex1sAng1,
+  ex1sRepere1,
+  ex2sT1Ch032,
+  ex1sTransl2,
+  ex2sT1Ch031,
+  ex1sTransl3,
   // new-exercise: sources
 ];
 export const TRIP_FILE_ISSUES: string[] = [];

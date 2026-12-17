@@ -1,0 +1,1086 @@
+{
+  "exerciseId": "3s-suites-reservoir",
+  "reviewed": false,
+  "contentVersion": "3s-suites-reservoir-0.1.0",
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نتبعو كمّية الماء كلّ نهار، نقيسو الفرق و نلقاو وقتاش تهبط تحت الحدّ."
+        }
+      ],
+      "simple": "Suivons le volume jour après jour, étudions les écarts et trouvons le premier jour sous le seuil."
+    },
+    "questions": [
+      {
+        "id": "sr4Q1",
+        "says": {
+          "ar": [
+            {
+              "ar": "نفسّرو التغيير و نلقاو كمّية الماء بعد كلّ نهار."
+            }
+          ],
+          "simple": "Expliquer le changement et trouver les volumes des deux premiers jours."
+        }
+      },
+      {
+        "id": "sr4Q2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو كيفاش يتبدّل الفرق و منين يبدأ."
+            }
+          ],
+          "simple": "Trouver le facteur constant de la suite des écarts et sa valeur initiale."
+        }
+      },
+      {
+        "id": "sr4Q2b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو صيغتين نستعملوهم لأيّ نهار."
+            }
+          ],
+          "simple": "Passer aux formules directes des deux suites."
+        }
+      },
+      {
+        "id": "sr4Q3a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نشوفو لوين تقرّب كلّ كمّية مع الوقت."
+            }
+          ],
+          "simple": "Étudier les deux suites à long terme et expliquer le résultat en litres."
+        }
+      },
+      {
+        "id": "sr4Q3b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارنو كمّية نهارين ورا بعضهم باش نعرفو كيفاش تتبدّل."
+            }
+          ],
+          "simple": "Comparer deux jours consécutifs et en déduire la variation."
+        }
+      },
+      {
+        "id": "sr4Q4",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو مجموع الفوارق و لوين يقرّب."
+            }
+          ],
+          "simple": "Trouver la somme des écarts et sa valeur à long terme."
+        }
+      },
+      {
+        "id": "sr4Q5",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو أوّل نهار نعدّيو فيه تحت الحدّ و نبقاو تحتو."
+            }
+          ],
+          "simple": "Identifier le premier jour sous le seuil et expliquer pourquoi le volume y reste."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "sr4Q1": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "u_0=39,\\quad u_{n+1}=\\frac{2}{3}u_n+4"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نفسّرو التغيير و نلقاو كمّية الماء بعد كلّ نهار."
+            }
+          ],
+          "simple": "Expliquer le changement et trouver les volumes des deux premiers jours."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_term3",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو شنوّة يبقى"
+              }
+            ],
+            "simple": "Identifier la part restante"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو شنوّة يبقى"
+              }
+            ],
+            "simple": "Identifier la part restante"
+          }
+        },
+        {
+          "card": "c_term1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الأوّل"
+              }
+            ],
+            "simple": "Calculer le volume du premier jour"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الأوّل"
+              }
+            ],
+            "simple": "Calculer le volume du premier jour"
+          }
+        },
+        {
+          "card": "c_term2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الثاني"
+              }
+            ],
+            "simple": "Calculer le volume du deuxième jour"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الثاني"
+              }
+            ],
+            "simple": "Calculer le volume du deuxième jour"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو كمّية النهار الثاني"
+            }
+          ],
+          "simple": "Calculer le volume du deuxième jour"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "sr4Q2a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "u_0=39,\\quad u_{n+1}=\\frac{2}{3}u_n+4,\\quad v_n=u_n-12"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو كيفاش يتبدّل الفرق و منين يبدأ."
+            }
+          ],
+          "simple": "Trouver le facteur constant de la suite des écarts et sa valeur initiale."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_term",
+          "title": {
+            "ar": [
+              {
+                "ar": "نكتبو الفرق للنهار الموالي"
+              }
+            ],
+            "simple": "Écrire l’écart au jour suivant"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو الفرق للنهار الموالي"
+              }
+            ],
+            "simple": "Écrire l’écart au jour suivant"
+          }
+        },
+        {
+          "card": "c_relation",
+          "title": {
+            "ar": [
+              {
+                "ar": "نخرّجو "
+              },
+              {
+                "fr": "le facteur commun"
+              }
+            ],
+            "simple": "Faire apparaître le facteur commun"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نخرّجو "
+              },
+              {
+                "fr": "le facteur commun"
+              }
+            ],
+            "simple": "Faire apparaître le facteur commun"
+          }
+        },
+        {
+          "card": "c_first",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو الفرق في البداية"
+              }
+            ],
+            "simple": "Calculer l’écart initial"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو الفرق في البداية"
+              }
+            ],
+            "simple": "Calculer l’écart initial"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو الفرق في البداية"
+            }
+          ],
+          "simple": "Calculer l’écart initial"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "sr4Q2b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "v_n=u_n-12,\\quad v_0=27,\\quad q=\\frac{2}{3}"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "v_{n+1}=\\frac{2}{3}v_n"
+          },
+          "carried": {
+            "from": "sr4Q2a",
+            "node": "seq_relation"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "v_0=27"
+          },
+          "carried": {
+            "from": "sr4Q2a",
+            "node": "seq_first"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو صيغتين نستعملوهم لأيّ نهار."
+            }
+          ],
+          "simple": "Passer aux formules directes des deux suites."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعدّو الضربات من البداية"
+              }
+            ],
+            "simple": "Compter les multiplications depuis le départ"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّو الضربات من البداية"
+              }
+            ],
+            "simple": "Compter les multiplications depuis le départ"
+          }
+        },
+        {
+          "card": "c_step2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نكتبو الفرق بدلالة الرتبة"
+              }
+            ],
+            "simple": "Écrire l’écart en fonction du rang"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو الفرق بدلالة الرتبة"
+              }
+            ],
+            "simple": "Écrire l’écart en fonction du rang"
+          }
+        },
+        {
+          "card": "c_step3",
+          "title": {
+            "ar": [
+              {
+                "ar": "نرجعو لكمّية الماء"
+              }
+            ],
+            "simple": "Retrouver le volume"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نرجعو لكمّية الماء"
+              }
+            ],
+            "simple": "Retrouver le volume"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نرجعو لكمّية الماء"
+            }
+          ],
+          "simple": "Retrouver le volume"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "sr4Q3a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "v_n=27\\left(\\frac{2}{3}\\right)^n,\\quad u_n=12+v_n"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "v_n=27\\left(\\frac{2}{3}\\right)^n"
+          },
+          "carried": {
+            "from": "sr4Q2b",
+            "node": "seq_step2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "u_n=12+27\\left(\\frac{2}{3}\\right)^n"
+          },
+          "carried": {
+            "from": "sr4Q2b",
+            "node": "seq_step3"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نشوفو لوين تقرّب كلّ كمّية مع الوقت."
+            }
+          ],
+          "simple": "Étudier les deux suites à long terme et expliquer le résultat en litres."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نقارنوا الأساس بالواحد"
+              }
+            ],
+            "simple": "Comparer la base à un"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارنوا الأساس بالواحد"
+              }
+            ],
+            "simple": "Comparer la base à un"
+          }
+        },
+        {
+          "card": "c_step2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نلقاو نهاية الفرق"
+              }
+            ],
+            "simple": "Trouver la limite de l’écart"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو نهاية الفرق"
+              }
+            ],
+            "simple": "Trouver la limite de l’écart"
+          }
+        },
+        {
+          "card": "c_step3",
+          "title": {
+            "ar": [
+              {
+                "ar": "نلقاو نهاية الكمّية"
+              }
+            ],
+            "simple": "Trouver la limite du volume"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو نهاية الكمّية"
+              }
+            ],
+            "simple": "Trouver la limite du volume"
+          }
+        },
+        {
+          "card": "c_step4",
+          "title": {
+            "ar": [
+              {
+                "ar": "نفسّرو النتيجة باللترات"
+              }
+            ],
+            "simple": "Interpréter le résultat en litres"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو النتيجة باللترات"
+              }
+            ],
+            "simple": "Interpréter le résultat en litres"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نفسّرو النتيجة باللترات"
+            }
+          ],
+          "simple": "Interpréter le résultat en litres"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "sr4Q3b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "u_n=12+27\\left(\\frac{2}{3}\\right)^n"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "u_n=12+27\\left(\\frac{2}{3}\\right)^n"
+          },
+          "carried": {
+            "from": "sr4Q2b",
+            "node": "seq_step3"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارنو كمّية نهارين ورا بعضهم باش نعرفو كيفاش تتبدّل."
+            }
+          ],
+          "simple": "Comparer deux jours consécutifs et en déduire la variation."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "ننقصو كمّية اليوم من كمّية غدوة"
+              }
+            ],
+            "simple": "Soustraire le volume actuel du suivant"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "ننقصو كمّية اليوم من كمّية غدوة"
+              }
+            ],
+            "simple": "Soustraire le volume actuel du suivant"
+          }
+        },
+        {
+          "card": "c_step2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو إشارة الفرق"
+              }
+            ],
+            "simple": "Justifier le signe de la différence"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إشارة الفرق"
+              }
+            ],
+            "simple": "Justifier le signe de la différence"
+          }
+        },
+        {
+          "card": "c_step3",
+          "title": {
+            "ar": [
+              {
+                "ar": "نستنتجو كيفاش تتبدّل الكمّية"
+              }
+            ],
+            "simple": "Conclure sur le sens de variation"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستنتجو كيفاش تتبدّل الكمّية"
+              }
+            ],
+            "simple": "Conclure sur le sens de variation"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نستنتجو كيفاش تتبدّل الكمّية"
+            }
+          ],
+          "simple": "Conclure sur le sens de variation"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "sr4Q4": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "v_n=27\\left(\\frac{2}{3}\\right)^n,\\quad S_n=v_0+v_1+...+v_n"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "v_n=27\\left(\\frac{2}{3}\\right)^n"
+          },
+          "carried": {
+            "from": "sr4Q2b",
+            "node": "seq_step2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو مجموع الفوارق و لوين يقرّب."
+            }
+          ],
+          "simple": "Trouver la somme des écarts et sa valeur à long terme."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_step1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعدّو الحدود"
+              }
+            ],
+            "simple": "Compter les termes"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّو الحدود"
+              }
+            ],
+            "simple": "Compter les termes"
+          }
+        },
+        {
+          "card": "c_step2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نطبّقو صيغة المجموع"
+              }
+            ],
+            "simple": "Appliquer la formule de la somme"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نطبّقو صيغة المجموع"
+              }
+            ],
+            "simple": "Appliquer la formule de la somme"
+          }
+        },
+        {
+          "card": "c_step3",
+          "title": {
+            "ar": [
+              {
+                "ar": "نلقاو نهاية القوّة"
+              }
+            ],
+            "simple": "Trouver la limite de la puissance"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو نهاية القوّة"
+              }
+            ],
+            "simple": "Trouver la limite de la puissance"
+          }
+        },
+        {
+          "card": "c_step4",
+          "title": {
+            "ar": [
+              {
+                "ar": "نستنتجو نهاية المجموع"
+              }
+            ],
+            "simple": "Déduire la limite de la somme"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستنتجو نهاية المجموع"
+              }
+            ],
+            "simple": "Déduire la limite de la somme"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نستنتجو نهاية المجموع"
+            }
+          ],
+          "simple": "Déduire la limite de la somme"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "sr4Q5": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "u_0=39,\\quad u_{n+1}=\\frac{2}{3}u_n+4,\\quad u_n<18"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "u_2=24"
+          },
+          "carried": {
+            "from": "sr4Q1",
+            "node": "seq_term2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "u_{n+1}-u_n<0"
+          },
+          "carried": {
+            "from": "sr4Q3b",
+            "node": "seq_step2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو أوّل نهار نعدّيو فيه تحت الحدّ و نبقاو تحتو."
+            }
+          ],
+          "simple": "Identifier le premier jour sous le seuil et expliquer pourquoi le volume y reste."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_term1",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الثالث"
+              }
+            ],
+            "simple": "Calculer le volume du troisième jour"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الثالث"
+              }
+            ],
+            "simple": "Calculer le volume du troisième jour"
+          }
+        },
+        {
+          "card": "c_term2",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الرابع"
+              }
+            ],
+            "simple": "Calculer le volume du quatrième jour"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو كمّية النهار الرابع"
+              }
+            ],
+            "simple": "Calculer le volume du quatrième jour"
+          }
+        },
+        {
+          "card": "c_term3",
+          "title": {
+            "ar": [
+              {
+                "ar": "نثبتو أوّل نهار و اللي بعدو"
+              }
+            ],
+            "simple": "Vérifier le premier jour et les suivants"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبتو أوّل نهار و اللي بعدو"
+              }
+            ],
+            "simple": "Vérifier le premier jour et les suivants"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبتو أوّل نهار و اللي بعدو"
+            }
+          ],
+          "simple": "Vérifier le premier jour et les suivants"
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    }
+  }
+}

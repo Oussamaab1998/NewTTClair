@@ -132,6 +132,26 @@ import ex1sRepere3 from './1s-repere-3.json';
 import ex3sGpPs1 from './3s-gp-ps-1.json';
 import ex2sT1Ch051 from './2s-t1-ch05-1.json';
 import ex2sGan1 from './2s-gan-1.json';
+import ex2sT1Ch012 from './2s-t1-ch01-2.json';
+import ex2sT1Ch022 from './2s-t1-ch02-2.json';
+import ex3sComplexesEx2 from './3s-complexes-ex2.json';
+import ex3sComplexesEx3 from './3s-complexes-ex3.json';
+import ex3sSiSystemesEx3 from './3s-si-systemes-ex3.json';
+import ex3sSuitesReservoir from './3s-suites-reservoir.json';
+import ex4sEtudeEx1 from './4s-etude-ex1.json';
+import ex4sCtCpx2 from './4s-ct-cpx-2.json';
+import ex4sCtCpx3 from './4s-ct-cpx-3.json';
+import ex4sCtCpx4 from './4s-ct-cpx-4.json';
+import ex2sGen2 from './2s-gen-2.json';
+import ex2sT1Ch053 from './2s-t1-ch05-3.json';
+import ex2sGan4 from './2s-gan-4.json';
+import ex1sSomvec2 from './1s-somvec-2.json';
+import ex1sAng1 from './1s-ang-1.json';
+import ex1sRepere1 from './1s-repere-1.json';
+import ex2sT1Ch032 from './2s-t1-ch03-2.json';
+import ex1sTransl2 from './1s-transl-2.json';
+import ex2sT1Ch031 from './2s-t1-ch03-1.json';
+import ex1sTransl3 from './1s-transl-3.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import {
   HelpFileSchema,
@@ -270,6 +290,26 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   '3s-gp-ps-1': ex3sGpPs1,
   '2s-t1-ch05-1': ex2sT1Ch051,
   '2s-gan-1': ex2sGan1,
+  '2s-t1-ch01-2': ex2sT1Ch012,
+  '2s-t1-ch02-2': ex2sT1Ch022,
+  '3s-complexes-ex2': ex3sComplexesEx2,
+  '3s-complexes-ex3': ex3sComplexesEx3,
+  '3s-si-systemes-ex3': ex3sSiSystemesEx3,
+  '3s-suites-reservoir': ex3sSuitesReservoir,
+  '4s-etude-ex1': ex4sEtudeEx1,
+  '4s-ct-cpx-2': ex4sCtCpx2,
+  '4s-ct-cpx-3': ex4sCtCpx3,
+  '4s-ct-cpx-4': ex4sCtCpx4,
+  '2s-gen-2': ex2sGen2,
+  '2s-t1-ch05-3': ex2sT1Ch053,
+  '2s-gan-4': ex2sGan4,
+  '1s-somvec-2': ex1sSomvec2,
+  '1s-ang-1': ex1sAng1,
+  '1s-repere-1': ex1sRepere1,
+  '2s-t1-ch03-2': ex2sT1Ch032,
+  '1s-transl-2': ex1sTransl2,
+  '2s-t1-ch03-1': ex2sT1Ch031,
+  '1s-transl-3': ex1sTransl3,
   // new-exercise: sources
 };
 

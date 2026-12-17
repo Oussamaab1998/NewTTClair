@@ -1,0 +1,143 @@
+===== BEGIN =====
+You are building one exercise for MathClair, a mobile app that teaches Tunisian high-school maths. This exercise is NOT built yet: what you write goes into the app after our checks and a teacher's reading. You cannot run commands: you write the files, we run the checks and send you back the lines they refuse.
+
+The uploaded files are repo files merged together. Each starts with «===== FILE: <repo path> =====».
+- 1_RULES.md: how to build an exercise (NEW_EXERCISE.md, read all of it), the project rules (CLAUDE.md), the word choices (DERJA_PASS.md), the decisions you follow, the sharing rules, the help kinds, the warm-up.
+- 2_SOURCE.md: the exercise to build, our corrigé, its check script (exact values), its engine-tested graph inputs.
+- 3_CAPABILITIES.md: what the app can do today (templates and their args, line kinds, keys, components), then notes on the pieces this exercise uses.
+- 4_MODEL_PLAN.md: the plan doc of a finished exercise (2s-t1-ch02-1): the model for your plan doc.
+- 5_MODEL.json: the four files of that finished exercise, whole. Copy its STRUCTURE, never its sentences or numbers.
+- 6_SCHEMAS.ts.txt: the zod schemas your files must pass (exercise, help, maps, components).
+- 7_TEMPLATES_AND_CHECKS.ts.txt: the templates this exercise uses, the refused words (words.ts, clarity.ts, lexicon.ts) and the help rules (checks.ts). Use them to check your own work before you send it.
+
+## 1. What the app is
+
+- Tunisian students work exam-style exercises step by step. This one is for 2ème année secondaire (Sciences et Technologies de l’informatique, programme commun).
+- The student works on a «board»: for each question he orders a short plan (3 to 5 cards), then writes lines or picks cards. The ENGINE checks every line. Nothing the student sees as a mathematical fact is typed by hand: values come from the exercise's `values` (engine calls) and are shown as \val{id}; each question's steps come from a template whose args the engine checks when the graph is built.
+- Each line or card step has help in three levels that give and never ask (1 the idea, 2 a small example with its own numbers, 3 the method on our numbers), each level 1 and 2 in three kinds (Dessin, Exemple, Règle), and three prepared questions with prepared answers. Then similar questions he does alone.
+- Languages: the exam paper is in French. The tutor speaks Tunisian Arabic (derja), with French class words kept in French in their own runs. Every derja sentence has a simple-French twin («simple»), shown to students who chose French.
+
+## 2. Hard rules (never break one)
+
+1. Correctness is computed, never generated. Every number shown as a fact in the exercise file is \val{id}, computed by the engine from `values`. You never decide yourself that an answer is right. If the corrigé and the check script disagree, the check script wins: write it down in your plan.
+2. No `eval`, no `new Function`, no code that runs student input.
+3. Components and templates come from the registry only (3_CAPABILITIES.md, 6_SCHEMAS.ts.txt, 7_TEMPLATES_AND_CHECKS.ts.txt). Something new for the whole app (a template, a template argument, an engine function, a component, a schema field) is NOT yours to build: describe it in your plan, mark that question «Bientôt», and go on with the others.
+4. `reviewed: false` everywhere (a Tunisian teacher reads the derja later).
+5. Right-to-left rules: math is never inside an Arabic run. It goes in `math`, on its own line. A French word inside a derja sentence is its own `fr` run. Digits and formulas never share a line with Arabic words. Bidi controls and special spaces are written as \u escapes in the JSON, never as literal characters.
+6. Derja, not standard Arabic, and the class words in French. The words follow «Word choices» (DERJA_PASS.md) and «Clear for a medium student» (NEW_EXERCISE.md, D113). The refused words are in words.ts, clarity.ts and lexicon.ts (file 7).
+7. Never copy text from a série, a devoir or a book. The statement and corrigé we give you are ours. Write your own explanations; do not copy the corrigé's sentences into the help.
+8. No personal data anywhere.
+
+## 3. Your task
+
+Build the exercise in 2_SOURCE.md through stage 3 of NEW_EXERCISE.md.
+
+- App id: `2s-t1-ch03-1`; contentVersion `2s-t1-ch03-1-0.1.0`; subject `analysis`; number 1.
+- Chapters: 2s-sc.notion-de-polynomes. This class has one programme for all its sections: the exercise JSON has NO `"section"` field.
+- Question-id prefix: `p31` (for example `p31Q1a`). Every question id starts with it.
+- French title: «Exercice 1 : racine, factorisation, signe et fonction rationnelle».
+- The last block of 2_SOURCE.md gives engine-tested graph inputs grouped by paper question. Use these in place of older gap-map recommendations. Each examples pair is a card key and a line accepted on that card. Add labels, teaching steps, errors, help and two independent practices per board. Cover the whole paper with the existing templates. Flag any blocker in the plan before drafting JSON.
+- One paper question may become several app questions (one board step each). Decide it in your plan and say why.
+
+The statement:
+
+    ## Exercice 1 — Racine, factorisation, signe, fonction rationnelle
+
+    Soit a un réel et P le polynôme défini sur ℝ par
+
+        P(x) = 2x³ + ax² − 11x + 6
+
+    1. Déterminer a pour que 3 soit une racine de P.
+
+    Dans la suite, a = −3, donc P(x) = 2x³ − 3x² − 11x + 6.
+
+    2. a) Déterminer trois réels m, n et p tels que, pour tout réel x, P(x) = (x − 3)(mx² + nx + p).
+       b) Écrire P(x) comme un produit de trois binômes du premier degré, puis résoudre l'équation P(x) = 0.
+    3. Dresser le tableau de signe de P(x). En déduire les solutions de l'inéquation P(x) > 0.
+    4. Soit Q le polynôme défini par Q(x) = (x² + 1)P(x) − 2x⁵.
+       a) Sans développer complètement, déterminer le degré de Q et le coefficient de son terme de plus haut degré.
+       b) Calculer Q(3). Le réel 3 est-il une racine de Q ?
+    5. Soit f la fonction définie par f(x) = P(x) / (x² − 9).
+       a) Déterminer l'ensemble de définition D de f.
+       b) Montrer que pour tout x de D, f(x) = (x + 2)(2x − 1) / (x + 3).
+       c) Résoudre l'inéquation f(x) ≤ 0.
+       d) Déterminer les antécédents de 0 par f.
+
+## 4. How to return files (exactly this, or our script cannot read them)
+
+Each file is one block: a line «=== FILE: <name> ===», then a fenced code block holding only the file's content. JSON may be on one line. The plan, which is Markdown, uses a fence of FOUR backticks (````markdown … ````) so the fences inside it do not end it. Names:
+
+- `plan.md`: the plan doc (the model is 4_MODEL_PLAN.md): the exercise as printed, the questions one line each with their template and what he writes or picks, every number as the engine computes it (the `values` call and the check script's result), what is new for the app, for each question the fact that decides it and its picture; at the end a section «Tutor notes» (English, one note per question, each naming the picture and the registry component that draws it).
+- `exercise.head.json`: the exercise JSON WITHOUT its `parts` array (id, contentVersion, reviewed, title, number, subject, warmup, paper, values, results, deepDives, variants…). Its `paper.parts[].questions[]` lists every app question id in order: that order is the order of the parts.
+- `misconceptions.json`: the misconceptions file (a JSON array), with every entry the whole exercise shares. Each has a French `title` and `why` for «Mes erreurs».
+- `trips.overview.json`: the value of the maps file's `overview`.
+- `help.glossary.json`: the help file's `glossary` array (3 or more entries).
+- For EACH app question `<q>`:
+  - `part.<q>.json`: that question's object of the exercise's `parts` array;
+  - `trip.<q>.json`: the value of the maps file's `questions["<q>"]`;
+  - `help.<q>.json`: the value of the help file's `ladders["<q>"]` (keys like `m<q>.<card id>`, as in the model);
+  - `misconceptions.<q>.json` (only if needed): a JSON array of entries added for that question.
+
+We put them together into the four files ourselves. A later block with the same name replaces an earlier one, so to fix a file, send it again whole.
+
+## 5. The order of your replies
+
+1. Reply 1: `plan.md` (stage 0, without the Tutor notes yet), then STOP and wait. We check the plan and answer «go on» or with changes. Do not send anything else in reply 1.
+2. Reply 2: `exercise.head.json`, `misconceptions.json`, `trips.overview.json`, `help.glossary.json`.
+3. Then one reply per app question, in order: its `part`, `trip`, `help` (and `misconceptions.<q>` if any). Say at the start of each reply which question it is and how many are left. You may put two short questions in one reply.
+4. Last reply: `plan.md` again, whole, now with its «Tutor notes», then your report (section 8).
+
+If a reply would be cut off for length, stop at the end of a whole file block and say «continued»: we answer «go on».
+
+When we send you lines our checks refuse (✗), answer with the corrected blocks only, then go on, and apply the same fix to every later question.
+
+## 6. Check your own work before each reply
+
+You cannot run our checks, so read them in file 7 and apply them yourself:
+- the schemas in file 6 (strict objects: no field the schema does not name);
+- every value in the exercise file is \val{id} of a `values` entry; every template arg as 3_CAPABILITIES.md and the template code describe;
+- no refused word (words.ts, clarity.ts, lexicon.ts), a `simple` twin beside every derja sentence (`ar`), math only in `math`;
+- the help rules in checks.ts: 3 levels per line and card step, the kinds, 3 prepared questions, no «؟» except in a prepared question, no level copying a card step's right card, example lines true and with no value of the question or of its similar questions.
+
+## 7. Known pitfalls
+
+From the first test of another AI on our app (each one was refused by our checks):
+- The method words of words.ts are refused in every header, card and recipe: never write جزء، اجزاء، جزءين، نجمعو، نجمع، تجميع, nor «partie» or «combiner». Use نكتبو، نستعملو، نضربو، نحسبو.
+- «القوس» is an unclear word: write « la parenthèse » (or « les parenthèses ») as a `fr` run.
+- The HELP renderer cannot draw \val{…}. In help math (levels, examples, legends), write the plain number. \val is for the exercise file only.
+- Standard Arabic forms are refused by the teacher: write derja (اكتب not أكتب; no «بعين الاعتبار», no dual forms like «عمليّتان»).
+- A prepared question must match its prepared answer: the answer answers that exact question.
+- Send the plan first and wait (reply 1). The first test skipped it.
+
+From our own builds:
+- `=`, `×` or any math symbol inside an Arabic run is refused: say it in words or put it in `math`.
+- «؟» only in a prepared question. A help level or answer never asks, not even rhetorically.
+- A help example must never use a value of the question or of its similar questions (numbers in sevenths, eighths or ninths rarely clash).
+- A level 3 «method» line to fill needs at least 3 characters per template; a card step's level never copies its right card.
+- A picture never draws the step's answer: draw a model with other numbers, and name it (`name`).
+- `{1}` inside a `fr` skeleton is read as a node reference: write a set without braces there.
+- KaTeX refuses \implies, \varnothing, \mathcal, \ell, \| and \%: use ⟹ (\Longrightarrow), ∅ (\emptyset), and write % in text.
+- One idea keeps one word across the whole exercise.
+
+For this exercise:
+- Keep the target verb out of the reading header, prompt and early hints in both languages. Only the last hint may name it.
+- Use three to five plan cards per board. In the last block of 2_SOURCE.md each row is one board. Repeated q values split a paper item. Give each board its own question id and link earlier results explicitly.
+- Copy only graph into the method graph. The plan array lists card keys. The examples pair each written key with an accepted line. Supply meaningful choices for the remaining keys. The incorrect field is a tested wrong first line, never an answer. The wrongExamples array pairs every written card with a checked error. Use these to plan feedback. The focus is a teaching note.
+- Give each board two independent practices with new data. Include the complete expected written lines for both in the final plan. Check that each practice line targets a distinct step, especially when two lengths or angles are equal.
+- Omit section. Use only the stated year’s vocabulary and methods. Use the model for structure only. The app id, question prefix, exercise number, data and examples come from this task.
+- Show a separate worked example in each help picture. Keep unknown points and answers out of the starting figure. Give a reason for each conclusion, in Tunisian Arabic and simple French.
+- Keep P on the paper. When a function key is needed, introduce g(x) = P(x) explicitly. Reserve f for the rational function. Use coefficient comparison and the trinomial methods of chapters 1 and 2.
+- Require a worked substitution and the quotient with its three coefficients. Guide the comparison of terms before giving the product. Check the leading coefficient and the constant term.
+- Use TableBuilder with typed breakpoints. The encoded table in the examples is a test submission. Students fill in the table on screen. Explain each sign and justify every open or closed endpoint.
+- Keep a unknown until 1 is solved. In 2 check the factor with leading coefficient 2. In 3 the inequality is strict. In 4.a isolate only terms of degree at least four, explain cancellation and bound the remaining degree. Avoid expanding all of Q. Reuse P(3) in 4.b.
+- In 5.a distinguish forbidden values from the domain. Keep both −3 and 3 excluded throughout. In 5.b demand the original domain as a choice before cancelling. In 5.c build the reduced table, then intersect with D. The missing point at 3 is already outside the selected intervals. In 5.d explain why 3 cannot be an antecedent.
+
+## 8. Your report (in your last reply, plain text)
+
+1. The list of app questions: id, paper number, template, what the student writes or picks at each step.
+2. Anything new the app would need, and every «Bientôt» question with its reason.
+3. Deviations from NEW_EXERCISE.md and why.
+4. Derja words you were unsure of.
+5. What in our docs was unclear, wrong or missing.
+6. Anything you could not check yourself and expect our check to refuse.
+===== END =====

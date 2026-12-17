@@ -22243,4 +22243,3383 @@ export const TUTOR_NOTES: Readonly<
       ],
     },
   },
+  '2s-t1-ch01-2': {
+    c22Q1a: {
+      hybridOnly: true,
+      route: [
+        'Pick the three factorizations with a common radicand.',
+        'Extract 2, 5 and 3. The last coefficient is 2 times 3. Reduce the signed coefficients.',
+        'Identify A as √3. Watch for a dropped multiplier.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use the square graph to identify the square factor to extract from each radicand.',
+        },
+      ],
+    },
+    c22Q1b: {
+      hybridOnly: true,
+      route: [
+        'Select the conjugate and apply it above and below the fraction bar.',
+        'The product in the denominator is 3 − 1. Cancel the common factor 2.',
+        'Check B by multiplying it by its initial denominator.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['distributivity', 'fractions-simplify'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Trace (x − 7)(x + 7) to explain why the two mixed terms disappear.',
+        },
+      ],
+    },
+    c22Q1c: {
+      hybridOnly: true,
+      route: [
+        'Recall A from 1.a and B from 1.b in the order B minus A.',
+        'Cancel the two opposite radical terms.',
+        'Interpret the remaining unit as the excess of B over A.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Read x − √7 at two inputs that differ by one to isolate the change in value.',
+        },
+      ],
+    },
+    c22Q2a: {
+      hybridOnly: true,
+      route: [
+        'Choose the identity for a squared sum.',
+        'Square each term and keep the factor of two in the mixed term.',
+        'Select the reduced sum and check the sign.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['distributivity', 'powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Trace (x + 6)² − x² − 36 to identify the missing mixed term.',
+        },
+      ],
+    },
+    c22Q2b: {
+      hybridOnly: true,
+      route: [
+        'Use the positive sign of the base in 2.a.',
+        'Show the square under the radical before writing its positive root.',
+        'Match the result to B from 1.b. A copied goal cannot justify the deduction.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Read the positive input giving 49 on the square graph before taking the principal root.',
+        },
+      ],
+    },
+    c22Q3a: {
+      hybridOnly: true,
+      route: [
+        'Identify opposite values for the expression inside the bars.',
+        'Solve both linear equations with OR. Check both candidates by substitution.',
+        'Select two isolated values. A whole interval would include the centre.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Find the two intersections of |x − 18| with the horizontal line at 7.',
+        },
+      ],
+    },
+    c22Q3b: {
+      hybridOnly: true,
+      route: [
+        'Read the distance to −1 with equality permitted.',
+        'Write the double inequality. Subtract one from all three members.',
+        'Translate the final bounds into a closed interval.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value', 'inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Include both endpoints when shading the region where |x − 17| ≤ 6.',
+        },
+      ],
+    },
+    c22Q3c: {
+      hybridOnly: true,
+      route: [
+        'Read a strict exterior condition.',
+        'Solve the lower and upper branches and keep OR between them.',
+        'Choose two open rays. Check the excluded endpoints.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value', 'inequalities'],
+      prerequisites: ['inequalities'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Exclude both crossings when selecting the two rays where |x − 23| > 8.',
+        },
+      ],
+    },
+    c22Q3d: {
+      hybridOnly: true,
+      route: [
+        'Locate the two centres by setting each inside to zero.',
+        'Keep both branches in the equivalence until the impossible branch is eliminated. Distribute the minus sign.',
+        'Check both distances at the midpoint.',
+      ],
+      notationAfter: null,
+      skills: ['absolute-value'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Read the zero of |x − 7| − |x − 19| as the point equidistant from both centres.',
+        },
+      ],
+    },
+  },
+  '2s-t1-ch02-2': {
+    en2A1a1: {
+      hybridOnly: true,
+      route: [
+        'The rate is per metre and delivery is free.',
+        'Follow the line through the origin from the ordered length to the total in dinars.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        { name: 'FunctionPlot', when: 'Show a price line through the origin.' },
+      ],
+    },
+    en2A1a2: {
+      hybridOnly: true,
+      route: [
+        'Look at the vertical intercept.',
+        'Multiply only the rate by 30, then add the single delivery charge.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show a price line with fixed delivery at its intercept.',
+        },
+      ],
+    },
+    en2A1a3: {
+      hybridOnly: true,
+      route: [
+        'The first price doubles when the length doubles.',
+        'Check the total against the first 30 m order and keep the unit in dinars.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        { name: 'FunctionPlot', when: 'Show a price line through the origin.' },
+      ],
+    },
+    en2A1a4: {
+      hybridOnly: true,
+      route: [
+        'Only the cost of the mesh doubles.',
+        'Keep the vertical intercept fixed when comparing the 60 m order with the 30 m order.',
+      ],
+      notationAfter: null,
+      skills: ['affine-functions'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show a price line with fixed delivery at its intercept.',
+        },
+      ],
+    },
+    en2A1b: {
+      hybridOnly: true,
+      route: [
+        'Read the sign of the difference of two tariffs on either side of its intercept.',
+        'Keep equality separate.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show the difference of the prices crossing zero.',
+        },
+      ],
+    },
+    en2B1a: {
+      hybridOnly: true,
+      route: [
+        'Trace the three fenced edges.',
+        'Show how one dimension disappears at either endpoint.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['affine-functions'],
+      components: [
+        { name: 'GeometryCanvas', when: 'Show a wall and three fenced edges.' },
+        {
+          name: 'FunctionPlot',
+          when: 'Show the remaining side reaching zero.',
+        },
+      ],
+    },
+    en2B1b: {
+      hybridOnly: true,
+      route: [
+        'The area counts the space inside the fence.',
+        'Use adjacent sides as factors before expanding.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['distributivity'],
+      components: [
+        { name: 'GeometryCanvas', when: 'Show a shaded rectangle.' },
+      ],
+    },
+    en2B2a: {
+      hybridOnly: true,
+      route: [
+        'After factoring out −2, half of −30 is −15.',
+        'Complete the square with x − 15 and explain why the centre is at x = 15.',
+        'Check the constant by expansion.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['distributivity', 'powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show a square with equal heights on either side of its centre.',
+        },
+      ],
+    },
+    en2B2b: {
+      hybridOnly: true,
+      route: [
+        'Mark the peak.',
+        'Distinguish its horizontal coordinate from its height and check that it is attainable.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['reference-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show a downward parabola with its highest point marked.',
+        },
+      ],
+    },
+    en2B3a: {
+      hybridOnly: true,
+      route: [
+        'Both intersections represent widths.',
+        'Substitute each into the fence constraint to find its matching length.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show a parabola meeting the axis twice.',
+        },
+        { name: 'GeometryCanvas', when: 'Show a wall and three fenced edges.' },
+      ],
+    },
+    en2B3b1: {
+      hybridOnly: true,
+      route: [
+        'Read the negative row including its zeros.',
+        'Keep both endpoints and intersect with the open physical domain.',
+      ],
+      notationAfter: null,
+      skills: ['sign-of-product'],
+      prerequisites: ['product-zero', 'inequalities'],
+      components: [
+        { name: 'TableBuilder', when: 'Show a sign table with two zeros.' },
+      ],
+    },
+    en2B3b2: {
+      hybridOnly: true,
+      route: [
+        'The negative multiplier reverses the two estimates.',
+        'Keep the exact interval because both nearest-centimetre endpoints fall outside it.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['affine-functions', 'inequalities'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show a decreasing line for subtraction and an increasing line for addition.',
+        },
+      ],
+    },
+    en2B4a: {
+      hybridOnly: true,
+      route: [
+        'Identify the diagonal opposite the right angle.',
+        'Keep the cross term in the expanded square.',
+      ],
+      notationAfter: null,
+      skills: ['pythagore-theorem'],
+      prerequisites: ['powers-rules', 'distributivity'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Show a dashed diagonal opposite the right angle.',
+        },
+        {
+          name: 'FunctionPlot',
+          when: 'Show a square with equal heights on either side of its centre.',
+        },
+      ],
+    },
+    en2B4b: {
+      hybridOnly: true,
+      route: [
+        'A root at the open endpoint collapses the rectangle.',
+        'Ask for the remaining side before accepting it.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Show a dashed diagonal opposite the right angle.',
+        },
+        {
+          name: 'FunctionPlot',
+          when: 'Show a parabola with two candidate roots.',
+        },
+      ],
+    },
+    en2B4c1: {
+      hybridOnly: true,
+      route: [
+        'Expand the proposed square and match each coefficient with the previous polynomial.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show a square with equal heights on either side of its centre.',
+        },
+      ],
+    },
+    en2B4c2: {
+      hybridOnly: true,
+      route: [
+        'Read the width on the horizontal axis and the squared distance on the vertical axis.',
+        'Check that the width lies in the open domain.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['reference-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show an upward parabola with its lowest point marked.',
+        },
+      ],
+    },
+    en2B4c3: {
+      hybridOnly: true,
+      route: [
+        'Follow the rising square root graph back to metres.',
+        'Check both dimensions using the available fence.',
+      ],
+      notationAfter: null,
+      skills: ['radicals'],
+      prerequisites: ['reference-functions'],
+      components: [
+        { name: 'FunctionPlot', when: 'Show an increasing square root curve.' },
+        { name: 'GeometryCanvas', when: 'Show a wall and three fenced edges.' },
+      ],
+    },
+  },
+  '3s-complexes-ex2': {
+    cp2Q1a: {
+      hybridOnly: true,
+      route: [
+        'Read the horizontal coordinate first, then the signed coefficient of i.',
+        'C has no horizontal displacement.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with the vertical projection of P.',
+        },
+      ],
+    },
+    cp2Q1b: {
+      hybridOnly: true,
+      route: [
+        'Subtract the start in parentheses.',
+        'Multiplying the first displacement by i exchanges the coordinates and negates the new real coordinate.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with the horizontal and vertical displacements from P to Q.',
+        },
+      ],
+    },
+    cp2Q2a: {
+      hybridOnly: true,
+      route: [
+        'A factor of modulus one preserves length, even when it changes direction.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with two equal segments from O.',
+        },
+      ],
+    },
+    cp2Q2b: {
+      hybridOnly: true,
+      route: [
+        'The longest side faces the right angle.',
+        'First compare squared lengths, then use the two equal sides to classify ABC.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        { name: 'ComplexPlane', when: 'Use ComplexPlane with triangle PQR.' },
+      ],
+    },
+    cp2Q3a: {
+      hybridOnly: true,
+      route: [
+        'Compare the two horizontal sides in the same direction.',
+        'Start the second displacement at C to recover D.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with PQSR in cyclic order.',
+        },
+      ],
+    },
+    cp2Q3b: {
+      hybridOnly: true,
+      route: [
+        'A right angle makes the parallelogram a rectangle.',
+        'Equal neighbouring lengths then give a square.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with perpendicular neighbouring sides at P.',
+        },
+      ],
+    },
+    cp2Q3c: {
+      hybridOnly: true,
+      route: [
+        'Read opposite vertices in the order ABDC.',
+        'Average both coordinates, then check with the other diagonal.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with the diagonals crossing at H.',
+        },
+      ],
+    },
+    cp2Q4a: {
+      hybridOnly: true,
+      route: [
+        'Substitute one test point into both distances.',
+        'Reuse the comparison at A, then calculate both distances from D.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with equal segments from P towards Q and R.',
+        },
+      ],
+    },
+    cp2Q4b: {
+      hybridOnly: true,
+      route: [
+        'Equal distances can vary along this line.',
+        'Two distinct points from the previous question name it.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with the line through P and S bisecting QR.',
+        },
+      ],
+    },
+    cp2Q4c: {
+      hybridOnly: true,
+      route: [
+        'Square the nonnegative lengths, cancel the common quadratic terms and isolate y.',
+        'Test both known points for a sign error.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with the perpendicular bisector of QR.',
+        },
+      ],
+    },
+    cp2Q5a: {
+      hybridOnly: true,
+      route: [
+        'Pull the coefficient out of the entire complex expression.',
+        'Divide the prescribed length by that same positive factor.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with a radius from H.',
+        },
+      ],
+    },
+    cp2Q5b: {
+      hybridOnly: true,
+      route: [
+        'Each half-diagonal accounts for two vertices.',
+        'Compare each length with the radius.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with both diagonals inside the circle centred at H.',
+        },
+      ],
+    },
+    cp2Q5c: {
+      hybridOnly: true,
+      route: [
+        'The real coordinate vanishes.',
+        'Isolate the square, solve both signs, identify C, then convert the remaining ordinate to an affix.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['radicals'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use ComplexPlane with two intersections on the vertical axis.',
+        },
+      ],
+    },
+  },
+  '3s-complexes-ex3': {
+    cp3A1: {
+      hybridOnly: true,
+      route: [
+        'Reduce the quotient with the conjugate of the denominator. Reflection preserves the horizontal coordinate and reverses the vertical one.',
+        'Have the student read the sign only after simplifying the fraction.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['fractions-operations', 'distributivity'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On the P–Q mirror diagram, trace the vertical segment between conjugates.',
+        },
+      ],
+    },
+    cp3A2: {
+      hybridOnly: true,
+      route: [
+        'Find the two lengths separately. Multiply them to get the length of the product.',
+        'Compare OR with the product of the two factor lengths.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['radicals', 'pythagore-theorem'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On the OP, OQ and OR product diagram, distinguish each length from its square.',
+        },
+      ],
+    },
+    cp3A3: {
+      hybridOnly: true,
+      route: [
+        'Divide by the positive modulus, then compare both signs. A half-turn changes both signs.',
+        'Check the sign of the sine before comparing angles modulo a full turn.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry'],
+      components: [
+        { name: 'ComplexPlane', when: 'Use the opposite rays OP and OQ.' },
+      ],
+    },
+    cp3A4: {
+      hybridOnly: true,
+      route: [
+        'Use arbitrary real coordinates. The vertical components cancel.',
+        'Move from this picture to opposite coefficients of i for arbitrary real x and y.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'The P–Q–S parallelogram ends on the real axis.',
+        },
+      ],
+    },
+    cp3A5: {
+      hybridOnly: true,
+      route: [
+        'Group the factors in fours and count the remaining factors.',
+        'Trace one multiplication by i per edge and explain why parity misses two possibilities.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['powers-rules'],
+      components: [{ name: 'ComplexPlane', when: 'Use the P–Q–R–S cycle.' }],
+    },
+    cp3B1a: {
+      hybridOnly: true,
+      route: [
+        'Compute the radius before normalizing both coordinates. Identify the angle and put the radius back.',
+        'Read the cosine at U horizontally and the sine vertically, then restore the scale.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the ray OPU through the unit circle.',
+        },
+      ],
+    },
+    cp3B1b: {
+      hybridOnly: true,
+      route: [
+        'Keep the negative ordinate in the sine even though its square is positive.',
+        'Separate the positive length HP from the signed ordinate of P.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry', 'pythagore-theorem'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the right triangle OHP below the horizontal axis.',
+        },
+      ],
+    },
+    cp3B2p: {
+      hybridOnly: true,
+      route: [
+        'Multiply lengths and add signed angles over a common denominator.',
+        'Show how adding the negative direction of Q changes the direction of P.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use rays OP, OQ and OR in the product picture.',
+        },
+      ],
+    },
+    cp3B2q: {
+      hybridOnly: true,
+      route: [
+        'Divide in the given order. Put parentheses around the negative angle of the denominator before subtracting.',
+        'Add the angle of Q back to the result to check the direction of P.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use OP, OQ and OR in the quotient diagram.',
+        },
+      ],
+    },
+    cp3B3a: {
+      hybridOnly: true,
+      route: [
+        'Expand both copies of the binomial. Keep the two mixed terms and replace the square of i by minus one.',
+        'The nonzero height of R is a cue to locate the mixed term before simplifying the real coordinate.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['distributivity', 'powers-rules'],
+      components: [
+        { name: 'ComplexPlane', when: 'Use the P and R square diagram.' },
+      ],
+    },
+    cp3B3b: {
+      hybridOnly: true,
+      route: [
+        'Square the length and double the angle. Multiply both unit coordinates by the new length and compare with B.3(a).',
+        'Compare the two coordinates separately with the earlier expansion.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On the OP and OR square diagram, distinguish squaring the radius from doubling the direction.',
+        },
+      ],
+    },
+  },
+  '3s-si-systemes-ex3': {
+    sy3Q1a: {
+      hybridOnly: true,
+      route: [
+        'Compare heights on the same vertical.',
+        'After the determinant vanishes, scale both sides of the first equation so the conflicting constants become visible.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'Use GridPlacer with two distinct parallel lines.',
+        },
+      ],
+    },
+    sy3Q1b: {
+      hybridOnly: true,
+      route: [
+        'Keep the implicit minus sign in the second row.',
+        'The nonzero determinant suffices for the classification.',
+        'Save the ordered pair for question 2.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'Use GridPlacer with the two lines crossing at P.',
+        },
+      ],
+    },
+    sy3Q1c: {
+      hybridOnly: true,
+      route: [
+        'Both equations describe it.',
+        'Ask the student to keep y free and write the expression for x first.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'Use GridPlacer with P, Q and R on one line.',
+        },
+      ],
+    },
+    sy3Q2: {
+      hybridOnly: true,
+      route: [
+        'The parentheses must contain the entire replacement for x.',
+        'Check the pair against both original equations.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['distributivity', 'fractions-operations'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'Use GridPlacer with a single intersection and read the horizontal coordinate first.',
+        },
+      ],
+    },
+    sy3Q3: {
+      hybridOnly: true,
+      route: [
+        'Distinguish the money collected from adults from the extra amount above the child rate.',
+        'Return to the exercise and check the two totals separately.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'PartWholeBar',
+          when: 'Use PartWholeBar first for the twelve example tickets, then for the forty-nine dinars.',
+        },
+      ],
+    },
+  },
+  '3s-suites-reservoir': {
+    sr4Q1: {
+      hybridOnly: true,
+      route: [
+        'Choose the withdrawal before the addition.',
+        'Write u₁ = 30 and u₂ = 24.',
+        'Each day retains two thirds of the previous volume.',
+      ],
+      notationAfter: null,
+      skills: ['fractions-operations', 'order-of-operations'],
+      prerequisites: ['percentages'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use FunctionPlot for the example line y = x/2 + 5. Read the next height at 16, then reuse 13 as the next input. The added amount stays intact.',
+        },
+      ],
+    },
+    sr4Q2a: {
+      hybridOnly: true,
+      route: [
+        'Choose the shift of both indices.',
+        'Factor (2/3)uₙ − 8 to get vₙ₊₁ = (2/3)vₙ and calculate v₀ = 27.',
+      ],
+      notationAfter: null,
+      skills: ['distributivity', 'fractions-operations'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show the offset from height 10 on FunctionPlot for 10 + 32(1/2)ˣ. Switch to the offset alone to see the factor of one half.',
+        },
+      ],
+    },
+    sr4Q2b: {
+      hybridOnly: true,
+      route: [
+        'Choose n multiplications from rank zero.',
+        'Write vₙ = 27(2/3)ⁿ then add back 12 to get uₙ.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use the three marked points on FunctionPlot for 32(1/2)ˣ. Count the two gaps to explain why the initial term has exponent zero.',
+        },
+      ],
+    },
+    sr4Q3a: {
+      hybridOnly: true,
+      route: [
+        'Choose 0 < 2/3 < 1.',
+        'Give the two limits, 0 and 12.',
+        'Choose the interpretation that the volume approaches 12 litres from above.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Compare the two FunctionPlot curves for 32(1/2)ˣ and 10 + 32(1/2)ˣ. The offset tends to zero and the shifted volume stays above its limiting height.',
+        },
+      ],
+    },
+    sr4Q3b: {
+      hybridOnly: true,
+      route: [
+        'From 2.b, uₙ − 12 = 27(2/3)ⁿ > 0.',
+        'Write the change as −9(2/3)ⁿ and compare it with zero.',
+        'Choose strict decrease.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules', 'inequalities'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Point to consecutive heights on the shifted curve. On FunctionPlot for −16(1/2)ˣ, the changes stay below the horizontal axis even as their magnitude shrinks.',
+        },
+      ],
+    },
+    sr4Q4: {
+      hybridOnly: true,
+      route: [
+        'Choose n + 1 terms.',
+        'Write Sₙ = 81(1 − (2/3)ⁿ⁺¹).',
+        'Give the limits of the power and the sum, 0 and 81.',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules', 'limit-at-infinity'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show FunctionPlot for 64(1 − (1/2)ˣ⁺¹). The point at zero already includes the first summand. Use the vanishing power to explain the upper limit.',
+        },
+      ],
+    },
+    sr4Q5: {
+      hybridOnly: true,
+      route: [
+        'Reuse u₂ and strict decrease.',
+        'Write u₃ = 20 and u₄ = 52/3.',
+        'Since 52/3 < 18 < 20, choose day four and justify all later days by monotonicity.',
+      ],
+      notationAfter: null,
+      skills: ['fractions-operations', 'inequalities'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'On FunctionPlot for 11 + 80(1/2)ˣ, the marked heights 21 and 16 straddle 17. Use the earlier monotonicity result to extend the comparison to every later day.',
+        },
+      ],
+    },
+  },
+  '4s-etude-ex1': {
+    eu1Q1a: {
+      hybridOnly: true,
+      route: [
+        'Choose the dominant quotient x²/x.',
+        'Factor x outside the remaining quotient, then give −∞.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use the negative tail on FunctionPlot. The ratio multiplying x tends to one even when x is negative. Keep the sign of x.',
+        },
+      ],
+    },
+    eu1Q1b: {
+      hybridOnly: true,
+      route: [
+        'Choose the dominant quotient x²/x.',
+        'Rewrite at +∞, then give +∞.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Follow the positive tail on FunctionPlot. Read both reciprocal terms before concluding that the factor of x tends to one.',
+        },
+      ],
+    },
+    eu1Q1c: {
+      hybridOnly: true,
+      route: [
+        'Pick the negative side of zero for the denominator.',
+        'Give −∞ and choose the downward branch.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Show the negative branch of 81/(x − 5) on FunctionPlot. A tiny negative denominator sends the quotient down.',
+        },
+      ],
+    },
+    eu1Q1d: {
+      hybridOnly: true,
+      route: [
+        'Pick the positive side of zero.',
+        'Give +∞ and identify the vertical asymptote x = −1.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Follow the positive branch near the pole in the example.',
+        },
+        {
+          name: 'GridPlacer',
+          when: 'Show the gap between branches at the excluded abscissa and mark the vertical asymptote.',
+        },
+      ],
+    },
+    eu1Q2a1: {
+      hybridOnly: true,
+      route: [
+        'Choose conjugate factors, write x² + 3 = (x − 1)(x + 1) + 4 and identify the remainder.',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'The opposite roots of x² − 25 on FunctionPlot illustrate conjugate factors. Add back what was subtracted.',
+        },
+      ],
+    },
+    eu1Q2a2: {
+      hybridOnly: true,
+      route: [
+        'Exclude −1, write f(x) = x − 1 + 4/(x + 1) and select (1, −1, 4).',
+      ],
+      notationAfter: null,
+      skills: ['algebraic-fractions'],
+      prerequisites: ['writing-domain-check'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'On GridPlacer, separate the model line from the residual fraction. Cancel the common factor only where it is nonzero.',
+        },
+      ],
+    },
+    eu1Q2b1: {
+      hybridOnly: true,
+      route: [
+        'Choose the gap 4/(x + 1).',
+        'Give its limit 0 at −∞ and identify the oblique asymptote.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'The left branch of 81/(x − 5) on FunctionPlot approaches zero from below. Study the gap, keeping the height of the curve separate.',
+        },
+      ],
+    },
+    eu1Q2b2: {
+      hybridOnly: true,
+      route: [
+        'Repeat at +∞.',
+        'Both ends now justify the same oblique asymptote.',
+      ],
+      notationAfter: null,
+      skills: ['limit-at-infinity', 'asymptote-interpretation'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'The right branch on FunctionPlot approaches zero from above. Both ends must be checked.',
+        },
+      ],
+    },
+    eu1Q2c1: {
+      hybridOnly: true,
+      route: [
+        'Reduce the gap, show it is negative to the left of −1 and choose the curve below Δ.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-interpretation'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'Use GridPlacer to compare heights on the same vertical to the left of the pole. A negative gap puts the curve below the line.',
+        },
+      ],
+    },
+    eu1Q2c2: {
+      hybridOnly: true,
+      route: [
+        'Reduce the gap, show it is positive to the right of −1 and choose the curve above Δ.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities', 'writing-interpretation'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'Use GridPlacer on the right. The change of side flips the denominator sign, keeping the numerator fixed.',
+        },
+      ],
+    },
+    eu1Q3a: {
+      hybridOnly: true,
+      route: [
+        'Choose the quotient rule.',
+        'Write 2x and expand both products to prove the given derivative.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'fractions-operations'],
+      prerequisites: ['quotient-rule', 'distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use FunctionPlot for the positive quadratic and then the expanded derivative numerator. The minus sign applies to the whole second product.',
+        },
+      ],
+    },
+    eu1Q3b: {
+      hybridOnly: true,
+      route: [
+        'Pick the signs +, −, break, −, +.',
+        'Write f(−3) = −6 and f(1) = 2.',
+        'Place the two limits at −1 and choose the arrows.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'sign-of-product'],
+      prerequisites: ['derivative-meaning'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Read the sign of (x + 4)(x − 14) on each interval in the example.',
+        },
+        {
+          name: 'GridPlacer',
+          when: 'Return to the main figure to verify both extrema and the double bar.',
+        },
+      ],
+    },
+    eu1Q4: {
+      hybridOnly: true,
+      route: [
+        'Check that reflection preserves the domain.',
+        'Write the sum of reflected heights as −4 and compare with twice the centre ordinate.',
+      ],
+      notationAfter: null,
+      skills: ['writing-domain-check', 'algebraic-fractions'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'Pair opposite points on GridPlacer. Check the reflected input is allowed before cancelling the two fractions and halving the height sum.',
+        },
+      ],
+    },
+    eu1Q5: {
+      hybridOnly: true,
+      route: [
+        'Give slope −3 and contact height 3.',
+        'Reduce the tangent to y = −3x + 3.',
+      ],
+      notationAfter: null,
+      skills: ['derivative-meaning', 'fractions-operations'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Read the slope and intercept of y = 7 − 8x on FunctionPlot. The derivative supplies the slope and the function supplies the contact height.',
+        },
+      ],
+    },
+    eu1Q6: {
+      hybridOnly: true,
+      route: [
+        'Choose I, the three reference lines and the separated branches with horizontal tangents.',
+        'Draw on paper and compare with the completed figure.',
+      ],
+      notationAfter: null,
+      skills: ['asymptote-interpretation', 'writing-interpretation'],
+      prerequisites: ['variation-table'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'Use the completed GridPlacer overlay to check both asymptotes, the tangent and the two separated branches against the paper sketch.',
+        },
+      ],
+    },
+    eu1Q7: {
+      hybridOnly: true,
+      route: [
+        'Enter 2, 1, 0, 1, 2 for m below −6, at −6, between −6 and 2, at 2 and above 2.',
+      ],
+      notationAfter: null,
+      skills: ['variation-table', 'writing-interpretation'],
+      prerequisites: ['affine-functions'],
+      components: [
+        {
+          name: 'GridPlacer',
+          when: 'Follow the horizontal levels −9, −8, 9, 28 and 29 on the example GridPlacer figures. Count distinct intersections and count a tangent contact once.',
+        },
+      ],
+    },
+  },
+  '4s-ct-cpx-2': {
+    cx2Q1a: {
+      hybridOnly: true,
+      route: [
+        'Choose P(1) = 0 as the test.',
+        'Substitute, simplify to zero and identify the factor z − 1.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On ComplexPlane, use the origin to show why both components must vanish. Link the proposed root to its linear factor.',
+        },
+      ],
+    },
+    cx2Q1b1: {
+      hybridOnly: true,
+      route: [
+        'Choose the full expansion z³ + (a − 1)z² + (b − a)z − b.',
+        'Solve a − 1 = −3 − 4i, giving a = −2 − 4i.',
+        'Check the coefficient.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the horizontal displacement on ComplexPlane to isolate a. Adding a real number preserves the imaginary coordinate.',
+        },
+      ],
+    },
+    cx2Q1b2: {
+      hybridOnly: true,
+      route: [
+        'Compare the constants.',
+        'Write −(3 − 6i) = −3 + 6i for b and verify by evaluating at zero.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'The opposite points on ComplexPlane show the sign change in both coordinates. Check the constant by evaluating at zero.',
+        },
+      ],
+    },
+    cx2Q1b3: {
+      hybridOnly: true,
+      route: [
+        'Identify b − a as the linear coefficient, compute −1 + 10i and compare with P.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the horizontal segment on ComplexPlane to illustrate a difference. Trace bz and −az before subtracting.',
+        },
+      ],
+    },
+    cx2Q1b4: {
+      hybridOnly: true,
+      route: [
+        'Choose the quadratic and write P(z) = (z − 1)(z² − (2 + 4i)z − 3 + 6i).',
+        'Confirm that the identity holds throughout ℂ.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['polynomials'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Compare the two roots of the quadratic on ComplexPlane with the three roots of the product. The initial factor must remain present.',
+        },
+      ],
+    },
+    cx2Q1c1: {
+      hybridOnly: true,
+      route: [
+        'Choose the double product, expand (2 − 2i)² through 4 − 8i + 4i² and explain cancellation of the real terms.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['distributivity', 'powers-rules'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On ComplexPlane, the example square of 4 + 4i lands at 32i. Show the double product before cancelling real terms.',
+        },
+      ],
+    },
+    cx2Q1c2: {
+      hybridOnly: true,
+      route: [
+        'Choose the discriminant formula.',
+        'Compute Δ = −8i, give δ = 2 − 2i and solve for 2 + i and 3i.',
+        'Check the sum 2 + 4i.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['polynomials', 'radicals'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'The two model roots on ComplexPlane have midpoint 7 + 5i. The two signs in the formula give points equally distant from their midpoint.',
+        },
+      ],
+    },
+    cx2Q1c3: {
+      hybridOnly: true,
+      route: [
+        'Apply the zero product rule.',
+        'Submit S = {1, 2 + i, 3i} and count three distinct roots.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'The third point on the real axis of ComplexPlane restores the solution lost by dividing by a factor.',
+        },
+      ],
+    },
+    cx2Q2a: {
+      hybridOnly: true,
+      route: [
+        'Choose the conjugate −1 + i.',
+        'Compute (−2 + 2i)(−1 + i) = −4i.',
+        'Write “ABC rectangle en B” and justify the vanishing scalar product.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['vectors-chasles', 'scalar-product'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the horizontal and vertical sides meeting at Y on ComplexPlane. In the actual figure both vectors start at B. Conjugation is on BA.',
+        },
+      ],
+    },
+    cx2Q2b: {
+      hybridOnly: true,
+      route: [
+        'Use the common diagonal midpoint.',
+        'Find z_D = z_A + z_C − z_B = −1 + 2i.',
+        'Write “ABCD rectangle” and reuse the right angle.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Show the auxiliary diagonals on ComplexPlane. Reveal the original rectangle only after D has been constructed and the claim justified.',
+        },
+      ],
+    },
+    cx2Q2c: {
+      hybridOnly: true,
+      route: [
+        'Choose BA and BC, multiply their moduli for area 4 and check the lengths √2 and 2√2.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the six-by-eight model on ComplexPlane to distinguish adjacent sides from diagonals. Take both moduli before multiplying.',
+        },
+      ],
+    },
+    cx2Q3a1: {
+      hybridOnly: true,
+      route: [
+        'Divide the whole condition by 2.',
+        'Write the midpoint affix (1 + 3i)/2 and radius √10/2, then interpret the modulus as MΩ.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On ComplexPlane, compare XZ with WY. The factor outside the module also divides the right-hand side.',
+        },
+      ],
+    },
+    cx2Q3a2: {
+      hybridOnly: true,
+      route: [
+        'Use the midpoint and radius together.',
+        'Choose the circle of diameter [AC] and verify AC = √10.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['line-circle-equations'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'The centre of the ComplexPlane circle lies halfway along XZ. Require both the midpoint and the length test before identifying a diameter.',
+        },
+      ],
+    },
+    cx2Q3b: {
+      hybridOnly: true,
+      route: [
+        'Substitute B and D separately.',
+        'The inner values are 3 − i and −3 + i.',
+        'Both moduli equal √10, so both vertices belong to Γ.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'The two opposite corners on ComplexPlane are equidistant from W. Check each original vertex by substitution before showing the completed circle.',
+        },
+      ],
+    },
+  },
+  '4s-ct-cpx-3': {
+    cx3Q1a: {
+      hybridOnly: true,
+      route: [
+        'Choose the first quadrant.',
+        'Write the module 2, an argument π/6 modulo 2π and a = 2e^(iπ/6).',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry', 'radicals'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use U(4, 4) on ComplexPlane to show the quadrant. Compare the two normalized coordinates of A to distinguish π/6 from π/3.',
+        },
+      ],
+    },
+    cx3Q1b: {
+      hybridOnly: true,
+      route: [
+        'Choose the positive imaginary axis.',
+        'Write the module 2, an argument π/2 modulo 2π and b = 2e^(iπ/2).',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['repere-coordinates', 'trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the downward radius on ComplexPlane to illustrate the role of the sign. Locate B by the sign of the coefficient of i.',
+        },
+      ],
+    },
+    cx3Q2a: {
+      hybridOnly: true,
+      route: [
+        'Choose the distance as the modulus.',
+        'Calculate OA and OB separately and conclude OA = OB.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Compare the radii through U(6, 8) and V(−8, 6) on ComplexPlane. Equal moduli allow different directions.',
+        },
+      ],
+    },
+    cx3Q2b: {
+      hybridOnly: true,
+      route: [
+        'Choose b/a.',
+        'Write π/3 modulo 2π and OAB équilatéral.',
+        'Justify with OA = OB and angle AOB of π/3.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Follow the rotation from U to V on ComplexPlane. Keep the starting affix in the denominator. Share the remaining angle equally between the base angles.',
+        },
+      ],
+    },
+    cx3Q3a: {
+      hybridOnly: true,
+      route: [
+        'Choose c − a = b to establish the parallelogram.',
+        'Write OACB losange and select the adjacent equality OA = OB.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On ComplexPlane follow OUWV around the boundary. A repeated displacement gives a parallelogram. Equal adjacent sides give a rhombus.',
+        },
+      ],
+    },
+    cx3Q3b: {
+      hybridOnly: true,
+      route: [
+        'Write c = √3 + 3i.',
+        'Choose the first quadrant.',
+        'Write the module 2√3, argument π/3 and c = 2√3 e^(iπ/3).',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry', 'radicals'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Trace the diagonal to the sum on ComplexPlane. Add the coordinates before normalizing. Compare the signs with those for C.',
+        },
+      ],
+    },
+    cx3Q3c: {
+      hybridOnly: true,
+      route: [
+        'Choose radius 2 with angle π/6 for A and B(0, 2).',
+        'Write z_A + z_B = √3 + 3i and OACB parallélogramme.',
+        'Compare the construction with the diagram.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['geometric-construction', 'parallel-lines'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On ComplexPlane use the directions at O to draw parallels through A and B. Check that C lies vertically above A.',
+        },
+      ],
+    },
+    cx3Q4a: {
+      hybridOnly: true,
+      route: [
+        'Select the sixth power of the module and six times the angle.',
+        'Write −64.',
+        'Justify the sign using e^(iπ) = −1.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['powers-rules', 'trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the fourth power of √2 + i√2 on ComplexPlane to show how a positive module can give a negative real result.',
+        },
+      ],
+    },
+    cx3Q4b: {
+      hybridOnly: true,
+      route: [
+        'Set x = nπ/6.',
+        'Choose sin(x) = 0, write x = kπ for integer k, then select n = 6k for natural k including zero.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Both ends of the diameter on ComplexPlane have zero imaginary coordinate. Count half-turns. Check n = 0 and n = 6 before accepting the family.',
+        },
+      ],
+    },
+  },
+  '4s-ct-cpx-4': {
+    cx4Q1a: {
+      hybridOnly: true,
+      route: [
+        'Choose quadrant I.',
+        'Write modulus 2, argument π/3 modulo 2π and a = 2e^(iπ/3).',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry', 'radicals'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the equal coordinates on ComplexPlane as a reference. A has a larger ordinate than abscissa. Check the order of sine and cosine.',
+        },
+      ],
+    },
+    cx4Q1b: {
+      hybridOnly: true,
+      route: [
+        'Choose quadrant IV.',
+        'Write modulus 2, argument −π/6 modulo 2π and b = 2e^(−iπ/6).',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry', 'radicals'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On ComplexPlane show a positive abscissa and a negative ordinate. Keep the sign of the argument when switching to exponential notation.',
+        },
+      ],
+    },
+    cx4Q2a: {
+      hybridOnly: true,
+      route: [
+        'Choose i² = −1.',
+        'Expand −i(1 + i√3) = √3 − i and select −ia = b.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Trace the image of 3 + 6i on ComplexPlane. The minus sign on i² changes the real coordinate to a positive number.',
+        },
+      ],
+    },
+    cx4Q2b: {
+      hybridOnly: true,
+      route: [
+        'Write b/a = −i.',
+        'Choose a clockwise quarter turn, write OAB rectangle isocèle en O and justify it by equal perpendicular sides from O.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Follow the clockwise rotation on ComplexPlane. The modulus of the multiplier gives equal sides. Its argument gives the right angle at O.',
+        },
+      ],
+    },
+    cx4Q3a: {
+      hybridOnly: true,
+      route: [
+        'Choose c − a = b.',
+        'Write OACB carré.',
+        'Justify with two equal perpendicular adjacent sides in the parallelogram.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Walk around OUWV on ComplexPlane. In OACB the vertex across from O is C. The parallelogram inherits equal perpendicular sides at O.',
+        },
+      ],
+    },
+    cx4Q3b1: {
+      hybridOnly: true,
+      route: [
+        'Choose the abscissa 1 + √3.',
+        'Write z_A + z_B = 1 + √3 + i(√3 − 1) and check the ordinate √3 − 1.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On ComplexPlane add the horizontal and vertical displacements separately. The ordinate of B subtracts one unit.',
+        },
+      ],
+    },
+    cx4Q3b2: {
+      hybridOnly: true,
+      route: [
+        'Choose quadrant I.',
+        'Write the diagonal length 2√2, argument −π/6 + π/4 = π/12 and c = 2√2 e^(iπ/12).',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['pythagore-theorem', 'trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Show the vertical bisector in the example square on ComplexPlane. Start the actual bisector at −π/6 and add half a right angle.',
+        },
+      ],
+    },
+    cx4Q3c1: {
+      hybridOnly: true,
+      route: [
+        'Match the real coordinate to 2√2 cos(π/12).',
+        'Write (√6 + √2)/4 and locate the result between one half and one.',
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['radicals', 'fractions-simplify'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'The horizontal leg on ComplexPlane gives the numerator of the cosine. Divide the abscissa by the length of the diagonal.',
+        },
+      ],
+    },
+    cx4Q3c2: {
+      hybridOnly: true,
+      route: [
+        'Match the imaginary coefficient to 2√2 sin(π/12).',
+        'Write (√6 − √2)/4 and locate the result between zero and one half.',
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['radicals', 'fractions-simplify'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'The vertical leg on ComplexPlane gives the numerator of the sine. The small positive angle puts this result below one half.',
+        },
+      ],
+    },
+    cx4Q3d1: {
+      hybridOnly: true,
+      route: [
+        'Use cos(π/2 + π/12) = −sin(π/12).',
+        'Write (√2 − √6)/4 and check the negative sign in quadrant II.',
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'On ComplexPlane a direct quarter turn turns the old ordinate into a negative abscissa. Negate the entire previous sine value.',
+        },
+      ],
+    },
+    cx4Q3d2: {
+      hybridOnly: true,
+      route: [
+        'Use sin(π/2 + π/12) = cos(π/12).',
+        'Write (√6 + √2)/4 and check the positive sign in quadrant II.',
+      ],
+      notationAfter: null,
+      skills: ['trigonometry'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Trace the horizontal coordinate to the new vertical coordinate on ComplexPlane. The previous cosine stays positive.',
+        },
+      ],
+    },
+    cx4Q4: {
+      hybridOnly: true,
+      route: [
+        'Choose (2√2)⁶ e^(i6π/12).',
+        'Write 512i.',
+        'Confirm the direction with e^(iπ/2) = i.',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['powers-rules', 'trigonometry'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Use the power example on ComplexPlane to separate magnitude from direction. The new modulus is 8³ and the direction is straight up.',
+        },
+      ],
+    },
+    cx4Q5: {
+      hybridOnly: true,
+      route: [
+        'Choose MA = MB.',
+        'Write (z_A + z_B)/2 = (1 + √3 + i(√3 − 1))/2.',
+        'Choose perpendicular diagonals with a common midpoint, then the entire line (OC).',
+      ],
+      notationAfter: null,
+      skills: ['complex-numbers'],
+      prerequisites: ['vectors-chasles', 'repere-coordinates'],
+      components: [
+        {
+          name: 'ComplexPlane',
+          when: 'Compare the equal distances to two fixed endpoints on ComplexPlane. The perpendicular bisector extends past both vertices of the square.',
+        },
+      ],
+    },
+  },
+  '2s-gen-2': {
+    ge2Q1a: {
+      hybridOnly: true,
+      route: [
+        'Choose AM = x and AQ = 6 − x.',
+        'For 0 < x < 6 use Pythagoras to expand MQ² as 2x² − 12x + 36.',
+        'At each endpoint check the original square directly.',
+      ],
+      notationAfter: null,
+      skills: ['distributivity', 'powers-rules'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas follow D to Q and then A. The four equal marks run in the same direction. Show the model triangle with legs 5 and 9. Its hypotenuse is a side of the inner square. At the endpoints use coincidence instead of a triangle argument.',
+        },
+      ],
+    },
+    ge2Q1b: {
+      hybridOnly: true,
+      route: [
+        'Use the legs x and 6 − x in the right triangle area formula.',
+        'Expand 4 × x(6 − x)/2 to obtain 12x − 2x².',
+        'Explain why each corner has the same area, including zero at either endpoint.',
+      ],
+      notationAfter: null,
+      skills: ['distributivity'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas complete a rectangle around the highlighted corner. Rotate that corner by a quarter turn. The perpendicular lengths repeat, so count the triangle four times after halving.',
+        },
+      ],
+    },
+    ge2Q1c: {
+      hybridOnly: true,
+      route: [
+        'Add the two area expressions.',
+        'Cancel the quadratic and linear terms to obtain 36 cm².',
+        'The central square and the four triangles tile the outer square.',
+      ],
+      notationAfter: null,
+      skills: ['order-of-operations'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use GeometryCanvas to trace the boundary between the center and the four corners. Slide the divider in the rectangle model mentally to see why gaining area on one side costs the same area on the other.',
+        },
+      ],
+    },
+    ge2Q2a: {
+      hybridOnly: true,
+      route: [
+        'Use f on the board for the paper area S.',
+        'Subtract the entire second polynomial and factor the difference of squares.',
+        'From 2(a − b)(a + b − 6) obtain equality for a = b or a + b = 6.',
+      ],
+      notationAfter: null,
+      skills: ['distributivity'],
+      prerequisites: ['writing-parentheses', 'powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'On FunctionPlot for g(x) = (x − 7)² + 11 compare the equal heights at 1 and 13. Return to the product to distinguish identical inputs from different inputs giving the same image.',
+        },
+      ],
+    },
+    ge2Q2b: {
+      hybridOnly: true,
+      route: [
+        'For a ≤ b the first factor is nonpositive.',
+        'On the left a + b ≤ 6 gives a nonnegative difference.',
+        'On the right a + b ≥ 6 gives a nonpositive difference.',
+        'Choose the complete table with inputs 0, 3, 6 and heights 36 ↘ 18 ↗ 36.',
+      ],
+      notationAfter: null,
+      skills: ['inequalities'],
+      prerequisites: ['sign-of-product'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use g(x) = (x − 7)² + 11 for the example. Read FunctionPlot from left to right. Compare 3 and 6 on the model, then 8 and 11. Keep the earlier height first in each subtraction. Transfer the sign argument to the paper before selecting the table.',
+        },
+      ],
+    },
+    ge2Q3a: {
+      hybridOnly: true,
+      route: [
+        'Write f(x) − 18 = 2(x − 3)² and justify nonnegativity.',
+        'Equality occurs only at x = 3 cm, in the stated interval.',
+        'The four points are then midpoints and the minimum area is 18 cm².',
+      ],
+      notationAfter: null,
+      skills: ['powers-rules', 'inequalities'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use g(x) = (x − 7)² + 11 for the example. On FunctionPlot point to the lowest point of g. Separate its horizontal coordinate from its height. Ask where the square term vanishes, then identify the equal halves on all four sides of the paper square.',
+        },
+      ],
+    },
+    ge2Q3b: {
+      hybridOnly: true,
+      route: [
+        'Divide the minimum inner area by the outer area.',
+        'Reduce 18/36 to one half.',
+        'Compare the central 18 cm² with the four corners together.',
+      ],
+      notationAfter: null,
+      skills: ['fractions-operations'],
+      prerequisites: ['fractions-simplify'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas use a rectangle with widths 5 and 9 and height 7. Divide the colored area by the whole area. The common units cancel. Return to the two paper areas and compare the center with the remainder.',
+        },
+      ],
+    },
+  },
+  '2s-t1-ch05-3': {
+    c53Q1a: {
+      hybridOnly: true,
+      route: [
+        'Subtract the coordinates of A from those of each endpoint.',
+        'Write the vectors AB = (3, 1) and AC = (1, 3).',
+        'Add each displacement back to A to recover the destination.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas follow J to K and J to L from the same start. Measure horizontal change first. Add both changes back to J to check the destination.',
+        },
+      ],
+    },
+    c53Q1b: {
+      hybridOnly: true,
+      route: [
+        'Use the vectors from 1.a.',
+        'Choose the nonzero determinant criterion.',
+        'Compute 3 × 3 − 1 × 1 = 8 and choose both conclusions, a basis and three non-aligned points.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas use the two directions from J. Contrast the products 81 and 1. The nonzero difference settles independence and non-alignment together.',
+        },
+      ],
+    },
+    c53Q1c: {
+      hybridOnly: true,
+      route: [
+        'Choose the equality of AB and CD as vectors.',
+        'Translate C by the displacement in 1.a to find D(5, 6).',
+        'Write the claim in order ABDC.',
+        'Choose the diagonal midpoint check.',
+        'Both midpoints are (3, 4).',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'repere-coordinates'],
+      prerequisites: ['geometric-construction'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Trace JKML on GeometryCanvas. Copy JK from L to M and check the common midpoint of JM and KL. Return to the order of the letters on the paper before naming the figure.',
+        },
+      ],
+    },
+    c53Q2: {
+      hybridOnly: true,
+      route: [
+        'Use 1.a and uniqueness from 1.b.',
+        'Choose 3x + y = 5 and x + 3y = 7.',
+        'Substitute y = 5 − 3x to obtain −8x = −8, then y = 2.',
+        'Submit the ordered pair.',
+        'Choose the interpretation of (1, 2) and (5, 7) as the same vector in two bases.',
+      ],
+      notationAfter: null,
+      skills: ['linear-systems'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use GeometryCanvas to follow OP then PR. Six steps of (1, 1) and three of (1, −1) end at (9, 3). Distinguish the counts of steps from the final position and identify one equation per axis.',
+        },
+      ],
+    },
+    c53Q3a: {
+      hybridOnly: true,
+      route: [
+        'Choose the square root of a sum of squares.',
+        'Use 1.a to write each length separately, even though both equal √10.',
+        'State the common vertex of the equal sides.',
+        'Check that the sum 3 × 1 + 1 × 3 = 6 rules out a right angle at A.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates', 'radicals'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas compare JK and JL. Horizontal and vertical changes trade places, so the sums of squares agree. Each distance must name its own side. Equal lengths alone do not imply a right angle.',
+        },
+      ],
+    },
+    c53Q3b: {
+      hybridOnly: true,
+      route: [
+        'Choose the sum of corresponding products.',
+        'Write the midpoint, AI and BC.',
+        'Compute 2 × (−2) + 2 × 2 = 0 and write the perpendicularity claim.',
+        'The isosceles result of 3.a offers a second check.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['vectors-chasles'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Locate H halfway from K to L on GeometryCanvas. The changes along JH are (5, 5) and along KL are (−8, 8). Opposite products explain why the median meets the base at a right angle.',
+        },
+      ],
+    },
+    c53Q4a: {
+      hybridOnly: true,
+      route: [
+        'Choose the determinant equation.',
+        'Factor m² − m − 6 and submit both roots.',
+        'Verify the negative multiple at −2.',
+        'At 3 the vectors coincide.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Show opposite multiples on GeometryCanvas.',
+        },
+        {
+          name: 'FunctionPlot',
+          when: 'Use FunctionPlot for g(x) = x² − 2x − 35 to illustrate two crossings, including one left of zero. Return to the paper polynomial for the actual roots.',
+        },
+      ],
+    },
+    c53Q4b: {
+      hybridOnly: true,
+      route: [
+        'Choose 3m + 2(m − 1) = 0 for orthogonality.',
+        'Solve 5m = 2 to obtain m = 2/5.',
+        'Substitute to check 6/5 − 6/5 = 0.',
+      ],
+      notationAfter: null,
+      skills: ['distributivity', 'fractions-operations'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas rotate (7, 5) through a quarter turn to (−5, 7). Check corresponding products.',
+        },
+        {
+          name: 'FunctionPlot',
+          when: 'Use FunctionPlot for g(x) = 7x + 5 to illustrate one fractional root. Verify the paper answer by substitution.',
+        },
+      ],
+    },
+  },
+  '2s-gan-4': {
+    gan4Q1a: {
+      hybridOnly: true,
+      route: [
+        'Choose the midpoint property.',
+        'Write I(2, 1), the diameter AB = 10 and the radius IA = 5 on separate steps.',
+        'Check that the two halves give the full diameter.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In the model use J(1, −2), P(0, −6), Q(2, 2), K(5, −3). On GeometryCanvas, follow PQ through J. Compare the matching ticks and explain why halving the diameter divides its square by four.',
+        },
+      ],
+    },
+    gan4Q1b: {
+      hybridOnly: true,
+      route: [
+        'Use the centre and radius to write (x − 2)² + (y − 1)² = 25.',
+        'Expand to x² + y² − 4x − 2y − 20 = 0.',
+        'Test point A in the expanded equation.',
+      ],
+      notationAfter: null,
+      skills: ['line-circle-equations'],
+      prerequisites: ['repere-coordinates', 'powers-rules'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In the model use J(1, −2), P(0, −6), Q(2, 2), K(5, −3). On GeometryCanvas, compare JP and JK. In the example (x − 1)² + (y + 2)² = 17 becomes x² + y² − 2x + 4y − 12 = 0. Test P to catch a missed constant.',
+        },
+      ],
+    },
+    gan4Q2a: {
+      hybridOnly: true,
+      route: [
+        'Choose IC as the distance to compare with the radius from 1.a.',
+        'Compute IC = 5, so C belongs to Γ.',
+        'Write the right-angle claim and justify it by the diameter and the inscribed vertex.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['inscribed-angles'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In the model use J(1, −2), P(0, −6), Q(2, 2), K(5, −3). Trace the diameter PQ and the inscribed angle PKQ on GeometryCanvas. Check JK² = 17 before using the right-angle theorem.',
+        },
+      ],
+    },
+    gan4Q2b: {
+      hybridOnly: true,
+      route: [
+        'Find the vector IC = (−4, 3).',
+        'Use its determinant with the displacement from I to a variable point to obtain 3x + 4y − 10 = 0.',
+        'Check both I and C.',
+      ],
+      notationAfter: null,
+      skills: ['line-circle-equations'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In the model use J(1, −2), P(0, −6), Q(2, 2), K(5, −3). Use GeometryCanvas to read the displacement (4, −1) from J to K. Test both points in x + 4y + 7 = 0. Keep the direction separate from the coefficients of the line.',
+        },
+      ],
+    },
+    gan4Q2c: {
+      hybridOnly: true,
+      route: [
+        'Choose the coordinate criterion in an orthonormal frame.',
+        'Write AB as (6, 8) and combine with IC from 2.b.',
+        'The sum −24 + 24 vanishes.',
+        'Write perpendicularity, then use the midpoint from 1.a to conclude that (IC) is the perpendicular bisector and CA = CB.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In the model use J(1, −2), P(0, −6), Q(2, 2), K(5, −3). On GeometryCanvas, use the right-angle mark at J and the midpoint of PQ. Then compare KP and KQ. Their squared lengths are both 34.',
+        },
+      ],
+    },
+    gan4Q3a: {
+      hybridOnly: true,
+      route: [
+        'Choose IC as a normal to the tangent.',
+        'Require passage through C to get −4x + 3y − 20 = 0.',
+        'Check the equation at C.',
+      ],
+      notationAfter: null,
+      skills: ['line-circle-equations'],
+      prerequisites: ['repere-coordinates'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In the model use J(1, −2), P(0, −6), Q(2, 2), K(5, −3) and F(6, 1). On GeometryCanvas the vector JK now serves as the normal to KF. Substitute K into 4x − y − 23 = 0. Point to the change in role from the earlier line.',
+        },
+      ],
+    },
+    gan4Q3b: {
+      hybridOnly: true,
+      route: [
+        'Distinguish the line and circle tests.',
+        'Substitute E in the equation from 3.a and show the full numerical calculation.',
+        'Use 1.a to find IE = 5√2.',
+        'Choose E on T and outside Γ because 50 exceeds 25.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates', 'line-circle-equations'],
+      prerequisites: ['radicals'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In the model use J(1, −2), P(0, −6), Q(2, 2), K(5, −3) and F(6, 1). On GeometryCanvas F satisfies the tangent equation while JF² = 34 exceeds 17. Ask the student to keep the line and distance tests separate.',
+        },
+      ],
+    },
+    gan4Q3c: {
+      hybridOnly: true,
+      route: [
+        'From 3.a and 3.b identify CE as the tangent direction.',
+        'Choose the right angle, compute CE and compare with IC from 2.a.',
+        'Write both triangle properties and select their two separate reasons.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In the model use J(1, −2), P(0, −6), Q(2, 2), K(5, −3) and F(6, 1). On GeometryCanvas distinguish the square at K from the equal marks on JK and KF. The contact gives the angle, the two distance calculations give equal lengths and 17 + 17 = 34 checks the result.',
+        },
+      ],
+    },
+  },
+  '1s-somvec-2': {
+    sv2Q1u: {
+      hybridOnly: true,
+      route: [
+        'Choose BC to follow AB.',
+        'Reorder the sum and write the path via AC to the zero vector.',
+        'Choose the explanation that the start and end coincide for every placement.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['geometric-construction'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, follow X to Y to Z, then replace the two legs with the dashed shortcut. Close the loop back to X. Moving a vertex changes the distance travelled while preserving zero displacement.',
+        },
+      ],
+    },
+    sv2Q1vw: {
+      hybridOnly: true,
+      route: [
+        'Replace the negative of MA by AM.',
+        'Chain AM, MB and BC to obtain AC.',
+        'Reverse CB and DC in the second difference and obtain AD.',
+        'Compare the common starting point and the two endpoint letters.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, read the two arrowheads between X and Y in turn. Trace X to U to Y to Z. The difference of the two vectors from U is the displacement between their tips.',
+        },
+      ],
+    },
+    sv2Q2a: {
+      hybridOnly: true,
+      route: [
+        'Pick AD as the diagonal.',
+        'Name ABDC in contour order and write its nature.',
+        'Select the parallelogram rule with non-aligned A, B, C and the given sum.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, translate the arrow XZ to start at Y. Trace the sides of XYWZ. The dashed diagonal XW is the sum of the arrows from X.',
+        },
+      ],
+    },
+    sv2Q2b: {
+      hybridOnly: true,
+      route: [
+        'Choose CA for the negative of AC.',
+        'Write AE as CA followed by AB, hence CB.',
+        'Name AEBC as a parallelogram.',
+        'Explain why alignment of A, E, C would force B onto (AC), contradicting the triangle.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['geometric-construction'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, translate Y by the opposite vector ZX to obtain V. Compare XV and ZY. The walk around XVYZ traverses the second arrow backwards. If V lay on (XZ), Y would also lie there.',
+        },
+      ],
+    },
+    sv2Q2c: {
+      hybridOnly: true,
+      route: [
+        'Use B as the common origin.',
+        'Expand BD and BE via A to obtain AC and CA respectively.',
+        'Write B = D*E to denote the midpoint of [DE].',
+        'Check that the two displacements from B sum to zero.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles'],
+      prerequisites: ['geometric-construction'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, follow the two arrows starting at Y towards W and V. They represent XZ and ZX. The matching marks and opposite directions illustrate why Y is the midpoint.',
+        },
+      ],
+    },
+    sv2Q3: {
+      hybridOnly: true,
+      route: [
+        'Split ED into EB and BD.',
+        'Reverse BE and use the two equal displacements to get twice the vector AC.',
+        'Because AC and the factor two are nonzero, the lines are parallel.',
+        'Switch to lengths for ED = 2 × AC.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'parallel-lines'],
+      prerequisites: ['geometric-construction'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, turn the first half around to follow V to Y to W. Both arrows now represent XZ, so the whole displacement is twice XZ. Compare the directions first, then count the marked intervals for the lengths.',
+        },
+      ],
+    },
+  },
+  '1s-ang-1': {
+    an1Q1i: {
+      hybridOnly: true,
+      route: [
+        'Choose the 7 cm base and the two rays on the same side.',
+        'Write the sum 100°.',
+        'Select the strict comparison with a straight angle that allows the triangle to close.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction', 'angles-and-parallels'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, follow the rays from J and K on the same side of the base. Their angles sum to 117°, leaving room for I.',
+        },
+      ],
+    },
+    an1Q1ii: {
+      hybridOnly: true,
+      route: [
+        'Choose the triangle sum.',
+        'Subtract the result of 1.i to find BAC.',
+        'Check the sum of all three angles.',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use the triangle on GeometryCanvas to locate I opposite the base. The missing angle is 63°. Add all three measures to check.',
+        },
+      ],
+    },
+    an1Q2a: {
+      hybridOnly: true,
+      route: [
+        'Identify ABC as the whole angle.',
+        'Write both halves separately, naming ABD first and DBC second.',
+        'Check that they reconstruct ABC.',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, compare the two arcs on either side of JL at J. They each measure 34°. This tells us about angles, without identifying L as a midpoint.',
+        },
+      ],
+    },
+    an1Q2b: {
+      hybridOnly: true,
+      route: [
+        'Identify BAD with BAC because D lies on [AC].',
+        'In ABD subtract 80° and 30° from 180° to get 70°.',
+        'Use the straight angle at D to obtain 110°.',
+        'Check in BDC with 30° + 40° + 110° = 180°.',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, follow the straight line through I, L and K. Find 83° in IJL and 97° on the other side. Check 97° + 34° + 49° in JLK.',
+        },
+      ],
+    },
+    an1Q3a: {
+      hybridOnly: true,
+      route: [
+        'Pick (BD) as transversal.',
+        'Write EDB using the alternate interior angle DBC.',
+        'Since EBD equals ABD, name E as the apex of the isosceles triangle.',
+        'Choose EB = ED.',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, follow the transversal JL between ML and JK. The equal base angles at J and L leave M as the apex of the isosceles triangle.',
+        },
+      ],
+    },
+    an1Q3b: {
+      hybridOnly: true,
+      route: [
+        'Choose the two transversals in order.',
+        'Use corresponding angles on (AB) for AED and on (AC) for ADE.',
+        'Pick the common angle at A to check the sum in AED.',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, follow IJ for the 68° pair, then IK for the 49° pair. Use the common 63° angle at I to check IML.',
+        },
+      ],
+    },
+    an1Q4a: {
+      hybridOnly: true,
+      route: [
+        'Pair CDF with CAB.',
+        'The rays toward C have the same sense and F and B lie on the same side of (AC).',
+        'Use 1.ii and the given 80° to write the parallelism.',
+        'Choose the converse for corresponding angles.',
+      ],
+      notationAfter: null,
+      skills: ['parallel-lines', 'angles-and-parallels'],
+      prerequisites: ['geometric-construction'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, compare KLN with KIJ. Both measure 63° and occupy corresponding positions on IK. Establish parallelism only after this comparison.',
+        },
+      ],
+    },
+    an1Q4b: {
+      hybridOnly: true,
+      route: [
+        'Choose both pairs of opposite parallels using 4.a and the construction of E.',
+        'Write the parallelogram first, then the rhombus.',
+        'Identify 3.a as the source of EB = ED for the adjacent sides.',
+      ],
+      notationAfter: null,
+      skills: ['parallel-lines'],
+      prerequisites: ['angles-and-parallels'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, trace JMLN. Compare opposite arrows in pairs before using MJ = ML from the isosceles triangle. The four side lengths agree.',
+        },
+      ],
+    },
+    an1Q5ai: {
+      hybridOnly: true,
+      route: [
+        'Choose the whole angle ABC.',
+        'Write EBF and use the supplement of AED from 3.b for BED.',
+        'Check the consecutive angles of the rhombus.',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, use the full 68° angle at J and cross the line through M to distinguish the interior 112° from the exterior 68°.',
+        },
+      ],
+    },
+    an1Q5aii: {
+      hybridOnly: true,
+      route: [
+        'Pick the vertex opposite D.',
+        'Use 5.a.i to write EDF and DFB from their opposite angles.',
+        'Check that the four angles total 360°.',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, pair J with L and M with N. Follow the contour through 68°, 112°, 68° and 112°. The two triangles give the same total.',
+        },
+      ],
+    },
+    an1Q5b: {
+      hybridOnly: true,
+      route: [
+        'Pair BDF with DBA across the transversal BD to get 30°.',
+        'The interior ray [DB) splits EDF into two adjacent 30° angles and so bisects it.',
+        'Use EB = ED and FB = FD to place both E and F on the perpendicular bisector of [BD].',
+        'These distinct points determine (EF), hence (EF) is perpendicular to (BD).',
+      ],
+      notationAfter: null,
+      skills: ['angles-and-parallels', 'geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'On GeometryCanvas, compare MLJ and JLN, each 34°. For the second proof follow the equal lengths from M and then N to J and L. The two points determine the perpendicular bisector of [JL].',
+        },
+      ],
+    },
+  },
+  '1s-repere-1': {
+    rp1Q1ai: {
+      hybridOnly: true,
+      route: [
+        'Start at −3 and move right by 4 units of OI to reach B at 1.',
+        'The signed displacement from B to C is −3/2 times 4, so start again at B and reach −5.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'PointPlacer',
+          when: 'PointPlacer shows U at −7, V at 5 and W at −13. Walk right by 12 and return by 18. Multiply the signed displacement and restart at the second point.',
+        },
+      ],
+    },
+    rp1Q1aii: {
+      hybridOnly: true,
+      route: [
+        'Use the common graduation OI and the sign of each abscissa.',
+        'Place C at −5, A at −3 and B at 1. B shares the tick labelled I.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'PointPlacer',
+          when: 'PointPlacer shows U, V and W at −7, 0 and 4. Count spaces from zero and explain how one graduation can carry two names. In the question B coincides with I.',
+        },
+      ],
+    },
+    rp1Q1b: {
+      hybridOnly: true,
+      route: [
+        'Read each length as the absolute difference of the two abscissas.',
+        'AB = 4, AC = 2 and BC = 6. Since BA + AC = BC, A lies on [BC].',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['absolute-value'],
+      components: [
+        {
+          name: 'PointPlacer',
+          when: 'PointPlacer puts W between U and V. The two distances 6 and 5 add to 11. Test membership by adding lengths without requiring them to be equal.',
+        },
+      ],
+    },
+    rp1Q2ai: {
+      hybridOnly: true,
+      route: [
+        'Average 1 and −5 to locate K at −2.',
+        'Subtract the abscissa of K from each endpoint. The coefficients of the vectors KA and KB relative to OI are −1 and 3.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'PointPlacer',
+          when: 'PointPlacer shows W midway between −9 and 7, with Z to its left. Average the endpoints, then start both arrows at the midpoint. Keep the signs.',
+        },
+      ],
+    },
+    rp1Q2aii: {
+      hybridOnly: true,
+      route: [
+        'Use the signed coefficients of the two displacements from K to get −1 = 3k.',
+        'Divide by 3. The negative ratio −1/3 expresses opposite directions.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['fractions-simplify'],
+      components: [
+        {
+          name: 'PointPlacer',
+          when: 'PointPlacer shows opposite displacements of −4 and 8. Compare the shorter one with the longer, then check the quotient by multiplication.',
+        },
+      ],
+    },
+    rp1Q2b: {
+      hybridOnly: true,
+      route: [
+        'Move three units to either side of K at −2.',
+        'The two abscissas are −5 and 1, the original points C and B.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['absolute-value'],
+      components: [
+        {
+          name: 'PointPlacer',
+          when: 'PointPlacer shows positions at −9 and 3 exactly six units from −3. Start at the centre twice. Map both answers back to the original letters.',
+        },
+      ],
+    },
+    rp1Q3: {
+      hybridOnly: true,
+      route: [
+        'Subtract the starting coordinates to get PQ = (4, 1) and QR = (1, 4) as vectors.',
+        'The required scale factors 1/4 and 4 differ. Conclude that P, Q and R are not aligned, without using a determinant.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'GeometryCanvas draws UV and VW with components (7, 2) and (−2, 7). Equal lengths can have different directions. Compare the factors needed on both axes.',
+        },
+      ],
+    },
+    rp1Q4a: {
+      hybridOnly: true,
+      route: [
+        'Follow P, Q, R, S in order. Require the vector PS to equal QR.',
+        'Starting at P, add 1 horizontally and 4 vertically. Check S(0, 2) with the opposite sides.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'GeometryCanvas shows UVWZ. Carry VW from U without reversing it and verify ZW against UV. In the question solve both component equations for S.',
+        },
+      ],
+    },
+    rp1Q4b: {
+      hybridOnly: true,
+      route: [
+        'The diagonals of a parallelogram have a common midpoint. Use H on the keyboard for Ω.',
+        'Average the coordinates of P and R to obtain (3/2, 1/2). Verify with Q and S.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'GeometryCanvas shows J at the intersection of two diagonals. Average opposite vertices, keep the half unit, and check against the other diagonal. H is the keypad name for Ω.',
+        },
+      ],
+    },
+    rp1Q5ai: {
+      hybridOnly: true,
+      route: [
+        'In the orthonormal frame square the two components of PQ and add them.',
+        'Repeat for QR separately. Each sum is 17, so both lengths are √17.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['pythagore-theorem'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'GeometryCanvas shows perpendicular displacements with the same sum of squares, 53. Each line needs its own side name. Distinguish the square from the length.',
+        },
+      ],
+    },
+    rp1Q5aii: {
+      hybridOnly: true,
+      route: [
+        'Use the diagonal components (5, 5) and (−3, 3).',
+        'Simplify √50 and √18 to 5√2 and 3√2. Keep each length attached to its own diagonal.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['radicals'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'GeometryCanvas shows diagonal displacements (12, 12) and (−8, 8). Square the negative component with parentheses. Take a square factor out of each radical before comparing.',
+        },
+      ],
+    },
+    rp1Q5b: {
+      hybridOnly: true,
+      route: [
+        'Use the parallelogram and its two equal adjacent sides to prove that PQRS is a rhombus.',
+        'The diagonals have different lengths, which rules out a square.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['geometric-construction'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'GeometryCanvas draws a rhombus with diagonals 14 and 8. Use the parallelogram already proved and equal adjacent sides. Then show why unequal diagonals exclude a square.',
+        },
+      ],
+    },
+    rp1Q5c: {
+      hybridOnly: true,
+      route: [
+        'The diagonals of a rhombus are perpendicular and bisect each other. Use half the product of their lengths.',
+        'Multiply 5√2 by 3√2 and divide by 2. The area is 15 square units.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['radicals'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'GeometryCanvas divides the same rhombus into four right triangles. Derive half the diagonal product and explain why multiplying the two identical radicals removes the radical sign. Give square units.',
+        },
+      ],
+    },
+    rp1Q6a: {
+      hybridOnly: true,
+      route: [
+        'Compare the vectors PT = (x + 1, 10) and PR = (5, 5). Their vertical components require a scale factor of 2.',
+        'Use the same factor horizontally to get x + 1 = 10 and x = 9. Avoid line equations.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'GeometryCanvas shows a rise of 2 becoming 6. Apply that factor to the horizontal displacement. In the paper the factor is 2. Recover the abscissa by adding the starting abscissa.',
+        },
+      ],
+    },
+    rp1Q6b: {
+      hybridOnly: true,
+      route: [
+        'Average the coordinates of P and T(9, 8).',
+        'The midpoint (4, 3) is R. State R = P*T and check both coordinates.',
+      ],
+      notationAfter: null,
+      skills: ['repere-coordinates'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'GeometryCanvas shows U, V and W with consecutive displacements (4, 5). Average both coordinates of U and W. The middle letter goes to the left of the equality in the star notation.',
+        },
+      ],
+    },
+  },
+  '2s-t1-ch03-2': {
+    p32Q1a: {
+      hybridOnly: true,
+      route: [
+        'The keyboard name g stands for P. Show the substitution at 1 and evaluate 1 − 2 − 5 + 6 = 0.',
+        'Identify 1 as a root, so x − 1 is a factor.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 7)(x + 5)(x − 4) in the example. FunctionPlot marks h(5) = −20 and h(7) = 0. Compare the point below the axis with the intersection. Identify the root by its input and keep the minus sign in the factor.',
+        },
+      ],
+    },
+    p32Q1b: {
+      hybridOnly: true,
+      route: [
+        'Verify the root numerically. Expand (x − 1)(ax² + bx + c) and compare coefficients of equal powers.',
+        'Obtain a = 1, b = −1 and c = −6. Check c − b = −5 and give the factor times the quotient.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 7)(x + 5)(x − 4) in the example. FunctionPlot highlights the intercept at 7. Expand (x − 7)(x² + ux + v). Compare the leading and constant terms, then find u from the square term. Use v − 7u = −27 to check the unused coefficient. On the paper check c − b = −5.',
+        },
+      ],
+    },
+    p32Q2a: {
+      hybridOnly: true,
+      route: [
+        'For x² − x − 6 seek two constants with sum −1 and product −6.',
+        'Use −3 and 2 to get (x − 3)(x + 2). Check the cross terms.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'radicals'],
+      prerequisites: ['distributivity'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 7)(x + 5)(x − 4) in the example. FunctionPlot draws Q(x) = x² + x − 20. The roots are −5 and 4. The constants inside the binomials are 5 and −4, with sum 1 and product −20. Distinguish these from the roots before using the paper data.',
+        },
+      ],
+    },
+    p32Q2bi: {
+      hybridOnly: true,
+      route: [
+        'Keep the first factor x − 1 while replacing the quadratic quotient.',
+        'Write (x − 1)(x − 3)(x + 2). Check the degree and constant term 6.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 7)(x + 5)(x − 4) in the example. FunctionPlot restores the third crossing at 7 when the missing factor is put back. Check that the degree goes back to three. Compare the constant at zero to catch a sign error.',
+        },
+      ],
+    },
+    p32Q2bii: {
+      hybridOnly: true,
+      route: [
+        'Set each of the three factors equal to zero as alternatives.',
+        'Include −2, 1 and 3. Dividing out a vanishing factor would lose a solution.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'sign-of-product'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 7)(x + 5)(x − 4) in the example. FunctionPlot shows all three intersections. Each one makes a single factor vanish. Use “or” to keep all possibilities and avoid cancelling a factor that can be zero.',
+        },
+      ],
+    },
+    p32Q3: {
+      hybridOnly: true,
+      route: [
+        'Enter −2, 1 and 3 in order and follow each linear factor through its own zero.',
+        'Read the product signs −, +, −, +. For P(x) ≤ 0 take ]−∞, −2] and [1, 3], including each zero.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'sign-of-product', 'inequalities'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'TableBuilder',
+          when: 'Use h(x) = (x − 7)(x + 5)(x − 4) in the example. TableBuilder shows the example roots −5, 4 and 7. Follow each factor across its own root, then multiply signs down each column. Test −6, 0, 5 and 8. The example values are −130, 140, −20 and 52. Return to the paper and include every zero because equality is allowed. The infinite end stays open.',
+        },
+      ],
+    },
+  },
+  '1s-transl-2': {
+    tl2Q1: {
+      hybridOnly: true,
+      route: [
+        'On paper copy the displacement from B to C starting at A to construct D. Check the direction and length.',
+        'The vectors AD and BC agree and ABC is non-collinear, so ABCD is a parallelogram. Use no coordinates or vector sums.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction', 'parallel-lines'],
+      prerequisites: [],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In triangle UVW translate U to X and W to Y by vector VW. J bisects [UW]. GeometryCanvas draws UVWX. Compare the arrows UX and VW, starting at the correct vertices. U lies off (VW), so the equal vectors give a non-flat parallelogram.',
+        },
+      ],
+    },
+    tl2Q2: {
+      hybridOnly: true,
+      route: [
+        'I is the midpoint of [AC]. Both diagonals of ABCD bisect each other.',
+        'Identify I as the midpoint of [BD] and write I = B*D.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In triangle UVW translate U to X and W to Y by vector VW. J bisects [UW]. GeometryCanvas draws both diagonals. Match UJ with JW and VJ with JX. Both diagonals have midpoint J even when their lengths differ.',
+        },
+      ],
+    },
+    tl2Q3: {
+      hybridOnly: true,
+      route: [
+        'Extend the line through B and C beyond C and copy the distance BC once more.',
+        'Place E on that extension. Check that C lies between B and E and that BC = CE.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction'],
+      prerequisites: [],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In triangle UVW translate U to X and W to Y by vector VW. J bisects [UW]. GeometryCanvas shows V, W and Y in order. Keep going beyond W by one length VW to make W the midpoint of [VY]. On the paper board, tap beyond C.',
+        },
+      ],
+    },
+    tl2Q3a: {
+      hybridOnly: true,
+      route: [
+        'Use C as midpoint to compare the vectors BC and CE. The construction gives AD equal to BC.',
+        'Write the chain CE = BC = AD with vectors, keeping the common vector visible.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In triangle UVW translate U to X and W to Y by vector VW. J bisects [UW]. GeometryCanvas shows WY, VW and UX. Read the first equality from the midpoint and the second from the construction. Connect them through VW.',
+        },
+      ],
+    },
+    tl2Q3b: {
+      hybridOnly: true,
+      route: [
+        'The equal vectors AD and CE and the fact that A lies off (CE) give ADEC in this order.',
+        'Read the opposite vectors AC and DE. Reversing both also gives CA equal to ED.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In triangle UVW translate U to X and W to Y by vector VW. J bisects [UW]. GeometryCanvas traces UXYW. Since U lies off (WY) and the vectors UX and WY agree, read the other pair in the directions U to W and X to Y. Reversing one arrow alone changes the vector.',
+        },
+      ],
+    },
+    tl2Q4a: {
+      hybridOnly: true,
+      route: [
+        'The translation by vector BC sends B to C. Establish the images of A and C by the defining vector equalities.',
+        'Answer in the requested order B, A, C with the images C, D, E.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'geometric-construction'],
+      prerequisites: [],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In triangle UVW translate U to X and W to Y by vector VW. J bisects [UW]. GeometryCanvas starts the arrows at V, U and W in that order. Their endpoints are W, X and Y. Keep the order requested even when it differs from the triangle name.',
+        },
+      ],
+    },
+    tl2Q4b: {
+      hybridOnly: true,
+      route: [
+        'Restore the order A, B, C for the triangle and obtain DCE.',
+        'The segment [AC] maps to [DE]. Translation preserves distance, so use lengths for DE = AC.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction'],
+      prerequisites: [],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'In triangle UVW translate U to X and W to Y by vector VW. J bisects [UW]. GeometryCanvas pairs triangle UVW with XWY. Follow the endpoints of [UW] to [XY]. The translation preserves their distance, so the final equality compares lengths.',
+        },
+      ],
+    },
+  },
+  '2s-t1-ch03-1': {
+    p31Q1: {
+      hybridOnly: true,
+      route: [
+        'Keep a unknown when substituting 3. The root condition is 54 + 9a − 33 + 6 = 0.',
+        'Solve 27 + 9a = 0 and verify a = −3 before using it later.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Start the example with h(x) = 3x³ + bx² − 58x + 40. FunctionPlot marks the right-hand intercept at 5. Keeping the coefficient b unknown gives 125 + 25b = 0. Substitute b = −5 to verify the choice.',
+        },
+      ],
+    },
+    p31Q2a: {
+      hybridOnly: true,
+      route: [
+        'Use g for P on the keyboard. Compare coefficients in (x − 3)(mx² + nx + p) and verify P(3) numerically.',
+        'Use m = 2, n − 3m = −3 and −3p = 6 to get (2, 3, −2). Check p − 3n = −11 and write the product.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['order-of-operations'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 5)(x + 4)(3x − 2) for the example. FunctionPlot links that intercept to x − 5. Compare coefficients to obtain 3, 10 and −8. Verify −8 − 50 = −58 and (−5)(−8) = 40.',
+        },
+      ],
+    },
+    p31Q2bi: {
+      hybridOnly: true,
+      route: [
+        'The discriminant of 2x² + 3x − 2 is 25, giving −2 and 1/2.',
+        'Keep x − 3 and absorb the leading 2 into the fractional factor. Check (x − 3)(x + 2)(2x − 1) against the leading term and constant.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['radicals'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 5)(x + 4)(3x − 2) for the example. FunctionPlot shows the two roots of 3x² + 10x − 8. Its discriminant is 196. Transfer the leading 3 to the factor with root 2/3, then restore x − 5.',
+        },
+      ],
+    },
+    p31Q2bii: {
+      hybridOnly: true,
+      route: [
+        'Set each linear factor to zero separately. Solve 2x = 1 by dividing by 2.',
+        'Collect −2, 1/2 and 3, and verify the fractional solution in its own factor.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'sign-of-product'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 5)(x + 4)(3x − 2) for the example. FunctionPlot returns to the full cubic. Its three crossings correspond to three alternatives. Check the fractional root in its own binomial.',
+        },
+      ],
+    },
+    p31Q3: {
+      hybridOnly: true,
+      route: [
+        'Enter −2, 1/2 and 3 as breakpoints. Multiply the factor signs column by column.',
+        'The positive intervals are ]−2, 1/2[ and ]3, +∞[. Strict positivity excludes every root.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'sign-of-product', 'inequalities'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'TableBuilder',
+          when: 'Use h(x) = (x − 5)(x + 4)(3x − 2) for the example. TableBuilder orders −4, 2/3 and 5. Test −5, 0, 1 and 6 to obtain −170, 40, −20 and 160. Read the positive columns and open all endpoints.',
+        },
+      ],
+    },
+    p31Q4a: {
+      hybridOnly: true,
+      route: [
+        'Keep only x²(2x³ − 3x²) − 2x⁵. Show the fifth powers cancel.',
+        'The remaining contributions x²(−11x + 6) and P have degree at most three. Thus Q has degree 4 with leading coefficient −3.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 5)(x + 4)(3x − 2) for the example. For K(x) = (x² + 2)h(x) − 3x⁵, FunctionPlot draws only the surviving high term −5x⁴. Explain why all other terms have degree at most three before reading the degree.',
+        },
+      ],
+    },
+    p31Q4b: {
+      hybridOnly: true,
+      route: [
+        'P(3) = 0 eliminates the product in Q(3). The subtracted term remains.',
+        'Evaluate −2 × 3⁵ = −486. Since this is nonzero, 3 is not a root of Q.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['powers-rules'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use h(x) = (x − 5)(x + 4)(3x − 2) for the example. FunctionPlot marks the point at 5 on the subtracted term −3x⁵. Only the first product in K vanishes, leaving −9375.',
+        },
+      ],
+    },
+    p31Q5a: {
+      hybridOnly: true,
+      route: [
+        'Factor the original denominator into (x − 3)(x + 3). Enter the two forbidden values −3 and 3.',
+        'Take the complement of that pair in the real numbers to obtain D.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use the example F(x) = (x − 5)(x + 4)(3x − 2)/(x² − 25), excluding −5 and 5. FunctionPlot shows where x² − 25 vanishes. Remove both intercepts from the real line to obtain the allowed inputs.',
+        },
+      ],
+    },
+    p31Q5b: {
+      hybridOnly: true,
+      route: [
+        'Require both domain exclusions before dividing numerator and denominator by x − 3.',
+        'The reduced expression R is (x + 2)(2x − 1)/(x + 3). The equality f = R holds on the original domain only.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'distributivity'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'FunctionPlot',
+          when: 'Use the example F(x) = (x − 5)(x + 4)(3x − 2)/(x² − 25), excluding −5 and 5. Use FunctionPlot for the denominator x² − 25 during cancellation. Dividing by x − 5 requires x different from 5. The remaining denominator still forbids −5.',
+        },
+      ],
+    },
+    p31Q5c: {
+      hybridOnly: true,
+      route: [
+        'Fill the table for R with a double bar at −3 and zeros at −2 and 1/2. Read the signs −, +, −, +.',
+        'Keep ]−∞, −3[ and [−2, 1/2]. Intersect with D explicitly. The forbidden value 3 already lies outside both intervals.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'sign-of-product', 'inequalities'],
+      prerequisites: ['algebraic-fractions'],
+      components: [
+        {
+          name: 'TableBuilder',
+          when: 'Use the example F(x) = (x − 5)(x + 4)(3x − 2)/(x² − 25), excluding −5 and 5. TableBuilder uses the reduced expression T. The double bar at −5 differs from the two zeros at −4 and 2/3. Intersect with the original domain, observing that 5 is already beyond the selected intervals. Here T(x) = (x + 4)(3x − 2)/(x + 5).',
+        },
+      ],
+    },
+    p31Q5d: {
+      hybridOnly: true,
+      route: [
+        'On D the numerator alone must vanish. Solve the two remaining linear factors.',
+        'Keep −2 and 1/2. The original denominator is zero at 3, so 3 cannot be an antecedent.',
+      ],
+      notationAfter: null,
+      skills: ['polynomials', 'sign-of-product'],
+      prerequisites: ['product-zero'],
+      components: [
+        {
+          name: 'TableBuilder',
+          when: 'Use the example F(x) = (x − 5)(x + 4)(3x − 2)/(x² − 25), excluding −5 and 5. TableBuilder separates the zeros from the negative intervals. Check each zero against the original denominator and explain why the cubic root 5 has no image under F. Here T(x) = (x + 4)(3x − 2)/(x + 5).',
+        },
+      ],
+    },
+  },
+  '1s-transl-3': {
+    tl3Q1a: {
+      hybridOnly: true,
+      route: [
+        'Extend AB beyond B and AD beyond D on paper. Copy each directed length once, using a different translation for each point.',
+        'Check the vectors BE = AB and DF = AD, then read the order A, B, E and A, D, F.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas draws UV and VY in the same direction and UX and XZ in the other direction. Follow the initial point of each arrow before copying its length.',
+        },
+      ],
+    },
+    tl3Q1b: {
+      hybridOnly: true,
+      route: [
+        'Use each pair of equal consecutive vectors and distinct points to justify the midpoint criterion.',
+        'Write B = A*E and D = A*F. Equal lengths alone would need a separate position check.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'geometric-construction'],
+      prerequisites: [],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas uses separate tick patterns on [UY] and [UZ]. V and X lie between the corresponding endpoints and divide the segments into equal lengths.',
+        },
+      ],
+    },
+    tl3Q2a: {
+      hybridOnly: true,
+      route: [
+        'D lies off (AB), which is also (BE). Use AB as the intermediate vector between BE and DC.',
+        'Follow B, E, C, D in order and use the equal vectors and non-alignment to conclude.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas shows the equal vectors VY and XW through UV. X is off (VY), so follow V, Y, W, X around the boundary.',
+        },
+      ],
+    },
+    tl3Q2b: {
+      hybridOnly: true,
+      route: [
+        'B lies off (AD), which is also (DF). Use AD as the intermediate vector between DF and BC.',
+        'Name DFCB in cyclic order. Check the orientation from B to C against D to F.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas carries UX onto XZ and VW. V lies off (XZ). Check the order X, Z, W, V.',
+        },
+      ],
+    },
+    tl3Q2c: {
+      hybridOnly: true,
+      route: [
+        'Read EC equal to BD in the first parallelogram. Reverse both vectors in FC = DB to get CF = BD in the second.',
+        'Use the chain EC = BD = CF as vectors. The equal consecutive displacements give C = E*F.',
+      ],
+      notationAfter: null,
+      skills: ['vectors-chasles', 'geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas shows YW, VX and WZ with the same orientation. Reverse both ZW and XV to obtain the last equality. Consecutive equal vectors give W as midpoint of [YZ].',
+        },
+      ],
+    },
+    tl3Q3a: {
+      hybridOnly: true,
+      route: [
+        'O is the midpoint of diagonal AC, so OC equals OA as lengths.',
+        'The radius of Γ is OA, hence C lies on Γ.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction'],
+      prerequisites: [],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas places J at the midpoint of [UW]. The equality JW = JU puts W on the circle through U.',
+        },
+      ],
+    },
+    tl3Q3b: {
+      hybridOnly: true,
+      route: [
+        'Use H on the keyboard for O′, the image of O under the first translation. The image circle has centre H and unchanged radius OA.',
+        'A maps to B and HB = OA, so B lies on Γ′.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction'],
+      prerequisites: [],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas distinguishes the original circle from its dashed image. J moves to L and U moves to V. The new radius LV equals JU. The image of J under translation by vector UV is L.',
+        },
+      ],
+    },
+    tl3Q3c: {
+      hybridOnly: true,
+      route: [
+        'Map B to E and D to C. Since O belongs to [BD], first establish that H belongs to [EC].',
+        'The translation preserves both distances, giving EH = BO = OD = HC. Conclude H = E*C.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction'],
+      prerequisites: ['parallel-lines'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas maps [VX] to [YW]. First locate L on [YW], then use YL = VJ = JX = LW. The image of J under translation by vector UV is L.',
+        },
+      ],
+    },
+    tl3Q4a: {
+      hybridOnly: true,
+      route: [
+        'Use the midpoint C of [EF] to identify [AC] as the median from A in AEF.',
+        'Locate G on [AC] and use AG = (2/3)AC, measuring from A.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas marks YW = WZ. The median from U is [UW], and UT is two thirds of UW. T is the centre of gravity of UYZ.',
+        },
+      ],
+    },
+    tl3Q4b: {
+      hybridOnly: true,
+      route: [
+        'Subtract AG from AC to obtain CG = (1/3)AC.',
+        'O bisects [AC], so substitute AC = 2CO to obtain CG = (2/3)CO.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas isolates the diagonal. WT is one third of UW. Since UW = 2WJ, the same distance is two thirds of WJ. T is the centre of gravity of UYZ.',
+        },
+      ],
+    },
+    tl3Q4c: {
+      hybridOnly: true,
+      route: [
+        'Compare AG = (2/3)AC with AO = (1/2)AC to place G between O and C.',
+        'O bisects [BD], making [CO] the median from C. The ratio already proved from C identifies G as the centre of gravity of BCD.',
+      ],
+      notationAfter: null,
+      skills: ['geometric-construction'],
+      prerequisites: ['fractions-operations'],
+      components: [
+        {
+          name: 'GeometryCanvas',
+          when: 'Use parallelogram UVWX of centre J. Extend UV to Y and UX to Z by equal displacements. GeometryCanvas shows the triangle VWX and J as midpoint of [VX]. Compare UT with UJ to place T between J and W. Only then use the two-thirds ratio measured from W to identify the shared centre of gravity. T is the centre of gravity of UYZ.',
+        },
+      ],
+    },
+  },
 };

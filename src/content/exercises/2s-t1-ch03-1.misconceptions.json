@@ -1,0 +1,989 @@
+[
+  {
+    "id": "p31_1rewrite",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Oublier le carré devant le paramètre.",
+    "signature": "1rewrite",
+    "title": "Carré oublié",
+    "why": "Remplacer chaque x par ce nombre doit donner zéro. Garde le paramètre, seul x reçoit le nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نعوّضو بالعدد في كلّ بلاصة متاع "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "، يلزم النتيجة تكون صفر."
+        }
+      ],
+      "simple": "Remplacer chaque x par ce nombre doit donner zéro."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّيه كيف ما هو، العدد يعوّض "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " برك."
+        }
+      ],
+      "simple": "Garde le paramètre, seul x reçoit le nombre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_1conclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Tester un seul terme.",
+    "signature": "1conclude",
+    "title": "Contrôle incomplet",
+    "why": "Remplace le paramètre dans l’expression obtenue après la substitution de x. Elles gardent le signe avec le nombre dans le produit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نرجّعوه في العبارة اللي حسبناها بعد تعويض "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Remplace le paramètre dans l’expression obtenue après la substitution de x."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "باش تبقى إشارة العدد معاه وقت الضرب."
+        }
+      ],
+      "simple": "Elles gardent le signe avec le nombre dans le produit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_2amethod",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Oublier le produit de la constante par le terme dominant.",
+    "signature": "2amethod",
+    "title": "Terme croisé oublié",
+    "why": "Des polynômes égaux pour tout x ont les mêmes coefficients à chaque degré. Multiplie x par le terme linéaire et la constante par le terme carré, puis additionne.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "polynômes"
+        },
+        {
+          "ar": " متساويين لكلّ عدد عندهم نفس المعاملات قدّام نفس القوى."
+        }
+      ],
+      "simple": "Des polynômes égaux pour tout x ont les mêmes coefficients à chaque degré."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اضرب "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " في الحدّ الخطّي و الثابت في الحدّ متاع "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": "، بعد اجمع."
+        }
+      ],
+      "simple": "Multiplie x par le terme linéaire et la constante par le terme carré, puis additionne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.p31_2aw1",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Oublier le signe en isolant le deuxième coefficient.",
+    "signature": "2aw1",
+    "title": "Signe du terme linéaire",
+    "why": "Multiplie le quotient par le facteur associé à la racine pour retrouver tout le polynôme. On retire le degré un du facteur au degré trois du produit, il reste deux.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم تضربو في العامل اللي يوافق "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " باش ترجع للعبارة الكلّ."
+        }
+      ],
+      "simple": "Multiplie le quotient par le facteur associé à la racine pour retrouver tout le polynôme."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "من الدرجة الثالثة ننحّيو درجة العامل الأوّل، يبقاو زوز."
+        }
+      ],
+      "simple": "On retire le degré un du facteur au degré trois du produit, il reste deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_2aconclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Accepter le triplet sans vérifier le terme linéaire.",
+    "signature": "2aconclude",
+    "title": "Triplet non vérifié",
+    "why": "Chaque puissance donne une condition, celle qui reste sert de contrôle. Il vient du produit de x par la constante et de celui de moins trois par le terme linéaire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ قوّة تعطينا شرط، و الشرط اللي بقى يعاوننا نراجعو."
+        }
+      ],
+      "simple": "Chaque puissance donne une condition, celle qui reste sert de contrôle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "من ضرب "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " في الثابت و ضرب ناقص ثلاثة في الحدّ الخطّي."
+        }
+      ],
+      "simple": "Il vient du produit de x par la constante et de celui de moins trois par le terme linéaire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_2biidea",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Soustraire au lieu d’ajouter le produit positif obtenu.",
+    "signature": "2biidea",
+    "title": "Signe du discriminant",
+    "why": "Si le discriminant est positif, prends successivement le signe moins puis le signe plus devant sa racine carrée. La constante est négative, soustraire un nombre négatif revient à ajouter son opposé.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كان "
+        },
+        {
+          "fr": "le discriminant"
+        },
+        {
+          "ar": " أكبر من صفر، نستعملو مرّة ناقص و مرّة زايد قدّام "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Si le discriminant est positif, prends successivement le signe moins puis le signe plus devant sa racine carrée."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الثابت أصغر من صفر، و طرح عدد أصغر من صفر يزيدنا."
+        }
+      ],
+      "simple": "La constante est négative, soustraire un nombre négatif revient à ajouter son opposé."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.p31_2biw0",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Perdre le coefficient dominant en passant aux facteurs.",
+    "signature": "2biw0",
+    "title": "Facteur dominant perdu",
+    "why": "Seul le quotient a été décomposé, le premier facteur le multiplie toujours. Soustraire une racine négative donne un signe plus.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فكّكنا "
+        },
+        {
+          "fr": "le quotient"
+        },
+        {
+          "ar": " برك، العامل الأوّل يبقى يضرب فيه."
+        }
+      ],
+      "simple": "Seul le quotient a été décomposé, le premier facteur le multiplie toujours."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نطرحو عدد أصغر من صفر، يولي عنا زايد."
+        }
+      ],
+      "simple": "Soustraire une racine négative donne un signe plus."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_2biconclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Contrôler uniquement le degré.",
+    "signature": "2biconclude",
+    "title": "Constante du produit",
+    "why": "Multiplie les termes de plus haut degré des trois facteurs. Tous les termes contenant x s’annulent, seule la constante reste.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اضرب الحدّ الأوّل من كلّ عامل في الحدود الأولى متاع الباقي."
+        }
+      ],
+      "simple": "Multiplie les termes de plus haut degré des trois facteurs."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كلّ حدّ فيه "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يتنحّى، يبقى كان الثابت."
+        }
+      ],
+      "simple": "Tous les termes contenant x s’annulent, seule la constante reste."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_2biirewrite",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Exiger des zéros simultanés.",
+    "signature": "2biirewrite",
+    "title": "Cas simultanés",
+    "why": "Oui, chaque facteur donne une possibilité indépendante. Tu perdrais une solution si ce facteur était nul, garde-le.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "إي، كلّ عامل يعطينا حالة وحدو."
+        }
+      ],
+      "simple": "Oui, chaque facteur donne une possibilité indépendante."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كان يساوي صفر نخسرو حلّ، خلّيه مع الباقي."
+        }
+      ],
+      "simple": "Tu perdrais une solution si ce facteur était nul, garde-le."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_2biiconclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Tester la fraction dans un autre facteur.",
+    "signature": "2biiconclude",
+    "title": "Contrôle dans le mauvais facteur",
+    "why": "Remplace x dans le facteur qui a donné cette fraction. Non, un facteur nul suffit pour annuler tout le produit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "رجّعو في العامل اللي عطاك الكسر."
+        }
+      ],
+      "simple": "Remplace x dans le facteur qui a donné cette fraction."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا، كي يطلع عامل واحد صفر، حاصل الضرب الكلّ صفر."
+        }
+      ],
+      "simple": "Non, un facteur nul suffit pour annuler tout le produit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_3values",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Placer les racines dans l’ordre des facteurs.",
+    "signature": "3values",
+    "title": "Abscisses mal ordonnées",
+    "why": "Non, les abscisses vont de la plus petite à la plus grande. Quatre, un avant, deux entre les racines et un après.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "لا، نحطّو الأعداد من الأصغر للأكبر."
+        }
+      ],
+      "simple": "Non, les abscisses vont de la plus petite à la plus grande."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "أربعة، واحد قبلهم و زوز بيناتهم و واحد بعدهم."
+        }
+      ],
+      "simple": "Quatre, un avant, deux entre les racines et un après."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_3conclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Inclure les zéros malgré le signe strict.",
+    "signature": "3conclude",
+    "title": "Bornes fermées à tort",
+    "why": "Le produit y vaut zéro et on demande une valeur strictement positive. La borne reste ouverte car l’infini n’est pas un réel.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عندهم النتيجة صفر و المطلوب أكبر من صفر بالضبط."
+        }
+      ],
+      "simple": "Le produit y vaut zéro et on demande une valeur strictement positive."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الطرف يبقى محلول خاطر "
+        },
+        {
+          "fr": "l’infini"
+        },
+        {
+          "ar": " موش عدد حقيقي."
+        }
+      ],
+      "simple": "La borne reste ouverte car l’infini n’est pas un réel."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_4aidea",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Garder uniquement le plus haut degré avant la soustraction.",
+    "signature": "4aidea",
+    "title": "Terme de degré quatre oublié",
+    "why": "Multiplier par x au carré ajoute deux au degré. Garde les termes qui atteignent au moins le degré quatre. On retrouve P lui-même, de degré trois seulement.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نضربو في "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "، الدرجة تزيد بزوز. نحتفظو بالحدود اللي توصل لأربعة و أكثر."
+        }
+      ],
+      "simple": "Multiplier par x au carré ajoute deux au degré. Garde les termes qui atteignent au moins le degré quatre."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ترجّع نفس "
+        },
+        {
+          "fr": "P"
+        },
+        {
+          "ar": "، درجتو ثلاثة برك."
+        }
+      ],
+      "simple": "On retrouve P lui-même, de degré trois seulement."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.p31_4aw0",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Conserver le même exposant après multiplication.",
+    "signature": "4aw0",
+    "title": "Exposants mal additionnés",
+    "why": "Pour une même base, additionne les exposants. Les deux coefficients opposés de cette puissance ont une somme nulle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي تكون نفس القاعدة نزيدو القوى لبعضها."
+        }
+      ],
+      "simple": "Pour une même base, additionne les exposants."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نفس القوّة عندها زوز معاملات عكس بعضهم، المجموع صفر."
+        }
+      ],
+      "simple": "Les deux coefficients opposés de cette puissance ont une somme nulle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_4aconclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Lire le degré avant réduction.",
+    "signature": "4aconclude",
+    "title": "Degré avant réduction",
+    "why": "Après réduction, retiens le plus grand exposant de coefficient non nul. Oui, lis le nombre avec son signe devant la plus grande puissance restante.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بعد ما نلمّو الحدود اللي عندهم نفس القوّة، ناخذو أكبر قوّة بمعامل موش صفر."
+        }
+      ],
+      "simple": "Après réduction, retiens le plus grand exposant de coefficient non nul."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إي، اقرا العدد بإشارتو قدّام أكبر قوّة بقات."
+        }
+      ],
+      "simple": "Oui, lis le nombre avec son signe devant la plus grande puissance restante."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_4bidea",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Annuler toute la somme.",
+    "signature": "4bidea",
+    "title": "Racine transmise à tort",
+    "why": "La valeur de P est nulle, tout produit contenant cette valeur est donc nul. Non, il contient seulement une puissance du nombre et son coefficient.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العدد يصفّر "
+        },
+        {
+          "fr": "P"
+        },
+        {
+          "ar": "، أيّ حاصل ضرب فيه النتيجة هاذي يولي صفر."
+        }
+      ],
+      "simple": "La valeur de P est nulle, tout produit contenant cette valeur est donc nul."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا، فيه قوّة متاع العدد برك مع معاملها."
+        }
+      ],
+      "simple": "Non, il contient seulement une puissance du nombre et son coefficient."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.p31_4bw0",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Oublier la soustraction après annulation du produit.",
+    "signature": "4bw0",
+    "title": "Puissance ou signe oublié",
+    "why": "Calcule la puissance avant de multiplier par le coefficient. La soustraction dans Q reste présente lorsque le premier terme vaut zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "احسب القوّة الأوّل، بعد اضرب في المعامل."
+        }
+      ],
+      "simple": "Calcule la puissance avant de multiplier par le coefficient."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "من الطرح اللي في تعريف "
+        },
+        {
+          "fr": "Q"
+        },
+        {
+          "ar": "، يبقى حتّى كي الحدّ الأوّل يولي صفر."
+        }
+      ],
+      "simple": "La soustraction dans Q reste présente lorsque le premier terme vaut zéro."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_4bconclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Accepter une image simplement négative.",
+    "signature": "4bconclude",
+    "title": "Image négative confondue avec zéro",
+    "why": "Il faut que l’image par Q soit exactement nulle. Non, une valeur négative est différente de zéro.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم الصورة في "
+        },
+        {
+          "fr": "Q"
+        },
+        {
+          "ar": " تساوي صفر بالضبط."
+        }
+      ],
+      "simple": "Il faut que l’image par Q soit exactement nulle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا، العدد اللي أصغر من صفر مختلف على صفر."
+        }
+      ],
+      "simple": "Non, une valeur négative est différente de zéro."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_5arewrite",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Prendre le carré de la différence.",
+    "signature": "5arewrite",
+    "title": "Différence de carrés",
+    "why": "Une différence de carrés se factorise en produit de la différence par la somme. Le carré de la différence ferait apparaître un terme en x absent du dénominateur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فرق زوز "
+        },
+        {
+          "fr": "carrés"
+        },
+        {
+          "ar": " يعطينا حاصل ضرب الفرق في المجموع."
+        }
+      ],
+      "simple": "Une différence de carrés se factorise en produit de la différence par la somme."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كان تربّع الفرق يظهر حدّ فيه "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " وحدو و هو غايب في المقام."
+        }
+      ],
+      "simple": "Le carré de la différence ferait apparaître un terme en x absent du dénominateur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_5aconclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Donner les interdits à la place du domaine.",
+    "signature": "5aconclude",
+    "title": "Domaine inversé",
+    "why": "Pars de tous les réels et retire seulement les zéros du dénominateur. Oui, à zéro le dénominateur vaut moins neuf, donc il est non nul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ابدأ بالأعداد الحقيقية الكلّ و نحّي كان اللي يصفّر المقام."
+        }
+      ],
+      "simple": "Pars de tous les réels et retire seulement les zéros du dénominateur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إي، كي تعوّض بصفر المقام يولي ناقص تسعة و موش صفر."
+        }
+      ],
+      "simple": "Oui, à zéro le dénominateur vaut moins neuf, donc il est non nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_5bidea",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Simplifier avant de contrôler le dénominateur.",
+    "signature": "5bidea",
+    "title": "Condition de simplification oubliée",
+    "why": "Le facteur par lequel on divise doit être non nul. Il reste au dénominateur et doit aussi être non nul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "العامل اللي باش نقسمو عليه يلزم يكون مختلف على صفر."
+        }
+      ],
+      "simple": "Le facteur par lequel on divise doit être non nul."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هو باش يبقى في المقام و ما يلزموش يساوي صفر."
+        }
+      ],
+      "simple": "Il reste au dénominateur et doit aussi être non nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.p31_5bw0",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Supprimer des facteurs de signes différents.",
+    "signature": "5bw0",
+    "title": "Mauvais facteur supprimé",
+    "why": "Non, il faut un facteur commun à tout le numérateur et à tout le dénominateur. Non, l’un contient un moins et l’autre un plus, vérifie le signe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "لا، الاختزال يلزمو نفس العامل يضرب البسط و المقام الكلّ."
+        }
+      ],
+      "simple": "Non, il faut un facteur commun à tout le numérateur et à tout le dénominateur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا، واحد فيه ناقص و الآخر فيه زايد، قارن الإشارة زادة."
+        }
+      ],
+      "simple": "Non, l’un contient un moins et l’autre un plus, vérifie le signe."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_5bconclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Réintroduire la racine du facteur supprimé.",
+    "signature": "5bconclude",
+    "title": "Domaine élargi après réduction",
+    "why": "Non, l’égalité est établie seulement sur le domaine initial. Le facteur responsable du zéro a disparu de l’écriture, sa restriction demeure.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "لا، المساواة تخدم كان على "
+        },
+        {
+          "fr": "le domaine"
+        },
+        {
+          "ar": " الأصلي."
+        }
+      ],
+      "simple": "Non, l’égalité est établie seulement sur le domaine initial."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "العامل اللي كان يصفّر المقام اختفى من الكتابة، أمّا الشرط بقى."
+        }
+      ],
+      "simple": "Le facteur responsable du zéro a disparu de l’écriture, sa restriction demeure."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_5cvalues",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Inscrire un zéro là où le dénominateur s’annule.",
+    "signature": "5cvalues",
+    "title": "Double barre déplacée",
+    "why": "Sur la dernière ligne, sous le zéro du dénominateur restant. On étudie R seule, trois n’annule aucun de ses facteurs. On le vérifie ensuite avec D.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في السطر الأخير تحت العدد اللي يصفّر المقام اللي بقى."
+        }
+      ],
+      "simple": "Sur la dernière ligne, sous le zéro du dénominateur restant."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نخدمو على "
+        },
+        {
+          "fr": "R"
+        },
+        {
+          "ar": " وحدها، ثلاثة ما تصفّر حتّى عامل فيها. نراجعوها مع "
+        },
+        {
+          "fr": "D"
+        },
+        {
+          "ar": " في الآخر."
+        }
+      ],
+      "simple": "On étudie R seule, trois n’annule aucun de ses facteurs. On le vérifie ensuite avec D."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_5cconclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "S’arrêter aux signes de la fraction réduite.",
+    "signature": "5cconclude",
+    "title": "Intersection oubliée",
+    "why": "Garde les nombres appartenant à la fois à la solution obtenue et à D. Coupe l’intervalle à cet endroit et ouvre les deux nouvelles bornes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "خلي كان الأعداد الموجودة في الحلّ و في "
+        },
+        {
+          "fr": "D"
+        },
+        {
+          "ar": " مع بعضهم."
+        }
+      ],
+      "simple": "Garde les nombres appartenant à la fois à la solution obtenue et à D."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقصّو في البلاصة هاذي و نخلّيو الطرفين الجدد محلولين."
+        }
+      ],
+      "simple": "Coupe l’intervalle à cet endroit et ouvre les deux nouvelles bornes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_5drewrite",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Annuler le dénominateur pour obtenir une image nulle.",
+    "signature": "5drewrite",
+    "title": "Confusion entre zéro et interdit",
+    "why": "C’est une entrée du domaine dont l’image est zéro. Un dénominateur nul rend la fraction indéfinie, elle ne donne aucune image.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدد مسموح كي نعوّضو بيه نلقاو الصورة صفر."
+        }
+      ],
+      "simple": "C’est une entrée du domaine dont l’image est zéro."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي المقام صفر الكسر ما عندوش معنى، ما يعطيش صورة."
+        }
+      ],
+      "simple": "Un dénominateur nul rend la fraction indéfinie, elle ne donne aucune image."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "p31_5dconclude",
+    "skillId": "polynomials",
+    "category": "math",
+    "description": "Prendre toutes les racines de P sans contrôle.",
+    "signature": "5dconclude",
+    "title": "Racine interdite réintroduite",
+    "why": "Il doit annuler le numérateur sans annuler le dénominateur initial. Non, la division par zéro est impossible même avec un numérateur nul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم العدد يصفّر البسط من غير ما يصفّر المقام الأصلي."
+        }
+      ],
+      "simple": "Il doit annuler le numérateur sans annuler le dénominateur initial."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا، القسمة على صفر ما عندهاش معنى حتّى كان البسط صفر."
+        }
+      ],
+      "simple": "Non, la division par zéro est impossible même avec un numérateur nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-t1-ch03-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

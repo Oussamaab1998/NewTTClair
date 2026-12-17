@@ -1,0 +1,1197 @@
+[
+  {
+    "id": "cx2_test",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Tester zéro à la place de la valeur proposée.",
+    "signature": "test",
+    "title": "Confusion entre racine et image",
+    "why": "Une racine annule le polynôme. Substitue le nombre proposé à l’inconnue.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحلّ يصفّر كثير الحدود."
+        }
+      ],
+      "simple": "Une racine annule le polynôme."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "حطّ العدد المقترح في بلاصة الحرف."
+        }
+      ],
+      "simple": "Substitue le nombre proposé à l’inconnue."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_root",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Additionner la racine à z.",
+    "signature": "root",
+    "title": "Signe du facteur",
+    "why": "Le facteur associé doit s’annuler quand on remplace z par la racine. Retranche la racine à z.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وقت اللي نعوّضو بالحلّ، العامل اللي يقابلو يولي صفر."
+        }
+      ],
+      "simple": "Le facteur associé doit s’annuler quand on remplace z par la racine."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "انقص "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": " من الحرف."
+        }
+      ],
+      "simple": "Retranche la racine à z."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_expand",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Multiplier uniquement par z.",
+    "signature": "expand",
+    "title": "Distribution incomplète",
+    "why": "Distribue z puis le terme constant et regroupe les puissances identiques. Vérifie le signe de la seconde ligne.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نوزّعو الحرف ثمّ العدد اللي معاه، وبعد نرتّبو بالقوّة."
+        }
+      ],
+      "simple": "Distribue z puis le terme constant et regroupe les puissances identiques."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع الإشارة متاع الصفّ الثاني."
+        }
+      ],
+      "simple": "Vérifie le signe de la seconde ligne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.cx2_coef",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Retrancher le nombre une seconde fois.",
+    "signature": "coef",
+    "title": "Décalage du coefficient quadratique",
+    "why": "Pour isoler le coefficient, ajoute la quantité soustraite. Attention au signe devant le complexe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش نعزلو المعامل، نرجّعو العدد اللي نقصناه."
+        }
+      ],
+      "simple": "Pour isoler le coefficient, ajoute la quantité soustraite."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ردّ بالك من الناقص قبل العدد المركّب."
+        }
+      ],
+      "simple": "Attention au signe devant le complexe."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_coefok",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Comparer avec le terme constant.",
+    "signature": "coefok",
+    "title": "Vérification du mauvais degré",
+    "why": "Réinjecte le résultat et compare les termes du même degré. Relis le coefficient de degré deux.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نعوّضو في المعامل قبل التبسيط و نقارنو بنفس الدرجة."
+        }
+      ],
+      "simple": "Réinjecte le résultat et compare les termes du même degré."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المعامل هذا قدّام "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Relis le coefficient de degré deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_constterm",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Oublier la constante du premier facteur.",
+    "signature": "constterm",
+    "title": "Signe du terme constant",
+    "why": "La constante du produit vient du produit des constantes. Repère le terme sans inconnue.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الثابت في حاصل الضرب يجي من ضرب الثابتين."
+        }
+      ],
+      "simple": "La constante du produit vient du produit des constantes."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لوّج على الكتابة من غير حرف المجهول."
+        }
+      ],
+      "simple": "Repère le terme sans inconnue."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.cx2_constant",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Changer un seul signe.",
+    "signature": "constant",
+    "title": "Opposé et conjugué confondus",
+    "why": "L’opposé inverse les deux signes. Le conjugué change seulement celui du coefficient de i. Multiplie chaque terme par moins un.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المعاكس يبدّل الإشارتين، المرافق يبدّل كان التخيّلي."
+        }
+      ],
+      "simple": "L’opposé inverse les deux signes. Le conjugué change seulement celui du coefficient de i."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اضرب كلّ حدّ في سالب واحد."
+        }
+      ],
+      "simple": "Multiplie chaque terme par moins un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_constok",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Tester la racine déjà connue.",
+    "signature": "constok",
+    "title": "Mauvaise substitution de contrôle",
+    "why": "En zéro tous les termes de degré positif s’annulent. Garde uniquement la constante de chaque facteur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الصفر ينحّي الحدود اللي فيها المجهول الكلّ."
+        }
+      ],
+      "simple": "En zéro tous les termes de degré positif s’annulent."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي الثابت وحدو في كلّ عامل."
+        }
+      ],
+      "simple": "Garde uniquement la constante de chaque facteur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_linear",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Inverser la différence.",
+    "signature": "linear",
+    "title": "Ordre du coefficient linéaire",
+    "why": "Deux produits donnent un terme de degré un. Respecte l’ordre de la soustraction.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حدّ الدرجة الأولى يجي من زوز ضربات."
+        }
+      ],
+      "simple": "Deux produits donnent un terme de degré un."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت في ترتيب الطرح."
+        }
+      ],
+      "simple": "Respecte l’ordre de la soustraction."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.cx2_check",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Calculer la différence dans l’ordre inverse.",
+    "signature": "check",
+    "title": "Différence inversée",
+    "why": "Soustraire un complexe revient à ajouter son opposé. Inverse les deux signes du second nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نقصان عدد مركّب كيف زيادة معاكسو."
+        }
+      ],
+      "simple": "Soustraire un complexe revient à ajouter son opposé."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "بدّل الإشارتين في العدد الثاني."
+        }
+      ],
+      "simple": "Inverse les deux signes du second nombre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_agree",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Comparer seulement les composantes réelles.",
+    "signature": "agree",
+    "title": "Comparaison de puissances différentes",
+    "why": "Compare chaque coefficient à celui de la même puissance. Contrôle séparément les deux composantes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نقارن كلّ معامل مع اللي يضرب في نفس القوّة."
+        }
+      ],
+      "simple": "Compare chaque coefficient à celui de la même puissance."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع الحقيقي و التخيّلي وحدهم."
+        }
+      ],
+      "simple": "Contrôle séparément les deux composantes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_quadratic",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Utiliser la constante comme coefficient de z.",
+    "signature": "quadratic",
+    "title": "Coefficients intervertis",
+    "why": "Le premier coefficient multiplie z et le second est constant. Garde les signes de chaque coefficient.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المعامل الأوّل يضرب في الحرف و الثاني ثابت."
+        }
+      ],
+      "simple": "Le premier coefficient multiplie z et le second est constant."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "حافظ على الإشارة قدّام كلّ عدد."
+        }
+      ],
+      "simple": "Garde les signes de chaque coefficient."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_scope",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Restreindre l’identité aux racines.",
+    "signature": "scope",
+    "title": "Identité limitée aux racines",
+    "why": "Des coefficients identiques donnent le même polynôme pour chaque valeur. Distingue l’identité de la recherche des zéros.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نفس المعاملات تعطينا نفس كثير الحدود مهما كان العدد."
+        }
+      ],
+      "simple": "Des coefficients identiques donnent le même polynôme pour chaque valeur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "فرّق بين مساواة زوز كتابات و البحث على الجذور."
+        }
+      ],
+      "simple": "Distingue l’identité de la recherche des zéros."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_cross",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Oublier de doubler le produit.",
+    "signature": "cross",
+    "title": "Double produit oublié",
+    "why": "Les deux produits croisés donnent le terme du milieu. Conserve le signe moins.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحدّ الأوسط يجي من الضرب مرّتين."
+        }
+      ],
+      "simple": "Les deux produits croisés donnent le terme du milieu."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي إشارة الطرح."
+        }
+      ],
+      "simple": "Conserve le signe moins."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.cx2_square",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Remplacer le carré de i par un.",
+    "signature": "square",
+    "title": "Carré de i mal évalué",
+    "why": "Le carré d’un imaginaire pur est réel et non positif. Montre le développement avant la conclusion.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "مربّع عدد تخيّلي صرف يعطي عدد حقيقي موش أكبر من الصفر."
+        }
+      ],
+      "simple": "Le carré d’un imaginaire pur est réel et non positif."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ورّي التوزيع قبل النتيجة."
+        }
+      ],
+      "simple": "Montre le développement avant la conclusion."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_cancel",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Additionner les deux carrés.",
+    "signature": "cancel",
+    "title": "Termes réels additionnés",
+    "why": "Si les deux composantes ont des carrés égaux, leur différence est nulle. Observe la différence des carrés.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي مربّع الحقيقي يساوي مربّع معامل التخيّلي، الحقيقي يتنحّى بعد التربيع."
+        }
+      ],
+      "simple": "Si les deux composantes ont des carrés égaux, leur différence est nulle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "شوف الفرق بين الزوز "
+        },
+        {
+          "fr": "carrés"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Observe la différence des carrés."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_formula",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Élever la constante au carré.",
+    "signature": "formula",
+    "title": "Mauvais coefficient du discriminant",
+    "why": "Prends le carré du coefficient linéaire moins quatre fois le produit du coefficient dominant et de la constante. Ici le coefficient dominant vaut un.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نربّعو معامل الدرجة الأولى و ننقصو أربعة مرّات حاصل ضرب المعامل الأوّل و الثابت."
+        }
+      ],
+      "simple": "Prends le carré du coefficient linéaire moins quatre fois le produit du coefficient dominant et de la constante."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "هنا المعامل قدّام "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " واحد."
+        }
+      ],
+      "simple": "Ici le coefficient dominant vaut un."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_sumroots",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Confondre la somme avec la constante.",
+    "signature": "sumroots",
+    "title": "Somme des racines mal signée",
+    "why": "Pour un trinôme unitaire, la somme des racines est l’opposé du coefficient linéaire. Distingue la somme et le produit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في معادلة معامل "
+        },
+        {
+          "fr": "le carré"
+        },
+        {
+          "ar": " فيها واحد، مجموع الجذور عكس معامل الدرجة الأولى."
+        }
+      ],
+      "simple": "Pour un trinôme unitaire, la somme des racines est l’opposé du coefficient linéaire."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما تخلطش بين المجموع و الضرب."
+        }
+      ],
+      "simple": "Distingue la somme et le produit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_zero",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Diviser par le facteur linéaire.",
+    "signature": "zero",
+    "title": "Produit nul et simultanéité",
+    "why": "Résous séparément les deux équations et réunis leurs solutions. Ne divise pas par un facteur susceptible de s’annuler.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نحلّو معادلة لكلّ عامل و ناخذو الحلول الكلّ."
+        }
+      ],
+      "simple": "Résous séparément les deux équations et réunis leurs solutions."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما تقسمش على عامل ينجم يساوي صفر."
+        }
+      ],
+      "simple": "Ne divise pas par un facteur susceptible de s’annuler."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_count",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Compter deux fois une même racine.",
+    "signature": "count",
+    "title": "Racine répétée",
+    "why": "Une racine distincte se compte une seule fois. Compare les deux composantes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في مجموعة الحلول، كلّ عدد يتكتب مرّة برك."
+        }
+      ],
+      "simple": "Une racine distincte se compte une seule fois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قارن الحقيقي و التخيّلي."
+        }
+      ],
+      "simple": "Compare les deux composantes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_conj",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Prendre l’opposé de la différence.",
+    "signature": "conj",
+    "title": "Conjugué de la mauvaise différence",
+    "why": "Calcule la différence dans l’ordre puis inverse seulement le signe du coefficient de i. Repère exactement la différence sous la barre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نحسبو الفرق بالترتيب و بعد نعكسو إشارة التخيّلي برك."
+        }
+      ],
+      "simple": "Calcule la différence dans l’ordre puis inverse seulement le signe du coefficient de i."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت شكون داخل الخطّ الأفقي."
+        }
+      ],
+      "simple": "Repère exactement la différence sous la barre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.cx2_orth",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Conjuguer le premier facteur.",
+    "signature": "orth",
+    "title": "Produit conjugué inversé",
+    "why": "Déplacer la conjugaison sur l’autre facteur inverse le signe imaginaire du produit. Développe avant de réduire.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قلب المرافق من عامل للآخر يقلب إشارة التخيّلي في النتيجة."
+        }
+      ],
+      "simple": "Déplacer la conjugaison sur l’autre facteur inverse le signe imaginaire du produit."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "رتّب الضربات قبل التبسيط."
+        }
+      ],
+      "simple": "Développe avant de réduire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_dot",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Vérifier une égalité de longueurs.",
+    "signature": "dot",
+    "title": "Lien avec le produit scalaire",
+    "why": "Le produit scalaire est la composante réelle du produit par le conjugué. Lis le réel du produit, pas son module.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الحقيقي في حاصل الضرب بالمرافق هو الضرب السلّمي."
+        }
+      ],
+      "simple": "Le produit scalaire est la composante réelle du produit par le conjugué."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تثبّت من الحقيقي موش من طول العدد."
+        }
+      ],
+      "simple": "Lis le réel du produit, pas son module."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_diags",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Associer des sommets consécutifs.",
+    "signature": "diags",
+    "title": "Diagonales et côtés confondus",
+    "why": "Une diagonale joint deux sommets opposés. Suis l’ordre des sommets.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "القطر يربط زوز رؤوس موش متجاورين."
+        }
+      ],
+      "simple": "Une diagonale joint deux sommets opposés."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اتبع الحروف بالترتيب."
+        }
+      ],
+      "simple": "Suis l’ordre des sommets."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.cx2_fourth",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Prendre l’opposé du résultat.",
+    "signature": "fourth",
+    "title": "Signe du quatrième sommet",
+    "why": "Isole une affixe en soustrayant l’autre du total. Soustrais le complexe entier.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش نعزلو عدد من مجموع، ننقصو العدد الآخر."
+        }
+      ],
+      "simple": "Isole une affixe en soustrayant l’autre du total."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "انقص العدد الكلّ بإشاراتو."
+        }
+      ],
+      "simple": "Soustrais le complexe entier."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_reason",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Oublier le contrôle de l’angle.",
+    "signature": "reason",
+    "title": "Condition insuffisante du rectangle",
+    "why": "Les diagonales de même milieu donnent un parallélogramme. Un angle droit suffit alors pour conclure au rectangle. Réutilise la conclusion sur le triangle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "القطرين اللي عندهم نفس الوسط يعطيو متوازي أضلاع. الزاوية القائمة تحدّد النوع."
+        }
+      ],
+      "simple": "Les diagonales de même milieu donnent un parallélogramme. Un angle droit suffit alors pour conclure au rectangle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ارجع لنتيجة المثلّث."
+        }
+      ],
+      "simple": "Réutilise la conclusion sur le triangle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_sides",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Multiplier les diagonales.",
+    "signature": "sides",
+    "title": "Diagonale prise pour côté",
+    "why": "L’aire d’un rectangle est le produit de la longueur par la largeur. Prends deux côtés de même origine.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "المساحة متاع المستطيل هي الطول في العرض."
+        }
+      ],
+      "simple": "L’aire d’un rectangle est le produit de la longueur par la largeur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خذ ضلعين عندهم رأس مشترك."
+        }
+      ],
+      "simple": "Prends deux côtés de même origine."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.cx2_area",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Diviser le produit par deux.",
+    "signature": "area",
+    "title": "Aire du demi-rectangle",
+    "why": "Multiplie les modules après les avoir calculés. Distingue une longueur de son carré.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اضرب المقياسين بعد ما تحسب كلّ واحد."
+        }
+      ],
+      "simple": "Multiplie les modules après les avoir calculés."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما تخلطش بين الطول و مربّعو."
+        }
+      ],
+      "simple": "Distingue une longueur de son carré."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_lengths",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Omettre la racine carrée.",
+    "signature": "lengths",
+    "title": "Carré du module pris pour longueur",
+    "why": "Prends la racine carrée après avoir additionné les deux carrés. Une longueur ne peut pas être négative.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بعد مجموع الزوز "
+        },
+        {
+          "fr": "carrés"
+        },
+        {
+          "ar": " يلزم "
+        },
+        {
+          "fr": "la racine"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Prends la racine carrée après avoir additionné les deux carrés."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الطول ما يجيش "
+        },
+        {
+          "fr": "négatif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une longueur ne peut pas être négative."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_normalize",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Diviser un seul membre.",
+    "signature": "normalize",
+    "title": "Facteur oublié dans le module",
+    "why": "Sors le facteur avec son module puis divise les deux membres par ce module. Pense au membre de droite.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نخرّجو العامل بالمقياس متاعو و نقسمو عليه الزوز أطراف."
+        }
+      ],
+      "simple": "Sors le facteur avec son module puis divise les deux membres par ce module."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ما تنساش الطرف الأيمن."
+        }
+      ],
+      "simple": "Pense au membre de droite."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.cx2_middle",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "S’arrêter à la somme.",
+    "signature": "middle",
+    "title": "Somme au lieu du milieu",
+    "why": "L’affixe du milieu est la moyenne des affixes des extrémités. Divise les deux composantes par deux.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدد الوسط هو المعدّل متاع عددين الطرفين."
+        }
+      ],
+      "simple": "L’affixe du milieu est la moyenne des affixes des extrémités."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اقسم الحقيقي و التخيّلي على زوز."
+        }
+      ],
+      "simple": "Divise les deux composantes par deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.cx2_radius",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Garder le diamètre entier.",
+    "signature": "radius",
+    "title": "Diamètre pris pour rayon",
+    "why": "Le rayon est la moitié de la longueur du diamètre. Calcule le module avant de diviser.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الشعاع هو نصف طول القطر."
+        }
+      ],
+      "simple": "Le rayon est la moitié de la longueur du diamètre."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خذ المقياس قبل القسمة."
+        }
+      ],
+      "simple": "Calcule le module avant de diviser."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_distance",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Mesurer depuis une extrémité du diamètre.",
+    "signature": "distance",
+    "title": "Distance au mauvais point",
+    "why": "Le module de la différence est la distance entre les deux points. Identifie le nombre soustrait à z.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "مقياس الفرق يعطي المسافة بين النقطتين."
+        }
+      ],
+      "simple": "Le module de la différence est la distance entre les deux points."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "استعمل العدد اللي نقصناه من الحرف."
+        }
+      ],
+      "simple": "Identifie le nombre soustrait à z."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_endpoints",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Prendre toute corde pour un diamètre.",
+    "signature": "endpoints",
+    "title": "Corde et diamètre confondus",
+    "why": "Une corde doit passer par le centre pour être un diamètre. Compare le milieu au centre et la longueur à deux rayons.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش الوتر يكون قطر، يلزم يعدّي بالمركز."
+        }
+      ],
+      "simple": "Une corde doit passer par le centre pour être un diamètre."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قارن الوسط بالمركز و الطول بضعف الشعاع."
+        }
+      ],
+      "simple": "Compare le milieu au centre et la longueur à deux rayons."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_locus",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Choisir la droite qui joint les extrémités.",
+    "signature": "locus",
+    "title": "Droite au lieu de cercle",
+    "why": "Les points à distance fixe strictement positive d’un centre forment un cercle. Vérifie le centre et le rayon des propositions.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "النقط اللي على نفس المسافة من مركز ثابت يرسمو دائرة كي المسافة أكبر من صفر."
+        }
+      ],
+      "simple": "Les points à distance fixe strictement positive d’un centre forment un cercle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قارن المركز و الشعاع في كلّ اقتراح."
+        }
+      ],
+      "simple": "Vérifie le centre et le rayon des propositions."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_through",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Diviser encore le rayon.",
+    "signature": "through",
+    "title": "Longueur du diamètre",
+    "why": "Deux rayons opposés forment un diamètre. Contrôle la longueur avec le module.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "طول القطر هو مجموع زوز أشعّة على نفس المستقيم."
+        }
+      ],
+      "simple": "Deux rayons opposés forment un diamètre."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع الطول بالمقياس."
+        }
+      ],
+      "simple": "Contrôle la longueur avec le module."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "cx2_both",
+    "skillId": "complex-numbers",
+    "category": "math",
+    "description": "Ne vérifier qu’un seul sommet.",
+    "signature": "both",
+    "title": "Une seule appartenance vérifiée",
+    "why": "Chaque sommet doit satisfaire séparément l’égalité. Compare les deux résultats à la valeur imposée.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ رأس يلزمو يحقّق المساواة وحدو."
+        }
+      ],
+      "simple": "Chaque sommet doit satisfaire séparément l’égalité."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "قارن النتيجتين بالعدد المطلوب."
+        }
+      ],
+      "simple": "Compare les deux résultats à la valeur imposée."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "4s-ct-cpx-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

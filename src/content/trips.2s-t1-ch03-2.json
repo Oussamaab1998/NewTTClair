@@ -1,0 +1,999 @@
+{
+  "exerciseId": "2s-t1-ch03-2",
+  "contentVersion": "2s-t1-ch03-2-0.1.0",
+  "reviewed": false,
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نبدأو بالتعويض، نحوّلو "
+        },
+        {
+          "fr": "le polynôme"
+        },
+        {
+          "ar": " لحاصل ضرب و نقراو الإشارة."
+        }
+      ],
+      "simple": "Partons de la substitution pour obtenir un produit puis étudier son signe."
+    },
+    "questions": [
+      {
+        "id": "p32Q1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو عدد و نشوفو شنوّة يعطينا."
+            }
+          ],
+          "simple": "Tester un nombre et interpréter son image."
+        }
+      },
+      {
+        "id": "p32Q1b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو المعاملات الثلاثة بمقارنة الحدود."
+            }
+          ],
+          "simple": "Retrouver les trois coefficients par identification."
+        }
+      },
+      {
+        "id": "p32Q2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحوّلو "
+            },
+            {
+              "fr": "le trinôme"
+            },
+            {
+              "ar": " لحاصل ضرب."
+            }
+          ],
+          "simple": "Passer du trinôme à un produit."
+        }
+      },
+      {
+        "id": "p32Q2bi",
+        "says": {
+          "ar": [
+            {
+              "ar": "نرجعو من "
+            },
+            {
+              "fr": "le trinôme"
+            },
+            {
+              "ar": " لحاصل الضرب الكامل."
+            }
+          ],
+          "simple": "Reconstituer le produit complet à partir du trinôme."
+        }
+      },
+      {
+        "id": "p32Q2bii",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الأعداد الكلّ اللي تصفّر حاصل الضرب."
+            }
+          ],
+          "simple": "Trouver toutes les valeurs qui annulent le produit."
+        }
+      },
+      {
+        "id": "p32Q3",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقراو الإشارة و نحدّدو وين حاصل الضرب "
+            },
+            {
+              "fr": "négatif"
+            },
+            {
+              "ar": " و إلا صفر."
+            }
+          ],
+          "simple": "Étudier le signe et relever les intervalles où le produit est négatif ou nul."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "p32Q1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "g(x)=P(x)=x^3-2x^2-5x+6"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو عدد و نشوفو شنوّة يعطينا."
+            }
+          ],
+          "simple": "Tester un nombre et interpréter son image."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_replace",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعوّضو في كلّ بلاصة"
+              }
+            ],
+            "simple": "Remplacer chaque apparition de x"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو في كلّ بلاصة"
+              }
+            ],
+            "simple": "Remplacer chaque apparition de x"
+          }
+        },
+        {
+          "card": "c_value",
+          "title": {
+            "ar": [
+              {
+                "ar": "نبسّطو و نحسبو"
+              }
+            ],
+            "simple": "Évaluer les puissances puis la somme"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نبسّطو و نحسبو"
+              }
+            ],
+            "simple": "Évaluer les puissances puis la somme"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو النتيجة"
+              }
+            ],
+            "simple": "Interpréter la valeur obtenue"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض العدد فيه، يلزم يعطي صفر."
+            }
+          ],
+          "simple": "Remplace x par le nombre testé, le facteur doit s’annuler."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "p32Q1b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "P(x)=(x-1)(ax^2+bx+c)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "P(1)=0"
+          },
+          "carried": {
+            "from": "p32Q1a",
+            "node": "value"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو المعاملات الثلاثة بمقارنة الحدود."
+            }
+          ],
+          "simple": "Retrouver les trois coefficients par identification."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_method",
+          "title": {
+            "ar": [
+              {
+                "ar": "البداية"
+              }
+            ],
+            "simple": "Départ"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "ننشر باش نقارنو"
+              }
+            ],
+            "simple": "Développer pour identifier"
+          }
+        },
+        {
+          "card": "c_check",
+          "title": {
+            "ar": [
+              {
+                "ar": "نثبتو وجود العامل"
+              }
+            ],
+            "simple": "Justifier le facteur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبتو وجود العامل"
+              }
+            ],
+            "simple": "Justifier le facteur"
+          }
+        },
+        {
+          "card": "c_factor",
+          "title": {
+            "ar": [
+              {
+                "ar": "نركّبو حاصل الضرب"
+              }
+            ],
+            "simple": "Former le produit avec le quotient"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نركّبو حاصل الضرب"
+              }
+            ],
+            "simple": "Former le produit avec le quotient"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو المعاملات"
+              }
+            ],
+            "simple": "Lire les coefficients du quotient"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "كي الحدّ مكتوب وحدو من غير ناقص، المعامل واحد."
+            }
+          ],
+          "simple": "Une puissance écrite seule sans signe moins a pour coefficient un."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "p32Q2a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "x^2-x-6"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "P(x)=(x-1)(x^2-x-6)"
+          },
+          "carried": {
+            "from": "p32Q1b",
+            "node": "factor_line"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحوّلو "
+            },
+            {
+              "fr": "le trinôme"
+            },
+            {
+              "ar": " لحاصل ضرب."
+            }
+          ],
+          "simple": "Passer du trinôme à un produit."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحدّدو الشرطين"
+              }
+            ],
+            "simple": "Fixer la somme et le produit"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو الشرطين"
+              }
+            ],
+            "simple": "Fixer la somme et le produit"
+          }
+        },
+        {
+          "card": "c_rewrite",
+          "title": {
+            "ar": [
+              {
+                "ar": "نكتبو الزوز عوامل"
+              }
+            ],
+            "simple": "Écrire les deux binômes"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو الزوز عوامل"
+              }
+            ],
+            "simple": "Écrire les deux binômes"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراقبو الحدّ الأوسط"
+              }
+            ],
+            "simple": "Vérifier le terme du milieu"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "الضرب هذا يعطي الثابت و ما فيهش "
+            },
+            {
+              "fr": "x"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Ce produit donne la constante, sans x."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "p32Q2bi": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "P(x)=(x-1)(x^2-x-6)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "P(x)=(x-1)(x^2-x-6)"
+          },
+          "carried": {
+            "from": "p32Q1b",
+            "node": "factor_line"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "x^2-x-6=(x-3)(x+2)"
+          },
+          "carried": {
+            "from": "p32Q2a",
+            "node": "rewrite_line"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نرجعو من "
+            },
+            {
+              "fr": "le trinôme"
+            },
+            {
+              "ar": " لحاصل الضرب الكامل."
+            }
+          ],
+          "simple": "Reconstituer le produit complet à partir du trinôme."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "نحافظو على العامل الأوّل"
+              }
+            ],
+            "simple": "Conserver le facteur extérieur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحافظو على العامل الأوّل"
+              }
+            ],
+            "simple": "Conserver le facteur extérieur"
+          }
+        },
+        {
+          "card": "c_rewrite",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعوّضو داخل حاصل الضرب"
+              }
+            ],
+            "simple": "Remplacer le trinôme dans le produit"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو داخل حاصل الضرب"
+              }
+            ],
+            "simple": "Remplacer le trinôme dans le produit"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراقبو أوّل حدّ و آخر حدّ"
+              }
+            ],
+            "simple": "Vérifier les termes extrêmes"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "باش الحدود اللي فيها "
+            },
+            {
+              "fr": "x"
+            },
+            {
+              "ar": " يوفاو و يبقى الثابت."
+            }
+          ],
+          "simple": "Tous les termes contenant x s’annulent, il reste la constante."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "p32Q2bii": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "(x-1)(x-3)(x+2)=0"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "P(x)=(x-1)(x-3)(x+2)"
+          },
+          "carried": {
+            "from": "p32Q2bi",
+            "node": "rewrite_line"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الأعداد الكلّ اللي تصفّر حاصل الضرب."
+            }
+          ],
+          "simple": "Trouver toutes les valeurs qui annulent le produit."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_rewrite",
+          "title": {
+            "ar": [
+              {
+                "ar": "نطبّقو قاعدة حاصل الضرب المنعدم"
+              }
+            ],
+            "simple": "Appliquer la règle du produit nul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نطبّقو قاعدة حاصل الضرب المنعدم"
+              }
+            ],
+            "simple": "Appliquer la règle du produit nul"
+          }
+        },
+        {
+          "card": "c_solve",
+          "title": {
+            "ar": [
+              {
+                "ar": "نلقاو الحلول و نرتّبوها"
+              }
+            ],
+            "simple": "Réunir les solutions"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو الحلول و نرتّبوها"
+              }
+            ],
+            "simple": "Réunir les solutions"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو من الإشارات"
+              }
+            ],
+            "simple": "Contrôler les signes"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "لا، التعويض في عامل واحد يكفي كان يولي صفر."
+            }
+          ],
+          "simple": "Non, une substitution qui annule un facteur suffit."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    },
+    "p32Q3": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات متاعنا"
+              }
+            ],
+            "simple": "Données de départ",
+            "math": "P(x)=(x-1)(x-3)(x+2),\\quad P(x)\\le0"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "P(x)=(x-1)(x-3)(x+2)"
+          },
+          "carried": {
+            "from": "p32Q2bi",
+            "node": "rewrite_line"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "من الحساب اللي فات."
+              }
+            ],
+            "simple": "Résultat déjà établi.",
+            "math": "S=\\{-2;1;3\\}"
+          },
+          "carried": {
+            "from": "p32Q2bii",
+            "node": "equiv"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقراو الإشارة و نحدّدو وين حاصل الضرب "
+            },
+            {
+              "fr": "négatif"
+            },
+            {
+              "ar": " و إلا صفر."
+            }
+          ],
+          "simple": "Étudier le signe et relever les intervalles où le produit est négatif ou nul."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_values",
+          "title": {
+            "ar": [
+              {
+                "ar": "نرتّبو "
+              },
+              {
+                "fr": "les racines"
+              }
+            ],
+            "simple": "Ordonner les racines"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نرتّبو "
+              },
+              {
+                "fr": "les racines"
+              }
+            ],
+            "simple": "Ordonner les racines"
+          }
+        },
+        {
+          "card": "c_table",
+          "title": {
+            "ar": [
+              {
+                "ar": "نعمّرو سطر بسطر"
+              }
+            ],
+            "simple": "Remplir les lignes du tableau"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعمّرو سطر بسطر"
+              }
+            ],
+            "simple": "Remplir les lignes du tableau"
+          }
+        },
+        {
+          "card": "c_solve",
+          "title": {
+            "ar": [
+              {
+                "ar": "نقراو السطر الأخير"
+              }
+            ],
+            "simple": "Lire les intervalles solutions"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو السطر الأخير"
+              }
+            ],
+            "simple": "Lire les intervalles solutions"
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت"
+              }
+            ],
+            "simple": "Contrôle"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نتثبّتو من الأطراف"
+              }
+            ],
+            "simple": "Justifier les bornes"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "fr": "l’infini"
+            },
+            {
+              "ar": " موش عدد حقيقي نجم ناخذو حلّ."
+            }
+          ],
+          "simple": "L’infini ne désigne pas un nombre réel qui pourrait être solution."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "الطريقة"
+              }
+            ],
+            "simple": "La méthode"
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "نحلّو زوز أسئلة وحدنا."
+              }
+            ],
+            "simple": "Résoudre deux questions en autonomie."
+          }
+        }
+      ]
+    }
+  }
+}

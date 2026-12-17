@@ -1,0 +1,2712 @@
+Question 14 of 17 — en2B4b — 3 left.
+
+=== FILE: part.en2B4b.json ===
+```json
+{
+  "id": "en2B4b",
+  "goal": {
+    "fr": "Déterminer x pour que la diagonale mesure \\val{n30} m.",
+    "math": "d^{\\val{n2}}=\\val{n5}x^{\\val{n2}}-\\val{n240}x+\\val{n3600}, d=\\val{n30}"
+  },
+  "expected": "en2rB4b",
+  "uses": [
+    "en2rB4a",
+    "en2rB1a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "en2B4b-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "2s-t1-ch02-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "polynomials"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نلقاو العرض اللي يعطي طول "
+              },
+              {
+                "fr": "la diagonale"
+              },
+              {
+                "ar": " المطلوب."
+              }
+            ],
+            "simple": "On cherche la largeur qui donne la diagonale demandée.",
+            "math": "d^{\\val{n2}}=\\val{n5}x^{\\val{n2}}-\\val{n240}x+\\val{n3600}, d=\\val{n30}"
+          }
+        },
+        {
+          "id": "men2B4b",
+          "blockId": "en2B4b-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "2s-t1-ch02-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "polynomials"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربّعو الطول المطلوب."
+                  }
+                ],
+                "simple": "On élève la longueur demandée au carré."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحلّو ونطبّقو شرط العرض."
+                  }
+                ],
+                "simple": "On résout en tenant compte des largeurs admises."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو علاش ننحّيو حلّ يخلّي الطول يوفى."
+                  }
+                ],
+                "simple": "On justifie le rejet de la racine qui annule un côté."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو العرض اللي يعطي طول "
+                  },
+                  {
+                    "fr": "la diagonale"
+                  },
+                  {
+                    "ar": " المطلوب."
+                  }
+                ],
+                "simple": "On cherche la largeur qui donne la diagonale demandée."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "العبارة اللي عندنا تحسب "
+                  },
+                  {
+                    "fr": "le carré de la diagonale"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "L’expression connue calcule le carré de la diagonale."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربّعو الطول المطلوب."
+                  }
+                ],
+                "simple": "On élève la longueur demandée au carré."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو علاش ننحّيو حلّ يخلّي الطول يوفى."
+                  }
+                ],
+                "simple": "On justifie le rejet de la racine qui annule un côté."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_rewrite",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "L’équation"
+                    }
+                  ],
+                  "simple": "L’équation"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نربّعو الطول المطلوب."
+                      }
+                    ],
+                    "simple": "On élève la longueur demandée au carré."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "العبارة اللي عندنا تحسب "
+                      },
+                      {
+                        "fr": "le carré de la diagonale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "L’expression connue calcule le carré de la diagonale."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحلّو ونطبّقو شرط العرض."
+                      }
+                    ],
+                    "simple": "On résout en tenant compte des largeurs admises."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار الجواب اللي يوافق المطلوب."
+                    }
+                  ],
+                  "simple": "Choisis la proposition qui convient.",
+                  "math": "d=\\val{n30}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "العبارة اللي عندنا تحسب "
+                      },
+                      {
+                        "fr": "le carré de la diagonale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "L’expression connue calcule le carré de la diagonale."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ربّع الطول اللي في السؤال قبل ما تساويه بالعبارة."
+                      }
+                    ],
+                    "simple": "Élève la longueur demandée au carré avant de l’égaler au polynôme."
+                  }
+                ],
+                "key": "rewrite",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربّعو الطول المطلوب."
+                    }
+                  ],
+                  "simple": "On élève la longueur demandée au carré."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_solve",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "العرض"
+                    }
+                  ],
+                  "simple": "La largeur"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحلّو ونطبّقو شرط العرض."
+                      }
+                    ],
+                    "simple": "On résout en tenant compte des largeurs admises."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+                      },
+                      {
+                        "fr": "strictement positives"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Chaque solution doit donner deux longueurs strictement positives."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نفسّرو علاش ننحّيو حلّ يخلّي الطول يوفى."
+                      }
+                    ],
+                    "simple": "On justifie le rejet de la racine qui annule un côté."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اكتب حسابك وكمّل السطر."
+                    }
+                  ],
+                  "simple": "Écris ton calcul et termine la ligne.",
+                  "math": "x^{\\val{n2}}-\\val{n48}x+\\val{n540}=\\val{n0}, \\val{n0}<x<\\val{n30}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+                      },
+                      {
+                        "fr": "strictement positives"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Chaque solution doit donner deux longueurs strictement positives."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عدّي الثابت لليسار واقسم على المعامل الأوّل، وبعد اختبر الحلول."
+                      }
+                    ],
+                    "simple": "Ramène la constante à gauche, divise par le coefficient dominant et teste les solutions."
+                  }
+                ],
+                "key": "solve",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحلّو ونطبّقو شرط العرض."
+                    }
+                  ],
+                  "simple": "On résout en tenant compte des largeurs admises."
+                },
+                "needs": [
+                  "c_rewrite"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نفسّرو علاش ننحّيو حلّ يخلّي الطول يوفى."
+                      }
+                    ],
+                    "simple": "On justifie le rejet de la racine qui annule un côté."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+                      },
+                      {
+                        "fr": "strictement positives"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Chaque solution doit donner deux longueurs strictement positives."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "اختار الجواب اللي يوافق المطلوب."
+                    }
+                  ],
+                  "simple": "Choisis la proposition qui convient.",
+                  "math": "\\val{n0}<x<\\val{n30}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+                      },
+                      {
+                        "fr": "strictement positives"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Chaque solution doit donner deux longueurs strictement positives."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عدّي الثابت لليسار واقسم على المعامل الأوّل، وبعد اختبر الحلول."
+                      }
+                    ],
+                    "simple": "Ramène la constante à gauche, divise par le coefficient dominant et teste les solutions."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو علاش ننحّيو حلّ يخلّي الطول يوفى."
+                    }
+                  ],
+                  "simple": "On justifie le rejet de la racine qui annule un côté."
+                },
+                "needs": [
+                  "c_solve"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو العرض اللي يعطي طول "
+                  },
+                  {
+                    "fr": "la diagonale"
+                  },
+                  {
+                    "ar": " المطلوب."
+                  }
+                ],
+                "simple": "On cherche la largeur qui donne la diagonale demandée."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نربّعو الطول المطلوب."
+                  }
+                ],
+                "simple": "On élève la longueur demandée au carré."
+              }
+            },
+            "sentence": "Déterminer x pour que la diagonale mesure \\val{n30} m.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على "
+                },
+                {
+                  "fr": "le verbe"
+                },
+                {
+                  "ar": " اللي يبيّن شنوّة يلزم تعمل."
+                }
+              ],
+              "simple": "Touche le verbe qui indique ce que tu dois faire."
+            },
+            "targets": [
+              {
+                "token": "Déterminer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو العرض اللي يعطي طول "
+                  },
+                  {
+                    "fr": "la diagonale"
+                  },
+                  {
+                    "ar": " المطلوب."
+                  }
+                ],
+                "simple": "On cherche la largeur qui donne la diagonale demandée."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Déterminer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Déterminer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو العرض اللي يعطي طول "
+                  },
+                  {
+                    "fr": "la diagonale"
+                  },
+                  {
+                    "ar": " المطلوب."
+                  }
+                ],
+                "simple": "On cherche la largeur qui donne la diagonale demandée."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "fn_equiv",
+            "args": {
+              "start": "5*x^2-240*x+3600=900",
+              "goals": [
+                "x=18"
+              ],
+              "on": {
+                "from": 0,
+                "to": 30,
+                "fromOpen": true,
+                "toOpen": true
+              }
+            }
+          },
+          "builtFrames": [
+            "c_solve"
+          ],
+          "picks": [
+            {
+              "id": "c_rewrite",
+              "short": {
+                "ar": [
+                  {
+                    "fr": "L’équation"
+                  }
+                ],
+                "simple": "L’équation"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نربّعو الطول المطلوب."
+                    }
+                  ],
+                  "simple": "On élève la longueur demandée au carré."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "العبارة اللي عندنا تحسب "
+                    },
+                    {
+                      "fr": "le carré de la diagonale"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L’expression connue calcule le carré de la diagonale."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحلّو ونطبّقو شرط العرض."
+                    }
+                  ],
+                  "simple": "On résout en tenant compte des largeurs admises."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "اختار الجواب اللي يوافق المطلوب."
+                  }
+                ],
+                "simple": "Choisis la proposition qui convient.",
+                "math": "d=\\val{n30}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "العبارة اللي عندنا تحسب "
+                    },
+                    {
+                      "fr": "le carré de la diagonale"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "L’expression connue calcule le carré de la diagonale."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ربّع الطول اللي في السؤال قبل ما تساويه بالعبارة."
+                    }
+                  ],
+                  "simple": "Élève la longueur demandée au carré avant de l’égaler au polynôme."
+                }
+              ],
+              "after": "c_rewrite",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_bad1",
+                  "text": {
+                    "math": "\\val{n5}x^{\\val{n2}}-\\val{n240}x+\\val{n3600}=\\val{n30}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n5}x²-\\val{n240}x+\\val{n3600}=\\val{n30}",
+                  "misconceptionId": "mut.en2_carre",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "فرّق بين الطول بالمتر وتربيعو."
+                      }
+                    ],
+                    "simple": "Pythagore donne le carré de la longueur. Prends la racine carrée pour revenir aux mètres."
+                  }
+                },
+                {
+                  "id": "k_bad2",
+                  "text": {
+                    "math": "\\val{n5}x^{\\val{n2}}-\\val{n240}x+\\val{n3600}=-\\val{n900}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n5}x²-\\val{n240}x+\\val{n3600}=-\\val{n900}",
+                  "misconceptionId": "en2_neg",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "الطول لازم يكون "
+                      },
+                      {
+                        "fr": "strictement positif"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une longueur doit être strictement positive."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "\\val{n5}x^{\\val{n2}}-\\val{n240}x+\\val{n3600}=\\val{n900}"
+                  },
+                  "truth": "true",
+                  "copy": "\\val{n5}x²-\\val{n240}x+\\val{n3600}=\\val{n900}"
+                }
+              ],
+              "copy": {
+                "title": "L’équation"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو علاش ننحّيو حلّ يخلّي الطول يوفى."
+                    }
+                  ],
+                  "simple": "On justifie le rejet de la racine qui annule un côté."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+                    },
+                    {
+                      "fr": "strictement positives"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Chaque solution doit donner deux longueurs strictement positives."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "اختار الجواب اللي يوافق المطلوب."
+                  }
+                ],
+                "simple": "Choisis la proposition qui convient.",
+                "math": "\\val{n0}<x<\\val{n30}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+                    },
+                    {
+                      "fr": "strictement positives"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Chaque solution doit donner deux longueurs strictement positives."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عدّي الثابت لليسار واقسم على المعامل الأوّل، وبعد اختبر الحلول."
+                    }
+                  ],
+                  "simple": "Ramène la constante à gauche, divise par le coefficient dominant et teste les solutions."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "x=\\val{n18}, \\val{n60}-\\val{n2}\\times \\val{n30}=\\val{n0}"
+                  },
+                  "truth": "true",
+                  "copy": "Pour x = \\val{n30} le côté parallèle serait nul. Seul x = \\val{n18} convient, avec un côté parallèle de \\val{n24} m."
+                },
+                {
+                  "id": "k_bad1",
+                  "text": {
+                    "math": "x=\\val{n30}, \\val{n60}-\\val{n2}\\times \\val{n30}=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "x=\\val{n30}, \\val{n60}-\\val{n2}×\\val{n30}=\\val{n0}",
+                  "misconceptionId": "en2_domaine",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كلّ طول يلزم يكون "
+                      },
+                      {
+                        "fr": "strictement positif"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Chaque dimension doit être strictement positive."
+                  }
+                },
+                {
+                  "id": "k_bad2",
+                  "text": {
+                    "math": "x=\\val{n18}, x=\\val{n30}"
+                  },
+                  "truth": "false",
+                  "copy": "x=\\val{n18}, x=\\val{n30}",
+                  "misconceptionId": "en2_domaine",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كلّ طول يلزم يكون "
+                      },
+                      {
+                        "fr": "strictement positif"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Chaque dimension doit être strictement positive."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On résout en tenant compte des largeurs admises.",
+              "math": "\\his{equiv}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Résoudre x² − \\val{n16}x + \\val{n48} = \\val{n0} dans ]\\val{n0}, \\val{n12}[."
+              },
+              "graph": {
+                "template": "fn_equiv",
+                "args": {
+                  "start": "x^2-16*x+48=0",
+                  "goals": [
+                    "x=4"
+                  ],
+                  "on": {
+                    "from": 0,
+                    "to": 12
+                  }
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Résoudre x² − \\val{n5}x − \\val{n24} = \\val{n0} dans ]\\val{n0}, \\val{n20}[."
+              },
+              "graph": {
+                "template": "fn_equiv",
+                "args": {
+                  "start": "x^2-5*x-24=0",
+                  "goals": [
+                    "x=8"
+                  ],
+                  "on": {
+                    "from": 0,
+                    "to": 20
+                  }
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [
+            {
+              "on": "en2_domaine",
+              "prompt": {
+                "ar": [
+                  {
+                    "fr": "La courbe"
+                  },
+                  {
+                    "ar": " تقصّ "
+                  },
+                  {
+                    "fr": "l'axe horizontal"
+                  },
+                  {
+                    "ar": " في زوز بلايص."
+                  }
+                ],
+                "simple": "La courbe coupe l'axe horizontal en deux points."
+              },
+              "component": {
+                "component": "FunctionPlot",
+                "props": {
+                  "fn": "expr:x^2-18*x+65",
+                  "name": "h",
+                  "domain": [
+                    2,
+                    16
+                  ],
+                  "range": [
+                    -20,
+                    39
+                  ],
+                  "markers": [
+                    {
+                      "type": "point",
+                      "at": 5,
+                      "showValue": true
+                    },
+                    {
+                      "type": "point",
+                      "at": 13,
+                      "showValue": true
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربّعو الطول المطلوب."
+                    }
+                  ],
+                  "simple": "On élève la longueur demandée au carré."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحلّو ونطبّقو شرط العرض."
+                    }
+                  ],
+                  "simple": "On résout en tenant compte des largeurs admises."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو علاش ننحّيو حلّ يخلّي الطول يوفى."
+                    }
+                  ],
+                  "simple": "On justifie le rejet de la racine qui annule un côté."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عوّض العرض في الجهة المقابلة وتثبّت في "
+                    },
+                    {
+                      "fr": "Pythagore"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Calcule le côté opposé puis vérifie Pythagore."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نخلّيو "
+                    },
+                    {
+                      "fr": "le carré"
+                    },
+                    {
+                      "ar": " في بلاصة الطول."
+                    }
+                  ],
+                  "simple": "On garde le carré à la place de la longueur."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقبلو طول "
+                    },
+                    {
+                      "fr": "négatif"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On accepte une longueur négative."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نلقاو العرض اللي يعطي طول "
+                },
+                {
+                  "fr": "la diagonale"
+                },
+                {
+                  "ar": " المطلوب."
+                }
+              ],
+              "simple": "On cherche la largeur qui donne la diagonale demandée."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نربّعو الطول المطلوب."
+                  }
+                ],
+                "simple": "On élève la longueur demandée au carré."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحلّو ونطبّقو شرط العرض."
+                  }
+                ],
+                "simple": "On résout en tenant compte des largeurs admises."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو علاش ننحّيو حلّ يخلّي الطول يوفى."
+                  }
+                ],
+                "simple": "On justifie le rejet de la racine qui annule un côté."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عوّض العرض في الجهة المقابلة وتثبّت في "
+                  },
+                  {
+                    "fr": "Pythagore"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Calcule le côté opposé puis vérifie Pythagore."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "rewrite",
+      "solve",
+      "conclude"
+    ],
+    "modelFr": [
+      "Comme d est positive, d = \\val{n30} ⇔ d² = \\val{n900}. On obtient x² − \\val{n48}x + \\val{n540} = \\val{n0}, soit (x − \\val{n18})(x − \\val{n30}) = \\val{n0}.",
+      "Pour x = \\val{n30} le côté parallèle serait nul. Seul x = \\val{n18} convient, avec un côté parallèle de \\val{n24} m."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "GeometryCanvas",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              0,
+              4
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              7,
+              4
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              7,
+              0
+            ]
+          },
+          {
+            "id": "D",
+            "at": [
+              0,
+              0
+            ]
+          }
+        ],
+        "objects": [
+          {
+            "line": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "fill": true
+          },
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "marks": [
+          {
+            "ticks": [
+              [
+                "A",
+                "D"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ],
+            "n": 1
+          },
+          {
+            "right": [
+              "A",
+              "D",
+              "C"
+            ]
+          },
+          {
+            "text": "mur",
+            "at": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "text": "x",
+            "at": [
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    },
+    "marks": {}
+  }
+}
+```
+
+=== FILE: trip.en2B4b.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "d^{2}=5x^{2}-240x+3600, d=30"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le carré de la diagonale"
+          },
+          {
+            "ar": " بدلالة "
+          },
+          {
+            "fr": "x"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On exprime le carré de la diagonale en fonction de x.",
+        "math": "x, 60-2x"
+      },
+      "carried": {
+        "from": "en2B4a",
+        "node": "rewrite_line"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو طول السياج المقابل للحيط والعروض اللي تصلح."
+          }
+        ],
+        "simple": "On trouve le côté opposé au mur et les largeurs possibles.",
+        "math": "x>0, T=60"
+      },
+      "carried": {
+        "from": "en2B1a",
+        "node": "equiv"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نلقاو العرض اللي يعطي طول "
+        },
+        {
+          "fr": "la diagonale"
+        },
+        {
+          "ar": " المطلوب."
+        }
+      ],
+      "simple": "On cherche la largeur qui donne la diagonale demandée."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_rewrite",
+      "title": {
+        "ar": [
+          {
+            "fr": "L’équation"
+          }
+        ],
+        "simple": "L’équation"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نربّعو الطول المطلوب."
+          }
+        ],
+        "simple": "On élève la longueur demandée au carré."
+      }
+    },
+    {
+      "card": "c_solve",
+      "title": {
+        "ar": [
+          {
+            "ar": "العرض"
+          }
+        ],
+        "simple": "La largeur"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحلّو ونطبّقو شرط العرض."
+          }
+        ],
+        "simple": "On résout en tenant compte des largeurs admises."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نفسّرو علاش ننحّيو حلّ يخلّي الطول يوفى."
+          }
+        ],
+        "simple": "On justifie le rejet de la racine qui annule un côté."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عوّض العرض في الجهة المقابلة وتثبّت في "
+        },
+        {
+          "fr": "Pythagore"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Calcule le côté opposé puis vérifie Pythagore."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.en2B4b.json ===
+```json
+{
+  "men2B4b.c_rewrite": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "العبارة اللي عندنا تحسب "
+            },
+            {
+              "fr": "le carré de la diagonale"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "L’expression connue calcule le carré de la diagonale."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو "
+            },
+            {
+              "fr": "une diagonale"
+            },
+            {
+              "ar": " طولها تلطاش متر."
+            }
+          ],
+          "simple": "Prenons une diagonale de treize mètres."
+        }
+      ],
+      "lines": [
+        {
+          "math": "d=13"
+        },
+        {
+          "math": "d^{2}=169"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "العبارة اللي عندنا تحسب "
+          },
+          {
+            "fr": "le carré de la diagonale"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "L’expression connue calcule le carré de la diagonale."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الطرفين عندهم نفس الوحدة."
+          }
+        ],
+        "simple": "Vérifie que les deux membres ont la même unité."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ربّع الطول اللي في السؤال قبل ما تساويه بالعبارة."
+            }
+          ],
+          "simple": "Élève la longueur demandée au carré avant de l’égaler au polynôme."
+        },
+        {
+          "math": "d=30"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La diagonale"
+                },
+                {
+                  "ar": " المنقّطة تقابل "
+                },
+                {
+                  "fr": "l'angle droit"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La diagonale en pointillés fait face à l'angle droit."
+            }
+          ],
+          "figure": {
+            "component": "GeometryCanvas",
+            "props": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    7,
+                    4
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    7,
+                    0
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "objects": [
+                {
+                  "line": [
+                    "A",
+                    "B"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "polygon": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "fill": true
+                },
+                {
+                  "segment": [
+                    "A",
+                    "C"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "marks": [
+                {
+                  "ticks": [
+                    [
+                      "A",
+                      "D"
+                    ],
+                    [
+                      "B",
+                      "C"
+                    ]
+                  ],
+                  "n": 1
+                },
+                {
+                  "right": [
+                    "A",
+                    "D",
+                    "C"
+                  ]
+                },
+                {
+                  "text": "mur",
+                  "at": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "text": "4 m",
+                  "at": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "text": "7 m",
+                  "at": [
+                    "D",
+                    "C"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7^{2}=49"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "العبارة اللي عندنا تحسب "
+              },
+              {
+                "fr": "le carré de la diagonale"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "L’expression connue calcule le carré de la diagonale."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La diagonale"
+                },
+                {
+                  "ar": " المنقّطة تقابل "
+                },
+                {
+                  "fr": "l'angle droit"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La diagonale en pointillés fait face à l'angle droit."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "شوف الزوز "
+                },
+                {
+                  "fr": "côtés"
+                },
+                {
+                  "ar": " اللي يعملو الزاوية هاذي."
+                }
+              ],
+              "simple": "Repère les deux côtés qui forment cet angle."
+            }
+          ],
+          "figure": {
+            "component": "GeometryCanvas",
+            "props": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    7,
+                    4
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    7,
+                    0
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "objects": [
+                {
+                  "line": [
+                    "A",
+                    "B"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "polygon": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "fill": true
+                },
+                {
+                  "segment": [
+                    "A",
+                    "C"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "marks": [
+                {
+                  "ticks": [
+                    [
+                      "A",
+                      "D"
+                    ],
+                    [
+                      "B",
+                      "C"
+                    ]
+                  ],
+                  "n": 1
+                },
+                {
+                  "right": [
+                    "A",
+                    "D",
+                    "C"
+                  ]
+                },
+                {
+                  "text": "mur",
+                  "at": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "text": "4 m",
+                  "at": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "text": "7 m",
+                  "at": [
+                    "D",
+                    "C"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "d^{2}=r^{2}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "العبارة اللي عندنا تحسب "
+                  },
+                  {
+                    "fr": "le carré de la diagonale"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "L’expression connue calcule le carré de la diagonale."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الطرفين عندهم نفس الوحدة."
+              }
+            ],
+            "simple": "Vérifie que les deux membres ont la même unité."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش ننجمو نربّعو الطرفين؟"
+            }
+          ],
+          "simple": "Pourquoi peut-on élever les deux membres au carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الطولين "
+                },
+                {
+                  "fr": "strictement positifs"
+                },
+                {
+                  "ar": "، والتربيع يحافظ على التساوي في الاتجاهين هوني."
+                }
+              ],
+              "simple": "Les deux longueurs sont strictement positives. L’égalité de leurs carrés équivaut ici à leur égalité."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نرجع من "
+            },
+            {
+              "fr": "le carré"
+            },
+            {
+              "ar": " للطول؟"
+            }
+          ],
+          "simple": "Comment passer du carré de la longueur à la longueur ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "فرّق بين الطول بالمتر وتربيعو."
+                }
+              ],
+              "simple": "Pythagore donne le carré de la longueur. Prends la racine carrée pour revenir aux mètres."
+            }
+          ]
+        },
+        "misconception": "mut.en2_carre"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "ينجم الطول يكون سالب؟"
+            }
+          ],
+          "simple": "Une longueur peut-elle être négative ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الطول لازم يكون "
+                },
+                {
+                  "fr": "strictement positif"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une longueur doit être strictement positive."
+            }
+          ]
+        },
+        "misconception": "en2_neg"
+      }
+    ]
+  },
+  "men2B4b.c_solve": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+            },
+            {
+              "fr": "strictement positives"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Chaque solution doit donner deux longueurs strictement positives."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقبلو كان عرض أكبر من صفر وأصغر من عشرة."
+            }
+          ],
+          "simple": "Seules les largeurs strictement comprises entre zéro et dix sont admises."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x^{2}-18x+65=0"
+        },
+        {
+          "math": "(x-5)(x-13)=0"
+        },
+        {
+          "math": "0<x<10"
+        },
+        {
+          "math": "x=5"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+          },
+          {
+            "fr": "strictement positives"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Chaque solution doit donner deux longueurs strictement positives."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض العرض في الجهة المقابلة وتثبّت في "
+          },
+          {
+            "fr": "Pythagore"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Calcule le côté opposé puis vérifie Pythagore."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عدّي الثابت لليسار واقسم على المعامل الأوّل، وبعد اختبر الحلول."
+            }
+          ],
+          "simple": "Ramène la constante à gauche, divise par le coefficient dominant et teste les solutions."
+        },
+        {
+          "math": "x^{2}-48x+540=0, 0<x<30"
+        },
+        {
+          "math": "(x-18)(x-30)=0"
+        }
+      ],
+      "fill": {
+        "template": "x={}",
+        "chips": [
+          "18"
+        ],
+        "answer": [
+          "18"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La courbe"
+                },
+                {
+                  "ar": " تقصّ "
+                },
+                {
+                  "fr": "l'axe horizontal"
+                },
+                {
+                  "ar": " في زوز بلايص."
+                }
+              ],
+              "simple": "La courbe coupe l'axe horizontal en deux points."
+            }
+          ],
+          "figure": {
+            "component": "FunctionPlot",
+            "props": {
+              "fn": "expr:x^2-18*x+65",
+              "name": "h",
+              "domain": [
+                2,
+                16
+              ],
+              "range": [
+                -20,
+                39
+              ],
+              "markers": [
+                {
+                  "type": "point",
+                  "at": 5,
+                  "showValue": true
+                },
+                {
+                  "type": "point",
+                  "at": 13,
+                  "showValue": true
+                }
+              ]
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "5^{2}-18\\times 5+65=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+              },
+              {
+                "fr": "strictement positives"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Chaque solution doit donner deux longueurs strictement positives."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La courbe"
+                },
+                {
+                  "ar": " تقصّ "
+                },
+                {
+                  "fr": "l'axe horizontal"
+                },
+                {
+                  "ar": " في زوز بلايص."
+                }
+              ],
+              "simple": "La courbe coupe l'axe horizontal en deux points."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "Les abscisses"
+                },
+                {
+                  "ar": " متاعهم هما "
+                },
+                {
+                  "fr": "les racines"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Leurs abscisses sont les racines."
+            }
+          ],
+          "figure": {
+            "component": "FunctionPlot",
+            "props": {
+              "fn": "expr:x^2-18*x+65",
+              "name": "h",
+              "domain": [
+                2,
+                16
+              ],
+              "range": [
+                -20,
+                39
+              ],
+              "markers": [
+                {
+                  "type": "point",
+                  "at": 5,
+                  "showValue": true
+                },
+                {
+                  "type": "point",
+                  "at": 13,
+                  "showValue": true
+                }
+              ]
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "(x-u)(x-v)=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+                  },
+                  {
+                    "fr": "strictement positives"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Chaque solution doit donner deux longueurs strictement positives."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض العرض في الجهة المقابلة وتثبّت في "
+              },
+              {
+                "fr": "Pythagore"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Calcule le côté opposé puis vérifie Pythagore."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كلّ "
+            },
+            {
+              "fr": "racine"
+            },
+            {
+              "ar": " تصلح للزريبة؟"
+            }
+          ],
+          "simple": "Chaque racine convient-elle à l’enclos ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نقبلو كان اللي تعطي عرض وطول مسموحين."
+                }
+              ],
+              "simple": "On retient uniquement les racines qui donnent deux dimensions admises."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Les abscisses"
+                },
+                {
+                  "ar": " متاعهم هما "
+                },
+                {
+                  "fr": "les racines"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Leurs abscisses sont les racines."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض العرض في الجهة المقابلة وتثبّت في "
+                },
+                {
+                  "fr": "Pythagore"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Calcule le côté opposé puis vérifie Pythagore."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "men2B4b.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+            },
+            {
+              "fr": "strictement positives"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Chaque solution doit donner deux longueurs strictement positives."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقبلو كان عرض أكبر من صفر وأصغر من عشرة."
+            }
+          ],
+          "simple": "Seules les largeurs strictement comprises entre zéro et dix sont admises."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x^{2}-18x+65=0"
+        },
+        {
+          "math": "(x-5)(x-13)=0"
+        },
+        {
+          "math": "0<x<10"
+        },
+        {
+          "math": "x=5"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+          },
+          {
+            "fr": "strictement positives"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Chaque solution doit donner deux longueurs strictement positives."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض العرض في الجهة المقابلة وتثبّت في "
+          },
+          {
+            "fr": "Pythagore"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Calcule le côté opposé puis vérifie Pythagore."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عدّي الثابت لليسار واقسم على المعامل الأوّل، وبعد اختبر الحلول."
+            }
+          ],
+          "simple": "Ramène la constante à gauche, divise par le coefficient dominant et teste les solutions."
+        },
+        {
+          "math": "0<x<30"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La courbe"
+                },
+                {
+                  "ar": " تقصّ "
+                },
+                {
+                  "fr": "l'axe horizontal"
+                },
+                {
+                  "ar": " في زوز بلايص."
+                }
+              ],
+              "simple": "La courbe coupe l'axe horizontal en deux points."
+            }
+          ],
+          "figure": {
+            "component": "FunctionPlot",
+            "props": {
+              "fn": "expr:x^2-18*x+65",
+              "name": "h",
+              "domain": [
+                2,
+                16
+              ],
+              "range": [
+                -20,
+                39
+              ],
+              "markers": [
+                {
+                  "type": "point",
+                  "at": 5,
+                  "showValue": true
+                },
+                {
+                  "type": "point",
+                  "at": 13,
+                  "showValue": true
+                }
+              ]
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "5^{2}-18\\times 5+65=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+              },
+              {
+                "fr": "strictement positives"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Chaque solution doit donner deux longueurs strictement positives."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La courbe"
+                },
+                {
+                  "ar": " تقصّ "
+                },
+                {
+                  "fr": "l'axe horizontal"
+                },
+                {
+                  "ar": " في زوز بلايص."
+                }
+              ],
+              "simple": "La courbe coupe l'axe horizontal en deux points."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "Les abscisses"
+                },
+                {
+                  "ar": " متاعهم هما "
+                },
+                {
+                  "fr": "les racines"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Leurs abscisses sont les racines."
+            }
+          ],
+          "figure": {
+            "component": "FunctionPlot",
+            "props": {
+              "fn": "expr:x^2-18*x+65",
+              "name": "h",
+              "domain": [
+                2,
+                16
+              ],
+              "range": [
+                -20,
+                39
+              ],
+              "markers": [
+                {
+                  "type": "point",
+                  "at": 5,
+                  "showValue": true
+                },
+                {
+                  "type": "point",
+                  "at": 13,
+                  "showValue": true
+                }
+              ]
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "(x-u)(x-v)=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ حلّ يلزم يعطينا زوز أطوال "
+                  },
+                  {
+                    "fr": "strictement positives"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Chaque solution doit donner deux longueurs strictement positives."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض العرض في الجهة المقابلة وتثبّت في "
+              },
+              {
+                "fr": "Pythagore"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Calcule le côté opposé puis vérifie Pythagore."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كلّ "
+            },
+            {
+              "fr": "racine"
+            },
+            {
+              "ar": " تصلح للزريبة؟"
+            }
+          ],
+          "simple": "Chaque racine convient-elle à l’enclos ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "نقبلو كان اللي تعطي عرض وطول مسموحين."
+                }
+              ],
+              "simple": "On retient uniquement les racines qui donnent deux dimensions admises."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "ينجم طول من الأطوال يكون صفر؟"
+            }
+          ],
+          "simple": "Une dimension peut-elle être nulle ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ طول يلزم يكون "
+                },
+                {
+                  "fr": "strictement positif"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Chaque dimension doit être strictement positive."
+            }
+          ]
+        },
+        "misconception": "en2_domaine"
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض العرض في الجهة المقابلة وتثبّت في "
+                },
+                {
+                  "fr": "Pythagore"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Calcule le côté opposé puis vérifie Pythagore."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```

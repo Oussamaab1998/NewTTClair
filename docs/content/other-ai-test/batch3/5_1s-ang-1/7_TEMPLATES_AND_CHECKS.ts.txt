@@ -1,0 +1,5196 @@
+# 7. The templates this exercise uses and the rules the stage checks apply
+
+Several repo files merged into one upload. Each starts with a line
+«===== FILE: <repo path> =====».
+
+===== FILE: src/method/templatesGeo.ts =====
+/**
+ * Figure templates (pack G1, docs/content/PACK_G_PLAN.md (b) and (c)):
+ *
+ * - `geo_values`: a length, an angle in degrees or a ratio of the figure,
+ *   written with point names («BD² = AB² + AD² = 117», «BD = √117 = 3√13»,
+ *   «ang(ADB) = 180 − 80 − 30 = 70»), finished on one of the content's final
+ *   forms; an optional rounded value («≈ 10,82») on its own card.
+ * - `areas`: the same lines for areas and perimeters (aire(ABC), AB + BC + CA,
+ *   π·OA² for a disc); the scale rule (× k, × k²) is a claim of `geo_claims`.
+ * - `geo_claims`: claims about the figure («(PQ) // (AD)», «EBD isocèle en E»),
+ *   each judged on the figure's positions; a question may have value steps
+ *   before its claim («Montrer que EDB = 30°, en déduire la nature»).
+ *
+ * Every argument is checked when the graph is built, so a content mistake
+ * never reaches a student: the figure loads, each asked value is the same in
+ * every position, each final form is that value, each claim of the step is
+ * true in every position, each known wrong claim is not, each claim card's
+ * truth is the one the engine computes, and each reason the content binds
+ * (`reasons: [{ card, bind }]`) has its conditions true on the figure. The
+ * loader then refuses a proof step that accepts a geometry card the block did
+ * not bind (`geoProofIssues`).
+ */
+import type { PointDef } from '../engine/geo2d';
+import {
+  GeoLetters,
+  checkGeoClaim,
+  checkReason,
+  quantityLatex,
+  readGeoClaim,
+  readGeoSide,
+  sameNumber,
+  sideValues,
+  type Figure,
+  type GeoCircle,
+} from '../engine/geoClaims';
+import { EngineError } from '../engine/rational';
+import { reasonFigure } from '../content/reasons/lower';
+import type { ExprSpec } from './exprLine';
+import { figureFromArg, type GeoClaimSpec, type GeoFigureArg } from './geoLine';
+import type { Graph, GraphNode } from './graph';
+import { registerTemplate, type Args, type Template } from './templates';
+import { exprNode, graphOf, valueNode } from './templatesFunction';
+import { roundedValue, type RoundArg } from './templatesValue';
+
+/** Every card a figure question may have; a graph keeps the ones it uses, in this order. */
+export const GEO_CARDS = [
+  'idea',
+  'compute',
+  'approx',
+  'compute2',
+  'approx2',
+  'compute3',
+  'approx3',
+  'claim',
+  'claim2',
+  'claim3',
+  'conclude',
+] as const;
+
+const STEP_SUFFIX = ['', '2', '3'] as const;
+
+// ---------------------------------------------------------------------------
+// Arguments.
+
+export function figureArg(args: Args): GeoFigureArg {
+  const figure = args.figure;
+  if (!Array.isArray(figure) || figure.length === 0 || !figure.every(d => d !== null && typeof d === 'object' && typeof (d as { id?: unknown }).id === 'string')) {
+    throw new EngineError('template argument figure must be the list of the figure\'s points');
+  }
+  const circles = args.circles;
+  if (circles !== undefined && (circles === null || typeof circles !== 'object' || Array.isArray(circles))) {
+    throw new EngineError('template argument circles must be { name: circle }');
+  }
+  const points = args.points;
+  if (points !== undefined && (!Array.isArray(points) || !points.every(p => typeof p === 'string'))) {
+    throw new EngineError('template argument points must be point names');
+  }
+  const ids = new Set(figure.map(d => (d as PointDef).id));
+  for (const p of (points as string[] | undefined) ?? []) {
+    if (!ids.has(p)) {
+      throw new EngineError(`points: ${p} is not a point of the figure`);
+    }
+  }
+  return {
+    figure: figure as PointDef[],
+    ...(circles !== undefined && { circles: circles as Record<string, GeoCircle> }),
+    ...(points !== undefined && { points: points as string[] }),
+  };
+}
+
+const text = (v: unknown, what: string): string => {
+  if (typeof v !== 'string' || v.trim() === '') {
+    throw new EngineError(`${what} must be a text`);
+  }
+  return v;
+};
+const texts = (v: unknown, what: string): string[] => {
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => typeof x === 'string')) {
+    throw new EngineError(`${what} must be texts`);
+  }
+  return v as string[];
+};
+function pairs<K extends string>(v: unknown, key: K, what: string): ({ id: string } & Record<K, string>)[] {
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => x !== null && typeof x === 'object' && typeof (x as Record<string, unknown>)[key] === 'string' && typeof (x as { id?: unknown }).id === 'string')) {
+    throw new EngineError(`${what} must be [{ ${key}, id }]`);
+  }
+  return v as ({ id: string } & Record<K, string>)[];
+}
+
+function roundOf(v: unknown): RoundArg | null {
+  if (v === undefined) {
+    return null;
+  }
+  const o = (v ?? {}) as Record<string, unknown>;
+  const by = o.by ?? 'nearest';
+  if (typeof o.places !== 'number' || !Number.isInteger(o.places) || o.places < 0 || o.places > 6 || (by !== 'nearest' && by !== 'down' && by !== 'up')) {
+    throw new EngineError('round must be { places: 0 to 6, by?: "nearest" | "down" | "up" }');
+  }
+  return { places: o.places, by };
+}
+
+// ---------------------------------------------------------------------------
+// Reasons bound to the figure.
+
+export interface BoundReason {
+  card: string;
+  bind: Readonly<Record<string, string>>;
+}
+
+export function reasonsArg(v: unknown): BoundReason[] {
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => x !== null && typeof x === 'object' && typeof (x as { card?: unknown }).card === 'string' && typeof (x as { bind?: unknown }).bind === 'object')) {
+    throw new EngineError('reasons must be [{ card, bind: { role: point } }]');
+  }
+  return v as BoundReason[];
+}
+
+/** Each bound reason's conditions and conclusions on the figure: throws on the first that fails. */
+export function checkBoundReasons(fig: Figure, reasons: readonly BoundReason[]): void {
+  for (const r of reasons) {
+    const f = reasonFigure(r.card);
+    if (!f) {
+      throw new EngineError(`reasons: ${r.card} is not a geometry card with a figure`);
+    }
+    const issues = checkReason(fig, f, r.bind);
+    if (issues.length > 0) {
+      const i = issues[0]!;
+      const why = i.verdict === 'unreadable' ? 'does not read' : i.verdict.holds === 'sometimes' ? `is false in position ${i.verdict.failsAt}` : 'is false';
+      throw new EngineError(`reasons: ${r.card} does not apply here: its ${i.part} «${i.claim}» ${why}`);
+    }
+  }
+}
+
+/** The geometry cards a figure graph bound and checked (on its nodes), or undefined for another graph. */
+export function boundReasonsOf(g: Graph): readonly string[] | undefined {
+  const specs = g.nodes.flatMap(n => (n.geoClaim ? [n.geoClaim] : n.vector ? [n.vector] : n.expr?.geo ? [n.expr.geo] : []));
+  return specs.length === 0 ? undefined : [...new Set(specs.flatMap(s => s.reasons ?? []))];
+}
+
+// ---------------------------------------------------------------------------
+// Steps.
+
+interface ValueStep {
+  ref: string;
+  target: string;
+  goals?: unknown;
+  knownWrong?: unknown;
+  given?: unknown;
+  round?: unknown;
+  label?: unknown;
+}
+
+function valueStep(geo: GeoFigureArg, fig: Figure, s: ValueStep, k: number): GraphNode[] {
+  const suffix = STEP_SUFFIX[k]!;
+  const ref = text(s.ref, `value ${k + 1}: ref`);
+  const letters = new GeoLetters(fig);
+  const side = readGeoSide(ref, fig, letters);
+  if (!side || side.tokens.size === 0) {
+    throw new EngineError(`value ${k + 1}: «${ref}» names no length, angle or area of the figure`);
+  }
+  const vs = sideValues(fig, side);
+  const v0 = vs[0]!;
+  vs.forEach((v, i) => {
+    if (!Number.isFinite(v)) {
+      throw new EngineError(`value ${k + 1}: «${ref}» has no value in position ${i}`);
+    }
+    if (!sameNumber(v, v0)) {
+      throw new EngineError(`value ${k + 1}: «${ref}» changes with the figure (position ${i})`);
+    }
+  });
+  const goals = [...new Set([text(s.target, `value ${k + 1}: target`), ...texts(s.goals, `value ${k + 1}: goals`)])];
+  for (const g of goals) {
+    const gs = readGeoSide(g, fig);
+    if (!gs || gs.tokens.size > 0) {
+      throw new EngineError(`value ${k + 1}: the final form ${g} must be a number`);
+    }
+    if (!sameNumber(sideValues(fig, gs)[0]!, v0)) {
+      throw new EngineError(`value ${k + 1}: the final form ${g} is not ${ref}`);
+    }
+  }
+  const knownWrong = pairs(s.knownWrong, 'expr', `value ${k + 1}: knownWrong`);
+  for (const w of knownWrong) {
+    const ws = readGeoSide(w.expr, fig, letters);
+    if (!ws) {
+      throw new EngineError(`value ${k + 1}: the known wrong ${w.expr} does not read`);
+    }
+    if (sideValues(fig, ws).every(v => sameNumber(v, v0))) {
+      throw new EngineError(`value ${k + 1}: the known wrong ${w.expr} is not wrong`);
+    }
+  }
+  const quantities = [...side.tokens.values()];
+  const label =
+    typeof s.label === 'string' ? s.label : quantities.length === 1 && side.text.replace(/\s/g, '').length <= 12 ? quantityLatex(quantities[0]!) : ref;
+  const spec: ExprSpec = {
+    variable: 'x',
+    exact: true,
+    ref,
+    goals,
+    goalNames: [],
+    knownWrong,
+    geo,
+    ...(s.given === true && { given: true }),
+  };
+  const kind = quantities[0]!.kind;
+  const nodes: GraphNode[] = [{ ...exprNode(`value${suffix}`, `compute${suffix}`, 'result', spec, label), nameKey: `geoNode.${kind}` }];
+  const r = roundOf(s.round);
+  if (r) {
+    const { value, text: shown } = roundedValue(v0, r);
+    nodes.push({
+      ...valueNode(`approx${suffix}`, `approx${suffix}`, value, [shown], { bareOk: true, label: `${label} \\approx` }),
+      nameKey: 'valueNode.approx',
+    });
+  }
+  return nodes;
+}
+
+export interface ClaimStep {
+  claim?: unknown;
+  targets?: unknown;
+  knownWrong?: unknown;
+}
+
+export function claimStep(geo: GeoFigureArg, fig: Figure, s: ClaimStep, k: number): GraphNode {
+  const suffix = STEP_SUFFIX[k]!;
+  const targets = [...(s.claim !== undefined ? [text(s.claim, `claim ${k + 1}`)] : []), ...texts(s.targets, `claim ${k + 1}: targets`)];
+  if (targets.length === 0) {
+    throw new EngineError(`claim ${k + 1}: a claim is needed`);
+  }
+  for (const t of targets) {
+    const c = readGeoClaim(t, fig);
+    if (!c) {
+      throw new EngineError(`claim ${k + 1}: «${t}» is not a claim the reader knows`);
+    }
+    const v = checkGeoClaim(fig, c);
+    if (v.holds !== 'always') {
+      throw new EngineError(`claim ${k + 1}: «${t}» is ${v.holds === 'never' ? 'false' : `false in position ${v.failsAt}`} on the figure`);
+    }
+  }
+  const knownWrong = pairs(s.knownWrong, 'claim', `claim ${k + 1}: knownWrong`);
+  for (const w of knownWrong) {
+    const c = readGeoClaim(w.claim, fig);
+    if (!c) {
+      throw new EngineError(`claim ${k + 1}: the known wrong «${w.claim}» does not read`);
+    }
+    if (checkGeoClaim(fig, c).holds === 'always') {
+      throw new EngineError(`claim ${k + 1}: the known wrong «${w.claim}» is true`);
+    }
+  }
+  const spec: GeoClaimSpec = { ...geo, targets, knownWrong };
+  return {
+    id: `claim${suffix}`,
+    planCard: `claim${suffix}`,
+    role: 'result',
+    unit: 'ratio',
+    value: [0, 1],
+    forms: [],
+    bareOk: false,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    label: targets[0]!,
+    nameKey: 'geoNode.claim',
+    geoClaim: spec,
+  };
+}
+
+/** Claim cards (`cards: [{ text, truth }]`, the pick of a step): the truth the engine computes must be the one written. */
+export function checkClaimCards(fig: Figure, v: unknown): void {
+  if (v === undefined) {
+    return;
+  }
+  if (!Array.isArray(v)) {
+    throw new EngineError('cards must be [{ text, truth }]');
+  }
+  for (const c of v as { text?: unknown; truth?: unknown }[]) {
+    const t = text(c.text, 'card text');
+    const claim = readGeoClaim(t, fig);
+    if (!claim) {
+      throw new EngineError(`card «${t}» is not a claim the reader knows`);
+    }
+    const holds = checkGeoClaim(fig, claim).holds === 'always';
+    if ((c.truth === 'true') !== holds) {
+      throw new EngineError(`card «${t}» is ${holds ? 'true' : 'not always true'} on the figure, not ${String(c.truth)}`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+
+function buildGeo(id: string, args: Args): Graph {
+  const reasons = reasonsArg(args.reasons);
+  const geo: GeoFigureArg = { ...figureArg(args), reasons: reasons.map(r => r.card) };
+  const fig = figureFromArg(geo);
+  const valueSteps: ValueStep[] = Array.isArray(args.values)
+    ? (args.values as ValueStep[])
+    : args.ref !== undefined
+    ? [args as unknown as ValueStep]
+    : [];
+  const claimSteps: ClaimStep[] = Array.isArray(args.claims)
+    ? (args.claims as ClaimStep[])
+    : args.claim !== undefined || args.targets !== undefined
+    ? [args as unknown as ClaimStep]
+    : [];
+  if (valueSteps.length > 3 || claimSteps.length > 3) {
+    throw new EngineError(`${id}: at most 3 value steps and 3 claim steps`);
+  }
+  if (id !== 'geo_claims' && claimSteps.length > 0) {
+    throw new EngineError(`${id}: claims belong to geo_claims`);
+  }
+  if (valueSteps.length + claimSteps.length === 0) {
+    throw new EngineError(`${id}: a value (ref, target) or a claim is needed`);
+  }
+  const nodes = [
+    ...valueSteps.flatMap((s, k) => valueStep(geo, fig, s, k)),
+    ...claimSteps.map((s, k) => claimStep(geo, fig, s, k)),
+  ];
+  checkClaimCards(fig, args.cards);
+  checkBoundReasons(fig, reasons);
+  const used = new Set(nodes.map(n => n.planCard));
+  const cards = GEO_CARDS.filter(c => c === 'idea' || c === 'conclude' || used.has(c));
+  const g = graphOf(id, cards, nodes);
+  return { ...g, printed: [] };
+}
+
+const CACHE = new Map<string, Graph>();
+
+const template = (id: string): Template => ({
+  id,
+  cardKeys: GEO_CARDS,
+  build(args) {
+    const key = `${id}|${JSON.stringify(args)}`;
+    let g = CACHE.get(key);
+    if (!g) {
+      g = buildGeo(id, args);
+      CACHE.set(key, g);
+    }
+    return g;
+  },
+});
+
+export const GEO_TEMPLATE_IDS = ['geo_values', 'geo_claims', 'areas'] as const;
+for (const id of GEO_TEMPLATE_IDS) {
+  registerTemplate(template(id));
+}
+
+/**
+ * The loader's check of a proof on a figure block: a geometry card it
+ * accepts must be one the block bound to its points (so its conditions were
+ * checked on the figure). Empty: nothing to say.
+ */
+export function geoProofIssues(graph: Graph, refs: readonly string[]): string[] {
+  const bound = boundReasonsOf(graph);
+  if (!bound) {
+    return [];
+  }
+  return refs
+    .filter(r => reasonFigure(r) !== undefined && !bound.includes(r))
+    .map(r => `the geometry reason ${r} is accepted but not bound to the figure (reasons: [{ card, bind }])`);
+}
+
+===== FILE: src/method/geoLine.ts =====
+/**
+ * Lines about a figure (pack G1, docs/content/PACK_G_PLAN.md (b) kinds 3, 4,
+ * 5 and 8), judged on the figure's model (src/engine/geoClaims.ts):
+ *
+ * - a VALUE line (`tpl.geo_values`, `tpl.areas`): «BD² = AB² + AD² = 36 + 81
+ *   = 117», «BD = √117 = 3√13», «ang(ADB) = 180 − 80 − 30 = 70». Every side is
+ *   read with the point-name reader; each « = » must hold in every position
+ *   of the figure. A right line is a step on the way; the step is finished by
+ *   a line that names the asked quantity and ends on one of the content's
+ *   final forms. Its verdicts are the ones of an exact line (exprLine.ts), so
+ *   the board treats it as one (`ExprSpec.geo`).
+ * - a CLAIM line (`tpl.geo_claims`): «(PQ) // (AD)», «EBD isocèle en E». Right
+ *   when it says one of the step's claims; true but another claim; «pas
+ *   toujours vrai» (true on some positions only, with the first position where
+ *   it fails, for the canvas); false (a known slip when the content names it).
+ *
+ * Nothing here grades: it says what the line is.
+ */
+import { parseExpression, sameForm, type Node } from '../engine/expression';
+import type { PointDef } from '../engine/geo2d';
+import { claimWords, type GeoWord } from '../engine/geoWords';
+import {
+  GeoLetters,
+  checkGeoClaim,
+  figureOf,
+  geoPlain,
+  readGeoClaim,
+  readGeoSide,
+  sameGeoClaim,
+  sameNumber,
+  sideValues,
+  type Figure,
+  type GeoCircle,
+  type GeoClaim,
+  type GeoSide,
+} from '../engine/geoClaims';
+import type { ExprSpec, ExprVerdict } from './exprLine';
+import type { PsArg } from './psLine';
+import type { RepArg } from './repLine';
+
+/** The figure a line is written about: the method block's own list of points. */
+export interface GeoFigureArg {
+  figure: readonly PointDef[];
+  circles?: Readonly<Record<string, GeoCircle>>;
+  /** The point names his pad offers (the visible points; default: every point not hidden). */
+  points?: readonly string[];
+  /** The geometry reason cards the block bound to the figure (their conditions were checked at build). */
+  reasons?: readonly string[];
+  /** Pack V4 (`tpl.ps_values`): a scalar-product line, with the step's named vectors and angles (psLine.ts). */
+  ps?: PsArg;
+  /** Pack V2 (`tpl.analytic_geometry`): a repère line, coordinates or an equation (repLine.ts). */
+  rep?: RepArg;
+}
+
+export const figureFromArg = (g: GeoFigureArg): Figure => figureOf(g.figure, g.circles ?? {});
+
+/** The point names shown as keys: the visible points of the figure. */
+export const padPointsOf = (g: GeoFigureArg): string[] =>
+  g.points ? [...g.points] : g.figure.filter(d => d.hidden !== true).map(d => d.id);
+
+/** The claim word keys of a claim step: the words its targets and known slips use, by family. */
+export const claimWordsOf = (spec: GeoClaimSpec): GeoWord[] =>
+  claimWords([...spec.targets, ...spec.knownWrong.map(k => k.claim)]);
+
+// ---------------------------------------------------------------------------
+// Value lines.
+
+const squash = (s: string): string => s.replace(/\s+/g, '');
+
+/** His line's sides as written (split at «=»), the names read with one allocator. */
+function sidesOf(raw: string, fig: Figure, letters: GeoLetters): GeoSide[] | null {
+  const parts = geoPlain(raw).split('=');
+  const out: GeoSide[] = [];
+  for (const p of parts) {
+    const s = readGeoSide(p, fig, letters);
+    if (!s) {
+      return null;
+    }
+    out.push(s);
+  }
+  return out;
+}
+
+type Same = 'yes' | 'no' | 'unknown';
+
+function sameValue(fig: Figure, a: GeoSide, b: GeoSide): Same {
+  const va = sideValues(fig, a);
+  const vb = sideValues(fig, b);
+  let compared = 0;
+  for (let i = 0; i < va.length; i++) {
+    const x = va[i]!;
+    const y = vb[i]!;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+      continue;
+    }
+    if (!sameNumber(x, y)) {
+      return 'no';
+    }
+    compared++;
+  }
+  return compared > 0 ? 'yes' : 'unknown';
+}
+
+const goalAst = (g: string): Node | null => {
+  const p = parseExpression(g, { variables: [] });
+  return p.ok ? p.ast : null;
+};
+
+/**
+ * A value line on the figure (`spec.geo` set): the verdict of an exact line.
+ * `spec.ref` names the asked quantity (`BD`, `ang(BAC)`, `aire(ABC)`);
+ * `spec.goals` are its final forms, with no name (`3*sqrt(13)`, `80`).
+ */
+export function judgeGeoValueLine(
+  spec: ExprSpec,
+  accepted: readonly string[],
+  raw: string,
+): ExprVerdict {
+  const fig = figureFromArg(spec.geo!);
+  const letters = new GeoLetters(fig);
+  if (raw.trim() === '') {
+    return { kind: 'unreadable' };
+  }
+  const last = accepted[accepted.length - 1];
+  if (last !== undefined && squash(last) === squash(raw)) {
+    return { kind: 'unchanged' };
+  }
+  const sides = sidesOf(raw, fig, letters);
+  const ref = readGeoSide(spec.ref, fig, letters);
+  if (!sides || !ref) {
+    if (!ref) {
+      throw new Error(`content quantity does not read: ${spec.ref}`);
+    }
+    return { kind: 'unreadable' };
+  }
+  const isRef = (s: GeoSide) => sameForm(s.ast, ref.ast);
+  const before = (() => {
+    if (last === undefined) {
+      return ref;
+    }
+    const prev = sidesOf(last, fig, letters);
+    return prev?.[prev.length - 1] ?? ref;
+  })();
+  // A lone side continues his last line (or the asked quantity).
+  const chain = sides.length === 1 ? [before, sides[0]!] : sides;
+  let undetermined = false;
+  for (let k = 1; k < chain.length; k++) {
+    const r = sameValue(fig, chain[k - 1]!, chain[k]!);
+    if (r === 'unknown') {
+      undetermined = true;
+      continue;
+    }
+    if (r === 'no') {
+      const slip = spec.knownWrong.find(w => {
+        const ws = readGeoSide(w.expr, fig, letters);
+        return ws !== null && sameValue(fig, ws, chain[k]!) === 'yes';
+      })?.id;
+      if (sides.length === 1 || slip !== undefined) {
+        return { kind: 'wrong', ...(slip !== undefined && { slip }), where: 'whole' };
+      }
+      return { kind: 'mismatch', at: k - 1 };
+    }
+  }
+  if (undetermined) {
+    return { kind: 'undetermined' };
+  }
+  const end = chain[chain.length - 1]!;
+  const reachedForm = spec.goals.some(g => {
+    const a = goalAst(g);
+    return a !== null && end.tokens.size === 0 && sameForm(end.ast, a);
+  });
+  // The step's quantity must be on this line, or begin an earlier one.
+  const named =
+    chain.some(isRef) ||
+    accepted.some(a => {
+      const s = sidesOf(a, fig, letters);
+      return s !== null && s.some(isRef);
+    });
+  const valueOk = sameValue(fig, end, ref) === 'yes';
+  const final = reachedForm && named && valueOk;
+  if (final && spec.given === true) {
+    const worked = accepted.length > 0 || chain.some(s => !isRef(s) && s !== end);
+    if (!worked) {
+      return { kind: 'skipped', what: 'start' };
+    }
+  }
+  return {
+    kind: 'accepted',
+    final,
+    jumped: final && accepted.length === 0 && chain.length <= 2,
+  };
+}
+
+/** Does a written expression of names equal the step's quantity on the figure (content checks)? */
+export function geoEqualsRef(spec: ExprSpec, expr: string): boolean {
+  const fig = figureFromArg(spec.geo!);
+  const letters = new GeoLetters(fig);
+  const a = readGeoSide(expr, fig, letters);
+  const b = readGeoSide(spec.ref, fig, letters);
+  return a !== null && b !== null && sameValue(fig, a, b) === 'yes';
+}
+
+// ---------------------------------------------------------------------------
+// Claim lines.
+
+export interface GeoClaimSpec extends GeoFigureArg {
+  /** The claims that answer the step (one is enough); each is true on every position. */
+  targets: readonly string[];
+  /** Known false claims and the slip each one is (`mut.<id>`). */
+  knownWrong: readonly { claim: string; id: string }[];
+}
+
+export type GeoClaimCode = 'geo_other' | 'geo_sometimes' | 'geo_false';
+
+export type GeoClaimVerdict =
+  | { kind: 'unreadable' }
+  | { kind: 'unchanged' }
+  | { kind: 'right' }
+  /** True on the figure, but not the claim the step asks. */
+  | { kind: 'other' }
+  /** «Pas toujours vrai»: true on some positions only; `failsAt` is a position where it is false. */
+  | { kind: 'sometimes'; failsAt: number }
+  | { kind: 'false'; slip?: string };
+
+export function judgeGeoClaimLine(
+  spec: GeoClaimSpec,
+  accepted: readonly string[],
+  raw: string,
+): GeoClaimVerdict {
+  const fig = figureFromArg(spec);
+  const last = accepted[accepted.length - 1];
+  if (last !== undefined && squash(last) === squash(raw)) {
+    return { kind: 'unchanged' };
+  }
+  const c = readGeoClaim(raw, fig);
+  if (!c) {
+    return { kind: 'unreadable' };
+  }
+  const v = checkGeoClaim(fig, c);
+  if (v.holds === 'always') {
+    const right = spec.targets.some(t => {
+      const tc = readGeoClaim(t, fig);
+      return tc !== null && sameGeoClaim(fig, tc, c);
+    });
+    return right ? { kind: 'right' } : { kind: 'other' };
+  }
+  const slip = spec.knownWrong.find(w => {
+    const wc = readGeoClaim(w.claim, fig);
+    return wc !== null && sameGeoClaim(fig, wc, c);
+  })?.id;
+  if (slip !== undefined) {
+    return { kind: 'false', slip };
+  }
+  return v.holds === 'sometimes' ? { kind: 'sometimes', failsAt: v.failsAt } : { kind: 'false' };
+}
+
+/** A claim of the content, read and checked: its truth on the figure. */
+export function contentClaim(fig: Figure, text: string): { claim: GeoClaim; holds: 'always' | 'never' | 'sometimes' } | null {
+  const c = readGeoClaim(text, fig);
+  return c ? { claim: c, holds: checkGeoClaim(fig, c).holds } : null;
+}
+
+===== FILE: src/content/reasons/lowerCards.json =====
+{
+ "version": 1,
+ "reviewed": false,
+ "note": "proof.reasons_lower: part 1 (pack G0, D128) order and algebra reasons; part 2 (pack G1) geometry reasons of 1ère to 3ème, each with its figure (roles, conditions, gives) that the loader checks on the exercise's figure. French + derja (say.ar) + simple French (say.simple); for a Tunisian teacher to read.",
+ "cards": [
+  {
+   "id": "al.carre-positif",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Un carré est positif",
+   "card": "Pour tout réel a, a² ≥ 0 : un carré est positif ou nul.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le carré"
+     },
+     {
+      "ar": " متاع أيّ عدد ديما "
+     },
+     {
+      "fr": "positif ou nul"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "a^2 \\geq 0",
+    "simple": "Le carré d'un nombre est toujours positif ou nul."
+   },
+   "used": [
+    "1s-num2-3 3a.ii",
+    "1s-num2-3 3b.ii",
+    "2s-t1-ch01-3 4a"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "al.carre-nul",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Un carré nul",
+   "card": "Pour tout réel a : a² = 0 si et seulement si a = 0.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le carré"
+     },
+     {
+      "ar": " يكون "
+     },
+     {
+      "fr": "nul"
+     },
+     {
+      "ar": " كان كي العدد نفسو يكون "
+     },
+     {
+      "fr": "nul"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "a^2 = 0 \\iff a = 0",
+    "simple": "Un carré est nul seulement quand le nombre est nul."
+   },
+   "used": [
+    "1s-num2-3 3b.ii",
+    "2s-t1-ch01-3 4a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "al.produit-signe",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Signe d'un produit",
+   "card": "Le produit de deux réels de même signe est positif ; le produit de deux réels de signes contraires est négatif.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le produit"
+     },
+     {
+      "ar": " متاع زوز أعداد عندهم نفس "
+     },
+     {
+      "fr": "signe"
+     },
+     {
+      "ar": " يطلع "
+     },
+     {
+      "fr": "positif"
+     },
+     {
+      "ar": "، وكي "
+     },
+     {
+      "fr": "les signes"
+     },
+     {
+      "ar": " عكس بعضهم يطلع "
+     },
+     {
+      "fr": "négatif"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "x > 0,\\ y > 0 \\Rightarrow xy > 0",
+    "simple": "Le produit de deux nombres de même signe est positif ; de signes contraires, il est négatif."
+   },
+   "used": [
+    "1s-num2-3 3a.ii",
+    "1s-num2-1 3c"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "al.quotient-signe",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Signe d'un quotient",
+   "card": "Un quotient a/b (b ≠ 0) a le même signe que le produit ab.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le quotient"
+     },
+     {
+      "ar": " عندو نفس "
+     },
+     {
+      "fr": "le signe"
+     },
+     {
+      "ar": " اللي عندو البسط مضروب في المقام."
+     }
+    ],
+    "math": "a \\geq 0,\\ b > 0 \\Rightarrow \\frac{a}{b} \\geq 0",
+    "simple": "Un quotient a le même signe que le numérateur multiplié par le dénominateur."
+   },
+   "used": [
+    "1s-num2-3 3a.ii",
+    "2s-t1-ch01-3 4a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "al.inverse-ordre",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Passage aux inverses",
+   "card": "Si a et b sont strictement positifs et a < b, alors 1/a > 1/b : entre deux nombres de même signe, passer aux inverses change le sens.",
+   "say": {
+    "ar": [
+     {
+      "ar": "بين زوز أعداد "
+     },
+     {
+      "fr": "strictement positifs"
+     },
+     {
+      "ar": "، كي ناخذو "
+     },
+     {
+      "fr": "les inverses"
+     },
+     {
+      "ar": " يتبدّل "
+     },
+     {
+      "fr": "le sens"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "l'inégalité"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "0 < a < b \\Rightarrow \\frac{1}{a} > \\frac{1}{b}",
+    "simple": "Entre deux nombres strictement positifs, passer aux inverses change le sens de l'inégalité."
+   },
+   "used": [
+    "1s-num2-3 2a",
+    "1s-num2-1 3c",
+    "1s-num2-1 5b"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "al.racine-ordre",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "La racine carrée garde l'ordre",
+   "card": "Si 0 ≤ a < b, alors √a < √b.",
+   "say": {
+    "ar": [
+     {
+      "fr": "La racine carrée"
+     },
+     {
+      "ar": " ما تبدّلش "
+     },
+     {
+      "fr": "le sens"
+     },
+     {
+      "ar": " بين زوز أعداد "
+     },
+     {
+      "fr": "positifs"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "0 \\leq a < b \\Rightarrow \\sqrt{a} < \\sqrt{b}",
+    "simple": "La racine carrée garde le sens entre deux nombres positifs."
+   },
+   "used": [
+    "1s-num2-3 2a",
+    "1s-num2-1 2c",
+    "1s-num2-1 3a",
+    "1s-num2-2 2c"
+   ],
+   "count": 4,
+   "reviewed": false
+  },
+  {
+   "id": "al.carre-ordre",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Le carré garde l'ordre des positifs",
+   "card": "Si 0 ≤ a < b, alors a² < b².",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le carré"
+     },
+     {
+      "ar": " ما يبدّلش "
+     },
+     {
+      "fr": "le sens"
+     },
+     {
+      "ar": " بين زوز أعداد "
+     },
+     {
+      "fr": "positifs"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "0 \\leq a < b \\Rightarrow a^2 < b^2",
+    "simple": "Le carré garde le sens entre deux nombres positifs."
+   },
+   "used": [
+    "1s-num2-1 5a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "al.ajouter-membres",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Ajouter un même nombre",
+   "card": "On peut ajouter (ou retrancher) un même nombre aux deux membres d'une inégalité : a < b équivaut à a + c < b + c.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كي نزيدو ولا ننقصو نفس العدد للجيهتين، "
+     },
+     {
+      "fr": "le sens"
+     },
+     {
+      "ar": " يقعد كيف ما هو."
+     }
+    ],
+    "math": "a < b \\iff a + c < b + c",
+    "simple": "Ajouter ou retrancher le même nombre des deux côtés ne change pas le sens."
+   },
+   "used": [
+    "1s-num2-3 2a",
+    "1s-num2-3 2b",
+    "1s-num2-1 5a"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "al.multiplier-positif",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Multiplier par un positif",
+   "card": "Si c > 0 : a < b équivaut à ac < bc (le sens ne change pas).",
+   "say": {
+    "ar": [
+     {
+      "ar": "كي نضربو الجيهتين في عدد "
+     },
+     {
+      "fr": "strictement positif"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "le sens"
+     },
+     {
+      "ar": " ما يتبدّلش."
+     }
+    ],
+    "math": "c > 0 :\\ a < b \\iff ac < bc",
+    "simple": "Multiplier les deux côtés par un nombre strictement positif ne change pas le sens."
+   },
+   "used": [
+    "1s-num2-3 2b",
+    "1s-num2-3 3b.ii"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "al.multiplier-negatif",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Multiplier par un négatif",
+   "card": "Si c < 0 : a < b équivaut à ac > bc (on change le sens).",
+   "say": {
+    "ar": [
+     {
+      "ar": "كي نضربو الجيهتين في عدد "
+     },
+     {
+      "fr": "strictement négatif"
+     },
+     {
+      "ar": "، يتبدّل "
+     },
+     {
+      "fr": "le sens"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "c < 0 :\\ a < b \\iff ac > bc",
+    "simple": "Multiplier les deux côtés par un nombre strictement négatif change le sens."
+   },
+   "used": [
+    "1s-num2-1 5a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "al.somme-inegalites",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Additionner deux inégalités",
+   "card": "Si a < b et c < d, alors a + c < b + d : on additionne deux inégalités de même sens.",
+   "say": {
+    "ar": [
+     {
+      "ar": "زوز "
+     },
+     {
+      "fr": "inégalités"
+     },
+     {
+      "ar": " عندهم نفس "
+     },
+     {
+      "fr": "le sens"
+     },
+     {
+      "ar": " نجّمو نزيدوهم على بعضهم."
+     }
+    ],
+    "math": "a < b,\\ c < d \\Rightarrow a + c < b + d",
+    "simple": "On peut additionner deux inégalités de même sens."
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "al.produit-inegalites",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Multiplier deux inégalités de positifs",
+   "card": "Si 0 ≤ a < b et 0 ≤ c < d, alors ac < bd.",
+   "say": {
+    "ar": [
+     {
+      "ar": "زوز "
+     },
+     {
+      "fr": "inégalités"
+     },
+     {
+      "ar": " بين أعداد "
+     },
+     {
+      "fr": "positifs"
+     },
+     {
+      "ar": " نجّمو نضربوهم في بعضهم."
+     }
+    ],
+    "math": "0 \\leq a < b,\\ 0 \\leq c < d \\Rightarrow ac < bd",
+    "simple": "On peut multiplier deux inégalités entre nombres positifs."
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "al.signe-difference",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Comparer par la différence",
+   "card": "Pour comparer a et b, on étudie le signe de a − b : a ≥ b si et seulement si a − b ≥ 0.",
+   "say": {
+    "ar": [
+     {
+      "ar": "باش نقارنو زوز أعداد، نشوفو "
+     },
+     {
+      "fr": "le signe"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "la différence"
+     },
+     {
+      "ar": " متاعهم."
+     }
+    ],
+    "math": "a \\geq b \\iff a - b \\geq 0",
+    "simple": "Pour comparer deux nombres, on regarde le signe de leur différence."
+   },
+   "used": [
+    "1s-num2-3 3a.ii",
+    "2s-t1-ch01-3 4a",
+    "1s-num2-1 3c"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "al.produit-nul",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Produit nul",
+   "card": "Un produit est nul si et seulement si l'un de ses facteurs est nul : ab = 0 équivaut à a = 0 ou b = 0.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le produit"
+     },
+     {
+      "ar": " يكون "
+     },
+     {
+      "fr": "nul"
+     },
+     {
+      "ar": " كان كي "
+     },
+     {
+      "fr": "un facteur"
+     },
+     {
+      "ar": " منو يكون "
+     },
+     {
+      "fr": "nul"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "ab = 0 \\iff a = 0 \\text{ ou } b = 0",
+    "simple": "Un produit est nul seulement quand un de ses facteurs est nul."
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "al.transitivite",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Transitivité",
+   "card": "Si a ≤ b et b ≤ c, alors a ≤ c.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كي العدد الأوّل أصغر من الثاني، والثاني أصغر من الثالث، الأوّل أصغر من الثالث."
+     }
+    ],
+    "math": "a \\leq b,\\ b \\leq c \\Rightarrow a \\leq c",
+    "simple": "Si le premier est plus petit que le deuxième, et le deuxième plus petit que le troisième, alors le premier est plus petit que le troisième."
+   },
+   "used": [
+    "1s-num2-3 3c",
+    "1s-num2-1 3d"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "al.identites",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Identités remarquables",
+   "card": "(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².",
+   "say": {
+    "ar": [
+     {
+      "fr": "Les identités remarquables"
+     },
+     {
+      "ar": " يخلّيونا نحلّو "
+     },
+     {
+      "fr": "les parenthèses"
+     },
+     {
+      "ar": " بلا ما نعاودو الحساب الكل."
+     }
+    ],
+    "math": "(a+b)(a-b) = a^2 - b^2",
+    "simple": "Les identités remarquables développent les parenthèses sans tout recalculer."
+   },
+   "used": [
+    "1s-num2-3 1a",
+    "1s-num2-3 1c",
+    "1s-num2-3 3a.i"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "al.puissance-produit",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Puissance d'un produit",
+   "card": "Pour tout entier n : (ab)ⁿ = aⁿbⁿ et aⁿ⁺ᵐ = aⁿ × aᵐ ; si a ≠ 0, a⁻ⁿ = 1/aⁿ.",
+   "say": {
+    "ar": [
+     {
+      "ar": "باش نحسبو "
+     },
+     {
+      "fr": "la puissance"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "un produit"
+     },
+     {
+      "ar": "، نحسبو "
+     },
+     {
+      "fr": "la puissance"
+     },
+     {
+      "ar": " متاع كل "
+     },
+     {
+      "fr": "facteur"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "(ab)^n = a^n b^n",
+    "simple": "La puissance d'un produit est le produit des puissances de ses facteurs."
+   },
+   "used": [
+    "1s-num2-3 1b",
+    "1s-num2-1 1a",
+    "1s-num2-2 1a"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "al.inverses-produit-un",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Deux nombres inverses",
+   "card": "Si ab = 1, alors a et b sont inverses l'un de l'autre : 1/a = b et 1/b = a.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كي "
+     },
+     {
+      "fr": "le produit"
+     },
+     {
+      "ar": " متاع زوز أعداد يساوي واحد، كل واحد هو "
+     },
+     {
+      "fr": "l'inverse"
+     },
+     {
+      "ar": " متاع الآخر."
+     }
+    ],
+    "math": "ab = 1 \\Rightarrow \\frac{1}{a} = b",
+    "simple": "Si le produit de deux nombres vaut un, chacun est l'inverse de l'autre."
+   },
+   "used": [
+    "1s-num2-3 1b",
+    "1s-num2-3 1c",
+    "1s-num2-3 3c"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "al.valeur-absolue",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Un nombre et sa valeur absolue",
+   "card": "Pour tout réel a : |a| ≥ 0 et a ≤ |a|.",
+   "say": {
+    "ar": [
+     {
+      "fr": "La valeur absolue"
+     },
+     {
+      "ar": " متاع أيّ عدد ديما "
+     },
+     {
+      "fr": "positive"
+     },
+     {
+      "ar": "، وما تكونش أصغر من العدد."
+     }
+    ],
+    "math": "a \\leq |a|",
+    "simple": "La valeur absolue d'un nombre est positive et jamais plus petite que lui."
+   },
+   "used": [
+    "2s-gen-1 5b.ii"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.alternes-internes",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Angles alternes-internes",
+   "card": "Si deux droites parallèles (AB) et (CD) sont coupées par la sécante (BC), A et D étant de part et d'autre de (BC), alors les angles alternes-internes ABC et BCD sont égaux.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites parallèles"
+     },
+     {
+      "ar": " تقصّهم "
+     },
+     {
+      "fr": "une sécante"
+     },
+     {
+      "ar": ": الزوز "
+     },
+     {
+      "fr": "angles alternes-internes"
+     },
+     {
+      "ar": " متساويين."
+     }
+    ],
+    "math": "(AB) \\parallel (CD) \\Rightarrow \\widehat{ABC} = \\widehat{BCD}",
+    "simple": "Deux parallèles coupées par une sécante : les angles alternes-internes sont égaux."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "(AB) // (CD)",
+     "A et D de part et d'autre de (BC)"
+    ],
+    "gives": [
+     "ang(ABC) = ang(BCD)"
+    ]
+   },
+   "used": [
+    "1s-ang-1 3a",
+    "1s-ang-1 5b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "gl.alternes-internes-reciproque",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Réciproque des alternes-internes",
+   "card": "Si deux droites (AB) et (CD) coupées par la sécante (BC), A et D étant de part et d'autre de (BC), forment des angles alternes-internes ABC et BCD égaux, alors elles sont parallèles.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "les angles alternes-internes"
+     },
+     {
+      "ar": " متساويين، الزوز "
+     },
+     {
+      "fr": "droites parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{ABC} = \\widehat{BCD} \\Rightarrow (AB) \\parallel (CD)",
+    "simple": "Des angles alternes-internes égaux donnent deux droites parallèles."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "A et D de part et d'autre de (BC)",
+     "ang(ABC) = ang(BCD)"
+    ],
+    "gives": [
+     "(AB) // (CD)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.correspondants",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Angles correspondants",
+   "card": "Si deux droites parallèles (BA) et (CD) sont coupées par la sécante (PC), B étant sur [PC] et A, D du même côté de (PC), alors les angles correspondants PBA et BCD sont égaux.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites parallèles"
+     },
+     {
+      "ar": " تقصّهم "
+     },
+     {
+      "fr": "une sécante"
+     },
+     {
+      "ar": ": الزوز "
+     },
+     {
+      "fr": "angles correspondants"
+     },
+     {
+      "ar": " متساويين."
+     }
+    ],
+    "math": "(BA) \\parallel (CD) \\Rightarrow \\widehat{PBA} = \\widehat{BCD}",
+    "simple": "Deux parallèles coupées par une sécante : les angles correspondants sont égaux."
+   },
+   "figure": {
+    "roles": [
+     "P",
+     "B",
+     "A",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "(BA) // (CD)",
+     "B ∈ [PC]",
+     "A et D du même côté de (PC)"
+    ],
+    "gives": [
+     "ang(PBA) = ang(BCD)"
+    ]
+   },
+   "used": [
+    "1s-ang-1 3b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.correspondants-reciproque",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Réciproque des correspondants",
+   "card": "Si deux droites (BA) et (CD) coupées par la sécante (PC), B étant sur [PC] et A, D du même côté de (PC), forment des angles correspondants PBA et BCD égaux, alors elles sont parallèles.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "les angles correspondants"
+     },
+     {
+      "ar": " متساويين، الزوز "
+     },
+     {
+      "fr": "droites parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{PBA} = \\widehat{BCD} \\Rightarrow (BA) \\parallel (CD)",
+    "simple": "Des angles correspondants égaux donnent deux droites parallèles."
+   },
+   "figure": {
+    "roles": [
+     "P",
+     "B",
+     "A",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "B ∈ [PC]",
+     "A et D du même côté de (PC)",
+     "ang(PBA) = ang(BCD)"
+    ],
+    "gives": [
+     "(BA) // (CD)"
+    ]
+   },
+   "used": [
+    "1s-ang-1 4a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.interieurs-meme-cote",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Angles intérieurs d'un même côté",
+   "card": "Si deux droites parallèles (AB) et (CD) sont coupées par la sécante (BC), A et D étant du même côté de (BC), alors les angles ABC et BCD sont supplémentaires.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites parallèles"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "une sécante"
+     },
+     {
+      "ar": ": الزوز "
+     },
+     {
+      "fr": "angles intérieurs"
+     },
+     {
+      "ar": " من نفس الجيهة مجموعهم "
+     },
+     {
+      "fr": "un angle plat"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "(AB) \\parallel (CD) \\Rightarrow \\widehat{ABC} + \\widehat{BCD} = 180^\\circ",
+    "simple": "Deux parallèles et une sécante : deux angles intérieurs du même côté font 180°."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "(AB) // (CD)",
+     "A et D du même côté de (BC)"
+    ],
+    "gives": [
+     "ang(ABC) + ang(BCD) = 180"
+    ]
+   },
+   "used": [
+    "1s-ang-1 5a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.deux-perpendiculaires",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Deux perpendiculaires à une même droite",
+   "card": "Si deux droites (AB) et (CD) sont perpendiculaires à une même droite (EF), alors elles sont parallèles.",
+   "say": {
+    "ar": [
+     {
+      "ar": "زوز "
+     },
+     {
+      "fr": "droites perpendiculaires"
+     },
+     {
+      "ar": " لنفس "
+     },
+     {
+      "fr": "la droite"
+     },
+     {
+      "ar": " يكونو "
+     },
+     {
+      "fr": "parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "(AB) \\perp (EF),\\ (CD) \\perp (EF) \\Rightarrow (AB) \\parallel (CD)",
+    "simple": "Deux droites perpendiculaires à la même droite sont parallèles."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "conditions": [
+     "(AB) ⟂ (EF)",
+     "(CD) ⟂ (EF)"
+    ],
+    "gives": [
+     "(AB) // (CD)"
+    ]
+   },
+   "used": [
+    "1s-thales-2 1a",
+    "1s-thales-2 3a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "gl.parallele-perpendiculaire",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Perpendiculaire à l'une, perpendiculaire à l'autre",
+   "card": "Si deux droites (AB) et (CD) sont parallèles, toute droite (EF) perpendiculaire à l'une est perpendiculaire à l'autre.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان زوز "
+     },
+     {
+      "fr": "droites parallèles"
+     },
+     {
+      "ar": "، اللي "
+     },
+     {
+      "fr": "perpendiculaire"
+     },
+     {
+      "ar": " على وحدة يكون "
+     },
+     {
+      "fr": "perpendiculaire"
+     },
+     {
+      "ar": " على الأخرى."
+     }
+    ],
+    "math": "(AB) \\parallel (CD),\\ (EF) \\perp (AB) \\Rightarrow (EF) \\perp (CD)",
+    "simple": "Une droite perpendiculaire à l'une de deux parallèles est perpendiculaire à l'autre."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "conditions": [
+     "(AB) // (CD)",
+     "(EF) ⟂ (AB)"
+    ],
+    "gives": [
+     "(EF) ⟂ (CD)"
+    ]
+   },
+   "used": [
+    "1s-thales-2 4b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.somme-angles",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Somme des angles d'un triangle",
+   "card": "Dans tout triangle ABC, la somme des trois angles vaut 180° : BAC + ABC + ACB = 180°.",
+   "say": {
+    "ar": [
+     {
+      "fr": "La somme des angles"
+     },
+     {
+      "ar": " متاع أيّ "
+     },
+     {
+      "fr": "triangle"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "un angle plat"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{BAC} + \\widehat{ABC} + \\widehat{ACB} = 180^\\circ",
+    "simple": "Les trois angles d'un triangle font 180° en tout."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [],
+    "gives": [
+     "ang(BAC) + ang(ABC) + ang(ACB) = 180"
+    ]
+   },
+   "used": [
+    "1s-ang-1 1.ii",
+    "1s-ang-1 2b",
+    "1s-ang-1 3b"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "gl.angles-supplementaires",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Angles adjacents supplémentaires",
+   "card": "Si B est sur le segment [AC] et D un point hors de (AC), les angles ABD et DBC sont supplémentaires : ABD + DBC = 180°.",
+   "say": {
+    "ar": [
+     {
+      "ar": "زوز "
+     },
+     {
+      "fr": "angles adjacents"
+     },
+     {
+      "ar": " على "
+     },
+     {
+      "fr": "une droite"
+     },
+     {
+      "ar": " مجموعهم "
+     },
+     {
+      "fr": "un angle plat"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "B \\in [AC] \\Rightarrow \\widehat{ABD} + \\widehat{DBC} = 180^\\circ",
+    "simple": "Deux angles côte à côte sur une droite font 180°."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "B ∈ [AC]"
+    ],
+    "gives": [
+     "ang(ABD) + ang(DBC) = 180"
+    ]
+   },
+   "used": [
+    "1s-ang-1 2b",
+    "1s-ang-1 5a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "gl.bissectrice",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Bissectrice d'un angle",
+   "card": "Si la demi-droite [BD) est la bissectrice de l'angle ABC, elle le partage en deux angles égaux : ABD = DBC = ABC / 2.",
+   "say": {
+    "ar": [
+     {
+      "fr": "La bissectrice"
+     },
+     {
+      "ar": " تقسم "
+     },
+     {
+      "fr": "l’angle"
+     },
+     {
+      "ar": " على زوز "
+     },
+     {
+      "fr": "angles"
+     },
+     {
+      "ar": " متساويين."
+     }
+    ],
+    "math": "\\widehat{ABD} = \\widehat{DBC} = \\frac{\\widehat{ABC}}{2}",
+    "simple": "La bissectrice coupe l'angle en deux moitiés égales."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "[BD) bissectrice de ang(ABC)"
+    ],
+    "gives": [
+     "ang(ABD) = ang(DBC) = ang(ABC)/2"
+    ]
+   },
+   "used": [
+    "1s-ang-1 2a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.bissectrice-reciproque",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Reconnaître une bissectrice",
+   "card": "Si le point D est tel que les angles ABD et DBC sont égaux et que leur somme est l'angle ABC, alors [BD) est la bissectrice de l'angle ABC.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "la demi-droite"
+     },
+     {
+      "ar": " تقسم "
+     },
+     {
+      "fr": "l’angle"
+     },
+     {
+      "ar": " على زوز "
+     },
+     {
+      "fr": "angles"
+     },
+     {
+      "ar": " متساويين، هي "
+     },
+     {
+      "fr": "la bissectrice"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{ABD} = \\widehat{DBC} = \\frac{\\widehat{ABC}}{2} \\Rightarrow [BD) \\text{ bissectrice}",
+    "simple": "Une demi-droite qui coupe l'angle en deux moitiés égales est sa bissectrice."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "ang(ABD) = ang(DBC) = ang(ABC)/2"
+    ],
+    "gives": [
+     "[BD) bissectrice de ang(ABC)"
+    ]
+   },
+   "used": [
+    "1s-ang-1 5b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.isocele-angles",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Angles à la base d'un triangle isocèle",
+   "card": "Si le triangle ABC est isocèle en A, ses angles à la base ABC et ACB sont égaux.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un triangle isocèle"
+     },
+     {
+      "ar": " عندو "
+     },
+     {
+      "fr": "les angles à la base"
+     },
+     {
+      "ar": " متساويين."
+     }
+    ],
+    "math": "AB = AC \\Rightarrow \\widehat{ABC} = \\widehat{ACB}",
+    "simple": "Dans un triangle isocèle, les deux angles de la base sont égaux."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "ABC isocèle en A"
+    ],
+    "gives": [
+     "ang(ABC) = ang(ACB)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.deux-angles-isocele",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Deux angles égaux : isocèle",
+   "card": "Si un triangle ABC a deux angles égaux ABC et ACB, alors il est isocèle en A : AB = AC.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un triangle"
+     },
+     {
+      "ar": " عندو زوز "
+     },
+     {
+      "fr": "angles"
+     },
+     {
+      "ar": " متساويين يكون "
+     },
+     {
+      "fr": "isocèle"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{ABC} = \\widehat{ACB} \\Rightarrow AB = AC",
+    "simple": "Un triangle qui a deux angles égaux est isocèle."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "ang(ABC) = ang(ACB)"
+    ],
+    "gives": [
+     "ABC isocèle en A",
+     "AB = AC"
+    ]
+   },
+   "used": [
+    "1s-ang-1 3a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.thales",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Théorème de Thalès",
+   "card": "Soit ABC un triangle, M un point de la droite (AB) et N un point de la droite (AC). Si (MN) // (BC), alors AM/AB = AN/AC = MN/BC (dans le triangle, dans son prolongement ou en papillon).",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "la droite parallèle"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "un côté"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les rapports"
+     },
+     {
+      "ar": " يوليو متساويين."
+     }
+    ],
+    "math": "(MN) \\parallel (BC) \\Rightarrow \\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}",
+    "simple": "Une parallèle à un côté donne trois rapports égaux."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "M",
+     "B",
+     "N",
+     "C"
+    ],
+    "conditions": [
+     "M ∈ (AB)",
+     "N ∈ (AC)",
+     "(MN) // (BC)"
+    ],
+    "gives": [
+     "AM/AB = AN/AC = MN/BC"
+    ]
+   },
+   "used": [
+    "1s-thales-2 2a",
+    "1s-thales-2 3b",
+    "1s-thales-2 3c",
+    "1s-thales-2 4b"
+   ],
+   "count": 4,
+   "reviewed": false
+  },
+  {
+   "id": "gl.thales-reciproque",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Réciproque de Thalès",
+   "card": "Soit ABC un triangle, M un point de (AB) et N un point de (AC). Si les points A, M, B et A, N, C sont dans le même ordre et si AM/AB = AN/AC, alors (MN) // (BC).",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "les rapports"
+     },
+     {
+      "ar": " متساويين و "
+     },
+     {
+      "fr": "les points"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "le même ordre"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les droites"
+     },
+     {
+      "ar": " يكونو "
+     },
+     {
+      "fr": "parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\frac{AM}{AB} = \\frac{AN}{AC} \\Rightarrow (MN) \\parallel (BC)",
+    "simple": "Deux rapports égaux, dans le même ordre, donnent une parallèle."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "M",
+     "B",
+     "N",
+     "C"
+    ],
+    "conditions": [
+     "A, M, B et A, N, C dans le même ordre",
+     "AM/AB = AN/AC"
+    ],
+    "gives": [
+     "(MN) // (BC)"
+    ]
+   },
+   "used": [
+    "1s-thales-2 4a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.droite-milieux",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Droite des milieux",
+   "card": "Dans un triangle ABC, si M est le milieu de [AB] et N le milieu de [AC], alors (MN) // (BC) et MN = BC / 2.",
+   "say": {
+    "ar": [
+     {
+      "fr": "La droite"
+     },
+     {
+      "ar": " اللي تجمع "
+     },
+     {
+      "fr": "les milieux"
+     },
+     {
+      "ar": " متاع زوز "
+     },
+     {
+      "fr": "côtés parallèle"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "le troisième côté"
+     },
+     {
+      "ar": " وطولها النصّ."
+     }
+    ],
+    "math": "M = A*B,\\ N = A*C \\Rightarrow (MN) \\parallel (BC),\\ MN = \\frac{BC}{2}",
+    "simple": "La droite des milieux de deux côtés est parallèle au troisième, et deux fois plus courte."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "M = A*B",
+     "N = A*C"
+    ],
+    "gives": [
+     "(MN) // (BC)",
+     "MN = BC/2"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.droite-milieux-reciproque",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Réciproque de la droite des milieux",
+   "card": "Dans un triangle ABC, la droite qui passe par le milieu M de [AB] et qui est parallèle à (BC) coupe [AC] en son milieu.",
+   "say": {
+    "ar": [
+     {
+      "fr": "La droite"
+     },
+     {
+      "ar": " اللي تتعدّى من "
+     },
+     {
+      "fr": "le milieu"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "un côté"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "parallèle"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "un autre côté"
+     },
+     {
+      "ar": " تقصّ "
+     },
+     {
+      "fr": "le troisième"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "son milieu"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "M = A*B,\\ (MN) \\parallel (BC) \\Rightarrow N = A*C",
+    "simple": "Par le milieu d'un côté, la parallèle à un autre côté coupe le troisième en son milieu."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "M = A*B",
+     "N ∈ (AC)",
+     "(MN) // (BC)"
+    ],
+    "gives": [
+     "N = A*C"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.pythagore",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Théorème de Pythagore",
+   "card": "Si le triangle ABC est rectangle en A, alors BC² = AB² + AC².",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un triangle rectangle"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "le carré de l’hypoténuse"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "la somme des carrés"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "les deux autres côtés"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{BAC} = 90^\\circ \\Rightarrow BC^2 = AB^2 + AC^2",
+    "simple": "Dans un triangle rectangle, le carré de l'hypoténuse est la somme des carrés des deux autres côtés."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "ABC rectangle en A"
+    ],
+    "gives": [
+     "BC^2 = AB^2 + AC^2"
+    ]
+   },
+   "used": [
+    "1s-thales-2 1b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.pythagore-reciproque",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Réciproque de Pythagore",
+   "card": "Si dans un triangle ABC on a BC² = AB² + AC², alors le triangle ABC est rectangle en A.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "le carré du plus grand côté"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "la somme des carrés"
+     },
+     {
+      "ar": " متاع الزوز الآخرين، "
+     },
+     {
+      "fr": "le triangle"
+     },
+     {
+      "ar": " يكون "
+     },
+     {
+      "fr": "rectangle"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "BC^2 = AB^2 + AC^2 \\Rightarrow \\widehat{BAC} = 90^\\circ",
+    "simple": "Si le plus grand carré est la somme des deux autres, le triangle est rectangle."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "BC^2 = AB^2 + AC^2"
+    ],
+    "gives": [
+     "ABC rectangle en A"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.relations-metriques",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Relations métriques",
+   "card": "Si le triangle ABC est rectangle en A et H est le pied de la hauteur issue de A, alors AB² = BH × BC, AC² = CH × CB, AH² = HB × HC et AH × BC = AB × AC.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un triangle rectangle"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "sa hauteur"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "les relations métriques"
+     },
+     {
+      "ar": " بين "
+     },
+     {
+      "fr": "les côtés"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "la hauteur"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "AB^2 = BH \\cdot BC,\\quad AH^2 = HB \\cdot HC,\\quad AH \\cdot BC = AB \\cdot AC",
+    "simple": "Dans un triangle rectangle, la hauteur donne des produits égaux entre les longueurs."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "H"
+    ],
+    "conditions": [
+     "ABC rectangle en A",
+     "H ∈ (BC)",
+     "(AH) ⟂ (BC)"
+    ],
+    "gives": [
+     "AB^2 = BH*BC",
+     "AC^2 = CH*CB",
+     "AH^2 = HB*HC",
+     "AH*BC = AB*AC"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.angle-inscrit",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Angle inscrit et angle au centre",
+   "card": "Si A, B et M sont sur un cercle de centre O, M et O étant du même côté de (AB), alors l'angle inscrit AMB est la moitié de l'angle au centre AOB.",
+   "say": {
+    "ar": [
+     {
+      "fr": "L’angle inscrit"
+     },
+     {
+      "ar": " هو نصّ "
+     },
+     {
+      "fr": "l’angle au centre"
+     },
+     {
+      "ar": " اللي يشدّ نفس "
+     },
+     {
+      "fr": "l’arc"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{AMB} = \\frac{\\widehat{AOB}}{2}",
+    "simple": "Un angle inscrit vaut la moitié de l'angle au centre qui intercepte le même arc."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "M",
+     "O"
+    ],
+    "conditions": [
+     "OA = OB = OM",
+     "M et O du même côté de (AB)"
+    ],
+    "gives": [
+     "ang(AMB) = ang(AOB)/2"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.inscrits-meme-arc",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Angles inscrits interceptant le même arc",
+   "card": "Si A, B, M et N sont sur un même cercle, M et N étant du même côté de (AB), alors les angles inscrits AMB et ANB sont égaux.",
+   "say": {
+    "ar": [
+     {
+      "ar": "زوز "
+     },
+     {
+      "fr": "angles inscrits"
+     },
+     {
+      "ar": " يشدّو نفس "
+     },
+     {
+      "fr": "l’arc"
+     },
+     {
+      "ar": " يكونو متساويين."
+     }
+    ],
+    "math": "\\widehat{AMB} = \\widehat{ANB}",
+    "simple": "Deux angles inscrits qui interceptent le même arc sont égaux."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "A, B, M, N cocycliques",
+     "M et N du même côté de (AB)"
+    ],
+    "gives": [
+     "ang(AMB) = ang(ANB)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.cercle-diametre",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Cercle de diamètre [AB]",
+   "card": "Si M est un point, distinct de A et de B, du cercle de diamètre [AB], alors le triangle AMB est rectangle en M.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "le point"
+     },
+     {
+      "ar": " على "
+     },
+     {
+      "fr": "le cercle"
+     },
+     {
+      "ar": " اللي "
+     },
+     {
+      "fr": "son diamètre"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "le segment"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "l’angle"
+     },
+     {
+      "ar": " يكون "
+     },
+     {
+      "fr": "droit"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "OM = OA,\\ O = A*B \\Rightarrow \\widehat{AMB} = 90^\\circ",
+    "simple": "Un point du cercle de diamètre [AB] voit [AB] sous un angle droit."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "M",
+     "O"
+    ],
+    "conditions": [
+     "O = A*B",
+     "OM = OA"
+    ],
+    "gives": [
+     "AMB rectangle en M"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.cercle-diametre-reciproque",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Triangle rectangle et cercle circonscrit",
+   "card": "Si le triangle AMB est rectangle en M, alors M est sur le cercle de diamètre [AB] : le milieu O de [AB] vérifie OM = OA = OB.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un triangle rectangle"
+     },
+     {
+      "ar": " ينحطّ في "
+     },
+     {
+      "fr": "le cercle"
+     },
+     {
+      "ar": " اللي "
+     },
+     {
+      "fr": "son diamètre"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "l’hypoténuse"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{AMB} = 90^\\circ \\Rightarrow OM = OA = OB",
+    "simple": "Le sommet de l'angle droit est sur le cercle qui a l'hypoténuse pour diamètre."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "M",
+     "O"
+    ],
+    "conditions": [
+     "AMB rectangle en M",
+     "O = A*B"
+    ],
+    "gives": [
+     "OM = OA = OB"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.mediatrice-equidistant",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Un point de la médiatrice",
+   "card": "Si la droite (MN) est la médiatrice du segment [AB], alors chacun de ses points est à égale distance de A et de B : MA = MB.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كل "
+     },
+     {
+      "fr": "point"
+     },
+     {
+      "ar": " على "
+     },
+     {
+      "fr": "la médiatrice"
+     },
+     {
+      "ar": " بعيد نفس البعد على "
+     },
+     {
+      "fr": "les deux extrémités"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "M \\in \\mathrm{méd}[AB] \\Rightarrow MA = MB",
+    "simple": "Un point de la médiatrice est à la même distance des deux extrémités."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "(MN) médiatrice de [AB]"
+    ],
+    "gives": [
+     "MA = MB",
+     "NA = NB",
+     "(MN) ⟂ (AB)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.mediatrice-deux-points",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Deux points équidistants : la médiatrice",
+   "card": "Si deux points distincts M et N sont chacun à égale distance de A et de B, alors la droite (MN) est la médiatrice de [AB] ; en particulier (MN) ⟂ (AB).",
+   "say": {
+    "ar": [
+     {
+      "ar": "زوز "
+     },
+     {
+      "fr": "points"
+     },
+     {
+      "ar": " كل واحد بعيد نفس البعد على "
+     },
+     {
+      "fr": "les deux extrémités"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "la droite"
+     },
+     {
+      "ar": " اللي تجمعهم هي "
+     },
+     {
+      "fr": "la médiatrice"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "MA = MB,\\ NA = NB \\Rightarrow (MN) = \\mathrm{méd}[AB]",
+    "simple": "Deux points à égale distance de A et de B donnent la médiatrice de [AB]."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "MA = MB",
+     "NA = NB"
+    ],
+    "gives": [
+     "(MN) médiatrice de [AB]",
+     "(MN) ⟂ (AB)"
+    ]
+   },
+   "used": [
+    "1s-ang-1 5b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.centre-gravite",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Centre de gravité aux deux tiers",
+   "card": "Le centre de gravité G d'un triangle ABC est sur chaque médiane, aux deux tiers à partir du sommet : si I est le milieu de [BC], alors AG = (2/3) AI.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le centre de gravité"
+     },
+     {
+      "ar": " على "
+     },
+     {
+      "fr": "la médiane"
+     },
+     {
+      "ar": "، في "
+     },
+     {
+      "fr": "les deux tiers"
+     },
+     {
+      "ar": " من "
+     },
+     {
+      "fr": "le sommet"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "I = B*C \\Rightarrow AG = \\frac{2}{3} AI",
+    "simple": "Le centre de gravité est sur chaque médiane, aux deux tiers depuis le sommet."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "G",
+     "I"
+    ],
+    "conditions": [
+     "G centre de gravité de ABC",
+     "I = B*C"
+    ],
+    "gives": [
+     "A, G, I alignés",
+     "AG = 2/3*AI"
+    ]
+   },
+   "used": [
+    "1s-thales-3 4d"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.parallelogramme-cotes",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Côtés opposés parallèles : parallélogramme",
+   "card": "Un quadrilatère ABCD dont les côtés opposés sont parallèles, (AB) // (CD) et (BC) // (AD), est un parallélogramme.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un quadrilatère"
+     },
+     {
+      "ar": " اللي "
+     },
+     {
+      "fr": "ses côtés opposés parallèles"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "un parallélogramme"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "(AB) \\parallel (CD),\\ (BC) \\parallel (AD) \\Rightarrow ABCD \\text{ parallélogramme}",
+    "simple": "Côtés opposés parallèles deux à deux : c'est un parallélogramme."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "(AB) // (CD)",
+     "(BC) // (AD)"
+    ],
+    "gives": [
+     "ABCD parallélogramme"
+    ]
+   },
+   "used": [
+    "1s-ang-1 4b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.parallelogramme-cotes-egaux",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Deux côtés opposés parallèles et de même longueur : parallélogramme",
+   "card": "Un quadrilatère non croisé ABCD qui a deux côtés opposés parallèles et de même longueur, (AB) // (DC) et AB = DC, est un parallélogramme.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un quadrilatère non croisé"
+     },
+     {
+      "ar": " عندو زوز "
+     },
+     {
+      "fr": "côtés opposés parallèles"
+     },
+     {
+      "ar": " و عندهم نفس "
+     },
+     {
+      "fr": "la longueur"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "un parallélogramme"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "(AB) \\parallel (DC),\\ AB = DC \\Rightarrow ABCD \\text{ parallélogramme}",
+    "simple": "Deux côtés opposés parallèles et de même longueur, sans croisement : c'est un parallélogramme."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "(AB) // (DC)",
+     "AB = DC",
+     "A et C de part et d'autre de (BD)"
+    ],
+    "gives": [
+     "ABCD parallélogramme"
+    ]
+   },
+   "used": [
+    "1s-thales-3 3c"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.parallelogramme-diagonales",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Diagonales de même milieu",
+   "card": "Un quadrilatère ABCD dont les diagonales [AC] et [BD] ont le même milieu est un parallélogramme.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un quadrilatère"
+     },
+     {
+      "ar": " اللي "
+     },
+     {
+      "fr": "ses diagonales"
+     },
+     {
+      "ar": " عندهم نفس "
+     },
+     {
+      "fr": "le milieu"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "un parallélogramme"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "I = A*C = B*D \\Rightarrow ABCD \\text{ parallélogramme}",
+    "simple": "Des diagonales qui se coupent en leur milieu : c'est un parallélogramme."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "I"
+    ],
+    "conditions": [
+     "I = A*C",
+     "I = B*D"
+    ],
+    "gives": [
+     "ABCD parallélogramme"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.parallelogramme-proprietes",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Propriétés d'un parallélogramme",
+   "card": "Si ABCD est un parallélogramme, ses côtés opposés sont parallèles et de même longueur, et ses diagonales ont le même milieu.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un parallélogramme"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "les côtés opposés parallèles"
+     },
+     {
+      "ar": " وعندهم نفس الطول."
+     }
+    ],
+    "math": "ABCD \\text{ parallélogramme} \\Rightarrow AB = CD,\\ BC = AD",
+    "simple": "Dans un parallélogramme, les côtés opposés sont parallèles et de même longueur."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "ABCD parallélogramme"
+    ],
+    "gives": [
+     "AB = CD",
+     "BC = AD",
+     "(AB) // (CD)",
+     "(BC) // (AD)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.losange",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Parallélogramme et deux côtés consécutifs égaux",
+   "card": "Un parallélogramme ABCD qui a deux côtés consécutifs égaux, AB = BC, est un losange.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un parallélogramme"
+     },
+     {
+      "ar": " عندو زوز "
+     },
+     {
+      "fr": "côtés consécutifs"
+     },
+     {
+      "ar": " متساويين هو "
+     },
+     {
+      "fr": "un losange"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "ABCD \\text{ parallélogramme},\\ AB = BC \\Rightarrow ABCD \\text{ losange}",
+    "simple": "Un parallélogramme avec deux côtés consécutifs égaux est un losange."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "ABCD parallélogramme",
+     "AB = BC"
+    ],
+    "gives": [
+     "ABCD losange"
+    ]
+   },
+   "used": [
+    "1s-ang-1 4b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.losange-proprietes",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Propriétés d'un losange",
+   "card": "Si ABCD est un losange, ses quatre côtés sont égaux et ses diagonales sont perpendiculaires et se coupent en leur milieu.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un losange"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "les quatre côtés"
+     },
+     {
+      "ar": " متساويين و "
+     },
+     {
+      "fr": "les diagonales perpendiculaires"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "ABCD \\text{ losange} \\Rightarrow (AC) \\perp (BD)",
+    "simple": "Un losange a quatre côtés égaux et des diagonales perpendiculaires."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "ABCD losange"
+    ],
+    "gives": [
+     "AB = BC = CD = DA",
+     "(AC) ⟂ (BD)"
+    ]
+   },
+   "used": [
+    "1s-ang-1 5a",
+    "1s-ang-1 5b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "gl.rectangle",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Parallélogramme avec un angle droit",
+   "card": "Un parallélogramme ABCD qui a un angle droit, (AB) ⟂ (BC), est un rectangle.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un parallélogramme"
+     },
+     {
+      "ar": " عندو "
+     },
+     {
+      "fr": "un angle droit"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "un rectangle"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "ABCD \\text{ parallélogramme},\\ (AB) \\perp (BC) \\Rightarrow ABCD \\text{ rectangle}",
+    "simple": "Un parallélogramme avec un angle droit est un rectangle."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "ABCD parallélogramme",
+     "(AB) ⟂ (BC)"
+    ],
+    "gives": [
+     "ABCD rectangle"
+    ]
+   },
+   "used": [
+    "1s-thales-2 4b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "gl.carre",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Losange avec un angle droit",
+   "card": "Un losange ABCD qui a un angle droit, (AB) ⟂ (BC), est un carré.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un losange"
+     },
+     {
+      "ar": " عندو "
+     },
+     {
+      "fr": "un angle droit"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "un carré"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "ABCD \\text{ losange},\\ (AB) \\perp (BC) \\Rightarrow ABCD \\text{ carré}",
+    "simple": "Un losange avec un angle droit est un carré."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "ABCD losange",
+     "(AB) ⟂ (BC)"
+    ],
+    "gives": [
+     "ABCD carré"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.regle-parallelogramme",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Règle du parallélogramme",
+   "card": "Si A, B, C ne sont pas alignés : →AB + →AC = →AD équivaut à « ABDC est un parallélogramme ».",
+   "say": {
+    "ar": [
+     {
+      "ar": "كي نجمعو زوز "
+     },
+     {
+      "fr": "vecteurs"
+     },
+     {
+      "ar": " يبداو من نفس "
+     },
+     {
+      "fr": "le point"
+     },
+     {
+      "ar": "، نلقاو "
+     },
+     {
+      "fr": "la diagonale"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "le parallélogramme"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AD} \\iff ABDC \\text{ parallélogramme}",
+    "simple": "Deux vecteurs qui partent du même point : leur somme est la diagonale du parallélogramme."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [],
+    "gives": [
+     "ABDC parallélogramme"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.vecteurs-egaux-parallelogramme",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Vecteurs égaux et parallélogramme",
+   "card": "→AB = →DC équivaut à « ABCD est un parallélogramme » (éventuellement aplati).",
+   "say": {
+    "ar": [
+     {
+      "ar": "كي يكونو زوز "
+     },
+     {
+      "fr": "vecteurs"
+     },
+     {
+      "ar": " كيف كيف، "
+     },
+     {
+      "fr": "le quadrilatère"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "un parallélogramme"
+     },
+     {
+      "ar": ". رد بالك من ترتيب الحروف."
+     }
+    ],
+    "math": "\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD \\text{ parallélogramme}",
+    "simple": "Deux vecteurs égaux font un parallélogramme. Attention à l'ordre des lettres."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [],
+    "gives": [
+     "ABCD parallélogramme"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.milieu-vecteurs",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Milieu et vecteurs",
+   "card": "I est le milieu de [AB] équivaut à →IA + →IB = →0, et aussi à →AB = 2→AI.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le milieu"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "le point"
+     },
+     {
+      "ar": " اللي الزوز "
+     },
+     {
+      "fr": "vecteurs"
+     },
+     {
+      "ar": " منّو للطرفين مجموعهم "
+     },
+     {
+      "fr": "le vecteur nul"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "I = A*B \\iff \\overrightarrow{IA} + \\overrightarrow{IB} = \\overrightarrow{0} \\iff \\overrightarrow{AB} = 2\\overrightarrow{AI}",
+    "simple": "Le milieu : les deux vecteurs vers les bouts s'annulent."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "I"
+    ],
+    "conditions": [],
+    "gives": [
+     "I = A*B"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.colineaires-paralleles",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Vecteurs colinéaires, droites parallèles",
+   "card": "Si →CD = k→AB avec k un réel non nul, alors les droites (AB) et (CD) sont parallèles.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كي يكون "
+     },
+     {
+      "fr": "un vecteur"
+     },
+     {
+      "ar": " يساوي عدد ضرب "
+     },
+     {
+      "fr": "un autre vecteur"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les droites"
+     },
+     {
+      "ar": " متاعهم "
+     },
+     {
+      "fr": "parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\overrightarrow{CD} = k\\overrightarrow{AB} \\Rightarrow (AB) \\parallel (CD)",
+    "simple": "Un vecteur égal à un nombre fois un autre : leurs droites sont parallèles."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [],
+    "gives": [
+     "(AB) // (CD)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.colineaires-alignes",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Vecteurs colinéaires, points alignés",
+   "card": "Si →AC = k→AB avec k un réel, alors les points A, B et C sont alignés.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كي يبداو زوز "
+     },
+     {
+      "fr": "vecteurs colinéaires"
+     },
+     {
+      "ar": " من نفس "
+     },
+     {
+      "fr": "le point"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les points"
+     },
+     {
+      "ar": " الكل "
+     },
+     {
+      "fr": "alignés"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\overrightarrow{AC} = k\\overrightarrow{AB} \\Rightarrow A, B, C \\text{ alignés}",
+    "simple": "Deux vecteurs colinéaires qui partent du même point : les trois points sont alignés."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [],
+    "gives": [
+     "A, B, C alignés"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.al-kashi",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Théorème d'Al-Kashi",
+   "card": "Dans un triangle ABC : BC² = AB² + AC² − 2 →AB·→AC = AB² + AC² − 2 × AB × AC × cos(BAC).",
+   "say": {
+    "ar": [
+     {
+      "ar": "في كل "
+     },
+     {
+      "fr": "triangle"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "le carré d'un côté"
+     },
+     {
+      "ar": " نحسبوه بالزوز الآخرين و "
+     },
+     {
+      "fr": "le produit scalaire"
+     },
+     {
+      "ar": " متاعهم."
+     }
+    ],
+    "math": "BC^2 = AB^2 + AC^2 - 2\\,\\overrightarrow{AB}\\cdot\\overrightarrow{AC}",
+    "simple": "Le carré d'un côté se calcule avec les deux autres côtés et leur produit scalaire."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [],
+    "gives": [
+     "BC^2 = AB^2 + AC^2 - 2*AB*AC*cos(ang(BAC)*pi/180)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.mediane",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Théorème de la médiane",
+   "card": "Si I est le milieu de [BC], alors AB² + AC² = 2 AI² + BC²/2.",
+   "say": {
+    "ar": [
+     {
+      "fr": "La médiane"
+     },
+     {
+      "ar": " تربط "
+     },
+     {
+      "fr": "la somme des carrés"
+     },
+     {
+      "ar": " متاع زوز "
+     },
+     {
+      "fr": "côtés"
+     },
+     {
+      "ar": " بـ"
+     },
+     {
+      "fr": "la médiane"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "le troisième côté"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "I = B*C \\Rightarrow AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}",
+    "simple": "La médiane relie la somme des carrés de deux côtés au troisième côté."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "I"
+    ],
+    "conditions": [
+     "I = B*C"
+    ],
+    "gives": [
+     "AB^2 + AC^2 = 2*AI^2 + BC^2/2"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.projete-produit-scalaire",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Produit scalaire et projeté orthogonal",
+   "card": "Si K est le projeté orthogonal de C sur (AB), alors →AB·→AC = →AB·→AK : c'est AB × AK quand →AK et →AB ont le même sens, et −AB × AK sinon.",
+   "say": {
+    "ar": [
+     {
+      "ar": "نبدّلو "
+     },
+     {
+      "fr": "le vecteur"
+     },
+     {
+      "ar": " بـ"
+     },
+     {
+      "fr": "son projeté orthogonal"
+     },
+     {
+      "ar": " على "
+     },
+     {
+      "fr": "la droite"
+     },
+     {
+      "ar": " متاع الآخر."
+     }
+    ],
+    "math": "K \\text{ projeté de } C \\text{ sur } (AB) \\Rightarrow \\overrightarrow{AB}\\cdot\\overrightarrow{AC} = \\overrightarrow{AB}\\cdot\\overrightarrow{AK}",
+    "simple": "On remplace un vecteur par son projeté orthogonal sur la droite de l'autre."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "K"
+    ],
+    "conditions": [
+     "K ∈ (AB)",
+     "(CK) ⊥ (AB)"
+    ],
+    "gives": [
+     "AK = AC*abs(cos(ang(BAC)*pi/180))"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  }
+ ]
+}
+
+===== FILE: src/method/words.ts =====
+/**
+ * Scans for the strings a student reads in a method block (D41, addendum A1
+ * and E (21)). Pure; used by the loader on authored content, by the i18n test
+ * on the method keys and by the tests on planted bad strings.
+ *
+ *  - `banned_word`: "part" / "combine" (and their French and Arabic
+ *    equivalents) hand out the decomposition of "count favourable".
+ *  - header strings (now / why / next, the opening card) also forbid
+ *    `digit` and `math` (so never a value) and `how_word` (the how inside
+ *    "count": orderings, factorial, choose).
+ */
+import type { Rich } from '../content/schema';
+
+export type WordIssue = 'banned_word' | 'how_word' | 'digit' | 'math';
+
+/** Alef forms and hamza unified, diacritics and tatweel dropped. */
+export function normaliseArabic(s: string): string {
+  return s
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627');
+}
+
+const norm = (s: string): string => normaliseArabic(s).toLowerCase();
+
+/** Whole words, compared after normalisation (a prefix «ال» is also tried). */
+const BANNED_FR = [
+  'partie',
+  'parties',
+  'combiner',
+  'combine',
+  'combinent',
+  'combinez',
+];
+const BANNED_AR = ['جزء', 'اجزاء', 'جزءين', 'نجمعو', 'نجمع', 'تجميع'];
+const HOW_FR = [
+  'factorielle',
+  'combinaison',
+  'combinaisons',
+  'parmi',
+  'arrangements',
+];
+const HOW_AR = ['الترتيبات', 'ترتيبات', 'تاليف', 'التاليف', 'مضروب', 'عاملي'];
+
+const words = (s: string): string[] =>
+  norm(s)
+    .split(/[^a-zà-ÿ؀-ۿ]+/)
+    .filter(Boolean);
+const stripAl = (w: string): string => (w.startsWith('ال') ? w.slice(2) : w);
+const hits = (text: string, list: readonly string[]): boolean => {
+  const set = new Set(list.map(norm));
+  return words(text).some(w => set.has(w) || set.has(stripAl(w)));
+};
+
+/** All the text of a Rich, runs joined, math apart. */
+export function richPlain(r: Rich): { text: string; math: string | undefined } {
+  const ar = (r.ar ?? []).map(run => ('ar' in run ? run.ar : run.fr)).join(' ');
+  return { text: [ar, r.fr ?? ''].join(' ').trim(), math: r.math };
+}
+
+export function studentFacingIssues(
+  r: Rich,
+  opts: { header?: boolean } = {},
+): WordIssue[] {
+  const { text, math } = richPlain(r);
+  const out = new Set<WordIssue>();
+  if (hits(text, BANNED_FR) || hits(text, BANNED_AR)) {
+    out.add('banned_word');
+  }
+  if (opts.header) {
+    if (/[0-9٠-٩]/.test(text)) {
+      out.add('digit');
+    }
+    if (math !== undefined || /[=+×÷!]|C_|\\/.test(text)) {
+      out.add('math');
+    }
+    if (hits(text, HOW_FR) || hits(text, HOW_AR)) {
+      out.add('how_word');
+    }
+  }
+  return [...out];
+}
+
+===== FILE: src/content/clarity.ts =====
+/**
+ * Words a student did not understand in the explanations (owner, 2026-11-25,
+ * after the retest of «Logarithme, asymptote et tangente»,
+ * docs/ux-test-2026-11-25-ln/REPORT.md, C4): images (« they fight », « it
+ * wins »), standard Arabic, made-up names, and French nouns that stand for a
+ * symbol he could simply see. Each comes with what to write instead.
+ *
+ * Content only (exercises, misconceptions, maps, help): the AI's own list of
+ * non-Tunisian forms is `src/ai/prompt/lexicon.ts`, kept apart so the AI
+ * prompts do not move. reviewed: false (the owner and a Tunisian teacher
+ * extend it).
+ */
+import type { ExerciseSubject } from './schema';
+
+export interface UnclearWord {
+  /** What the check names. */
+  word: string;
+  /** What to write instead. */
+  use: string;
+  /** Found in a derja run (`ar`) or in a French run inside a derja sentence (`fr`). */
+  in: 'ar' | 'fr';
+  re: RegExp;
+  /**
+   * Only in these subjects: in probability « يربح » is the player who wins
+   * a game, « القطع » can be coins, « la variable » the random variable.
+   */
+  only?: ExerciseSubject;
+}
+
+/** و ف ب ل ك ال glued in front of a derja word. */
+const PREFIX = '(?:ال|بال|وال|فال|لل|و|ف|ب|ل|ك)?';
+const LETTER = 'ء-ي';
+const arWord = (stem: string) =>
+  new RegExp(`(^|[^${LETTER}])${PREFIX}${stem}(?![${LETTER}])`);
+
+/** Only the noun with its article («المعادلة», «في المعادلة»), not «معادلة» alone. */
+const definite = (stem: string) =>
+  new RegExp(
+    `(^|[^${LETTER}])(?:ال|بال|وال|فال|كال|لل|ولل|وبال)${stem}(?![${LETTER}])`,
+  );
+
+/**
+ * Math nouns said in French (owner, D122): Arabic stem, its name, the French
+ * run. «الخط», «العلامة», «الحدث», «الفرع», «العقدة» are left out: they have
+ * other meanings (a fraction bar, a tick, a branch of something).
+ */
+const FRENCH_NOUNS: readonly (readonly [string, string, string])[] = [
+  ['معادل[ةه]', 'المعادلة', "l'équation"],
+  ['متراجح[ةه]', 'المتراجحة', "l'inéquation"],
+  ['قيم[ةه]?', 'القيمة / القيم', 'la valeur / les valeurs'],
+  ['جدول', 'الجدول', 'le tableau'],
+  ['جداء', 'الجداء', 'le produit'],
+  ['مجال', 'المجال', "l'intervalle"],
+  ['ميل', 'الميل', 'le coefficient directeur'],
+  ['مربع(?:ات)?', 'المربّع', 'le carré'],
+  ['منحنى', 'المنحنى', 'la courbe'],
+  ['نقط[ةه]', 'النقطة', 'le point'],
+  ['جذر', 'الجذر', 'la racine'],
+  ['قوس', 'القوس', 'la parenthèse'],
+  ['احتمال', 'الاحتمال', 'la probabilité'],
+  ['شجر[ةه]', 'الشجرة', "l'arbre"],
+  ['تيراج(?:ات)?', 'التيراج', 'le tirage / les tirages'],
+];
+
+export const UNCLEAR_WORDS: readonly UnclearWord[] = [
+  {
+    word: 'القطع / قطعة',
+    use: '« le terme » / « les termes » (fr run), or the terms as math on their own line',
+    in: 'ar',
+    re: arWord('قطع[ةه]?'),
+    only: 'analysis',
+  },
+  {
+    word: 'يتعاركو',
+    use: 'what it means: « forme indéterminée » (fr run), we cannot conclude yet',
+    in: 'ar',
+    re: arWord('[يتن]?تعارك[وا]?'),
+  },
+  {
+    word: 'يربح',
+    use: '« croît plus vite » (fr run), or شكون يكبر أسرع',
+    in: 'ar',
+    re: arWord('[يتن]?ربح[وا]?'),
+    only: 'analysis',
+  },
+  {
+    word: 'عامل مشترك',
+    use: '« on factorise par x » / « facteur commun » (fr run)',
+    in: 'ar',
+    re: /عامل\s+مشترك/,
+  },
+  {
+    word: 'ما لا نهاية / لا نهاية',
+    use: '« l’infini » (fr run), or +∞ / −∞ as math',
+    in: 'ar',
+    re: /لا\s*نهاي[ةه]/,
+  },
+  {
+    word: 'بلا حدّ',
+    use: 'the limit as math on its own line (→ −∞, → +∞)',
+    in: 'ar',
+    re: /بلا\s+حد/,
+  },
+  {
+    word: 'غامض',
+    use: '« indéterminée » (fr run)',
+    in: 'ar',
+    re: arWord('غامض[ةه]?'),
+  },
+  {
+    word: 'كتيبة',
+    use: '« l’écriture » / « la forme » (fr run), or the expression as math',
+    in: 'ar',
+    re: arWord('كتيب[ةه]'),
+  },
+  // Not Tunisian derja (owner, 2026-11-22, D107). `__tests__/derjaWords.test.js`
+  // keeps them out of the whole app at `npm run check`; listed here too so
+  // `check:exercise` names them while a new exercise is written.
+  {
+    word: 'الدالة',
+    use: '« la fonction » (fr run)',
+    in: 'ar',
+    re: arWord('دال[ةه]'),
+  },
+  {
+    word: 'الأُس / الأُسّي',
+    use: '« l’exposant » / « les exposants », « exponentielle » (fr run)',
+    in: 'ar',
+    re: arWord('[أا]س(?:س|ات|ي|ين|يين|ية)?'),
+  },
+  {
+    word: 'المتغيّر',
+    use: '« la variable » (fr run); in analysis, x itself as math',
+    in: 'ar',
+    re: arWord('متغير(?:ة|ات|ين)?'),
+  },
+  // The owner's word review (D122, 2026-11-30, docs/DERJA_PASS.md).
+  {
+    word: 'الفوق والتحت (a fraction)',
+    use: '« البسط والمقام » (« الفوق / التحت » only for above / below)',
+    in: 'ar',
+    re: /(?<!يقلب\s)الفوق\s+والتحت|التحت\s+والفوق/,
+  },
+  {
+    word: 'اللوطة (a fraction)',
+    use: '« المقام »',
+    in: 'ar',
+    re: definite('لوط[ةه]'),
+  },
+  {
+    word: 'الوصفة',
+    use: '« الطريقة » / « طريقتك »',
+    in: 'ar',
+    re: arWord('وصف(?:ة|ه|تك|تنا|تو|تها)'),
+  },
+  {
+    word: 'حمراء / بيضاء (one ball)',
+    use: '« حمرة » / « بيضة »',
+    in: 'ar',
+    re: arWord('(?:حمراء|بيضاء)'),
+  },
+  {
+    word: 'كي درسنا',
+    use: '« كي قرينا »',
+    in: 'ar',
+    re: arWord('درسنا'),
+  },
+  ...FRENCH_NOUNS.map(([stem, word, fr]) => ({
+    word,
+    use: `« ${fr} » (fr run; the Arabic around it agrees with the French gender)`,
+    in: 'ar' as const,
+    re: definite(stem),
+  })),
+  {
+    word: '« la variable » (for x)',
+    use: 'x itself, as math on its own line (« la variable aléatoire » is fine)',
+    in: 'fr',
+    re: /^\s*la variable\s*$/i,
+    only: 'analysis',
+  },
+  {
+    word: '« le logarithme » (for ln x)',
+    use: 'ln x itself, as math on its own line',
+    in: 'fr',
+    re: /^\s*le logarithme\s*$/i,
+    only: 'analysis',
+  },
+];
+
+/** Diacritics (shadda, fatha…) do not change a word. */
+const bare = (s: string) => s.replace(/[ً-ْٰ]/g, '');
+
+/**
+ * The derja runs and the French runs inside derja sentences of any content
+ * JSON: `{"ar": [{"ar": "…"}, {"fr": "…"}]}`. A Rich's own `fr` (the exam's
+ * French) is not a run of a derja sentence and is left out.
+ */
+export function derjaRuns(v: unknown): { ar: string[]; fr: string[] } {
+  const out = { ar: [] as string[], fr: [] as string[] };
+  const walk = (x: unknown): void => {
+    if (Array.isArray(x)) {
+      x.forEach(walk);
+      return;
+    }
+    if (!x || typeof x !== 'object') {
+      return;
+    }
+    for (const [k, val] of Object.entries(x)) {
+      if (k === 'ar' && Array.isArray(val)) {
+        for (const run of val) {
+          if (run && typeof run === 'object') {
+            const r = run as { ar?: unknown; fr?: unknown };
+            if (typeof r.ar === 'string') {
+              out.ar.push(r.ar);
+            }
+            if (typeof r.fr === 'string') {
+              out.fr.push(r.fr);
+            }
+          }
+        }
+      } else if (k === 'ar' && typeof val === 'string') {
+        out.ar.push(val);
+      } else {
+        walk(val);
+      }
+    }
+  };
+  walk(v);
+  return out;
+}
+
+/** Each unclear word found in these texts, how many times, and what to write instead. */
+export function unclearIn(
+  runs: { ar: readonly string[]; fr: readonly string[] },
+  subject?: string,
+): { word: string; use: string; count: number }[] {
+  return UNCLEAR_WORDS.filter(
+    w => w.only === undefined || w.only === subject,
+  ).flatMap(w => {
+    const texts = w.in === 'ar' ? runs.ar.map(bare) : runs.fr;
+    const count = texts.filter(t => w.re.test(t)).length;
+    return count > 0 ? [{ word: w.word, use: w.use, count }] : [];
+  });
+}
+
+/**
+ * The tutor's derja sentences and how many have their simple-French twin
+ * (D114): every `{"ar": [runs]}` sentence of a content file (one with the
+ * exam's French beside it too), the exercise's own title left out (a
+ * finding's or a map step's title counts).
+ */
+export function frenchTwins(v: unknown): { derja: number; twins: number } {
+  let derja = 0;
+  let twins = 0;
+  const walk = (x: unknown, root = false): void => {
+    if (Array.isArray(x)) {
+      x.forEach(y => walk(y));
+      return;
+    }
+    if (!x || typeof x !== 'object') {
+      return;
+    }
+    const o = x as Record<string, unknown>;
+    if (Array.isArray(o.ar)) {
+      derja += 1;
+      if (typeof o.simple === 'string') {
+        twins += 1;
+      }
+    }
+    for (const [k, val] of Object.entries(o)) {
+      // The exercise's own title is a name (D96), not a sentence of the tutor.
+      if (k !== 'ar' && !(root && k === 'title')) {
+        walk(val);
+      }
+    }
+  };
+  walk(v, true);
+  return { derja, twins };
+}
+
+===== FILE: src/ai/prompt/lexicon.ts =====
+/**
+ * Words and phrases that are not Tunisian (Moroccan, Algerian or standard
+ * Arabic forms the models drift to), each with the Tunisian form to use.
+ * One list for the tutor's instructions, the message check (verify) and the
+ * content lint test. «ماشي» alone is Tunisian (going); only «ماشي مشكل» is not.
+ * A `word` entry matches only as a whole word, with or without an attached
+ * و ف ب ل ال (so «مسودّة» and «يتساوواش» are not caught, «السود» is).
+ * «واش» and «سود» banned by the owner, 2026-10-30. reviewed: false (owner and
+ * a Tunisian teacher to extend it).
+ */
+export interface BannedPhrase {
+  phrase: string;
+  use: string;
+  word?: true;
+  /** Only as the number two before a noun («زوج كور»), not a pair («كل زوج»). */
+  count?: true;
+}
+
+export const BANNED_DARIJA: readonly BannedPhrase[] = [
+  { phrase: 'ماشي مشكل', use: 'موش مشكل' },
+  { phrase: 'لماذا', use: 'علاش' },
+  { phrase: 'اثنين', use: 'زوز' },
+  { phrase: 'شحال', use: 'قدّاش' },
+  { phrase: 'سحبة', use: 'تيراج' },
+  { phrase: 'نسحب', use: 'نجبدو' },
+  {
+    phrase: 'واش',
+    use: 'شنوّة for what, كان ... ولا لا for whether',
+    word: true,
+  },
+  { phrase: 'سود', use: 'كحل', word: true },
+  { phrase: 'سودة', use: 'كحلة', word: true },
+  { phrase: 'سوداء', use: 'كحلة', word: true },
+  // Moroccan "two" (found in our own pick feedback by the conductor dry run).
+  { phrase: 'جوج', use: 'زوز', word: true },
+  // "Two" before a noun, as the AI wrote it («نجبدو زوج كور»); «كل زوج» (each pair) is fine.
+  { phrase: 'زوج', use: 'زوز', count: true },
+];
+
+const ARABIC_LETTER = '\u0600-\u06FF';
+const wordPattern = (phrase: string): RegExp =>
+  new RegExp(
+    `(^|[^${ARABIC_LETTER}])(?:و|ف|ب|ل|ال|وال|بال|فال|لل)?${phrase}(?![${ARABIC_LETTER}])`,
+  );
+const PATTERNS = BANNED_DARIJA.map(b =>
+  b.word ? wordPattern(b.phrase) : null,
+);
+
+/** «زوج» as a number before a noun, not after «كل» (each pair). */
+function countBefore(phrase: string, text: string): boolean {
+  const re = new RegExp(
+    `(^|[^${ARABIC_LETTER}])${phrase}(?=\\s+[${ARABIC_LETTER}])`,
+    'g',
+  );
+  for (const m of text.matchAll(re)) {
+    const before = text.slice(0, m.index + m[1]!.length).trimEnd();
+    if (!/(^|\s)كل$/.test(before)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The banned phrases found in a text, with their Tunisian replacements. */
+export function bannedIn(text: string): BannedPhrase[] {
+  return BANNED_DARIJA.filter((b, i) => {
+    if (b.count) {
+      return countBefore(b.phrase, text);
+    }
+    const re = PATTERNS[i];
+    return re ? re.test(text) : text.includes(b.phrase);
+  });
+}
+
+/** The list as one prompt sentence. */
+export function bannedSentence(): string {
+  return `Never these non-Tunisian forms: ${BANNED_DARIJA.map(
+    b => `«${b.phrase}» (say «${b.use}»)`,
+  ).join(', ')}.`;
+}
+
+===== FILE: src/content/help/checks.ts =====
+/**
+ * The rules a help file must follow (schema.ts), as functions that return
+ * what is wrong (an empty list: fine). One place for them: the tests
+ * (help.test.ts) and the per-exercise check (`npm run check:exercise`) run
+ * the same rules, so a rule never passes in one and fails in the other.
+ * Each issue names the question and the step (`t1/mt1.c_path`) so it can be
+ * fixed where it is, without redoing the rest (docs/NEW_EXERCISE.md).
+ */
+import type { StudentAct } from '../../ai/checks/autoCheck';
+import { bannedIn } from '../../ai/prompt/lexicon';
+import { credit } from '../../ai/session/state';
+import { resolveSpec } from '../../components/registry';
+import {
+  act,
+  questionCtx,
+  startQuestion,
+  type QuestionCtx,
+} from '../../hybrid/conductor/conductor';
+import { isTouring } from '../../hybrid/tour/tour';
+import { parseLatexSubset } from '../../lesson/math/latexSubset';
+import { evalChain } from '../../method/lineChain';
+import { latexToPlain } from '../../tutor/verify';
+import { parseRat, sameRat } from '../../engine/rationalFormat';
+import { evaluateReal } from '../../engine/expression/evaluate';
+import { parseExpression } from '../../engine/expression/parse';
+import type { Fraction } from '../../engine/rational';
+import { stepKey, type LoadedExercise, type ResolvedAnswer } from '../loader';
+import { findRunIssues } from '../../lesson/rich/runs';
+import type { Rich } from '../schema';
+import {
+  QUESTIONS_PER_STEP,
+  type HelpFile,
+  type HelpQuestion,
+  type Kinds,
+  type Ladder,
+} from './schema';
+
+/** What the checks read: the exercise as loaded, its JSON, its help file. */
+export interface HelpInput {
+  loaded: LoadedExercise;
+  raw: unknown;
+  help: HelpFile;
+}
+
+/** The kinds of step that need the three levels. */
+const HELPED = new Set(['lines', 'cards', 'proof']);
+
+export function questionsOf(raw: unknown): string[] {
+  const parts = (raw as { parts?: { id: string }[] } | undefined)?.parts;
+  return (parts ?? []).map(p => p.id);
+}
+
+const ctxOf = (input: HelpInput, questionId: string): QuestionCtx =>
+  questionCtx(input.loaded, input.raw as never, questionId);
+
+/** The steps of a question that need a ladder, in his route's order. */
+export function helpedFrames(ctx: QuestionCtx): string[] {
+  return startQuestion(ctx).route.filter(id =>
+    HELPED.has(ctx.frames.get(id)?.frame.type ?? ''),
+  );
+}
+
+const richTexts = (r: Rich): string[] => [
+  ...(r.ar ?? []).map(run => ('ar' in run ? run.ar : run.fr)),
+  ...(r.fr !== undefined ? [r.fr] : []),
+];
+
+/** The texts of the four kind pieces (D125), when the step has them. */
+function kindRich(k: Kinds | undefined): Rich[] {
+  if (!k) {
+    return [];
+  }
+  const { idea, example } = k;
+  return [
+    ...idea.picture.say,
+    ...(idea.picture.legend ?? []).map(x => x.text),
+    ...idea.example.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(idea.example.after ? [idea.example.after] : []),
+    ...example.picture.say,
+    ...(example.picture.legend ?? []).map(x => x.text),
+    ...example.rule.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(example.rule.note ? [example.rule.note] : []),
+  ];
+}
+
+/** The number and rule lines of the kind pieces. */
+const kindLines = (k: Kinds | undefined) =>
+  k ? [...k.idea.example.lines, ...k.example.rule.lines] : [];
+
+function ladderTexts(l: Ladder): string[] {
+  const rich: Rich[] = [
+    ...kindRich(l.kinds),
+    ...l.idea.text,
+    ...(l.idea.legend ?? []).map(x => x.text),
+    ...l.example.story,
+    ...(l.example.legend ?? []).map(x => x.text),
+    ...l.example.lines.flatMap(x => (x.say ? [x.say] : [])),
+    l.example.rule,
+    l.example.bridge,
+    ...l.method.text,
+  ];
+  return rich.flatMap(richTexts);
+}
+
+/**
+ * The numeric sides of a LaTeX line, side by side (a side with letters,
+ * p(A \cap F), is skipped; its numbers are still checked on the others).
+ * A line with \neq says two things differ: it is not an equality.
+ */
+export function numericSides(latex: string): Fraction[] | null {
+  if (/\\neq|≠/.test(latex)) {
+    return null;
+  }
+  return latex.split('=').flatMap(side => {
+    const plain = latexToPlain(side);
+    if (plain === null) {
+      return [];
+    }
+    const r = evalChain(plain.replace(/×/g, '*').replace(/÷/g, '/'));
+    return r.kind === 'bare' || r.kind === 'unfinished' ? [r.value] : [];
+  });
+}
+
+/**
+ * Words the owner refused that the shared lexicon does not list yet (its
+ * lint also reads older content that uses some of them): refused here as
+ * whole words, in the help only.
+ */
+export const MORE_BANNED = [
+  'بس',
+  'لكن',
+  'هل',
+  'مزيان',
+  'دوك',
+  'هاذا',
+  'الاتنين',
+  'علمًا',
+  'علما',
+];
+/** Arabic letters and their marks (a shadda: «بسّط» is not «بس»). */
+const AR_LETTER = 'ء-ي\\u064B-\\u0652';
+export const moreBannedIn = (text: string): string[] =>
+  MORE_BANNED.filter(w =>
+    new RegExp(`(^|[^${AR_LETTER}])(?:و|ف)?${w}(?![${AR_LETTER}])`).test(text),
+  );
+
+const fillLine = (template: string, answer: readonly string[]): string => {
+  let i = 0;
+  return template.replace(/\{\}/g, () => answer[i++] ?? '');
+};
+
+/** The question with the trip passed and every step before `frameId` his. */
+function stateAt(ctx: QuestionCtx, frameId: string) {
+  let s = startQuestion(ctx);
+  if (isTouring(ctx, s)) {
+    s = act(ctx, s, { kind: 'continue' }).state;
+  }
+  const at = s.route.indexOf(frameId);
+  for (const id of s.route.slice(0, at)) {
+    const f = ctx.frames.get(id)?.frame;
+    if (f?.type !== 'lines') {
+      continue;
+    }
+    const answer = ctx.loaded.answers.get(stepKey.main(ctx.questionId, id)) as
+      | ResolvedAnswer
+      | undefined;
+    if (answer?.kind !== 'method' || answer.frame !== 'lines') {
+      continue;
+    }
+    for (const n of answer.graph.nodes) {
+      if (n.planCard === f.key) {
+        credit(s.session, 'main', n.id);
+      }
+    }
+  }
+  s.at = at;
+  return s;
+}
+
+const ladders = (input: HelpInput) =>
+  Object.entries(input.help.ladders).flatMap(([q, byFrame]) =>
+    Object.entries(byFrame).map(([id, l]) => ({ q, id, l })),
+  );
+
+/** Every line, card and proof step has its ladder; a line step's has a line to fill, the others none. */
+export function missingLadders(input: HelpInput): string[] {
+  const out: string[] = [];
+  for (const q of questionsOf(input.raw)) {
+    const ctx = ctxOf(input, q);
+    for (const id of helpedFrames(ctx)) {
+      const l = input.help.ladders[q]?.[id];
+      if (!l) {
+        out.push(`${q}/${id}: no ladder yet`);
+        continue;
+      }
+      const lines = ctx.frames.get(id)?.frame.type === 'lines';
+      if (lines !== (l.method.fill !== undefined)) {
+        out.push(
+          lines
+            ? `${q}/${id}: a line step needs method.fill`
+            : `${q}/${id}: a card step has no method.fill`,
+        );
+      }
+    }
+  }
+  return out;
+}
+
+/** No ladder for a step the exercise does not have (a renamed step, a typo). */
+export function extraLadders(input: HelpInput): string[] {
+  const questions = questionsOf(input.raw);
+  return ladders(input)
+    .filter(({ q, id }) =>
+      questions.includes(q)
+        ? !helpedFrames(ctxOf(input, q)).includes(id)
+        : true,
+    )
+    .map(({ q, id }) => `${q}/${id}: no such step`);
+}
+
+/** The help gives, never asks («؟» "?"), in allowed words. */
+export function textIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const texts = [
+    ...ladders(input).flatMap(({ q, id, l }) =>
+      ladderTexts(l).map(t => ({ where: `${q}/${id}`, t })),
+    ),
+    ...input.help.glossary.flatMap(e =>
+      [...e.meaning, ...(e.use ?? [])]
+        .flatMap(richTexts)
+        .map(t => ({ where: `glossary ${e.id}`, t })),
+    ),
+  ];
+  for (const { where, t } of texts) {
+    if (/[?؟]/.test(t)) {
+      out.push(`${where}: asks a question: ${t}`);
+    }
+    for (const b of bannedIn(t)) {
+      out.push(`${where}: banned «${b.phrase}» (say «${b.use}»): ${t}`);
+    }
+    for (const w of moreBannedIn(t)) {
+      out.push(`${where}: banned «${w}»: ${t}`);
+    }
+  }
+  return out;
+}
+
+const APPROX = /\\approx|≈/;
+
+/**
+ * The real value of a LaTeX expression with numbers only (ln, exp, sqrt
+ * and e allowed): \ln 0{,}001 -> -6.907... ; null when it has a letter
+ * the engine cannot compute.
+ */
+export function latexToReal(latex: string): number | null {
+  let s = latex
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\[,;!: ]/g, '')
+    .replace(/\{,\}/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\\times|\\cdot/g, '*')
+    .replace(/\\ln/g, 'ln')
+    .replace(/\\exp/g, 'exp')
+    .replace(/\\sqrt/g, 'sqrt')
+    .replace(/\\mathrm\{e\}/g, 'e');
+  for (let i = 0; i < 8 && /\\[dt]?frac/.test(s); i += 1) {
+    s = s.replace(
+      /\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,
+      (_m, a: string, b: string) => `((${a})/(${b}))`,
+    );
+  }
+  s = s
+    .replace(/[{}]/g, m => (m === '{' ? '(' : ')'))
+    .replace(/,/g, '.')
+    .replace(/(ln|exp|sqrt)\s*(\d+(?:\.\d+)?)/g, '$1($2)')
+    .trim();
+  if (s === '' || /\\/.test(s)) {
+    return null;
+  }
+  const r = parseExpression(s, { variables: [] });
+  if (!r.ok) {
+    return null;
+  }
+  const v = evaluateReal(r.ast);
+  return Number.isFinite(v) ? v : null;
+}
+
+/**
+ * A «≈» line is right to the decimals it shows: its first side, computed by
+ * the engine, rounds to its last side (\\ln 0{,}1 \\approx -2{,}30;
+ * \\frac{1}{1{,}02} \\approx 1 - 0{,}02 = 0{,}98). null when right. A line
+ * it cannot check (an approximation with letters, k(x) ≈ 3 + x, or a
+ * value the engine cannot name, g(7{,}01)) passes, unless `strict`: the
+ * number lines of the kind pieces (D125) must be ones the engine checks.
+ */
+export function approxIssue(latex: string, strict = false): string | null {
+  const parts = latex.split(APPROX);
+  const first = (parts[0] ?? '').split('=').pop() ?? '';
+  const last = ((parts[parts.length - 1] ?? '').split('=').pop() ?? '')
+    .replace(/\{,\}/g, '.')
+    .replace(/,/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\s/g, '');
+  if (!/^-?\d+(\.\d+)?$/.test(last)) {
+    return strict
+      ? `the value after ≈ is not a decimal number: ${latex}`
+      : null;
+  }
+  const value = latexToReal(first);
+  if (value === null) {
+    return strict
+      ? `the engine cannot compute the side before ≈: ${latex}`
+      : null;
+  }
+  const decimals = last.split('.')[1]?.length ?? 0;
+  const tolerance = 0.5 * 10 ** -decimals + 1e-9;
+  return Math.abs(value - Number(last)) <= tolerance
+    ? null
+    : `false line (${value.toFixed(decimals + 2)}): ${latex}`;
+}
+
+/** Every numeric line of a small example and of the kind pieces is true. */
+export function exampleSumIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  for (const { q, id, l } of ladders(input)) {
+    const strict = new Set(kindLines(l.kinds));
+    for (const line of [...l.example.lines, ...strict]) {
+      if (APPROX.test(line.math)) {
+        const issue = approxIssue(line.math, strict.has(line));
+        if (issue) {
+          out.push(`${q}/${id}: ${issue}`);
+        }
+        continue;
+      }
+      const sides = numericSides(line.math);
+      if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
+        out.push(`${q}/${id}: false line: ${line.math}`);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Levels 1 and 2 come in three kinds (D125): every step of every exercise
+ * has the four kind pieces (the 20 built before D125 were migrated in
+ * stages 4 and 5, docs/HELP_KINDS_PLAN.md).
+ */
+export function kindIssues(input: HelpInput): string[] {
+  return ladders(input)
+    .filter(({ l }) => l.kinds === undefined)
+    .map(
+      ({ q, id }) =>
+        `${q}/${id}: no kinds (Dessin and Exemple for level 1, Dessin and Règle for level 2)`,
+    );
+}
+
+/** No small example gives a value of the similar questions after the steps. */
+export function similarLeaks(input: HelpInput): string[] {
+  const out: string[] = [];
+  // Small numbers and a half come up everywhere: they give nothing away.
+  const trivial = (v: Fraction) =>
+    (v[1] === 1 && Math.abs(v[0]) <= 10) || sameRat(v, [1, 2]);
+  const questions = questionsOf(input.raw);
+  for (const q of Object.keys(input.help.ladders)) {
+    if (!questions.includes(q)) {
+      continue;
+    }
+    const ctx = ctxOf(input, q);
+    const similar = startQuestion(ctx).route.flatMap(id => {
+      const answer = ctx.loaded.answers.get(stepKey.main(q, id)) as
+        | ResolvedAnswer
+        | undefined;
+      return answer?.kind === 'method' && answer.frame === 'similar'
+        ? answer.graph.nodes.map(n => n.value)
+        : [];
+    });
+    for (const [id, l] of Object.entries(input.help.ladders[q] ?? {})) {
+      for (const line of l.example.lines) {
+        for (const v of numericSides(line.math) ?? []) {
+          if (!trivial(v) && similar.some(x => sameRat(x, v))) {
+            out.push(
+              `${q}/${id}: gives a similar question's value: ${line.math}`,
+            );
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** Each line to fill, filled with its answer, earns credit on its step. */
+export function fillIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const questions = questionsOf(input.raw);
+  for (const { q, id, l } of ladders(input)) {
+    const fill = l.method.fill;
+    if (!fill || !questions.includes(q)) {
+      continue;
+    }
+    const ctx = ctxOf(input, q);
+    if (!ctx.frames.has(id)) {
+      continue;
+    }
+    const slots = fill.template.match(/\{\}/g)?.length ?? 0;
+    if (slots !== fill.answer.length) {
+      out.push(`${q}/${id}: ${slots} slots, ${fill.answer.length} answers`);
+      continue;
+    }
+    // Every value but the result is on a chip (the result may be typed).
+    const offChip = fill.answer
+      .slice(0, -1)
+      .filter(v => !fill.chips.includes(v));
+    if (offChip.length > 0) {
+      out.push(`${q}/${id}: not on a chip: ${offChip.join(', ')}`);
+    }
+    const s = stateAt(ctx, id);
+    const before = (s.session.credited.main ?? []).length;
+    const a: StudentAct = {
+      kind: 'line',
+      raw: fillLine(fill.template, fill.answer),
+    };
+    const r = act(ctx, s, a);
+    const after = (r.state.session.credited.main ?? []).length;
+    // A step written in several lines (a letter, x or n): a right step on the way counts.
+    const verdict = r.state.session.lines.at(-1)?.match?.verdict;
+    // A line the board cannot read is refused, whatever the recorder says.
+    if (
+      r.out.reason === 'unreadable' ||
+      (!r.out.advanced &&
+        after <= before &&
+        verdict !== 'support' &&
+        verdict !== 'credit')
+    ) {
+      out.push(
+        `${q}/${id}: the filled line ${a.raw} is not accepted (${r.out.reason})`,
+      );
+    }
+  }
+  return out;
+}
+
+const mathOf = (r: Rich | undefined): string[] =>
+  r?.math !== undefined ? [r.math] : [];
+
+/** Every formula of a ladder (its three levels). */
+function ladderMath(l: Ladder): string[] {
+  return [
+    ...l.idea.text.flatMap(mathOf),
+    ...(l.idea.legend ?? []).map(x => x.math),
+    ...l.example.story.flatMap(mathOf),
+    ...(l.example.legend ?? []).map(x => x.math),
+    ...mathOf(l.example.rule),
+    ...mathOf(l.example.bridge),
+    ...l.example.lines.flatMap(x => [x.math, ...mathOf(x.say)]),
+    ...l.method.text.flatMap(mathOf),
+    ...kindRich(l.kinds).flatMap(mathOf),
+    ...(l.kinds
+      ? [l.kinds.idea.picture, l.kinds.example.picture].flatMap(p =>
+          (p.legend ?? []).map(x => x.math),
+        )
+      : []),
+    ...kindLines(l.kinds).map(x => x.math),
+    ...(l.method.formula !== undefined ? [l.method.formula] : []),
+    ...(l.method.fill?.lead !== undefined ? [l.method.fill.lead] : []),
+  ];
+}
+
+/** Every formula of the help is one the math renderer draws. */
+export function renderIssues(input: HelpInput): string[] {
+  const all = [
+    ...ladders(input).flatMap(({ q, id, l }) =>
+      ladderMath(l).map(m => ({ where: `${q}/${id}`, m })),
+    ),
+    ...input.help.glossary.flatMap(e =>
+      [...e.meaning, ...(e.use ?? [])]
+        .flatMap(mathOf)
+        .map(m => ({ where: `glossary ${e.id}`, m })),
+    ),
+  ];
+  return all.flatMap(({ where, m }) => {
+    try {
+      parseLatexSubset(m);
+      return [];
+    } catch {
+      return [`${where}: the renderer cannot draw ${m}`];
+    }
+  });
+}
+
+/**
+ * A card step's levels never copy its right card's words (the card's
+ * formula may show: it names what he reasons on, the words are the claim).
+ */
+export function giveawayIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const squash = (s: string) => s.replace(/[\s.,:،]/g, '');
+  const questions = questionsOf(input.raw);
+  for (const { q, id, l } of ladders(input)) {
+    if (!questions.includes(q)) {
+      continue;
+    }
+    const f = ctxOf(input, q).frames.get(id)?.frame;
+    if (f?.type !== 'cards') {
+      continue;
+    }
+    const right = f.cards.find(c => c.truth === 'true');
+    const card = right ? squash(richTexts(right.text).join('')) : '';
+    if (card !== '' && ladderTexts(l).some(t => squash(t).includes(card))) {
+      out.push(`${q}/${id}: a level copies the right card`);
+    }
+    // A prepared question or answer never names the right card either (D111).
+    if (
+      card !== '' &&
+      (l.questions ?? [])
+        .flatMap(questionTexts)
+        .some(t => squash(t).includes(card))
+    ) {
+      out.push(`${q}/${id}: a prepared question copies the right card`);
+    }
+  }
+  return out;
+}
+
+/** Every example figure is a picture the component registry draws. */
+export function figureIssues(input: HelpInput): string[] {
+  return ladders(input).flatMap(({ q, id, l }) => {
+    const figures = [
+      { where: 'example', fig: l.example.figure },
+      { where: 'level 1 Dessin', fig: l.kinds?.idea.picture.figure },
+      { where: 'level 2 Dessin', fig: l.kinds?.example.picture.figure },
+    ];
+    return figures.flatMap(({ where, fig }) => {
+      const r = fig ? resolveSpec(fig) : null;
+      return r && !r.ok
+        ? [`${q}/${id}: ${where} figure refused: ${r.detail.slice(0, 160)}`]
+        : [];
+    });
+  });
+}
+
+/** A glossary of at least three entries, ids unique. */
+export function glossaryIssues(input: HelpInput): string[] {
+  const ids = input.help.glossary.map(e => e.id);
+  const out: string[] = [];
+  if (ids.length < 3) {
+    out.push(`glossary: ${ids.length} entries, at least 3 needed`);
+  }
+  const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+  if (dup.length > 0) {
+    out.push(`glossary: repeated ids ${[...new Set(dup)].join(', ')}`);
+  }
+  return out;
+}
+
+/**
+ * Exercises allowed to miss some of their three prepared questions (D111).
+ * Empty since 2026-11-23: all nine exercises have them. Every exercise, the
+ * new ones included, needs them on every step; list one here only while its
+ * questions are being written.
+ */
+export const QUESTIONS_PENDING: ReadonlySet<string> = new Set<string>();
+
+/** Every text of a prepared question and its answer. */
+function questionTexts(x: HelpQuestion): string[] {
+  return [
+    ...richTexts(x.ask),
+    ...x.answer.text.flatMap(richTexts),
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? richTexts(l.say) : [])),
+    ...(x.answer.after ? richTexts(x.answer.after) : []),
+  ];
+}
+
+/** The Arabic runs of a prepared question and its answer (the RTL rules). */
+function questionRuns(x: HelpQuestion) {
+  return [
+    x.ask,
+    ...x.answer.text,
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? [l.say] : [])),
+    ...(x.answer.after ? [x.answer.after] : []),
+  ].flatMap(r => (r.ar ? [r.ar] : []));
+}
+
+/** Every formula of a prepared answer. */
+function answerMath(x: HelpQuestion): string[] {
+  return [
+    ...mathOf(x.ask),
+    ...x.answer.text.flatMap(mathOf),
+    ...(x.answer.lines ?? []).flatMap(l => [l.math, ...mathOf(l.say)]),
+    ...mathOf(x.answer.after),
+  ];
+}
+
+/** The values a prepared answer must never give: the question's own and its similar questions', not the printed ones. */
+function hiddenValues(input: HelpInput, q: string): Fraction[] {
+  const ctx = ctxOf(input, q);
+  const given = ctx.pack.given.flatMap(g => {
+    const v = parseRat(g);
+    return v ? [v] : [];
+  });
+  const values = startQuestion(ctx).route.flatMap(id => {
+    const answer = ctx.loaded.answers.get(stepKey.main(q, id)) as
+      | ResolvedAnswer
+      | undefined;
+    return answer?.kind === 'method' && 'graph' in answer
+      ? answer.graph.nodes.map(n => n.value)
+      : [];
+  });
+  return values.filter(v => !given.some(g => sameRat(g, v)));
+}
+
+/**
+ * «Des questions ?» (D111): three prepared questions on every step (unless
+ * the exercise is still pending); unique ids; a question is one sentence
+ * ending with «؟»; an answer gives and never asks; Tunisian words; no
+ * letter, digit or symbol inside Arabic; every formula drawn; every
+ * numeric "=" true; no value of the question nor of its similar questions
+ * (small numbers and a half give nothing away); a named mistake exists.
+ */
+export function questionIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const pending = QUESTIONS_PENDING.has(input.help.exerciseId);
+  const questions = questionsOf(input.raw);
+  const trivial = (v: Fraction) =>
+    (v[1] === 1 && Math.abs(v[0]) <= 10) || sameRat(v, [1, 2]);
+  const hidden = new Map<string, Fraction[]>();
+  for (const { q, id, l } of ladders(input)) {
+    const where = `${q}/${id}`;
+    const qs = l.questions;
+    if (!qs) {
+      if (!pending) {
+        out.push(
+          `${where}: no prepared questions (${QUESTIONS_PER_STEP} needed, D111)`,
+        );
+      }
+      continue;
+    }
+    const ids = qs.map(x => x.id);
+    if (new Set(ids).size !== ids.length) {
+      out.push(`${where}: question ids repeat`);
+    }
+    if (!hidden.has(q) && questions.includes(q)) {
+      hidden.set(q, hiddenValues(input, q));
+    }
+    for (const x of qs) {
+      const at = `${where} ${x.id}`;
+      const ask = richTexts(x.ask).join(' ').trim();
+      if (!/[؟?]$/.test(ask)) {
+        out.push(`${at}: the question does not end with «؟»: ${ask}`);
+      }
+      const answerTexts = [
+        ...x.answer.text.flatMap(richTexts),
+        ...(x.answer.lines ?? []).flatMap(l2 =>
+          l2.say ? richTexts(l2.say) : [],
+        ),
+        ...(x.answer.after ? richTexts(x.answer.after) : []),
+      ];
+      for (const t of answerTexts) {
+        if (/[?؟]/.test(t)) {
+          out.push(`${at}: the answer asks a question: ${t}`);
+        }
+      }
+      for (const t of questionTexts(x)) {
+        for (const b of bannedIn(t)) {
+          out.push(`${at}: banned «${b.phrase}» (say «${b.use}»): ${t}`);
+        }
+        for (const w of moreBannedIn(t)) {
+          out.push(`${at}: banned «${w}»: ${t}`);
+        }
+      }
+      for (const runs of questionRuns(x)) {
+        for (const issue of findRunIssues(runs)) {
+          out.push(
+            `${at}: ${issue.problem} in «${JSON.stringify(runs[issue.index])}»`,
+          );
+        }
+      }
+      for (const m of answerMath(x)) {
+        try {
+          parseLatexSubset(m);
+        } catch {
+          out.push(`${at}: the renderer cannot draw ${m}`);
+        }
+        const sides = numericSides(m);
+        if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
+          out.push(`${at}: false line: ${m}`);
+        }
+        for (const v of sides ?? []) {
+          if (!trivial(v) && (hidden.get(q) ?? []).some(h => sameRat(h, v))) {
+            out.push(`${at}: gives a value of the question: ${m}`);
+          }
+        }
+      }
+      if (
+        x.misconception !== undefined &&
+        !input.loaded.misconceptions.has(x.misconception)
+      ) {
+        out.push(`${at}: unknown misconception ${x.misconception}`);
+      }
+    }
+  }
+  return out;
+}
+
+/** Every rule, in the order an author meets them (coverage first). */
+export const HELP_CHECKS: readonly {
+  id: string;
+  title: string;
+  run: (input: HelpInput) => string[];
+}[] = [
+  {
+    id: 'ladders',
+    title: 'every line and card step has its 3 levels',
+    run: missingLadders,
+  },
+  {
+    id: 'kinds',
+    title: 'levels 1 and 2 come in three kinds: Dessin, Exemple, Règle (D125)',
+    run: kindIssues,
+  },
+  {
+    id: 'extra',
+    title: 'no ladder for a step that does not exist',
+    run: extraLadders,
+  },
+  {
+    id: 'texts',
+    title: 'the help gives, never asks, in allowed words',
+    run: textIssues,
+  },
+  {
+    id: 'render',
+    title: 'every formula is drawn by the math renderer',
+    run: renderIssues,
+  },
+  {
+    id: 'giveaway',
+    title: "no level copies a card step's right card",
+    run: giveawayIssues,
+  },
+  {
+    id: 'sums',
+    title: "the small examples' numeric lines are true",
+    run: exampleSumIssues,
+  },
+  {
+    id: 'similar',
+    title: "no example gives a similar question's value",
+    run: similarLeaks,
+  },
+  {
+    id: 'fills',
+    title: 'each line to fill earns credit on its step',
+    run: fillIssues,
+  },
+  {
+    id: 'figures',
+    title: 'every example figure is drawable',
+    run: figureIssues,
+  },
+  {
+    id: 'glossary',
+    title: 'a glossary of 3+ entries, unique ids',
+    run: glossaryIssues,
+  },
+  {
+    id: 'questions',
+    title: 'every step has its 3 prepared questions (D111), well written',
+    run: questionIssues,
+  },
+];
+

@@ -171,6 +171,63 @@ describe('curriculum map', () => {
     expect(dangling).toEqual([]);
   });
 
+  // Shared exercises omit the section field. Check the precise programmes
+  // here, especially the distinction between algebraic and exponential forms.
+  const exponentialForms = [
+    '4s-m.nombres-complexes',
+    '4s-se.nombres-complexes',
+    '4s-st.nombres-complexes',
+  ];
+  it.each([
+    { id: '1s-ang-1', chapters: ['1s.angles'] },
+    { id: '1s-somvec-2', chapters: ['1s.somme-de-vecteurs'] },
+    { id: '1s-repere-1', chapters: ['1s.activites-dans-un-repere'] },
+    { id: '1s-transl-2', chapters: ['1s.vecteurs-et-translations'] },
+    { id: '1s-transl-3', chapters: ['1s.vecteurs-et-translations'] },
+    // Both 2ème sections use the same programme and chapter links.
+    { id: '2s-t1-ch03-2', chapters: ['2s-sc.notion-de-polynomes'] },
+    { id: '2s-t1-ch03-1', chapters: ['2s-sc.notion-de-polynomes'] },
+    { id: '2s-gen-2', chapters: ['2s-sc.generalites-sur-les-fonctions'] },
+    { id: '2s-t1-ch05-3', chapters: ['2s-sc.calcul-vectoriel'] },
+    { id: '2s-gan-4', chapters: ['2s-sc.geometrie-analytique'] },
+    {
+      id: '3s-suites-reservoir',
+      chapters: [
+        '3s-m.limites-de-suites-reelles',
+        '3s-se.limites-de-suites-reelles',
+        '3s-st.suites-reelles',
+        '3s-si.suites-reelles',
+      ],
+    },
+    {
+      id: '4s-etude-ex1',
+      chapters: [
+        '4s-se.etude-de-fonctions',
+        '4s-st.etude-de-fonctions',
+        '4s-si.etude-de-fonctions',
+      ],
+    },
+    {
+      id: '4s-ct-cpx-2',
+      chapters: [
+        '4s-si.nombres-complexes',
+        '4s-se.equations-a-coefficients-complexes',
+        '4s-st.equations-a-coefficients-complexes',
+      ],
+    },
+    { id: '4s-ct-cpx-3', chapters: exponentialForms },
+    { id: '4s-ct-cpx-4', chapters: exponentialForms },
+  ])(
+    'shares the full $id exercise in its eligible chapters',
+    ({ id, chapters }) => {
+      const linked = chaptersOfExercise(id);
+      expect(linked.map(c => c.id).sort()).toEqual([...chapters].sort());
+      for (const c of linked) {
+        expect(c.exercises.filter(e => e.id === id)).toEqual([{ id }]);
+      }
+    },
+  );
+
   it('finds chapters and their exercises', () => {
     expect(chapterById('4s-m.probabilites')?.title.fr).toBe('Probabilités');
     expect(chapterById('3s-m.limites-et-continuite')?.domain).toBe('analysis');

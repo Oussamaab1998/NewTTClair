@@ -1,0 +1,1400 @@
+[
+  {
+    "id": "an1_base",
+    "skillId": "geometric-construction",
+    "category": "math",
+    "description": "Partir d’un côté de longueur inconnue.",
+    "signature": "base",
+    "title": "Mauvaise base",
+    "why": "Trace d’abord le côté connu puis centre le rapporteur à chaque extrémité. Au second sommet, dirige le zéro vers le premier.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نبداو بالطول المعروف و نركّزو المنقلة في كلّ طرف."
+        }
+      ],
+      "simple": "Trace d’abord le côté connu puis centre le rapporteur à chaque extrémité."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في الطرف الثاني وجّه الصفر نحو الطرف الأوّل."
+        }
+      ],
+      "simple": "Au second sommet, dirige le zéro vers le premier."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_sum",
+    "skillId": "geometric-construction",
+    "category": "math",
+    "description": "Donner l’angle restant à la place de la somme.",
+    "signature": "sum",
+    "title": "Somme et reste confondus",
+    "why": "Additionne les deux mesures de la base pour connaître la part déjà utilisée. La longueur en centimètres reste en dehors de cette somme en degrés.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نزيدو القياسين متاع طرفي القاعدة باش نعرفو قداش خذينا من المجموع الكلّي."
+        }
+      ],
+      "simple": "Additionne les deux mesures de la base pour connaître la part déjà utilisée."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الطول بالسنتيمتر ما يدخلش في حساب الدرجات."
+        }
+      ],
+      "simple": "La longueur en centimètres reste en dehors de cette somme en degrés."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_meet",
+    "skillId": "geometric-construction",
+    "category": "math",
+    "description": "Accepter une somme égale à un angle plat.",
+    "signature": "meet",
+    "title": "Triangle aplati",
+    "why": "Une mesure strictement positive doit rester pour le troisième angle. Si la somme vaut un angle plat, les deux demi-droites restent parallèles.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم يبقى قياس موجب للزاوية الثالثة."
+        }
+      ],
+      "simple": "Une mesure strictement positive doit rester pour le troisième angle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كان المجموع زاوية مسطّحة، الزوز أنصاف مستقيمات يبقاو متوازيين."
+        }
+      ],
+      "simple": "Si la somme vaut un angle plat, les deux demi-droites restent parallèles."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_total",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Utiliser un tour complet pour le triangle.",
+    "signature": "total",
+    "title": "Tour complet",
+    "why": "Les trois angles de tout triangle forment ensemble un angle plat. Cette règle vaut aussi si les côtés sont tous différents.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزوايا الثلاثة متاع أيّ مثلّث يعملو زاوية مسطّحة."
+        }
+      ],
+      "simple": "Les trois angles de tout triangle forment ensemble un angle plat."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "القاعدة هاذي تخدم حتّى كان الأضلاع مختلفة."
+        }
+      ],
+      "simple": "Cette règle vaut aussi si les côtés sont tous différents."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_third",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Soustraire un seul angle.",
+    "signature": "third",
+    "title": "Oubli d’un angle",
+    "why": "Soustrais la somme des angles connus à un angle plat. Si tu utilises la somme précédente, retire-la une seule fois.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ننقصو مجموع الزاويتين المعروفين من زاوية مسطّحة."
+        }
+      ],
+      "simple": "Soustrais la somme des angles connus à un angle plat."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كانك كتبت المجموع من قبل، انقصو مرّة برك."
+        }
+      ],
+      "simple": "Si tu utilises la somme précédente, retire-la une seule fois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_verify",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Ne vérifier que les angles à la base.",
+    "signature": "verify",
+    "title": "Contrôle incomplet",
+    "why": "Ajoute la mesure trouvée aux deux données. Compte chaque sommet une seule fois.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زيد الزاوية الجديدة على الزوز المعطيات."
+        }
+      ],
+      "simple": "Ajoute la mesure trouvée aux deux données."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّ كلّ رأس مرّة برك."
+        }
+      ],
+      "simple": "Compte chaque sommet une seule fois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_split",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Partager l’angle d’un autre sommet.",
+    "signature": "split",
+    "title": "Mauvais sommet",
+    "why": "Une bissectrice part du sommet et partage l’angle en deux angles égaux. Regarde la lettre centrale.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "La bissectrice"
+        },
+        {
+          "ar": " تخرج من رأس الزاوية و تقسمها بالنصّ."
+        }
+      ],
+      "simple": "Une bissectrice part du sommet et partage l’angle en deux angles égaux."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت في الحرف اللي في الوسط."
+        }
+      ],
+      "simple": "Regarde la lettre centrale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_left",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Garder la mesure entière.",
+    "signature": "left",
+    "title": "Angle entier",
+    "why": "Pour obtenir la moitié, divise la mesure par deux. Pars du bon angle à la base.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "باش تلقى نصف القياس اقسمو على زوز."
+        }
+      ],
+      "simple": "Pour obtenir la moitié, divise la mesure par deux."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "استعمل زاوية القاعدة الصحيحة."
+        }
+      ],
+      "simple": "Pars du bon angle à la base."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_right",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Répéter le premier nom.",
+    "signature": "right",
+    "title": "Nom répété",
+    "why": "La mesure reste la même de l’autre côté de la bissectrice. Conserve la même lettre centrale.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "تتبدّل الجهة و يبقى نفس القياس."
+        }
+      ],
+      "simple": "La mesure reste la même de l’autre côté de la bissectrice."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي نفس الحرف في الوسط."
+        }
+      ],
+      "simple": "Conserve la même lettre centrale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_join",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Multiplier les mesures entre elles.",
+    "signature": "join",
+    "title": "Mauvaise recomposition",
+    "why": "Ces angles adjacents recouvrent exactement l’angle initial. Repère les deux côtés extérieurs.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزاويتين المتجاورتين يغطّيو الزاوية الأصلية."
+        }
+      ],
+      "simple": "Ces angles adjacents recouvrent exactement l’angle initial."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "شوف الضلعين الخارجيّين."
+        }
+      ],
+      "simple": "Repère les deux côtés extérieurs."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_same",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Changer le sommet.",
+    "signature": "same",
+    "title": "Mauvais alignement",
+    "why": "Déplacer un point sur le même rayon sans atteindre le sommet conserve l’angle. Garde le sommet fixe.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي نحرّكو حرف على نفس نصّ المستقيم، الفتحة ما تتبدّلش."
+        }
+      ],
+      "simple": "Déplacer un point sur le même rayon sans atteindre le sommet conserve l’angle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي الرأس في بلاصتو."
+        }
+      ],
+      "simple": "Garde le sommet fixe."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_inner",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Utiliser un angle du triangle voisin.",
+    "signature": "inner",
+    "title": "Deux triangles mélangés",
+    "why": "Soustrais à un angle plat les deux mesures connues du même triangle. Au sommet de la base, utilise seulement la moitié.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ننقصو الزوز زوايا المعروفين من نفس المثلّث."
+        }
+      ],
+      "simple": "Soustrais à un angle plat les deux mesures connues du même triangle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في رأس القاعدة خذ النصف برك."
+        }
+      ],
+      "simple": "Au sommet de la base, utilise seulement la moitié."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_outer",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Supposer les angles voisins égaux.",
+    "signature": "outer",
+    "title": "Angles voisins confondus",
+    "why": "Deux demi-droites opposées forment un angle plat. Retire la mesure qui vient d’être trouvée.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "خطّ مستقيم يعطي زاوية مسطّحة من نفس الجهة."
+        }
+      ],
+      "simple": "Deux demi-droites opposées forment un angle plat."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ننقصو القياس اللي لقيناه توّة."
+        }
+      ],
+      "simple": "Retire la mesure qui vient d’être trouvée."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_check",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Reprendre le premier triangle.",
+    "signature": "check",
+    "title": "Contrôle dans le mauvais triangle",
+    "why": "Pour vérifier, prends les trois angles de l’autre triangle. Le second triangle contient le second angle à la base.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "للتحقّق نبدّلو المثلّث و ناخذو زواياه الثلاثة."
+        }
+      ],
+      "simple": "Pour vérifier, prends les trois angles de l’autre triangle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "في المثلّث الثاني عندنا زاوية القاعدة الثانية."
+        }
+      ],
+      "simple": "Le second triangle contient le second angle à la base."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_cross",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Choisir une parallèle comme sécante.",
+    "signature": "cross",
+    "title": "Mauvaise sécante",
+    "why": "La sécante coupe les parallèles aux sommets des deux angles. Relie les deux sommets.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "La sécante"
+        },
+        {
+          "ar": " تقصّ المستقيمين المتوازيين في رأسي الزاويتين."
+        }
+      ],
+      "simple": "La sécante coupe les parallèles aux sommets des deux angles."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّي من رأس لرأس."
+        }
+      ],
+      "simple": "Relie les deux sommets."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_alternate",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Reporter tout l’angle à la base.",
+    "signature": "alternate",
+    "title": "Angle entier reporté",
+    "why": "Entre deux parallèles, les angles alternes-internes sont égaux. Cherche les deux angles de part et d’autre de la sécante.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بين زوز متوازيين، الزوايا "
+        },
+        {
+          "fr": "alternes-internes"
+        },
+        {
+          "ar": " كيف كيف."
+        }
+      ],
+      "simple": "Entre deux parallèles, les angles alternes-internes sont égaux."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كلّ زاوية من جهة من "
+        },
+        {
+          "fr": "la sécante"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Cherche les deux angles de part et d’autre de la sécante."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_apex",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Choisir un sommet de la base.",
+    "signature": "apex",
+    "title": "Sommet de base choisi",
+    "why": "Deux angles égaux dans un triangle ont des côtés opposés égaux. Ces côtés se rejoignent au troisième sommet.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كان زوز زوايا متساويين، الضلعين المقابلين ليهم كيف كيف."
+        }
+      ],
+      "simple": "Deux angles égaux dans un triangle ont des côtés opposés égaux."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الضلعين هاذم يتلاقاو في الرأس الثالث."
+        }
+      ],
+      "simple": "Ces côtés se rejoignent au troisième sommet."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_sides",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Confondre la base avec un côté issu du sommet principal.",
+    "signature": "sides",
+    "title": "Base prise pour un côté égal",
+    "why": "Dans un triangle isocèle, les côtés égaux partent du sommet principal. Mets la base à part.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في مثلّث "
+        },
+        {
+          "fr": "isocèle"
+        },
+        {
+          "ar": " الضلعين المتساويين يخرجو من الرأس الرئيسي."
+        }
+      ],
+      "simple": "Dans un triangle isocèle, les côtés égaux partent du sommet principal."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خلّي القاعدة وحدها."
+        }
+      ],
+      "simple": "Mets la base à part."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_pairs",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Intervertir les deux sécantes.",
+    "signature": "pairs",
+    "title": "Sécantes interverties",
+    "why": "Chacun des deux côtés obliques coupe les parallèles en deux points. Prolonge le même côté jusqu’à la base.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ ضلع من المثلّث الكبير يقصّ المتوازيين في زوز بلايص."
+        }
+      ],
+      "simple": "Chacun des deux côtés obliques coupe les parallèles en deux points."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تبع نفس الضلع للتالي."
+        }
+      ],
+      "simple": "Prolonge le même côté jusqu’à la base."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_corrb",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Lire l’angle voisin au même sommet.",
+    "signature": "corrb",
+    "title": "Angle supplémentaire choisi",
+    "why": "Les angles correspondants sont égaux quand les droites sont parallèles. Garde le regard vers le sommet du triangle.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Les angles correspondants"
+        },
+        {
+          "ar": " في نفس الوضعية على القاطع متساوية وقت اللي المستقيمين متوازيين."
+        }
+      ],
+      "simple": "Les angles correspondants sont égaux quand les droites sont parallèles."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ركّز على الجهة اللي فيها رأس المثلّث."
+        }
+      ],
+      "simple": "Garde le regard vers le sommet du triangle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_corrc",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Répéter la mesure du premier côté.",
+    "signature": "corrc",
+    "title": "Mesure du premier côté répétée",
+    "why": "Sur le second côté, applique la même propriété des angles correspondants. Repère le point où ce côté rencontre la base.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نلقاو الزاوية الثانية على الضلع الآخر بنفس القاعدة."
+        }
+      ],
+      "simple": "Sur le second côté, applique la même propriété des angles correspondants."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "شوف وين يوفى الضلع على القاعدة."
+        }
+      ],
+      "simple": "Repère le point où ce côté rencontre la base."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_small",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Inclure un angle extérieur au petit triangle.",
+    "signature": "small",
+    "title": "Angle du bas inclus",
+    "why": "Le grand et le petit triangle partagent un angle au sommet commun. La somme doit donner un angle plat.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزاوية اللي في رأس المثلّث الكبير هي نفسها في الصغير."
+        }
+      ],
+      "simple": "Le grand et le petit triangle partagent un angle au sommet commun."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "المجموع يلزم يعطي زاوية مسطّحة."
+        }
+      ],
+      "simple": "La somme doit donner un angle plat."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_match",
+    "skillId": "parallel-lines",
+    "category": "math",
+    "description": "Comparer des angles sans vérifier leur position.",
+    "signature": "match",
+    "title": "Mauvaise paire",
+    "why": "Les deux rayons sur la sécante vont dans le même sens et les autres sont du même côté. Suis la sécante vers la même extrémité.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم نفس الحسّ على القاطع و الجهتين الآخرين من نفس الجهة."
+        }
+      ],
+      "simple": "Les deux rayons sur la sécante vont dans le même sens et les autres sont du même côté."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تبع الخطّ نحو نفس الطرف."
+        }
+      ],
+      "simple": "Suis la sécante vers la même extrémité."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_parallel",
+    "skillId": "parallel-lines",
+    "category": "math",
+    "description": "Confondre la base avec le côté oblique.",
+    "signature": "parallel",
+    "title": "Mauvaise parallèle",
+    "why": "L’égalité de deux angles correspondants entraîne le parallélisme des droites coupées. Les deux droites cherchées sont celles que coupe la sécante.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زوز "
+        },
+        {
+          "fr": "angles correspondants"
+        },
+        {
+          "ar": " كيف كيف يثبتو التوازي."
+        }
+      ],
+      "simple": "L’égalité de deux angles correspondants entraîne le parallélisme des droites coupées."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "القاطع ما يدخلش في الزوز مستقيمات اللي نكتبوهم."
+        }
+      ],
+      "simple": "Les deux droites cherchées sont celles que coupe la sécante."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_reverse",
+    "skillId": "parallel-lines",
+    "category": "math",
+    "description": "Supposer la conclusion au départ.",
+    "signature": "reverse",
+    "title": "Raisonnement circulaire",
+    "why": "La réciproque part de l’égalité des angles dans la bonne position pour conclure au parallélisme. Vérifie à la fois la mesure et la position.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "la réciproque"
+        },
+        {
+          "ar": " ننطلقو من الزوايا و نوصلو للتوازي."
+        }
+      ],
+      "simple": "La réciproque part de l’égalité des angles dans la bonne position pour conclure au parallélisme."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "يلزم القياس و الوضعية مع بعضهم."
+        }
+      ],
+      "simple": "Vérifie à la fois la mesure et la position."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_opposite",
+    "skillId": "parallel-lines",
+    "category": "math",
+    "description": "Traiter deux voisins comme des côtés opposés.",
+    "signature": "opposite",
+    "title": "Côtés voisins pris pour opposés",
+    "why": "Deux côtés opposés ne partagent aucun sommet. Retrouve les droites qui portent les côtés.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الضلعين المتقابلين ما عندهمش رأس مشترك."
+        }
+      ],
+      "simple": "Deux côtés opposés ne partagent aucun sommet."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ارجع للمستقيمات اللي تحمل الأضلاع."
+        }
+      ],
+      "simple": "Retrouve les droites qui portent les côtés."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_para",
+    "skillId": "parallel-lines",
+    "category": "math",
+    "description": "Se contenter d’une paire de parallèles.",
+    "signature": "para",
+    "title": "Un seul parallélisme",
+    "why": "Un quadrilatère dont les côtés opposés sont parallèles deux à deux est un parallélogramme. Le parallélisme seul ne garantit aucun angle droit.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي كلّ ضلع يوازي المقابل متاعو نتحصّلو على "
+        },
+        {
+          "fr": "un parallélogramme"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Un quadrilatère dont les côtés opposés sont parallèles deux à deux est un parallélogramme."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "التوازي وحدو ما يضمنش زاوية قائمة."
+        }
+      ],
+      "simple": "Le parallélisme seul ne garantit aucun angle droit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_rhomb",
+    "skillId": "parallel-lines",
+    "category": "math",
+    "description": "Ajouter un angle droit sans preuve.",
+    "signature": "rhomb",
+    "title": "Carré sans angle droit",
+    "why": "Dans un parallélogramme, deux côtés consécutifs égaux rendent les quatre côtés égaux. Chaque côté a la longueur de son opposé.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "un parallélogramme"
+        },
+        {
+          "ar": " ضلعين متجاورين كيف كيف يعطيو أربعة أضلاع متساوية."
+        }
+      ],
+      "simple": "Dans un parallélogramme, deux côtés consécutifs égaux rendent les quatre côtés égaux."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كلّ ضلع عندو نفس طول المقابل متاعو."
+        }
+      ],
+      "simple": "Chaque côté a la longueur de son opposé."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_origin",
+    "skillId": "parallel-lines",
+    "category": "math",
+    "description": "Mesurer les côtés sur le dessin.",
+    "signature": "origin",
+    "title": "Égalité sans preuve",
+    "why": "Dans un triangle, deux angles égaux garantissent l’égalité des côtés opposés. Réutilise un résultat déjà établi.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في مثلّث، تساوي الزاويتين يضمن تساوي الضلعين المقابلين."
+        }
+      ],
+      "simple": "Dans un triangle, deux angles égaux garantissent l’égalité des côtés opposés."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "استعمل نتيجة موجودة من قبل."
+        }
+      ],
+      "simple": "Réutilise un résultat déjà établi."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_boundary",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Prendre une diagonale pour un côté.",
+    "signature": "boundary",
+    "title": "Diagonale prise pour un côté",
+    "why": "L’angle intérieur utilise toute l’ouverture entre deux côtés du contour. La diagonale passe à l’intérieur de cet angle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في الحافة ناخذو الفتحة الكلّ بين الضلعين."
+        }
+      ],
+      "simple": "L’angle intérieur utilise toute l’ouverture entre deux côtés du contour."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الخطّ اللي يقسم الزاوية داخل الشكل."
+        }
+      ],
+      "simple": "La diagonale passe à l’intérieur de cet angle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_atb",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Choisir la mesure du sommet voisin.",
+    "signature": "atb",
+    "title": "Confusion entre deux sommets",
+    "why": "Chaque côté issu de ce sommet suit un côté du grand triangle. Reprends la donnée initiale.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ ضلع صغير فوق ضلع من المثلّث الكبير."
+        }
+      ],
+      "simple": "Chaque côté issu de ce sommet suit un côté du grand triangle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نرجعو للمعطى الأوّل."
+        }
+      ],
+      "simple": "Reprends la donnée initiale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_ate",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Prendre l’angle extérieur.",
+    "signature": "ate",
+    "title": "Angle extérieur lu à la place de l’intérieur",
+    "why": "L’angle intérieur et son voisin sur la droite forment un angle plat. Repère le côté où se trouve le losange.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزاوية الداخلية و اللي بحذاها على نفس الخطّ يكملو زاوية مسطّحة."
+        }
+      ],
+      "simple": "L’angle intérieur et son voisin sur la droite forment un angle plat."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "شوف الجهة اللي فيها الشكل."
+        }
+      ],
+      "simple": "Repère le côté où se trouve le losange."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_neighbor",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Supposer les angles voisins toujours égaux.",
+    "signature": "neighbor",
+    "title": "Voisins pris pour opposés",
+    "why": "Le côté commun coupe deux parallèles et les angles intérieurs sont du même côté. Vérifie la somme des deux mesures.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الضلع المشترك يقصّ زوز متوازيين، و الزاويتين من نفس الجهة."
+        }
+      ],
+      "simple": "Le côté commun coupe deux parallèles et les angles intérieurs sont du même côté."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "راجع مجموع القياسين."
+        }
+      ],
+      "simple": "Vérifie la somme des deux mesures."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_across",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Choisir le sommet voisin.",
+    "signature": "across",
+    "title": "Voisin au lieu de l’opposé",
+    "why": "Une diagonale relie deux sommets opposés. Saute un sommet en parcourant le contour.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الرأسين المتقابلين يربطهم خطّ داخل الشكل."
+        }
+      ],
+      "simple": "Une diagonale relie deux sommets opposés."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّي رأس واحد و إنت تدور على الحافة."
+        }
+      ],
+      "simple": "Saute un sommet en parcourant le contour."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_atd",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Lire seulement une moitié.",
+    "signature": "atd",
+    "title": "Demi-angle au lieu de l’angle entier",
+    "why": "Les angles opposés du losange sont égaux car c’est un parallélogramme. Utilise l’angle entier au sommet opposé.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Un losange"
+        },
+        {
+          "ar": " عندو زوايا متقابلة كيف كيف خاطر هو زادة "
+        },
+        {
+          "fr": "un parallélogramme"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Les angles opposés du losange sont égaux car c’est un parallélogramme."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خذ الزاوية كاملة في الرأس المقابل."
+        }
+      ],
+      "simple": "Utilise l’angle entier au sommet opposé."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_atf",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Réutiliser le même sommet opposé.",
+    "signature": "atf",
+    "title": "Mauvaise paire opposée",
+    "why": "Les deux sommets restants sont eux aussi opposés. Vérifie que le nouvel angle est supplémentaire du précédent.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الرأسين الباقيين يتقابلو زادة."
+        }
+      ],
+      "simple": "Les deux sommets restants sont eux aussi opposés."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي الزاوية الجديدة تكمّل اللي بحذاها."
+        }
+      ],
+      "simple": "Vérifie que le nouvel angle est supplémentaire du précédent."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_full",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Compter un seul triangle.",
+    "signature": "full",
+    "title": "Un seul triangle compté",
+    "why": "Une diagonale partage le losange en deux triangles, chacun apporte un angle plat. Compte chacune des deux mesures deux fois.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "Une diagonale"
+        },
+        {
+          "ar": " تقسّم الشكل لزوز مثلّثات، كلّ واحد يعطي زاوية مسطّحة."
+        }
+      ],
+      "simple": "Une diagonale partage le losange en deux triangles, chacun apporte un angle plat."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّ القياسين كلّ واحد مرّتين."
+        }
+      ],
+      "simple": "Compte chacune des deux mesures deux fois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_inside",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Prendre un angle du même côté.",
+    "signature": "inside",
+    "title": "Mauvais côté de la sécante",
+    "why": "Entre les parallèles, change de côté de la sécante en passant à l’autre intersection. Situe les extrémités par rapport à la sécante.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "بين المتوازيين بدّل الجهة كي تمرّ من تقاطع للآخر."
+        }
+      ],
+      "simple": "Entre les parallèles, change de côté de la sécante en passant à l’autre intersection."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "شوف وضعية الطرفين بالنسبة للقاطع."
+        }
+      ],
+      "simple": "Situe les extrémités par rapport à la sécante."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_half",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Donner la mesure de l’angle entier.",
+    "signature": "half",
+    "title": "Angle entier au lieu de la moitié",
+    "why": "Les angles alternes-internes ont la même mesure entre deux parallèles. Échanger les deux lettres extérieures conserve la mesure.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزوايا "
+        },
+        {
+          "fr": "alternes-internes"
+        },
+        {
+          "ar": " متساوية وقت اللي المستقيمين متوازيين."
+        }
+      ],
+      "simple": "Les angles alternes-internes ont la même mesure entre deux parallèles."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تنجم تبدّل الحرفين الخارجيّين من غير ما تبدّل الفتحة."
+        }
+      ],
+      "simple": "Échanger les deux lettres extérieures conserve la mesure."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_ray",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Inverser l’origine de la demi-droite.",
+    "signature": "ray",
+    "title": "Origine de la demi-droite inversée",
+    "why": "Une demi-droite intérieure qui partage un angle en deux angles égaux est sa bissectrice. La première lettre doit être le sommet de l’angle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نصّ مستقيم داخل الزاوية يقسمها لزوز زوايا متساوية هو "
+        },
+        {
+          "fr": "la bissectrice"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une demi-droite intérieure qui partage un angle en deux angles égaux est sa bissectrice."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "أوّل حرف هو رأس الزاوية."
+        }
+      ],
+      "simple": "La première lettre doit être le sommet de l’angle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.an1_normal",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Supposer les diagonales parallèles.",
+    "signature": "normal",
+    "title": "Diagonales supposées parallèles",
+    "why": "Tout point à égale distance des extrémités d’un segment appartient à sa médiatrice. La médiatrice passe par le milieu et forme un angle droit avec le segment.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ نقطة تبعد نفس المسافة على طرفي "
+        },
+        {
+          "fr": "le segment"
+        },
+        {
+          "ar": " تجي على "
+        },
+        {
+          "fr": "la médiatrice"
+        },
+        {
+          "ar": " متاعو."
+        }
+      ],
+      "simple": "Tout point à égale distance des extrémités d’un segment appartient à sa médiatrice."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "La médiatrice"
+        },
+        {
+          "ar": " تعدّي من الوسط و تعمل زاوية قائمة مع الخطّ."
+        }
+      ],
+      "simple": "La médiatrice passe par le milieu et forme un angle droit avec le segment."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "an1_locus",
+    "skillId": "angles-and-parallels",
+    "category": "math",
+    "description": "Déterminer une droite avec un seul point.",
+    "signature": "locus",
+    "title": "Un seul point utilisé",
+    "why": "Deux points distincts d’une droite la déterminent entièrement. Utilise deux fois l’égalité des côtés du losange.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "زوز نقاط مختلفين على نفس المستقيم يحدّدوه وحدو."
+        }
+      ],
+      "simple": "Deux points distincts d’une droite la déterminent entièrement."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "استعمل تساوي أضلاع "
+        },
+        {
+          "fr": "le losange"
+        },
+        {
+          "ar": " مرّتين."
+        }
+      ],
+      "simple": "Utilise deux fois l’égalité des côtés du losange."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "1s-ang-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]
