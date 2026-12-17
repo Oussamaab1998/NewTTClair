@@ -390,6 +390,19 @@ export const EventSchema = z.discriminatedUnion('t', [
       .enum(['unknown', 'used', 'expired', 'too_many', 'offline', 'signed_out'])
       .optional(),
   }),
+  // A lesson package downloaded before the lesson opens (docs/BACKEND_PLAN.md
+  // §6.10; its own session `lesson-…`, questionId `lesson`, stepId the action).
+  // `reason`: why it failed; never the package's content.
+  z.strictObject({
+    ...base,
+    t: z.literal('lesson_download'),
+    action: z.enum(['started', 'done', 'failed', 'retry', 'back']),
+    reason: z
+      .enum(['offline', 'http', 'invalid', 'not_listed', 'no_server'])
+      .optional(),
+    bytes: z.number().int().nonnegative().optional(),
+    ms: z.number().nonnegative().optional(),
+  }),
   // «Mes erreurs»: the list and «Revoir» (its own session `errors-…`,
   // exerciseId `mistakes`, questionId `errors`; `stepId` is the error id, or
   // `list`). `correct`: his tap or pick found the wrong part / the right line.

@@ -9,6 +9,7 @@
  */
 import type { StudentAct } from '../../ai/checks/autoCheck';
 import { credit } from '../../ai/session/state';
+import { downloadedLesson } from '../../content/lessons/downloaded';
 import { stepKey, type ResolvedAnswer } from '../../content/loader';
 import type { MethodFrameStep, Rich } from '../../content/schema';
 import { stepOrderFor } from '../../method/route';
@@ -333,9 +334,26 @@ const FILES = SOURCES.flatMap(f => {
   return r.success ? [r.data] : [];
 });
 
+/** A downloaded package's trips, parsed once per package version. */
+const downloadedTrips = new Map<string, TripFile | null>();
+
 /** The trips file of an exercise as read (the coverage test checks it against the exercise). */
-export const tripFileFor = (exerciseId: string): TripFile | null =>
-  FILES.find(f => f.exerciseId === exerciseId) ?? null;
+export function tripFileFor(exerciseId: string): TripFile | null {
+  // A downloaded package's maps come first (docs/BACKEND_PLAN.md §6.10).
+  const pack = downloadedLesson(exerciseId);
+  if (pack) {
+    const key = `${exerciseId}@${pack.version}`;
+    if (!downloadedTrips.has(key)) {
+      const r = pack.trips === null ? null : TripFileSchema.safeParse(pack.trips);
+      downloadedTrips.set(
+        key,
+        r?.success && r.data.exerciseId === exerciseId ? r.data : null,
+      );
+    }
+    return downloadedTrips.get(key) ?? null;
+  }
+  return FILES.find(f => f.exerciseId === exerciseId) ?? null;
+}
 
 /** A question's trip: the exercise overview and this question's map. */
 export interface Trip {

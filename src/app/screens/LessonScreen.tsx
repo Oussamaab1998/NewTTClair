@@ -94,6 +94,8 @@ import { MethodStrip } from '../../lesson/feed/method/MethodStrip';
 import { roadmapFor } from '../../method/roadmap';
 import { sheetFor } from '../../method/sheetData';
 import { ExamPaperScreen } from './ExamPaperScreen';
+import { LessonDownload } from './LessonDownload';
+import { fetchLesson, needsDownload } from '../lessons/appLessons';
 import { paperStyle } from '../paperStyle';
 import type { EventStore } from '../../telemetry/eventStore';
 import type { DoneRecord } from '../../state/doneParts';
@@ -226,6 +228,8 @@ export function LessonScreen({
   });
   // The class picker opened from the profile's «Changer».
   const [classPage, setClassPage] = useState(false);
+  // A lesson download finished: render again, the catalogue now reads it.
+  const [, setLessonsTick] = useState(0);
   /** The guard: a closed exercise opens the code screen instead. */
   const open = (o: Opened): boolean => {
     if (!account.isOpen(o.exerciseId)) {
@@ -387,6 +391,19 @@ export function LessonScreen({
           markOnboarded(appStore(), Date.now());
           setOnboarded(true);
         }}
+      />
+    );
+  }
+  // A lesson not on the phone downloads before it opens (docs/BACKEND_PLAN.md
+  // §6.10; only `-devContent remote` for now). Every way in passes here.
+  if (opened && needsDownload(opened.exerciseId)) {
+    return (
+      <LessonDownload
+        exerciseId={opened.exerciseId}
+        download={fetchLesson}
+        onReady={() => setLessonsTick(n => n + 1)}
+        onBack={close}
+        eventSink={eventStore}
       />
     );
   }

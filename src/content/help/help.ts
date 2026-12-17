@@ -153,6 +153,7 @@ import ex1sTransl2 from './1s-transl-2.json';
 import ex2sT1Ch031 from './2s-t1-ch03-1.json';
 import ex1sTransl3 from './1s-transl-3.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
+import { downloadedLesson } from '../lessons/downloaded';
 import {
   HelpFileSchema,
   type GlossaryEntry,
@@ -313,18 +314,22 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   // new-exercise: sources
 };
 
+/** By exercise id, or `id@version` for a downloaded package's help. */
 const parsed = new Map<string, HelpFile | null>();
 
 export function helpFor(exerciseId: string): HelpFile | null {
-  if (!parsed.has(exerciseId)) {
-    const raw = HELP_SOURCES[exerciseId];
+  // A downloaded package's help comes first (docs/BACKEND_PLAN.md §6.10).
+  const pack = downloadedLesson(exerciseId);
+  const key = pack ? `${exerciseId}@${pack.version}` : exerciseId;
+  if (!parsed.has(key)) {
+    const raw = pack ? pack.help ?? undefined : HELP_SOURCES[exerciseId];
     const r = raw === undefined ? null : HelpFileSchema.safeParse(raw);
     parsed.set(
-      exerciseId,
+      key,
       r?.success && r.data.exerciseId === exerciseId ? r.data : null,
     );
   }
-  return parsed.get(exerciseId) ?? null;
+  return parsed.get(key) ?? null;
 }
 
 /** The ladder of a step (null: none authored, the old hints apply). */

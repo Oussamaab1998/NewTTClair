@@ -14,7 +14,7 @@ import type { Rich } from '../../content/schema';
 import type { ReadEffect } from '../../method/frame';
 import type { Graph, GraphNode } from '../../method/graph';
 import { plain, type GraphRuntime } from '../checks/lines';
-import { TUTOR_NOTES, type QuestionNotes } from './notes';
+import { notesFor, type QuestionNotes } from './notes';
 
 /** Plain text of authored rich text (model-facing only). */
 export function richText(r: Rich | undefined): string {
@@ -603,7 +603,7 @@ export function buildExercisePack(
   raw: { parts: RawPart[] },
 ): ExercisePack {
   const ex = loaded.exercise;
-  const notesOf = TUTOR_NOTES[ex.id] ?? {};
+  const notesOf = notesFor(ex.id) ?? {};
   // \\val{id} in authored text -> the engine value.
   const vals = (t: string): string =>
     t.replace(/\\val\{([A-Za-z0-9_.-]+)\}/g, (m, id: string) => {

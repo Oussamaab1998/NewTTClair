@@ -199,6 +199,7 @@ const samples: Record<EventType, Record<string, unknown>> = {
     apiVersion: '2026-10-21',
   },
   feedback: { t: 'feedback', choice: 'liked', text: 'مليح' },
+  lesson_download: { t: 'lesson_download', action: 'done', bytes: 52000, ms: 840 },
   tutor_answer: {
     t: 'tutor_answer',
     source: 'saved',

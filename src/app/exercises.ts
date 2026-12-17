@@ -7,6 +7,7 @@
  * (docs/PERFORMANCE.md). The screens that list every exercise read its
  * `summary` (catalogSummary.ts) and leave it unloaded.
  */
+import { downloadedLesson } from '../content/lessons/downloaded';
 import { loadExercise, type LoadResult } from '../content/loader';
 import { checkWalkthroughs } from '../lesson/walkthroughCheck';
 import { appPaperQuestions } from '../content/paper';
@@ -53,14 +54,24 @@ export function entry(
   index: Readonly<Record<string, CatalogSummary | undefined>> = INDEX,
 ): CatalogEntry {
   let result: LoadResult | undefined;
+  // The downloaded package this result was loaded from ('' = the app's files).
+  let resultFrom = '';
   const e: CatalogEntry = {
     id,
     get result() {
-      result ??= loadChecked(load(), loadMisconceptions());
+      // A downloaded package comes first (docs/BACKEND_PLAN.md §6.10).
+      const pack = downloadedLesson(id);
+      const from = pack?.version ?? '';
+      if (result === undefined || from !== resultFrom) {
+        result = pack
+          ? loadChecked(pack.exercise, pack.misconceptions)
+          : loadChecked(load(), loadMisconceptions());
+        resultFrom = from;
+      }
       return result;
     },
     get raw() {
-      return load();
+      return downloadedLesson(id)?.exercise ?? load();
     },
   };
   // Not enumerable: a copy with another `result` ({ ...e, result }) is

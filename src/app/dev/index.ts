@@ -45,6 +45,8 @@ export {
   devWarmupActsAtLaunch,
   devOnboardingAtLaunch,
   devSplashOffAtLaunch,
+  devContentAtLaunch,
+  devContentUrlAtLaunch,
   slowMover,
   runDevBench,
 } from './launch';

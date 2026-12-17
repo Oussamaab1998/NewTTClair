@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { AccountProvider } from './src/account/AccountProvider';
 import type { AccountService } from './src/account/service';
 import { appEventStore } from './src/app/appEventStore';
+import { appLessons } from './src/app/lessons/appLessons';
 import { AnalysisDemoScreen } from './src/app/screens/AnalysisDemoScreen';
 import { BidiTestScreen } from './src/app/screens/BidiTestScreen';
 import { LessonUiDemoScreen } from './src/app/screens/LessonUiDemoScreen';
@@ -161,6 +162,12 @@ function App() {
       initExplainLanguage(appStore());
     } catch {
       // No store: derja, as before.
+    }
+    // Downloaded lessons come first in the catalogue (docs/BACKEND_PLAN.md §6.10).
+    try {
+      appLessons();
+    } catch {
+      // No store: the app's own lessons.
     }
     const devLang = devOnly?.devExplainAtLaunch();
     if (devLang) {

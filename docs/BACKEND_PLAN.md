@@ -2,6 +2,98 @@
 
 Asked by the owner on 2026-11-23: one backend, users, adding chapters without a new version of the app. First written for Firebase; the owner then chose **Supabase** the same day, after a comparison. Decision D112. **Nothing is built.** It builds on `docs/ACCOUNTS_PLAN.md` (codes, the one-phone rule, the screens) and replaces its sections 6 and 7 (the Firebase server).
 
+## Review 2026-12-17
+
+Checked against the app as it is on `probability-v2` at 32c9745 (code, not docs). Asked because the owner's priority is now: **adding new exercises from the backend to the students' phones, without a store release**. Nothing was built for this review; only this file changed.
+
+### What changed since 2026-11-23
+
+- **The content is 16 times bigger.** 148 exercises are in the app (they were 9). Each one is made of 4 JSON files plus its entries in 4 TypeScript files (section 6.1). Together they put about **55 MB of minified JSON into the JavaScript bundle** (88 MB on disk for the exercises, 63 MB for the help, 7.7 MB for the maps). In November the whole Hermes bundle was 7.6 MB and the APK 47.6 MB (`docs/PERFORMANCE.md`). The size of today's release bundle was **not measured** in this review.
+- **One exercise, compressed, is about 52 KB on average** (57 KB to 185 KB measured: `bac2026c-ex2` 57 KB, `4s-ln-ex2` 112 KB, `3s-se-fonction-derivee-ex1` 185 KB, gzip -9 of its 4 files). The plan's 70 KB is still about right; its "9 exercises weigh 5.2 MB" is out of date.
+- **The launch bar changed (D128, 2026-12-12):** 2 exercises per chapter slot (178 slots), about 100 to 115 more exercises, so **about 250 to 260 at launch**, not 2,500. If every exercise stayed in the bundle, that is about 95 MB of JSON in the app. That is too big for cheap phones, but no longer impossible.
+- **The tutor notes grew from 1,515 to 25,625 lines** (`src/ai/packs/notes.ts`, 1.28 MB of TypeScript). They are still code.
+- **Exercises now rely on code that grows with the content.** There are 106 method templates (`tpl.*`, in 53 `src/method/templates*.ts` files); 28 of them are used by one exercise only. Exercises name 330 distinct engine calls (many of them `expr:` formulas read by the safe parser), and there are 37 components and 16 shared mistake libraries. The batches built on new pieces changed 14 to 109 code files each (8b5bde3, 07555f0). The last batch of 20 exercises (32c9745) changed **no engine code**, only the registries. So both kinds exist: "content only" and "needs a new piece".
+- **The AI has five callers, not one:** the planner, the AI-led tutor, the one-move AI of the board, «Demande au prof» (D110) and the «Formules» teacher. They use two transports (section 5).
+- **The account lock is still on in debug builds only.** The app still has e-mail or phone (no pseudo), and `createAccount` and `redeemCode` are still two separate calls (section 2).
+- The guest's AI allowance in the code is **$1 a month** (`GUEST_MONTHLY_USD`, from `AI_HELP_PLAN.md` question 7). This plan and D112 say $0.50 (question 1 below).
+
+### The owner's answers (2026-12-17, after the review)
+
+- **Supabase only, on the free plan, for now.** No other server, no Sentry for now.
+- **Every student sees every exercise of his class**, including the new ones we publish. A student without access sees them **locked** (this answers question 2: all exercises are listed and downloadable; the lock is in the app).
+- **Go fast, with good quality:** content delivery first.
+- Consequences written by the review: accounts and codes use only Supabase's built-in parts (anonymous sign-in, a login added to the anonymous user, Postgres functions for `check_code` and `redeem`), so they need **no Edge Function**. The only piece that still needs one is the AI, because its key must never be in the app (CLAUDE.md rule 3). An Edge Function is part of Supabase and runs on the free plan. Free-plan limits (storage, downloads, the pause after a week with no activity) were not re-checked in this review; check them when the project is created.
+
+### The most important findings
+
+1. **An exercise is registered in code in 4 places.** These are `src/app/exercises.ts` (`CATALOG`, 148 `require` pairs), `src/content/help/help.ts` (148 static imports), `src/hybrid/tour/tour.ts` (148 static imports) and `src/ai/packs/notes.ts` (`TUTOR_NOTES`, a TypeScript object). Three data files also point at exercises: `curriculumMap.json` (which chapter), `catalogIndex.generated.json` (the summary) and `bac/papers.json` (`appId`). A downloaded exercise is blocked by all 7 today. Everything else is already data, named by validated names. That is the good news: CLAUDE.md rule 4 made this possible.
+2. **Downloading exercises is mostly a data job, not a rewrite.** The exercise, misconceptions, help and maps are already JSON. The notes are pure data written in TypeScript. No exercise uses an image file. Figures are data (points, curves) drawn by components.
+3. **A downloaded exercise can only use the pieces the phone already has.** The plan's "component level" is right, but one number set by hand would be wrong often, because pieces are added almost every week. Section 6.4 proposes an automatic check instead. At each store release we save a snapshot of the names the app knows. At publish we compare each exercise against every snapshot. The phone also re-checks with `loadChecked`, which already refuses unknown names and fields (strict zod plus the walk-through check).
+4. **Section 6's storage rule conflicts with D104.** D104 says any exercise's paper can be read without an access. The plan says only open exercises can be downloaded by a guest. Since the paper lives inside the exercise file, one of the two has to change (question 2 below).
+5. **The guest's 3 free exercises could move by themselves.** They are "the first 3 of his class in programme order" (D128, 2026-12-08, `defaultOpen`). A new exercise published in an early chapter would change them on every phone. The open list must be written by the publish step, not computed on the phone (question 3 below).
+6. **Reading a downloaded exercise can stay synchronous.** Fourteen files read `CATALOG` synchronously (38 places, including `LessonScreen`). Keeping each downloaded exercise in **its own MMKV instance** (one small file each, read only when opened) means no new native library and no loading state in those 14 files. Section 6.3 proposes this, to be confirmed in the spike. The plan's file library stays the fallback.
+7. **The AI server must check more than the budget.** The phone builds the whole request (system prompt, tools, thinking, the fallback beta). A stolen session could use our key for anything. The function must allow only our models, cap `max_tokens` and the request size, and allow only known tool names (section 5). The price table (`aiCostUsd`) must move to the server.
+8. **The backup misses the record the home reads.** `done-parts` (its own MMKV instance, `tteclair-progress`) holds the ✓ marks. Also missing: `explain.language.v1` (derja or French, D114) and `bac.section` / `bac.lastPaper` (section 7).
+9. **The ledgers to move to the server are 8, not 4** (section 4).
+10. **Over the air matters more than in November** for the owner's goal. Any exercise that needs a new template waits for a store release and for students to update. The test (section 9) is cheap (3 to 5 days) and decides it.
+
+### Section by section
+
+| Section | Verdict | What |
+|---|---|---|
+| Owner's decisions | **still right** | Kept as they are. Decision 6 is kept; its storage rule conflicts with D104 (question 2). |
+| 1. The pieces | **still right** | Cost table not re-measured. Supabase limits (150 s, Pro quotas) not re-read: no network in this review; re-check in the spike. |
+| 2. Accounts | **out of date** (small) | The app still has e-mail or phone and two calls (`createAccount`, then `redeemCode`); `redeem` in one function changes `src/account/service.ts`. The session token: ACCOUNTS_PLAN section 8 says secure storage, this plan says MMKV (plain text). See section 2. |
+| 3. Tables | **missing** | The `exercises` table needs more columns, plus a manifest (section 6.5). |
+| 4. Limits | **out of date** | 8 ledgers, not 4; the guest allowance is $1 in the code. |
+| 5. AI server | **out of date** | 5 callers, 2 transports; the AI is "on" when a key exists (`LessonScreen`); the request checks are missing. |
+| 6. Exercises downloaded | **out of date + missing** | Rewritten below: what an exercise is made of, the 7 places, the pack, versions, the check, fallback, signing, offline, rollback, chapters, size of the work. |
+| 7. Backup | **out of date** | 3 keys missing; done-parts lives in its own MMKV instance. |
+| 8. Events | **still right**, **missing** 2 things | Content events (download, refused, failed) and the report queue (`queue.reports.v1`) need a destination. |
+| 9. Over the air | **still right** | Not re-read online. Its weight for the owner's goal is higher (finding 10). |
+| 10. Order | **out of date** | New order below. |
+| ACCOUNTS_PLAN 3, the open exercises | **still right**, one **missing** rule | The list is on the server, by class. Missing: it must be written by publish, not computed on the phone (finding 5). "The first launch needs the network once" is no longer true if the open exercises and a manifest are bundled. |
+| ACCOUNTS_PLAN 4, the code | **replaced** (already noted there) | 6 months or 1 year from activation, not 31 July. |
+| ACCOUNTS_PLAN 8, in the app | **out of date** | The token's place (secure storage or MMKV) is not settled (section 2). The `account` and `code` events exist on the fake server. |
+| ACCOUNTS_PLAN 9, the order | **replaced** by the order below | Step 1 (the app on the fake server) is built. |
+
+### The new order (content delivery first: the review agrees with the owner's priority)
+
+Sizes are working days of one builder session, tests included, and a simulator pass where there are screens.
+
+| # | Step | Size | Needs |
+|---|---|---|---|
+| 0 | **The owner:** the Supabase project, e-mail sender, Sentry, the domain (section 10, step 0, unchanged). | his time | nothing; in parallel with C1 |
+| C1 | **One exercise = one set of data.** The 4 registries read through one `ContentSource`; the notes become one JSON per exercise; `--register` writes one generated list. No visible change. | 2 to 3 | nothing |
+| S | **Spike** (section 10, step 1) plus content: an MMKV instance per exercise (write, read and clear 1 MB, on iOS and Android), gzip from Storage, `JSON.parse` time of the biggest exercise on a cheap Android phone, a Storage download with an anonymous session. | 1 to 1.5 | step 0 |
+| C2 | **The manifest drives the catalogue:** chapters, summaries, the Bac links and the open list come from one manifest (bundled copy first); the catalogue can change between two lessons. | 2 | C1 |
+| C3 | **Content API snapshots + `publish:exercise`** (pack, check against every snapshot, hash, sign, upload, rollback, withdraw), with a fake content server for tests and the simulator. | 2 to 3 | C1 |
+| C4 | **Download on the phone:** manifest fetch and signature check, download when opened, keep the last good copy, eviction, the cards «Téléchargement…», «Mets à jour l'application», «Bientôt», content events. | 3 | C2, C3, S |
+| C5 | **Supabase side of content:** bucket, `exercises` table, manifest, Storage rules. **First real exercise published to a test build.** | 1 | step 0, C4 |
+| C6 | **Shrink the app:** the release bundle keeps only what question 4 says; measure the APK and IPA before and after. | 1 to 2 | C5 |
+| 3 | The phone key + the AI server + the guests' daily cap (section 10, step 3). **Still before any build goes to students.** | 4 to 5 | S |
+| 2 | Accounts on the real server (section 10, step 2). | 4 to 5 | S |
+| 9 | The over-the-air test (section 9), if the owner says yes to question 6. | 3 to 5 | C5 |
+| 5 | Progress backup and events (sections 7, 8). | 4 to 6 | 2 |
+| 6 | Sentry, the `config` table, the privacy and deletion pages. | 2 | 0 |
+
+C1 to C6 together: **about 12 to 15 days**, of which C1 to C3 need no server and can start now. The first exercise reaches a phone from Supabase at the end of C5 (about 9 to 12 days).
+
+### Questions for the owner (default if no answer)
+
+1. **A guest's AI money per phone per month: $0.50 (this plan) or $1 (what the app does today)?** Default: **$1**, as built, because it was measured with «Demande au prof» and $0.50 is about 5 to 10 presses.
+2. **Can a guest download every exercise, or only his 3 open ones?** If only the 3, a locked exercise's paper cannot be read (D104 says it can), unless we send the paper separately. Default: **every signed-in phone, guest included, can download every exercise; the lock stays in the app and on the AI server.** Content could be copied by someone determined; downloads are limited per phone.
+3. **When we publish a new exercise in an early chapter, do a guest's 3 free exercises change?** Default: **no.** The free list changes only when you change it; the publish step writes it.
+4. **What is inside the app at launch, for a first start without network?** (a) only each class's 3 free exercises, so a small app where the rest needs the network once; (b) every launch exercise, about 95 MB of JSON, a big app that works offline from day 1; (c) the free ones plus the first exercise of each chapter. Default: **(a)**, as decided in November (section 6), measured in C6 before the store.
+5. **When a new exercise needs a piece the student's app does not have, what does he see?** Default: **the exercise in its chapter with «Mets à jour l'application»**, not hidden. He sees that it exists.
+6. **Run the over-the-air test before launch?** Default: **yes, right after C5** (3 to 5 days). It decides whether new pieces (templates, components) can reach phones without the store. No decision changes until the test is done.
+
+### Decisions this review proposes to change (not decided)
+
+- **D112, "exercises are downloaded one by one" — keep, add:** the publish step also writes the guests' open list and the chapter placements (questions 2 and 3). Reason: the phone must not compute either from a list that changes.
+- **Section 6's "files, not MMKV":** replace with "one MMKV instance per downloaded exercise, files as the fallback", if the spike confirms it. Reason: no new native library, and synchronous reads keep the 14 screens that read `CATALOG` as they are.
+- **Section 6's "component level" number:** replace with automatic snapshots (section 6.4). Reason: a number raised by hand would be forgotten when a template is added, and a forgotten raise is a crash or a refused exercise on old phones.
+
 ## The owner's decisions (2026-11-23)
 
 1. **Supabase** for the server (not Firebase, which D95 had chosen).
@@ -70,6 +162,12 @@ The free plan pauses a project after a week with no activity: fine for building,
 - **One phone at a time:** the `devices` table keeps his active phone key (section 4). `claim_device` makes this phone the active one; the other phone sees it at its next start or return to the front, and signs out. The AI server refuses a call from a phone that is not the active one. Supabase's "single session per user" setting (Pro) is a second layer; it acts only when the session's token is renewed (about every hour).
 - Unchanged: «Supprimer mon compte» (an Edge Function deletes the user; a used code stays used); «Mes parents sont d'accord».
 
+**Review 2026-12-17, what the app has today:**
+- **Not built yet:** the pseudo. `src/account/identifier.ts` still offers e-mail or phone (`216…@<domain>` login for a phone), and the screens follow it.
+- **An interface change:** `src/account/service.ts` calls `createAccount`, then `redeemCode`. A single `redeem` that checks the code, makes the login and writes the access in one go changes that interface and `CreateAccountScreen`. Do it in step 2, so an account never exists without its code.
+- **The lock** is still on in debug builds only (`App.tsx` wires the fake server only when `__DEV__`). Release builds are all open until the real server exists. Keep it so.
+- **Where the session token lives:** ACCOUNTS_PLAN section 8 says the phone's secure storage; this plan says an MMKV adapter, and MMKV is plain text unless encrypted. Proposal: keep the session in the Keychain / Keystore through the same small native module as the phone key (section 4), or in an encrypted MMKV instance whose key is kept there. To settle in the spike.
+
 ## 3. The tables
 
 Every table has row-level security: a phone reads only its own rows, and only the server writes access, codes, counters and devices.
@@ -81,15 +179,16 @@ Every table has row-level security: a phone reads only its own rows, and only th
 | `codes` | hashed code, duration (6 months or 1 year), batch label, used by, used at, revoked | the server and the owner's script; never readable by a phone |
 | `devices` | his active phone key | the server only |
 | `ai_spend` | spending by month and by day, for an account or a phone key | the server only |
-| `exercises` | each exercise: version, classes, the level it needs, its summary, its file | the publish command |
-| `config` | open exercises by class, minimum app version, switches (backup on/off, guest AI on/off) | the owner |
+| `exercises` | each exercise: id, version, contentVersion, `minApi`, sha256, size, file path, summary, placements (chapter, order), Bac link, status (live / withdrawn), published at *(columns completed in the review, section 6.5)* | the publish command |
+| `content_releases` | each manifest: its number, when, by which publish, its signature *(added in the review)* | the publish command |
+| `config` | open exercises by class, minimum app version, switches (backup on/off, guest AI on/off, content downloads on/off) | the owner; the open list is also written by publish (review question 3) |
 | `progress`, `student_state` | the backup (section 7) | the app (his own rows) |
 
 `check_code` is a database function: exists, unused, not expired, 5 wrong tries an hour per phone key. Codes are stored hashed. **Making codes:** a script on the owner's computer (the secret server key stays there, never in the repo) takes how many, the duration and the label, writes the hashed codes and prints the codes. The owner sees the batches and who used them in Studio.
 
 ## 4. Limits per account and per phone
 
-**The problem today:** the AI ledgers (`ai.month.v1`, `ai.day.v1`, `teacher.spend.v1`, `hybrid.spend.v1`) and the device id (`device.v1`, a random id) live in MMKV. Deleting the app, or clearing its data, wipes them: a fresh allowance.
+**The problem today:** the AI ledgers and the device id (`device.v1`, a random id) live in MMKV. Deleting the app, or clearing its data, wipes them: a fresh allowance. *Review 2026-12-17: the ledgers are 8, not 4:* `ai.month.v1` and `ai.day.v1` (the month and day budget, `src/ai/budget/monthly.ts`), `teacher.spend.v1` (the «Formules» teacher), `hybrid.spend.v1` and `hybrid.questions.v1` (the board's AI), `ai.spend.v1` (the AI-led tutor), `llm.spend.v1` and `llm.cap.v1` (the planner). `timing.spend.v1` and `scenario.spend.v1` are dev-only. All of them become views of what the server says. The amounts are in the code: $8 a month and $1 a day per account, **$1 a month per guest** (`GUEST_MONTHLY_USD`, not the $0.50 of section 11; review question 1).
 
 **The fix:**
 1. **Every counter moves to the server** (`ai_spend`, written only by the AI function). The phone keeps nothing that can be reset to gain anything.
@@ -124,35 +223,189 @@ An Edge Function `ai`, in the project's region.
 
 In the app: `src/ai/transport/messagesApi.ts` calls the function instead of `api.anthropic.com` (its host goes in the allowlist of `src/config/llm.ts`); the ledgers in `src/ai/budget/monthly.ts` become a view of what the server says. The key and `llmLocal.generated` leave the app. Rules that stay on the phone (the engine checks every number, the verifier, the banned words) do not change.
 
+**Review 2026-12-17: what the app does today, and what the function must add.**
+- **Five callers, two transports:**
+  - the planner (`src/app/appLlm.ts`, `src/planner/llm/anthropic.ts`, with an OpenAI adapter still in the code);
+  - the AI-led tutor (`useTutorSession`);
+  - the board's one-move AI (`src/hybrid/live.ts`);
+  - «Demande au prof» (`src/ai/help/help.ts`, D110);
+  - the «Formules» teacher (`src/ai/teacher/teacher.ts`, created in `MainTabs`).
+
+  Each one receives the key from `localLlmConfig()` in 5 screens: `appLlm.ts`, `MainTabs.tsx`, `useTutorSession.ts`, `LiveHybridLessonScreen.tsx` (3 times), `LessonScreen.tsx`. One `aiTransport()` factory should replace those calls, so the switch to the function happens in one place. The planner's transport (`src/planner/llm/anthropic.ts`) moves too. The OpenAI adapter is left out of production builds.
+- **"AI on" today means "a key exists"** (`LessonScreen`: `aiOn = anthropicApiKey.length > 0`). It becomes "the server says this phone may use the AI" (signed in, budget left, guest AI switch on).
+- **The phone builds the whole request** (system prompt, tools, adaptive thinking, prompt caching, the `server-side-fallback` beta, retries in the app). So anyone holding a valid session could send any prompt on our key. The function must also check, before calling Anthropic:
+  - the model is one of ours (`AI_MODELS`);
+  - `max_tokens` is under a cap;
+  - the body is under a size cap;
+  - the tool names are ours;
+  - no beta is used other than ours.
+
+  The budget still bounds the damage per account and for all guests together. A check of the system prompt against the pinned prompts (golden tests) is possible later, if abuse shows.
+- **The price table moves to the server** (`aiCostUsd` and `aiChargeUsd` in `src/ai/config.ts`): the server computes what a call cost from the usage Anthropic returns. The phone's copy is only for showing.
+- **A key exists today** in the gitignored local module, for debug and opt-in builds (D10, D21). It must be **rotated** when the function is live, and again after any opt-in build has left the owner's phone.
+
 ## 6. Exercises downloaded, not built in
 
-**Why:** today 9 exercises weigh 5.2 MB. A new one (exercise, errors, maps, help) is about 0.8 MB, 70 KB compressed. The launch bar (about 2,500 exercises) is about 2 GB: it cannot be inside the app.
+*Rewritten in the review of 2026-12-17. The owner's decisions are kept: downloaded one by one when opened, the list of his class first, changing class resets nothing, the 3 open exercises built in.*
 
-**What the phone does:**
-- **At start:** it reads **the list of his class** from the `exercises` table (chapters, names, versions, the summaries the home reads today from `catalogIndex.generated.json`). Small.
-- **When he opens an exercise:** it downloads that exercise from Storage (about 70 KB, about a second) and keeps it. Next time it opens at once. It can fetch the next exercise of the chapter in the background.
-- **When we fix an exercise:** its version goes up in the table; only that exercise is downloaded again.
-- **When he changes class:** only the list changes. His progress is kept by exercise, not by class. An exercise shared by two sections is not downloaded twice.
-- **Space:** past about 150 MB, the app deletes the downloaded exercises opened longest ago. They can be downloaded again. **Progress is never deleted.**
-- **Built into the app:** the 3 open exercises of each class, so the first launch works at once.
+**Why:** the owner's first priority (2026-12-17) is to add exercises after release without a store update. There is also a size reason. Today 148 exercises put about 55 MB of minified JSON into the app; at launch, about 250 to 260 exercises (D128) would put about 95 MB. One exercise is about 52 KB compressed on average (57 to 185 KB measured).
 
-**Files, not MMKV.** MMKV is for small things and keeps its content loaded together. Each exercise is saved as its own file in the app's private folder and read only when opened. React Native cannot write files by itself: a small file library is added once (its choice is a step of its own: maintained, New Architecture, Android and iOS).
+**What the phone does** (unchanged from 2026-11-23, with the review's details):
+- **At start:** it uses the last manifest it has (section 6.5), the bundled one at first, and fetches a newer one in the background. The new manifest is applied **between two lessons** (on the home, a chapter or the picker), never during a lesson.
+- **When he opens an exercise** not on the phone: «Téléchargement…» (about a second), then it opens. Next time it opens at once. It may fetch the next exercise of the chapter in the background on Wi-Fi or when the last download was fast.
+- **When we fix an exercise:** its `version` goes up in the manifest; only that exercise is downloaded again, the next time he opens it. The old copy is used until the new one has passed every check.
+- **When he changes class:** only the list changes. Progress is kept by exercise. An exercise shared by two sections is downloaded once.
+- **Space:** past about 150 MB, the downloaded exercises opened longest ago are deleted (never a built-in one). They can be downloaded again. **Progress is never deleted.**
+- **Built into the app:** see question 4 of the review (default: the 3 open exercises of each class), plus a copy of the manifest, so a first start with no network works.
 
-**Storage rules:** the `exercises` bucket is private. An open exercise can be read by anyone signed in (guests too); the others need a valid access row.
+### 6.1 What an exercise is made of today, and what must travel with it
 
-**Safety:**
-- Every downloaded exercise goes through the same checks as today (`loadChecked`: schema, engine values, walk-throughs). One that fails is not used; the old copy stays, or the exercise shows «Bientôt» (CLAUDE.md rule 4: never crash).
-- **A component level.** The app knows which components and engine functions it has (a number, raised when we add one). Each exercise says the level it needs. An exercise above the phone's level shows «Mets à jour l'application» instead of opening. The `config` table can also ask for a minimum app version.
+| Piece | Where today | How the app finds it | Data or code | Travels in the pack |
+|---|---|---|---|---|
+| The exercise (statement, paper, parts, method frames, warm-up, «Des questions ?», help kinds) | `src/content/exercises/<id>.json` | `require` in `CATALOG` (`src/app/exercises.ts`) | data | yes |
+| Its misconceptions | `src/content/exercises/<id>.misconceptions.json` | `require` in `CATALOG` | data | yes |
+| Its help ladders and glossary | `src/content/help/<id>.json` | static import + `HELP_SOURCES` (`src/content/help/help.ts`) | data | yes |
+| Its maps (the question trip) | `src/content/trips.<id>.json` (old ones `trips.sc-ex2.json`) | static import + `SOURCES` (`src/hybrid/tour/tour.ts`) | data | yes |
+| Its tutor notes | inside `TUTOR_NOTES` (`src/ai/packs/notes.ts`, TypeScript) | the object key | **data written as code** | yes, after C1 moves them to `<id>.notes.json` |
+| Its summary (title, subject, section, number, parts, warm-up, paper, paper labels) | `src/app/catalogIndex.generated.json` | `INDEX[id]` | data, generated | in the manifest |
+| Its chapter(s) and order | `src/content/curriculumMap.json` (`chapters[].exercises`) | the map file | data | in the manifest (placements) |
+| Its Bac paper link | `src/content/bac/papers.json` (`appId`) | the papers file | data, generated by `docs/bac/maths/papers.py` | in the manifest |
+| Figures | inside the exercise (points, curves, component props) | — | data | yes (no image file exists in any exercise) |
+| Components it names (37 in `REGISTRY`) | `src/components/` | name → registry | **code** | no: store release (or over the air, section 9) |
+| Engine calls it names (330 distinct values across exercises, many of them `expr:` formulas) | `src/engine/calls.ts` and the engine | name → `runEngineCall` | **code** | no |
+| Method templates (`tpl.*`, 106) | `src/method/templates*.ts`, registered when `library.ts` loads | name | **code** | no |
+| Shared mistake libraries (16 `methodMutations.*.misconceptions.json`) | `src/content/` | static imports in `src/method/library.ts` | data, shared by many exercises | no in v1 (a new mutation ships with the store release that needs it); later a shared pack |
+| Skills | `src/content/skillMap.json` | the map file | data, shared | no in v1; checked as a name like the others |
+| Prepared small cases (`src/ai/move/prepared.ts` `CODED`), «Mes erreurs» seed (`src/mistakes/seed.ts`) | code, 5 old exercises only | id | code | no: a downloaded exercise simply has none (already the case for 143 exercises) |
+| Its play test, docs, generator notes | `__tests__`, `docs/exercises/` | — | our side only | no |
 
-**On our side:**
-- `npm run publish:exercise -- <id>` (and `publish:chapter`): runs `check:exercise`, builds the exercise's file (exercise, errors, maps, help, tutor notes, summary), compresses it, uploads it, writes its row in `exercises`.
-- The tutor notes move from TypeScript (`src/ai/packs/notes.ts`, 1,515 lines) to JSON, so they travel with the exercise.
-- `CATALOG`, `catalogIndex.generated.json` and `curriculumMap.json` become what the phone downloads; the build keeps a copy for the open exercises and the tests.
-- Build the components the chapters need **before** launch (`COMPONENTS_NEEDED.md`), so most new exercises after launch are content only.
+Nothing else names an exercise id in app code (searched: every `.ts` and `.tsx` under `src/`, tests and dev code left out).
+
+### 6.2 What blocks a downloaded exercise today (registration that is code)
+
+1. `src/app/exercises.ts`: `CATALOG` is a `const` array of 148 `entry(id, () => require(...), () => require(...))`. Metro bundles every `require`d file, so a file that is not in the bundle cannot be added.
+2. `src/content/help/help.ts`: 148 static imports, all run when `help.ts` is first imported, and `HELP_SOURCES`.
+3. `src/hybrid/tour/tour.ts`: 148 static imports in `SOURCES`, parsed into `FILES` at import.
+4. `src/ai/packs/notes.ts`: `TUTOR_NOTES` (25,625 lines).
+5. `src/content/curriculumMap.json`, imported by `curriculum.ts`: which chapter.
+6. `src/app/catalogIndex.generated.json`, imported by `exercises.ts`: the summary.
+7. `src/content/bac/papers.json`: the Bac tab's link.
+
+Also: `tools/exercise/new.ts --register` and `tools/exercise/files.ts` (`REGISTRIES`) write 1 to 4, and `catalog:index` writes 6. And `defaultOpen` (`src/account/state.ts`) computes the 3 free exercises from the catalogue's order (finding 5).
+
+### 6.3 The design on the phone
+
+- **One `ContentSource`** (C1): `exercise(id)`, `misconceptions(id)`, `help(id)`, `trips(id)`, `notes(id)`, each returning the raw JSON or `null`, **synchronously**. Two layers: **downloaded** (newest valid version) over **bundled**. The 4 registries read through it; their hand-kept lists are replaced by one generated `src/content/bundled.generated.ts` (the `require` calls Metro needs), written by `--register`. Tests read the repository's files as today.
+- **Where a downloaded exercise lives:** **one MMKV instance per exercise** (`tteclair-ex-<id>`), holding one key per piece and a small header (`version`, `sha256`, `minApi`, last opened). MMKV maps only the instances that were created, so 150 downloaded exercises do not sit in memory. Reads stay synchronous: `CatalogEntry.result` and `helpFor` keep their shape. To confirm in the spike: write, read and clear 1 MB on both systems, and how to delete an instance's file (`clearAll` then `trim`, or a delete call if react-native-mmkv 4.3 has one). **Fallback:** a file library (the plan's choice), and then the 14 readers of `CATALOG` get a loading state (adds about 2 days).
+- **One more MMKV instance, `tteclair-content`:** the last good manifest, the list of downloaded exercises and their sizes for eviction, and the "to download" queue.
+- **The catalogue becomes a store:** `CATALOG` is built from the manifest's entries (summary and placements), not from a list in code. It is replaced only at a safe moment (between lessons), with a version number the home, chapters, picker and Bac tab listen to. The 14 files that read `CATALOG` today read `catalog()` instead. Inside a lesson nothing changes.
+- **Every downloaded exercise goes through the same checks as today** (`loadChecked`: zod, engine values, walk-throughs, plus `HelpFileSchema` and the trip schema), **before** it replaces the old copy. One that fails is not used: the old copy stays, or the card says «Bientôt» (CLAUDE.md rule 4: never crash). The failure is sent as an event (section 8).
+- **No `eval`, no code in a pack.** A pack is JSON; the safe expression parser reads every `expr:` formula, as today (rule 2).
+
+### 6.4 Will this app's engine play this pack? (the content API)
+
+The question is whether every name the exercise uses exists in the student's app, and whether every field it has is known to that app's schema. One number set by hand would be forgotten (pieces are added almost every week), so the check is automatic:
+
+1. **`CONTENT_API`**, an integer in the app (`src/content/api.ts`), raised by the release script **at each store release** (not by hand per piece).
+2. **A snapshot per release:** `npm run content:api` writes `content-api/<n>.json` (committed): the names this app knows (engine call names and the `expr:` function list, templates, components, frame types, step kinds, line keys, procedure ids, skills, mutation ids) and the JSON Schema of the exercise, misconceptions, help, trips and notes (zod 4's `z.toJSONSchema`).
+3. **At publish**, the exercise is checked against **every snapshot still supported**. The lowest level it passes is its `minApi`; it is written in the manifest. If it passes none (it needs a piece not released yet), publishing is refused.
+4. **On the phone:** an entry with `minApi` above the phone's `CONTENT_API` is not downloaded. Its card shows «Mets à jour l'application» (question 5). The `config` table's minimum app version still exists for the rare case where an old app must stop.
+5. **The phone's own check stays the authority:** a JSON Schema cannot express every rule (the walk-throughs, the RTL runs, engine values). `loadChecked` on the phone catches what the snapshot missed, and the event tells us.
+
+**What a store release must therefore carry:** every new component, engine call, template, line key or schema field. **What a content pack can carry:** everything in the "travels" column of 6.1. A new exercise built only from existing pieces (like the 20 of batch 32c9745) is content only. One built on a new pack (like the D-batches) needs a store release first, or over the air (section 9).
+
+### 6.5 The pack and the manifest
+
+- **The exercise pack:** one gzip JSON file per exercise version: `{ format: 1, id, version, contentVersion, minApi, exercise, misconceptions, help, trips, notes }`. Stored at `exercises/<id>/<sha256>.json.gz` and **never overwritten** (a new version is a new file).
+- **Versions:** `version` is an integer per exercise, given by the server, always going up; it orders copies. `contentVersion` stays the authored string the events log (`docs/DATA.md`). Publish refuses a changed exercise whose `contentVersion` did not change, so events can tell versions apart.
+- **The manifest:** one small file, about 100 KB for 260 exercises, about 15 KB compressed: `{ manifestVersion, createdAt, exercises: [{ id, version, contentVersion, minApi, sha256, bytes, path, summary, placements: [{ chapter, order }], bac?: { paper, n }, status: 'live' | 'withdrawn' }], openByClass, chapters? }`. `openByClass` is written by publish (finding 5, question 3). `chapters` is present only when the chapter list itself changed (the curriculum map's skeleton stays bundled).
+- **Integrity and signing:** the manifest is **signed** with an Ed25519 key that stays on the owner's computer (like the codes script's key). The app has the public key and checks the signature, then each pack's `sha256` before parsing. This needs two small pure-JavaScript libraries (for example `@noble/curves` and `@noble/hashes`; no native code; pinned like every dependency). Why sign when HTTPS exists: a wrong Storage rule, or someone with dashboard access, could otherwise push content to every minor's phone. Packs are data only, but their words still reach children.
+- **Caching:** the phone keeps the last manifest that passed the signature check. With no network it uses that one, and the downloaded exercises open normally.
+- **First launch with no network:** the bundled manifest and the bundled exercises (question 4). Every other exercise shows in its chapter with «Connecte-toi pour le télécharger» when tapped. Nothing else needs the network.
+- **A bad pack, rollback:** `npm run publish:exercise -- <id> --rollback` publishes the previous file again **as a new version** (the version still goes up, so phones take it). `--withdraw` marks it `withdrawn`: phones hide its card at the next manifest (a downloaded copy is not opened), and progress stays. A pack that fails on phones (events) is withdrawn the same way.
+- **How a new exercise shows up in a chapter:** publish adds its entry with its placements. At the next manifest the phone rebuilds the catalogue and the chapter lists it at its `order`, with the same card as the others (`summary` gives the title and parts without downloading it). No «Nouveau» badge in v1.
+
+### 6.6 On our side
+
+- `npm run publish:exercise -- <id>` (and `publish:chapter`, `--rollback`, `--withdraw`, `--dry-run`): runs `check:exercise` (all stages), builds the pack, checks it against the snapshots (`minApi`), uploads it, writes its row in `exercises`, rebuilds and signs the manifest, uploads it last (so a phone never sees an entry whose file is missing). The server's secret key and the signing key stay on the owner's computer.
+- Before the server exists: the same command writes to a local folder, served by a fake content server in dev builds (`-devContent local`), like the fake account server.
+- The tutor notes move from TypeScript to `src/content/notes/<id>.json` (a one-time script, then the TypeScript file is deleted; `QuestionNotes` gets a zod schema).
+- `catalogIndex.generated.json`, the curriculum map's exercise lists and the papers' `appId` become what publish writes into the manifest; the bundled copy is generated from the same code, and the tests check that they agree.
+- **Storage rules:** the bucket `exercises` is private; a signed-in phone (guests included, anonymous sign-in) can read the packs and the manifest; only the publish command writes. Which exercises a guest may download: question 2 of the review (default: all).
+
+### 6.7 What the app must change, and its size
+
+| Step | Files | Size |
+|---|---|---|
+| C1 `ContentSource`, the notes to JSON, one generated bundled list, `--register` and `REGISTRIES` updated | `exercises.ts`, `help.ts`, `tour.ts`, `notes.ts` and its 4 readers, `tools/exercise/new.ts`, `files.ts`, `check.ts`, `catalogIndex.ts`, their tests | 2 to 3 days |
+| C2 the manifest drives the catalogue; placements, Bac links and the open list from it; safe-moment swap | `exercises.ts`, `curriculum.ts`, `bac/index.ts`, `account/state.ts` (`defaultOpen`), the 14 readers of `CATALOG` | 2 days |
+| C3 `CONTENT_API`, snapshots, `publish:exercise`, signing, fake content server | `tools/exercise/`, `src/content/api.ts`, `src/app/dev/` | 2 to 3 days |
+| C4 download, verify, keep last good, eviction, cards, events | new `src/content/remote/`, the chapter and picker cards, `telemetry/events.ts` | 3 days |
+| C5 Supabase bucket, table, rules, first real publish | server + owner's computer | 1 day |
+| C6 release bundle keeps only what question 4 says; measure | `bundled.generated.ts` for release, `metro.config.js` if needed | 1 to 2 days |
+
+Plus the spike's content part (half a day). **About 12 to 15 days in all.** If the MMKV-per-exercise idea fails in the spike, add about 2 days for async reads.
+
+### 6.8 Before launch, on the content side
+
+- Build the pieces the chapters need **before** launch (`COMPONENTS_NEEDED.md`, the D128 gap map), so that most new exercises after launch are content only. This is still right. The packs still missing (vectors, space, transformations, arithmetic, statistics, sequences: D128, 2026-12-12) are exactly the ones a content pack cannot deliver.
+- Do not change what an exercise's JSON means in a later release without a new field: an old app would read the old meaning. A change of meaning is a new name.
+
+### 6.9 The owner's design (2026-12-17): the paper in the app, the lesson downloaded
+
+Owner, 2026-12-17: "each exercise can be seen as a paper on the card, as the app does now, but cannot be played; the steps and the rest are downloaded", and "we cannot leave all the exercises in the app, for size, and not every user needs every exercise".
+
+- **An exercise is split in two:**
+  - **its paper:** id, title, subject, section, number, statement, paper, figure, the parts' ids and labels, contentVersion. About 2.7 KB, about 150 KB compressed for all 148. It is in the app for every class, and new ones come in the manifest.
+  - **its lesson:** the parts' steps, the warm-up, the misconceptions, the help, the maps, the tutor notes. About 50 to 185 KB compressed. It is downloaded the first time «Commencer» is tapped, and only by a student who has access.
+- **Every student sees every exercise of his class with its paper, new ones included.** Without access, «Commencer» shows the lock, as today.
+- **Inside the app:** every paper, plus the lessons of each class's 3 free exercises (so a first start with no network can play). Nothing else. A 1ère student never downloads a Bac lesson.
+- This replaces question 4 of the review (answer: (a), with the papers) and settles question 2 (lessons are downloaded only with access; papers are seen by all).
+
+### 6.10 The pilot: Bac Mathématiques first (owner, 2026-12-17)
+
+Owner: "start with the Bac Maths exercises only; we check first that everything is fine with Supabase and the download, and if all is good we complete the other exercises." The owner creates the free Supabase project now.
+
+**Scope:** the 41 exercises linked from the track `4s-m` in `curriculumMap.json` (shared exercises included). Every other class stays exactly as today.
+
+**Order of the pilot:**
+1. **The lesson packer** (`npm run content:pack`): builds one lesson package per Bac Maths exercise (`{ format, id, version, contentVersion, exercise, misconceptions, help, trips, notes }`) and one `manifest.json` into a gitignored folder. It is a script only: no exercise file changes.
+2. **The app reads a downloaded lesson first:** a downloaded package, kept in its own MMKV instance (`tteclair-lesson-<id>`), is used before the bundled files by the catalogue, the help, the maps and the tutor notes. The changes are small, in the 4 places that find a lesson; the new code lives in `src/content/lessons/`. Every downloaded package goes through `loadChecked` and the help schema before it is kept; a package that fails is never used.
+3. **The download screen:** opening a Bac Maths lesson that is not on the phone shows «Téléchargement…», downloads it from Supabase Storage (plain `fetch`, no new library) and opens it. With no network: «Pas de connexion. Réessaie.» A launch argument for debug builds, `-devContent remote`, makes the app ignore the bundled Bac Maths lessons, so the simulator proves the download path while the files are still in the repo.
+4. **Supabase:** a Storage bucket `lessons` (readable with the project's public key for the pilot; tied to access when the codes are built), the packages and the manifest uploaded by `npm run content:upload` from the owner's computer. The secret key stays in a gitignored file on his computer and is never printed.
+5. **Check:** on the simulator, with `-devContent remote`, the 41 Bac Maths exercises download and play; with no network the message shows; the cards and papers show without a download.
+6. **If all is good:** papers split out for real, the bundled Bac Maths lessons removed from the release bundle, then the other classes.
+
+**Built 2026-12-17 (steps 1 to 3, uncommitted; no network call made):**
+- `npm run content:pack` (`tools/content/pack.ts`) writes the 41 packages and `manifest.json` into `build/content/` (already ignored by git). Every package passes the same check the phone runs. Measured: 41 packages, 12 MB as JSON, **2.0 MB compressed (about 50 KB each)**; the largest is `4s-m-exp-ex1` (629 KB raw). `npm run content:pack -- --serve` also serves them on `http://localhost:8765` for the simulator.
+- The package format: `src/content/lessons/pack.ts` (zod). The single lookup `downloadedLesson(id)`: `src/content/lessons/downloaded.ts`. The four places that find a lesson ask it first: `entry()` in `src/app/exercises.ts`, `helpFor` in `src/content/help/help.ts`, `tripFileFor` in `src/hybrid/tour/tour.ts`, and a new `notesFor` in `src/ai/packs/notes.ts` (used by `hasTutorNotes` and `build.ts`).
+- On the phone (`src/app/lessons/`): `accept.ts` (the check before keeping), `store.ts` (one MMKV instance per lesson plus a small index; a lesson saved while another is open is used only from the next opening), `remote.ts` (manifest, download, https to listed hosts only, offline uses the kept copy, a failed new version keeps the old one), `appLessons.ts` (the app's store, installed at start in `App.tsx`).
+- The screen `src/app/screens/LessonDownload.tsx` («Téléchargement de l'exercice…», «Pas de connexion…», «Réessayer», «Retour»), shown by `LessonScreen` for every way into a lesson; texts in the `download` namespace (fr, ar-TN); event `lesson_download` (docs/DATA.md).
+- Debug launch arguments: `-devContent remote` and `-devContentUrl http://localhost:8765`.
+- Tests: `src/app/lessons/lessons.test.ts` (12) and `src/app/screens/LessonDownload.test.tsx` (2).
+- **Release builds behave as before:** `CONTENT_BASE_URL` is empty in `src/config/content.ts` and nothing asks for a download without `-devContent remote`.
+
+**Simulator check 2026-12-17 (iPhone simulator, local server, `-devContent remote -devLlm off -devMover slow`):** `4s-primitives-ex1` downloaded (manifest + package) and opened on the board, $0.0000; `bac2026c-ex2` with the server stopped showed «Pas de connexion. Vérifie internet et réessaie.», and «Réessayer» after the server came back downloaded and opened it; `4s-primitives-ex1` opened again with the server stopped (kept copy, no network call needed). Not yet checked: the real Supabase bucket, the other 39 exercises one by one, Arabic texts on screen.
+
+**Supabase check 2026-12-17 (the owner's project `erxzwnepinaynqsugwpw`, public bucket `lessons`, uploaded by hand from the dashboard):** the uploaded manifest is identical to the local one (41 lessons, same versions); Supabase serves the packages compressed by itself (`content-encoding: gzip`: a 495 KB lesson travels as 59 KB), so no compression of our own is needed. On the simulator, without any local server, `4s-ln-ex2` and `bac2025c-ex1` downloaded from Supabase and opened. The address is in `src/config/content.ts` (not a secret; no key in the app).
+
+**Fixed on the way:** MMKV keeps room for 8 more values the size of a large one, so a 500 KB lesson took **4 MB** on disk (41 lessons would be about 160 MB). The store now calls MMKV's `trim()` after each save: `bac2025c-ex1` takes 512 KB.
+
+**Simplest upload for the pilot:** no upload script and no secret key needed. In the Supabase dashboard: Storage, new bucket `lessons`, **public**; then drag the content of `build/content/` (the `manifest.json` file and the `lessons` folder) into it. The app needs only the project URL (`https://<project>.supabase.co`), which is not a secret. `npm run content:upload` comes later, when uploads become frequent.
+
+**Left for after the pilot (on purpose):** signing the manifest and checking each package's hash (2 small libraries), compression (to measure first: Storage may already compress), the content API snapshots (`minApi`), rollback and withdraw commands, new exercises that are not in the app at all.
 
 ## 7. Progress backup, built so it cannot break the app
 
 **What is backed up:** for each exercise, his record and where he stopped (`hybrid.record.v1.*`, `hybrid.resume.v1.*`, `ai.carried.v1.*`); «Mes erreurs» (`mistakes.v1`); «Formules» (`formulas.v1`, `formulas.feed.v1`); what the AI knows of him (`ai.profile.v1`); his class and onboarding (`student.class.v1`, `onboarding.v1`); his active days (`home.activeDays.v1`). Not the AI ledgers (on the server now, section 4) and not the event log (section 8).
+
+*Review 2026-12-17, missing from this list:*
+- **`done-parts`**, the record of the parts he finished (the ✓ marks, «Continuer», the paper sheet). It is kept in its own MMKV instance, `tteclair-progress` (`src/state/doneParts.ts`), and is the most important piece to back up.
+- `explain.language.v1`: derja or simple French (D114).
+- `bac.section` and `bac.lastPaper`: the Bac tab.
+- Optional: `theme.night.v1`.
+
+The warm-up answers are already covered (they are in `ai.profile.v1`). The «Recommencer» reset is recorded through events (D25), so a restore must also apply the record's own reset (`exercise_reset` forgets that exercise in `done-parts`).
 
 **Where:** `progress` (one row per exercise: his id, the exercise, the data, a format number, the time) and `student_state` (one row for the rest).
 
@@ -174,11 +427,18 @@ In the app: `src/ai/transport/messagesApi.ts` calls the function instead of `api
 
 The events of `docs/DATA.md` stay in their store on the phone and are sent in batches: one compressed file per session in a Storage bucket the phone can add to but not read. Never a code, an e-mail, a pseudo or a password in an event. Totals the planner or the owner need can go in tables later.
 
+*Review 2026-12-17:*
+- **Still right.** The store is the MMKV `tteclair-events` instance: chunks of 50 events, at most 40 chunks (about 2,000 events), sealed chunks older than 90 days deleted (D2 follow-up). Upload the sealed chunks, mark what was sent, and never delete anything because of the server. The 2,000-event cap means a phone offline for long loses the oldest events, not the newest.
+- **Missing: content events.** Exercise downloaded (id, version, bytes, ms), refused because of `minApi`, failed `loadChecked` (id, version, error codes, never content), manifest signature refused, exercise evicted. Without them, a bad pack is invisible.
+- **Missing: the report queue.** `queue.reports.v1` (the student's «signaler» reports and questions, D13 and D19) needs a destination too, with the same rules.
+
 ## 9. Updating the code over the air: under study
 
 **What it is.** The JavaScript part of the app (screens, components, engine) is downloaded by the phone and used at its next start, without a store release. Native changes (a native library, a React Native upgrade) still need the store. The tool: **Hot Updater** (open source, MIT, latest v1.1.0); a Supabase version of it exists (`@hot-updater/supabase`).
 
 **Why it matters for exercises:** a new exercise that uses only existing components needs no code (section 6). Only a new component or engine function needs code. Then the choice is a store release (Android: hours; iOS: usually a day of review; many students update late) or an update over the air.
+
+*Review 2026-12-17:* this case is common, not rare. 28 of the 106 method templates serve one exercise only, and the content batches built on new pieces changed 14 to 109 code files each. Without over the air, every such exercise waits for a store release and for the student to update (its card says «Mets à jour l'application», section 6.4). The documentation was not re-read in this review (no network). Over the air does not replace the content API check: a JavaScript update changes `CONTENT_API` as a store release does, and its snapshot is committed the same way.
 
 **What its documentation shows (read 2026-11-23, hot-updater.dev):**
 - **Only to compatible apps:** the "fingerprint" mode hashes the native side; an update goes only to app builds with the same hash, and the deploy stops if the native side changed.
@@ -199,6 +459,8 @@ If test 3 fails, we do not use it (or we find a tool that does it). Until then, 
 
 ## 10. Order
 
+*Review 2026-12-17: replaced by the new order at the top of this file (content delivery first, steps C1 to C6). The steps below keep their numbers there.*
+
 0. **The owner:** creates the Supabase project (EU region, free plan for building; Pro before real students), a Brevo (or Resend) account for the e-mails and a Sentry account; buys or names the domain for the pseudo logins and the e-mail sender. Shares the project's URL and public key (not the secret key).
 1. **Spike, about a day:** `supabase-js` in the app with the MMKV session; anonymous sign-in; an anonymous user turned into a pseudo account (same id); one table read under row-level security; one Edge Function call. On iOS and Android. If something fails, we stop and talk.
 2. **Accounts on the real server:** the tables, `check_code`, `redeem`, `claim_device`, the codes script, anonymous guests, e-mail or pseudo (ACCOUNTS_PLAN.md section 9, steps 3 and 4, with section 2 here). The app's `src/account/service.ts` gets a Supabase version next to the fake server.
@@ -212,7 +474,7 @@ Tests at each step, then a pass on the iOS simulator and the owner's Android pho
 
 ## 11. Open questions (default if no answer)
 
-1. **The guest's AI allowance per phone per month?** Default: $0.50 (about 10 to 25 help presses on Sonnet, an estimate), then the prepared help only.
+1. **The guest's AI allowance per phone per month?** Default: $0.50 (about 10 to 25 help presses on Sonnet, an estimate), then the prepared help only. *Review 2026-12-17: the app already uses $1 (`GUEST_MONTHLY_USD`, AI_HELP_PLAN question 7); asked again at the top, default $1.*
 2. **The guests' total daily cap?** Default: $20 a day.
 3. **The domain** for the hidden pseudo logins and the e-mail sender: we must own it, so no mail can ever go elsewhere. Default: a domain the owner owns; he names it.
-4. **Over the air (section 9):** run the test now or after launch? Default: after steps 1 to 6.
+4. **Over the air (section 9):** run the test now or after launch? Default: after steps 1 to 6. *Review 2026-12-17: proposed default changed to "right after C5", asked again at the top (question 6).*

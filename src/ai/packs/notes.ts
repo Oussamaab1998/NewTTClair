@@ -4,6 +4,8 @@
  * and their older prerequisites, and the components that fit. Authored by the
  * dev team from the owner's method session; reviewed: false.
  */
+import { downloadedLesson } from '../../content/lessons/downloaded';
+
 export interface QuestionNotes {
   route: string[];
   /** Exam notation (C(n,k), the binomial law) only after this node is credited on any graph. */
@@ -25,8 +27,25 @@ export interface QuestionNotes {
  * the hybrid lesson's moves, and the AI-led chat was never written for them.
  */
 export function hasTutorNotes(exerciseId: string, questionId: string): boolean {
-  const notes = TUTOR_NOTES[exerciseId]?.[questionId];
+  const notes = notesFor(exerciseId)?.[questionId];
   return notes !== undefined && notes.hybridOnly !== true;
+}
+
+/**
+ * An exercise's notes: a downloaded package's first (docs/BACKEND_PLAN.md
+ * §6.10), else the ones below. A package's notes were checked against
+ * QuestionNotesSchema before it was kept (src/content/lessons/accept.ts).
+ */
+export function notesFor(
+  exerciseId: string,
+): Readonly<Record<string, QuestionNotes>> | undefined {
+  const pack = downloadedLesson(exerciseId);
+  if (pack) {
+    return (pack.notes ?? undefined) as
+      | Readonly<Record<string, QuestionNotes>>
+      | undefined;
+  }
+  return TUTOR_NOTES[exerciseId];
 }
 
 export const TUTOR_NOTES: Readonly<

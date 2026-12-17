@@ -135,6 +135,17 @@ export const devOnboardingAtLaunch = (): 'on' | 'off' | null => {
   const v = stringArg('devOnboarding');
   return v === 'on' || v === 'off' ? v : null;
 };
+/**
+ * `-devContent remote`: the Bac Mathématiques lessons are taken only from a
+ * download, never from the app's files (docs/BACKEND_PLAN.md §6.10).
+ */
+export const devContentAtLaunch = (): 'remote' | null =>
+  stringArg('devContent') === 'remote' ? 'remote' : null;
+/**
+ * `-devContentUrl http://localhost:8765`: download lesson packages from here
+ * instead of the Supabase project (`npm run content:pack` writes them).
+ */
+export const devContentUrlAtLaunch = () => stringArg('devContentUrl');
 /** `-devSplash off`: no launch splash (screenshot passes start on the app at once). */
 export const devSplashOffAtLaunch = () => stringArg('devSplash') === 'off';
 /** `-devLesson old`: the scripted lesson instead of the AI tutor (comparison, screenshots). */
