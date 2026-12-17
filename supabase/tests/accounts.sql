@@ -16,8 +16,8 @@ declare
   first_until bigint;
 begin
   insert into auth.users (id, aud, role, email, is_anonymous) values
-    (a, 'authenticated', 'authenticated', 'sqltest-a@u.mathclair-placeholder.invalid', false),
-    (b, 'authenticated', 'authenticated', 'sqltest-b@u.mathclair-placeholder.invalid', false),
+    (a, 'authenticated', 'authenticated', 'sqltest-a@pseudo.mathclair.invalid', false),
+    (b, 'authenticated', 'authenticated', 'sqltest-b@pseudo.mathclair.invalid', false),
     (g, 'authenticated', 'authenticated', null, true);
   insert into public.codes (hash, months, batch, use_before, revoked) values
     (private.code_hash('TSTA2345'), 12, 'SQL TEST', null, false),

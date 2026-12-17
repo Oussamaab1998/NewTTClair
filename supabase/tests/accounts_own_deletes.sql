@@ -13,7 +13,7 @@ declare
   r jsonb := '{}'::jsonb;
 begin
   insert into auth.users (id, aud, role, email, is_anonymous) values
-    (a, 'authenticated', 'authenticated', 'sqltest-own@u.mathclair-placeholder.invalid', false),
+    (a, 'authenticated', 'authenticated', 'sqltest-own@pseudo.mathclair.invalid', false),
     (g, 'authenticated', 'authenticated', null, true);
   insert into auth.sessions (id, user_id, created_at, updated_at) values
     (s1, a, now(), now()), (s2, a, now(), now());
