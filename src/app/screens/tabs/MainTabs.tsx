@@ -17,12 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAccount } from '../../../account/AccountProvider';
-import {
-  AI_MONTHLY_USD,
-  GUEST_MONTHLY_USD,
-  storeBudget,
-} from '../../../ai/budget/monthly';
-import { localLlmConfig } from '../../../config/llm';
+import { aiBudget, aiConnection } from '../../aiConnection';
 import type { SectionId, Year } from '../../../content/curriculum';
 import { appStore } from '../../../storage/appStore';
 import { BacFlow } from '../bac/BacFlow';
@@ -79,13 +74,11 @@ export function MainTabs({
       teacher ??
       liveTeacher({
         store: kv,
-        apiKey: localLlmConfig().anthropicApiKey,
+        // The local key (debug) or our AI server (docs/BACKEND_PLAN.md §6.13).
+        ...aiConnection(),
         devTeacher: devOnly?.devTeacherAtLaunch() ?? null,
         // The month's AI budget, shared with the lessons (D110).
-        budget: storeBudget(kv, {
-          monthlyUsd:
-            account.gate && !account.full ? GUEST_MONTHLY_USD : AI_MONTHLY_USD,
-        }),
+        budget: aiBudget(kv, account.gate && !account.full),
       }),
   );
   // His class, read again each time it is saved (home, onboarding, account).

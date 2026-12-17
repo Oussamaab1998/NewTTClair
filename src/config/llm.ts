@@ -12,6 +12,17 @@ export const DEFAULT_OPENAI_BASE_URL = 'https://api.openai.com/v1';
 export const ANTHROPIC_BASE_URL = 'https://api.anthropic.com/v1';
 export const ANTHROPIC_ALLOWED_HOSTS: readonly string[] = ['api.anthropic.com'];
 
+/**
+ * Our AI server: the Supabase Edge Function `ai` (docs/BACKEND_PLAN.md §6.13).
+ * It holds the Anthropic key; the app sends only the student's session token.
+ * The project URL is not a secret (src/config/content.ts names it too).
+ */
+export const AI_SERVER_URL =
+  'https://erxzwnepinaynqsugwpw.supabase.co/functions/v1/ai';
+export const AI_SERVER_ALLOWED_HOSTS: readonly string[] = [
+  'erxzwnepinaynqsugwpw.supabase.co',
+];
+
 /** Add the proxy host here when it exists (reviewed change, never from env). */
 export const EXTRA_ALLOWED_HOSTS: readonly string[] = [];
 

@@ -107,7 +107,8 @@ import type * as DevOnly from '../dev';
 import { deviceContext } from '../device';
 import type { AskMode } from '../../lesson/session/types';
 import { useLesson, type LessonLlm } from '../../lesson/useLesson';
-import { LLM_CONFIG, localLlmConfig } from '../../config/llm';
+import { LLM_CONFIG } from '../../config/llm';
+import { aiAvailable } from '../aiConnection';
 import { opensGate } from '../../components/registry';
 import type { JsonObject } from '../../components/contract';
 import type { TutorTurn } from '../../planner/llm/contextPack';
@@ -541,7 +542,7 @@ export function LessonScreen({
   // (plan v2, the default), the AI-led chat under 'ai'; 'old' (or
   // `-devLesson old`) keeps the old lesson.
   const entry = CATALOG.find(e => e.id === opened.exerciseId);
-  const aiOn = props.aiTutor ?? localLlmConfig().anthropicApiKey.length > 0;
+  const aiOn = props.aiTutor ?? aiAvailable();
   const mode =
     props.tutorMode ??
     tutorMode(

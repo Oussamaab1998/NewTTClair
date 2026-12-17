@@ -33,7 +33,7 @@ import type {
   ComponentResult,
   JsonObject,
 } from '../../../components/contract';
-import { localLlmConfig } from '../../../config/llm';
+import { aiTransportOrNull } from '../../aiConnection';
 import type { LoadedExercise } from '../../../content/loader';
 import { storeLedger } from '../../../planner/llm/costCap';
 import { appDoneRecord } from '../../appDoneRecord';
@@ -207,7 +207,10 @@ export function useTutorSession(o: {
   useEffect(() => {
     const transport =
       o.transport ??
-      createMessagesTransport({ apiKey: localLlmConfig().anthropicApiKey });
+      // The local key (debug) or our AI server; with neither, a transport
+      // that answers 'disabled', as before without a key.
+      aiTransportOrNull(apiKey => createMessagesTransport({ apiKey })) ??
+      createMessagesTransport({ apiKey: '' });
     const budget = createBudget({
       sessionCapUsd: AI_TUTOR.sessionCapUsd,
       daily: {

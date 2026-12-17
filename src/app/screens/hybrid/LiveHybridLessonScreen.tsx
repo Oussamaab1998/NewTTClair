@@ -1,20 +1,15 @@
 /**
  * The lesson board as the app opens it: the live AI side (src/hybrid/live.ts)
- * made once per question, with the app's key and store (debug builds:
+ * made once per question, with the app's AI connection and store (debug builds:
  * `-devMover slow` puts the slow, free stand-in in its place, and
  * `-devHybridActs` plays acts on the board once it is open).
  */
 import React, { useState } from 'react';
 
-import {
-  AI_MONTHLY_USD,
-  GUEST_MONTHLY_USD,
-  storeBudget,
-} from '../../../ai/budget/monthly';
 import { useAccount } from '../../../account/AccountProvider';
 import { helpMenu, helpSchemaOf, liveHelp } from '../../../ai/help';
 import { exercisePack } from '../../../ai/tutor';
-import { localLlmConfig } from '../../../config/llm';
+import { aiBudget, aiConnection } from '../../aiConnection';
 import { liveAi } from '../../../hybrid/live';
 import { liveTeacher } from './teacher';
 import { appStore } from '../../../storage/appStore';
@@ -44,15 +39,12 @@ export function LiveHybridLessonScreen(
   // «Demande au prof» (D110); a guest under the account lock has less.
   const account = useAccount();
   const [helpBudget] = useState(() =>
-    storeBudget(p.store ?? appStore(), {
-      monthlyUsd:
-        account.gate && !account.full ? GUEST_MONTHLY_USD : AI_MONTHLY_USD,
-    }),
+    aiBudget(p.store ?? appStore(), account.gate && !account.full),
   );
   const [ai] = useState(() =>
     liveAi({
       store: p.store ?? appStore(),
-      apiKey: localLlmConfig().anthropicApiKey,
+      ...aiConnection(),
       exerciseId: p.loaded.exercise.id,
       questionId: p.questionId,
       notes:
@@ -66,7 +58,7 @@ export function LiveHybridLessonScreen(
   const [teacher] = useState(() =>
     liveTeacher({
       store: p.store ?? appStore(),
-      apiKey: localLlmConfig().anthropicApiKey,
+      ...aiConnection(),
       devTeacher: devOnly?.devTeacherAtLaunch() ?? null,
       budget: helpBudget,
     }),
@@ -79,7 +71,7 @@ export function LiveHybridLessonScreen(
       ? null
       : liveHelp({
           budget: helpBudget,
-          apiKey: localLlmConfig().anthropicApiKey,
+          ...aiConnection(),
           devHelp: dev,
           schemaOf: helpSchemaOf,
         });

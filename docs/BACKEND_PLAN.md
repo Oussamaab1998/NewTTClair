@@ -478,6 +478,39 @@ What was done for Bac Maths (§6.11) now covers **every exercise of the catalogu
 
 **Release app checked on the iPhone simulator (2026-12-17, Release build):** 3ème Sc. exp.: the «Généralités sur les fonctions» cards and the paper of `3s-se-generalites-ex1` (statement, formula, questions) showed with no download; 1ère: the «Angles» cards and the paper of `1s-ang-3` (with its figure) showed with no download. «Commencer» on the 3ème exercise, before the upload, showed «التمرين هذا مازال ما حضرش. ارجع قريب.» with «عاود» and «رجوع» (the lesson is not in the bucket's manifest yet): no crash. **Not checked yet: the download and the board for a 1ère and a 3ème lesson**, which needs the first `content:upload`.
 
+### 6.13 The AI through our server (built 2026-12-17)
+
+The Anthropic key leaves the app (CLAUDE.md rule 3): release builds call our Edge Function `ai`, which holds the key in its secret `ANTHROPIC_API_KEY` (set by the owner) and counts what each student spends. Section 5's design, with the review's checks.
+
+**On Supabase** (applied and deployed with the connector; code in the repo):
+- **Tables** (`supabase/migrations/20261217120000_ai_spend.sql`, `…121000_ai_spend_grants.sql`): `ai_spend` (user, period `d:YYYY-MM-DD` or `m:YYYY-MM` in Tunisia time, usd, calls) and `ai_spend_total` (`guests` and `all`, per day and month). Row-level security on both: **a signed-in user reads only his own `ai_spend` rows; nobody writes from the app; `ai_spend_total` is server only.** One Postgres function, `ai_charge`, adds a call to the day, the month and the totals in one transaction; only the service role may run it. **This project gives new tables no rights by default:** the second migration grants them (without it the function could not read its own table).
+- **The function** (`supabase/functions/ai/index.ts`; rules in `logic.ts`, no Deno code, so Jest and tsc check them). `verify_jwt` is off because the function checks the token itself (`auth.getUser`). In order:
+  1. a signed-in Supabase user, guests (anonymous) included;
+  2. the request: `{ body }`, the Messages API body as the app builds it today. **Allowed:** only Sonnet 5.5 and Haiku 5.5, `max_tokens` ≤ 16,000, the body ≤ 1 MB, ≤ 200 messages, ≤ 24 tools, **only our 16 tool names** (custom tools, no server tools), known top-level fields only (no `stream`, no `metadata`), `output_config` = effort / format only. The refusal-fallback beta is added by the server when `fallbacks` is set; the app sends no header of its own;
+  3. the caps, same rules as the phone (`src/ai/budget/monthly.ts`): **$8 a month and $1 a day per account, $1 a month per guest, days paced past 75 % of the month, $20 a day for all guests together**. Under them, the call goes; its own cost may pass them a little (it is known only after the answer). Over: 402, no model call;
+  4. **one** model call, 90 s at most; a retry is a new call from the app;
+  5. the real cost from the answer's usage (the app's price table, copied; an unknown model is priced as Sonnet), charged with `ai_charge`;
+  6. `200 { message, cost_usd, spend }`. Errors are `{ error: { source: server | anthropic, kind, reason?, type?, code? } }`: short codes only, never the provider's message.
+- **Guest or account:** today an anonymous user is a guest and any other user is an account. The `access` table and the phone key (section 4) do not exist yet, so **a guest is counted by his Supabase id, not by phone**: reinstalling gives a new guest allowance, until the phone key is built.
+
+**In the app:**
+- `src/ai/transport/serverTransport.ts`: the same `MessagesTransport` as the direct one, so the help («Demande au prof»), the teacher, the board's moves and the AI-led tutor did not change. It sends the student's access token (`accessToken()` from `src/backend`, through the seam `src/ai/transport/serverAuth.ts`), never a key. Retries as before (network, 408, 429, 5xx, 529; never a cap, a refused request or a timeout); an expired token gets one more try with a fresh one.
+- `src/app/aiConnection.ts`: the one place that picks the way. **Release builds: the function. Debug builds: the local key, as before; `-devAi server` picks the function.** `LessonScreen`'s «AI on» is now `aiAvailable()` (a key, or a way to get a session token), not «a key exists».
+- **The month's budget becomes a view of the server** on the function's way (`src/ai/budget/serverBudget.ts`, MMKV key `ai.server.v1`): each answer carries his spend; «back tomorrow» / «back on the 1st» read it; adding does nothing (the server counted). On the local-key way, `ai.month.v1` / `ai.day.v1` work as before.
+- **Kept on the phone, as before** (they limit a question or a session, not money): `hybrid.spend.v1`, `hybrid.questions.v1`, `teacher.spend.v1`, `ai.spend.v1`. **The planner** (`appLlm.ts`, `llm.spend.v1`, `llm.cap.v1`) still uses only the local key: release builds have none, so it stays off there, as before.
+
+**Checked:**
+- Jest: `src/ai/transport/serverTransport.test.ts` (16: the request has the token and no key, no call without a session, cap → `spend_limit`, refused request, retries, Anthropic errors, a fresh token, gateway errors, the spend view, the seam) and `serverLogic.test.ts` (22: **the function and the app agree** on models, prices, caps, Tunisia periods and every tool name the app sends; the request checks). If an app change breaks these, update `logic.ts` and deploy the function again. Full typecheck clean.
+- **Live, with curl as a new anonymous user:** no token → 401; Opus, a foreign tool, 64,000 tokens, `stream` → 400; a Haiku «ok» → 200, $0.0000038, his rows in `ai_spend` (read with his own token; writing and reading the totals refused, 403). His month set to $1 → 402 `month`; his day set to $1 → 402 `day`, with no model call.
+- **iOS simulator** (debug, `-devAi server -devLlm off -devMover slow -devTeacher canned`, «iPhone 17» 4A7E0B88, because another session was using MathClair-batch): `4s-limites-ex1` question 1.a.i, «Je ne sais pas», then **«Explique autrement»: the answer «Autrement dit» came through the function** (one request, 200 in 6 s). The server charged **2 model calls, $0.054**, to the new anonymous user (the help makes a second call when its own checks refuse the first answer).
+- **Spent on these checks: about $0.054.**
+- **Not checked:** a release build on a device; Android; the AI-led tutor and the teacher through the function (same transport); a token refreshed after an hour; the guests' $20 total reached.
+
+**Left to do:**
+- **Rotate the Anthropic key** once no build that carries the old one is in use, and keep `.env.llm.local` for debug only (section 5).
+- The phone key, the `access` table (accounts vs guests by code, not by «anonymous or not»), the one-phone rule, the guest AI switch in `config`.
+- A test user made by this check stays in Supabase (`4a7b3ce5-…`, its rows set to the caps); the simulator's guest is `7774e11c-…`. Deleting them needs the owner's yes.
+
 ## 7. Progress backup, built so it cannot break the app
 
 **What is backed up:** for each exercise, his record and where he stopped (`hybrid.record.v1.*`, `hybrid.resume.v1.*`, `ai.carried.v1.*`); «Mes erreurs» (`mistakes.v1`); «Formules» (`formulas.v1`, `formulas.feed.v1`); what the AI knows of him (`ai.profile.v1`); his class and onboarding (`student.class.v1`, `onboarding.v1`); his active days (`home.activeDays.v1`). Not the AI ledgers (on the server now, section 4) and not the event log (section 8).

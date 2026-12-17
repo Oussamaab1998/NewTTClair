@@ -444,6 +444,12 @@ export const devHelpAtLaunch = (): 'canned' | 'slow' | 'off' | null => {
   return v === 'canned' || v === 'slow' || v === 'off' ? v : null;
 };
 
+/**
+ * `-devAi server`: the AI goes through our Supabase function, as in a
+ * release build (docs/BACKEND_PLAN.md §6.13); default: the local key.
+ */
+export const devAiAtLaunch = (): 'server' | null =>
+  stringArg('devAi') === 'server' ? 'server' : null;
 
 export function runDevBench() {
   if (arg('devBench') !== 'events') {
