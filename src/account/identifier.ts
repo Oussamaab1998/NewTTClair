@@ -1,48 +1,57 @@
 /**
- * The e-mail or the phone number he signs in with. A phone account uses a
- * hidden e-mail-like login on the server (Firebase has no phone + password
- * sign-in, D95): `21698123456@tel.tteclair.app`, never shown.
+ * The e-mail or the pseudo he signs in with (docs/BACKEND_PLAN.md §2: no
+ * phone number). A pseudo account uses a hidden e-mail-like login on the
+ * server, `ali_23@<PSEUDO_LOGIN_DOMAIN>`, never shown and never sent mail.
  */
+import { PSEUDO_LOGIN_DOMAIN } from '../config/accounts';
 import type { Identifier } from './types';
 
-/** Tunisian numbers: 8 digits after +216. */
-const PHONE = /^\d{8}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-export const PHONE_LOGIN_DOMAIN = 'tel.tteclair.app';
+/**
+ * 3 to 20 letters, digits, `.` or `_`; starts and ends with a letter or a
+ * digit, no `..` (it must stay a valid e-mail name). Upper and lower case
+ * are the same pseudo.
+ */
+const PSEUDO = /^[a-z0-9](?:[a-z0-9._]{1,18})[a-z0-9]$/;
+export const PSEUDO_MIN = 3;
+export const PSEUDO_MAX = 20;
 
 /** What he typed in the e-mail field, or null when it is not an e-mail. */
 export function parseEmail(typed: string): Identifier | null {
   const email = typed.trim().toLowerCase();
-  return EMAIL.test(email) && !email.endsWith(`@${PHONE_LOGIN_DOMAIN}`)
+  return EMAIL.test(email) && !email.endsWith(`@${PSEUDO_LOGIN_DOMAIN}`)
     ? { kind: 'email', email }
     : null;
 }
 
-/** What he typed after +216 (spaces, dots and a leading +216 or 00216 accepted), or null. */
-export function parsePhone(typed: string): Identifier | null {
-  let digits = typed.replace(/[\s.()-]/g, '');
-  digits = digits.replace(/^(\+216|00216)/, '');
-  return PHONE.test(digits) ? { kind: 'phone', phone: digits } : null;
+/** What he typed in the pseudo field (spaces around it dropped, any case), or null. */
+export function parsePseudo(typed: string): Identifier | null {
+  const pseudo = typed.trim().toLowerCase();
+  return PSEUDO.test(pseudo) && !pseudo.includes('..')
+    ? { kind: 'pseudo', pseudo }
+    : null;
 }
 
 /** The login the server keeps. */
 export function loginOf(id: Identifier): string {
-  return id.kind === 'email'
-    ? id.email
-    : `216${id.phone}@${PHONE_LOGIN_DOMAIN}`;
+  return id.kind === 'email' ? id.email : `${id.pseudo}@${PSEUDO_LOGIN_DOMAIN}`;
 }
 
-/** What the profile shows: `s•••@gmail.com`, `+216 •• ••• 456`. */
+/** Back from the server's login (null: not one of ours). */
+export function identifierOfLogin(login: string): Identifier | null {
+  const l = login.trim().toLowerCase();
+  const suffix = `@${PSEUDO_LOGIN_DOMAIN}`;
+  if (l.endsWith(suffix)) {
+    return parsePseudo(l.slice(0, -suffix.length));
+  }
+  return parseEmail(l);
+}
+
+/** What the profile shows: `s•••@gmail.com`; a pseudo as it is (it is not secret). */
 export function maskIdentifier(id: Identifier): string {
-  if (id.kind === 'phone') {
-    return `+216 •• ••• ${id.phone.slice(-3)}`;
+  if (id.kind === 'pseudo') {
+    return id.pseudo;
   }
   const [name = '', domain = ''] = id.email.split('@');
   return `${name.slice(0, 1)}•••@${domain}`;
-}
-
-/** `98123456` → `98 123 456` (as far as it goes). */
-export function formatPhone(digits: string): string {
-  const d = digits.replace(/\D/g, '').slice(0, 8);
-  return [d.slice(0, 2), d.slice(2, 5), d.slice(5)].filter(Boolean).join(' ');
 }

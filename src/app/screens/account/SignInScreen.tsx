@@ -1,5 +1,5 @@
 /**
- * «Se connecter» (mockup 6f): his e-mail or phone and his password bring
+ * «Se connecter» (mockup 6f): his e-mail or pseudo and his password bring
  * his class and his access back. One phone at a time: when the account is
  * open on another phone, a warning asks first; «Continuer ici» takes it over
  * (the other phone is signed out).
@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Text } from 'react-native';
 
 import { useAccount } from '../../../account/AccountProvider';
-import { parseEmail, parsePhone } from '../../../account/identifier';
+import { parseEmail, parsePseudo } from '../../../account/identifier';
 import type { Identifier } from '../../../account/types';
 import {
   AccountScreen,
@@ -19,12 +19,12 @@ import {
   EmailField,
   KindSwitch,
   PasswordField,
-  PhoneField,
+  PseudoField,
   styles,
   type IdKind,
 } from './parts';
 
-type SignInError = 'wrong' | 'offline' | 'invalid_email' | 'invalid_phone';
+type SignInError = 'wrong' | 'offline' | 'invalid_email' | 'invalid_pseudo';
 
 export function SignInScreen({
   onBack,
@@ -43,14 +43,14 @@ export function SignInScreen({
   const account = useAccount();
   const [kind, setKind] = useState<IdKind>('email');
   const [email, setEmail] = useState('');
-  const [digits, setDigits] = useState('');
+  const [pseudo, setPseudo] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<SignInError | null>(null);
   /** The account is open on another phone: asked before taking it over. */
   const [other, setOther] = useState<Identifier | null>(null);
 
-  const typedId = kind === 'email' ? email.trim() : digits;
+  const typedId = kind === 'email' ? email.trim() : pseudo.trim();
   const ready = typedId.length > 0 && password.length > 0 && !busy;
 
   const send = async (identifier: Identifier, takeOver: boolean) => {
@@ -76,9 +76,9 @@ export function SignInScreen({
       return;
     }
     const identifier =
-      kind === 'email' ? parseEmail(email) : parsePhone(digits);
+      kind === 'email' ? parseEmail(email) : parsePseudo(pseudo);
     if (!identifier) {
-      setError(kind === 'email' ? 'invalid_email' : 'invalid_phone');
+      setError(kind === 'email' ? 'invalid_email' : 'invalid_pseudo');
       return;
     }
     send(identifier, false);
@@ -92,8 +92,8 @@ export function SignInScreen({
         return t('account.signIn.offline');
       case 'invalid_email':
         return t('account.create.errors.invalid_email');
-      case 'invalid_phone':
-        return t('account.create.errors.invalid_phone');
+      case 'invalid_pseudo':
+        return t('account.create.errors.invalid_pseudo');
     }
   };
 
@@ -133,7 +133,7 @@ export function SignInScreen({
       {kind === 'email' ? (
         <EmailField value={email} onChange={edit(setEmail)} />
       ) : (
-        <PhoneField digits={digits} onDigits={edit(setDigits)} />
+        <PseudoField value={pseudo} onChange={edit(setPseudo)} />
       )}
       <PasswordField
         value={password}

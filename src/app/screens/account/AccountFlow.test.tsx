@@ -12,7 +12,7 @@ import React, { useState } from 'react';
 
 import { AccountProvider } from '../../../account/AccountProvider';
 import { fakeAccountService } from '../../../account/fakeService';
-import { parseEmail, parsePhone } from '../../../account/identifier';
+import { parseEmail, parsePseudo } from '../../../account/identifier';
 import type { AccountService } from '../../../account/service';
 import {
   deviceId,
@@ -34,7 +34,7 @@ import {
 
 const PASSWORD = 'motdepasse1';
 const email = parseEmail('sami@gmail.com') as Identifier;
-const phone = parsePhone('98123456') as Identifier;
+const pseudo = parsePseudo('ali_23') as Identifier;
 
 type Prepare = (service: AccountService, store: KeyValueStore) => Promise<void>;
 
@@ -184,11 +184,23 @@ describe('«Crée ton compte»', () => {
     return opened;
   }
 
-  it('phone: an unchecked box is refused before calling; then the account is activated', async () => {
+  it('pseudo: an unchecked box is refused before calling; then the account is activated', async () => {
     const { service } = await toCreate();
-    await fireEvent.press(screen.getByTestId('account-kind-phone'));
-    await fireEvent.changeText(screen.getByTestId('account-phone'), '98123456');
-    expect(screen.getByTestId('account-phone').props.value).toBe('98 123 456');
+    await fireEvent.press(screen.getByTestId('account-kind-pseudo'));
+    await fireEvent.changeText(screen.getByTestId('account-pseudo'), 'Ali 23');
+    expect(screen.getByTestId('account-pseudo').props.value).toBe('Ali23');
+    await fireEvent.changeText(screen.getByTestId('account-pseudo'), 'a');
+    await fireEvent.changeText(
+      screen.getByTestId('account-password'),
+      PASSWORD,
+    );
+    await fireEvent.press(screen.getByTestId('account-parents'));
+    await fireEvent.press(screen.getByTestId('account-create-submit'));
+    expect(
+      screen.getByText(i18n.t('account.create.errors.invalid_pseudo')),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('account-parents'));
+    await fireEvent.changeText(screen.getByTestId('account-pseudo'), 'Ali_23');
     await fireEvent.changeText(
       screen.getByTestId('account-password'),
       PASSWORD,
@@ -208,7 +220,8 @@ describe('«Crée ton compte»', () => {
     expect(screen.getByTestId('account-done-text')).toHaveTextContent(
       /31 juillet 2027/,
     );
-    expect(service.current()?.kind).toBe('phone');
+    expect(service.current()?.kind).toBe('pseudo');
+    expect(service.current()?.display).toBe('ali_23');
   });
 
   it('the new password never asks iOS for its yellow «Strong Password»', async () => {
@@ -360,18 +373,14 @@ describe('«Se connecter»', () => {
     expect(onSignedIn).not.toHaveBeenCalled();
   });
 
-  it('a phone number signs in too', async () => {
+  it('a pseudo signs in too, in any case', async () => {
     const onSignedIn = jest.fn();
     await open('signin', { onSignedIn }, async (s, store) => {
-      await create(s, phone, deviceId(store));
+      await create(s, pseudo, deviceId(store));
       await s.signOut();
     });
-    await fireEvent.press(screen.getByTestId('account-kind-phone'));
-    await fireEvent.changeText(
-      screen.getByTestId('account-phone'),
-      '+216 98 123 456',
-    );
-    expect(screen.getByTestId('account-phone').props.value).toBe('98 123 456');
+    await fireEvent.press(screen.getByTestId('account-kind-pseudo'));
+    await fireEvent.changeText(screen.getByTestId('account-pseudo'), 'ALI_23');
     await fireEvent.changeText(
       screen.getByTestId('account-password'),
       PASSWORD,
@@ -396,10 +405,10 @@ describe('«Mot de passe oublié»', () => {
     expect(screen.getByTestId('account-signin')).toBeTruthy();
   });
 
-  it('phone: the team resets it', async () => {
+  it('pseudo: the team resets it', async () => {
     await open('forgot');
-    await fireEvent.press(screen.getByTestId('account-kind-phone'));
-    expect(screen.getByText(i18n.t('account.forgot.phoneText'))).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('account-kind-pseudo'));
+    expect(screen.getByText(i18n.t('account.forgot.pseudoText'))).toBeTruthy();
     expect(screen.queryByTestId('account-forgot-send')).toBeNull();
   });
 });

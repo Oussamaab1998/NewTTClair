@@ -368,7 +368,8 @@ export const EventSchema = z.discriminatedUnion('t', [
   }),
   // Accounts (D95, docs/ACCOUNTS_PLAN.md): its own session `account-…`,
   // exerciseId and questionId `account`, stepId the action. Never the code,
-  // the e-mail, the phone or the password.
+  // the e-mail, the pseudo or the password. `phone`: logs from before the
+  // pseudo replaced the phone number (BACKEND_PLAN §2).
   z.strictObject({
     ...base,
     t: z.literal('account'),
@@ -380,7 +381,7 @@ export const EventSchema = z.discriminatedUnion('t', [
       'took_over',
       'signed_out_elsewhere',
     ]),
-    kind: z.enum(['email', 'phone']).optional(),
+    kind: z.enum(['email', 'pseudo', 'phone']).optional(),
   }),
   z.strictObject({
     ...base,

@@ -11,6 +11,8 @@ import { useTranslation } from 'react-i18next';
 
 import { AccountProvider } from './src/account/AccountProvider';
 import type { AccountService } from './src/account/service';
+import { appAccountBackend } from './src/account/supabaseBackend';
+import { supabaseAccountService } from './src/account/supabaseService';
 import { startBackend } from './src/backend';
 import { appEventStore } from './src/app/appEventStore';
 import { appLessons } from './src/app/lessons/appLessons';
@@ -125,10 +127,13 @@ function Root() {
 
 /**
  * The account and its lock (D95, docs/ACCOUNTS_PLAN.md): on in debug builds
- * only for now, on the fake server (it holds its codes in clear, so it is
+ * only for now. Debug talks to the real server on Supabase
+ * (docs/BACKEND_PLAN.md §2), or to the fake one with `-devAccountServer
+ * fake` or `-devAccount full|guest` (it holds its codes in clear, so it is
  * never bundled in release). Release: no provider, everything open as
- * before, until the real server exists. `-devAccount guest|full|reset` is
- * applied to the store before the provider reads it.
+ * before, until the owner turns the lock on for students.
+ * `-devAccount guest|full|reset` is applied to the store before the
+ * provider reads it.
  */
 function Accounts({ children }: { children: React.ReactNode }) {
   const [wiring] = useState<{
@@ -140,7 +145,18 @@ function Accounts({ children }: { children: React.ReactNode }) {
     }
     const store = appStore();
     devOnly.applyDevAccountAtLaunch(store);
-    return { store, service: devOnly.fakeAccountService(store) };
+    const backend =
+      devOnly.devAccountServerAtLaunch() === 'supabase'
+        ? appAccountBackend()
+        : null;
+    return {
+      store,
+      service: backend
+        ? supabaseAccountService(backend, {
+            log: m => console.log(`[account] ${m}`),
+          })
+        : devOnly.fakeAccountService(store),
+    };
   });
   if (!wiring) {
     return <>{children}</>;

@@ -23,6 +23,7 @@ export {
   devErrorsAtLaunch,
   devAccountAtLaunch,
   devAccountScreenAtLaunch,
+  devAccountServerAtLaunch,
   applyDevAccountAtLaunch,
   devMarkDoneAtLaunch,
   devPartAtLaunch,
@@ -51,7 +52,7 @@ export {
   slowMover,
   runDevBench,
 } from './launch';
-// The fake account server (its codes in clear): debug builds only, until
-// the real server exists (docs/ACCOUNTS_PLAN.md section 9).
+// The fake account server (its codes in clear): debug builds only, with
+// `-devAccountServer fake` or `-devAccount full|guest` (Jest uses it too).
 export { fakeAccountService } from '../../account/fakeService';
 export { realSessionPlayer } from '../../lesson/session/fixtures/realSession1b';

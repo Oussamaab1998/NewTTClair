@@ -1,6 +1,6 @@
 /**
- * «Crée ton compte» (mockup 6d), after a good code: an e-mail or a
- * Tunisian phone number, a password, «Mes parents sont d'accord». The form
+ * «Crée ton compte» (mockup 6d), after a good code: an e-mail or a pseudo
+ * (BACKEND_PLAN §2), a password, «Mes parents sont d'accord». The form
  * is checked before anything is sent; then the account is created and the
  * code tied to it. If the code fails after the account exists, he is
  * signed in without the full access: he is told so and sent to his profile.
@@ -11,7 +11,7 @@ import { Text, View } from 'react-native';
 
 import { useAccount } from '../../../account/AccountProvider';
 import { formatCode } from '../../../account/code';
-import { parseEmail, parsePhone } from '../../../account/identifier';
+import { parseEmail, parsePseudo } from '../../../account/identifier';
 import {
   PASSWORD_MIN,
   type AuthRefusal,
@@ -26,14 +26,15 @@ import {
   EmailField,
   KindSwitch,
   PasswordField,
-  PhoneField,
+  PseudoField,
   styles,
   type IdKind,
 } from './parts';
 
 type FormError =
   | 'invalid_email'
-  | 'invalid_phone'
+  | 'invalid_pseudo'
+  | 'pseudo_taken'
   | 'weak_password'
   | 'parents'
   | 'exists'
@@ -43,11 +44,11 @@ type FormError =
 function serverError(reason: AuthRefusal, kind: IdKind): FormError {
   switch (reason) {
     case 'exists':
-      return 'exists';
+      return kind === 'pseudo' ? 'pseudo_taken' : 'exists';
     case 'weak_password':
       return 'weak_password';
     case 'invalid_identifier':
-      return kind === 'email' ? 'invalid_email' : 'invalid_phone';
+      return kind === 'email' ? 'invalid_email' : 'invalid_pseudo';
     default:
       return 'offline';
   }
@@ -74,7 +75,7 @@ export function CreateAccountScreen({
   const account = useAccount();
   const [kind, setKind] = useState<IdKind>('email');
   const [email, setEmail] = useState('');
-  const [digits, setDigits] = useState('');
+  const [pseudo, setPseudo] = useState('');
   const [password, setPassword] = useState('');
   const [parents, setParents] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -95,11 +96,11 @@ export function CreateAccountScreen({
       return;
     }
     const identifier =
-      kind === 'email' ? parseEmail(email) : parsePhone(digits);
+      kind === 'email' ? parseEmail(email) : parsePseudo(pseudo);
     const local: FormError | null = !identifier
       ? kind === 'email'
         ? 'invalid_email'
-        : 'invalid_phone'
+        : 'invalid_pseudo'
       : password.length < PASSWORD_MIN
       ? 'weak_password'
       : !parents
@@ -175,7 +176,7 @@ export function CreateAccountScreen({
       {kind === 'email' ? (
         <EmailField value={email} onChange={edit(setEmail)} />
       ) : (
-        <PhoneField digits={digits} onDigits={edit(setDigits)} />
+        <PseudoField value={pseudo} onChange={edit(setPseudo)} hint />
       )}
       <PasswordField value={password} onChange={edit(setPassword)} isNew hint />
       <CheckRow

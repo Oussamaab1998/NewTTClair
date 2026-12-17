@@ -3,12 +3,13 @@ import { trackFor } from '../content/curriculum';
 import { memoryStore } from '../storage/kv';
 import { badCodeChars, formatCode, isCodeShape, normalizeCode } from './code';
 import { fakeAccountService } from './fakeService';
+import { PSEUDO_LOGIN_DOMAIN } from '../config/accounts';
 import {
-  formatPhone,
+  identifierOfLogin,
   loginOf,
   maskIdentifier,
   parseEmail,
-  parsePhone,
+  parsePseudo,
 } from './identifier';
 import {
   defaultOpen,
@@ -31,31 +32,45 @@ describe('the activation code as he types it', () => {
   });
 });
 
-describe('the e-mail or the phone', () => {
-  it('a Tunisian number: 8 digits, +216 or 00216 accepted', () => {
-    expect(parsePhone('98 123 456')).toEqual({
-      kind: 'phone',
-      phone: '98123456',
+describe('the e-mail or the pseudo', () => {
+  it('a pseudo: 3 to 20 letters, digits, . or _; any case is the same pseudo', () => {
+    expect(parsePseudo(' Ali_23 ')).toEqual({
+      kind: 'pseudo',
+      pseudo: 'ali_23',
     });
-    expect(parsePhone('+216 98.123.456')).toEqual({
-      kind: 'phone',
-      phone: '98123456',
-    });
-    expect(parsePhone('9812345')).toBeNull();
-    expect(formatPhone('98123456')).toBe('98 123 456');
+    expect(parsePseudo('sami.b')).toEqual({ kind: 'pseudo', pseudo: 'sami.b' });
+    expect(parsePseudo('ab')).toBeNull();
+    expect(parsePseudo('a'.repeat(21))).toBeNull();
+    expect(parsePseudo('ali 23')).toBeNull();
+    expect(parsePseudo('_ali')).toBeNull();
+    expect(parsePseudo('ali.')).toBeNull();
+    expect(parsePseudo('a..b')).toBeNull();
+    expect(parsePseudo('ali@x')).toBeNull();
+    expect(parsePseudo('عليّ')).toBeNull();
   });
-  it('an e-mail; the hidden phone login is never an e-mail he can type', () => {
+  it('an e-mail; the hidden pseudo login is never an e-mail he can type', () => {
     expect(parseEmail(' Sami@Gmail.com ')).toEqual({
       kind: 'email',
       email: 'sami@gmail.com',
     });
     expect(parseEmail('sami@gmail')).toBeNull();
-    const phone = parsePhone('98123456')!;
-    expect(loginOf(phone)).toBe('21698123456@tel.tteclair.app');
-    expect(parseEmail(loginOf(phone))).toBeNull();
+    const pseudo = parsePseudo('Ali_23')!;
+    expect(loginOf(pseudo)).toBe(`ali_23@${PSEUDO_LOGIN_DOMAIN}`);
+    expect(parseEmail(loginOf(pseudo))).toBeNull();
   });
-  it('the profile shows it partly hidden', () => {
-    expect(maskIdentifier(parsePhone('98123456')!)).toBe('+216 •• ••• 456');
+  it('the server login reads back as what he typed', () => {
+    expect(identifierOfLogin(`ali_23@${PSEUDO_LOGIN_DOMAIN}`)).toEqual({
+      kind: 'pseudo',
+      pseudo: 'ali_23',
+    });
+    expect(identifierOfLogin('Sami@gmail.com')).toEqual({
+      kind: 'email',
+      email: 'sami@gmail.com',
+    });
+    expect(identifierOfLogin('nonsense')).toBeNull();
+  });
+  it('the profile shows the e-mail partly hidden, the pseudo as it is', () => {
+    expect(maskIdentifier(parsePseudo('ali_23')!)).toBe('ali_23');
     expect(maskIdentifier(parseEmail('sami@gmail.com')!)).toBe(
       's•••@gmail.com',
     );
@@ -68,7 +83,7 @@ describe('the fake server keeps the real rules', () => {
     const store = memoryStore();
     return { store, s: fakeAccountService(store, { now: () => at }) };
   };
-  const phone = parsePhone('98123456')!;
+  const pseudo = parsePseudo('ali_23')!;
 
   it('a code: good, used, expired, unknown; checking does not use it', async () => {
     const { s } = make();
@@ -103,7 +118,7 @@ describe('the fake server keeps the real rules', () => {
   it('an account with a code: everything open until the code’s date; the code is used once', async () => {
     const { s } = make();
     const created = await s.createAccount({
-      identifier: phone,
+      identifier: pseudo,
       password: 'motdepasse',
       parentsAgree: true,
       cls: null,
@@ -118,7 +133,7 @@ describe('the fake server keeps the real rules', () => {
     });
     expect(
       await s.createAccount({
-        identifier: phone,
+        identifier: pseudo,
         password: 'motdepasse',
         parentsAgree: true,
         cls: null,
@@ -130,7 +145,7 @@ describe('the fake server keeps the real rules', () => {
   it('one phone at a time: another phone asks first, then takes over', async () => {
     const { s } = make();
     await s.createAccount({
-      identifier: phone,
+      identifier: pseudo,
       password: 'motdepasse',
       parentsAgree: true,
       cls: null,
@@ -138,7 +153,7 @@ describe('the fake server keeps the real rules', () => {
     });
     expect(
       await s.signIn({
-        identifier: phone,
+        identifier: pseudo,
         password: 'wrong',
         deviceId: 'B',
         takeOver: false,
@@ -146,7 +161,7 @@ describe('the fake server keeps the real rules', () => {
     ).toEqual({ ok: false, reason: 'wrong_credentials' });
     expect(
       await s.signIn({
-        identifier: phone,
+        identifier: pseudo,
         password: 'motdepasse',
         deviceId: 'B',
         takeOver: false,
@@ -154,7 +169,7 @@ describe('the fake server keeps the real rules', () => {
     ).toEqual({ ok: false, reason: 'other_device' });
     expect(
       await s.signIn({
-        identifier: phone,
+        identifier: pseudo,
         password: 'motdepasse',
         deviceId: 'B',
         takeOver: true,
@@ -168,7 +183,7 @@ describe('the fake server keeps the real rules', () => {
     const { s } = make();
     expect(
       await s.createAccount({
-        identifier: phone,
+        identifier: pseudo,
         password: 'court',
         parentsAgree: true,
         cls: null,
@@ -228,8 +243,8 @@ describe('the open exercises', () => {
       ...guestState(),
       session: {
         uid: 'u1',
-        kind: 'phone' as const,
-        display: '+216 •• ••• 456',
+        kind: 'pseudo' as const,
+        display: 'ali_23',
       },
     };
     saveAccount(store, s);

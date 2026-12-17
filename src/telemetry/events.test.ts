@@ -111,7 +111,7 @@ const samples: Record<EventType, Record<string, unknown>> = {
       representation: 'EventPicker',
     },
   },
-  account: { t: 'account', action: 'created', kind: 'phone' },
+  account: { t: 'account', action: 'created', kind: 'pseudo' },
   code: { t: 'code', action: 'refused', reason: 'used' },
   error_review: {
     t: 'error_review',

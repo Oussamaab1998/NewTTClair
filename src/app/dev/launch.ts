@@ -74,6 +74,9 @@
  *                      and the fake server (its codes are good again)
  *   -devAccountScreen code|create|signin|forgot|profile  this account
  *                      screen opens at launch (screenshots)
+ *   -devAccountServer fake|supabase  the account server: Supabase by
+ *                      default, the fake one with `-devAccount full|guest`
+ *                      (docs/BACKEND_PLAN.md §6.12, accounts)
  */
 import { Settings } from 'react-native';
 
@@ -250,6 +253,21 @@ export const devAccountScreenAtLaunch = ():
   | null => {
   const v = stringArg('devAccountScreen');
   return ACCOUNT_SCREENS.find(s => s === v) ?? null;
+};
+/**
+ * `-devAccountServer fake|supabase`: which account server the debug app
+ * talks to. Default: Supabase (the real one, docs/BACKEND_PLAN.md §2), but
+ * the fake server (its codes in clear, src/account/fakeService.ts) when
+ * `-devAccount full|guest` sets the phone's account by hand, as screenshot
+ * passes do: Supabase would not know that made-up account and sign it out.
+ */
+export const devAccountServerAtLaunch = (): 'fake' | 'supabase' => {
+  const v = stringArg('devAccountServer');
+  if (v === 'fake' || v === 'supabase') {
+    return v;
+  }
+  const account = devAccountAtLaunch();
+  return account === 'full' || account === 'guest' ? 'fake' : 'supabase';
 };
 /** End of the dev full access: 31 July 2027, as the fake server's codes. */
 const DEV_FULL_UNTIL = new Date(2027, 6, 31, 23, 59, 59).getTime();

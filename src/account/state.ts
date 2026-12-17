@@ -22,7 +22,7 @@ const StateSchema = z.object({
   session: z
     .object({
       uid: z.string(),
-      kind: z.enum(['email', 'phone']),
+      kind: z.enum(['email', 'pseudo']),
       display: z.string(),
     })
     .nullable(),

@@ -1,7 +1,8 @@
 /**
- * «Mot de passe oublié». An e-mail account gets a reset e-mail; a phone
- * account is reset by the team (no SMS: each one costs money; plan section
- * 2). The team's contact is not given yet, so the phone side is words only.
+ * «Mot de passe oublié». An e-mail account gets a reset e-mail; a pseudo
+ * account is reset by the team (its login is a hidden e-mail that receives
+ * nothing: BACKEND_PLAN §2). The team's contact is not given yet, so the
+ * pseudo side is words only.
  */
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -68,9 +69,9 @@ export function ForgotScreen({
           setError(null);
         }}
       />
-      {kind === 'phone' ? (
-        <Text style={styles.text} testID="account-forgot-phone">
-          {t('account.forgot.phoneText')}
+      {kind === 'pseudo' ? (
+        <Text style={styles.text} testID="account-forgot-pseudo">
+          {t('account.forgot.pseudoText')}
         </Text>
       ) : sent ? (
         <View style={styles.ok} accessibilityRole="alert">

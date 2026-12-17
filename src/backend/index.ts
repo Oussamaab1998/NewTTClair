@@ -9,6 +9,7 @@
  *   onUserIdChange(fn)  told when the id changes (null: signed out)
  *   supabaseClient()    the client itself (accounts: rpc, Storage), or null
  *   remoteConfig()      the `config` table's last good copy
+ *   storedAuthUser()    the kept session's user (id, e-mail, guest or not), sync
  *
  * Debug builds: `-devBackend off` (no client at all) and
  * `-devBackend unreachable` (a client whose server never answers: the
@@ -21,7 +22,11 @@ import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../config/supabase';
 import { appStore } from '../storage/appStore';
 import type { KeyValueStore } from '../storage/kv';
 import type * as DevOnly from '../app/dev';
-import { hasStoredSession, storedUserId } from './authStorage';
+import {
+  AUTH_STORAGE_KEY,
+  hasStoredSession,
+  storedUserId,
+} from './authStorage';
 import { createGuest, type Guest, type GuestAuth } from './guest';
 import {
   cachedRemoteConfig,
@@ -174,5 +179,34 @@ export function remoteConfig(): RemoteConfig {
     return cachedRemoteConfig(backendStore());
   } catch {
     return {};
+  }
+}
+
+/**
+ * The user of the session kept on the phone, read at once (no network): its
+ * id, its login e-mail and whether it is a guest. Null without a session.
+ * For the account service (src/account/supabaseBackend.ts).
+ */
+export function storedAuthUser(): {
+  id: string;
+  email: string | null;
+  is_anonymous: boolean;
+} | null {
+  try {
+    const raw = backendStore().getString(AUTH_STORAGE_KEY);
+    const user = raw ? (JSON.parse(raw) as { user?: unknown }).user : null;
+    if (!user || typeof user !== 'object') {
+      return null;
+    }
+    const u = user as { id?: unknown; email?: unknown; is_anonymous?: unknown };
+    return typeof u.id === 'string'
+      ? {
+          id: u.id,
+          email: typeof u.email === 'string' && u.email ? u.email : null,
+          is_anonymous: u.is_anonymous === true,
+        }
+      : null;
+  } catch {
+    return null;
   }
 }

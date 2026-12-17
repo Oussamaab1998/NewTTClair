@@ -7,7 +7,7 @@ import { memoryStore } from '../storage/kv';
 import type { Event } from '../telemetry/events';
 import { AccountProvider, useAccount } from './AccountProvider';
 import { fakeAccountService } from './fakeService';
-import { parseEmail, parsePhone } from './identifier';
+import { parseEmail, parsePseudo } from './identifier';
 import { defaultOpen, deviceId, loadAccount } from './state';
 
 function setup() {
@@ -82,13 +82,13 @@ describe('the account on this phone', () => {
 
   it('another phone takes the account: this one is signed out at its next refresh and says so', async () => {
     const { store, service, wrapper } = setup();
-    const phone = parsePhone('98123456')!;
+    const pseudo = parsePseudo('ali_23')!;
     const { result, rerender } = await renderHook(() => useAccount(), {
       wrapper,
     });
     await act(async () => {
       await result.current.createWithCode({
-        identifier: phone,
+        identifier: pseudo,
         password: 'motdepasse',
         parentsAgree: true,
         code: 'M8VX-3KQD',
@@ -97,14 +97,14 @@ describe('the account on this phone', () => {
     expect(result.current.state.session).not.toBeNull();
     // The other phone signs in and takes over (same fake server).
     await service.signIn({
-      identifier: phone,
+      identifier: pseudo,
       password: 'motdepasse',
       deviceId: `${deviceId(store)}-other`,
       takeOver: true,
     });
     await act(async () => {
       await result.current.signIn({
-        identifier: phone,
+        identifier: pseudo,
         password: 'wrong',
         takeOver: false,
       });

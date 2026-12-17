@@ -52,7 +52,7 @@ export function AccountFlow(p: AccountFlowProps) {
   const [code, setCode] = useState<string | null>(null);
   /** The access's end date, for «Compte activé». */
   const [until, setUntil] = useState<number | null>(null);
-  /** E-mail or phone, from «Se connecter» to «Mot de passe oublié». */
+  /** E-mail or pseudo, from «Se connecter» to «Mot de passe oublié». */
   const [kind, setKind] = useState<IdKind>('email');
   const exerciseId = p.exerciseId ?? null;
 

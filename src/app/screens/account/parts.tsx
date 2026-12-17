@@ -1,7 +1,7 @@
 /**
  * Shared pieces of the account screens (mockups 6c to 6h): the header (the
  * app frame reads right to left: back «→» on the right, title aligned
- * right), the buttons, the e-mail / phone switch and fields, the password
+ * right), the buttons, the e-mail / pseudo switch and fields, the password
  * field, the alert line, the in-screen dialog. The account words are
  * French in both locales, so the content reads left to right
  * (theme.mathSide.row, text aligned left).
@@ -19,7 +19,7 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { formatDay } from '../../../account/AccountProvider';
-import { formatPhone } from '../../../account/identifier';
+import { PSEUDO_MAX } from '../../../account/identifier';
 import { CATALOG, summaryOf } from '../../exercises';
 import { exerciseName } from '../../../mistakes/view';
 import { theme } from '../../../theme';
@@ -30,8 +30,8 @@ export const CHECK_MARK = '✓';
 const ALERT_MARK = '!';
 const CLOSE_MARK = '✕';
 
-export type IdKind = 'email' | 'phone';
-const KINDS: readonly IdKind[] = ['email', 'phone'];
+export type IdKind = 'email' | 'pseudo';
+const KINDS: readonly IdKind[] = ['email', 'pseudo'];
 
 /** The French name of an exercise («Probabilités conditionnelles»), or null when unknown. */
 export function exerciseTitle(id: string | null | undefined): string | null {
@@ -51,17 +51,6 @@ export function useFormatDay(): (ms: number) => string {
   const { t } = useTranslation();
   const anyKey = t as unknown as Parameters<typeof formatDay>[1];
   return ms => formatDay(ms, anyKey);
-}
-
-/** What he typed or pasted in the phone field, as the 8 digits after +216 (as far as it goes). */
-export function phoneDigits(typed: string): string {
-  const d = typed.replace(/\D/g, '');
-  const local = d.startsWith('00216')
-    ? d.slice(5)
-    : d.length > 8 && d.startsWith('216')
-    ? d.slice(3)
-    : d;
-  return local.slice(0, 8);
 }
 
 export function AccountHeader({
@@ -177,7 +166,7 @@ export function Button({
   );
 }
 
-/** «Se connecter avec»: E-mail or Téléphone (a two-option radio group). */
+/** «Se connecter avec»: E-mail or Pseudo (a two-option radio group). */
 export function KindSwitch({
   kind,
   onKind,
@@ -207,7 +196,9 @@ export function KindSwitch({
               style={[styles.switchText, k === kind && styles.switchTextOn]}
             >
               {t(
-                k === 'email' ? 'account.create.email' : 'account.create.phone',
+                k === 'email'
+                  ? 'account.create.email'
+                  : 'account.create.pseudo',
               )}
             </Text>
           </Pressable>
@@ -244,36 +235,35 @@ export function EmailField({
   );
 }
 
-/** +216 in a chip, then the 8 digits shown as `98 123 456`. */
-export function PhoneField({
-  digits,
-  onDigits,
+/** His pseudo: letters, digits, `.` or `_`, shown as he types it (the server keeps it in lower case). */
+export function PseudoField({
+  value,
+  onChange,
+  hint = false,
 }: {
-  digits: string;
-  onDigits: (d: string) => void;
+  value: string;
+  onChange: (v: string) => void;
+  /** «3 à 20 lettres ou chiffres…» (the account form). */
+  hint?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <View style={styles.field}>
-      <Text style={styles.label}>{t('account.create.phoneLabel')}</Text>
-      <View style={styles.phoneRow}>
-        <View style={styles.prefix}>
-          <Text style={styles.prefixText}>
-            {t('account.create.phonePrefix')}
-          </Text>
-        </View>
-        <TextInput
-          style={[styles.input, styles.grow]}
-          value={formatPhone(digits)}
-          onChangeText={v => onDigits(phoneDigits(v))}
-          accessibilityLabel={t('account.create.phoneLabel')}
-          keyboardType="phone-pad"
-          autoComplete="tel"
-          textContentType="telephoneNumber"
-          autoCorrect={false}
-          testID="account-phone"
-        />
-      </View>
+      <Text style={styles.label}>{t('account.create.pseudoLabel')}</Text>
+      <TextInput
+        style={styles.input}
+        value={value}
+        onChangeText={v => onChange(v.replace(/\s+/g, '').slice(0, PSEUDO_MAX))}
+        accessibilityLabel={t('account.create.pseudoLabel')}
+        autoComplete="username"
+        textContentType="username"
+        autoCapitalize="none"
+        autoCorrect={false}
+        testID="account-pseudo"
+      />
+      {hint && (
+        <Text style={styles.muted}>{t('account.create.pseudoHint')}</Text>
+      )}
     </View>
   );
 }
@@ -296,7 +286,7 @@ export function PasswordField({
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{t('account.create.passwordLabel')}</Text>
-      <View style={styles.phoneRow}>
+      <View style={styles.inputRow}>
         <TextInput
           style={[styles.input, styles.grow]}
           value={value}
@@ -612,24 +602,10 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
     writingDirection: 'ltr',
   },
-  phoneRow: {
+  inputRow: {
     flexDirection: theme.mathSide.row,
     alignItems: 'center',
     gap: theme.space.sm,
-  },
-  prefix: {
-    minHeight: theme.size.touch,
-    justifyContent: 'center',
-    paddingHorizontal: theme.space.lg,
-    borderRadius: theme.radius.button,
-    borderWidth: theme.border.line,
-    borderColor: theme.color.border,
-    backgroundColor: theme.color.surfaceMuted,
-  },
-  prefixText: {
-    fontFamily: theme.font.family.ui.bold,
-    fontSize: theme.font.size.bodyLarge,
-    color: theme.color.textPrimary,
   },
   showButton: {
     minHeight: theme.size.touch,
@@ -653,7 +629,10 @@ export const styles = StyleSheet.create({
     borderColor: theme.color.borderControl,
     backgroundColor: theme.color.card,
   },
-  switchOn: { backgroundColor: theme.color.inkFill, borderColor: theme.color.inkEdge },
+  switchOn: {
+    backgroundColor: theme.color.inkFill,
+    borderColor: theme.color.inkEdge,
+  },
   switchText: { ...theme.font.small, color: theme.color.textPrimary },
   switchTextOn: {
     color: theme.color.textOnAccent,
@@ -821,7 +800,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  boxOn: { backgroundColor: theme.color.inkFill, borderColor: theme.color.inkEdge },
+  boxOn: {
+    backgroundColor: theme.color.inkFill,
+    borderColor: theme.color.inkEdge,
+  },
   boxMark: {
     ...theme.font.small,
     fontFamily: theme.font.family.ui.bold,
