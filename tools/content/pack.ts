@@ -5,7 +5,7 @@
  * the same check the phone runs before keeping it (acceptLesson), so a
  * package that would be refused is never written.
  *
- * With no id: every exercise of the catalogue (§6.12). It also brings the
+ * With no id: every exercise of the catalogue (§6.12 «Every class»). It also brings the
  * app's paper files up to date (`npm run content:papers`).
  * `--serve`: then serves build/content on http://localhost:8765 for the
  * simulator (`-devContent remote -devContentUrl http://localhost:8765`).

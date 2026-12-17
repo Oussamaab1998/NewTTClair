@@ -397,7 +397,7 @@ function register(id: string, args: string[]): void {
     `'./${id}.json'`,
   );
   add(REGISTRIES.help, 'sources', `  '${id}': ${name},`, `'${id}':`);
-  // Its tutor notes are data (docs/BACKEND_PLAN.md §6.12): an empty file to
+  // Its tutor notes are data (docs/BACKEND_PLAN.md §6.12 «Every class»): an empty file to
   // fill at stage 4, read lazily through the notes list.
   if (!fs.existsSync(files.tutorNotes)) {
     fs.writeFileSync(files.tutorNotes, json({ questions: {} }));
@@ -421,7 +421,7 @@ function register(id: string, args: string[]): void {
     stdio: 'pipe',
   });
   done.push('src/app/catalogIndex.generated.json: its summary');
-  // Release builds carry only its paper; the lesson is downloaded (docs/BACKEND_PLAN.md §6.12).
+  // Release builds carry only its paper; the lesson is downloaded (docs/BACKEND_PLAN.md §6.12 «Every class»).
   try {
     execFileSync(
       'npx',

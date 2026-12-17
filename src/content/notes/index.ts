@@ -1,5 +1,5 @@
 /**
- * The tutor notes, one JSON file per exercise (docs/BACKEND_PLAN.md §6.12):
+ * The tutor notes, one JSON file per exercise (docs/BACKEND_PLAN.md §6.12 «Every class»):
  * src/content/notes/<id>.json = { about?: string[], questions: { <question id>:
  * QuestionNotes } }. Read through notesFor (src/ai/packs/notes.ts), which asks
  * a downloaded lesson first. A file is read the first time it is needed.

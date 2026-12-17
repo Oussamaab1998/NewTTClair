@@ -9,7 +9,7 @@ const NONE = path.join(PAPERS, 'none.json');
 
 /**
  * What a release bundle puts in place of a lesson file, or null for any
- * other file (docs/BACKEND_PLAN.md §6.11, §6.12). Every lesson is
+ * other file (docs/BACKEND_PLAN.md §6.11, §6.12 «Every class»). Every lesson is
  * downloaded, so the rule follows the folders, not a list:
  *
  *   src/content/exercises/<id>.json                → src/content/papers/<id>.json
@@ -55,7 +55,7 @@ function releaseSwapFor(filePath) {
 
 /**
  * Release (non-dev) bundles leave out every lesson (docs/BACKEND_PLAN.md
- * §6.11, §6.12): an exercise's file becomes its paper, its misconceptions
+ * §6.11, §6.12 «Every class»): an exercise's file becomes its paper, its misconceptions
  * an empty list, its help, maps and tutor notes `null`. Debug bundles, Jest
  * and the tools read every file. BUNDLE_ALL_LESSONS=1 keeps every lesson in
  * a release bundle (a build that must work offline).

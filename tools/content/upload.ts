@@ -1,6 +1,6 @@
 /**
  * `npm run content:upload [-- --dry-run] [-- --allow-removal]`
- * (docs/BACKEND_PLAN.md §6.12): sends build/content (written by
+ * (docs/BACKEND_PLAN.md §6.12 «Every class»): sends build/content (written by
  * `npm run content:pack`) to the public bucket `lessons` of the Supabase
  * project in src/config/content.ts. The lesson files first, `manifest.json`
  * last, so a phone never reads a manifest whose file is missing.

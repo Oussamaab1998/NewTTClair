@@ -652,7 +652,7 @@ function check(id: string, fast: boolean): Stage[] {
         'npm run catalog:index',
       ),
     );
-    // Release builds carry only the paper; the lesson is downloaded (docs/BACKEND_PLAN.md §6.12).
+    // Release builds carry only the paper; the lesson is downloaded (docs/BACKEND_PLAN.md §6.12 «Every class»).
     const paperFile = path.join(PAPERS_DIR, `${id}.json`);
     let paperIssues: string[] = [];
     if (e?.result.ok) {

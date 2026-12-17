@@ -1,6 +1,6 @@
 /**
  * `npm run content:papers [-- --check] [-- <id>…]` (docs/BACKEND_PLAN.md
- * §6.11, §6.12): the paper file of every exercise of the catalogue. Every
+ * §6.11, §6.12 «Every class»): the paper file of every exercise of the catalogue. Every
  * lesson is downloaded, so release bundles carry only these:
  *
  *   src/content/papers/<id>.json   what the cards and the exam paper show

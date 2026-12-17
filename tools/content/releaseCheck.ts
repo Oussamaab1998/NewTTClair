@@ -1,7 +1,7 @@
 /**
  * `npm run check:release-content` (docs/BACKEND_PLAN.md §6.11): run before
  * every release build (`npm run apk` runs it). Release builds carry only the
- * paper of every exercise (§6.12), so every lesson must be on Supabase, and
+ * paper of every exercise (§6.12 «Every class»), so every lesson must be on Supabase, and
  * the same as the repo's:
  *
  *   1. the paper files are up to date (else: npm run content:papers);

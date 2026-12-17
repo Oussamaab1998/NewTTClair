@@ -1,5 +1,5 @@
 /**
- * The tutor notes files (docs/BACKEND_PLAN.md §6.12): every file is in the
+ * The tutor notes files (docs/BACKEND_PLAN.md §6.12 «Every class»): every file is in the
  * list the app reads, reads with the schema the phone checks a downloaded
  * package with, and belongs to an exercise of the catalogue.
  */

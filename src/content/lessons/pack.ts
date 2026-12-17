@@ -22,7 +22,7 @@ export const QuestionNotesSchema = z.strictObject({
 
 /**
  * An exercise's tutor notes file in the repo, src/content/notes/<id>.json
- * (docs/BACKEND_PLAN.md §6.12). Only `questions` travels in the package.
+ * (docs/BACKEND_PLAN.md §6.12 «Every class»). Only `questions` travels in the package.
  */
 export const NotesFileSchema = z.strictObject({
   /** The authors' remarks on the exercise; never sent to the model. */

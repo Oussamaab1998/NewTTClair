@@ -5,7 +5,7 @@
  * dev team from the owner's method session; reviewed: false.
  *
  * The notes are data: one file per exercise, src/content/notes/<id>.json
- * (docs/BACKEND_PLAN.md §6.12), and they travel in the downloaded lesson.
+ * (docs/BACKEND_PLAN.md §6.12 «Every class»), and they travel in the downloaded lesson.
  */
 import { downloadedLesson } from '../../content/lessons/downloaded';
 import { NOTES_FILES } from '../../content/notes';

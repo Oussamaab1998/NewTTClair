@@ -3,7 +3,7 @@
  * installed as the lookups' first source, which exercises must be downloaded
  * before they open, and the download itself.
  *
- * Release builds carry only the paper of every exercise (§6.11, §6.12): every
+ * Release builds carry only the paper of every exercise (§6.11, §6.12 «Every class»): every
  * lesson is downloaded. Debug builds keep every lesson; with
  * `-devContent remote` they download the lessons anyway (from Supabase, or
  * `-devContentUrl`), as a release build does.

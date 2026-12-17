@@ -487,7 +487,7 @@ The Anthropic key leaves the app (CLAUDE.md rule 3): release builds call our Edg
 - The phone key, the `access` table (accounts vs guests by code, not by «anonymous or not»), the one-phone rule, the guest AI switch in `config`.
 - A test user made by this check stays in Supabase (`4a7b3ce5-…`, its rows set to the caps); the simulator's guest is `7774e11c-…`. Deleting them needs the owner's yes.
 
-### 6.12 Every class: release builds carry only the papers (built 2026-12-17)
+#### Every class: release builds carry only the papers (built 2026-12-17)
 
 What was done for Bac Maths (§6.11) now covers **every exercise of the catalogue** (155 on 2026-12-17: 148 committed, 7 still being built by other sessions). Owner's decisions kept: every exercise of a class is listed with its paper; no lesson in the app; the first opening of a lesson needs the network; debug builds keep every file; a release check stops a release whose Supabase lessons differ from the repo.
 

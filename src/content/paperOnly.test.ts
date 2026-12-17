@@ -5,7 +5,7 @@ import { CATALOG } from '../app/exercises';
 import { PAPERS_DIR, stalePapers } from '../../tools/content/papers';
 import { isPaperFile, paperOf, readPaperFile } from './paperOnly';
 
-describe('paper files (docs/BACKEND_PLAN.md §6.11, §6.12)', () => {
+describe('paper files (docs/BACKEND_PLAN.md §6.11, §6.12 «Every class»)', () => {
   it('are up to date with the exercises (else: npm run content:papers)', () => {
     expect(stalePapers().map(p => path.relative(PAPERS_DIR, p))).toEqual([]);
   });

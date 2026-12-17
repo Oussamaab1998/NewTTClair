@@ -5,7 +5,7 @@
  * to read a public bucket, and no key is ever in the app (CLAUDE.md rule 3).
  *
  * The owner's free project (2026-12-17). Release builds carry only the
- * paper of every exercise and download its lesson (§6.11, §6.12).
+ * paper of every exercise and download its lesson (§6.11, §6.12 «Every class»).
  */
 export const CONTENT_BASE_URL =
   'https://erxzwnepinaynqsugwpw.supabase.co/storage/v1/object/public/lessons';

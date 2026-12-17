@@ -15,7 +15,7 @@ const next = jest.fn((_c, name) => ({
 }));
 const resolve = dropDownloadedLessons(next);
 
-describe('release bundles leave out every lesson (BACKEND_PLAN §6.11, §6.12)', () => {
+describe('release bundles leave out every lesson (BACKEND_PLAN §6.11, §6.12 «Every class»)', () => {
   afterEach(() => {
     delete process.env.BUNDLE_ALL_LESSONS;
   });
